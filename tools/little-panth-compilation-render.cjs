@@ -144,7 +144,7 @@ async function render() {
     const initial=await page.evaluate(()=>{const a=window.lpCompilation||window.lpExport;return a.status();});if(initial.error)throw Error(initial.error);
     // Install the same SVG watermark used by the browser recorder before capture.
     if(process.env.LP_WATERMARK!=='false'){
-      await page.addScriptTag({url:'http://127.0.0.1:8765/little%20panth/render-watermark.js?v=3'});
+      await page.addScriptTag({url:'http://127.0.0.1:8765/little%20panth/render-watermark.js?v=4'});
       await page.evaluate(()=>window.LPWatermark.install(document).then(()=>true));
     }
     frames=await beginFrames(page,videoFile);

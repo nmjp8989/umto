@@ -22,7 +22,7 @@ function transparentLogo(){
  return source;
 }
 const css=String.raw`
-#lp-video-watermark{position:fixed!important;inset:auto!important;top:2.1vh!important;right:1.6vw!important;width:11vw!important;height:auto!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;display:block!important;opacity:.88!important;pointer-events:none!important;user-select:none!important;z-index:2147483000!important;}
+#lp-video-watermark{position:fixed!important;inset:auto!important;top:2.1vh!important;right:1.6vw!important;width:16.5vw!important;height:auto!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;display:block!important;opacity:1!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))!important;pointer-events:none!important;user-select:none!important;z-index:2147483000!important;}
 body:has(.book[data-layout="cinema"][data-caption="top"]) #lp-video-watermark{top:auto!important;bottom:2.1vh!important;}
 `;
 async function install(doc=document){
