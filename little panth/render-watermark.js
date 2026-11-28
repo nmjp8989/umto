@@ -1,7 +1,7 @@
 /* A small, non-interactive Little Panth logo for rendered stories only. */
 (() => {
 'use strict';
-const url=new URL('little-panth-logo.svg?v=3',document.currentScript.src);
+const url=new URL('little-panth-logo.svg?v=4',document.currentScript.src);
 let source;
 function transparentLogo(){
  if(!source)source=fetch(url).then(async response=>{
@@ -13,6 +13,10 @@ function transparentLogo(){
   for(const child of [...svg.documentElement.children]){
    if(child.localName==='rect'&&child.getAttribute('width')==='100%'&&child.getAttribute('height')==='100%'&&/^#ffffff$/i.test(child.getAttribute('fill')||''))child.remove();
   }
+  // The supplied static logo uses percentage dimensions. Give the in-video copy
+  // explicit intrinsic dimensions from its viewBox, preserving the source art.
+  const viewBox=svg.documentElement.getAttribute('viewBox').trim().split(/\s+/).map(Number);
+  if(viewBox.length===4&&viewBox[2]>0&&viewBox[3]>0){svg.documentElement.setAttribute('width',String(viewBox[2]));svg.documentElement.setAttribute('height',String(viewBox[3]));}
   return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg.documentElement));
  }).catch(error=>{source=null;throw error;});
  return source;

@@ -33,5 +33,7 @@ for(const intro of [true,false]){
 }
 const flat=fs.readFileSync('little panth/little-panth-logo.svg','utf8');
 assert.ok(!flat.includes('@keyframes'));
-assert.match(flat,/viewBox="64 38 900 296"/);
+assert.match(flat,/viewBox="69 43 889 285"/);
+assert.match(flat,/id="wordmark" stroke="#2B1810" stroke-width="0.7"/);
+assert.match(template,/stroke="#2B1810" stroke-width="0.7"/);
 console.log('PASS supplied vector, deterministic keyframe sampling, entrance, character loops, opening-only mouth movement, preview hold and video fade');

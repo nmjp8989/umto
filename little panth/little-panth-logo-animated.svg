@@ -253,51 +253,53 @@
     </g>
   </g>
 
-  <!-- ==================== 2. FLAT SPOT-COLOR WORDMARK ==================== -->
-  <use href="#lettersOrange" fill="#FF6A00"/>
-  <use href="#lettersBlue" fill="#0066E8"/>
-  <use href="#sp1" fill="#FFB800" class="anim-sp1"/>
-  <use href="#sp2" fill="#FFB800" class="anim-sp2"/>
-  <use href="#sp3" fill="#FFB800" class="anim-sp3"/>
-  <use href="#bottomArch" fill="#FFB800" class="anim-arch"/>
+  <!-- ==================== 2. FLAT SPOT-COLOR WORDMARK (MATCHING 0.7px THIN OUTLINE) ==================== -->
+  <g stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#lettersOrange" fill="#FF6A00"/>
+    <use href="#lettersBlue" fill="#0066E8"/>
+    <use href="#sp1" fill="#FFB800" class="anim-sp1"/>
+    <use href="#sp2" fill="#FFB800" class="anim-sp2"/>
+    <use href="#sp3" fill="#FFB800" class="anim-sp3"/>
+    <use href="#bottomArch" fill="#FFB800" class="anim-arch"/>
+  </g>
 
-  <!-- ==================== 3. ANIMATED BOY CHARACTER ==================== -->
+  <!-- ==================== 3. ANIMATED BOY CHARACTER (ULTRA-THIN OUTLINES) ==================== -->
   <g id="boyCharacter">
-    <path d="M 224 206 L 234 206 L 234 250 L 224 250 Z" fill="#E65100" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M 235 206 L 246 206 L 246 250 L 236 250 Z" fill="#E65100" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 224 206 L 234 206 L 234 250 L 224 250 Z" fill="#E65100" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 235 206 L 246 206 L 246 250 L 236 250 Z" fill="#E65100" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
 
     <g id="boyLeftShoe">
-      <path d="M 223 248 L 233 248 C 235 251, 239 252, 242 254 C 244 255, 244 258, 243 260 L 222 260 C 221 255, 222 250, 223 248 Z" fill="#0066E8" stroke="#2B1810" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M 237 253 C 241 254, 243 256, 243 260 L 236 260 Z" fill="#FFFFFF" stroke="#2B1810" stroke-width="1.6" stroke-linejoin="round"/>
-      <rect x="221.5" y="259.5" width="22" height="4.8" rx="2.2" fill="#FFFFFF" stroke="#2B1810" stroke-width="1.9"/>
+      <path d="M 223 248 L 233 248 C 235 251, 239 252, 242 254 C 244 255, 244 258, 243 260 L 222 260 C 221 255, 222 250, 223 248 Z" fill="#0066E8" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M 237 253 C 241 254, 243 256, 243 260 L 236 260 Z" fill="#FFFFFF" stroke="#2B1810" stroke-width="0.6" stroke-linejoin="round"/>
+      <rect x="221.5" y="259.5" width="22" height="4.8" rx="2.2" fill="#FFFFFF" stroke="#2B1810" stroke-width="0.7"/>
     </g>
 
     <g id="boyRightShoe">
-      <path d="M 235 248 L 246 248 C 248 251, 253 252, 258 253.5 C 261 254.5, 261.5 257.5, 260.5 260 L 234.5 260 C 234 255, 234.5 250, 235 248 Z" fill="#0066E8" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M 253 253 C 258.5 254, 261 256.5, 260.5 260 L 251.5 260 C 251.5 256.5, 252 254, 253 253 Z" fill="#FFFFFF" stroke="#2B1810" stroke-width="1.7" stroke-linejoin="round"/>
-      <rect x="234" y="259.5" width="27.5" height="5" rx="2.3" fill="#FFFFFF" stroke="#2B1810" stroke-width="2"/>
-      <path d="M 243 251.5 L 247.5 251.5 M 244.5 254.5 L 249 254.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M 235 248 L 246 248 C 248 251, 253 252, 258 253.5 C 261 254.5, 261.5 257.5, 260.5 260 L 234.5 260 C 234 255, 234.5 250, 235 248 Z" fill="#0066E8" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M 253 253 C 258.5 254, 261 256.5, 260.5 260 L 251.5 260 C 251.5 256.5, 252 254, 253 253 Z" fill="#FFFFFF" stroke="#2B1810" stroke-width="0.6" stroke-linejoin="round"/>
+      <rect x="234" y="259.5" width="27.5" height="5" rx="2.3" fill="#FFFFFF" stroke="#2B1810" stroke-width="0.7"/>
+      <path d="M 243 251.5 L 247.5 251.5 M 244.5 254.5 L 249 254.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
     </g>
 
     <g class="anim-boy-upper">
       <g class="anim-boy-arm-l">
-        <circle cx="199.5" cy="180" r="5.5" fill="#FAD2B8" stroke="#2B1810" stroke-width="2.2"/>
-        <path d="M 204 172 L 228 172 L 228 188 L 204 188 C 201 188, 201 172, 204 172 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="199.5" cy="180" r="5.5" fill="#FAD2B8" stroke="#2B1810" stroke-width="0.7"/>
+        <path d="M 204 172 L 228 172 L 228 188 L 204 188 C 201 188, 201 172, 204 172 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
       </g>
 
       <g class="anim-boy-arm-r">
-        <circle cx="270.5" cy="180" r="5.5" fill="#FAD2B8" stroke="#2B1810" stroke-width="2.2"/>
-        <path d="M 242 172 L 266 172 C 269 172, 269 188, 266 188 L 242 188 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="270.5" cy="180" r="5.5" fill="#FAD2B8" stroke="#2B1810" stroke-width="0.7"/>
+        <path d="M 242 172 L 266 172 C 269 172, 269 188, 266 188 L 242 188 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
       </g>
 
-      <path d="M 224 172 L 228 171 Q 235 177 242 171 L 246 172 L 246 212 C 246 214.5, 224 214.5, 224 212 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
-      <rect x="223" y="173.2" width="24" height="13.6" fill="#FF6A00"/>
-      <rect x="229" y="165" width="11" height="9" fill="#FAD2B8" stroke="#2B1810" stroke-width="2.2"/>
+      <path d="M 224 172 L 228 171 Q 235 177 242 171 L 246 172 L 246 212 C 246 214.5, 224 214.5, 224 212 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+      <rect x="223" y="172.4" width="24" height="15.2" fill="#FF6A00"/>
+      <rect x="229" y="165" width="11" height="9" fill="#FAD2B8" stroke="#2B1810" stroke-width="0.7"/>
 
       <!-- Animated 3/4 Head and Face -->
       <g class="anim-boy-head">
-        <circle cx="216" cy="153" r="4.5" fill="#F2B89B" stroke="#2B1810" stroke-width="2.2"/>
-        <ellipse cx="235" cy="152" rx="18.5" ry="16" fill="#FAD2B8" stroke="#2B1810" stroke-width="2.3"/>
+        <circle cx="216" cy="153" r="4.5" fill="#F2B89B" stroke="#2B1810" stroke-width="0.7"/>
+        <ellipse cx="235" cy="152" rx="18.5" ry="16" fill="#FAD2B8" stroke="#2B1810" stroke-width="0.75"/>
 
         <!-- Round Open Eyes -->
         <g class="anim-boy-round-l">
@@ -310,11 +312,11 @@
         </g>
 
         <!-- Happy Curved Eyes -->
-        <path class="anim-boy-happy-l" d="M 229 150 Q 232.5 145.5 236 150" fill="none" stroke="#2B1810" stroke-width="2.2" stroke-linecap="round"/>
-        <path class="anim-boy-happy-r" d="M 242.5 150 Q 245.5 146 248.5 150" fill="none" stroke="#2B1810" stroke-width="2.2" stroke-linecap="round"/>
+        <path class="anim-boy-happy-l" d="M 229 150 Q 232.5 145.5 236 150" fill="none" stroke="#2B1810" stroke-width="1.2" stroke-linecap="round"/>
+        <path class="anim-boy-happy-r" d="M 242.5 150 Q 245.5 146 248.5 150" fill="none" stroke="#2B1810" stroke-width="1.2" stroke-linecap="round"/>
 
         <!-- Nose -->
-        <path d="M 240 152 Q 241.8 153.3 240 154.5" fill="none" stroke="#2B1810" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 240 152 Q 241.8 153.3 240 154.5" fill="none" stroke="#2B1810" stroke-width="0.9" stroke-linecap="round"/>
 
         <!-- Pulsing Cheeks -->
         <ellipse class="anim-boy-cheek-l" cx="227.5" cy="154.5" rx="2.7" ry="1.4" fill="#F28B82"/>
@@ -322,78 +324,78 @@
 
         <!-- Compact Contained Mouth -->
         <g class="anim-boy-mouth">
-          <path d="M 234 156.5 Q 239 157.5 244 156.5 C 244 161, 241.5 162.5, 239 162.5 C 236.5 162.5, 234 161, 234 156.5 Z" fill="#2B1810" stroke="#2B1810" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M 234 156.5 Q 239 157.5 244 156.5 C 244 161, 241.5 162.5, 239 162.5 C 236.5 162.5, 234 161, 234 156.5 Z" fill="#2B1810" stroke="#2B1810" stroke-width="0.5" stroke-linejoin="round"/>
           <path d="M 236 160.2 Q 239 158.8 242 160.2 C 241.2 162, 236.8 162, 236 160.2 Z" fill="#FF708D"/>
         </g>
 
         <!-- Blue Patka and Topknot -->
-        <circle cx="233" cy="121" r="7.5" fill="#0066E8" stroke="#2B1810" stroke-width="2.2"/>
-        <path d="M 215.5 147 C 215.5 127, 224 123, 235 123 C 246 123, 254.5 127, 254.5 147 C 243 142, 226 142, 215.5 147 Z" fill="#0066E8" stroke="#2B1810" stroke-width="2.3" stroke-linejoin="round"/>
-        <path d="M 217 139 Q 235 134 253 139" fill="none" stroke="#2B1810" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M 220 132 Q 235 127.5 250 132" fill="none" stroke="#2B1810" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M 218 147 Q 235 142 252 147" fill="none" stroke="#2B1810" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="233" cy="121" r="7.5" fill="#0066E8" stroke="#2B1810" stroke-width="0.7"/>
+        <path d="M 215.5 147 C 215.5 127, 224 123, 235 123 C 246 123, 254.5 127, 254.5 147 C 243 142, 226 142, 215.5 147 Z" fill="#0066E8" stroke="#2B1810" stroke-width="0.75" stroke-linejoin="round"/>
+        <path d="M 217 139 Q 235 134 253 139" fill="none" stroke="#2B1810" stroke-width="0.6" stroke-linecap="round"/>
+        <path d="M 220 132 Q 235 127.5 250 132" fill="none" stroke="#2B1810" stroke-width="0.6" stroke-linecap="round"/>
+        <path d="M 218 147 Q 235 142 252 147" fill="none" stroke="#2B1810" stroke-width="0.7" stroke-linecap="round"/>
       </g>
     </g>
   </g>
 
-  <!-- ==================== 4. ANIMATED GIRL CHARACTER ==================== -->
+  <!-- ==================== 4. ANIMATED GIRL CHARACTER (ULTRA-THIN OUTLINES) ==================== -->
   <g id="girlCharacter">
-    <path d="M 314 210 L 324 210 L 324 250 L 314 250 Z" fill="#E65100" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M 325 210 L 336 210 L 336 250 L 326 250 Z" fill="#E65100" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 314 210 L 324 210 L 324 250 L 314 250 Z" fill="#E65100" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+    <path d="M 325 210 L 336 210 L 336 250 L 326 250 Z" fill="#E65100" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
 
     <g id="girlLeftShoe">
-      <path d="M 313 248 L 323 248 C 325 251, 329 252, 332 254 C 334 255, 334 258, 333 260 L 312 260 C 311 255, 312 250, 313 248 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M 327 253 C 331 254, 333 256, 333 260 L 326 260 Z" fill="#FFFFFF" stroke="#2B1810" stroke-width="1.6" stroke-linejoin="round"/>
-      <rect x="311.5" y="259.5" width="22" height="4.8" rx="2.2" fill="#FFFFFF" stroke="#2B1810" stroke-width="1.9"/>
+      <path d="M 313 248 L 323 248 C 325 251, 329 252, 332 254 C 334 255, 334 258, 333 260 L 312 260 C 311 255, 312 250, 313 248 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M 327 253 C 331 254, 333 256, 333 260 L 326 260 Z" fill="#FFFFFF" stroke="#2B1810" stroke-width="0.6" stroke-linejoin="round"/>
+      <rect x="311.5" y="259.5" width="22" height="4.8" rx="2.2" fill="#FFFFFF" stroke="#2B1810" stroke-width="0.7"/>
     </g>
 
     <g id="girlRightShoe">
-      <path d="M 325 248 L 336 248 C 338 251, 343 252, 348 253.5 C 351 254.5, 351.5 257.5, 350.5 260 L 324.5 260 C 324 255, 324.5 250, 325 248 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M 343 253 C 348.5 254, 351 256.5, 350.5 260 L 341.5 260 C 341.5 256.5, 342 254, 343 253 Z" fill="#FFFFFF" stroke="#2B1810" stroke-width="1.7" stroke-linejoin="round"/>
-      <rect x="324" y="259.5" width="27.5" height="5" rx="2.3" fill="#FFFFFF" stroke="#2B1810" stroke-width="2"/>
-      <path d="M 333 251.5 L 337.5 251.5 M 334.5 254.5 L 339 254.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M 325 248 L 336 248 C 338 251, 343 252, 348 253.5 C 351 254.5, 351.5 257.5, 350.5 260 L 324.5 260 C 324 255, 324.5 250, 325 248 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+      <path d="M 343 253 C 348.5 254, 351 256.5, 350.5 260 L 341.5 260 C 341.5 256.5, 342 254, 343 253 Z" fill="#FFFFFF" stroke="#2B1810" stroke-width="0.6" stroke-linejoin="round"/>
+      <rect x="324" y="259.5" width="27.5" height="5" rx="2.3" fill="#FFFFFF" stroke="#2B1810" stroke-width="0.7"/>
+      <path d="M 333 251.5 L 337.5 251.5 M 334.5 254.5 L 339 254.5" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round"/>
     </g>
 
     <g class="anim-girl-upper">
       <g class="anim-girl-arm-l">
-        <circle cx="289.5" cy="180" r="5.5" fill="#FAD2B8" stroke="#2B1810" stroke-width="2.2"/>
-        <path d="M 294 172 L 318 172 L 318 188 L 294 188 C 291 188, 291 172, 294 172 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="289.5" cy="180" r="5.5" fill="#FAD2B8" stroke="#2B1810" stroke-width="0.7"/>
+        <path d="M 294 172 L 318 172 L 318 188 L 294 188 C 291 188, 291 172, 294 172 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
       </g>
 
       <g class="anim-girl-arm-r">
-        <circle cx="360.5" cy="180" r="5.5" fill="#FAD2B8" stroke="#2B1810" stroke-width="2.2"/>
-        <path d="M 332 172 L 356 172 C 359 172, 359 188, 356 188 L 332 188 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
+        <circle cx="360.5" cy="180" r="5.5" fill="#FAD2B8" stroke="#2B1810" stroke-width="0.7"/>
+        <path d="M 332 172 L 356 172 C 359 172, 359 188, 356 188 L 332 188 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
       </g>
 
-      <path d="M 314 172 L 318 171 Q 325 177 332 171 L 336 172 L 338 216 C 338 218.5, 312 218.5, 312 216 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="2.2" stroke-linejoin="round"/>
-      <rect x="313" y="173.2" width="24" height="13.6" fill="#FF6A00"/>
-      <path d="M 313 204 Q 325 206.5 337 204 L 337.5 209 Q 325 211.5 312.5 209 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="1.6"/>
-      <rect x="319" y="165" width="11" height="9" fill="#FAD2B8" stroke="#2B1810" stroke-width="2.2"/>
+      <path d="M 314 172 L 318 171 Q 325 177 332 171 L 336 172 L 338 216 C 338 218.5, 312 218.5, 312 216 Z" fill="#FF6A00" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+      <rect x="313" y="172.4" width="24" height="15.2" fill="#FF6A00"/>
+      <path d="M 313 204 Q 325 206.5 337 204 L 337.5 209 Q 325 211.5 312.5 209 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="0.6"/>
+      <rect x="319" y="165" width="11" height="9" fill="#FAD2B8" stroke="#2B1810" stroke-width="0.7"/>
 
       <!-- Animated 3/4 Head and Face -->
       <g class="anim-girl-head">
-        <path class="anim-ribbon" d="M 307 143 C 298 142, 293 146, 295 151 C 299 154, 305 152, 309 148 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="2.1" stroke-linejoin="round"/>
-        <circle cx="306" cy="153" r="4.5" fill="#F2B89B" stroke="#2B1810" stroke-width="2.2"/>
-        <ellipse cx="325" cy="152" rx="18.5" ry="16" fill="#FAD2B8" stroke="#2B1810" stroke-width="2.3"/>
+        <path class="anim-ribbon" d="M 307 143 C 298 142, 293 146, 295 151 C 299 154, 305 152, 309 148 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+        <circle cx="306" cy="153" r="4.5" fill="#F2B89B" stroke="#2B1810" stroke-width="0.7"/>
+        <ellipse cx="325" cy="152" rx="18.5" ry="16" fill="#FAD2B8" stroke="#2B1810" stroke-width="0.75"/>
 
         <!-- Round Open Eyes with Cute Lashes -->
         <g class="anim-girl-round-l">
-          <path d="M 318.8 146.2 L 320.6 147.4" stroke="#2B1810" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M 318.8 146.2 L 320.6 147.4" stroke="#2B1810" stroke-width="1.1" stroke-linecap="round"/>
           <ellipse cx="322.5" cy="148.5" rx="2.6" ry="3.2" fill="#2B1810"/>
           <circle cx="321.7" cy="147.3" r="0.95" fill="#FFFFFF"/>
         </g>
         <g class="anim-girl-round-r">
-          <path d="M 337.2 147.4 L 339 146.2" stroke="#2B1810" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M 337.2 147.4 L 339 146.2" stroke="#2B1810" stroke-width="1.1" stroke-linecap="round"/>
           <ellipse cx="335.5" cy="148.5" rx="2.2" ry="2.9" fill="#2B1810"/>
           <circle cx="334.8" cy="147.4" r="0.85" fill="#FFFFFF"/>
         </g>
 
         <!-- Happy Curved Eyes -->
-        <path class="anim-girl-happy-l" d="M 317.5 148 L 319.3 150 Q 322.8 145.5 326.2 150" fill="none" stroke="#2B1810" stroke-width="2.1" stroke-linecap="round"/>
-        <path class="anim-girl-happy-r" d="M 332.5 150 Q 335.5 146 338.5 150 L 340.3 148" fill="none" stroke="#2B1810" stroke-width="2.1" stroke-linecap="round"/>
+        <path class="anim-girl-happy-l" d="M 317.5 148 L 319.3 150 Q 322.8 145.5 326.2 150" fill="none" stroke="#2B1810" stroke-width="1.2" stroke-linecap="round"/>
+        <path class="anim-girl-happy-r" d="M 332.5 150 Q 335.5 146 338.5 150 L 340.3 148" fill="none" stroke="#2B1810" stroke-width="1.2" stroke-linecap="round"/>
 
         <!-- Nose -->
-        <path d="M 330 152 Q 331.8 153.3 330 154.5" fill="none" stroke="#2B1810" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M 330 152 Q 331.8 153.3 330 154.5" fill="none" stroke="#2B1810" stroke-width="0.9" stroke-linecap="round"/>
 
         <!-- Pulsing Cheeks -->
         <ellipse class="anim-girl-cheek-l" cx="317.5" cy="154.5" rx="2.7" ry="1.4" fill="#F28B82"/>
@@ -401,15 +403,15 @@
 
         <!-- Compact Contained Mouth -->
         <g class="anim-girl-mouth">
-          <path d="M 324 156.5 Q 329 157.5 334 156.5 C 334 161, 331.5 162.5, 329 162.5 C 326.5 162.5, 324 161, 324 156.5 Z" fill="#2B1810" stroke="#2B1810" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M 324 156.5 Q 329 157.5 334 156.5 C 334 161, 331.5 162.5, 329 162.5 C 326.5 162.5, 324 161, 324 156.5 Z" fill="#2B1810" stroke="#2B1810" stroke-width="0.5" stroke-linejoin="round"/>
           <path d="M 326 160.2 Q 329 158.8 332 160.2 C 331.2 162, 326.8 162, 326 160.2 Z" fill="#FF708D"/>
         </g>
 
         <!-- Pink Patka -->
-        <path d="M 305.5 147 C 305.5 126, 314 122, 325 122 C 336 122, 344.5 126, 344.5 147 C 333 142, 316 142, 305.5 147 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="2.3" stroke-linejoin="round"/>
-        <path d="M 307 139 Q 325 134 343 139" fill="none" stroke="#2B1810" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M 310 131.5 Q 325 127 340 131.5" fill="none" stroke="#2B1810" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M 308 147 Q 325 142 342 147" fill="none" stroke="#2B1810" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 305.5 147 C 305.5 126, 314 122, 325 122 C 336 122, 344.5 126, 344.5 147 C 333 142, 316 142, 305.5 147 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="0.75" stroke-linejoin="round"/>
+        <path d="M 307 139 Q 325 134 343 139" fill="none" stroke="#2B1810" stroke-width="0.6" stroke-linecap="round"/>
+        <path d="M 310 131.5 Q 325 127 340 131.5" fill="none" stroke="#2B1810" stroke-width="0.6" stroke-linecap="round"/>
+        <path d="M 308 147 Q 325 142 342 147" fill="none" stroke="#2B1810" stroke-width="0.7" stroke-linecap="round"/>
       </g>
     </g>
   </g>

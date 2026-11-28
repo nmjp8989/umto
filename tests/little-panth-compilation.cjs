@@ -146,7 +146,7 @@ const { chromium } = require('playwright-core');
     // Regression: the preview must keep the same SVG element and bounds
     // through repeated intro/transition playback (no 84% static-image reset).
     const brandPage=await context.newPage();
-    await brandPage.goto(base+'brand-preview.html?v=3');
+    await brandPage.goto(base+'brand-preview.html?v=10');
     await brandPage.waitForFunction(()=>!document.getElementById('intro').disabled&&!!document.querySelector('#stage>svg'));
     for(const viewport of [{width:1440,height:900},{width:393,height:852}]){
       await brandPage.setViewportSize(viewport);
@@ -168,7 +168,7 @@ const { chromium } = require('playwright-core');
     await waterPage.setViewportSize({width:1920,height:1080});
     await waterPage.goto(base+'brand-preview.html');
     await waterPage.evaluate(()=>{document.body.innerHTML='<main class="book" data-layout="cinema" data-caption="bottom"></main>';});
-    await waterPage.addScriptTag({url:base+'render-watermark.js?v=2'});
+    await waterPage.addScriptTag({url:base+'render-watermark.js?v=3'});
     const watermark=await waterPage.evaluate(async()=>{
       const a=await LPWatermark.install(document),b=await LPWatermark.install(document),r=a.getBoundingClientRect();
       const source=new DOMParser().parseFromString(decodeURIComponent(a.src.split(',').slice(1).join(',')),'image/svg+xml');

@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const logoURL=new URL('little-panth-logo-animated.svg?v=1',document.currentScript.src).href;
+const logoURL=new URL('little-panth-logo-animated.svg?v=2',document.currentScript.src).href;
 const motion=window.LPLogoMotion;
 let template=null,loading=null;
 function loadLogo(){if(template)return Promise.resolve(template);if(!loading)loading=fetch(logoURL).then(r=>{if(!r.ok)throw Error('Could not load the Little Panth SVG.');return r.text();}).then(svg=>template=motion.build(svg)).catch(e=>{loading=null;throw e;});return loading;}
