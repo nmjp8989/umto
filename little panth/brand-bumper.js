@@ -4,7 +4,7 @@ const logoURL=new URL('little-panth-logo-animated.svg?v=1',document.currentScrip
 const motion=window.LPLogoMotion;
 let template=null,loading=null;
 function loadLogo(){if(template)return Promise.resolve(template);if(!loading)loading=fetch(logoURL).then(r=>{if(!r.ok)throw Error('Could not load the Little Panth SVG.');return r.text();}).then(svg=>template=motion.build(svg)).catch(e=>{loading=null;throw e;});return loading;}
-const voiceURL=new URL('brand-voice.mp3?v=4',document.currentScript.src).href;
+const voiceURL=new URL('brand-voice-th-v6.mp3',document.currentScript.src).href;
 let context=null,source=null,voiceSource=null,voiceBuffer=null,layer=null;
 let voiceBytes=null;
 async function loadVoice(){
