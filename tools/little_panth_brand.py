@@ -18,10 +18,10 @@ def soundtrack(path, frames, intro, voice_path, voice_at):
     rng = random.Random(2157)
     notes = [(0.19, 659.25), (0.34, 880.0), (0.50, 1046.50)] if intro else [(0.17, 783.99), (0.32, 1046.50)]
     voice = array('h')
-    if voice_path.is_file():
+    if intro and voice_path.is_file():
         voice.frombytes(subprocess.check_output(['ffmpeg','-hide_banner','-loglevel','error','-i',str(voice_path),'-f','s16le','-ac','1','-ar',str(RATE),'-']))
         if len(voice) > round(1.9 * RATE):
-            raise ValueError('Brand voice is too long for the transition')
+            raise ValueError('Brand voice is too long for the opening')
     voice_start = round(voice_at * RATE)
     buf = bytearray()
     smooth = 0.0
