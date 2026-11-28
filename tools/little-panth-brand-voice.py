@@ -15,15 +15,14 @@ import urllib.error
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'little panth'/'brand-voice.mp3'
 KEYS=('GEMINI_API_KEY2','GEMINI_API_KEY3','GEMINI_API_KEY')
-MODELS=('gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts')
+MODELS=('gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts')
 TEXT='ਲਿਟਲ ਪੰਥ!'
-STYLE=('Speak in natural Indian Punjabi (pa-IN), reading the Gurmukhi text exactly as written. '
-       'Use a cheerful, playful young-sounding synthetic character voice for a Punjabi '
-       'children’s animation brand. Say ਪੰਥ naturally with Punjabi pronunciation, '
-       'including the nasal vowel and aspirated dental ਥ. '
-       'Speak only "ਲਿਟਲ ਪੰਥ!" once, in about 1.2 to 1.5 seconds. '
-       'No singing, extra words, laughter, music or sound effects.')
-CACHE_TAG='little-panth-pa-Guru-v2'
+STYLE=('ਮਾਂ-ਬੋਲੀ ਪੰਜਾਬੀ ਬੋਲਣ ਵਾਲੇ ਬੱਚੇ ਵਰਗੀ ਖੁਸ਼ਮਿਜ਼ਾਜ, ਪਿਆਰੀ ਤੇ ਕੁਦਰਤੀ ਆਵਾਜ਼ ਵਿੱਚ ਬੋਲੋ। '
+       'ਗੁਰਮੁਖੀ ਵਿੱਚ ਦਿੱਤੇ ਦੋਵੇਂ ਸ਼ਬਦ ਬਿਲਕੁਲ ਪੰਜਾਬੀ ਲਹਿਜ਼ੇ ਵਿੱਚ ਪੜ੍ਹੋ। '
+       'ਪੰਥ ਦਾ ਉਚਾਰਨ ਠੀਕ ਪੰਜਾਬੀ ਵਾਲਾ ਹੋਵੇ, ਅੰਗਰੇਜ਼ੀ ਲਹਿਜ਼ਾ ਬਿਲਕੁਲ ਨਾ ਹੋਵੇ। '
+       'ਸਿਰਫ਼ ਇੱਕ ਵਾਰੀ ਲਿਟਲ ਪੰਥ ਬੋਲੋ। ਕੋਈ ਹੋਰ ਸ਼ਬਦ, ਗਾਣਾ, ਹਾਸਾ ਜਾਂ ਸੰਗੀਤ ਨਾ ਹੋਵੇ। '
+       'ਆਵਾਜ਼ ਸਾਫ਼ ਹੋਵੇ, ਕੁਦਰਤੀ ਰਫ਼ਤਾਰ ਨਾਲ, ਲਗਭਗ ਡੇਢ ਸਕਿੰਟ ਵਿੱਚ।')
+CACHE_TAG='little-panth-pa-Guru-v3'
 def run():
     if OUT.exists() and OUT.stat().st_size>2048:
         metadata=subprocess.run(['ffprobe','-v','error','-show_entries',
@@ -40,7 +39,7 @@ def run():
                  'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'voice':'Leda'}}}}
         for key in keys:
             req=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
-                data=json.dumps(payload).encode(),headers={'Content-Type':'application/json','x-goog-api-key':key},method='POST')
+                data=json.dumps(payload,ensure_ascii=False).encode('utf-8'),headers={'Content-Type':'application/json','x-goog-api-key':key},method='POST')
             try:
                 with urllib.request.urlopen(req,timeout=120) as r:result=json.load(r)
                 part=next(p['inlineData'] for p in result['candidates'][0]['content']['parts'] if p.get('inlineData',{}).get('data'))
