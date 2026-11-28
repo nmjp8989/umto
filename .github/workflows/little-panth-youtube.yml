@@ -46,6 +46,10 @@ jobs:
           run-id: ${{ env.SOURCE_RUN_ID }}
           name: ${{ steps.plan.outputs.name }}
           path: youtube-release
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.ready == 'true'
+        with:
+          python-version: '3.12'
       - name: Install YouTube API client
         if: steps.plan.outputs.ready == 'true'
         run: python3 -m pip install 'google-api-python-client>=2,<3' 'google-auth>=2,<3' 'Pillow>=10,<13'

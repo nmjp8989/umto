@@ -2,6 +2,7 @@
 """Upload a completed Little Panth MP4 privately, never re-render or publish it."""
 import datetime as dt
 import json
+import logging
 import os
 import pathlib
 import re
@@ -20,12 +21,14 @@ def output(k,v):
     with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as f:
         print(k+"="+str(v),file=f)
 
-def entry():
+def entry(required=True):
     run=os.environ.get("SOURCE_RUN_ID","")
     if not RUN.fullmatch(run):
         raise ValueError("Invalid source render run ID")
     db=json.loads(DB.read_text(encoding="utf-8"))
     records=[e for e in db["exports"] if e.get("kind")=="github" and str(e.get("runId"))==run]
+    if not records and not required:
+        return db,None
     if len(records)!=1:
         raise ValueError("No unique completed MP4 in the production tracker")
     e=records[0]
@@ -39,10 +42,13 @@ def github_json(path):
     return json.loads(subprocess.check_output(["gh","api",path],stderr=subprocess.DEVNULL))
 
 def plan():
-    db,e=entry()
-    state=e.get("youtubeUpload",{}).get("status")
     manual=os.environ.get("SOURCE_EVENT")=="workflow_dispatch"
     output("ready","false")
+    db,e=entry(required=manual)
+    if e is None:
+        print("No completed video record for this run; nothing to upload.")
+        return
+    state=e.get("youtubeUpload",{}).get("status")
     if state=="private":
         print("This MP4 was already uploaded; no duplicate will be created.")
         return
@@ -105,6 +111,9 @@ def upload():
     from googleapiclient.http import MediaFileUpload
     from googleapiclient.errors import HttpError
     from PIL import Image
+    # Some client retry logs include the private resumable-upload session URI.
+    logging.getLogger('googleapiclient').setLevel(logging.CRITICAL)
+    logging.getLogger('google.auth').setLevel(logging.CRITICAL)
     db,e=entry()
     if e.get("youtubeUpload",{}).get("status")!="uploading":
         raise ValueError("Upload not reserved in production tracker")
@@ -134,15 +143,13 @@ def upload():
                 if pct//10!=last:
                     print("YouTube upload progress:",pct,"%",flush=True)
                     last=pct//10
-        video_id=result.get("id","")
-        if not re.fullmatch(r"[A-Za-z0-9_-]{11}",video_id) or result.get("status",{}).get("privacyStatus")!="private":
-            raise ValueError("Upload response did not confirm Private; check YouTube Studio before retrying")
     except HttpError as exc:
         raise ValueError("YouTube API returned HTTP "+str(exc.resp.status)+". Check authorization, channel eligibility and Studio before retrying.") from None
-    except ValueError:
-        raise
     except Exception as exc:
         raise ValueError("YouTube authorization or upload was not confirmed ("+type(exc).__name__+"). Check YouTube Studio before retrying.") from None
+    video_id=result.get("id","")
+    if not re.fullmatch(r"[A-Za-z0-9_-]{11}",video_id) or result.get("status",{}).get("privacyStatus")!="private":
+        raise ValueError("Upload response did not confirm Private; check YouTube Studio before retrying")
     # Do not expose the private video ID, OAuth token, or upload session URL in logs.
     output("uploaded","true")
     print("YouTube confirmed a private video upload.")

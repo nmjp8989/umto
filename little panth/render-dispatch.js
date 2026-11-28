@@ -17,7 +17,7 @@ function youtubeState(e){
  const state=e?.youtubeUpload?.status||(e?.youtubeRequested?'pending':'');
  $('youtube-result').hidden=false;
  const messages={private:'YouTube: uploaded as Private. Review in YouTube Studio.',pending:'YouTube: waiting for the private upload workflow.',uploading:'YouTube: uploading the existing MP4…',needs_review:'YouTube: upload not confirmed. Check YouTube Studio before retrying the existing MP4.'};
- $('youtube-status').textContent=(messages[state]||'YouTube: automatic upload was not requested. You can upload this existing MP4 from GitHub Actions.')+(state==='needs_review'||!state?' Render run ID: '+runId:'');
+ $('youtube-status').textContent=(messages[state]||'YouTube: automatic upload was not requested. You can upload this existing MP4 from GitHub Actions.')+' Render run ID: '+runId;
  return state;
 }
 function followYouTube(e){
