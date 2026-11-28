@@ -37,6 +37,48 @@
         "thumbnail": false,
         "updatedAt": "2026-11-28T23:12:38.926Z"
       }
+    },
+    {
+      "artifactId": "15285804480",
+      "createdAt": "2026-11-28T23:42:03.808Z",
+      "episodes": [
+        "005",
+        "006",
+        "007",
+        "008",
+        "009",
+        "010",
+        "011",
+        "013",
+        "014",
+        "015",
+        "016",
+        "017",
+        "018",
+        "019",
+        "021",
+        "026",
+        "031",
+        "032",
+        "033",
+        "034"
+      ],
+      "filename": "VOL1AESOPS.mp4",
+      "format": "mp4",
+      "id": "github-46201899309",
+      "kind": "github",
+      "name": "VOL1AESOPS",
+      "runId": "46201899309",
+      "seconds": 1890,
+      "sourceCommit": "d8b5deee1f8dc2455c3285c31b7675e5af9862ef",
+      "watermark": true,
+      "youtubeDescription": "Enjoy 20 animated Punjabi stories from Little Panth. Listen to the narration and follow the Gurmukhi text.\n\nStories in this collection:\nThe Thirsty Crow (ਪਿਆਸਾ ਕਾਂ)\nThe Lion and the Mouse (ਸ਼ੇਰ ਤੇ ਚੂਹਾ)\nThe Tortoise and the Hare (ਕੱਛੂਆ ਤੇ ਖ਼ਰਗੋਸ਼)\nThe North Wind and the Sun (ਹਵਾ ਤੇ ਸੂਰਜ)\nThe Fox and the Grapes (ਲੂੰਬੜੀ ਤੇ ਅੰਗੂਰ)\nThe Ant and the Dove (ਕੀੜੀ ਤੇ ਘੁੱਗੀ)\nThe Bundle of Sticks (ਲੱਕੜੀਆਂ ਦਾ ਗੱਠਾ)\nThe Boy Who Cried Wolf (ਬਘਿਆੜ ਆਇਆ!)\nThe Milkmaid and Her Pail (ਦੁੱਧ ਦੀ ਬਾਲਟੀ)\nThe Two Goats and the Bridge (ਪੁਲ ਉੱਤੇ ਦੋ ਬੱਕਰੀਆਂ)\nThe Fox and the Stork (ਲੂੰਬੜੀ ਅਤੇ ਸਾਰਸ)\nThe Dog and His Reflection (ਸ਼ੇਰੂ ਤੇ ਉਸ ਦਾ ਅਕਸ)\nThe Town Mouse and the Country Mouse (ਪਿੰਡ ਦਾ ਚੂਹਾ ਤੇ ਸ਼ਹਿਰ ਦਾ ਚੂਹਾ)\nThe Crow and the Fox (ਕਾਂ ਤੇ ਲੂੰਬੜੀ)\nThe Honest Woodcutter (ਇਮਾਨਦਾਰ ਲੱਕੜਹਾਰਾ)\nThe Tortoise and the Two Geese (ਕੱਛੂਆ ਤੇ ਦੋ ਹੰਸ)\nThe Fox and the Goat (ਲੂੰਬੜੀ ਤੇ ਬੱਕਰੀ)\nThe Fox and the Cat (ਲੂੰਬੜੀ ਤੇ ਬਿੱਲੀ)\nThe Ant and the Grasshopper (ਕੀੜੀ ਤੇ ਟਿੱਡਾ)\nThe Oak and the Reeds (ਬਲੂਤ ਤੇ ਕਾਨੇ)\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਅਤੇ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਬੱਚਿਆਂ ਲਈ ਮਨੋਰੰਜਕ ਅਤੇ ਸਿੱਖਿਆਦਾਇਕ ਕਹਾਣੀਆਂ।\n\nPerfect for families practising Punjabi listening and Gurmukhi reading.\n\n#PunjabiStories #ReadAlongPunjabi #LittlePanth",
+      "youtubeRequested": true,
+      "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, The Thirsty Crow, ਪਿਆਸਾ ਕਾਂ, The Lion and the Mouse, ਸ਼ੇਰ ਤੇ ਚੂਹਾ, The Tortoise and the Hare, ਕੱਛੂਆ ਤੇ ਖ਼ਰਗੋਸ਼, The North Wind and the Sun, ਹਵਾ ਤੇ ਸੂਰਜ, The Fox and the Grapes, ਲੂੰਬੜੀ ਤੇ ਅੰਗੂਰ, The Ant and the Dove, ਕੀੜੀ ਤੇ ਘੁੱਗੀ, The Bundle of Sticks, ਲੱਕੜੀਆਂ ਦਾ ਗੱਠਾ",
+      "youtubeTitle": "AESOPS Vol 1 | 20 Read Along Punjabi Stories | Animated Stories for Kids | Little Panth",
+      "youtubeUpload": {
+        "status": "pending"
+      }
     }
   ],
   "reviews": {
@@ -147,5 +189,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T23:12:38.926Z"
+  "updatedAt": "2026-11-28T23:42:03.808Z"
 }
