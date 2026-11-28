@@ -172,8 +172,10 @@ def upload():
             if target.stat().st_size<=2*1024*1024:
                 youtube.thumbnails().set(videoId=video_id,media_body=MediaFileUpload(str(target),mimetype="image/jpeg")).execute(num_retries=2)
                 thumb=True
+    except HttpError as exc:
+        print("Video uploaded; YouTube rejected the custom thumbnail (HTTP "+str(exc.resp.status)+"). Check channel custom-thumbnail eligibility in YouTube Studio.")
     except Exception:
-        print("Video is private; custom thumbnail was not accepted. Set it manually in YouTube Studio.")
+        print("Video uploaded; custom thumbnail was not accepted. Set it manually in YouTube Studio.")
     output("thumbnail","true" if thumb else "false")
 
 def main():

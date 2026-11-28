@@ -19,7 +19,7 @@ async function generate(ids){
   title=s.en+(s.pa?' | '+s.pa:'')+suffix;
   if(length(title)>100)title=s.en+suffix;
   if(length(title)>100)title=[...s.en].slice(0,100-length(suffix)).join('').trim()+suffix;
-  description='Enjoy '+label(s)+", a"+(aesop?" classic Aesop's fable":"n animated story")+' in Punjabi from Little Panth. Listen to the narration and read along with the Gurmukhi text.';
+  description='Enjoy '+label(s)+', '+(aesop?'a classic fable by Aesop':'an animated story')+' in Punjabi from Little Panth. Listen to the narration and read along with the Gurmukhi text.';
  }else{
   title=n+' Read Along Punjabi Stories | '+(aesop?"Aesop's Fables":'Animated Stories for Kids')+' | Little Panth';
   description='Enjoy '+n+' animated Punjabi stories from Little Panth. Listen to the narration and follow the Gurmukhi text.\n\nStories in this collection:\n'+stories.map(label).join('\n');

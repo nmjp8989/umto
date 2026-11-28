@@ -1,4 +1,5 @@
-import importlib.util, pathlib, unittest
+import importlib.util, pathlib, sys, unittest
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/"tools"))
 spec=importlib.util.spec_from_file_location("production",pathlib.Path(__file__).resolve().parents[1]/"tools/little-panth-production.py")
 p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
 class Tracker(unittest.TestCase):
@@ -23,6 +24,18 @@ class Tracker(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Invalid YouTube"):p.youtube_options(self.req)
         self.req.update(youtubeRequested=True,mode="save")
         with self.assertRaisesRegex(ValueError,"requires a video"):p.youtube_options(self.req)
+    def test_watermark_and_metadata_only(self):
+        self.req["watermark"]=False
+        self.assertEqual(p.youtube_options(self.req),(False,""))
+        self.req["watermark"]="false"
+        with self.assertRaisesRegex(ValueError,"watermark"):p.youtube_options(self.req)
+        self.req["watermark"]=True
+        self.db["exports"]=[{"kind":"github","runId":"12345","name":"vol1aesops","episodes":["005","034"],"youtubeUpload":{"status":"private"}}]
+        self.req.update(youtubeAction="update",metadataRunId="12345",youtubeTitle="Read Along Punjabi Stories",youtubeDescription="A Punjabi story collection",youtubeTags="Little Panth, Punjabi stories")
+        self.assertEqual(p.metadata_entry(self.req,self.db)[0]["runId"],"12345")
+        with self.assertRaisesRegex(ValueError,"separate metadata plan"):p.validate(self.req,self.db,self.known)
+        self.req["episodes"]=["005"]
+        with self.assertRaisesRegex(ValueError,"does not match"):p.metadata_entry(self.req,self.db)
     def test_save_only(self):
         self.req.update(mode="save",name="",episodes=[])
         self.assertEqual(p.validate(self.req,self.db,self.known),("save","",[]))

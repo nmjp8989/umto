@@ -44,7 +44,7 @@ def defaults(ids):
         if len(title)>100:title=s["en"]+" | Read Along Punjabi Stories | Little Panth"
         if len(title)>100:title=s["en"][:55].rstrip()+" | Read Along Punjabi Stories | Little Panth"
         names=s["en"]+(" ("+s["pa"]+")" if s["pa"] else "")
-        description="Enjoy "+names+", a"+(" classic Aesop's fable" if aesop else "n animated story")+" in Punjabi from Little Panth. Listen to the narration and read along with the Gurmukhi text."
+        description="Enjoy "+names+", "+("a classic fable by Aesop" if aesop else "an animated story")+" in Punjabi from Little Panth. Listen to the narration and read along with the Gurmukhi text."
     else:
         title=f"{n} Read Along Punjabi Stories | "+("Aesop's Fables" if aesop else "Animated Stories for Kids")+" | Little Panth"
         names="\n".join(s["en"]+(" ("+s["pa"]+")" if s["pa"] else "") for s in stories)
@@ -86,7 +86,7 @@ def with_chapters(description,chapters):
         if not line:continue
         if len((result+"\n"+line).encode("utf-8"))>5000:break
         result+="\n"+line
-    return result if result!=""+description+"\n\nChapters:" else description
+    return result if result!=description+"\n\nChapters:" else description
 
 def existing_chapters(description):
     # Preserve only timestamp entries, never unrelated text following a chapter list.

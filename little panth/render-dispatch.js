@@ -24,6 +24,7 @@ function youtubeState(e){
 function openEditor(e){
  if(editorOpen)return;
  editorOpen=true;
+ $('youtube-upload-note').hidden=true;
  $('youtube-options').hidden=false;
  $('youtube-upload-label').hidden=true;
  $('youtube-edit-controls').hidden=false;
