@@ -164,7 +164,8 @@ const { chromium } = require('playwright-core');
     await brandPage.close();
     // Verify the real supplied vector watermark, including caption-safe
     // corner placement, without running an entire story to test its overlay.
-    const waterPage=await context.newPage({viewport:{width:1920,height:1080}});
+    const waterPage=await context.newPage();
+    await waterPage.setViewportSize({width:1920,height:1080});
     await waterPage.goto(base+'brand-preview.html');
     await waterPage.evaluate(()=>{document.body.innerHTML='<main class="book" data-layout="cinema" data-caption="bottom"></main>';});
     await waterPage.addScriptTag({url:base+'render-watermark.js?v=1'});
