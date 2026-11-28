@@ -33,8 +33,9 @@
       "youtubeRequested": true,
       "youtubeTitle": "",
       "youtubeUpload": {
-        "status": "uploading",
-        "updatedAt": "2026-11-28T23:12:30.432Z"
+        "status": "private",
+        "thumbnail": false,
+        "updatedAt": "2026-11-28T23:12:38.926Z"
       }
     }
   ],
@@ -146,5 +147,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T23:12:30.432Z"
+  "updatedAt": "2026-11-28T23:12:38.926Z"
 }
