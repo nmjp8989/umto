@@ -16,15 +16,22 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'little panth'/'brand-voice.mp3'
 KEYS=('GEMINI_API_KEY2','GEMINI_API_KEY3','GEMINI_API_KEY')
 MODELS=('gemini-3.8-flash-lite-tts','gemini-3.8-flash-tts')
-TEXT='Little Panth!'
-STYLE=('A cheerful, playful young-sounding synthetic character voice for an original '
-       'children’s animation brand. Smile as you say the two words naturally, with a little '
-       'lift on Panth, pronounced with an Indian Punjabi short a and a lightly aspirated '
-       'final t. Speak only "Little Panth!" once, in about 1.2 to 1.5 seconds. '
+TEXT='ਲਿਟਲ ਪੰਥ!'
+STYLE=('Speak in natural Indian Punjabi (pa-IN), reading the Gurmukhi text exactly as written. '
+       'Use a cheerful, playful young-sounding synthetic character voice for a Punjabi '
+       'children’s animation brand. Say ਪੰਥ naturally with Punjabi pronunciation, '
+       'including the nasal vowel and aspirated dental ਥ. '
+       'Speak only "ਲਿਟਲ ਪੰਥ!" once, in about 1.2 to 1.5 seconds. '
        'No singing, extra words, laughter, music or sound effects.')
+CACHE_TAG='little-panth-pa-Guru-v2'
 def run():
     if OUT.exists() and OUT.stat().st_size>2048:
-        print('Cached brand recording already exists.');return
+        metadata=subprocess.run(['ffprobe','-v','error','-show_entries',
+            'format_tags=comment','-of','default=noprint_wrappers=1:nokey=1',str(OUT)],
+            capture_output=True,text=True)
+        if metadata.returncode==0 and metadata.stdout.strip()==CACHE_TAG:
+            print('Cached Punjabi brand recording already exists.');return
+        print('Replacing previous brand recording with Punjabi Gurmukhi TTS.',flush=True)
     keys=[os.environ[k].strip() for k in KEYS if os.environ.get(k,'').strip()]
     if not keys:raise SystemExit('No existing Gemini API credentials configured.')
     data=None
@@ -59,7 +66,7 @@ def run():
         filters=[]
         while speed>2:filters.append('atempo=2');speed/=2
         filters.extend([f'atempo={speed:.4f}','loudnorm=I=-18:TP=-2:LRA=7','afade=t=in:d=0.02'])
-        subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(trim),'-af',','.join(filters),'-ar','48000','-ac','1','-c:a','libmp3lame','-b:a','128k',str(out)],check=True)
+        subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(trim),'-af',','.join(filters),'-ar','48000','-ac','1','-c:a','libmp3lame','-b:a','128k','-metadata',f'comment={CACHE_TAG}',str(out)],check=True)
         actual=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(out)]))
         if not .4<actual<=1.9 or out.stat().st_size<2048:raise ValueError('Invalid finished brand voice')
         OUT.write_bytes(out.read_bytes())
