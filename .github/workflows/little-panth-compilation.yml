@@ -16,6 +16,7 @@ on:
       - 'tools/little-panth-brand-frames.cjs'
       - 'tests/little-panth-brand.cjs'
       - 'little panth/little-panth-logo.svg'
+      - 'little panth/little-panth-logo-animated.svg'
       - 'little panth/brand-motion.js'
       - 'little panth/brand-bumper.js'
       - 'little panth/render-watermark.js'

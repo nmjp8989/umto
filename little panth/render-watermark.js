@@ -1,7 +1,7 @@
 /* A small, non-interactive Little Panth logo for rendered stories only. */
 (() => {
 'use strict';
-const url=new URL('little-panth-logo.svg?v=2',document.currentScript.src);
+const url=new URL('little-panth-logo.svg?v=3',document.currentScript.src);
 let source;
 function transparentLogo(){
  if(!source)source=fetch(url).then(async response=>{

@@ -21,7 +21,7 @@ def stamp(ms):
     return f"{t//3600:02}:{t//60%60:02}:{t%60:02}" if t>=3600 else f"{t//60:02}:{t%60:02}"
 concat=[]; chapters=[]; meta=[";FFMETADATA1","title=Little Panth compilation"]; cursor=0
 # Generate only two reusable clips, then insert one before every selected story.
-intro, transition = make_bumpers(root/"brand", pathlib.Path(__file__).resolve().parents[1]/"little panth"/"little-panth-logo.svg")
+intro, transition = make_bumpers(root/"brand", pathlib.Path(__file__).resolve().parents[1]/"little panth"/"little-panth-logo-animated.svg")
 def add_clip(file):
     concat.append("file '"+str(file.resolve()).replace("'","'\\''")+"'")
     return round(float(ffprobe(file)["format"]["duration"])*1000)
