@@ -32,10 +32,21 @@ def save_db(db):
     DB.write_text(json.dumps(db,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
 def duplicate(db,name,exclude=None):
     return any(x["name"].casefold()==name.casefold() and x["id"]!=exclude for x in db["exports"])
+def youtube_options(req):
+    requested=req.get("youtubeRequested",False)
+    title=req.get("youtubeTitle","")
+    if type(requested) is not bool or not isinstance(title,str) or len(title)>100 or any(ord(c)<32 or c in "<>" for c in title):
+        fail("Invalid YouTube upload settings")
+    if requested and req.get("mode")!="export":
+        fail("YouTube upload requires a video export")
+    if title and not requested:
+        fail("YouTube title requires the upload option")
+    return requested,title.strip()
 def validate(req,db,known):
     if not isinstance(req,dict) or req.get("version")!=1 or req.get("mode") not in ("save","export"):
         fail("Expected a production request copied from the Little Panth tracker")
     mode=req["mode"]
+    youtube_options(req)
     name=valid_name(req.get("name")) if mode=="export" else ""
     ids=valid_ids(req.get("episodes",[]),known,empty=mode=="save")
     if mode=="save" and ids:fail("Save request must not render episodes")
@@ -95,6 +106,9 @@ def main():
         if existing and existing["name"]==name and existing["episodes"]==ids:return
         if existing or duplicate(db,name):fail("Filename or render ID already exists")
         db["exports"].append({"id":rid,"name":name,"filename":name+".mp4","format":"mp4","kind":"github","episodes":ids,"seconds":seconds,"createdAt":now(),"runId":run,"artifactId":artifact,"sourceCommit":os.environ["SOURCE_COMMIT"]})
+        requested,title=youtube_options(json.loads(os.environ.get("REQUEST") or "{}"))
+        if requested:
+            db["exports"][-1].update(youtubeRequested=True,youtubeTitle=title,youtubeUpload={"status":"pending"})
         save_db(db)
     else:fail("Unknown operation")
 if __name__=="__main__":

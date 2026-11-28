@@ -15,6 +15,14 @@ class Tracker(unittest.TestCase):
     def test_existing_filename(self):
         self.db["exports"]=[{"id":"github-1","name":"VOL1AESOPS"}]
         with self.assertRaisesRegex(ValueError,"already used"):p.validate(self.req,self.db,self.known)
+    def test_youtube_settings(self):
+        self.assertEqual(p.youtube_options(self.req),(False,""))
+        self.req.update(youtubeRequested=True,youtubeTitle="Little Panth | Volume 1")
+        self.assertEqual(p.youtube_options(self.req),(True,"Little Panth | Volume 1"))
+        self.req["youtubeRequested"]="true"
+        with self.assertRaisesRegex(ValueError,"Invalid YouTube"):p.youtube_options(self.req)
+        self.req.update(youtubeRequested=True,mode="save")
+        with self.assertRaisesRegex(ValueError,"requires a video"):p.youtube_options(self.req)
     def test_save_only(self):
         self.req.update(mode="save",name="",episodes=[])
         self.assertEqual(p.validate(self.req,self.db,self.known),("save","",[]))

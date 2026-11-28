@@ -1,0 +1,107 @@
+name: Upload Little Panth MP4 to YouTube (Private)
+on:
+  workflow_run:
+    workflows: ['Render Little Panth compilation']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Successful MP4 render run ID from the production tracker'
+        required: true
+        type: string
+      confirm_upload:
+        description: 'I checked the Little Panth channel and confirmed no copy of this video exists'
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: little-panth-youtube-${{ github.event.workflow_run.id || inputs.run_id }}
+  cancel-in-progress: false
+jobs:
+  upload:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SOURCE_RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+      SOURCE_EVENT: ${{ github.event_name }}
+      CONFIRM_UPLOAD: ${{ inputs.confirm_upload }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - id: plan
+        name: Verify completed MP4 and upload authorization
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/little-panth-youtube.py plan
+      - uses: actions/download-artifact@v4
+        if: steps.plan.outputs.ready == 'true'
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.SOURCE_RUN_ID }}
+          name: ${{ steps.plan.outputs.name }}
+          path: youtube-release
+      - name: Install YouTube API client
+        if: steps.plan.outputs.ready == 'true'
+        run: python3 -m pip install 'google-api-python-client>=2,<3' 'google-auth>=2,<3' 'Pillow>=10,<13'
+      - id: begin
+        name: Reserve upload in tracker
+        if: steps.plan.outputs.ready == 'true'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout --detach origin/main
+            python3 tools/little-panth-youtube.py mark uploading
+            git add 'little panth/production-db.json'
+            git diff --cached --quiet && exit 0
+            git commit -m 'Mark Little Panth YouTube upload in progress'
+            if git push origin HEAD:main; then exit 0; fi
+            git reset --hard origin/main
+            sleep 2
+          done
+          exit 1
+      - id: youtube
+        name: Upload MP4 as Private, with chapters and thumbnail
+        if: steps.begin.outcome == 'success'
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python3 tools/little-panth-youtube.py upload
+      - name: Record YouTube upload outcome without exposing video ID
+        if: always() && steps.begin.outcome == 'success'
+        env:
+          UPLOADED: ${{ steps.youtube.outputs.uploaded }}
+          THUMBNAIL_RESULT: ${{ steps.youtube.outputs.thumbnail }}
+        run: |
+          state=needs_review
+          if [ "$UPLOADED" = true ]; then state=private; fi
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git checkout --detach origin/main
+            python3 tools/little-panth-youtube.py mark "$state"
+            git add 'little panth/production-db.json'
+            git diff --cached --quiet && exit 0
+            git commit -m "Record Little Panth YouTube upload outcome: $state"
+            if git push origin HEAD:main; then exit 0; fi
+            git reset --hard origin/main
+            sleep 2
+          done
+          exit 1
+      - name: Upload summary
+        if: always() && steps.plan.outputs.ready == 'true'
+        env:
+          UPLOADED: ${{ steps.youtube.outputs.uploaded }}
+        run: |
+          if [ "$UPLOADED" = true ]; then
+            echo 'Private video uploaded. Review it in [YouTube Studio](https://studio.youtube.com/).' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Upload not confirmed. The original MP4 is still available. Check YouTube Studio before manually retrying this upload workflow with the same source render run ID.' >> "$GITHUB_STEP_SUMMARY"
+          fi

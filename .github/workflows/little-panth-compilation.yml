@@ -175,6 +175,7 @@ jobs:
           VIDEO_SECONDS: ${{ needs.assemble.outputs.seconds }}
           ARTIFACT_ID: ${{ needs.assemble.outputs.artifact }}
           SOURCE_COMMIT: ${{ github.sha }}
+          REQUEST: ${{ inputs.request }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

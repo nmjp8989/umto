@@ -28,8 +28,16 @@ function zipLink(e){
  a.href=privateStudio&&/^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/.test(e.name)?'/api/lp-render/download/'+e.runId+'/'+e.artifactId+'/'+encodeURIComponent(e.name)+'.zip':'https://github.com/nmjp8989/umto/actions/runs/'+e.runId+'/artifacts/'+e.artifactId;
  a.target='_blank';a.rel='noopener';return a;
 }
+function youtubeLink(e){
+ if(!privateStudio||e.kind!=='github'||!/^\d+$/.test(String(e.runId)))return null;
+ const state=e.youtubeUpload?.status||(e.youtubeRequested?'pending':'');
+ const a=document.createElement('a');
+ a.textContent=state==='private'?'YouTube: Private':state==='uploading'?'YouTube: uploading':state==='pending'?'YouTube: pending':state==='needs_review'?'YouTube: review / retry':'YouTube upload';
+ a.href='compilation.html?episodes='+encodeURIComponent(e.episodes.join(','))+'&name='+encodeURIComponent(e.name);
+ a.title='Review YouTube upload status for this existing MP4';return a;
+}
 function paintHistory(){for(const p of picks){const cell=row(p).querySelector('.exported-in'),records=store.exportedIn(p.value);cell.replaceChildren();if(!records.length){cell.textContent='—';continue;}for(const e of records){cell.append(historyLink(e));const zip=zipLink(e);if(zip)cell.append(zip);const note=document.createElement('small');note.textContent=e.kind==='github'?'MP4 render':'Browser recording';cell.append(note);}}
-const records=store.exports();$('history-count').textContent='('+records.length+')';$('history-list').replaceChildren(...records.map(e=>{const li=document.createElement('li');li.append(historyLink(e),document.createTextNode(' · '+e.episodes.length+' stories · '+duration(e.seconds||0)+' · '+String(e.createdAt).slice(0,10)));const zip=zipLink(e);if(zip)li.append(document.createTextNode(' · '),zip);return li;}));if(!records.length){const li=document.createElement('li');li.textContent='No official compilations yet.';$('history-list').append(li);}}
+const records=store.exports();$('history-count').textContent='('+records.length+')';$('history-list').replaceChildren(...records.map(e=>{const li=document.createElement('li');li.append(historyLink(e),document.createTextNode(' · '+e.episodes.length+' stories · '+duration(e.seconds||0)+' · '+String(e.createdAt).slice(0,10)));const zip=zipLink(e);if(zip)li.append(document.createTextNode(' · '),zip);const yt=youtubeLink(e);if(yt)li.append(document.createTextNode(' · '),yt);return li;}));if(!records.length){const li=document.createElement('li');li.textContent='No official compilations yet.';$('history-list').append(li);}}
 const tabs=['review','approved','export'];
 function inTab(p,tab){const isApproved=store.review(p.value).approved;return tab==='export'?store.exportedIn(p.value).length>0:tab==='approved'?isApproved:!isApproved;}
 function paintTabs(){const counts={review:0,approved:0,export:0};for(const p of picks){for(const t of tabs)if(inTab(p,t))counts[t]++;row(p).hidden=!inTab(p,activeTab);}for(const t of tabs){const b=$('tab-'+t);b.setAttribute('aria-selected',String(t===activeTab));b.tabIndex=t===activeTab?0:-1;b.querySelector('span').textContent='('+counts[t]+')';}$('story-list').setAttribute('aria-labelledby','tab-'+activeTab);$('tab-empty').hidden=counts[activeTab]>0;document.querySelector('.export-history').hidden=activeTab!=='export';document.querySelector('.selection-tools').hidden=activeTab==='review';document.querySelector('.export-bar').hidden=activeTab==='review';}
