@@ -7,7 +7,7 @@ const params=new URLSearchParams(location.search),store=window.LPProduction,volu
 const requested=[...new Set(raw.split(',').map(s=>s.trim()).filter(Boolean))];
 const repo='https://github.com/nmjp8989/umto/actions/workflows/little-panth-compilation.yml';
 const ids=requested.filter(s=>/^\d{3}$/.test(s));
-let entries=[],active=false,objectURL='',stream=null,recorder=null;
+let entries=[],active=false,objectURL='',stream=null,recorder=null,localWatermark=true;
 const status=(message,error=false)=>{$('record-status').textContent=message;$('record-status').classList.toggle('error',error);};
 const totalLabel=sec=>Math.floor(sec/60)+'m '+String(sec%60).padStart(2,'0')+'s';
 function setEnabled(enabled){recordButton.disabled=!enabled||!navigator.mediaDevices?.getDisplayMedia||!window.MediaRecorder;renderButton.disabled=!enabled||window.LPRenderDispatch?.busy();$('copy-ids').disabled=!enabled;}
@@ -34,7 +34,7 @@ setEnabled(false);
   entries=ids.map(id=>catalogue.get(id));const sum=entries.reduce((s,e)=>s+e.seconds,0);
   $('selected-info').textContent=entries.length+' selected episode'+(entries.length===1?'':'s')+' · approximately '+totalLabel(Math.round(sum+brand.seconds(entries.length)))+' including branding';
   $('selected-list').replaceChildren(...entries.map(e=>{const li=document.createElement('li');li.textContent=e.id+' — '+e.title+' ('+totalLabel(e.seconds)+')';return li;}));
-  $('episode-ids').value=JSON.stringify(store.request('export',volume,ids));setEnabled(true);
+  $('episode-ids').value=JSON.stringify({...store.request('export',volume,ids),watermark:$('story-watermark').checked});$('story-watermark').onchange=()=>{$('episode-ids').value=JSON.stringify({...store.request('export',volume,ids),watermark:$('story-watermark').checked});};setEnabled(true);
   window.LPRenderDispatch?.init(volume,ids);
   if(recordButton.disabled)status('Tab recording is not supported in this browser. Use the MP4 renderer.');
  }catch(error){$('selected-info').textContent=error.message;setEnabled(false);}
@@ -44,11 +44,12 @@ $('copy-ids').onclick=copyIds;
 renderButton.onclick=()=>{if(window.LPRenderDispatch?.enabled()){window.LPRenderDispatch.start(store.request('export',volume,ids));return;}window.open(repo,'_blank','noopener');copyIds();$('workflow-status').textContent='Open Run workflow and paste the export request into the request field.';};
 function frameFor(id,preload=false){const frame=document.createElement('iframe');frame.title='Little Panth episode '+id;frame.allow='autoplay';if(preload)frame.className='preload';frame.src='mission-'+id+'/?compilation=1'+(Number(id)<=3?'&export=1':'');screen.append(frame);return frame;}
 function apiFor(frame){const w=frame.contentWindow;if(w?.lpCompilation)return {ready:()=>w.lpCompilation.ready(),start:()=>w.lpCompilation.start(),status:()=>w.lpCompilation.status()};if(w?.lpExport)return {ready:()=>w.lpExport.ready(),start:()=>w.lpExport.start('all'),status:()=>w.lpExport.status()};return null;}
-async function waitReady(frame){const deadline=Date.now()+90000;while(active&&Date.now()<deadline){const api=apiFor(frame);if(api){const state=api.status();if(state?.error)throw Error(state.error);if(api.ready()){await window.LPWatermark.install(frame.contentDocument);return api;}}await delay(150);}throw Error(active?'Episode did not become ready; reload and try again.':'Recording cancelled.');}
+async function waitReady(frame){const deadline=Date.now()+90000;while(active&&Date.now()<deadline){const api=apiFor(frame);if(api){const state=api.status();if(state?.error)throw Error(state.error);if(api.ready()){if(localWatermark)await window.LPWatermark.install(frame.contentDocument);return api;}}await delay(150);}throw Error(active?'Episode did not become ready; reload and try again.':'Recording cancelled.');}
 function withTimeout(p,ms,message){return Promise.race([Promise.resolve(p),delay(ms).then(()=>{throw Error(message);})]);}
 function mimeType(){return ['video/mp4;codecs=avc1.42001f,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';}
 recordButton.onclick=async()=>{
  if(active||!entries.length)return;
+ localWatermark=$('story-watermark').checked;
  let chunks=[],cancelled=false,ended=null,recordError=null;
  try{
   setEnabled(false);$('download-video').hidden=true;if(objectURL){URL.revokeObjectURL(objectURL);objectURL='';}

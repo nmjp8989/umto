@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const privateStudio=Boolean(document.querySelector('meta[name="lp-private-studio"]'));
 const root='/api/lp-render';
 const workflow='https://github.com/nmjp8989/umto/actions/workflows/little-panth-compilation.yml';
-let name='',ids=[],key='',locked=false,runId='',timer=null,youtubeTimer=null,youtubeRequested=false;
+let name='',ids=[],key='',locked=false,runId='',timer=null,youtubeTimer=null,youtubeRequested=false,editorOpen=false,metadataTimer=null;
 function say(message){$('workflow-status').textContent=message;}
 function link(id){const a=$('render-run-link');a.href=id?'https://github.com/nmjp8989/umto/actions/runs/'+id:workflow;a.hidden=false;}
 function downloads(mp4,zip){
@@ -18,7 +18,51 @@ function youtubeState(e){
  $('youtube-result').hidden=false;
  const messages={private:'YouTube: uploaded as Private. Review in YouTube Studio.',pending:'YouTube: waiting for the private upload workflow.',uploading:'YouTube: uploading the existing MP4…',needs_review:'YouTube: upload not confirmed. Check YouTube Studio before retrying the existing MP4.'};
  $('youtube-status').textContent=(messages[state]||'YouTube: automatic upload was not requested. You can upload this existing MP4 from GitHub Actions.')+' Render run ID: '+runId;
+ if(state==='private')openEditor(e);
  return state;
+}
+function openEditor(e){
+ if(editorOpen)return;
+ editorOpen=true;
+ $('youtube-options').hidden=false;
+ $('youtube-upload-label').hidden=true;
+ $('youtube-edit-controls').hidden=false;
+ $('watermark-options').hidden=true;
+ for(const id of ['youtube-title','youtube-description','youtube-tags','seo-defaults','youtube-update','youtube-current-title'])$(id).disabled=false;
+ window.LPSeo.init(ids,e);
+ $('youtube-update').onclick=async()=>{
+  const status=$('youtube-edit-status'),button=$('youtube-update');
+  let fields;
+  try{fields=window.LPSeo.read(true);}catch(err){status.textContent=err.message;return;}
+  if(!confirm('Update only the title, description and tags of '+name+'.mp4 on YouTube? No new video will be uploaded.'))return;
+  button.disabled=true;status.textContent='Submitting metadata-only update…';
+  try{
+   // The deployed private Worker accepts the existing export envelope. The
+   // planner routes this explicit action exclusively to its metadata job.
+   const request={version:1,mode:'export',name,episodes:ids,reviews:{},browserExports:[],youtubeAction:'update',metadataRunId:runId,...fields};
+   const r=await fetch(root+'/dispatch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:AbortSignal.timeout(25000)});
+   const j=await r.json().catch(()=>({}));
+   if(!r.ok)throw Error(j.error||'Could not start metadata update.');
+   const id=String(j.runId||''),a=$('youtube-edit-link');
+   a.href=/^\d+$/.test(id)?'https://github.com/nmjp8989/umto/actions/runs/'+id:workflow;
+   a.hidden=false;
+   if(!/^\d+$/.test(id)){status.textContent='Update submitted. Check the GitHub workflow for the result.';button.disabled=false;return;}
+   const check=async()=>{
+    try{
+     const res=await fetch(root+'/runs/'+id,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+     if(!res.ok)throw Error('Status unavailable');
+     const data=await res.json();
+     if(data.status==='completed'){
+      status.textContent=data.conclusion==='success'?'YouTube metadata updated successfully. Existing video and visibility unchanged.':'Metadata update failed. Open the job for details; check the additional authorization.';
+      button.disabled=false;return;
+     }
+     status.textContent='Updating existing YouTube metadata…';
+    }catch{status.textContent='Update submitted; check GitHub for the result.';}
+    metadataTimer=setTimeout(check,10000);
+   };
+   check();
+  }catch(err){status.textContent=err.message+' Check GitHub Actions before retrying.';button.disabled=false;}
+ };
 }
 function followYouTube(e){
  clearTimeout(youtubeTimer);
@@ -42,7 +86,7 @@ function completedRecord(e){
 }
 function save(id){try{sessionStorage.setItem(key,JSON.stringify({id,youtubeRequested}));}catch{}}
 function read(){try{return JSON.parse(sessionStorage.getItem(key)||'null');}catch{return null;}}
-function lock(){locked=true;$('render-mp4').disabled=true;$('youtube-upload').disabled=true;$('youtube-title').disabled=true;}
+function lock(){locked=true;$('render-mp4').disabled=true;for(const id of ['youtube-upload','youtube-title','youtube-description','youtube-tags','seo-defaults','story-watermark'])$(id).disabled=true;}
 function stop(){clearTimeout(timer);timer=null;}
 async function watch(){
  stop();
@@ -69,30 +113,31 @@ function init(volume,episodes,existing=null){
  $('render-description').textContent='Generate a full-quality video directly from this private studio. GitHub authentication is handled on the server.';
  $('render-mp4').textContent='Generate MP4';
  $('youtube-options').hidden=false;
- $('youtube-upload').onchange=()=>{$('youtube-title').disabled=!$('youtube-upload').checked;};
+ $('youtube-upload').onchange=()=>{$('youtube-seo-fields').hidden=!$('youtube-upload').checked;};
  $('manual-request').hidden=true;
  if(completedRecord(existing))return;
+ window.LPSeo.init(ids);
  const saved=read();
  if(/^\d+$/.test(String(saved?.id||''))){runId=String(saved.id);youtubeRequested=Boolean(saved.youtubeRequested);$('youtube-upload').checked=youtubeRequested;lock();link(runId);watch();}
 }
 async function start(request){
  if(!privateStudio||locked||!key)return;
  youtubeRequested=$('youtube-upload').checked;
- const title=youtubeRequested?$('youtube-title').value.trim():'';
- if(title.length>100||/[<>\u0000-\u001f]/.test(title)){say('Use a YouTube title of up to 100 characters without angle brackets or control characters.');return;}
- request={...request,youtubeRequested,youtubeTitle:title};
+ let fields={};
+ try{if(youtubeRequested)fields=window.LPSeo.read();}catch(e){say(e.message);return;}
+ request={...request,youtubeRequested,watermark:$('story-watermark').checked,...fields};
  lock();say(youtubeRequested?'Starting MP4 render and private YouTube upload…':'Starting the GitHub video render…');
  try{
   const r=await fetch(root+'/dispatch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),signal:AbortSignal.timeout(25000)});
   const j=await r.json().catch(()=>({}));
   if(!r.ok){
    if(r.status>=500){link('');say(j.error||'Could not verify whether the render started. Check GitHub before retrying.');return;}
-   locked=false;$('render-mp4').disabled=false;$('youtube-upload').disabled=false;$('youtube-title').disabled=!$('youtube-upload').checked;say(j.error||'GitHub rejected this request.');return;
+   locked=false;$('render-mp4').disabled=false;for(const id of ['youtube-upload','youtube-title','youtube-description','youtube-tags','seo-defaults','story-watermark'])$(id).disabled=false;say(j.error||'GitHub rejected this request.');return;
   }
   if(!/^\d+$/.test(String(j.runId||''))){link('');say('Render accepted. Checking completed export history…');const check=async()=>{try{await window.LPProduction.load();const entry=window.LPProduction.exports().find(e=>e.kind==='github'&&e.name.toLowerCase()===name.toLowerCase()&&e.episodes.join(',')===ids.join(','));if(completedRecord(entry))return;}catch{}timer=setTimeout(check,15000);};timer=setTimeout(check,5000);return;}
   runId=String(j.runId);save(runId);link(runId);watch();
  }catch{link('');say('The request may have reached GitHub. Check the workflow before retrying to avoid duplicate renders.');}
 }
-window.addEventListener('pagehide',()=>{stop();clearTimeout(youtubeTimer);});
+window.addEventListener('pagehide',()=>{stop();clearTimeout(youtubeTimer);clearTimeout(metadataTimer);});
 window.LPRenderDispatch={init,start,enabled:()=>privateStudio,busy:()=>locked};
 })();

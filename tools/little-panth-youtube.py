@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Upload a completed Little Panth MP4 privately, never re-render or publish it."""
 import datetime as dt
+import hashlib
 import json
 import logging
 import os
@@ -8,6 +9,7 @@ import pathlib
 import re
 import subprocess
 import sys
+from little_panth_seo import effective, with_chapters
 
 DB=pathlib.Path("little panth/production-db.json")
 NAME=re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}")
@@ -83,6 +85,9 @@ def mark(state):
     e["youtubeUpload"]={"status":state,"updatedAt":now()}
     if state=="private":
         e["youtubeUpload"]["thumbnail"]=os.environ.get("THUMBNAIL_RESULT")=="true"
+        fingerprint=os.environ.get("VIDEO_FINGERPRINT","")
+        if re.fullmatch(r"[0-9a-f]{64}",fingerprint):
+            e["youtubeUpload"]["videoFingerprint"]=fingerprint
     db["updatedAt"]=now()
     DB.write_text(json.dumps(db,ensure_ascii=False,indent=2,sort_keys=True)+"\n",encoding="utf-8")
 
@@ -122,14 +127,15 @@ def upload():
     if video.parent!=root or not video.is_file() or video.stat().st_size<=0:
         raise ValueError("Finished MP4 was not downloaded")
     chapters=root/"chapters.txt"
-    title=clean_text(e.get("youtubeTitle") or default_title(e["name"]))[:100]
-    description=safe_description(chapters.read_text(encoding="utf-8") if chapters.is_file() else "")
+    seo=effective(e)
+    title=seo["youtubeTitle"]
+    description=with_chapters(seo["youtubeDescription"],chapters.read_text(encoding="utf-8") if chapters.is_file() else "")
     keys={k:os.environ.get(k,"").strip() for k in ("YOUTUBE_CLIENT_ID","YOUTUBE_CLIENT_SECRET","YOUTUBE_REFRESH_TOKEN")}
     if not all(keys.values()):
         raise ValueError("Configure all three YouTube Actions secrets")
     credentials=Credentials(token=None,refresh_token=keys["YOUTUBE_REFRESH_TOKEN"],token_uri="https://oauth2.googleapis.com/token",client_id=keys["YOUTUBE_CLIENT_ID"],client_secret=keys["YOUTUBE_CLIENT_SECRET"],scopes=[SCOPE])
     # Fail closed: every videos.insert request explicitly sets Private and no notification.
-    body={"snippet":{"title":title,"description":description,"categoryId":"27","defaultLanguage":"pa","tags":["Little Panth","Punjabi stories","Punjabi animation","ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ"]},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":True}}
+    body={"snippet":{"title":title,"description":description,"categoryId":"27","defaultLanguage":"en","tags":[t.strip() for t in seo["youtubeTags"].split(",") if t.strip()]},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":True}}
     try:
         credentials.refresh(Request())
         youtube=build("youtube","v3",credentials=credentials,cache_discovery=False)
@@ -151,6 +157,7 @@ def upload():
     if not re.fullmatch(r"[A-Za-z0-9_-]{11}",video_id) or result.get("status",{}).get("privacyStatus")!="private":
         raise ValueError("Upload response did not confirm Private; check YouTube Studio before retrying")
     # Do not expose the private video ID, OAuth token, or upload session URL in logs.
+    output("video_fingerprint",hashlib.sha256(video_id.encode("ascii")).hexdigest())
     output("uploaded","true")
     print("YouTube confirmed a private video upload.")
     thumb=False

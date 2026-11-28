@@ -2,6 +2,7 @@
 """Validate owner review decisions and maintain the shared Little Panth export ledger."""
 import datetime as dt
 import json, os, pathlib, re, sys
+from little_panth_seo import validate_fields
 DB=pathlib.Path("little panth/production-db.json")
 CAT=pathlib.Path("little panth/all-missions.html")
 NAME=re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,79}")
@@ -41,11 +42,32 @@ def youtube_options(req):
         fail("YouTube upload requires a video export")
     if title and not requested:
         fail("YouTube title requires the upload option")
+    validate_fields(req)
+    if type(req.get("watermark",True)) is not bool:
+        fail("Invalid watermark option")
     return requested,title.strip()
+def metadata_entry(req,db):
+    if req.get("version")!=1 or req.get("mode")!="export" or req.get("youtubeAction")!="update":
+        fail("Invalid metadata-only request")
+    fields=validate_fields(req)
+    run=req.get("metadataRunId")
+    if not isinstance(run,str) or not re.fullmatch(r"\d{1,20}",run):
+        fail("Invalid source render run ID")
+    matches=[e for e in db["exports"] if e.get("kind")=="github" and e.get("runId")==run and e.get("youtubeUpload",{}).get("status")=="private"]
+    if len(matches)!=1:
+        fail("Select an already uploaded Little Panth video")
+    entry=matches[0]
+    if entry["name"]!=req.get("name") or entry["episodes"]!=req.get("episodes"):
+        fail("Metadata request does not match the selected export")
+    if not all(fields[k] for k in ("youtubeTitle","youtubeDescription","youtubeTags")):
+        fail("Title, description and tags are required for metadata updates")
+    return entry,fields
 def validate(req,db,known):
     if not isinstance(req,dict) or req.get("version")!=1 or req.get("mode") not in ("save","export"):
         fail("Expected a production request copied from the Little Panth tracker")
     mode=req["mode"]
+    if req.get("youtubeAction") is not None:
+        fail("Metadata-only requests must use the separate metadata plan")
     youtube_options(req)
     name=valid_name(req.get("name")) if mode=="export" else ""
     ids=valid_ids(req.get("episodes",[]),known,empty=mode=="save")
@@ -86,11 +108,17 @@ def output(values):
 def main():
     cmd=sys.argv[1];known=catalogue();db=load_db()
     if cmd=="plan":
+        req={}
         if os.environ.get("EVENT")=="push":
             mode,name,ids="test","test-compilation",valid_ids(["005","034"],known)
         else:
-            mode,name,ids=validate(json.loads(os.environ["REQUEST"]),db,known)
-        output({"mode":mode,"name":name,"episodes":",".join(ids),"matrix":json.dumps({"episode":ids or ["005"]},separators=(",",":"))})
+            req=json.loads(os.environ["REQUEST"])
+            if req.get("youtubeAction")=="update":
+                e,_=metadata_entry(req,db)
+                mode,name,ids="metadata",e["name"],e["episodes"]
+            else:
+                mode,name,ids=validate(req,db,known)
+        output({"mode":mode,"name":name,"episodes":",".join(ids),"watermark":"true" if req.get("watermark",True) else "false","matrix":json.dumps({"episode":ids or ["005"]},separators=(",",":"))})
     elif cmd=="apply":
         before=json.dumps(db,sort_keys=True)
         validate(json.loads(os.environ["REQUEST"]),db,known)
@@ -106,9 +134,12 @@ def main():
         if existing and existing["name"]==name and existing["episodes"]==ids:return
         if existing or duplicate(db,name):fail("Filename or render ID already exists")
         db["exports"].append({"id":rid,"name":name,"filename":name+".mp4","format":"mp4","kind":"github","episodes":ids,"seconds":seconds,"createdAt":now(),"runId":run,"artifactId":artifact,"sourceCommit":os.environ["SOURCE_COMMIT"]})
-        requested,title=youtube_options(json.loads(os.environ.get("REQUEST") or "{}"))
+        req=json.loads(os.environ.get("REQUEST") or "{}")
+        requested,title=youtube_options(req)
+        db["exports"][-1]["watermark"]=req.get("watermark",True)
         if requested:
-            db["exports"][-1].update(youtubeRequested=True,youtubeTitle=title,youtubeUpload={"status":"pending"})
+            fields=validate_fields(req)
+            db["exports"][-1].update(youtubeRequested=True,youtubeTitle=title,youtubeDescription=fields["youtubeDescription"],youtubeTags=fields["youtubeTags"],youtubeUpload={"status":"pending"})
         save_db(db)
     else:fail("Unknown operation")
 if __name__=="__main__":

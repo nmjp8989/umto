@@ -84,6 +84,7 @@ jobs:
         env:
           UPLOADED: ${{ steps.youtube.outputs.uploaded }}
           THUMBNAIL_RESULT: ${{ steps.youtube.outputs.thumbnail }}
+          VIDEO_FINGERPRINT: ${{ steps.youtube.outputs.video_fingerprint }}
         run: |
           state=needs_review
           if [ "$UPLOADED" = true ]; then state=private; fi

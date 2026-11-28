@@ -31,6 +31,7 @@ jobs:
       mode: ${{ steps.plan.outputs.mode }}
       name: ${{ steps.plan.outputs.name }}
       episodes: ${{ steps.plan.outputs.episodes }}
+      watermark: ${{ steps.plan.outputs.watermark }}
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +43,7 @@ jobs:
         run: python3 tools/little-panth-production.py plan
   persist:
     needs: plan
+    if: needs.plan.outputs.mode != 'metadata'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -69,6 +71,8 @@ jobs:
           done
           exit 1
   catalogue:
+    needs: plan
+    if: needs.plan.outputs.mode != 'metadata'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
@@ -85,7 +89,7 @@ jobs:
           node tests/little-panth-compilation.cjs
   render:
     needs: [plan,catalogue,persist]
-    if: needs.plan.outputs.mode != 'save'
+    if: needs.plan.outputs.mode == 'export' || needs.plan.outputs.mode == 'test'
     runs-on: ubuntu-24.04
     timeout-minutes: 23
     strategy:
@@ -105,6 +109,7 @@ jobs:
       - name: Render full episode with Punjabi audio
         env:
           EPISODE: ${{ matrix.episode }}
+          LP_WATERMARK: ${{ needs.plan.outputs.watermark }}
         run: |
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=lp_export rate=48000
@@ -186,6 +191,51 @@ jobs:
             git add 'little panth/production-db.json'
             git diff --cached --quiet && exit 0
             git commit -m 'Record completed Little Panth MP4 compilation'
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+
+  metadata:
+    needs: plan
+    if: github.event_name == 'workflow_dispatch' && needs.plan.outputs.mode == 'metadata'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    concurrency:
+      group: little-panth-metadata-${{ needs.plan.outputs.name }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    env:
+      REQUEST: ${{ inputs.request }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install 'google-api-python-client>=2,<3' 'google-auth>=2,<3'
+      - id: update
+        name: Update existing YouTube video metadata only
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_METADATA_REFRESH_TOKEN: ${{ secrets.YOUTUBE_METADATA_REFRESH_TOKEN }}
+        run: python3 tools/little-panth-youtube-metadata.py update
+      - name: Save updated metadata to production tracker
+        env:
+          VIDEO_FINGERPRINT: ${{ steps.update.outputs.video_fingerprint }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 tools/little-panth-youtube-metadata.py record
+            git add 'little panth/production-db.json'
+            git diff --cached --quiet && exit 0
+            git commit -m 'Save Little Panth YouTube SEO metadata'
             if git push origin HEAD:main; then exit 0; fi
             sleep 2
           done
