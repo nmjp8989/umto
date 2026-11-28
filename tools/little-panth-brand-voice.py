@@ -17,12 +17,12 @@ OUT=ROOT/'little panth'/'brand-voice.mp3'
 KEYS=('GEMINI_API_KEY2','GEMINI_API_KEY3','GEMINI_API_KEY')
 MODELS=('gemini-3.8-flash-tts','gemini-3.8-flash-lite-tts')
 TEXT='ਲਿਟਲ ਪੰਥ!'
-STYLE=('ਮਾਂ-ਬੋਲੀ ਪੰਜਾਬੀ ਬੋਲਣ ਵਾਲੇ ਬੱਚੇ ਵਰਗੀ ਖੁਸ਼ਮਿਜ਼ਾਜ, ਪਿਆਰੀ ਤੇ ਕੁਦਰਤੀ ਆਵਾਜ਼ ਵਿੱਚ ਬੋਲੋ। '
-       'ਗੁਰਮੁਖੀ ਵਿੱਚ ਦਿੱਤੇ ਦੋਵੇਂ ਸ਼ਬਦ ਬਿਲਕੁਲ ਪੰਜਾਬੀ ਲਹਿਜ਼ੇ ਵਿੱਚ ਪੜ੍ਹੋ। '
+STYLE=('ਮਾਂ-ਬੋਲੀ ਪੰਜਾਬੀ ਬੋਲਣ ਵਾਲੀ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਕੁੜੀ ਦੇ ਕਿਰਦਾਰ ਦੀ ਚੁਲਬੁਲੀ, ਖ਼ੁਸ਼, ਮਿੱਠੀ ਤੇ ਕੁਦਰਤੀ ਆਵਾਜ਼ ਵਿੱਚ ਬੋਲੋ। '
+       'ਜਿਵੇਂ ਕੋਈ ਨਿੱਕੀ ਕੁੜੀ ਖ਼ੁਸ਼ੀ ਨਾਲ ਆਪਣੇ ਮਨਪਸੰਦ ਬੱਚਿਆਂ ਦੇ ਪ੍ਰੋਗਰਾਮ ਦਾ ਨਾਂ ਬੋਲਦੀ ਹੈ, ਮੁਸਕਰਾਉਂਦੇ ਹੋਏ ਜੋਸ਼ ਨਾਲ ਗੁਰਮੁਖੀ ਦੇ ਦੋਵੇਂ ਸ਼ਬਦ ਬਿਲਕੁਲ ਪੰਜਾਬੀ ਲਹਿਜ਼ੇ ਵਿੱਚ ਬੋਲੋ। '
        'ਪੰਥ ਦਾ ਉਚਾਰਨ ਠੀਕ ਪੰਜਾਬੀ ਵਾਲਾ ਹੋਵੇ, ਅੰਗਰੇਜ਼ੀ ਲਹਿਜ਼ਾ ਬਿਲਕੁਲ ਨਾ ਹੋਵੇ। '
        'ਸਿਰਫ਼ ਇੱਕ ਵਾਰੀ ਲਿਟਲ ਪੰਥ ਬੋਲੋ। ਕੋਈ ਹੋਰ ਸ਼ਬਦ, ਗਾਣਾ, ਹਾਸਾ ਜਾਂ ਸੰਗੀਤ ਨਾ ਹੋਵੇ। '
        'ਆਵਾਜ਼ ਸਾਫ਼ ਹੋਵੇ, ਕੁਦਰਤੀ ਰਫ਼ਤਾਰ ਨਾਲ, ਲਗਭਗ ਡੇਢ ਸਕਿੰਟ ਵਿੱਚ।')
-CACHE_TAG='little-panth-pa-Guru-v3'
+CACHE_TAG='little-panth-pa-Guru-girl-v4'
 def run():
     if OUT.exists() and OUT.stat().st_size>2048:
         metadata=subprocess.run(['ffprobe','-v','error','-show_entries',
@@ -36,7 +36,7 @@ def run():
     data=None
     for model in MODELS:
         payload={'contents':[{'role':'user','parts':[{'text':TEXT,'speech_metadata':{'style':STYLE}}]}],
-                 'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'voice':'Leda'}}}}
+                 'generationConfig':{'responseModalities':['AUDIO'],'speechConfig':{'voiceConfig':{'voice':'Kore'}}}}
         for key in keys:
             req=urllib.request.Request('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',
                 data=json.dumps(payload,ensure_ascii=False).encode('utf-8'),headers={'Content-Type':'application/json','x-goog-api-key':key},method='POST')
