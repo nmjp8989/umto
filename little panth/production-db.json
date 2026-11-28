@@ -15,6 +15,26 @@
       "runId": "45757912186",
       "seconds": 229,
       "sourceCommit": "620b183ebb3175c8273971ea411ce7c1cf250f10"
+    },
+    {
+      "artifactId": "15285102967",
+      "createdAt": "2026-11-28T23:06:07.043Z",
+      "episodes": [
+        "005"
+      ],
+      "filename": "THIRSTYCROW.mp4",
+      "format": "mp4",
+      "id": "github-46199537344",
+      "kind": "github",
+      "name": "THIRSTYCROW",
+      "runId": "46199537344",
+      "seconds": 115,
+      "sourceCommit": "ec0d84fa279607e7fad2287c3ae0db2e596cbcda",
+      "youtubeRequested": true,
+      "youtubeTitle": "",
+      "youtubeUpload": {
+        "status": "pending"
+      }
     }
   ],
   "reviews": {
@@ -125,5 +145,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-11-26T04:57:52.932Z"
+  "updatedAt": "2026-11-28T23:06:07.043Z"
 }
