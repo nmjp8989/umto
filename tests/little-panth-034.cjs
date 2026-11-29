@@ -1,7 +1,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
 const dir=path.join(__dirname,'../little panth/mission-034');
 const data=JSON.parse(fs.readFileSync(path.join(dir,'dialogue.json'),'utf8'));
-const source=fs.readFileSync(path.join(dir,'stage.js'),'utf8'),svg=fs.readFileSync(path.join(dir,'art/stage.svg'),'utf8');
+const source=fs.readFileSync(path.join(dir,'stage.js'),'utf8'),svg=require('./animal-art.cjs')(dir);
 const ids=[...svg.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length);
 const spoken=data.scenes.flatMap(s=>s.lines);assert.deepEqual([...spoken].sort(),Object.keys(data.lines).sort());

@@ -21,7 +21,7 @@ async function run() {
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
     const originalFox = page.waitForResponse(response =>
-      response.url().endsWith('/mission-009/art/stage.svg') && response.ok());
+      response.url().endsWith('/animals/fox/character.svg') && response.ok());
     await page.goto(url + '?test=1');
     await page.waitForFunction(() => window.lp016Test || document.getElementById('loading').textContent.includes('ਨਹੀਂ'));
     assert.deepEqual(errors, []);

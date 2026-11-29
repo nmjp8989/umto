@@ -7,7 +7,7 @@ const aligned=JSON.parse(fs.readFileSync(path.join(dir,'audio/word-timings.json'
 const manifest=JSON.parse(fs.readFileSync(path.join(dir,'audio/generation-manifest.json'),'utf8'));
 const data=JSON.parse(fs.readFileSync(path.join(dir,'dialogue.json'),'utf8'));
 const source=fs.readFileSync(path.join(dir,'stage.js'),'utf8');
-const svg=fs.readFileSync(path.join(dir,'art/stage.svg'),'utf8');
+const svg=require('./animal-art.cjs')(dir);
 const ids=[...svg.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length);
 const wordCount=Object.values(data.lines).reduce((n,l)=>n+l.pa.trim().split(/\s+/u).length,0);

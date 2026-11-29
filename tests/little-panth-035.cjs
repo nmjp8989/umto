@@ -45,7 +45,7 @@ assert.equal(data.source.status, 'public-domain');
 assert.ok(read('SHOT_LIST.md').includes(data.source.url));
 for (const [scene] of expectedScenes) assert.ok(read('SHOT_LIST.md').includes('`' + scene + '`'));
 
-const svg = read('art/stage.svg');
+const svg = require('./animal-art.cjs')(dir);
 const ids = [...svg.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, 'SVG IDs are unique, including reused animal artwork');
 for (const id of ['stage', 'mouse-young', 'mouse-elder', 'mouse-friend', 'cat', 'bell']) {
