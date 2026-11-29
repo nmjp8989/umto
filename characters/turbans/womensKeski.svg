@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="390 175 550 405">
+<title>Women's keski</title>
+<desc>A compact rounded Sikh head covering with overlapping fabric folds; original shared head registration.</desc>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 66 C6 58 4 47 7 36 C9 25 17 15 29 10 C34 2 44 -3 55 -3 C68 -4 80 2 86 11 C98 18 105 29 106 41 C108 51 103 61 96 66 C86 54 72 48 55 45 C39 48 23 56 13 66Z" fill="#5a4f91" stroke="#211d1d" stroke-width="1.55"/>
+  <defs><clipPath id="turban-edge-1"><path d="M13 66 C6 58 4 47 7 36 C9 25 17 15 29 10 C34 2 44 -3 55 -3 C68 -4 80 2 86 11 C98 18 105 29 106 41 C108 51 103 61 96 66 C86 54 72 48 55 45 C39 48 23 56 13 66Z"/></clipPath></defs>
+  <g clip-path="url(#turban-edge-1)">
+    <path d="M9 44 C22 30 44 20 70 16 Q88 13 99 23 L103 32 C77 22 39 32 10 54Z" fill="#4b4278" opacity=".65"/>
+    <path d="M8 48 C27 30 56 23 79 24 C91 24 100 27 107 32 M11 58 C35 40 63 34 86 35 Q99 35 106 42 M18 62 Q45 43 71 44 Q87 45 100 57" stroke="#211d1d" stroke-opacity=".60" stroke-width=".95" fill="none"/>
+    <path d="M17 28 C33 13 52 8 73 9 Q86 10 95 16 M29 11 Q52 -3 77 6 M12 38 C38 20 66 17 91 20" fill="none" stroke="#3d3663" stroke-width="1.15" opacity=".82"/>
+    <path d="M13 45 Q42 26 79 28 Q93 28 101 33 M22 19 Q48 3 76 6" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".20"/>
+    <path d="M55 45 C69 47 85 55 96 66 L101 61 C88 50 74 44 62 42Z" fill="#3d3663" opacity=".68"/>
+  </g>
+</g></g>
+</svg>

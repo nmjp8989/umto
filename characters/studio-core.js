@@ -19,7 +19,7 @@ catalogs.hair={...globalThis.UmtoArtwork.hairLabels};
 const hairSections={all:'All',girls:'Girls',boys:'Boys'};
 let hairSection='all';
 function hairSectionFor(key){return /crop|short|fade|quiff|buzz|mohawk|crew|slick|pompadour|bald|undercut|spik|bowl|flatTop|sidePart|mullet/i.test(key)?'boys':'girls';}
-const headwearNames={none:'No head covering',headband:'Fabric headband',chunni:'Chunni (headscarf)',kufi:'Kufi cap',keffiyeh:'Keffiyeh with agal',hijab:'Draped hijab',wrappedHijab:'Wrapped hijab',dastaar:'Sikh dastaar',punjabiTurban:'Pleated Punjabi turban',dumalla:'Sikh dumalla',patka:'Sikh patka',keski:'Keski (short turban)',patialaDastaar:'Patiala / Shahi dastaar'};
+const headwearNames={none:'No head covering',headband:'Fabric headband',chunni:'Chunni (headscarf)',kufi:'Kufi cap',keffiyeh:'Keffiyeh with agal',hijab:'Draped hijab',wrappedHijab:'Wrapped hijab',dastaar:'Sikh dastaar',punjabiTurban:'Pleated Punjabi turban',dumalla:'Sikh dumalla',patka:'Sikh patka',keski:'Keski (short turban)',womensKeski:'Women’s keski',patialaDastaar:'Patiala / Shahi dastaar'};
 catalogs.headwear=headwearNames;
 function coveringShape(d,colour,stroke=1.65){return `<path d="${d}" fill="${colour}" fill-rule="evenodd" stroke="#211d1d" stroke-width="${stroke}" stroke-linejoin="round"/>`}
 function coveringLines(d,stroke='#292525',width=1.05){return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`}

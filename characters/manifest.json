@@ -2280,32 +2280,88 @@
     {
       "file": "turbans/keski.svg",
       "parts": [
-        { "id": "back", "target": ["headwearBack", "keski"] },
-        { "id": "front", "target": ["headwear", "keski"] }
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "keski"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "keski"
+          ]
+        }
       ]
     },
     {
       "file": "turbans/patialaDastaar.svg",
       "parts": [
-        { "id": "back", "target": ["headwearBack", "patialaDastaar"] },
-        { "id": "front", "target": ["headwear", "patialaDastaar"] }
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "patialaDastaar"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "patialaDastaar"
+          ]
+        }
       ]
     },
     {
       "file": "beards/sikhLong.svg",
-      "parts": [ { "id": "artwork", "target": ["beard", "sikhLong"] } ]
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "sikhLong"
+          ]
+        }
+      ]
     },
     {
       "file": "beards/sikhTapered.svg",
-      "parts": [ { "id": "artwork", "target": ["beard", "sikhTapered"] } ]
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "sikhTapered"
+          ]
+        }
+      ]
     },
     {
       "file": "moustaches/sikhCurled.svg",
-      "parts": [ { "id": "artwork", "target": ["moustache", "sikhCurled"] } ]
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "sikhCurled"
+          ]
+        }
+      ]
     },
     {
       "file": "moustaches/sikhFull.svg",
-      "parts": [ { "id": "artwork", "target": ["moustache", "sikhFull"] } ]
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "sikhFull"
+          ]
+        }
+      ]
     },
     {
       "file": "chunnis/tuckedChunni.svg",
@@ -2890,6 +2946,25 @@
             "shoes",
             "sneaker",
             "quarter"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "turbans/womensKeski.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "womensKeski"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "womensKeski"
           ]
         }
       ]

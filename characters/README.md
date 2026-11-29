@@ -39,3 +39,5 @@ Do not edit artwork.js directly: it is generated from manifest.json and the SVG 
 - Headwear uses the existing palette sample #5a4f91 and derived shades; hairline #392b25 is replaced by the selected hair colour. Beard/moustache sample #4e362a and shoe sample #5b7395 are recoloured at runtime. Keep these sample colours on parts that should remain customisable.
 - Eyes, clothing, arms, legs and body poses remain parametric JavaScript because their paths depend on gaze, pose, joint angles, garment coverage and camera direction. Edit their renderer files rather than replacing them with rigid artwork.
 - The existing studio-core.js, studio-ui.js and studio-scenes.js contain the original application logic; missions/character-bridge.js and missions/native-character-player.js continue to use the same shared rig interface.
+
+The women's keski is an additional independently editable headwear option: `turbans/womensKeski.svg`. It uses the existing head registration, dynamic fabric palette, and automatic head projection. The original short keski remains available.
