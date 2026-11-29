@@ -1,0 +1,30 @@
+/* Integrated animal studio: matches the existing light Studio panels. */
+.animal-screen .portrait> :not(#animalPreviewPanel){display:none!important}
+.animal-screen .customizer> :not(.studio-switch):not(#animalLibrary){display:none!important}
+.animal-screen .appbar>div{visibility:hidden}
+#animalPreviewPanel{background:white;border:1px solid #e4e8ec;border-radius:22px;padding:17px;min-width:0}
+.animal-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 13px}
+.animal-kicker{font:650 10px system-ui;letter-spacing:1.6px;color:#75808a}.animal-preview-head h2{font:650 23px system-ui;margin:5px 0 0;letter-spacing:-.6px}
+.animal-badge{font:700 9px system-ui;letter-spacing:.8px;color:#41664c;background:#e8f1e6;border-radius:30px;padding:7px 10px;white-space:nowrap}
+.animal-canvas{height:clamp(280px,45vw,440px);border:1px solid #e0e5e5;border-radius:16px;background:radial-gradient(ellipse at center,#fff 0%,#f7f8f2 76%,#eef1ed 100%);overflow:hidden}
+.animal-controls,.animal-view,.animal-exports,.animal-motions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:13px}
+.animal-controls label{display:flex;align-items:center;gap:5px;font-size:11px;color:#586270}.animal-controls input{width:92px;accent-color:#2476de}.animal-controls select{border:1px solid #dce2e8;border-radius:7px;background:white;padding:7px;font:inherit}
+.animal-controls button,.animal-view button,.animal-motions button,.animal-exports button,.animal-filters button{border:1px solid #dce1e8;border-radius:10px;background:#fff;padding:9px 12px;font:600 12px system-ui}
+.animal-controls button:disabled,.animal-exports button:disabled,.animal-motions button:disabled{opacity:.45;cursor:default}
+.animal-view>span{font:650 10px system-ui;letter-spacing:1px;color:#77838e}
+.animal-view button[aria-pressed=true],.animal-motions button[aria-pressed=true],.animal-filters button[aria-pressed=true]{background:#eaf2ff;border-color:#7da9e2;color:#20569b}
+.animal-status,.animal-footnote{font:12px/1.5 system-ui;color:#63717c;margin:10px 0 0}
+.animal-exports button:first-child{background:#2476de;color:white;border-color:#2476de}
+.animal-search{display:grid;gap:6px;margin:16px 0 10px;font:600 11px system-ui;color:#5d6874}
+.animal-search input{box-sizing:border-box;width:100%;border:1px solid #dce2e8;border-radius:11px;padding:12px;background:#f8fafc;font:13px system-ui;color:#1f2937}
+.animal-filters{display:flex;flex-wrap:wrap;gap:5px}.animal-filters button{padding:7px 10px;font-size:11px}
+.animal-count{font:11px system-ui;color:#79828a;margin:13px 0 8px}
+.animal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:480px;overflow:auto;overscroll-behavior:contain;padding:2px}
+.animal-card{border:1px solid #e0e5e8;background:#fff;border-radius:13px;padding:7px;min-width:0;text-align:left;display:flex;flex-direction:column;gap:5px}
+.animal-card[aria-pressed=true]{border-color:#2476de;box-shadow:0 0 0 1px #2476de;background:#eff6ff}
+.animal-card:focus-visible{outline:2px solid #2476de;outline-offset:2px}
+.animal-card-image{height:88px;display:grid;place-items:center;border-radius:9px;background:#f4f5f1;overflow:hidden}.animal-card-image img{width:100%;height:100%;object-fit:contain}.animal-placeholder{font:700 12px system-ui;color:#8d9b90;letter-spacing:2px}
+.animal-card strong{font:650 11px/1.25 system-ui;overflow-wrap:anywhere}.animal-card small{font:10px system-ui;color:#6c7681}
+.animal-details{margin-top:13px;border-top:1px solid #e6eaed;padding-top:12px;font:12px/1.5 system-ui;color:#546171;overflow-wrap:anywhere}.animal-details strong{font-size:13px;color:#25313b}.animal-details p{margin:3px 0 5px;font-family:monospace;font-size:10px}.animal-details a{color:#2467b5}.animal-story{display:block;margin-top:6px}.animal-empty{grid-column:1/-1;padding:20px;color:#6c7781;font-size:13px}
+.animal-thumb-mount{position:fixed;left:-10000px;top:0;width:260px;height:220px;pointer-events:none}
+@media(max-width:700px){.animal-screen .workspace{padding:0}.animal-screen .portrait{padding:9px;background:#f4f4f2}.animal-screen #animalPreviewPanel{border-radius:14px;padding:12px}.animal-canvas{height:300px}.animal-grid{max-height:380px}.animal-card-image{height:76px}.animal-preview-head h2{font-size:19px}.animal-controls button,.animal-view button,.animal-motions button,.animal-exports button{padding:8px 10px;font-size:11px}}

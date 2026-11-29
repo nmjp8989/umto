@@ -39,3 +39,7 @@ Some rigs generate body and limb paths in JavaScript, so their source SVG may be
 The loader imports SVG groups into the stage document rather than using image tags, allowing the existing animation to keep addressing every limb, eye, jaw and other rig ID. Do not change file paths without updating data-animal-src references. Use a local HTTP server (not file://) to preview the stories.
 
 The migration preserves existing visual variants; it does not merge different rigs or redesign their artwork. Audio, dialogue, scene blocking and approval records are unchanged.
+
+## Animals & Birds Studio
+
+Open the main Umto Studio and select Animals & Birds, or use `?studio=animals`. The tab lists 37 character variants backed by 39 source SVGs (the sheep uses three). Search and category filters, zoom, mirrored original artwork, silent motion previews, current-pose SVG export and original source downloads are supported. The preview adapters preserve original story geometry but do not generate a new camera-angle drawing or audio; available motions are listed per rig. Scene-specific poses and original story animation code remain in their missions.

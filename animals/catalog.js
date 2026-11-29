@@ -1,0 +1,531 @@
+// Original source SVGs, including mission-specific variants; sheep assembles all three rig parts.
+window.UmtoAnimalCatalog = [
+  {
+    "id": "dog/sheru-017",
+    "file": "dog/sheru-017.svg",
+    "root": "sheru",
+    "name": "Sheru · Dog",
+    "category": "mammals",
+    "rig": "dog",
+    "mission": 17,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "dog/moti-029",
+    "file": "dog/moti-029.svg",
+    "root": "moti",
+    "name": "Moti · Puppy",
+    "category": "mammals",
+    "rig": "dog",
+    "mission": 29,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "fox/character",
+    "file": "fox/character.svg",
+    "root": "fox",
+    "name": "Fox · Shared rig",
+    "category": "mammals",
+    "rig": "sharedFox",
+    "mission": 31,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "fox/mission-031",
+    "file": "fox/mission-031.svg",
+    "root": "fox",
+    "name": "Fox · Well story",
+    "category": "mammals",
+    "rig": "fox",
+    "mission": 31,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "fox/mission-032",
+    "file": "fox/mission-032.svg",
+    "root": "fox",
+    "name": "Fox · Forest story",
+    "category": "mammals",
+    "rig": "fox",
+    "mission": 32,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "cat/mission-032",
+    "file": "cat/mission-032.svg",
+    "root": "cat",
+    "name": "Cat · Forest story",
+    "category": "mammals",
+    "rig": "cat",
+    "mission": 32,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "cat/mission-035",
+    "file": "cat/mission-035.svg",
+    "root": "cat",
+    "name": "Cat · Belling the Cat",
+    "category": "mammals",
+    "rig": "cat35",
+    "mission": 35,
+    "modes": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "id": "wolf/mission-013",
+    "file": "wolf/mission-013.svg",
+    "root": "wolf",
+    "name": "Wolf",
+    "category": "mammals",
+    "rig": "wolf",
+    "mission": 13,
+    "modes": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "id": "lion/mission-006",
+    "file": "lion/mission-006.svg",
+    "root": "lion",
+    "name": "Lion",
+    "category": "mammals",
+    "rig": "lion",
+    "mission": 6,
+    "modes": [
+      "idle",
+      "talk"
+    ]
+  },
+  {
+    "id": "elephant/mission-025",
+    "file": "elephant/mission-025.svg",
+    "root": "elephant",
+    "name": "Elephant",
+    "category": "mammals",
+    "rig": "elephant",
+    "mission": 25,
+    "modes": [
+      "idle",
+      "walk",
+      "talk"
+    ]
+  },
+  {
+    "id": "goat/mission-015",
+    "file": "goat/mission-015.svg",
+    "root": "goat-art",
+    "name": "Goat · Bridge story",
+    "category": "mammals",
+    "rig": "goat",
+    "mission": 15,
+    "modes": [
+      "idle",
+      "walk",
+      "talk"
+    ],
+    "palette": "goat"
+  },
+  {
+    "id": "goat/mission-031",
+    "file": "goat/mission-031.svg",
+    "root": "goat",
+    "name": "Goat · Well story",
+    "category": "mammals",
+    "rig": "goat",
+    "mission": 31,
+    "modes": [
+      "idle",
+      "walk",
+      "talk"
+    ]
+  },
+  {
+    "id": "hare/mission-007",
+    "file": "hare/mission-007.svg",
+    "root": "hare",
+    "name": "Hare",
+    "category": "mammals",
+    "rig": "hare",
+    "mission": 7,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "jackal/mission-024",
+    "file": "jackal/mission-024.svg",
+    "root": "jackal",
+    "name": "Jackal",
+    "category": "mammals",
+    "rig": "jackal",
+    "mission": 24,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "monkey/mission-022",
+    "file": "monkey/mission-022.svg",
+    "root": "cap-monkey-template",
+    "name": "Monkey",
+    "category": "mammals",
+    "rig": "monkey",
+    "mission": 22,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "wave"
+    ],
+    "palette": "monkey"
+  },
+  {
+    "id": "mouse/mission-006",
+    "file": "mouse/mission-006.svg",
+    "root": "mouse",
+    "name": "Mouse · Lion story",
+    "category": "mammals",
+    "rig": "mouse6",
+    "mission": 6,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "mouse/mission-018",
+    "file": "mouse/mission-018.svg",
+    "root": "mouse-art",
+    "name": "Country mouse",
+    "category": "mammals",
+    "rig": "mouse18",
+    "mission": 18,
+    "modes": [
+      "idle",
+      "walk",
+      "talk"
+    ],
+    "palette": "mouse"
+  },
+  {
+    "id": "mouse/young-035",
+    "file": "mouse/young-035.svg",
+    "root": "mouse-young",
+    "name": "Young mouse",
+    "category": "mammals",
+    "rig": "mouse35",
+    "mission": 35,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "mouse/friend-035",
+    "file": "mouse/friend-035.svg",
+    "root": "mouse-friend",
+    "name": "Friend mouse",
+    "category": "mammals",
+    "rig": "mouse35",
+    "mission": 35,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "mouse/elder-035",
+    "file": "mouse/elder-035.svg",
+    "root": "mouse-elder",
+    "name": "Elder mouse",
+    "category": "mammals",
+    "rig": "mouse35",
+    "mission": 35,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "ox/character",
+    "file": "ox/character.svg",
+    "root": "asset-oxen",
+    "name": "Ox",
+    "category": "mammals",
+    "rig": "ox",
+    "mission": 1,
+    "modes": [
+      "idle",
+      "walk"
+    ]
+  },
+  {
+    "id": "sheep/wool",
+    "file": "sheep/wool.svg",
+    "root": "sheep",
+    "name": "Sheep",
+    "category": "mammals",
+    "rig": "sheep",
+    "mission": 13,
+    "modes": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "id": "crow/mission-005",
+    "file": "crow/mission-005.svg",
+    "root": "crow",
+    "name": "Crow",
+    "category": "birds",
+    "rig": "crow",
+    "mission": 5,
+    "modes": [
+      "idle",
+      "fly",
+      "talk"
+    ]
+  },
+  {
+    "id": "chicken/character",
+    "file": "chicken/character.svg",
+    "root": "asset-chicken",
+    "name": "Hen",
+    "category": "birds",
+    "rig": "chicken",
+    "mission": 20,
+    "modes": [
+      "idle",
+      "walk",
+      "run"
+    ]
+  },
+  {
+    "id": "chicken/chick-014",
+    "file": "chicken/chick-014.svg",
+    "root": "chick-art",
+    "name": "Chick",
+    "category": "birds",
+    "rig": "static",
+    "mission": 14,
+    "modes": [
+      "idle"
+    ]
+  },
+  {
+    "id": "dove/mission-010",
+    "file": "dove/mission-010.svg",
+    "root": "dove",
+    "name": "Dove",
+    "category": "birds",
+    "rig": "dove",
+    "mission": 10,
+    "modes": [
+      "idle",
+      "fly",
+      "talk"
+    ]
+  },
+  {
+    "id": "goose/mission-026",
+    "file": "goose/mission-026.svg",
+    "root": "goose-pattern",
+    "name": "Goose",
+    "category": "birds",
+    "rig": "goose",
+    "mission": 26,
+    "modes": [
+      "idle",
+      "fly",
+      "talk"
+    ]
+  },
+  {
+    "id": "sparrow/mission-009",
+    "file": "sparrow/mission-009.svg",
+    "root": "sparrow",
+    "name": "Sparrow",
+    "category": "birds",
+    "rig": "sparrow",
+    "mission": 9,
+    "modes": [
+      "idle",
+      "talk"
+    ]
+  },
+  {
+    "id": "stork/mission-016",
+    "file": "stork/mission-016.svg",
+    "root": "stork",
+    "name": "Stork",
+    "category": "birds",
+    "rig": "stork",
+    "mission": 16,
+    "modes": [
+      "idle",
+      "walk",
+      "talk"
+    ]
+  },
+  {
+    "id": "tortoise/mission-007",
+    "file": "tortoise/mission-007.svg",
+    "root": "tortoise",
+    "name": "Tortoise",
+    "category": "reptiles",
+    "rig": "tortoise",
+    "mission": 7,
+    "modes": [
+      "idle",
+      "walk",
+      "talk"
+    ]
+  },
+  {
+    "id": "ant/mission-010",
+    "file": "ant/mission-010.svg",
+    "root": "ant",
+    "name": "Ant · River story",
+    "category": "insects",
+    "rig": "ant10",
+    "mission": 10,
+    "modes": [
+      "idle",
+      "walk",
+      "talk"
+    ]
+  },
+  {
+    "id": "ant/mission-033",
+    "file": "ant/mission-033.svg",
+    "root": "ant",
+    "name": "Ant · Grasshopper story",
+    "category": "insects",
+    "rig": "ant",
+    "mission": 33,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "grasshopper/mission-033",
+    "file": "grasshopper/mission-033.svg",
+    "root": "grasshopper",
+    "name": "Grasshopper",
+    "category": "insects",
+    "rig": "hopper",
+    "mission": 33,
+    "modes": [
+      "idle",
+      "walk",
+      "run",
+      "talk"
+    ]
+  },
+  {
+    "id": "other/sun-008",
+    "file": "other/sun-008.svg",
+    "root": "sun",
+    "name": "Sun",
+    "category": "nature",
+    "rig": "sun",
+    "mission": 8,
+    "modes": [
+      "idle",
+      "talk"
+    ]
+  },
+  {
+    "id": "other/wind-008",
+    "file": "other/wind-008.svg",
+    "root": "wind",
+    "name": "North Wind",
+    "category": "nature",
+    "rig": "wind",
+    "mission": 8,
+    "modes": [
+      "idle",
+      "talk"
+    ]
+  },
+  {
+    "id": "other/oak-034",
+    "file": "other/oak-034.svg",
+    "root": "oak",
+    "name": "Oak tree",
+    "category": "nature",
+    "rig": "oak",
+    "mission": 34,
+    "modes": [
+      "idle",
+      "sway",
+      "talk"
+    ]
+  },
+  {
+    "id": "other/reeds-034",
+    "file": "other/reeds-034.svg",
+    "root": "reed-bank",
+    "name": "Reeds",
+    "category": "nature",
+    "rig": "reeds",
+    "mission": 34,
+    "modes": [
+      "idle",
+      "sway"
+    ]
+  }
+];
