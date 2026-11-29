@@ -22,6 +22,8 @@ const headshotAnimations=[
  ['nod','Yes / nod','🙂','An approving nod'],['shake','No / head shake','😕','Side-to-side motion'],
  ['wave','Hello / wave','👋','Raised hand & wrist wave'],['explain','Explaining','💬','Open-palm arm gesture'],
  ["explainLeft","Explain · left hand","🫲","One palm; other arm resting"],["explainRight","Explain · right hand","🫱","One palm; other arm resting"],["explainAlternate","Explain · alternate","💬","Alternate hands between ideas"],["explainGentle","Explain · gently","🤲","Small inviting gesture"],["explainEmphasis","Explain · emphasize","☝","Index finger and emphasis"],["explainCompare","Explain · compare","⚖","Both hands weigh ideas"],["explainCount","Explain · count","☝","Raise one finger and nod"],["explainPresent","Explain · present","🫴","Sweep toward a subject"],["explainHeart","Explain · sincerely","💛","Hand to chest"],
+ ['seva','Seva / offering','🤲','Both palms offer · gentle bow'],['bless','Blessing','🙏','Raised open palm · calm smile'],
+ ['clap','Clapping','👏','Both palms meet · cheerful'],['stretch','Stretching','🙆','Arms overhead · big yawn'],
  ['shrug','Shrugging','🤷','Both palms up'],['celebrate','Celebrating','🙌','Both arms lifted'],
  ['sleepy','Sleepy','😴','Slow blink & head dip'],
  ['point','Pointing','☝','One finger · presenter'],['bow','Thank-you bow','🙇','Full body · gentle bow'],
@@ -86,6 +88,10 @@ function extendAnimationPose(key,t,w,p,armWeight){
  if(key==='stop')Object.assign(p,{mouth:'closed',brows:'raised',arms:{left:[-38,-106,-10],right:[-3,0,0]},hands:{left:hand('open','palm')}});
  if(key==='fistPump')Object.assign(p,{mouth:'smile',eyes:'happy',arms:{left:[-28+5*beat,-114+13*beat,3*beat],right:[-3,0,0]},hands:{left:hand('fist','back')}});
  if(key==='welcome')Object.assign(p,{mouth:'smile',arms:{left:[-40,-63,-18],right:[-40,-63,-18]},hands:{left:hand('palmUp','up'),right:hand('palmUp','up')}});
+ if(key==='seva')Object.assign(p,{mouth:'smile',eyes:'happy',brows:'neutral',y:4*w,angle:2*w,arms:{left:[-38,-58,-14],right:[-38,-58,14]},hands:{left:hand('palmUp','up'),right:hand('palmUp','up')}});
+ if(key==='bless')Object.assign(p,{mouth:'smile',eyes:'happy',brows:'raised',angle:-2*w,arms:{left:[-3,0,0],right:[-52,-96,8]},hands:{left:hand('relaxed','back'),right:hand('open','palm')}});
+ if(key==='clap')Object.assign(p,{mouth:'laugh',eyes:'happy',brows:'raised',arms:{left:[-30,-104,18],right:[-30,-104,-18]},hands:{left:hand('open','palm'),right:hand('open','palm')}});
+ if(key==='stretch')Object.assign(p,{mouth:'O',eyes:'closed',brows:'raised',y:-4*w,arms:{left:[-150,-12,6],right:[-150,-12,-6]},hands:{left:hand('open','palm'),right:hand('open','palm')}});
  if(key==='okay')Object.assign(p,{mouth:'smile',arms:{left:[-39,-111,-3],right:[-3,0,0]},hands:{left:hand('okay','palm')}});
  if(key==='pinch')Object.assign(p,{mouth:'EE',brows:'raised',arms:{left:[-36,-107,8*beat],right:[-3,0,0]},hands:{left:hand('pinch','palm')}});
  if(key==='countOne')Object.assign(p,{mouth:['closed','EE','A'][Math.floor(t*5)%3],arms:{left:[-33,-117,-5],right:[-3,0,0]},hands:{left:hand('point','palm')}});

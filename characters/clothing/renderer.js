@@ -160,6 +160,13 @@ function garmentBodiceSvg(){
  const body=`M542 1005 C499 1012 434 1017 381 1027 Q347 1032 330 1061 Q326 1069 325 1080 Q370 1142 426 1194 ${left} Q627 ${hem+28} ${627+half} ${hem} ${right} Q884 1142 929 1080 Q928 1069 924 1061 Q907 1032 873 1027 C820 1017 755 1012 712 1005 ${opening}Z`;
  if(d.layeredVest)return punjabiVestKurtaSvg(hem,half);
  let a=rigFill('M551 823 H703 C699 888 695 939 699 966 Q701 990 724 1008 L710 1128 H544 L530 1008 Q553 989 555 966 C559 938 555 886 551 823Z','url(#skinFill)')+rigFill(body);
+ if(t.template==='dress'||t.template==='tunic'){
+  // Soft side shadow and light panel give the long garment volume; clipped to the bodice.
+  a+=`<defs><clipPath id="dressDepthClip"><path d="${body}"/></clipPath></defs><g clip-path="url(#dressDepthClip)">`+
+   `<path d="M${627-half} 1000 C${627-half+42} 1200 ${627-half+30} ${hem-160} ${627-half+72} ${hem} L${627-half} ${hem}Z" fill="${bodyShade(rigCloth(),.16)}" opacity=".5"/>`+
+   `<path d="M${627+half-16} 1040 C${627+half-58} 1240 ${627+half-40} ${hem-200} ${627+half-72} ${hem} L${627+half} ${hem} L${627+half} 1040Z" fill="#ffffff" opacity=".07"/>`+
+   `</g>`;
+ }
  if(d.pattern==='stripe'){
   a+=`<defs><clipPath id="rigGarmentClip"><path d="${body}"/></clipPath></defs><g clip-path="url(#rigGarmentClip)">`;
   for(let y=1110;y<hem;y+=75)a+=`<path d="M300 ${y} H950" stroke="#fffdfa" stroke-width="21" opacity=".65"/>`;a+='</g>';
@@ -220,6 +227,13 @@ function garmentBodiceSvg(){
  if(d.bow)a+=rigFill('M616 1060 L574 1038 V1088 L616 1076 H638 L680 1088 V1038 L638 1060Z','#161011');
  if(t.hem<1500)a+=rigFill(`M${627-half} ${hem-18} Q627 ${hem-3} ${627+half} ${hem-18} L${627+half} ${hem} Q627 ${hem+20} ${627-half} ${hem}Z`,bodyShade(rigCloth(),.09));
  return a+rigDetail(`M426 1194 ${left} Q627 ${hem+28} ${627+half} ${hem} ${right}`,4)+rigDetail(`M${627-half+5} ${hem-15} Q627 ${hem+11} ${627+half-5} ${hem-15}`,3);
+}
+// Sleeveless tops draw the near arm over the bodice, hiding one shoulder strap.
+// These matching caps restore a symmetric strap over both shoulders.
+function sleevelessStrapsSvg(){
+ const c=rigCloth();
+ return rigFill('M542 1005 C499 1012 434 1017 381 1027 Q347 1032 330 1061 Q352 1096 384 1116 Q470 1058 542 1042Z',c)+
+  rigFill('M712 1005 C755 1012 820 1017 873 1027 Q907 1032 924 1061 Q902 1096 870 1116 Q784 1058 712 1042Z',c);
 }
 function shoulderChunniSvg(){
  if(state.headwear!=='chunni')return '';

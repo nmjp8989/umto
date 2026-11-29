@@ -4,6 +4,7 @@
  if(new URLSearchParams(location.search).has('missionBridge'))return;
  const A=UmtoAttachments,assets=UMTO_PROPS,NS='http://www.w3.org/2000/svg',KEY='umto-worlds-v1';
  const I=()=>[1,0,0,1,0,0],uid=()=>crypto.randomUUID?crypto.randomUUID():'e-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+ const isVehicle=asset=>(assets[asset]?.tags||[]).includes('vehicle');
  let worlds={},active=null,objects={},actors={},seats={},selected=null,drag=null,loading=false;
  try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.version===1&&saved.worlds)worlds=saved.worlds;}catch{}
  const back=document.createElementNS(NS,'g'),front=document.createElementNS(NS,'g'),guides=document.createElementNS(NS,'g');
@@ -52,7 +53,7 @@
  }renderObjects();}
  function renderObjects(seconds=scene.elapsed){for(const o of Object.values(objects)){
   const g=sceneCanvas.querySelector('[data-entity="'+o.id+'"]');if(!g)continue;g.setAttribute('transform',transform(world(o.id)));
-  if(o.asset==='scooter'&&(scene.playing||moving?.prop===o.id)&&Object.values(seats).includes(o.id))for(const el of g.querySelectorAll('[data-wheel-spoke]'))el.setAttribute('transform',`rotate(${(moving?performance.now()/1000:seconds)*240} ${el.dataset.wheelSpoke==='rear'?-135:135} -35)`);
+  if(isVehicle(o.asset)&&(scene.playing||moving?.prop===o.id)&&Object.values(seats).includes(o.id))for(const el of g.querySelectorAll('[data-wheel-spoke]'))el.setAttribute('transform',`rotate(${(moving?performance.now()/1000:seconds)*240} ${el.dataset.cx||(el.dataset.wheelSpoke==='rear'?-135:135)} ${el.dataset.cy||-35})`);
  }selection();}
  function selection(){guides.replaceChildren();if(!selected)return;const node=sceneCanvas.querySelector('[data-entity="'+selected+'"]');if(!node)return;
  try{const box=node.getBBox(),m=relative(node),r=document.createElementNS(NS,'rect');for(const [k,v] of Object.entries({x:box.x-8,y:box.y-8,width:box.width+16,height:box.height+16,rx:8,fill:'none',stroke:'#2785cf','stroke-width':2,'stroke-dasharray':'6 5',transform:transform(matrix(m))}))r.setAttribute(k,v);guides.append(r);}catch{}
@@ -82,9 +83,9 @@
   actors[actor]||={};
   if(!seats[actor]&&!actors[actor].standing)actors[actor].standing={view:a.view,action:a.action};
   seats[actor]=prop;
-  a.action='smile';a.view=objects[prop].asset==='scooter'?'right':'front';
+  a.action='smile';a.view=isVehicle(objects[prop].asset)?'right':'front';
   rebuildSceneCast();drawSceneCastControls();save();inspect();
-  status(objects[prop].asset==='scooter'?'Riding: character snapped to the seat, hands on the handlebars and feet on the footrest.':'Sitting: character snapped to the sofa. Drag the furniture to move them together.');
+  status(isVehicle(objects[prop].asset)?'Riding: character snapped to the seat, hands on the handlebars and feet on the footrest.':'Sitting: character snapped to the sofa. Drag the furniture to move them together.');
   return true;
  }
  function stand(id){
@@ -114,13 +115,13 @@
    for(const p of Object.values(objects))for(const anchor of Object.keys(p.anchors))if(compatible(o.id,p.id,anchor))entries.push([p.id+'|'+anchor,assets[p.asset].label+' · '+anchor]);
    if(entries.length)chooser('Attach to',entries,v=>attach(o.id,...v.split('|')));
    if(o.parent){const p=document.createElement('small');p.textContent='Attached to '+o.parent.anchor;card.append(p);button('Detach',()=>detach(o.id));}
-   if(o.anchors.seat){for(const [i,a] of scene.cast.entries())if(seatAvailable(actorId(a),o.id))button((o.asset==='scooter'?'Ride with':'Seat')+' character '+(i+1),()=>sit(actorId(a),o.id));}
+   if(o.anchors.seat){for(const [i,a] of scene.cast.entries())if(seatAvailable(actorId(a),o.id))button((isVehicle(o.asset)?'Ride with':'Seat')+' character '+(i+1),()=>sit(actorId(a),o.id));}
    if(o.asset==='cup'&&o.parent&&!objects[o.parent.entity])button('Drink',()=>drink(o.parent.entity,o.id));
-   if(o.asset==='scooter'&&Object.values(seats).includes(o.id))button('Ride across scene',()=>ride(o.id));
+   if(isVehicle(o.asset)&&Object.values(seats).includes(o.id))button('Ride across scene',()=>ride(o.id));
    button('Remove',()=>remove(o.id));
   }else{
    if(seats[selected])button('Stand up',()=>stand(selected));
-   for(const o of Object.values(objects))if(seatAvailable(selected,o.id))button((o.asset==='scooter'?'Ride ':'Sit on ')+assets[o.asset].label,()=>sit(selected,o.id));
+   for(const o of Object.values(objects))if(seatAvailable(selected,o.id))button((isVehicle(o.asset)?'Ride ':'Sit on ')+assets[o.asset].label,()=>sit(selected,o.id));
   }
   card.append(buttons);root.append(card);
  }
@@ -149,7 +150,7 @@
   const pelvis=node.svg.querySelector('[data-rig-pelvis]');if(pelvis)pelvis.setAttribute('display','none');
   const shape=node.svg.querySelector('[data-body-shape] > g');if(!shape)return;
   const group=document.createElementNS(NS,'g');group.dataset.seatedLegs='';
-  const riding=prop.asset==='scooter',c=actor.appearance.trouserColour||'#52645b',shoe=actor.appearance.shoeColour||'#e6dfce';
+  const riding=isVehicle(prop.asset),c=actor.appearance.trouserColour||'#52645b',shoe=actor.appearance.shoeColour||'#e6dfce';
   const art=riding
    ?`<path d="M470 1390Q625 1365 770 1410Q870 1450 928 1575L1015 1745L925 1795L836 1645Q795 1580 680 1550L495 1500Z" fill="${c}"/><path d="M930 1765L1018 1744L1100 1805Q1120 1837 1080 1847H920Z" fill="${shoe}"/>`
    :`<path d="M490 1395Q575 1380 635 1430L626 1490Q570 1530 525 1610L508 1835H403L405 1630Q407 1532 438 1480Z" fill="${c}"/><path d="M630 1430Q715 1380 793 1400L837 1490Q878 1545 865 1640L857 1835H745L735 1625Q733 1555 675 1525Z" fill="${c}"/><path d="M412 1822H514L544 1873Q547 1903 518 1908H365Q343 1886 371 1861Z M748 1822H853L895 1863Q922 1899 882 1908H727Z" fill="${shoe}"/><path d="M518 1565Q506 1588 506 1612M775 1565Q796 1580 799 1610" stroke="#43505b" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>`;
@@ -161,10 +162,10 @@
   const held=Object.values(objects).filter(o=>o.parent?.entity===id&&['leftHand','rightHand'].includes(o.parent.anchor));
   for(const o of held){
    const side=o.parent.anchor==='leftHand'?-1:1,which=side===-1?'left':'right';
-   const carrying=point(node.svg,side===-1?510:780,prop?.asset==='scooter'?1125:1245);
+   const carrying=point(node.svg,side===-1?510:780,prop&&isVehicle(prop.asset)?1125:1245);
    if(prop)poses[which]=reach(node,side,carrying);
    else poses[which]=[-10,-95,0];
-   hands[which]={pose:'fist',view:prop?.asset==='scooter'?'edge':'palm'};
+   hands[which]={pose:'fist',view:prop&&isVehicle(prop.asset)?'edge':'palm'};
    if(drinking?.actor===id&&drinking.prop===o.id){
     const t=Math.min(1,(performance.now()-drinking.start)/2400),lift=Math.sin(t*Math.PI);
     const rect=node.layers.mouthGroup.getBoundingClientRect();
@@ -201,7 +202,7 @@
      node.svg.setAttribute('x',Number(node.svg.getAttribute('x'))+seat[4]-pelvis.x);
      node.svg.setAttribute('y',Number(node.svg.getAttribute('y'))+seat[5]-pelvis.y);
      const poses={},hands={};
-     if(prop.asset==='scooter'){
+     if(isVehicle(prop.asset)){
       // Independently pose the arms: no artificial merging of shoulder sockets.
       const m=A.multiply(world(prop.id),prop.anchors.handlebar),target={x:m[4],y:m[5]-14};
       poses.left=reach(node,-1,{x:target.x-14,y:target.y+9});
