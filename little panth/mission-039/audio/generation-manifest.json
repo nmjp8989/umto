@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "e22f90cdb5553e6cdd2e4c17483d35d43d4097aabf3da6eab3b953e3bcbaf55d",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਕਿਸਾਨ ਦੇ ਕੋਠੇ ਵਿੱਚ ਪਸ਼ੂਆਂ ਲਈ ਸੁੱਕਾ ਘਾਹ ਰੱਖਿਆ ਹੋਇਆ ਸੀ। ਕੋਠੇ ਦੇ ਕੋਨੇ ਵਿੱਚ ਇੱਕ ਵੱਡੀ ਲੱਕੜ ਦੀ ਖੁਰਲੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "e62d84f66b8b62f7dbc9e6cf230974d80ab5a0a8a7b0d6f422547fcaf9a5eda2",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਕੁੱਤਾ ਖੁਰਲੀ ਕੋਲ ਆਇਆ ਅਤੇ ਘਾਹ ਉੱਤੇ ਆਰਾਮ ਕਰਨ ਲੱਗਾ। ਉੱਥੇ ਉਸ ਨੂੰ ਨਿੱਘ ਅਤੇ ਸੁਖ ਮਿਲ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "239b8a2282c13eb5c497e5700c56bdd94a9af7b9356739e4b7584ce32eb11f8f",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਮ ਨੂੰ ਇੱਕ ਬਲਦ ਖੇਤ ਵਿੱਚ ਕੰਮ ਕਰ ਕੇ ਵਾਪਸ ਆਇਆ। ਉਹ ਬਹੁਤ ਥੱਕਿਆ ਅਤੇ ਭੁੱਖਾ ਸੀ। ਉਸ ਨੇ ਖੁਰਲੀ ਵਿੱਚ ਪਿਆ ਘਾਹ ਵੇਖਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "e84e176ef04968dccc87e9de0d0397f392bedcf1e0dd670c9a6a13de424492de",
+    "voice": "Aoede",
+    "text": "ਬਲਦ ਹੌਲੀ ਹੌਲੀ ਅੱਗੇ ਵਧਿਆ, ਪਰ ਕੁੱਤਾ ਤੁਰੰਤ ਉੱਠ ਕੇ ਉਸ ਵੱਲ ਭੌਂਕਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "08f3461fb7fbcc9bca0dc4248c2e3f7224e47aaf5770a1074c30d7f78b38cce4",
+    "voice": "Orus",
+    "text": "ਇਹ ਮੇਰੀ ਥਾਂ ਹੈ! ਤੂੰ ਇੱਥੇ ਨਾ ਆਵੀਂ। ਮੈਂ ਕਿਸੇ ਨੂੰ ਵੀ ਇਸ ਘਾਹ ਕੋਲ ਨਹੀਂ ਆਉਣ ਦੇਵਾਂਗਾ।",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "bc83c8bf8a62f8b5870925f1208c836064281a28ae354ad7ebe69ebd22be548a",
+    "voice": "Aoede",
+    "text": "ਬਲਦ ਹੈਰਾਨ ਹੋਇਆ। ਉਸ ਨੇ ਪਿਆਰ ਨਾਲ ਕੁੱਤੇ ਨੂੰ ਸਮਝਾਉਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "c322dce59e3070834333de5b351644b7900e46b199176b04257a0461f4d7d22d",
+    "voice": "Iapetus",
+    "text": "ਦੋਸਤ, ਤੂੰ ਤਾਂ ਘਾਹ ਖਾਂਦਾ ਹੀ ਨਹੀਂ। ਮੈਨੂੰ ਇਹ ਘਾਹ ਖਾਣ ਦੀ ਲੋੜ ਹੈ। ਤੂੰ ਕਿਸੇ ਹੋਰ ਥਾਂ ਆਰਾਮ ਕਰ ਸਕਦਾ ਹੈਂ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "de37b671ffabdc1f5d8e0ac4609816a3c9874c40b68ea9ed581e79e6086b7b5b",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤੇ ਨੇ ਆਪਣੀ ਜ਼ਿੱਦ ਨਹੀਂ ਛੱਡੀ। ਬਲਦ ਭੁੱਖਾ ਹੀ ਇੱਕ ਪਾਸੇ ਖੜ੍ਹਾ ਰਿਹਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "7db05c655123f431081a33718603088981a1190fcfb208f5137a27f482b5b336",
+    "voice": "Aoede",
+    "text": "ਕੁਝ ਦੇਰ ਬਾਅਦ ਕੁੱਤੇ ਨੇ ਵੇਖਿਆ ਕਿ ਬਲਦ ਕਿੰਨਾ ਥੱਕਿਆ ਹੋਇਆ ਸੀ। ਉਸ ਨੇ ਸੋਚਿਆ ਕਿ ਮੇਰੀ ਜ਼ਿੱਦ ਨਾਲ ਇਸ ਦਾ ਨੁਕਸਾਨ ਹੋ ਰਿਹਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "4e1a081edb6b8a37711be2cc60693bf57ba82883d7352727df620cd0cba9cc0d",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤਾ ਖੁਰਲੀ ਤੋਂ ਪਾਸੇ ਹੋ ਗਿਆ। ਬਲਦ ਨੇ ਖੁਸ਼ ਹੋ ਕੇ ਆਪਣਾ ਘਾਹ ਖਾਧਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "70e572b238608c24476151609e416241837dd91566202c2ec37a1d8ae74c91aa",
+    "voice": "Aoede",
+    "text": "ਬਲਦ ਨੇ ਕੁੱਤੇ ਦਾ ਧੰਨਵਾਦ ਕੀਤਾ। ਕੁੱਤੇ ਨੂੰ ਵੀ ਨੇੜੇ ਹੀ ਆਰਾਮ ਕਰਨ ਲਈ ਖੁੱਲ੍ਹੀ ਥਾਂ ਮਿਲ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "a91949c0c7311d3125845920a10bed648ec7890251fe509d5f42ca3047d21c73",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਜੋ ਚੀਜ਼ ਸਾਡੇ ਕੰਮ ਨਹੀਂ ਆਉਂਦੀ, ਉਸ ਨੂੰ ਦੂਜਿਆਂ ਦੇ ਕੰਮ ਆਉਣ ਦਿਓ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
