@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
+  <title>dove — mission-010</title>
+  <defs><linearGradient id="dove-feather" x2=".27" y2="1"><stop stop-color="#fff7e5"/><stop offset=".63" stop-color="#e6ddd9"/><stop offset="1" stop-color="#cdc4c8"/></linearGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="dove" transform="translate(736 268)" stroke-linecap="round" stroke-linejoin="round" data-speaking="false">
+    <g id="dove-feet" fill="none" stroke="#a77e71" stroke-width="4.2">
+      <path d="M-14-24-17 0m39-22-2 21m-36 0-13 3m13-3 10 3m24-2-8 4m9-5 13 2"/>
+    </g>
+    <path d="M43-52q45-4 81 1-10 24-32 32L35-27Z" fill="url(#dove-feather)" stroke="#a89a9f" stroke-width="3.4"/>
+    <path d="m69-39 40-7m-36 16 27-5" fill="none" stroke="#b7aaae" stroke-width="2.4"/>
+    <path d="M-49-68q16-12 41-5 38-4 71 23 8 17-12 31-30 21-76 9-29-8-34-29-2-18 10-29Z" fill="url(#dove-feather)" stroke="#a99ba0" stroke-width="4.1"/>
+    <g id="dove-wing">
+      <path d="M-18-62q28-12 76 7 18 8 33 27-40 19-74 11-30-7-44-21-6-12 9-24Z" fill="url(#dove-feather)" stroke="#a699a3" stroke-width="3.6"/>
+      <path d="M-12-52q28-11 73 8m-65 9q22-6 52 8m-44-3q10 3 15 7" fill="none" stroke="#c1b4ba" stroke-width="2.6"/>
+      <path d="M-14-55q22-7 41-6" fill="none" stroke="#fff3df" stroke-width="3.9"/>
+    </g>
+    <g id="dove-head">
+      <path d="M-72-72q-5-27 15-39 26-16 46 2 18 14 11 35-6 13-25 21-38 12-47-19Z" fill="url(#dove-feather)" stroke="#aa9da4" stroke-width="3.9"/>
+      <path d="M-57-103q13-9 28-6m-34 28q8-6 15-4" fill="none" stroke="#fff6e3" stroke-width="4"/>
+      <path d="M-20-67q12-11 17-19" fill="none" stroke="#b5a7b7" stroke-width="5" opacity=".75"/>
+      <path id="dove-lower-beak" d="M-69-77-87-75l17 9 5-5Z" fill="#bd8c68" stroke="#9e725d" stroke-width="1.9"/>
+      <path d="m-67-84-22 10 19 2Z" fill="#d2a177" stroke="#9e725d" stroke-width="1.9"/>
+      <g id="dove-eye"><ellipse cx="-50" cy="-88" rx="7.6" ry="8.7" fill="#bc998b"/><circle cx="-50" cy="-88" r="5.5" fill="#56494a"/><circle cx="-51.4" cy="-90" r="1.8" fill="#fff4de"/></g>
+      <path id="dove-lid" d="M-56-88q5 5 12 0" fill="none" stroke="#857377" stroke-width="2.3" opacity="0"/>
+    </g>
+  </g>
+</svg>

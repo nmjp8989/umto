@@ -64,21 +64,10 @@
       <path d="M-35-18l16-7 10 9 13-9 10 7 8-8 13 8q3 33-35 35-36-2-35-35Z"
         fill="url(#egg-cream)" stroke="#c0996a" stroke-width="2.3" stroke-linejoin="round"/>
     </g>
-    <g id="chick-art" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-13 0l-3 14m18-12 3 12m-25 1 8-1m13 1 9-1" fill="none" stroke="#b97849" stroke-width="3.3"/>
-      <path d="M-26-15q-8-5-11-15 12-4 19 7" fill="#e8b363" stroke="#be884a" stroke-width="2"/>
-      <ellipse cx="-6" cy="-14" rx="29" ry="20" fill="url(#chick-down)" stroke="#be884a" stroke-width="2.4"/>
-      <path d="M-17-25q11-8 19 1 2 9-13 14-10 1-10-7" fill="#e9b758" stroke="#cb9851" stroke-width="1.9"/>
-      <path d="M-3-45q0-8-8-13 12-1 16 8 6-8 13-5l-4 6q13-2 19 11 6 17-10 23-21 7-31-10-3-12 5-20Z"
-        fill="url(#chick-down)" stroke="#bf8a4f" stroke-width="2.4"/>
-      <path d="M29-34l16 4-14 7Z" fill="#e5a05b" stroke="#bc804a" stroke-width="1.8"/>
-      <circle cx="23" cy="-35" r="2.7" fill="#4b3a36"/>
-      <circle cx="24" cy="-35.8" r=".8" fill="#fffaeb"/>
-      <ellipse cx="16" cy="-25" rx="5" ry="2.4" fill="#eaab70" stroke="none"/>
-    </g>
+    <g data-animal-src="../../animals/chicken/chick-014.svg" data-animal-id="chick-art"/>
     <g id="hen-art">
       <ellipse cy="-2" rx="75" ry="15" fill="url(#stage-shadow)"/>
-      <image href="../assets/props/chicken.svg" x="-112" y="-164" width="224" height="166"/>
+      <image href="../../animals/chicken/character.svg" x="-112" y="-164" width="224" height="166"/>
     </g>
   </defs>
 

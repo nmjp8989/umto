@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
+  <title>sparrow — mission-009</title>
+  <defs><linearGradient id="feathers" x2=".38" y2="1"><stop stop-color="#c8a575"/><stop offset="1" stop-color="#986c53"/></linearGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="sparrow" transform="translate(1040 315)" stroke-linecap="round" stroke-linejoin="round" data-speaking="false">
+    <path d="M-14-17-17 2m31-20-2 20m-31 1h-9m12 0h7m20 0h14" fill="none" stroke="#865742" stroke-width="3.5"/>
+    <g id="sparrow-body">
+      <path d="m26-30 48 2-19 20-32-3Z" fill="#8c684f" stroke="#765740" stroke-width="3.2"/>
+      <path d="M32-26q14 15-2 25-19 13-49 1-24-12-18-32 8-17 31-16 29 0 38 22Z" fill="#ead8ae" stroke="#977657" stroke-width="3.4"/>
+      <path d="M7-44q26-2 43 14-12 22-32 20-18-6-29-22Z" fill="url(#feathers)" stroke="#8b654d" stroke-width="3"/>
+      <path d="M3-30q13 1 27 12m-21-16q13 2 24 11" fill="none" stroke="#ebcf9d" stroke-width="2.6"/>
+    </g>
+    <g id="sparrow-head">
+      <path d="M-51-56q6-23 30-24 23 0 30 22 4 18-16 29-20 9-37-5-10-10-7-22Z" fill="url(#feathers)" stroke="#89644e" stroke-width="3.2"/>
+      <path d="M-47-53q12-14 28-10 17 10 12 24-13 18-33 5-10-8-7-19Z" fill="#f2dfb7"/>
+      <path id="sparrow-beak" d="M-47-44l-16-1 13 10 5-6Z" fill="#c48d51" stroke="#9b693f" stroke-width="1.9"/>
+      <path d="m-46-51-18 7 17 2Z" fill="#dca65f" stroke="#9b693f" stroke-width="1.9"/>
+      <g id="sparrow-eye"><ellipse cx="-31" cy="-53" rx="5.4" ry="6.2" fill="#46352d"/><circle cx="-32.6" cy="-55" r="1.7" fill="#fff5d9"/></g>
+      <path id="sparrow-lid" d="M-35-53q5 5 10 0" fill="none" stroke="#644a38" stroke-width="2.2" opacity="0"/>
+    </g>
+  </g>
+</svg>

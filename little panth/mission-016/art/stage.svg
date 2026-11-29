@@ -80,39 +80,7 @@
   </g>
   <g id="cleared-jug"/>
   <g id="fox-mount"/>
-  <g id="stork" data-speaking="false" stroke-linecap="round" stroke-linejoin="round">
-    <g id="stork-far-leg" fill="none" stroke="#a56a57" stroke-width="7">
-      <path d="M-5-176l-13 83 15 84m-1 0h-30m32 0-22 8"/>
-      <path d="M-4-9Q-11-11-17-10" stroke="#ca8a66" stroke-width="3"/>
-    </g>
-    <g id="stork-near-leg" fill="none" stroke="#b87960" stroke-width="8">
-      <path d="M25-172l17 76-9 88m0 0H1m32 0-20 10"/>
-      <path d="M28-97q14-3 14 3" stroke="#d79672" stroke-width="3.3"/>
-    </g>
-    <path id="neck-guide" fill="none" stroke="#b1a798" stroke-width="40"/>
-    <path id="neck-feathers" fill="none" stroke="#f5e8cf" stroke-width="34"/>
-    <path id="neck-light" fill="none" stroke="#fff4dc" stroke-width="3.8" opacity=".65"/>
-    <g id="stork-body">
-      <path d="M-80-184q12-34 60-42 52-8 77 27 15 19 41 23l-10 17-27 4q-19 32-72 31-50-4-65-27-10-10-4-33Z"
-        fill="url(#stork-feather)" stroke="#b2a697" stroke-width="3"/>
-      <path d="M-27-204q49-15 76 13 16 17 53 19l-17 17q-53 21-99-8-22-15-13-41Z"
-        fill="url(#stork-wing)" stroke="#645e67" stroke-width="3.2"/>
-      <path d="M-24-194q38-14 61 9 19 16 47 15M-16-169q42 21 75 11" fill="none" stroke="#a6a0a0" stroke-width="3.2"/>
-      <path d="M-72-179q9-24 36-28m-31 41q9 18 38 23" fill="none" stroke="#fff3d5" stroke-width="3.8"/>
-    </g>
-    <g id="stork-head">
-      <path id="stork-lower-beak" d="M-26 1-123 0q47 14 99 10Z" fill="#cf855a" stroke="#995c48" stroke-width="2.4"/>
-      <path d="M-124 0-31-13-18 0-31 6Z" fill="#df9b66" stroke="#a36850" stroke-width="2.4"/>
-      <path d="M-109-1l69-8" stroke="#f1bf86" stroke-width="1.8"/>
-      <path d="M-31-20q8-18 30-15 28 2 34 25 3 22-18 35-23 13-40-5-13-13-6-40Z"
-        fill="url(#stork-feather)" stroke="#b1a595" stroke-width="3"/>
-      <path d="M15-27q19-6 26 0-4 10-15 12" fill="#f5e7cc" stroke="#b1a595" stroke-width="2.4"/>
-      <path d="M-29-5q15-9 22 1-5 11-22 9Z" fill="#cb8b6d" opacity=".79"/>
-      <ellipse id="stork-eye" cx="-15" cy="-10" rx="5" ry="5.8" fill="#4e4244"/>
-      <circle id="stork-eye-glint" cx="-16.4" cy="-11.7" r="1.2" fill="#fff4d8"/>
-      <path id="stork-lid" d="M-20-9q4 3 10 0" fill="none" stroke="#76645f" stroke-width="2.2" opacity="0"/>
-    </g>
-  </g>
+  <g data-animal-src="../../animals/stork/mission-016.svg" data-animal-id="stork"/>
 
   <g id="table" stroke-linecap="round" stroke-linejoin="round">
     <path d="M484 550h24l-6 64-21 6Zm313 0h25l8 64-22 2Zm-52-16 19 1 2 59-16-3Zm-212 0 18 2-5 56-15-1Z"

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="450 250 820 460">
+  <title>lion — mission-006</title>
+  <defs><radialGradient id="gold" cx=".48" cy=".2" r=".85"><stop stop-color="#ffe8ad"/><stop offset=".62" stop-color="#f1b766"/><stop offset="1" stop-color="#c67b3b"/></radialGradient>
+<linearGradient id="lion-face-gold" x2=".3" y2="1"><stop stop-color="#ffe1a0"/><stop offset=".58" stop-color="#edb268"/><stop offset="1" stop-color="#d4934e"/></linearGradient>
+<radialGradient id="mane"><stop stop-color="#bb673a"/><stop offset=".68" stop-color="#9c4c2f"/><stop offset="1" stop-color="#733c2b"/></radialGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="lion" transform="translate(844 600)" stroke-linejoin="round" stroke-linecap="round">
+   <g id="tail">
+     <path d="M113-118C171-151 223-145 235-110S228-48 204-27" stroke="#af743e" stroke-width="17" fill="none"/>
+     <path d="M113-121C176-150 222-139 231-108S222-50 204-30" stroke="#edb163" stroke-width="10" fill="none"/>
+     <path d="M208-43C198-38 184-28 183-11Q195-14 200-8Q225-14 220-34L217-45L211-37Z" fill="#88462f" stroke="#713c2c" stroke-width="3"/>
+   </g>
+   <path d="M-47-102C-58-70-60-26-57 9Q-54 24-18 22Q0 19-5 7L-22-3L-13-91Z" fill="#bf8346" stroke="#996239" stroke-width="4"/>
+   <path d="M78-112C102-99 109-66 103-40L94-3Q86 2 88 14Q105 23 129 17Q139 12 135 1L130-7L138-75Z" fill="#be8344" stroke="#996239" stroke-width="4"/>
+   <path d="M-105-147C-71-175-19-184 43-177C107-179 142-153 147-114C151-82 133-63 117-48L112-7C127-5 132 2 128 13C124 26 86 27 76 16C70 7 76-5 79-12L76-72C54-53 20-50-12-58C-46-52-82-62-101-83Z" fill="url(#gold)" stroke="#b47b42" stroke-width="4.5"/>
+   <path d="M-56-156C9-178 87-166 116-139" fill="none" stroke="#ffe0a0" stroke-width="9" opacity=".58"/>
+   <path d="M54-109C75-124 107-120 112-99C117-85 103-68 90-64" fill="none" stroke="#ca914d" stroke-width="4" opacity=".6"/>
+   <path d="M87 15l1-8m15 10 1-8m14 6 1-6" fill="none" stroke="#b77e49" stroke-width="2.6"/>
+   <g id="lion-paw">
+     <path d="M-119-115C-140-99-137-72-139-45L-146-5C-163-1-171 8-163 18C-156 29-115 29-104 19C-96 11-102 1-112-3L-96-56C-80-75-83-109-99-118Z" fill="url(#lion-face-gold)" stroke="#ad6b3e" stroke-width="4.5"/>
+     <path d="M-154 18l2-8m14 12 2-11m14 10 1-10" stroke="#c1874e" stroke-width="2.8" fill="none"/>
+   </g>
+   <g id="lion-face" transform="translate(-89 -143)">
+     <path d="M-71-76C-95-104-102-83-99-65L-114-52L-108-33Q-128-14-114 9L-117 35L-101 46L-104 68L-83 76L-78 98L-56 103L-43 121L-19 119L0 135L19 120L42 121L56 104L79 99L83 79L104 68L102 47L118 32L111 13Q125-9 112-30L117-51L101-64Q103-93 82-89L65-105L44-101L23-111L1-103L-20-112L-41-103L-61-104Z" fill="url(#mane)" stroke="#82462e" stroke-width="5"/>
+     <path d="M-73-53Q-99-76-86-91Q-70-100-57-71M59-73Q75-103 93-89Q104-74 78-51" fill="#d29353" stroke="#8f512f" stroke-width="4"/>
+     <path d="M-74-64Q-91-80-82-83Q-72-88-64-69M68-69Q79-89 87-82Q93-75 77-63" fill="#9d6042"/>
+     <g stroke="#d28a4c" stroke-width="3.5" opacity=".52" fill="none">
+       <path d="M-48-90Q-66-69-65-41M-88-35Q-100-5-88 22M-87 47Q-81 71-63 83M-49 91L-34 109M69-88Q83-65 81-44M96-20Q106 6 94 24M88 48Q84 70 64 87M45 97L32 110M-10 113L0 123"/>
+     </g>
+     <path d="M-65-45C-60-76-36-88-9-83Q9-90 32-79C61-74 73-53 72-21L63 23C56 54 35 77 2 79C-34 83-59 58-68 31L-74-4Z" fill="url(#lion-face-gold)" stroke="#bd7d43" stroke-width="3"/>
+     <path d="M-49-58Q-22-78-4-68Q20-78 45-57" fill="none" stroke="#ffe2aa" stroke-width="7" opacity=".75"/>
+     <path d="M-47-38Q-28-48-13-39M13-40Q31-49 48-36" fill="none" stroke="#8c552f" stroke-width="5"/>
+     <g id="lion-eyes">
+       <path d="M-46-24Q-30-40-14-24Q-27-8-43-17ZM14-24Q30-40 46-24Q35-8 18-17Z" fill="#fff1c8" stroke="#6b472e" stroke-width="2.3"/>
+       <ellipse cx="-30" cy="-24" rx="7.8" ry="10" fill="#bd8b39"/><ellipse cx="29" cy="-24" rx="7.8" ry="10" fill="#bd8b39"/>
+       <ellipse cx="-32" cy="-24" rx="4.2" ry="8" fill="#34352b"/><ellipse cx="27" cy="-24" rx="4.2" ry="8" fill="#34352b"/>
+       <circle cx="-33" cy="-27" r="2.1" fill="#fff"/><circle cx="26" cy="-27" r="2.1" fill="#fff"/>
+     </g>
+     <g id="lion-sleep" opacity="1"><path d="M-45-23Q-30-11-14-23M14-23Q30-11 45-23" stroke="#70472f" stroke-width="4.5" fill="none"/></g>
+     <path d="M-14-19Q-28 1-26 23L26 23Q26 2 14-19" fill="#e3a45c" opacity=".62"/>
+     <path d="M-4 27C-15 10-40 14-46 32C-55 54-37 69-17 62Q0 72 16 62C39 72 58 53 47 31C39 13 15 11 4 27Z" fill="#fff0d0"/>
+     <path d="M-28 58Q-25 82 0 84Q26 82 29 59Q0 74-28 58" fill="#efd4a5"/>
+     <path d="M-20 22Q0 10 21 23Q17 38 1 40Q-15 35-20 22Z" fill="#644135"/>
+     <path d="M-12 22Q-1 18 11 22" fill="none" stroke="#9a6a50" stroke-width="3"/>
+     <path d="M0 39v12" stroke="#674238" stroke-width="3"/>
+     <g id="lion-mouth" transform="translate(0 54) scale(1 .1)"><path d="M-21-4Q0-10 21-4Q19 18 0 17Q-18 16-21-4" fill="#633c38"/><path d="M-11 10Q0 4 11 10L8 14H-8Z" fill="#d88e88"/></g>
+     <path d="M0 50Q-13 61-26 51M0 50Q14 61 27 51" stroke="#80513c" stroke-width="2.8" fill="none"/>
+     <g fill="#b88762"><circle cx="-29" cy="35" r="2"/><circle cx="-35" cy="43" r="1.8"/><circle cx="-23" cy="44" r="1.6"/><circle cx="29" cy="35" r="2"/><circle cx="35" cy="43" r="1.8"/><circle cx="23" cy="44" r="1.6"/></g>
+     <path d="M-31 39L-78 29M-34 47L-83 48M32 39L79 29M35 47L83 48" stroke="#fff0ca" stroke-width="1.9" fill="none"/>
+   </g>
+ </g>
+</svg>

@@ -1,0 +1,41 @@
+# Umto animal, bird and other character artwork
+
+This is the central SVG source library for Little Panth. The original art and rig IDs are preserved, including story-specific variants. Existing story players hydrate the referenced artwork into their stage before the animation code binds to its SVG groups.
+
+## Directory
+
+| Folder | Source artwork |
+| --- | --- |
+| ant | Missions 010 and 033 |
+| cat | Missions 032 and 035 |
+| chicken | Original hen/chicken and Mission 014 chick |
+| crow | Mission 005 (also Mission 019) |
+| dog | Sheru (017), Moti (029) |
+| dove | Mission 010 |
+| elephant | Mission 025 |
+| fox | Shared fox and variants 031, 032 |
+| goat | Missions 015, 031 |
+| goose | Mission 026 |
+| grasshopper | Mission 033 |
+| hare | Mission 007 |
+| jackal | Mission 024 |
+| lion | Mission 006 |
+| monkey | Mission 022 |
+| mouse | Missions 006, 018, 035 |
+| ox | Original standalone asset |
+| sheep | Mission 013 sheep rig parts |
+| sparrow | Mission 009 |
+| stork | Mission 016 |
+| tortoise | Mission 007 (also Mission 026) |
+| wolf | Mission 013 |
+| other | Sun, wind, oak and reeds |
+
+## Editing
+
+Edit the SVG here, not the corresponding stage file. Keep existing element IDs, data attributes, local coordinates and joint pivots intact unless the rig is updated together with the artwork. Story-specific movement and dynamic paths remain in each mission's stage.js (or the inline Mission 006 script). For the shared fox, see little panth/fox-character.js.
+
+Some rigs generate body and limb paths in JavaScript, so their source SVG may be incomplete when opened on its own. Review the corresponding playable story for the assembled character. Some variants use story-specific CSS variables or scene paint definitions; those stay in the stage SVG and take precedence over copied preview definitions. Scene backgrounds, props, shadows and human characters remain outside this directory.
+
+The loader imports SVG groups into the stage document rather than using image tags, allowing the existing animation to keep addressing every limb, eye, jaw and other rig ID. Do not change file paths without updating data-animal-src references. Use a local HTTP server (not file://) to preview the stories.
+
+The migration preserves existing visual variants; it does not merge different rigs or redesign their artwork. Audio, dialogue, scene blocking and approval records are unchanged.

@@ -20,7 +20,7 @@ async function run() {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
-    const hens = page.waitForResponse(response => response.url().endsWith('/assets/props/chicken.svg') && response.ok());
+    const hens = page.waitForResponse(response => response.url().endsWith('/animals/chicken/character.svg') && response.ok());
     await page.goto(url + '?test=1');
     await page.waitForFunction(() => window.lp014Test || document.getElementById('loading').textContent.includes('ਨਹੀਂ'));
     assert.deepEqual(errors, []);

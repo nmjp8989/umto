@@ -72,34 +72,7 @@
       <path d="M-24 6q-11-17 5-25 3-14 21-13 11-9 22 5 19 3 17 19 7 14-9 20Q8 17-8 14-17 15-24 6Z" fill="#81995f" stroke="#728a56" stroke-width="1.8"/>
       <path d="M-20-6Q-13-21 8-24q16-3 22 12Q12-19 3-11Z" fill="#a8ad68" opacity=".75"/>
     </g>
-    <g id="goose-pattern" stroke-linejoin="round" stroke-linecap="round">
-      <g data-wing="far">
-        <path d="M33-80Q8-104-33-113Q-70-122-115-115Q-125-112-113-104Q-125-107-127-100Q-119-86-87-79Q-50-60-15-61Q23-57 33-80Z" fill="url(#goose-feathers)" stroke="#818980" stroke-width="3.5"/>
-        <path d="M-107-103Q-58-96-25-87q-24 1-65-5" fill="none" stroke="#a9b1aa" stroke-width="3" opacity=".72"/>
-      </g>
-      <g data-feet="legs" fill="#cd965c" stroke="#9c714d" stroke-width="2">
-        <path d="M-16-46L-15-7 5-2Q9 2 1 5L-22 4Q-27 0-24-6L-26-46Z"/>
-        <path d="M11-43L13-9 32-5Q42 0 29 4L7 4Q2 0 3-8L1-43Z"/>
-      </g>
-      <path data-neck="edge" fill="none" stroke="#747e78" stroke-width="34"/>
-      <path data-neck="fill" fill="none" stroke="url(#goose-feathers)" stroke-width="28"/>
-      <path d="M-101-63Q-79-66-63-77Q-12-109 35-86Q60-76 63-57Q43-35-4-33Q-55-31-88-46L-117-53Z" fill="url(#goose-feathers)" stroke="#747e78" stroke-width="3.6"/>
-      <path d="M-87-51q35 17 78 11 39-2 59-17" fill="none" stroke="#fdf1d6" stroke-width="3.3" opacity=".68"/>
-      <g data-wing="near">
-        <path d="M28-79Q1-110-42-117Q-79-122-126-118Q-141-113-124-104L-119-102Q-130-101-129-96Q-122-87-99-83Q-106-81-99-75Q-81-65-52-62Q-16-50 16-63Q33-69 28-79Z" fill="url(#goose-feathers)" stroke="#798580" stroke-width="3.6"/>
-        <path d="M-113-108q32-1 59 7m-57 8q29-1 53 6m-35 5q27 1 46 8" fill="none" stroke="#a6ada5" stroke-width="2.5" opacity=".74"/>
-      </g>
-      <g data-head="head">
-        <path data-jaw="jaw" d="M16 1Q28 4 42 0Q38 9 24 9L15 6Z" fill="#d19859" stroke="#9a6e48" stroke-width="2.2"/>
-        <path d="M-24-5Q-25-23-7-28Q11-33 23-21Q32-14 27 3Q21 17 1 18Q-19 16-24-5Z" fill="url(#goose-feathers)" stroke="#747e78" stroke-width="3.2"/>
-        <path d="M18-7Q29-10 41-5Q46-3 42 0Q30 5 16 1Z" fill="url(#goose-bill)" stroke="#9a6e48" stroke-width="2.1"/>
-        <ellipse data-eye="eye" cx="8" cy="-13" rx="3.9" ry="5" fill="#3c4845"/>
-        <circle data-glint="glint" cx="9.2" cy="-14.6" r="1.35" fill="#fff5d5"/>
-        <path data-lid="lid" d="M4-13q4 5 8 0" fill="none" stroke="#566862" stroke-width="2" opacity="0"/>
-        <circle cx="26" cy="-4" r="1.2" fill="#995d42" stroke="none"/>
-        <circle data-beak="contact" cx="42" cy="0" r="1" visibility="hidden"/>
-      </g>
-    </g>
+    <g data-animal-src="../../animals/goose/mission-026.svg" data-animal-id="goose-pattern"/>
   </defs>
 
   <g id="pond-sky" data-camera-depth="-.14">

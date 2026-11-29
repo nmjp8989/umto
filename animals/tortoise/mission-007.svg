@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
+  <title>tortoise — mission-007</title>
+  <defs><linearGradient id="tortoise-green" x2=".52" y2="1"><stop stop-color="#a8b674"/><stop offset=".69" stop-color="#7e9958"/><stop offset="1" stop-color="#517747"/></linearGradient>
+<linearGradient id="shell-color" x2=".62" y2="1"><stop stop-color="#d4b471"/><stop offset=".55" stop-color="#b09151"/><stop offset="1" stop-color="#8e703b"/></linearGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="tortoise" stroke-linejoin="round" stroke-linecap="round" data-speaking="false">
+    <path d="M-87-42q-24 13-43 7 3 9 14 11 13 2 32-6Z" fill="#7d975a" stroke="#536649" stroke-width="4.3"/>
+    <path id="tortoise-rear-far" d="M-51-33q-20 21-16 29 8 6 31 1 7-6-3-8l10-16Z" fill="#71824d" stroke="#50664a" stroke-width="4.3"/>
+    <path id="tortoise-front-far" d="M45-29q-4 17 4 24 15 5 28-2 1-7-13-9l-1-14Z" fill="#71824d" stroke="#50664a" stroke-width="4.3"/>
+    <path d="M-82-44q38-24 111-20 38 7 50 24-3 15-28 24-49 18-120 6-20-9-13-34Z" fill="#b3a063" stroke="#786849" stroke-width="4"/>
+    <g id="tortoise-head" transform="translate(72 -47)">
+      <path d="M-37 11q8-21 30-24 4-27 25-39 19-12 42-4 27 7 30 31 3 15-11 27-21 17-52 11L2 17q-24 17-38 8Z" fill="url(#tortoise-green)" stroke="#546f48" stroke-width="4.8"/>
+      <path d="M-33 13q15-14 39-13 33 17 68-5-14 24-47 17L3 18q-22 12-36-5Z" fill="#c4b776" opacity=".85"/>
+      <g id="tortoise-eye">
+        <ellipse cx="54" cy="-32" rx="16.2" ry="17" fill="#fff1c9" stroke="#667644" stroke-width="3.5"/>
+        <ellipse id="tortoise-pupil" cx="60" cy="-31" rx="6.8" ry="9.3" fill="#334133"/><circle cx="62.5" cy="-34.8" r="2.6" fill="#fff7dc"/>
+      </g>
+      <path id="tortoise-lid" d="M40-31q13 11 26-1" fill="none" stroke="#4e6743" stroke-width="3.4" opacity="0"/>
+      <path d="M76-18q4-1 7 2m-31 12q13 8 26 1" fill="none" stroke="#546b40" stroke-width="2.8"/>
+      <path id="tortoise-mouth" d="M53-3q13 7 24 1-6 11-19 8Z" fill="#5e4c3a"/>
+      <path d="M13-28q6-14 22-19" fill="none" stroke="#c0c681" stroke-width="2.8" opacity=".91"/>
+      <circle cx="15" cy="-14" r="2.5" fill="#798f58"/><circle cx="20" cy="-9" r="1.8" fill="#7e955b"/>
+    </g>
+    <path id="tortoise-rear-near" d="M-48-37q-18 2-26 15-11 12-6 20 10 7 37 1 10-6 4-10l-14-4 16-14Z" fill="url(#tortoise-green)" stroke="#536b47" stroke-width="4.7"/>
+    <path id="tortoise-front-near" d="M40-33q-12 3-10 15 2 16 11 18 21 5 40-1 7-4 2-9-5-5-21-7l-6-12Z" fill="url(#tortoise-green)" stroke="#536b47" stroke-width="4.7"/>
+    <path d="M-100-38q-1-41 36-68 35-24 83-22 56 3 80 41 15 24 11 45-87 35-210 4Z" fill="url(#shell-color)" stroke="#715d3d" stroke-width="5.5"/>
+    <path d="M-81-67q18-34 58-47 40-8 73 4l-4 23-39 20-37-13-22 16-28-2Z" fill="#d6b777" opacity=".72"/>
+    <path d="M-101-39q-1 19 19 22 111 24 191-14 6-3 0-13-94 29-210 5Z" fill="#ab8c52" stroke="#725d3e" stroke-width="4.3"/>
+    <path d="M-91-42q9-25 32-43l28 9 20-23-13-22m13 22 38 2 29-20M27-97l24 28-17 22-39 7-26-36m82 7 31-9 13-10m-13 10 19 15m-135 17-48 15" fill="none" stroke="#947440" stroke-width="4.1"/>
+    <path d="M-64-94q19-15 44-21m13 5q23-6 47 1M-89-30q86 23 190-7" fill="none" stroke="#ebc98a" stroke-width="3" opacity=".79"/>
+  </g>
+</svg>

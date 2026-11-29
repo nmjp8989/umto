@@ -413,7 +413,7 @@
   async function prepare() {
     [studio, turtleAsset] = await Promise.all([
       open(document.getElementById('tortoise-geese-studio')),
-      fetch('../mission-007/art/stage.svg').then(async response => {
+      fetch('../../animals/tortoise/mission-007.svg').then(async response => {
         if (!response.ok) throw Error('The tortoise illustration could not be loaded');
         const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
         const art = svg.getElementById('tortoise');

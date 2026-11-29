@@ -2,7 +2,7 @@
   'use strict';
 
   // One drawing and one continuous silhouette for every returning fox.
-  const artURL = new URL('art/fox.svg?v=1', document.currentScript.src);
+  const artURL = new URL('../animals/fox/character.svg?v=1', document.currentScript.src);
   const tx = (node, value) => node.setAttribute('transform', value);
   const op = (node, value) => node.setAttribute('opacity', String(value));
   const round = value => Math.round(value * 100) / 100;

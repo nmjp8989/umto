@@ -528,7 +528,7 @@
   async function prepare() {
     [studio, henSource] = await Promise.all([
       open(document.getElementById('red-hen-studio')),
-      fetch('../assets/props/chicken.svg').then(response => {
+      fetch('../../animals/chicken/character.svg').then(response => {
         if (!response.ok) throw Error('The Studio hen could not load');
         return response.text();
       }).then(svg => new DOMParser().parseFromString(svg, 'image/svg+xml'))

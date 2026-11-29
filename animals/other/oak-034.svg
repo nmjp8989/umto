@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720">
+  <title>oak — oak-034</title>
+  <defs><linearGradient id="bark" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="#c4a279"/><stop offset=".48" stop-color="#a58059"/><stop offset="1" stop-color="#795e46"/></linearGradient>
+<g id="leaf-cluster"><path d="M-123 16Q-143-18-114-47Q-128-83-82-94Q-66-137-21-124Q18-146 50-120Q105-127 111-78Q145-66 140-29Q155 6 114 26Q82 58 34 38Q-5 64-42 43Q-89 53-123 16Z" fill="url(#leaf)" stroke="#76965e" stroke-width="2.5"/><path d="M-111-37Q-88-72-58-62Q-34-111 0-91M14-88Q44-115 72-81M85-61Q111-56 120-30M-103 6Q-66 29-31 13M6 21Q36 39 72 17" stroke="#cbd891" stroke-width="8" fill="none" stroke-linecap="round" opacity=".55"/></g>
+<linearGradient id="leaf" x2=".2" y2="1"><stop stop-color="#c3d08b"/><stop offset=".55" stop-color="#98b16e"/><stop offset="1" stop-color="#668d58"/></linearGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="oak" stroke-linecap="round" stroke-linejoin="round">
+<path id="oak-body" fill="url(#bark)" stroke="#886b4c" stroke-width="3.2"/>
+<path id="oak-grain" stroke="#e1bb89" stroke-width="5" opacity=".62" fill="none"/>
+<g id="oak-canopy"><use href="#leaf-cluster" transform="translate(310 267) scale(1.04)"/><use href="#leaf-cluster" transform="translate(438 195) scale(1.2)"/><use href="#leaf-cluster" transform="translate(521 267) scale(1.08)"/><use href="#leaf-cluster" transform="translate(397 300) scale(.94)"/></g>
+<g id="oak-bough"><path d="M439 401Q490 354 573 314L591 327Q528 378 459 431Z" fill="url(#bark)" stroke="#866b4c" stroke-width="3"/><path d="M459 410Q511 365 576 326" fill="none" stroke="#d5ae7d" stroke-width="4"/><use href="#leaf-cluster" transform="translate(582 296) scale(.78)"/></g>
+<g id="oak-face" transform="translate(414 469)" stroke="#66503a" stroke-linecap="round"><g id="oak-eyes" fill="#5c4836" stroke="none"><ellipse cx="-19" cy="-18" rx="4.8" ry="7"/><ellipse cx="19" cy="-18" rx="4.8" ry="7"/></g><path id="oak-brows" d="M-27-29q8-7 17-2m20 0q9-5 17 2" fill="none" stroke-width="2.7"/><ellipse id="oak-mouth" cy="12" rx="10" ry="1" fill="#75553e" stroke="none" opacity="0"/><path id="oak-smile" d="M-12 9q12 12 24 0" fill="none" stroke-width="2.8"/></g>
+</g>
+</svg>

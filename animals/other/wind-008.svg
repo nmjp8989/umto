@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 720">
+  <title>wind — wind-008</title>
+  <defs><linearGradient id="wind-body" x2=".24" y2="1"><stop stop-color="#e5eeeb"/><stop offset=".63" stop-color="#bad1d4"/><stop offset="1" stop-color="#91aebc"/></linearGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="wind" transform="translate(461 137)" stroke-linecap="round" stroke-linejoin="round" data-speaking="false">
+    <path d="M-127 25q-27 3-34-12 37 5 43-10-24 3-31-12 24 9 45-1" fill="none" stroke="#b0c9cf" stroke-width="5" opacity=".72"/>
+    <path d="M-113 22q-25 0-28-22 2-34 40-39 9-33 41-42 41-13 68 20 36-17 63 13 23-2 38 22 28 1 37 29 7 31-22 38-18 23-41 9-29 18-51 5-27 14-48-2-67 8-97-14Z" fill="url(#wind-body)" stroke="#7c9ca9" stroke-width="5"/>
+    <path d="M-104-17q10-16 31-16 8-24 34-32 19-3 38 10m23 4q27-10 41 7" fill="none" stroke="#edf5ef" stroke-width="4.8" opacity=".88"/>
+    <path d="M-103 25q23 19 53 10 21 12 46 4m78 3q18 4 29-5" fill="none" stroke="#819fad" stroke-width="3.2" opacity=".66"/>
+    <g id="wind-eyes" fill="#3f6071">
+      <ellipse cx="37" cy="-10" rx="6.4" ry="10.1"/><ellipse cx="77" cy="-6" rx="6.4" ry="10.1"/>
+      <circle cx="39" cy="-12" r="2.1" fill="#eaf4f1"/><circle cx="79" cy="-9" r="2.1" fill="#eaf4f1"/>
+    </g>
+    <path id="wind-lids" d="M30-7q6 6 14 0m25 4q7 7 14 0" fill="none" stroke="#456777" stroke-width="3.6" opacity="0"/>
+    <path d="M29-29q10-5 18-1m25 3q10-3 17 4" fill="none" stroke="#6d8e9d" stroke-width="3.2"/>
+    <path id="wind-mouth" d="M88 15q16-4 23 3-2 17-14 14-9-2-9-17Z" fill="#536f7a"/>
+    <path d="M88 15q12 9 23 3" fill="none" stroke="#516f7b" stroke-width="3.1"/>
+  </g>
+</svg>

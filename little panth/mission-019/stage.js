@@ -287,7 +287,7 @@
 
   async function prepare() {
     const [crow] = await Promise.all([
-      openArtwork('../mission-005/art/stage.svg', 'crow', ['feathers', 'wing-color', 'beak-color']),
+      openArtwork('../../animals/crow/mission-005.svg', 'crow', ['feathers', 'wing-color', 'beak-color']),
       window.LittlePanthFox.prepare()
     ]);
     crow.actor.querySelector('#carried-stone')?.remove();

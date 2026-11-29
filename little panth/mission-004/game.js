@@ -152,7 +152,7 @@ function decorate(beat){
     svg('circle',{cx:-9,cy:28,r:13,fill:'#ffecb5'},medal);
   }
   if(['arrival','intro','walk'].includes(mode)&&beat.location==='village'){
-    svg('image',{'data-prop':'chicken',href:'../assets/props/chicken.svg',x:38,y:572,width:148,height:108},props);
+    svg('image',{'data-prop':'chicken',href:'../../animals/chicken/character.svg',x:38,y:572,width:148,height:108},props);
     svg('image',{href:'../assets/props/basket.svg',x:1030,y:556,width:126,height:108},props);
   }
   if(['wash','serve','broom','explain','proud','point','happy','beckon'].includes(mode)&&beat.location==='langar'){

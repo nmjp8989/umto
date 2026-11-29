@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
+  <title>chick-art — chick-014</title>
+  <defs><linearGradient id="chick-down" x2=".49" y2="1">
+      <stop stop-color="#ffe7a0"/>
+      <stop offset="1" stop-color="#eab158"/>
+    </linearGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="chick-art" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-13 0l-3 14m18-12 3 12m-25 1 8-1m13 1 9-1" fill="none" stroke="#b97849" stroke-width="3.3"/>
+      <path d="M-26-15q-8-5-11-15 12-4 19 7" fill="#e8b363" stroke="#be884a" stroke-width="2"/>
+      <ellipse cx="-6" cy="-14" rx="29" ry="20" fill="url(#chick-down)" stroke="#be884a" stroke-width="2.4"/>
+      <path d="M-17-25q11-8 19 1 2 9-13 14-10 1-10-7" fill="#e9b758" stroke="#cb9851" stroke-width="1.9"/>
+      <path d="M-3-45q0-8-8-13 12-1 16 8 6-8 13-5l-4 6q13-2 19 11 6 17-10 23-21 7-31-10-3-12 5-20Z"
+        fill="url(#chick-down)" stroke="#bf8a4f" stroke-width="2.4"/>
+      <path d="M29-34l16 4-14 7Z" fill="#e5a05b" stroke="#bc804a" stroke-width="1.8"/>
+      <circle cx="23" cy="-35" r="2.7" fill="#4b3a36"/>
+      <circle cx="24" cy="-35.8" r=".8" fill="#fffaeb"/>
+      <ellipse cx="16" cy="-25" rx="5" ry="2.4" fill="#eaab70" stroke="none"/>
+    </g>
+</svg>

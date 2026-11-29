@@ -5,7 +5,7 @@
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg', BASE='../';
 const imageOf=path=>new URL(BASE+path,location.href).href;
 const backgrounds={village:'anchor set/village courtyard.svg',field:'anchor set/wheat field.svg',storage:'anchor set/village storage courtyard.svg',gurdwara:'anchor set/gurudwara courtyard.svg'};
-const asset={patch:'assets/wheat/wheat-patch.svg',bundle:'assets/wheat/wheat-bundle.svg',sack:'assets/wheat/wheat-sack.svg',chicken:'assets/props/chicken.svg',basket:'assets/props/basket.svg',sickle:'assets/tools/sickle.svg'};
+const asset={patch:'assets/wheat/wheat-patch.svg',bundle:'assets/wheat/wheat-bundle.svg',sack:'assets/wheat/wheat-sack.svg',chicken:'../animals/chicken/character.svg',basket:'assets/props/basket.svg',sickle:'assets/tools/sickle.svg'};
 const n=(name,attrs={})=>{const el=document.createElementNS(NS,name);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,String(v));return el};
 const stage=$('stage'),props=$('worldProps'),cast=$('characters'),front=$('foreground'),fx=$('fx');
 const exportMode=new URLSearchParams(location.search).get('export')==='1';

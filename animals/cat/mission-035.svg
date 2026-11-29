@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-280 -280 560 560">
+  <title>cat — mission-035</title>
+  <defs><linearGradient id="cat-tail-color" x2=".5" y2="1">
+   <stop stop-color="#c8bcaf" />
+   <stop offset="1" stop-color="#998c7c" />
+  </linearGradient>
+<linearGradient id="cat-coat" gradientUnits="userSpaceOnUse" x1="-45" y1="-125" x2="38" y2="8">
+   <stop stop-color="#dfd5c9" />
+   <stop offset=".53" stop-color="#bfb1a2" />
+   <stop offset="1" stop-color="#998d7e" />
+  </linearGradient>
+<clipPath id="cat-clip">
+   <path id="cat-clip-shape" />
+  </clipPath>
+<linearGradient id="cat-face" x1=".2" y1="0" x2=".8" y2="1">
+   <stop stop-color="#e6ded3" />
+   <stop offset="1" stop-color="#b7a899" />
+  </linearGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="cat" data-speaking="false" stroke-linecap="round" stroke-linejoin="round" data-animal="cat" data-role="passing-cat" data-support-y="518" data-rig="continuous-curves" transform="translate(1150 518) scale(-1.25 1.25)">
+   <path id="cat-tail" fill="none" stroke="url(#cat-tail-color)" stroke-width="17" />
+   <path id="cat-tail-tip" fill="none" stroke="#887d6d" stroke-width="12" />
+   <path id="cat-rear-far" fill="#9f9587" stroke="#82786b" stroke-width="1.8" />
+   <path id="cat-front-far" fill="#a59b8e" stroke="#82786b" stroke-width="1.8" />
+   <g id="cat-back-far-foot" data-cat-foot="back-far" data-stance="true" data-support-y="518">
+    <path d="M-10-7Q-5-12 2-8L8-6Q16-5 16-1L12 0H-9Q-14-1-10-7Z" fill="#bdb2a2" stroke="#82786b" stroke-width="1.6" />
+    <path d="M5-1V-4M10-1 9-4" fill="none" stroke="#a39682" stroke-width="1.1" />
+   </g>
+   <g id="cat-front-far-foot" data-cat-foot="front-far" data-stance="true" data-support-y="518">
+    <path d="M-10-7Q-5-12 2-8L8-6Q16-5 16-1L12 0H-9Q-14-1-10-7Z" fill="#bdb2a2" stroke="#82786b" stroke-width="1.6" />
+    <path d="M5-1V-4M10-1 9-4" fill="none" stroke="#a39682" stroke-width="1.1" />
+   </g>
+   <path id="cat-body" fill="url(#cat-coat)" stroke="#82786b" stroke-width="2.1" />
+   <g clip-path="url(#cat-clip)">
+    <path d="M-77-93Q-51-111-14-101Q12-95 37-108Q18-84-13-87Q-47-95-77-82Z" fill="#e4dacf" opacity=".65" />
+    <path d="M17-92Q46-115 62-80Q52-58 15-47Q-5-42-29-53Q-1-55 17-92Z" fill="#fff0d8" />
+    <path id="cat-paws" fill="#e9dfd1" />
+    <path d="M-67-100Q-52-84-58-71M-44-105Q-33-92-37-81M-20-103Q-8-91-10-82" stroke="#958979" stroke-width="6" fill="none" opacity=".57" />
+   </g>
+   <g id="cat-back-foot" data-cat-foot="back" data-stance="true" data-support-y="518">
+    <path d="M-10-7Q-5-12 2-8L8-6Q16-5 16-1L12 0H-9Q-14-1-10-7Z" fill="#e9dfd1" stroke="#82786b" stroke-width="1.6" />
+    <path d="M5-1V-4M10-1 9-4" fill="none" stroke="#a39682" stroke-width="1.1" />
+   </g>
+   <g id="cat-front-foot" data-cat-foot="front" data-stance="true" data-support-y="518">
+    <path d="M-10-7Q-5-12 2-8L8-6Q16-5 16-1L12 0H-9Q-14-1-10-7Z" fill="#e9dfd1" stroke="#82786b" stroke-width="1.6" />
+    <path d="M5-1V-4M10-1 9-4" fill="none" stroke="#a39682" stroke-width="1.1" />
+   </g>
+   <g id="cat-head" data-face="cat">
+    <path d="M-39-28Q-53-42-48-67Q-27-64-12-45M9-45Q24-65 44-65Q50-43 36-26" fill="url(#cat-face)" stroke="#82786b" stroke-width="2" />
+    <path d="M-43-58Q-28-54-23-43L-38-39Z M38-57Q25-52 20-41L35-39Z" fill="#d6a49b" />
+    <path d="M-40-20C-41-41-17-51 7-48C32-46 47-30 47-9Q51 10 36 24Q19 37-6 30Q-37 29-41 7Q-45-5-40-20Z" fill="url(#cat-face)" stroke="#82786b" stroke-width="2.1" />
+    <path d="M-9-45L-3-32 4-44M12-43L16-32 22-41" fill="none" stroke="#9e8f7e" stroke-width="4" opacity=".7" />
+    <path d="M-35 5Q-20-1-6 7Q5-2 20 5Q37 4 41 14Q31 33 6 31Q-22 34-35 5Z" fill="#fff1dd" />
+    <g id="cat-eye">
+     <path d="M-29-14Q-21-31-8-23Q0-18-1-8Q-18 1-29-14Z M10-13Q18-31 32-22Q39-17 39-7Q23 1 10-13Z" fill="#fff7e4" stroke="#706353" stroke-width="1.3" />
+     <g id="cat-pupils">
+      <ellipse cx="-13" cy="-15" rx="8" ry="10" fill="#9b9c56" />
+      <ellipse cx="27" cy="-15" rx="8" ry="10" fill="#9b9c56" />
+      <ellipse cx="-11" cy="-15" rx="4.3" ry="8" fill="#403a32" />
+      <ellipse cx="29" cy="-15" rx="4.3" ry="8" fill="#403a32" />
+      <circle cx="-9" cy="-19" r="2.3" fill="#fffbed" />
+      <circle cx="31" cy="-19" r="2.3" fill="#fffbed" />
+     </g>
+    </g>
+    <path id="cat-lids" d="M-27-15Q-15-7-3-14M12-14Q25-7 37-14" stroke="#726456" stroke-width="2.2" fill="none" opacity="0" />
+    <path id="cat-brows" d="M-27-30Q-19-36-9-30M14-30Q25-36 34-29" fill="none" stroke="#756655" stroke-width="2.5" />
+    <path d="M-4 5Q4 0 12 5Q10 12 4 13Q-2 11-4 5Z" fill="#b97d75" />
+    <path d="M4 13v6" stroke="#8b6256" fill="none" stroke-width="1.7" />
+    <ellipse id="cat-mouth" cx="5" cy="22" rx="7" ry="1" fill="#72504a" opacity="0" />
+    <path d="M-7 19Q0 25 4 19Q10 25 18 18" stroke="#8b6256" stroke-width="1.6" fill="none" />
+    <path d="M-15 14L-47 9M-16 20L-46 22M22 14L52 9M23 20L51 23" stroke="#8d8070" stroke-width="1.35" fill="none" />
+   </g>
+  </g>
+</svg>

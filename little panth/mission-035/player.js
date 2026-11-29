@@ -200,6 +200,10 @@
       stageModule.prepare?.()
     ]);
     const svg = new DOMParser().parseFromString(drawing, 'image/svg+xml').documentElement;
+    if (svg.querySelector('[data-animal-src]')) {
+      const { hydrateAnimals } = await import(new URL('../../animals/loader.js', location.href));
+      await hydrateAnimals(svg);
+    }
     if (svg.localName !== 'svg') throw Error('The illustration is invalid');
     const stageElement = document.importNode(svg, true);
     movie.prepend(stageElement);

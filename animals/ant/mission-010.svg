@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
+  <title>ant — mission-010</title>
+  <defs><linearGradient id="ant-shell" x2=".21" y2="1"><stop stop-color="#d99667"/><stop offset=".68" stop-color="#be775c"/><stop offset="1" stop-color="#9c574b"/></linearGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="ant" transform="translate(350 532)" stroke-linecap="round" stroke-linejoin="round" data-speaking="false">
+    <g id="ant-far-legs" fill="none" stroke="#935745" stroke-width="4.5">
+      <path d="M-35-29-52-16-58-1m40-26-13 12-3 13m39-26 11 12 1 13"/>
+    </g>
+    <ellipse cx="-43" cy="-30" rx="26" ry="23" fill="url(#ant-shell)" stroke="#965b48" stroke-width="3.8"/>
+    <path d="M-62-36q9-15 25-12" fill="none" stroke="#edb280" stroke-width="3.1" opacity=".65"/>
+    <ellipse cx="-10" cy="-30" rx="18" ry="18" fill="url(#ant-shell)" stroke="#965b48" stroke-width="3.4"/>
+    <g id="ant-near-legs" fill="none" stroke="#895747" stroke-width="4.9">
+      <path d="M-40-27-40-13-47 1m33-25-3 13 4 12m13-23 16 10 6 13"/>
+    </g>
+    <g id="ant-head">
+      <path id="ant-antennae" d="M12-62q-8-21-21-23m36 22q5-22 20-26" fill="none" stroke="#8e5547" stroke-width="3.9"/>
+      <circle cx="-10" cy="-85" r="4.3" fill="#a26954"/><circle cx="48" cy="-90" r="4.1" fill="#a26954"/>
+      <path d="M-2-50q1-22 23-26 23-2 35 15 12 19-7 35-25 16-42 0-10-9-9-24Z" fill="url(#ant-shell)" stroke="#8e5545" stroke-width="3.9"/>
+      <path d="M7-57q10-17 23-13" fill="none" stroke="#f2b98a" stroke-width="3.2"/>
+      <g id="ant-eye"><ellipse cx="40" cy="-52" rx="9.5" ry="10.5" fill="#fff0d5"/><ellipse cx="44" cy="-52" rx="4.7" ry="6.9" fill="#503d37"/><circle cx="45.6" cy="-54.5" r="1.7" fill="#fff4df"/></g>
+      <path id="ant-lid" d="M34-52q6 5 14-1" fill="none" stroke="#7b4c43" stroke-width="2.4" opacity="0"/>
+      <path d="M32-64q6-5 14-1" fill="none" stroke="#965849" stroke-width="2.7"/>
+      <ellipse cx="29" cy="-40" rx="7" ry="3.4" fill="#eead90" opacity=".66"/>
+      <path id="ant-mouth" d="M29-35q11 3 21-5-5 19-16 13-5-3-5-8Z" fill="#75483e" transform="translate(0 -25) scale(1 .28)"/>
+    </g>
+  </g>
+</svg>
