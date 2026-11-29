@@ -19,7 +19,7 @@ catalogs.hair={...globalThis.UmtoArtwork.hairLabels};
 const hairSections={all:'All',girls:'Girls',boys:'Boys'};
 let hairSection='all';
 function hairSectionFor(key){return /crop|short|fade|quiff|buzz|mohawk|crew|slick|pompadour|bald|undercut|spik|bowl|flatTop|sidePart|mullet/i.test(key)?'boys':'girls';}
-const headwearNames={none:'No head covering',headband:'Fabric headband',chunni:'Chunni (headscarf)',kufi:'Kufi cap',keffiyeh:'Keffiyeh with agal',hijab:'Draped hijab',wrappedHijab:'Wrapped hijab',dastaar:'Sikh dastaar',punjabiTurban:'Pleated Punjabi turban',dumalla:'Sikh dumalla',patka:'Sikh patka'};
+const headwearNames={none:'No head covering',headband:'Fabric headband',chunni:'Chunni (headscarf)',kufi:'Kufi cap',keffiyeh:'Keffiyeh with agal',hijab:'Draped hijab',wrappedHijab:'Wrapped hijab',dastaar:'Sikh dastaar',punjabiTurban:'Pleated Punjabi turban',dumalla:'Sikh dumalla',patka:'Sikh patka',keski:'Keski (short turban)',patialaDastaar:'Patiala / Shahi dastaar'};
 catalogs.headwear=headwearNames;
 function coveringShape(d,colour,stroke=1.65){return `<path d="${d}" fill="${colour}" fill-rule="evenodd" stroke="#211d1d" stroke-width="${stroke}" stroke-linejoin="round"/>`}
 function coveringLines(d,stroke='#292525',width=1.05){return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`}
@@ -36,6 +36,8 @@ catalogs.beard=beardNames;catalogs.moustache=moustacheNames;
 // Complete looks share one picker and one colour, while retaining separate animation layers.
 beardNames.bushyReference='Bushy natural';beardNames.connectedReference='Connected rounded';
 moustacheNames.fullParted='Full soft moustache';
+beardNames.sikhLong='Sikh long full';beardNames.sikhTapered='Sikh tapered long';
+moustacheNames.sikhCurled='Sikh long curled';moustacheNames.sikhFull='Sikh full broad';
 const facialHairLooks={none:{label:'Clean shaven',beard:'none',moustache:'none'},bushyFull:{label:'Bushy full + thick moustache',beard:'bushyReference',moustache:'fullParted'},connectedFull:{label:'Connected rounded + moustache',beard:'connectedReference',moustache:'natural'}};
 for(const [key,label] of Object.entries(beardNames)){if(['none','bushyReference','connectedReference'].includes(key))continue;const bare=['chinCurtain','chinstrap','sideburns','mutton','soul'].includes(key);facialHairLooks['beard_'+key]={label:label+(bare?'':' + moustache'),beard:key,moustache:bare?'none':['flowing','wide','extraLong','wavy','curly'].includes(key)?'thick':'natural'}}
 for(const [key,label] of Object.entries(moustacheNames)){if(key==='none'||key==='fullParted')continue;facialHairLooks['moustache_'+key]={label:label+' moustache',beard:'none',moustache:key}}

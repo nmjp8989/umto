@@ -83,6 +83,11 @@ Object.assign(WARDROBE,{
  rolledShirt:{label:'Rolled-sleeve shirt',template:'long',sleeve:.74,neck:'collar',buttons:true,doublePocket:true,rolled:true,suggestedColour:'#5a8585'},
  suspenders:{label:'Shirt & suspenders',template:'long',neck:'collar',buttons:true,suspenders:true,suggestedColour:'#b45e55'}
 });
+Object.assign(WARDROBE,{
+ anarkali:{label:'Anarkali gown · South Asia',template:'dress',sleeve:1,hem:2080,flare:140,neck:'round',trim:'embroidery',suggestedColour:'#8e3a52'},
+ patialaSuit:{label:'Patiala suit with dupatta',template:'tunic',sleeve:.74,hem:1650,flare:30,neck:'round',dupatta:true,suggestedColour:'#3f7d8c'},
+ phulkariKameez:{label:'Phulkari kameez · Punjab',template:'tunic',sleeve:1,hem:1750,flare:25,neck:'round',dupatta:true,trim:'embroidery',suggestedColour:'#c05a2e'}
+});
 const BOTTOMS={
  straight:{label:'Straight trousers',hip:183,knee:66,cuff:51},
  slim:{label:'Slim trousers',hip:171,knee:55,cuff:41},
