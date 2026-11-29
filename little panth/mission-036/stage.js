@@ -77,6 +77,65 @@ function silhouette(kind,a,r,tilt){
  +' C'+p(rear.x-19,-27)+' '+p(rearStart-9,-39)+' '+p(rearStart,-72)
  +' Q-111-83 '+(dog?'-109-91':'-103-104')+'Z';
 }
+
+// Sheru: the original Mission 017 vector character, not a new approximation.
+// The original curved leg groups are retained. A shoulder-anchored affine
+// deformation drives each paw to its own planted world-space contact.
+const sheruScale=1.18;
+const sheruStride=66, sheruSwing=25;
+function sheruFoot(a,delay,far){
+ const t=a.travel/sheruScale;
+ let dx=-t,dy=0;
+ if(t>=delay){
+  const step=Math.floor((t-delay)/sheruStride);
+  const local=t-delay-step*sheruStride;
+  const previous=step===0?0:delay+sheruSwing+20+(step-1)*sheruStride;
+  const next=delay+sheruSwing+20+step*sheruStride;
+  const u=clamp(local/sheruSwing);
+  dx=mix(previous,next,smooth(u))-t;
+  dy=-12*Math.sin(Math.PI*u);
+ }
+ if(!a.moving){
+  if(a.travel===0){dx=0;dy=0;}
+  else {
+   const settle=clamp(a.settle??1);
+   dy=mix(dy,0,settle)-Math.min(8,Math.abs(dx)*.24)*Math.sin(Math.PI*settle);
+   dx=mix(dx,0,settle);
+  }
+ }
+ return {dx,dy:dy+(far?-3:0)};
+}
+function sheruLegTransform(foot,shoulderY){
+ const sole=2,k=foot.dx/(sole-shoulderY),scale=(foot.dy-shoulderY)/(sole-shoulderY);
+ return 'matrix(1 0 '+k.toFixed(5)+' '+scale.toFixed(5)+' '+(-k*shoulderY).toFixed(5)+' '+(shoulderY*(1-scale)).toFixed(5)+')';
+}
+function paintSheru(n,a,tilt,speech,word,ms,mood,mark,reduced,footY){
+ const speaking=speech?.speaker==='dog'&&ms>=speech.start&&ms<speech.end;
+ const timing=speech?.reading?.timings?.[word];
+ const syllable=speaking&&timing?Math.max(0,Math.sin(Math.PI*between(ms-speech.start,timing[0],timing[1]))):0;
+ const open=speaking?(reduced?.25:.14+.75*syllable):0;
+ const set=(id,name,value)=>n[id].setAttribute(name,String(value));
+ const tx=(id,value)=>set(id,'transform',value);
+ const op=(id,value)=>set(id,'opacity',value);
+ tx('dog','translate('+p(a.x,footY)+') scale('+(a.dir*sheruScale)+' '+sheruScale+')');
+ tx('dog-shadow','translate('+p(a.x-14*a.dir,footY+4)+') scale('+sheruScale*.8+' 1)');
+ // Original Mission 017 head, tail, eye and jaw pivots.
+ tx('dog-head','translate(42 -108) rotate('+((reduced?0:tilt)+(reduced?0:syllable*1.6)).toFixed(2)+')');
+ tx('dog-tail','rotate('+((reduced?0:Math.sin(ms/240)*(mood==='concern'||mood==='free'?2.2:5.5))).toFixed(2)+' -82 -80)');
+ // A deliberate four-beat walk, with each original foot planted between swings.
+ for(const [id,delay,far,shoulder] of [
+   ['dog-rear-near',0,false,-78],['dog-front-far',16,true,-80],
+   ['dog-rear-far',32,true,-72],['dog-front-near',48,false,-82]
+ ]) tx(id,sheruLegTransform(sheruFoot(a,delay,far),shoulder));
+ op('dog-sit',0);
+ op('dog-neck-mark',mark?1:0);
+ const blink=!reduced&&(ms+970)%4280>4140;
+ op('dog-eye',blink?0:1);op('dog-eye-glint',blink?0:1);op('dog-lid',blink?1:0);
+ op('dog-open-mouth',open);tx('dog-jaw','rotate('+(18*open).toFixed(2)+' 53 23)');
+ n.dog.dataset.speaking=String(!!speaking);n.dog.dataset.moving=String(a.moving);
+ n.dog.dataset.rig='sheru-017';
+}
+
 function wordTime(line,word,fallback){const idx=line.reading.words.findIndex(w=>w.replace(/\p{P}/gu,'')===word);return idx<0?line.start+line.duration*fallback:line.start+(line.reading.timings[idx]?.[0]??line.duration*fallback);}
 class Stage{
  constructor(svg){this.svg=svg;this.n=Object.fromEntries([...svg.querySelectorAll('[id]')].map(n=>[n.id,n]));this.camera=new window.UmtoCamera.DeliveryCamera(svg);this.reduced=window.matchMedia('(prefers-reduced-motion: reduce)');}
@@ -111,10 +170,11 @@ class Stage{
  this.n.dog.setAttribute('visibility',showDog?'visible':'hidden');this.n['dog-shadow'].setAttribute('visibility',showDog?'visible':'hidden');
  if(reduced)shot=['wide',640,360,1280];
  const key=shot.join(':');if(key!==this.key){this.camera.cue({preset:shot[0],focus:{x:shot[1],y:shot[2]},width:shot[3],cut:true});this.key=key;}
- this.svg.dataset.scene=this.scene.id;this.svg.dataset.animation='mission-036-continuous-contour-v3';
+ this.svg.dataset.scene=this.scene.id;this.svg.dataset.animation='mission-036-sheru-original-v4';
  }
  drawAnimal(kind,a,tilt,speech,word,ms,mood,mark){
  const n=this.n,r=rigs[kind],reduced=this.reduced.matches,footY=598;
+ if(kind==='dog'){paintSheru(n,a,tilt,speech,word,ms,mood,mark,reduced,footY);return;}
  const speaking=speech?.speaker===kind&&ms>=speech.start&&ms<speech.end;
  const timing=speech?.reading?.timings?.[word],v=speaking&&timing?Math.sin(Math.PI*between(ms-speech.start,timing[0],timing[1])):0;
  const talk=reduced?0:Math.max(0,v);
@@ -132,7 +192,6 @@ class Stage{
  n[kind+'-eye'].setAttribute('opacity',blink?'0':'1');n[kind+'-lid'].setAttribute('opacity',blink?'1':'0');
  n[kind+'-open'].setAttribute('opacity',speaking?String(.25+.75*talk):'0');
  n[kind+'-mouth'].setAttribute('opacity',speaking?'.35':'1');
- if(kind==='dog'){n['dog-neck-mark'].setAttribute('opacity',mark?'1':'0');n['dog-neck-highlight'].setAttribute('opacity',mark?'.75':'0');}
  if(kind==='wolf'){n['wolf-brow'].setAttribute('d',mood==='tired'?'M22-11Q36-24 52-19':mood==='concern'?'M22-10Q36-29 52-18':'M22-13Q36-24 52-16');}
  n[kind].dataset.speaking=String(!!speaking);n[kind].dataset.moving=String(a.moving);
  }

@@ -13,3 +13,6 @@ Dedicated 1280×720 SVG scenery and independently rigged canine actors. Preserve
 
 
 Revision 3: near legs and torso use one continuously deformed outline; no separate hip/shoulder seams. Smaller character scale, conservative scene separation, and reframed dialogue/neck inserts. Existing recordings unchanged.
+
+
+Revision 4: use the original Sheru character artwork from Mission 017. Preserve its distinctive coat, ears, muzzle, torso and four curved limbs. Reuse the original eye, jaw and tail pivots; adapt the gait to individually planted paws and replace the collar with the story's worn-fur mark. No voice changes.
