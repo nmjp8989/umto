@@ -1,0 +1,45 @@
+name: Little Panth Aesop 036-040 voices
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/little-panth-aesop-036-040.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: little-panth-aesop-036-040
+  cancel-in-progress: false
+jobs:
+  voices:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install imageio-ffmpeg numpy sherpa-onnx==1.13.0
+      - name: Download Punjabi alignment model
+        run: |
+          base=https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main
+          curl -fL --retry 3 "$base/pa/model.int8.onnx" -o /tmp/lp-pa.onnx
+          curl -fL --retry 3 "$base/tokens.txt" -o /tmp/lp-tokens.txt
+      - name: Generate narration sequentially and align
+        env:
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for id in 036 037 038 039 040; do
+            python tools/build_little_panth_audio.py --mission "mission-$id" --model gemini-3.8-flash-lite-tts || python tools/build_little_panth_audio.py --mission "mission-$id"
+            python tools/little-panth-004-align.py /tmp/lp-pa.onnx /tmp/lp-tokens.txt --mission "mission-$id"
+            git add "little panth/mission-$id/audio/"
+            if ! git diff --cached --quiet; then
+              git commit -m "Record and align Little Panth mission $id"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          done
