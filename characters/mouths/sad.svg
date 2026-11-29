@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -75 240 175">
+<title>Mouth sad</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="artwork"><path d="M-76 8 Q-38 -4 0 2 Q34 -3 76 8 Q57 20 34 18 Q0 10 -34 18 Q-58 19 -76 8Z" fill="#c8757c" stroke="#161011" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-72 8 Q0 -8 72 8" fill="none" stroke="#161011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-77 10 q-8 4 -12 10 M77 10 q8 4 12 10" fill="none" stroke="#161011" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 480 660 310">
+<title>small ears</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="left"><path class="ink" fill="url(#skinFill)" d="M443 631 Q405 605 379 642 Q358 682 387 710 Q408 731 436 711Z"/><path class="thin" d="M418 652 Q390 654 399 689"/></g>
+<g id="right"><path class="ink" fill="url(#skinFill)" d="M828 626 Q871 602 898 638 Q921 669 896 704 Q870 729 836 700Z"/><path class="thin" d="M855 645 Q883 649 876 684"/></g>
+</svg>

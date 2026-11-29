@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Soft tousled</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C4 60 7 39 17 27 L20 19 L28 23 L37 13 L44 19 L55 11 L63 18 L75 13 L80 23 L91 22 L92 32 Q108 45 101 65 L95 83 L90 65 Q84 52 75 47 L66 49 L58 43 L49 48 L40 42 L30 45 Q18 50 20 66 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M24 34 Q38 25 48 31 M57 30 Q73 24 85 38" fill="none" stroke-width="1.05"/></g></g>
+</svg>

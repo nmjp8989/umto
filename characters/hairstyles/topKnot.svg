@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Top knot</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M35 22 Q23 13 30 1 C38 -11 57 -10 65 2 Q77 13 65 24Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M37 7 Q49 -3 61 8 M39 17 Q51 22 62 14" fill="none" stroke-width="1.05"/></g></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C4 55 11 31 28 20 Q49 5 68 15 C91 20 106 42 101 64 L95 83 L90 65 Q89 49 78 43 Q65 48 54 40 Q40 47 28 42 Q18 50 20 67 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M54 40 Q54 25 54 19 M29 33 Q41 22 49 25 M63 25 Q80 28 90 44" fill="none" stroke-width="1.05"/></g></g>
+</svg>

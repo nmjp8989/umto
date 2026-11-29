@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Windswept</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C4 58 8 34 22 25 L30 14 L36 20 Q50 8 65 17 L76 9 L78 22 L91 15 L88 29 L104 24 L97 39 L110 35 Q104 53 89 53 L96 76 L93 83 L88 64 Q81 52 70 45 Q47 47 28 39 Q18 49 20 66 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M28 30 Q50 24 68 34 M65 40 Q89 44 99 34" fill="none" stroke-width="1.05"/></g></g>
+</svg>

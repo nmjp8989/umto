@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Swept spikes</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 77 C5 61 6 42 13 31 L10 24 L22 24 L26 13 L35 19 Q48 8 62 16 L73 6 L75 19 L89 11 L87 25 L103 19 Q103 34 91 40 L102 38 Q105 58 98 74 L94 83 L89 65 Q88 50 78 44 Q52 50 29 42 Q19 49 19 67 L15 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M25 32 Q45 24 61 31 M62 35 Q81 34 91 27" fill="none" stroke-width="1.05"/></g></g>
+</svg>

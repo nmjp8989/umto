@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Beanie</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 48 C7 33 13 18 27 11 C43 3 64 3 79 12 C94 20 101 34 99 49 L96 54 Q54 43 14 54Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M13 44 Q55 33 97 44 M15 50 Q55 39 95 50 M28 16 Q20 26 20 36 M45 10 Q40 22 41 33 M62 10 Q67 22 67 33 M80 18 Q89 26 91 36" fill="none" stroke-width="1.05"/></g></g>
+</svg>

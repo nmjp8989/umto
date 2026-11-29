@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Blunt fringe</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C5 58 8 35 21 24 C38 9 62 8 81 21 C101 33 106 55 99 73 L94 83 L90 65 L86 59 L82 65 L79 58 L74 65 L70 59 L65 65 L61 59 L56 65 L52 59 L47 65 L43 59 L38 64 L34 58 L29 64 L25 58 Q18 56 20 69 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M23 34 Q49 21 76 32 M34 43 L34 53 M57 40 L57 53 M80 44 L80 53" fill="none" stroke-width="1.05"/></g></g>
+</svg>

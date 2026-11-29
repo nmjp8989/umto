@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 570 660 770">
+<title>Connected rounded</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="artwork"><path d="M442 646 Q459 694 498 709 Q526 718 550 738 L704 738 Q728 718 756 709 Q795 694 833 646 L835 783 Q832 875 765 926 Q699 982 627 984 Q555 982 489 926 Q422 875 419 783Z M550 738 Q627 723 704 738 C719 750 721 768 704 780 Q627 791 550 780 C533 768 535 750 550 738Z" fill="#4e362a" fill-rule="evenodd" stroke="#161011" stroke-width="6" stroke-linejoin="round"/><path d="M453 773 Q448 848 497 885 M797 773 Q802 848 753 885 M553 921 Q627 956 701 921" fill="none" stroke="#fff" opacity=".16" stroke-width="4" stroke-linecap="round"/></g>
+</svg>

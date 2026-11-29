@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Radial spikes</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 81 L-5 75 L6 61 L-17 51 L4 44 L-14 24 L10 29 L5 2 L29 20 L39 -15 L51 10 L75 -13 L72 18 L106 6 L92 33 L126 34 L105 53 L121 71 L99 81 L93 88 L89 65 Q88 47 77 42 Q64 38 54 42 Q40 36 28 44 Q18 51 20 70 L16 88Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M18 38 L4 27 M36 30 L39 7 M64 29 L72 9 M88 44 L103 35" fill="none" stroke-width="1.05"/></g></g>
+</svg>

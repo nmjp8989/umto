@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Side part</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 77 C5 58 8 35 19 24 C34 8 56 8 70 15 C90 19 103 36 103 54 Q104 69 97 79 L92 83 L89 65 Q88 48 79 42 L65 33 Q45 49 26 43 Q18 51 19 68 L15 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M65 20 Q58 34 30 37 M69 27 Q88 32 95 48 M19 40 Q22 30 30 27" fill="none" stroke-width="1.05"/></g></g>
+</svg>

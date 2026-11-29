@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Centre part</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M12 64 Q3 85 12 104 L24 102 L30 79 L79 79 L87 103 L101 103 Q111 85 99 63Z" fill="url(#hairFill)" stroke-width="1.65"/></g></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 77 C3 57 9 32 24 21 Q42 5 54 17 Q68 4 86 19 C104 33 111 57 101 75 L95 83 L89 65 Q80 50 70 42 Q58 34 54 28 Q44 44 29 48 Q19 53 20 68 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M54 28 Q52 20 54 17 M45 18 Q31 21 23 35 M63 18 Q82 22 94 43" fill="none" stroke-width="1.05"/></g></g>
+</svg>

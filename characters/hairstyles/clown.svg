@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Side wings</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 81 Q-7 88 -18 75 L-31 57 Q-18 61 -12 67 Q-14 57 -9 52 Q0 69 12 70Z M95 81 Q113 89 126 73 L138 54 Q124 58 120 67 Q123 56 117 51 Q106 69 95 70Z M42 25 Q36 17 44 13 Q41 4 49 7 Q56 0 60 10 Q70 12 64 22 L57 28Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M-18 69 Q-8 78 2 78 M123 67 Q115 77 106 78" fill="none" stroke-width="1.05"/></g></g>
+</svg>

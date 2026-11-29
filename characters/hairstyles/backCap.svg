@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Backwards cap</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M7 56 C3 29 18 8 41 4 C66 -2 94 13 102 36 L103 57 L78 55 Q79 34 57 33 Q34 33 34 55Z M8 49 L-13 50 Q-18 52 -15 58 L10 59Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M53 7 Q52 18 52 26 M12 47 L28 46 M85 46 L99 48" fill="none" stroke-width="1.05"/></g></g>
+</svg>

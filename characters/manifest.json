@@ -1,0 +1,2868 @@
+{
+  "version": 1,
+  "hairLabels": {
+    "longStraight": "Long straight",
+    "longSideSweep": "Long side sweep",
+    "longBluntBangs": "Long blunt bangs",
+    "longSoftWaves": "Long soft waves",
+    "longWavyBangs": "Wavy with bangs",
+    "longLooseCurls": "Long loose curls",
+    "volumeCurls": "Voluminous curls",
+    "shoulderCurls": "Shoulder curls",
+    "shoulderLayers": "Shoulder layers",
+    "shoulderStraight": "Shoulder straight",
+    "shoulderBangs": "Shoulder bangs",
+    "chinBob": "Chin-length bob",
+    "bobSide": "Side-swept bob",
+    "bobBangs": "Bob with bangs",
+    "angledBob": "Angled bob",
+    "wavyLob": "Wavy long bob",
+    "layeredLob": "Layered long bob",
+    "softLongLayers": "Soft long layers",
+    "curlyBangs": "Curly bangs",
+    "sleekLob": "Sleek long bob",
+    "pixieSweep": "Swept pixie",
+    "shortTucked": "Short tucked",
+    "highPony": "High ponytail",
+    "wavyPony": "Wavy ponytail",
+    "lowPony": "Low ponytail",
+    "messyBun": "Messy bun",
+    "bunBangs": "Bun with bangs",
+    "sleekHighBun": "Sleek high bun",
+    "lowBun": "Low bun",
+    "twinBraids": "Twin braids",
+    "sideBraid": "Side braid",
+    "halfUp": "Half-up waves",
+    "curlyUpdo": "Curly updo",
+    "asymmetricCurls": "Asymmetric curls",
+    "bun": "High bun",
+    "long": "Long waves",
+    "crop": "Short crop",
+    "bald": "No hair",
+    "quiff": "Sculpted quiff",
+    "mullet": "Retro mullet",
+    "receding": "Receding hairline",
+    "curlyFringe": "Curly fringe",
+    "clown": "Side wings",
+    "crownTuft": "Crown tuft",
+    "baldSides": "Bald with sides",
+    "tuftSides": "Tuft and sides",
+    "sweptSpikes": "Swept spikes",
+    "sideFringe": "Long side fringe",
+    "classicShort": "Classic short",
+    "sidePart": "Side part",
+    "buzz": "Buzz cut",
+    "spiked": "Upright spikes",
+    "tightCurls": "Tight curls",
+    "tousled": "Soft tousled",
+    "topKnot": "Top knot",
+    "crew": "Crew cut",
+    "shoulderWave": "Shoulder waves",
+    "messy": "Messy fringe",
+    "mohawk": "Mohawk",
+    "afro": "Full afro",
+    "sweptWave": "Swept waves",
+    "flatCurls": "Flat curls",
+    "windswept": "Windswept",
+    "highFade": "High fade",
+    "widowPeak": "Widow peak",
+    "punkSpikes": "Radial spikes",
+    "bluntFringe": "Blunt fringe",
+    "dreads": "Short locs",
+    "centerPart": "Centre part",
+    "beanie": "Beanie",
+    "flatCap": "Flat cap",
+    "cap": "Baseball cap",
+    "backCap": "Backwards cap",
+    "cowboy": "Cowboy hat",
+    "indianSilky": "Long centre-part",
+    "indianWaves": "Long flowing waves",
+    "indianPonytail": "Long ponytail",
+    "indianSideBraid": "Long side braid",
+    "indianTwinBraids": "Long twin braids",
+    "indianJasmine": "Braid with jasmine"
+  },
+  "hands": {
+    "cupped": {
+      "file": "hands/cupped.svg",
+      "label": "Cupped hand"
+    },
+    "relaxed": {
+      "file": "hands/relaxed.svg",
+      "label": "Relaxed"
+    },
+    "open": {
+      "file": "hands/open.svg",
+      "label": "Open palm"
+    },
+    "wave": {
+      "file": "hands/wave.svg",
+      "label": "Gentle wave"
+    },
+    "palmUp": {
+      "file": "hands/palmUp.svg",
+      "label": "Offering palm"
+    },
+    "point": {
+      "file": "hands/point.svg",
+      "label": "Pointing"
+    },
+    "victory": {
+      "file": "hands/victory.svg",
+      "label": "Victory"
+    },
+    "fist": {
+      "file": "hands/fist.svg",
+      "label": "Fist"
+    },
+    "thumbsUp": {
+      "file": "hands/thumbsUp.svg",
+      "label": "Thumbs up"
+    },
+    "okay": {
+      "file": "hands/okay.svg",
+      "label": "OK"
+    },
+    "pinch": {
+      "file": "hands/pinch.svg",
+      "label": "Pinch"
+    },
+    "relaxedEdge": {
+      "file": "hands/relaxedEdge.svg",
+      "label": null
+    }
+  },
+  "assets": [
+    {
+      "file": "heads/base.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "head"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/longStraight.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "longStraight"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "longStraight"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/longSideSweep.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "longSideSweep"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "longSideSweep"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/longBluntBangs.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "longBluntBangs"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "longBluntBangs"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/longSoftWaves.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "longSoftWaves"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "longSoftWaves"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/longWavyBangs.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "longWavyBangs"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "longWavyBangs"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/longLooseCurls.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "longLooseCurls"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "longLooseCurls"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/volumeCurls.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "volumeCurls"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "volumeCurls"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/shoulderCurls.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "shoulderCurls"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "shoulderCurls"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/shoulderLayers.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "shoulderLayers"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "shoulderLayers"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/shoulderStraight.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "shoulderStraight"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "shoulderStraight"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/shoulderBangs.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "shoulderBangs"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "shoulderBangs"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/chinBob.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "chinBob"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "chinBob"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/bobSide.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "bobSide"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "bobSide"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/bobBangs.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "bobBangs"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "bobBangs"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/angledBob.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "angledBob"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "angledBob"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/wavyLob.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "wavyLob"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "wavyLob"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/layeredLob.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "layeredLob"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "layeredLob"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/softLongLayers.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "softLongLayers"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "softLongLayers"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/curlyBangs.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "curlyBangs"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "curlyBangs"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/sleekLob.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "sleekLob"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "sleekLob"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/pixieSweep.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "pixieSweep"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "pixieSweep"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/shortTucked.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "shortTucked"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "shortTucked"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/highPony.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "highPony"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "highPony"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/wavyPony.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "wavyPony"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "wavyPony"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/lowPony.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "lowPony"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "lowPony"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/messyBun.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "messyBun"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "messyBun"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/bunBangs.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "bunBangs"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "bunBangs"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/sleekHighBun.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "sleekHighBun"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "sleekHighBun"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/lowBun.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "lowBun"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "lowBun"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/twinBraids.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "twinBraids"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "twinBraids"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/sideBraid.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "sideBraid"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "sideBraid"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/halfUp.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "halfUp"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "halfUp"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/curlyUpdo.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "curlyUpdo"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "curlyUpdo"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/asymmetricCurls.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "asymmetricCurls"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "asymmetricCurls"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/bun.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "bun"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "bun"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/long.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "long"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "long"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/crop.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "crop"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "crop"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/bald.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "bald"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "bald"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/quiff.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "quiff"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "quiff"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/mullet.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "mullet"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "mullet"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/receding.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "receding"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "receding"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/curlyFringe.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "curlyFringe"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "curlyFringe"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/clown.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "clown"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "clown"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/crownTuft.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "crownTuft"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "crownTuft"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/baldSides.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "baldSides"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "baldSides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/tuftSides.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "tuftSides"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "tuftSides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/sweptSpikes.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "sweptSpikes"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "sweptSpikes"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/sideFringe.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "sideFringe"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "sideFringe"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/classicShort.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "classicShort"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "classicShort"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/sidePart.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "sidePart"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "sidePart"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/buzz.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "buzz"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "buzz"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/spiked.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "spiked"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "spiked"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/tightCurls.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "tightCurls"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "tightCurls"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/tousled.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "tousled"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "tousled"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/topKnot.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "topKnot"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "topKnot"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/crew.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "crew"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "crew"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/shoulderWave.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "shoulderWave"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "shoulderWave"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/messy.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "messy"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "messy"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/mohawk.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "mohawk"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "mohawk"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/afro.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "afro"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "afro"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/sweptWave.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "sweptWave"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "sweptWave"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/flatCurls.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "flatCurls"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "flatCurls"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/windswept.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "windswept"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "windswept"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/highFade.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "highFade"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "highFade"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/widowPeak.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "widowPeak"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "widowPeak"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/punkSpikes.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "punkSpikes"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "punkSpikes"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/bluntFringe.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "bluntFringe"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "bluntFringe"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/dreads.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "dreads"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "dreads"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/centerPart.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "centerPart"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "centerPart"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/beanie.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "beanie"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "beanie"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/flatCap.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "flatCap"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "flatCap"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/cap.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "cap"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "cap"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/backCap.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "backCap"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "backCap"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/cowboy.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "cowboy"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "cowboy"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/indianSilky.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "indianSilky"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "indianSilky"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/indianWaves.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "indianWaves"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "indianWaves"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/indianPonytail.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "indianPonytail"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "indianPonytail"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/indianSideBraid.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "indianSideBraid"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "indianSideBraid"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/indianTwinBraids.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "indianTwinBraids"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "indianTwinBraids"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/indianJasmine.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "indianJasmine"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "indianJasmine"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ears/round.svg",
+      "parts": [
+        {
+          "id": "left",
+          "target": [
+            "ears",
+            "round",
+            "L"
+          ]
+        },
+        {
+          "id": "right",
+          "target": [
+            "ears",
+            "round",
+            "R"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ears/small.svg",
+      "parts": [
+        {
+          "id": "left",
+          "target": [
+            "ears",
+            "small",
+            "L"
+          ]
+        },
+        {
+          "id": "right",
+          "target": [
+            "ears",
+            "small",
+            "R"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ears/pointed.svg",
+      "parts": [
+        {
+          "id": "left",
+          "target": [
+            "ears",
+            "pointed",
+            "L"
+          ]
+        },
+        {
+          "id": "right",
+          "target": [
+            "ears",
+            "pointed",
+            "R"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/closed.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "closed"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/MBP.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "MBP"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/EE.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "EE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/A.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "A"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/E.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/I.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "I"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/O.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "O"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/U.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "U"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/FV.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "FV"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/L.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "L"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/TH.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "TH"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/SH.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "SH"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/smile.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "smile"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/sad.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "sad"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mouths/laugh.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "mouth",
+            "laugh"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "eyebrows/neutral.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "brows",
+            "neutral"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "eyebrows/raised.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "brows",
+            "raised"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "eyebrows/angry.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "brows",
+            "angry"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "eyebrows/worried.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "brows",
+            "worried"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "eyebrows/sad.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "brows",
+            "sad"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "eyebrows/oneRaised.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "brows",
+            "oneRaised"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "noses/soft.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "nose",
+            "soft"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "noses/button.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "nose",
+            "button"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "noses/petite.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "nose",
+            "petite"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "noses/straight.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "nose",
+            "straight"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "noses/round.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "nose",
+            "round"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "noses/broad.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "nose",
+            "broad"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "noses/upturned.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "nose",
+            "upturned"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "noses/flat.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "nose",
+            "flat"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "noses/nostrils.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "nose",
+            "nostrils"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "headwear/headband.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "headband"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "headband"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "chunnis/chunni.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "chunni"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "chunni"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "headwear/kufi.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "kufi"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "kufi"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "headwear/keffiyeh.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "keffiyeh"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "keffiyeh"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hijabs/hijab.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "hijab"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "hijab"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hijabs/wrappedHijab.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "wrappedHijab"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "wrappedHijab"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "turbans/dastaar.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "dastaar"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "dastaar"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "turbans/punjabiTurban.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "punjabiTurban"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "punjabiTurban"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "turbans/dumalla.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "dumalla"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "dumalla"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "patkas/patka.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "patka"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "patka"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "chunnis/tuckedChunni.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "tuckedChunni"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "tuckedChunni"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/light.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "light"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/heavy.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "heavy"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/short.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/boxed.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "boxed"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/round.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "round"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/square.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "square"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/pointed.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "pointed"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/flowing.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "flowing"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/wide.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "wide"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/extraLong.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "extraLong"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/wavy.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "wavy"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/curly.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "curly"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/tied.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "tied"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/rolled.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "rolled"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/fork.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "fork"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/goatee.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "goatee"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/longGoatee.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "longGoatee"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/circle.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "circle"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/anchor.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "anchor"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/chinstrap.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "chinstrap"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/chinCurtain.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "chinCurtain"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/mutton.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "mutton"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/sideburns.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "sideburns"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/soul.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "soul"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/bushyReference.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "bushyReference"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/connectedReference.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "connectedReference"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/short.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "short"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/natural.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "natural"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/thick.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "thick"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/chevron.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "chevron"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/pencil.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "pencil"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/parted.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "parted"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/handlebar.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "handlebar"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/punjabi.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "punjabi"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/imperial.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "imperial"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/walrus.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "walrus"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/horseshoe.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "horseshoe"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/fu.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "fu"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/english.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "english"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/dali.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "dali"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/petite.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "petite"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/brush.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "brush"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/fullParted.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "fullParted"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "shoes/jutti-front.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "shoes",
+            "jutti",
+            "front"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "shoes/jutti-quarter.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "shoes",
+            "jutti",
+            "quarter"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "shoes/sneaker-front.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "shoes",
+            "sneaker",
+            "front"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "shoes/sneaker-quarter.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "shoes",
+            "sneaker",
+            "quarter"
+          ]
+        }
+      ]
+    }
+  ]
+}

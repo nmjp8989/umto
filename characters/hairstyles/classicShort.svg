@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Classic short</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C5 59 8 36 18 25 C31 10 48 10 59 13 C78 11 96 24 101 42 Q107 62 97 78 L92 82 L89 65 Q87 49 79 44 Q62 48 50 42 Q36 46 26 43 Q18 50 19 67 L15 82Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M21 34 Q40 21 59 25 M61 27 Q81 28 92 43" fill="none" stroke-width="1.05"/></g></g>
+</svg>

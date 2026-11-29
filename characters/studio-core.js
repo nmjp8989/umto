@@ -1,0 +1,511 @@
+'use strict';
+
+const skin='#efa66a',ink='#161011',lip='#c8757c',lipBright='#ec9a9d',inner='#6d3039',tongue='#ef929a',white='#fffdfa';
+function line(d,w=7){return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+function shape(d,fill,w=7){return `<path d="${d}" fill="${fill}" stroke="${ink}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+const mouthNames={closed:'Closed',MBP:'M / B / P',EE:'EE / teeth',A:'A · ah',O:'O · oh',U:'U / pucker',FV:'F / V',smile:'Smile',sad:'Sad',laugh:'Laugh'};
+const eyeNames={open:'Open',half:'Half-lidded',blink:'Closed',wide:'Surprised',left:'Look left',right:'Look right',happy:'Happy'};
+const browNames={neutral:'Neutral',raised:'Raised',angry:'Angry',worried:'Worried',sad:'Sad',one:'One raised'};
+const noseNames={soft:'Soft',small:'Small',round:'Round'};
+const moodNames={neutral:'Neutral',happy:'Happy',surprised:'Surprised',angry:'Angry',sleepy:'Sleepy',sad:'Sad'};
+const catalog={mouth:mouthNames,eyes:eyeNames,brows:browNames,nose:noseNames,moods:moodNames};
+let activeTab='mouth',demo=null;
+
+
+const {hairBack,hairFront,ears}=globalThis.UmtoArtwork;
+const state={gestureSide:-1,armPose:'rest',talkGestures:true,framing:'full',pose:'relaxed',trouserColour:'#34465d',shoeColour:'#f6f2e9',head:'balanced',headSize:100,gazeX:0,gazeY:0,glasses:'none',glassesColour:'#242424',lensColour:'#6c5040',lensOpacity:20,mouth:'closed',eyes:'open',brows:'neutral',nose:'soft',hair:'bun',ears:'round',width:110,position:5,mouthStyle:'soft',eyeStyle:'round',headwear:'none',headwearColour:'#2b2727',beard:'none',moustache:'none',beardColour:'#2b2727',moustacheColour:'#2b2727',facialHair:'none',facialHairColour:'#2b2727'};
+const catalogs={mouth:mouthNames,eyes:{open:'Open',sleepy:'Sleepy',closed:'Closed',surprised:'Wide',left:'Look left',right:'Look right',happy:'Happy'},brows:{neutral:'Neutral',raised:'Raised',angry:'Angry',worried:'Worried',sad:'Sad',oneRaised:'One raised'},nose:{soft:'Soft',button:'Button',petite:'Petite'},hair:{bun:'High bun',long:'Long waves',crop:'Short crop'},ears:{round:'Round',small:'Small',pointed:'Pointed'},mood:{neutral:'Neutral',smile:'Happy',surprise:'Surprised',anger:'Angry',sleepy:'Sleepy',sad:'Sad'}};
+catalogs.hair={...globalThis.UmtoArtwork.hairLabels};
+const hairSections={all:'All',girls:'Girls',boys:'Boys'};
+let hairSection='all';
+function hairSectionFor(key){return /crop|short|fade|quiff|buzz|mohawk|crew|slick|pompadour|bald|undercut|spik|bowl|flatTop|sidePart|mullet/i.test(key)?'boys':'girls';}
+const headwearNames={none:'No head covering',headband:'Fabric headband',chunni:'Chunni (headscarf)',kufi:'Kufi cap',keffiyeh:'Keffiyeh with agal',hijab:'Draped hijab',wrappedHijab:'Wrapped hijab',dastaar:'Sikh dastaar',punjabiTurban:'Pleated Punjabi turban',dumalla:'Sikh dumalla',patka:'Sikh patka'};
+catalogs.headwear=headwearNames;
+function coveringShape(d,colour,stroke=1.65){return `<path d="${d}" fill="${colour}" fill-rule="evenodd" stroke="#211d1d" stroke-width="${stroke}" stroke-linejoin="round"/>`}
+function coveringLines(d,stroke='#292525',width=1.05){return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`}
+const chunniTrim='#edcda2';
+// One loose rectangular scarf, with the rear veil behind the face and the
+// bordered front folds meeting the torso drape. Every character uses this art.
+
+
+// Facial hair is registered to the jaw, independently of the animated mouth.
+const beardNames={none:'None',light:'Light stubble',heavy:'Heavy stubble',short:'Short full',boxed:'Boxed beard',round:'Rounded full',square:'Square full',pointed:'Pointed full',flowing:'Long flowing',wide:'Wide natural',extraLong:'Extra long natural',wavy:'Long wavy',curly:'Full curly',tied:'Tied beard',rolled:'Rolled / tucked',fork:'Forked beard',goatee:'Goatee',longGoatee:'Long goatee',circle:'Circle beard',anchor:'Anchor',chinstrap:'Chin strap',chinCurtain:'Chin curtain',mutton:'Mutton chops',sideburns:'Sideburns',soul:'Soul patch'};
+const moustacheNames={none:'None',short:'Short trimmed',natural:'Natural',thick:'Thick natural',chevron:'Chevron',pencil:'Pencil',parted:'Centre parted',handlebar:'Handlebar',punjabi:'Full curled',imperial:'Imperial',walrus:'Walrus',horseshoe:'Horseshoe',fu:'Long drooping',english:'English tips',dali:'Fine upturned',petite:'Petite',brush:'Brush'};
+catalogs.beard=beardNames;catalogs.moustache=moustacheNames;
+
+// Complete looks share one picker and one colour, while retaining separate animation layers.
+beardNames.bushyReference='Bushy natural';beardNames.connectedReference='Connected rounded';
+moustacheNames.fullParted='Full soft moustache';
+const facialHairLooks={none:{label:'Clean shaven',beard:'none',moustache:'none'},bushyFull:{label:'Bushy full + thick moustache',beard:'bushyReference',moustache:'fullParted'},connectedFull:{label:'Connected rounded + moustache',beard:'connectedReference',moustache:'natural'}};
+for(const [key,label] of Object.entries(beardNames)){if(['none','bushyReference','connectedReference'].includes(key))continue;const bare=['chinCurtain','chinstrap','sideburns','mutton','soul'].includes(key);facialHairLooks['beard_'+key]={label:label+(bare?'':' + moustache'),beard:key,moustache:bare?'none':['flowing','wide','extraLong','wavy','curly'].includes(key)?'thick':'natural'}}
+for(const [key,label] of Object.entries(moustacheNames)){if(key==='none'||key==='fullParted')continue;facialHairLooks['moustache_'+key]={label:label+' moustache',beard:'none',moustache:key}}
+Object.assign(facialHairLooks,{
+ flowingCurled:{label:'Flowing beard + curled moustache',beard:'flowing',moustache:'punjabi'},
+ wideCurled:{label:'Wide beard + handlebar',beard:'wide',moustache:'handlebar'},
+ tuckedCurled:{label:'Tucked beard + curled moustache',beard:'rolled',moustache:'punjabi'},
+ tiedNatural:{label:'Tied beard + full moustache',beard:'tied',moustache:'thick'},
+ roundTrimmed:{label:'Rounded beard + trimmed moustache',beard:'round',moustache:'short'},
+ longTrimmed:{label:'Long beard + trimmed moustache',beard:'extraLong',moustache:'short'},
+ fullNoMoustache:{label:'Full beard, no moustache',beard:'round',moustache:'none'},
+ longNoMoustache:{label:'Long beard, no moustache',beard:'flowing',moustache:'none'},
+ goateeHandlebar:{label:'Goatee + handlebar',beard:'goatee',moustache:'handlebar'},
+ anchorPencil:{label:'Anchor + pencil moustache',beard:'anchor',moustache:'pencil'}
+});
+catalogs.facialHair=Object.fromEntries(Object.entries(facialHairLooks).map(([k,v])=>[k,v.label]));
+function combinedFacialHairTile(key){const look=facialHairLooks[key];return `<svg viewBox="360 570 535 670" aria-hidden="true"><path d="M443 615 Q424 786 515 854 Q627 941 739 854 Q830 786 833 615" fill="#efd0ac" stroke="#777" stroke-width="6"/>${beardSvg(look.beard,'#34302e')}<path d="M600 684 Q627 704 654 684" fill="none" stroke="#777" stroke-width="6" stroke-linecap="round"/><g transform="translate(627 761) scale(1.1 1)">${mouthSvg('closed')}</g>${moustacheSvg(look.moustache,'#34302e')}</svg>`}
+
+function facialPath(d,c,w=7){return `<path d="${d}" fill="${c}" stroke="#161011" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+function hairDetail(d){return `<path d="${d}" fill="none" stroke="#fff" opacity=".16" stroke-width="4" stroke-linecap="round"/>`}
+function facialHairTile(tab,key){return `<svg viewBox="${tab==='moustache'?'405 640 445 330':'385 570 485 660'}" aria-hidden="true"><path d="M443 615 Q424 786 515 854 Q627 941 739 854 Q830 786 833 615" fill="#efd0ac" stroke="#777" stroke-width="6"/><path d="M600 684 Q627 704 654 684" fill="none" stroke="#777" stroke-width="6" stroke-linecap="round"/>${tab==='beard'?beardSvg(key,'#34302e'):moustacheSvg(key,'#34302e')}</svg>`}
+
+const svg=document.getElementById('character');let active='mouth',running=null;
+function partMarkup(which,key){if(which==='beard')return beardSvg(key);if(which==='moustache')return moustacheSvg(key);if(which==='mouth')return mouthSvg(key);if(which==='eyes')return eyesSvg(key);if(which==='brows')return browSvg(key);if(which==='nose')return noseSvg(key);if(which==='hair')return hairBack[key]+hairFront[key];if(which==='ears')return ears[key].L+ears[key].R;return ''}
+const extraNoses={
+ straight:{label:'Straight bridge',d:'M-8 -30 L-10 9 Q-19 22 -5 25 Q12 29 22 17 M-20 18 Q-27 19 -26 11'},
+ round:{label:'Rounded tip',d:'M-24 -9 C-40 8 -24 27 -6 23 C5 35 32 23 30 7 Q28 -6 21 -9 M-27 17 Q-33 22 -36 14 M27 18 Q35 22 37 13'},
+ broad:{label:'Broad nose',d:'M-21 -31 Q-20 -9 -34 7 C-47 24 -28 32 -16 24 Q0 38 16 24 C28 32 47 24 34 7 Q20 -9 21 -31 M-27 19 Q-20 11 -14 21 M14 21 Q20 11 27 19'},
+ upturned:{label:'Upturned',d:'M-17 -24 Q-21 -9 -17 1 M18 -22 Q22 -8 18 1 M-28 3 Q-34 22 -13 18 Q0 27 13 18 Q34 22 28 3 M-19 12 Q-13 6 -8 13 M8 13 Q13 6 19 12'},
+ flat:{label:'Low bridge',d:'M-28 -3 Q-37 15 -22 20 Q-10 13 0 23 Q10 13 22 20 Q37 15 28 -3 M-21 12 L-14 13 M14 13 L21 12'},
+ nostrils:{label:'Subtle nostrils',d:'M-26 -5 Q-35 11 -24 16 M26 -5 Q35 11 24 16 M-18 12 Q-12 8 -8 13 M8 13 Q12 8 18 12'}
+};
+Object.assign(catalogs.nose,Object.fromEntries(Object.entries(extraNoses).map(([k,v])=>[k,v.label])));
+const adjustableFeatures=['mouth','eyes','brows','nose','ears','glasses'];
+for(const key of adjustableFeatures)Object.assign(state,{[key+'X']:0,[key+'Y']:0,[key+'W']:100,[key+'H']:100});
+function adjustedFeatureSvg(id,art,view){
+ const key={glassesGroup:'glasses',mouthGroup:'mouth',eyeGroup:'eyes',eyebrowGroup:'brows',noseGroup:'nose',earLeft:'ears',earRight:'ears'}[id];
+ if(!key||!art)return art;
+ const x=state[key+'X']||0,y=state[key+'Y']||0,w=(state[key+'W']||100)/100,h=(state[key+'H']||100)/100;
+ if(!x&&!y&&w===1&&h===1)return art;
+ const turn=cameraDirections[view],baseX=id==='earLeft'?412:id==='earRight'?853:627;
+ const cx=!turn?baseX:id==='noseGroup'?cameraNoseX(turn):cameraX(baseX,turn)+(id==='mouthGroup'?turn*9:0);
+ const cy={glasses:607,mouth:761,eyes:607,brows:495,nose:694,ears:665}[key];
+ return `<g data-feature-fit="${key}" transform="translate(${x} ${y}) translate(${cx} ${cy}) scale(${w} ${h}) translate(${-cx} ${-cy})">${art}</g>`;
+}
+// Shared proportions: preserve the face and deform the garment surface around
+// its neck, shoulders, waist and hips. Height is anchored at the standing sole.
+state.bodyType='classic';catalogs.bodyType=Object.fromEntries(Object.entries(BODY_PROFILES).map(([k,p])=>[k,p.label]));
+catalogs.head=Object.fromEntries(Object.entries(headPresets).map(([k,p])=>[k,p.label]));
+// The crown follows the fitted head; below the jaw the same cloth settles onto
+// the torso projection. Its two gold edges end at the shoulder drape's anchors.
+// Pinning these ends also lets a nod flex the neck folds without lifting the
+// scarf away from the kameez or moving a separate rigid hood across its border.
+function chunniPoint(x,y,pose={},bodyOffset=0,view=cameraView){
+ const sourceX=377+x*5,sourceY=210+y*5,turn=cameraDirections[view]||0;
+ const preset=headPresets[state.head]||headPresets.balanced;
+ const size=Math.max(75,Math.min(103,state.headSize??100))/100;
+ const fit=(state.framing==='full'?.94:1)*bodyShapeProfile().head;
+ const hx=627+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
+ const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift();
+ const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot();
+ const movingX=627+(hx-627)*cos-(hy-pivot)*sin+(pose.x||0);
+ const movingY=pivot+(hx-627)*sin+(hy-pivot)*cos+(pose.y||0);
+ const bodyScale=state.framing==='full'?.94:1;
+ const fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale;
+ const fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
+ const t=Math.max(0,Math.min(1,(sourceY-830)/205)),weight=t*t*(3-2*t);
+ return {x:(movingX+(fixedX-movingX)*weight-377)/5,y:(movingY+(fixedY-movingY)*weight-210)/5};
+}
+function chunniPath(source,pose={},bodyOffset=0,view=cameraView){
+ const tokens=source.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g)||[];
+ const counts={M:2,L:2,C:6,Q:4,S:4,T:2};
+ let command='',i=0;const out=[];
+ while(i<tokens.length){
+  if(/^[a-zA-Z]$/.test(tokens[i])){command=tokens[i++];if(command==='Z'){out.push('Z');continue;}}
+  const count=counts[command];if(!count)throw Error('Unsupported chunni path command: '+command);
+  out.push(command);
+  for(let end=i+count;i<end;i+=2){const p=chunniPoint(Number(tokens[i]),Number(tokens[i+1]),pose,bodyOffset,view);out.push(p.x.toFixed(4),p.y.toFixed(4));}
+ }
+ return out.join(' ');
+}
+function projectedChunniSvg(original,view){
+ return original.replace(/ d="([^"]+)"/g,(_,source)=>` data-chunni-source="${source}" d="${chunniPath(source,{},0,view)}"`);
+}
+function poseChunniDrape(layers,pose,bodyOffset=0){
+ for(const id of ['headwearBack','headwearFront']){
+  const layer=layers[id];if(!layer)continue;
+  const paths=layer.querySelectorAll('[data-chunni-source]');if(!paths.length)continue;
+  layer.removeAttribute('transform');
+  for(const path of paths)path.setAttribute('d',chunniPath(path.dataset.chunniSource,pose,bodyOffset));
+ }
+}
+function cameraMarkup(id,original,view=cameraView){
+ if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(original,view);
+ return fittedHeadSvg(id,adjustedFeatureSvg(id,projectCameraMarkup(id,original,view),view));
+}
+function headTile(key){return `<svg viewBox="310 275 635 670" aria-hidden="true">${fittedHeadSvg('face',cameraFaceOriginal,key,100)}</svg>`;}
+
+// Rounded vowels use an articulated upper lip and relaxed lower jaw rather
+// than a scaled outline ring. Each appearance keeps its own proportions.
+catalogs.glasses={none:'No glasses',round:'Round wire',rectangle:'Rectangle',browline:'Browline',aviator:'Aviator',oval:'Narrow oval',catEye:'Cat eye',square:'Oversized square',sport:'Sport shades'};
+function glassesSvg(key=state.glasses,frame=state.glassesColour,lens=state.lensColour,opacity=state.lensOpacity){
+ if(key==='none')return '';
+ const paths={round:'M-63 0 A63 58 0 1 0 63 0 A63 58 0 1 0 -63 0Z',rectangle:'M-65 -40 Q-69 -43 -68 -30 L-62 34 Q-60 43 -49 43 H49 Q61 42 63 30 L68 -30 Q70 -42 56 -42Z',browline:'M-69 -37 Q0 -52 69 -37 L58 23 Q42 57 0 54 Q-48 57 -60 23Z',aviator:'M-68 -37 Q0 -49 68 -35 L58 25 Q51 72 8 63 Q-46 54 -61 19Z',oval:'M-65 0 C-65 -36 65 -36 65 0 C65 36 -65 36 -65 0Z',catEye:'M-75 -44 Q-20 -31 63 -31 Q72 25 27 43 Q-41 65 -75 -44Z',square:'M-71 -45 Q0 -58 71 -45 L65 41 Q63 56 44 58 H-43 Q-65 56 -66 38Z',sport:'M-74 -34 L66 -25 L53 43 Q0 45 -57 16Z'};
+ const d=paths[key]||paths.round,weight=['browline','catEye','square','sport'].includes(key)?11:6;
+ let art=`<path d="M459 593 L477 601 M778 601 L798 591 M609 600 Q627 587 645 600" fill="none" stroke="${frame}" stroke-width="${weight}" stroke-linecap="round"/>`;
+ for(const [cx,side] of [[542,1],[712,-1]])art+=`<g transform="translate(${cx} 607) scale(${side} 1)"><path d="${d}" fill="${lens}" fill-opacity="${Math.max(0,Math.min(100,opacity))/100}" stroke="${frame}" stroke-width="${weight}" stroke-linejoin="round"/>${key==='browline'?`<path d="M-69 -37 Q0 -52 69 -37" fill="none" stroke="${frame}" stroke-width="17"/>`:''}</g>`;
+ if(key==='aviator')art+=`<path d="M604 569 Q627 563 650 569" fill="none" stroke="${frame}" stroke-width="5"/>`;
+ return art;
+}
+
+/** Shared cylindrical 2.5D rig; original artwork is never rewritten.
+ * Piecewise-affine strips approximate a smooth surface rather than hinging
+ * every feature at the centre. All attached layers use the same projection.
+ * It remains an illustration of a turn, not reconstructed hidden 3D geometry.
+ */
+const cameraDirections={left:-1,front:0,right:1};
+let cameraView='front';
+const cameraAnimatedLayerIds=['hairBack','headwearBack','earLeft','earRight','eyebrowGroup','eyeGroup','noseGroup','beardGroup','moustacheGroup','mouthGroup','glassesGroup','frontHair','headwearFront'];
+const cameraFace=document.getElementById('face');
+cameraFace.innerHTML=globalThis.UmtoArtwork.head;
+const cameraFaceOriginal=cameraFace.innerHTML;
+const cameraTorso=document.getElementById('torso');
+
+// CLOTHING API: add/remove designs here. Geometry and animation never branch on IDs.
+state.bottom='straight';catalogs.bottom=Object.fromEntries(Object.entries(BOTTOMS).map(([k,v])=>[k,v.label]));
+const topNames=Object.fromEntries(Object.entries(WARDROBE).filter(([,v])=>v.template!=='dress').map(([k,v])=>[k,v.label]));
+const dressNames=Object.fromEntries(Object.entries(WARDROBE).filter(([,v])=>v.template==='dress').map(([k,v])=>[k,v.label]));
+catalogs.shirt={...topNames,...dressNames};catalogs.dress=dressNames;state.shirt='crew';
+const standingPoses={relaxed:'Relaxed standing',straight:'Straight standing',wide:'Wide stance',hip:'Hand on hip'};
+catalogs.pose=standingPoses;catalogs.framing={head:'Headshot',full:'Full body'};
+function poseTile(key){return `<svg viewBox="220 800 820 1600" aria-hidden="true">${bodyRigSvg(key,'front',true)}</svg>`;}
+function clothingTile(key,section='shirt'){
+ const oldShirt=state.shirt,oldBottom=state.bottom,oldColour=state.shirtColour;
+ try{
+  if(section==='bottom'){state.bottom=key;state.shirt='crew';}else {state.shirt=key;if(WARDROBE[key]?.suggestedColour)state.shirtColour=WARDROBE[key].suggestedColour;}
+  const full=section!=='shirt',box=section==='bottom'?'220 1310 820 1050':section==='dress'?'220 880 820 1500':'220 900 814 650';
+  const art=bodyRigSvg('straight','front',full),prefix='clothes-'+section+'-'+key+'-';
+  return `<svg viewBox="${box}" aria-hidden="true">${art.replace(/id="([^"]+)"/g,(_,id)=>`id="${prefix+id}"`).replace(/url\(#([^)]*)\)/g,(_,id)=>id==='skinFill'?'url(#skinFill)':`url(#${prefix+id})`)}</svg>`;
+ }finally{state.shirt=oldShirt;state.bottom=oldBottom;state.shirtColour=oldColour;}
+}
+function bodySizeTile(key){
+ const old=state.bodyType,frame=state.framing;
+ try{
+  state.bodyType=key;state.framing='full';
+  const face=rigFill('M420 560 Q420 350 627 350 Q834 350 834 560 V680 Q834 890 627 890 Q420 890 420 680Z','url(#skinFill)')+`<circle cx="550" cy="610" r="15" fill="#242025"/><circle cx="704" cy="610" r="15" fill="#242025"/>`+rigDetail('M550 730 Q627 800 704 730',9);
+  const art=bodyRigSvg('straight','front',true)+fittedHeadSvg('face',face),prefix='body-size-'+key+'-';
+  return `<svg viewBox="-200 -200 1654 2600" aria-hidden="true">${art.replace(/id="([^"]+)"/g,(_,id)=>`id="${prefix+id}"`).replace(/url\(#([^)]*)\)/g,(_,id)=>id==='skinFill'?'url(#skinFill)':`url(#${prefix+id})`)}</svg>`;
+ }finally{state.bodyType=old;state.framing=frame;}
+}
+function topTile(key){return clothingTile(key);}
+
+// Wrist-local contours start at (-26,0), travel around the digits and end at
+// (26,0). Their open bases continue directly up the two edges of the forearm.
+state.handPose='auto';state.handSurface='auto';
+catalogs.handPose={auto:'Automatic',...Object.fromEntries(Object.entries(HAND_POSES).map(([k,v])=>[k,v.label]))};catalogs.handSurface={auto:'Automatic',palm:'Palm',back:'Back',edge:'Side',up:'Palm up'};
+function applyFraming(){
+ const mode=svg.dataset.animationFrame||'',full=state.framing==='full';
+ const h=bodyHeight(),top=h>1?-220:0,upperTop=Math.max(0,(1-h)*1000),upperBottom=2239.36+(1780-2239.36)*h;
+ const box=mode==='bust'?[0,bodyShapeProfile().head>1.08?-100:0,1254,bodyShapeProfile().head>1.08?1354:1254]:mode==='upper'?[-200,upperTop+top,1654,upperBottom-upperTop-top]:full?[-600,top,2454,2454-top]:[0,0,1254,1254];
+ svg.setAttribute('viewBox',box.join(' '));
+ const bg=document.getElementById('background');for(const [i,attr] of ['x','y','width','height'].entries())bg.setAttribute(attr,box[i]);
+ document.querySelectorAll('[data-framing]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.framing===state.framing)));
+}
+
+function poseTile(key){return `<svg viewBox="220 800 820 1600" aria-hidden="true">${standingBodyCompositeSvg(key,'front')}</svg>`;}
+
+const cameraCuts=[-2500,327,387,447,507,567,627,687,747,807,867,927,3754];
+const cameraClipDefs=document.createElementNS('http://www.w3.org/2000/svg','g');
+cameraClipDefs.innerHTML=cameraCuts.slice(0,-1).map((x,i)=>`<clipPath id="anitoonsCameraStrip${i}" clipPathUnits="userSpaceOnUse"><rect x="${x-1.5}" y="-2500" width="${cameraCuts[i+1]-x+3}" height="6200"/></clipPath>`).join('');
+cameraClipDefs.innerHTML+='<clipPath id="anitoonsEyeLeft" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="627" height="1254"/></clipPath><clipPath id="anitoonsEyeRight" clipPathUnits="userSpaceOnUse"><rect x="627" y="0" width="627" height="1254"/></clipPath>';
+svg.querySelector('defs').append(cameraClipDefs);
+function cameraX(x,turn){
+ const u=x-627;
+ // Facing right: screen-left is the broad near cheek; right is the far cheek.
+ return 627+turn*45+ .94*u-turn*.14*(Math.sqrt(u*u+10000)-100);
+}
+function cameraNoseX(turn){return cameraX(627,turn)+turn*12;}
+// A broad torso has less depth than the face. The shared strip projection
+// turns every neckline, sleeve, seam and pattern without editing the assets.
+// Shear carries the neck towards the turned head and keeps the lower bust centred.
+function torsoCameraX(x,turn){
+ const u=x-627;
+ return 627+turn*20+.94*u-turn*.10*(Math.sqrt(u*u+22500)-150);
+}
+function projectTorsoMarkup(original,turn){
+ return cameraCuts.slice(0,-1).map((x,i)=>{
+  const end=cameraCuts[i+1],scale=(torsoCameraX(end,turn)-torsoCameraX(x,turn))/(end-x);
+  const shift=torsoCameraX(x,turn)-scale*x+129.6*turn;
+  return `<g transform="matrix(${scale} 0 ${-.12*turn} 1 ${shift} 0)"><g clip-path="url(#anitoonsCameraStrip${i})">${original}</g></g>`;
+ }).join('');
+}
+function projectCameraMarkup(id,original,view=cameraView){
+ if(view==='front'||!original)return original;
+ const turn=cameraDirections[view];
+ if(id==='torso')return projectTorsoMarkup(original,turn);
+ if((id==='earRight'&&turn>0)||(id==='earLeft'&&turn<0))return '';
+ // Keep each eye and brow as one shape on the curved surface: a moderate
+ // far-eye reduction preserves the iris and expression instead of stretching it.
+ if(id==='eyeGroup'||id==='eyebrowGroup')return [[548,'Left',-1],[719,'Right',1]].map(([cx,side,sign])=>{
+  const near=sign!==turn, scale=near?.98:.87;
+  return `<g transform="translate(${cameraX(cx,turn)} 0) scale(${scale} 1) translate(${-cx} 0)"><g clip-path="url(#anitoonsEye${side})">${original}</g></g>`;
+ }).join('');
+ // Keep the nose in one piece and just ahead of the rest of the face as it turns.
+ if(id==='noseGroup')return `<g transform="translate(${cameraNoseX(turn)} 0) scale(.90 1) translate(-627 0)">${original}</g>`;
+ return cameraCuts.slice(0,-1).map((x,i)=>{
+  const end=cameraCuts[i+1],scale=(cameraX(end,turn)-cameraX(x,turn))/(end-x);
+  const depth=['mouthGroup','moustacheGroup'].includes(id)?turn*9:0;
+  const shift=cameraX(x,turn)-scale*x+depth;
+  return `<g transform="matrix(${scale} 0 0 1 ${shift} 0)"><g clip-path="url(#anitoonsCameraStrip${i})">${original}</g></g>`;
+ }).join('');
+}
+function cameraProjectLayer(id,original){
+ document.getElementById(id).innerHTML=cameraMarkup(id,original);
+}
+function applyCameraView(){
+ cameraFace.removeAttribute('transform');
+ cameraTorso.removeAttribute('transform');
+ applyFraming();
+ cameraTorso.innerHTML=bodyRigSvg(state.pose,cameraView,state.framing==='full');
+ cameraProjectLayer('face',cameraFaceOriginal);
+ poseTalkingArms();
+ // Each haircut supplies registered front and back artwork. Project both intact
+ // so a plait never changes layers or shears away from its root halfway down.
+ for(const id of cameraAnimatedLayerIds){
+  const layer=document.getElementById(id);
+  cameraProjectLayer(id,layer.innerHTML);
+ }
+}
+// Lower jaw movement shares each hard-cut speech cue. Upper attachments stay put.
+function jawBeardSvg(viseme){
+ const opening={closed:0,MBP:0,EE:.15,A:.8,O:.65,U:.2,FV:.1,smile:.2,sad:0,laugh:1}[viseme]||0;
+ const fixed=['none','light','heavy','sideburns','mutton'].includes(state.beard);
+ return `<g transform="translate(0 650) scale(1 ${1+(fixed?0:opening*.04)}) translate(0 -650)">${beardSvg(state.beard)}</g>`;
+}
+
+const reaction={playing:false,raf:0,started:0,key:'neutral',last:'',button:null};
+const reactionHeadIds=[...cameraAnimatedLayerIds,'face'];
+function reactionPose(key,seconds,period=3.6,release=3){
+ const t=seconds%period,active=Math.min(1,Math.max(0,(release-t)/.4)),rise=Math.min(1,t/.32),weight=active*rise;
+ const blink=t>2.82&&t<2.96;
+ const pose={mouth:'closed',eyes:blink?'closed':'open',brows:'neutral',x:0,y:0,angle:0,body:0};
+ if(key==='smile')Object.assign(pose,{mouth:'smile',eyes:blink?'closed':'happy',brows:'raised',angle:Math.sin(t*2.5)*1.4*weight,y:-3*Math.sin(t*2.5)*weight,body:Math.sin(t*2.5)*.6*weight});
+ if(key==='laugh'){
+  const beat=Math.sin(t*15),burst=t<2.6;
+  Object.assign(pose,{mouth:burst&&beat>-.35?'laugh':'smile',eyes:burst&&beat>.25?'closed':'happy',brows:'raised',y:burst?-Math.abs(beat)*9*weight:0,angle:Math.sin(t*5)*1.7*weight,body:burst?-Math.abs(beat)*3*weight:0});
+ }
+ if(key==='sad')Object.assign(pose,{mouth:'sad',eyes:blink?'closed':'sleepy',brows:'sad',angle:-2.5*weight,y:(5+2*Math.sin(t*2.3))*weight,body:2*Math.sin(t*2.3)*weight});
+ if(key==='surprise')Object.assign(pose,{mouth:t<1.7?'O':'U',eyes:blink?'closed':'surprised',brows:'raised',y:-6*weight,angle:Math.sin(t*3)*.7*weight,body:-2*weight});
+ if(key==='angry')Object.assign(pose,{mouth:t<1.8?'MBP':'closed',eyes:blink?'closed':'open',brows:'angry',x:Math.sin(t*17)*2*weight,y:2*weight,angle:Math.sin(t*7)*.65*weight,body:Math.sin(t*3)*.6*weight});
+ if(['worried','confused','calm','determined','proud','shy'].includes(key)){
+  const [mouth,eyes,brows]=EXPRESSIONS[key];
+  Object.assign(pose,{mouth,eyes:blink?'closed':eyes,brows,angle:({worried:-2,confused:5,calm:0,determined:0,proud:-2,shy:4})[key]*weight,y:({worried:3,confused:0,calm:0,determined:1,proud:-3,shy:5})[key]*weight});
+ }
+ if(['fear','delight','relief','skeptical','curious','embarrassed','disgust','astonished','pout'].includes(key)){
+  const [mouth,eyes,brows]=EXPRESSIONS[key],anticipate=Math.min(1,t/.22),settle=Math.exp(-Math.max(0,t-.35)*1.5),bounce=Math.sin(t*8)*settle;
+  Object.assign(pose,{mouth,eyes:blink?'closed':eyes,brows});
+  if(key==='fear')Object.assign(pose,{mouth:t<.65?'O':t<1.8?'A':'MBP',x:3*Math.sin(t*19)*weight,y:-12*anticipate*settle,angle:-4*weight});
+  if(key==='delight')Object.assign(pose,{mouth:t<.38?'O':t<2.35?'laugh':'smile',eyes:blink?'closed':t>.45?'happy':'surprised',y:-16*Math.abs(bounce)*weight,angle:4*Math.sin(t*5)*weight,body:-3*Math.abs(bounce)*weight});
+  if(key==='relief')Object.assign(pose,{mouth:t<.75?'O':'smile',eyes:t<.3?'open':'closed',y:7*Math.sin(Math.min(1,t/1.8)*Math.PI)*weight,angle:2*weight});
+  if(key==='skeptical')Object.assign(pose,{mouth:t<.45?'closed':'MBP',angle:-6*weight});
+  if(key==='curious')Object.assign(pose,{mouth:t<.8?'O':'smile',angle:7*Math.sin(Math.min(1,t/.7)*Math.PI/2)*weight,y:-3*weight});
+  if(key==='embarrassed')Object.assign(pose,{mouth:t<.6?'MBP':'smile',eyes:blink?'closed':'sleepy',angle:7*weight,y:10*weight});
+  if(key==='disgust')Object.assign(pose,{mouth:t<.7?'O':'sad',angle:-7*weight,x:7*weight,y:-5*weight});
+  if(key==='astonished')Object.assign(pose,{mouth:t<1.25?'A':'O',eyes:blink?'closed':'surprised',y:-24*anticipate*settle,angle:-6*bounce*weight});
+  if(key==='pout')Object.assign(pose,{mouth:'U',angle:4*weight,y:5*Math.sin(t*2)*weight});
+ }
+ return extendAnimationPose(key,t,weight,pose,armGestureWeight(t,release));
+}
+function stopReaction(restore=true){
+ reaction.pausedAt=0;reaction.playing=false;if(reaction.raf)cancelAnimationFrame(reaction.raf);reaction.raf=0;reaction.last='';
+ for(const id of [...reactionHeadIds,'torso'])document.getElementById(id).removeAttribute('transform');
+ svg.removeAttribute('data-reaction');
+ const arms=document.getElementById('headshotArms');if(arms)arms.remove();
+ if(typeof restoreHeadshotTorso==='function')restoreHeadshotTorso();
+ if(typeof syncAnimationPlayback==='function')syncAnimationPlayback(false);
+ if(reaction.button)reaction.button.textContent='▶ Animate reaction';
+ if(restore)render();
+}
+function reactionTick(now){
+ if(!reaction.playing)return;
+ const p=reactionPose(reaction.key,(now-reaction.started)/1000);
+ if(isFloorPosture(reaction.key)&&state.framing==='full'){
+  const torso=document.getElementById('torso');
+  if(!torso.querySelector('[data-floor-posture="'+reaction.key+'"]'))torso.innerHTML=bodyRigSvg(reaction.key,cameraView,true);
+ }
+ if(reaction.key==='walk'){p.y=-3*(1-Math.cos((now-reaction.started)/1000*Math.PI*4/1.2));p.mouth='smile';}
+ const faceKey=[p.mouth,p.eyes,p.brows,p.gazeX,p.gazeY,p.wink].join(':');
+ if(reaction.last!==faceKey){
+  composeMouth(p.mouth);
+  cameraProjectLayer('eyeGroup',animationEyesSvg(p));
+  cameraProjectLayer('eyebrowGroup',browSvg(p.brows));
+  reaction.last=faceKey;
+ }
+ const head=`translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) rotate(${p.angle.toFixed(3)} 627 ${bodyHeadPivot()})`;
+ for(const id of reactionHeadIds)document.getElementById(id).setAttribute('transform',head);
+ document.getElementById('torso').setAttribute('transform',`translate(0 ${p.body.toFixed(3)})`);
+ poseChunniDrape({headwearBack:document.getElementById('headwearBack'),headwearFront:document.getElementById('headwearFront')},p,p.body+(p.postureOffset||0));
+ poseHeadshotArms(p,(now-reaction.started)/1000);
+ reaction.raf=requestAnimationFrame(reactionTick);
+}
+function startReaction(key,explicit=false){
+ stopReaction(false);
+ if(key==='neutral'||(!explicit&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+ reaction.key=key;reaction.started=performance.now();reaction.playing=true;reaction.last='';
+ svg.setAttribute('data-reaction',key);
+ if(reaction.button)reaction.button.textContent='■ Pause reaction';
+ reaction.raf=requestAnimationFrame(reactionTick);
+}
+function render(skipPreviewTiles=false){document.getElementById('glassesGroup').innerHTML=glassesSvg();document.getElementById('beardGroup').innerHTML=jawBeardSvg(state.mouth);document.getElementById('moustacheGroup').innerHTML=moustacheSvg(state.moustache);const covered=state.headwear&&state.headwear!=='none'&&state.headwear!=='headband';document.getElementById('headwearBack').innerHTML=headwearBackSvg(state.headwear||'none');document.getElementById('headwearFront').innerHTML=headwearSvg(state.headwear||'none');document.getElementById('hairBack').innerHTML=covered?'':hairBack[state.hair];document.getElementById('frontHair').innerHTML=covered?'':hairFront[state.hair];document.getElementById('earLeft').innerHTML=ears[state.ears].L;document.getElementById('earRight').innerHTML=ears[state.ears].R;
+ document.getElementById('eyebrowGroup').innerHTML=browSvg(state.brows);document.getElementById('eyeGroup').innerHTML=eyesSvg(state.eyes);document.getElementById('noseGroup').innerHTML=noseSvg(state.nose);document.getElementById('mouthGroup').innerHTML=`<g transform="translate(627 ${756+state.position}) scale(${state.width/100} 1)">${mouthSvg(state.mouth)}</g>`;
+ document.getElementById('status').innerHTML=`Mouth <b>${mouthNames[state.mouth]}</b> · Eyes <b>${catalogs.eyes[state.eyes]}</b> · Hair <b>${catalogs.hair[state.hair]}</b>`;
+ for(const e of document.querySelectorAll('.choice'))e.setAttribute('aria-pressed',String(e.dataset.key===state[active]));
+ reaction.last='';applyCameraView();if(!skipPreviewTiles){updateFour();updateFocus();}
+}
+function smallTile(tab,key){if(tab==='glasses')return `<svg viewBox="440 525 375 170" aria-hidden="true">${key==='none'?line('M590 570 L665 645 M665 570 L590 645',6):glassesSvg(key)}</svg>`;if(tab==='facialHair')return combinedFacialHairTile(key);if(tab==='beard'||tab==='moustache')return facialHairTile(tab,key);if(tab==='headwear')return `<svg viewBox="175 50 950 1190" aria-hidden="true">${headwearBackSvg(key,'#2b2727')}<path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550Z" fill="#fff" stroke="#777" stroke-width="7"/>${headwearSvg(key,'#2b2727')}</svg>`;if(tab==='hair'){return `<svg viewBox="225 70 825 1080" aria-hidden="true"><path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550 Z" fill="#fff" stroke="#777" stroke-width="7"/>${hairBack[key]}<path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550 Z" fill="#fff" stroke="#777" stroke-width="7"/>${hairFront[key]}</svg>`}
+ if(tab==='ears')return `<svg viewBox="300 570 670 200">${ears[key].L}${ears[key].R}</svg>`;
+ if(tab==='eyes')return `<svg viewBox="430 540 400 150">${eyesSvg(key)}</svg>`;
+ if(tab==='brows')return `<svg viewBox="440 460 375 100">${browSvg(key)}</svg>`;
+ if(tab==='nose')return `<svg viewBox="570 645 130 96">${noseSvg(key)}</svg>`;
+ let m=tab==='mood'?{neutral:'closed',smile:'smile',surprise:'O',anger:'MBP',sleepy:'closed',sad:'closed'}[key]:key;
+ return `<svg viewBox="-115 -67 230 150">${mouthSvg(m)}</svg>`;
+}
+function drawChoices(){document.getElementById('category').textContent={mouth:'Talking visemes + expression mouths',eyes:'Independent eye states',brows:'Eyebrow expressions',nose:'Nose variations',hair:'Complete hair silhouettes',ears:'Actual ear outlines',mood:'Emotion presets'}[active];const choices=document.getElementById('choices');choices.textContent='';for(const [key,label] of Object.entries(catalogs[active])){const b=document.createElement('button');b.className='choice';b.dataset.key=key;b.setAttribute('aria-pressed','false');b.innerHTML=smallTile(active,key)+'<b>'+label+'</b>';b.onclick=()=>{stopDemo();if(active==='mood'){const o={neutral:['closed','open','neutral'],smile:['smile','happy','raised'],surprise:['O','surprised','raised'],anger:['MBP','open','angry'],sleepy:['closed','sleepy','neutral'],sad:['sad','open','sad']};[state.mouth,state.eyes,state.brows]=o[key];}else state[active]=key;render()};choices.appendChild(b)}render()}
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{active=b.dataset.tab;for(const a of document.querySelectorAll('[data-tab]'))a.setAttribute('aria-selected',String(a===b));drawChoices()};
+// Motion compositor: same registered SVG mouth anchor for all visemes.
+const presetLa='closed:100 EE:170 O:180 closed:80 U:220 O:170 closed:150';
+const presetMama='closed:120 MBP:155 A:260 MBP:145 A:265 closed:220';
+const motion={playing:false,raf:0,startedAt:0,cues:[],duration:0,prevActive:-1,audioUrl:null,useAudio:false,speed:1};
+const speechAudio=new Audio();speechAudio.preload='metadata';
+const cueInput=document.getElementById('cueInput'), playhead=document.getElementById('playhead');
+const validVisemes=new Set(Object.keys(mouthNames));
+function parseCues(){
+ const tokens=cueInput.value.trim().split(/[\s,;]+/).filter(Boolean).slice(0,100);
+ const result=[];
+ for(const token of tokens){const match=token.match(/^([a-zA-Z]+)(?::(\d{1,4}))?$/);if(!match)continue;
+  let name=match[1].toUpperCase();if(name==='CLOSED')name='closed';if(['SMILE','SAD','LAUGH'].includes(name))name=name.toLowerCase();
+  if(!validVisemes.has(name))continue;
+  result.push({key:name,ms:Math.max(65,Math.min(1800,Number(match[2]||220)))});
+ }
+ if(!result.length)result.push({key:'closed',ms:300});
+ return result;
+}
+function calculateTimeline(){
+ const cues=parseCues();const sum=cues.reduce((a,c)=>a+c.ms,0);
+ const scale=motion.useAudio&&isFinite(speechAudio.duration)&&speechAudio.duration>0?(speechAudio.duration*1000/sum):1;
+ let t=0;motion.cues=cues.map(c=>{const out={...c,start:t,duration:c.ms*scale};t+=out.duration;out.end=t;return out});motion.duration=t;
+ const lane=document.getElementById('cueTimeline');lane.textContent='';
+ for(const [i,c] of motion.cues.entries()){
+  const b=document.createElement('button');b.type='button';b.className='cue';b.style.flexGrow=String(Math.max(1,c.duration));b.dataset.active='false';b.textContent=c.key;b.title=`${c.key} · ${(c.duration/1000).toFixed(2)} sec`;
+  b.setAttribute('aria-label',`${c.key} at ${(c.start/1000).toFixed(2)} seconds`);
+  b.onclick=()=>seekSpeech(c.start);lane.appendChild(b);
+ }
+ document.getElementById('timeReadout').textContent=`0.00 / ${(motion.duration/1000).toFixed(2)} s`;
+ return motion.cues;
+}
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// Hard-cut visemes: one SVG mouth at a time, with no opacity blending, scaling or interpolation.
+function composeMouth(viseme){
+ const root=document.getElementById('mouthGroup');
+ const center=`translate(627 ${756+state.position}) scale(${state.width/100} 1)`;
+ const original=`<g transform="${center}">${mouthSvg(viseme)}</g>`;
+ cameraProjectLayer('mouthGroup',original);
+ cameraProjectLayer('beardGroup',jawBeardSvg(viseme));
+}
+function seekSpeech(ms){
+ const t=clamp(ms,0,motion.duration);
+ if(motion.useAudio&&speechAudio.src){try{speechAudio.currentTime=t/1000}catch{}}
+ motion.startedAt=performance.now()-t/motion.speed;
+ showSpeechAt(t);
+}
+function showSpeechAt(ms){
+ const cues=motion.cues;if(!cues.length)return;
+ const t=clamp(ms,0,Math.max(0,motion.duration-0.01));
+ let idx=cues.findIndex(c=>t<c.end);if(idx<0)idx=cues.length-1;
+ const cur=cues[idx];
+ composeMouth(cur.key);
+ state.mouth=cur.key;
+ const label=document.getElementById('activeReadout');label.textContent=mouthNames[cur.key]||({E:'EE / teeth',I:'EE / teeth',L:'EE / teeth',TH:'EE / teeth',SH:'U / pucker'}[cur.key])||cur.key;
+ document.getElementById('timeReadout').textContent=`${(ms/1000).toFixed(2)} / ${(motion.duration/1000).toFixed(2)} s`;
+ playhead.value=String(Math.round(ms/motion.duration*1000)||0);
+ if(idx!==motion.prevActive){
+  const btns=document.querySelectorAll('.cue');btns.forEach((b,i)=>b.dataset.active=String(i===idx));motion.prevActive=idx;
+  document.getElementById('status').innerHTML=`Playing <b>${mouthNames[cur.key]}</b> · ${motion.useAudio?'Audio-guided duration':'Manual cue sequence'} · direct viseme cuts`;
+ }
+}
+function motionTick(now){
+ if(!motion.playing)return;
+ const elapsed=motion.useAudio?Math.max(0,speechAudio.currentTime*1000):Math.max(0,(now-motion.startedAt)*motion.speed);
+ showSpeechAt(Math.min(motion.duration,elapsed));
+ poseTalkingArms(elapsed,motion.duration);
+ if(elapsed>=motion.duration-10 ||(motion.useAudio&&speechAudio.ended)){stopDemo(false);return}
+ motion.raf=requestAnimationFrame(motionTick);
+}
+function stopDemo(resetView=true){
+ stopReaction(false);
+ motion.playing=false;if(motion.raf)cancelAnimationFrame(motion.raf);motion.raf=0;
+ speechAudio.pause();poseTalkingArms();
+ document.getElementById('demo').textContent='▶ Speech demo';document.getElementById('artDemo').textContent='▶ Smile · Sad · Laugh';
+ document.getElementById('speechPlay').textContent='▶ Play speech';
+ if(resetView){motion.prevActive=-1;for(const b of document.querySelectorAll('.cue'))b.dataset.active='false';render()}
+}
+async function startSpeech(){
+ stopDemo();calculateTimeline();motion.prevActive=-1;
+ motion.speed=+document.getElementById('tempo').value/100;motion.startedAt=performance.now();motion.playing=true;
+ if(motion.useAudio){speechAudio.currentTime=0;speechAudio.playbackRate=motion.speed;
+  try{await speechAudio.play()}catch(e){motion.playing=false;document.getElementById('audioStatus').textContent='Audio playback blocked by browser: '+e.message;render();return}}
+ document.getElementById('speechPlay').textContent='■ Stop speech';
+ motion.raf=requestAnimationFrame(motionTick);
+}
+document.getElementById('speechPlay').onclick=()=>motion.playing?stopDemo():startSpeech();
+document.getElementById('speechStop').onclick=()=>stopDemo();
+document.getElementById('presetLa').onclick=()=>{stopDemo();cueInput.value=presetLa;calculateTimeline();showSpeechAt(0)};
+document.getElementById('presetMama').onclick=()=>{stopDemo();cueInput.value=presetMama;calculateTimeline();showSpeechAt(0)};
+cueInput.addEventListener('change',()=>{stopDemo();calculateTimeline()});
+document.getElementById('tempo').oninput=e=>{motion.speed=e.target.value/100;document.getElementById('tempoVal').textContent=motion.speed.toFixed(1)+'×';if(motion.useAudio)speechAudio.playbackRate=motion.speed;if(motion.playing&&!motion.useAudio){let t=Number(playhead.value)/1000*motion.duration;motion.startedAt=performance.now()-t/motion.speed}};
+playhead.oninput=e=>{if(!motion.cues.length)calculateTimeline();seekSpeech(e.target.value/1000*motion.duration)};
+speechAudio.onended=()=>{if(motion.playing)stopDemo(false)};
+document.getElementById('audioFile').onchange=e=>{
+ stopDemo();if(motion.audioUrl)URL.revokeObjectURL(motion.audioUrl);
+ const f=e.target.files?.[0];motion.audioUrl=f?URL.createObjectURL(f):null;motion.useAudio=!!f;
+ if(f){speechAudio.src=motion.audioUrl;document.getElementById('audioStatus').textContent=`Selected ${f.name} · reading duration…`;speechAudio.onloadedmetadata=()=>{calculateTimeline();document.getElementById('audioStatus').textContent=`${f.name} · ${speechAudio.duration.toFixed(2)} s · viseme timing scaled to track length (not automatically recognized)`}}else{speechAudio.removeAttribute('src');speechAudio.load();document.getElementById('audioStatus').textContent='No audio selected · cue demo only'}
+ calculateTimeline();
+};
+document.getElementById('demo').onclick=()=>{if(motion.playing){stopDemo();return}cueInput.value='closed:100 MBP:145 A:200 EE:190 closed:90 O:210 U:200 FV:160 smile:200 laugh:260 sad:220 closed:170';startSpeech()};
+document.getElementById('artDemo').onclick=()=>{if(motion.playing){stopDemo();return}cueInput.value='smile:260 closed:120 sad:260 closed:120 laugh:320 closed:160';startSpeech()};
+document.getElementById('blink').onclick=()=>{const e=state.eyes;state.eyes='closed';render();setTimeout(()=>{state.eyes=e;render()},160)};
+document.getElementById('width').oninput=e=>{state.width=+e.target.value;render()};document.getElementById('position').oninput=e=>{state.position=+e.target.value;render()};document.getElementById('reset').onclick=()=>{state.width=110;state.position=5;document.getElementById('width').value=110;document.getElementById('position').value=5;render()};
+function toSVGString(node){const copy=node.cloneNode(true);copy.setAttribute('xmlns','http://www.w3.org/2000/svg');return new XMLSerializer().serializeToString(copy)}
+function saveFile(data,name,type){let blob=data instanceof Blob?data:new Blob([data],{type});let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+document.getElementById('exportSvg').onclick=()=>saveFile(toSVGString(svg),'anitoons-v36-character.svg','image/svg+xml');
+document.getElementById('exportPart').onclick=()=>{const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${active==='mouth'?'-115 -70 230 160':'0 0 1254 1254'}"><defs><linearGradient id="hairFill"><stop stop-color="#473129"/><stop offset="1" stop-color="#281b1a"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f5b36f"/><stop offset="1" stop-color="#e79760"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}.designs:is([data-feature="shirt"],[data-feature="bottom"],[data-feature="dress"]) .design{border-radius:16px;aspect-ratio:.92;padding:6px}.designs:is([data-feature="shirt"],[data-feature="bottom"],[data-feature="dress"]) .design svg{height:78%}
+.reactionControl{margin:10px 0 0;border:1px solid #ddd;background:white;border-radius:20px;padding:8px 13px;font-size:12px!important}.reactionControl:disabled{opacity:.45;cursor:default}@media(max-width:700px){.reactionControl{margin:2px 15px 10px}}
+#previewMount{position:relative}.featureControls{position:absolute;z-index:2;right:8px;bottom:8px;width:108px;padding:8px;border-radius:14px;background:#ffffffeb;box-shadow:0 2px 10px #0001;color:#25303a}.featureControls strong{display:block;text-align:center;font-size:11px;margin-bottom:4px}.fitArrows{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.fitArrows button{border:1px solid #d6dde0;border-radius:9px;background:white;min-height:29px;padding:2px;font-size:18px!important}.fitArrows [data-move=up]{grid-column:2}.fitArrows [data-move=left]{grid-column:1;grid-row:2}.fitArrows [data-move=reset]{grid-column:2;grid-row:2}.fitArrows [data-move=right]{grid-column:3;grid-row:2}.fitArrows [data-move=down]{grid-column:2;grid-row:3}.featureControls label{display:block;font-size:10px;margin-top:5px}.featureControls output{float:right;font-size:9px;color:#58616a}.featureControls input{display:block;width:100%;margin:3px 0 0;accent-color:#a78349;height:17px}@media(max-width:700px){.featureControls{width:91px;padding:6px;right:6px;bottom:6px}.fitArrows button{min-height:28px}}
+</style></defs>${partMarkup(active,state[active])}</svg>`;saveFile(s,'anitoons-'+active+'-'+state[active]+'.svg','image/svg+xml')};
+document.getElementById('saveJson').onclick=()=>saveFile(JSON.stringify({version:59,rig:state,armRig:armRigSnapshot(),viewBox:svg.getAttribute('viewBox'),coordinateSystem:[1254,2454]},null,2),'anitoons-rig-v59.json','application/json');
+document.getElementById('png').onclick=()=>{const str=toSVGString(svg);const url=URL.createObjectURL(new Blob([str],{type:'image/svg+xml'}));const image=new Image();image.onload=()=>{const canvas=document.createElement('canvas');canvas.width=1254;canvas.height=1254;canvas.getContext('2d').drawImage(image,0,0);URL.revokeObjectURL(url);canvas.toBlob(blob=>saveFile(blob,'anitoons-v36-'+state.mouth+'.png','image/png'),'image/png')};image.onerror=()=>{URL.revokeObjectURL(url);alert('PNG export failed')};image.src=url};
+
+document.getElementById('exportSheet').onclick=async()=>{
+ const keys=Object.keys(mouthNames),cols=4,rows=Math.ceil(keys.length/cols),tile=360,labelH=42;
+ const canvas=document.createElement('canvas');canvas.width=cols*tile;canvas.height=rows*(tile+labelH);
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#152130';ctx.fillRect(0,0,canvas.width,canvas.height);
+ const snapshot=state.mouth;
+ try{
+  for(let i=0;i<keys.length;i++){
+   const key=keys[i];state.mouth=key;render();
+   const data=toSVGString(svg),url=URL.createObjectURL(new Blob([data],{type:'image/svg+xml'}));
+   const img=new Image();try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});ctx.drawImage(img,(i%cols)*tile,Math.floor(i/cols)*(tile+labelH),tile,tile);}finally{URL.revokeObjectURL(url)}
+   ctx.font='600 20px system-ui';ctx.fillStyle='#f6f7fc';ctx.textAlign='center';ctx.fillText(mouthNames[key],(i%cols)*tile+tile/2,Math.floor(i/cols)*(tile+labelH)+tile+27);
+  }
+  await new Promise(resolve=>canvas.toBlob(blob=>{if(blob)saveFile(blob,'anitoons-v36-mouth-sheet.png','image/png');resolve()},'image/png'));
+ }catch(e){alert('Viseme sheet export failed: '+e.message)}finally{state.mouth=snapshot;render();}
+};
+
+function makeFocus(){const e=document.getElementById('focus');for(const [key,subtitle] of [['smile','Friendly grin'],['sad','Downturned mouth'],['laugh','Open laughing mouth']]){const b=document.createElement('button');b.type='button';b.className='focus-item';b.dataset.viseme=key;b.innerHTML=`<svg viewBox="-105 -60 210 140" aria-hidden="true"><rect x="-103" y="-58" width="206" height="136" rx="18" fill="#efa66a"/>${mouthSvg(key)}</svg><b>${mouthNames[key]}</b><small>${subtitle}</small>`;b.onclick=()=>{stopDemo();active='mouth';document.querySelector('[data-tab="mouth"]').click();state.mouth=key;render()};e.appendChild(b)}updateFocus()}
+function updateFocus(){for(const el of document.querySelectorAll('.focus-item'))el.setAttribute('aria-pressed',String(state.mouth===el.dataset.viseme))}
+function makeFour(){const root=document.getElementById('fourup');for(const key of ['closed','EE','A','smile']){const div=document.createElement('div');div.innerHTML=`<div class="mini" data-viseme="${key}"></div><div class="miniLabel">${mouthNames[key]||key}</div>`;root.appendChild(div)}updateFour()}
+function updateFour(){
+ // Each preview owns its paint servers. Duplicate IDs can redirect gradients and
+ // getElementById calls into hidden previews after the mobile stage is moved.
+ for(const [index,el] of [...document.querySelectorAll('.mini[data-viseme]')].entries()){
+  const clone=svg.cloneNode(true);clone.removeAttribute('id');
+  clone.querySelector('#mouthGroup').innerHTML=cameraMarkup('mouthGroup',`<g transform="translate(627 ${756+state.position}) scale(${state.width/100} 1)">${mouthSvg(el.dataset.viseme)}</g>`);
+  clone.querySelector('#beardGroup').innerHTML=cameraMarkup('beardGroup',jawBeardSvg(el.dataset.viseme));
+  const ids=new Map();for(const node of clone.querySelectorAll('[id]')){const id=node.id;ids.set(id,`preview-${index}-${id}`);node.id=ids.get(id)}
+  for(const node of [clone,...clone.querySelectorAll('*')])for(const attr of [...node.attributes]){
+   let value=attr.value;for(const [id,replacement] of ids){value=value.replaceAll(`url(#${id})`,`url(#${replacement})`);if(value===`#${id}`)value=`#${replacement}`}
+   if(value!==attr.value)node.setAttribute(attr.name,value);
+  }
+  el.replaceChildren(clone);
+ }
+}
+render();makeFocus();drawChoices();calculateTimeline();

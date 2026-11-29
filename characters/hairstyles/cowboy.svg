@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Cowboy hat</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M9 43 L17 2 Q30 9 38 0 Q48 -10 57 4 Q66 -10 77 0 Q86 9 96 1 L103 44 Q127 32 132 44 C135 60 113 69 96 62 Q55 51 12 63 C-7 72 -28 63 -25 47 Q-22 34 9 43Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M14 33 Q55 46 99 33 M11 44 Q54 57 103 44 M-20 47 Q-10 58 9 53 M107 53 Q122 53 127 45" fill="none" stroke-width="1.05"/></g></g>
+</svg>

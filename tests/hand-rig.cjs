@@ -1,7 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const html=fs.readFileSync(require('node:path').join(__dirname,'../index.html'),'utf8');
-const code=html.slice(html.indexOf('const HAND_POSES='),html.indexOf('function applyFraming()'));
+const path=require('node:path');
+const read=file=>fs.readFileSync(path.join(__dirname,'../characters',file),'utf8');
+const code=read('artwork.js')+'\n'+read('hands/renderer.js');
 const ctx={state:{},catalogs:{},BODY_RIG:{forearm:228}};
 vm.runInNewContext(code+';globalThis.draw=handSurface;globalThis.poses=HAND_POSES',ctx);
 assert.equal(new Set(Object.values(ctx.poses).map(p=>p.edge)).size,Object.keys(ctx.poses).length);

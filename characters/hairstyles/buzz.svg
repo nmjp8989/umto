@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Buzz cut</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C6 57 9 35 22 24 C39 9 63 10 80 20 C99 31 105 53 98 73 L94 81 L90 65 Q88 49 80 44 Q55 37 27 44 Q19 49 20 66 L16 81Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M26 30 l2 -1 M37 24 l2 -1 M49 22 l2 0 M62 23 l2 1 M75 27 l2 1 M87 36 l1 2" fill="none" stroke-width="1.05"/></g></g>
+</svg>

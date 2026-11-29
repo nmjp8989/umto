@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 -20 950 1320">
+<title>tuckedChunni</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round"><path d="M8 72 C6 47 14 28 31 19 C49 9 74 13 88 27 C101 39 104 64 97 85 Q93 91 89 86 C93 67 85 56 72 52 C57 47 40 50 26 57 C16 63 14 75 17 87 Q13 94 9 86Z" fill="#5a4f91" fill-rule="evenodd" stroke="#211d1d" stroke-width="1.65" stroke-linejoin="round"/><path d="M11 72 C14 55 29 40 52 37 M20 55 Q48 40 75 48 M92 76 Q94 62 86 54" fill="none" stroke="#fff5df" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>

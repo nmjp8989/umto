@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Upright spikes</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 L7 54 Q4 38 15 28 L20 17 L26 23 L36 5 L42 17 L53 -3 L60 17 L70 6 L75 23 L86 16 L88 30 Q105 43 100 65 L95 83 L90 65 Q88 51 79 45 Q53 39 28 44 Q18 50 20 66 L16 82Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M30 34 L37 25 M51 30 L54 18 M72 34 L71 26" fill="none" stroke-width="1.05"/></g></g>
+</svg>

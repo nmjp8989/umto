@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 480 660 310">
+<title>round ears</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="left"><path class="ink" fill="url(#skinFill)" d="M441 590 C405 584 363 615 355 654 C340 714 384 755 427 728 Q448 709 446 683Z"/><path class="thin" d="M421 627 Q380 626 384 680 Q383 699 403 705"/></g>
+<g id="right"><path class="ink" fill="url(#skinFill)" d="M825 580 Q878 560 914 602 Q939 634 920 683 Q899 725 846 714 L824 687Z"/><path class="thin" d="M859 617 Q902 601 893 656 Q892 682 870 686"/></g>
+</svg>

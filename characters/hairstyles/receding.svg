@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Receding hairline</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C5 57 9 33 22 23 C39 10 62 9 79 19 C99 30 106 52 99 72 L94 82 L90 65 Q88 39 76 37 Q54 48 31 37 Q20 40 20 65 L16 82Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M21 35 Q26 25 37 23 M75 25 Q90 31 95 47" fill="none" stroke-width="1.05"/></g></g>
+</svg>

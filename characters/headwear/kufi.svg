@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 -20 950 1320">
+<title>Kufi cap</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round"><path d="M12 55 C10 43 12 29 19 22 Q50 9 81 22 C89 28 94 41 93 55 Q53 47 12 55Z" fill="#5a4f91" fill-rule="evenodd" stroke="#211d1d" stroke-width="1.65" stroke-linejoin="round"/><path d="M13 39 Q52 26 91 40 M12 49 Q52 38 93 50" fill="none" stroke="#292525" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 37 l4 4 l-4 4 l-4 -4Z M39 34 l4 4 l-4 4 l-4 -4Z M54 33 l4 4 l-4 4 l-4 -4Z M69 35 l4 4 l-4 4 l-4 -4Z M83 38 l4 4 l-4 4 l-4 -4Z" fill="none" stroke="#8c8376" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>

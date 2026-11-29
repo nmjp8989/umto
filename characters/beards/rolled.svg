@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 570 660 770">
+<title>Rolled / tucked</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="artwork"><path d="M443 651 Q456 702 491 719 Q509 730 515 769 Q537 777 567 778 Q627 790 687 778 Q717 777 739 769 Q745 730 763 719 Q798 702 833 651 Q852 809 782 882 Q757 960 627 960 Q497 960 472 882 Q402 809 443 651Z" fill="#4e362a" stroke="#161011" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M496 889 Q627 946 758 889 M510 908 Q627 961 744 908" fill="none" stroke="#fff" opacity=".16" stroke-width="4" stroke-linecap="round"/></g>
+</svg>

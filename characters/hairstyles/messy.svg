@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Messy fringe</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 77 C3 60 7 42 14 33 L4 30 L18 24 L16 16 L31 20 L37 9 L44 18 L59 8 L61 19 L78 12 L75 25 L94 20 L88 33 L104 31 L96 43 Q108 58 99 73 L95 83 L89 65 L80 49 L70 57 L65 44 L53 52 L47 40 L35 49 L28 43 Q18 51 20 67 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M26 33 Q39 25 49 31 M64 33 L77 29 M87 43 L93 47" fill="none" stroke-width="1.05"/></g></g>
+</svg>

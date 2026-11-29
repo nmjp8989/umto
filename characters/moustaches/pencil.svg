@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="420 650 410 350">
+<title>Pencil</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="artwork"><g transform="translate(0 0)"><path d="M627 723 Q584 708 548 737 Q587 727 627 732 Q667 727 706 737 Q670 708 627 723Z" fill="#4e362a" stroke="#161011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>

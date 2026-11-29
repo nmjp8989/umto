@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Tight curls</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 Q4 65 9 55 Q2 50 9 44 Q3 37 11 32 Q9 24 18 23 Q18 15 27 17 Q31 9 39 13 Q45 5 53 12 Q64 5 70 14 Q80 9 85 20 Q96 17 98 29 Q108 31 103 42 Q111 49 102 58 L97 77 L94 83 L90 66 L86 55 Q79 51 73 56 Q65 50 58 56 Q51 50 44 56 Q36 50 29 56 L23 53 L20 68 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M19 36 q4 -7 10 -1 M37 25 q5 -7 11 0 M60 26 q5 -7 11 1 M80 38 q5 -7 10 1 M13 52 q4 -5 8 -1" fill="none" stroke-width="1.05"/></g></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Sculpted quiff</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 77 C4 59 5 41 13 30 L10 20 Q20 24 29 17 Q39 8 51 11 C66 -2 76 -7 81 4 Q87 12 82 20 L101 18 Q103 33 89 40 Q104 58 98 73 L94 83 L89 65 Q88 51 78 44 Q53 49 29 41 Q19 48 19 66 L15 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M21 32 C39 29 60 25 76 11 M43 36 Q72 35 88 26 M17 46 Q14 56 15 64" fill="none" stroke-width="1.05"/></g></g>
+</svg>

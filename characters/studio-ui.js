@@ -1,0 +1,423 @@
+stopDemo();
+const oldHeader=document.querySelector('header');oldHeader.remove();
+const legacy=document.querySelector('main');legacy.hidden=true;
+const app=document.createElement('div');app.className='app';
+app.innerHTML=`<header class="appbar"><strong>anitoons<span>CHARACTER STUDIO · ${document.title.match(/v\d+$/)?.[0] || ''}</span></strong><div><button id="undoCharacter" aria-label="Undo last edit">↶</button><button id="randomCharacter" class="random" type="button" aria-label="Create random character" title="Generate a new character from the existing parts"><span class="randomIcon" aria-hidden="true">🎲</span><span class="randomText"> Random</span></button><button id="saveCharacter" class="save">Save character</button></div></header>
+<div class="workspace"><section class="portrait"><div id="previewMount"></div><div class="previewbar"><span>YOUR CHARACTER</span><button id="blinkPreview">Blink</button><button id="talkPreview">▶ Try talking</button></div><div class="expressions" aria-label="Expression preview"></div><span class="saveStatus" role="status" id="saveStatus">Choose a feature to make it yours</span></section>
+<section class="customizer">
+<div class="studio-switch" role="tablist" aria-label="Studio mode"><a href="missions/" style="padding:10px 16px;border-radius:12px;background:#edf0df;color:#425436;font:600 12px system-ui;text-decoration:none;display:inline-flex;align-items:center">Missions ↗</a><button id="charactersMode" type="button" role="tab" aria-selected="true">Characters</button><button id="customizeMode" type="button" role="tab" aria-selected="false">Customize</button></div>
+<section id="characterLibrary" aria-label="Premade characters">
+<div class="library-heading"><h2>Characters</h2><p>Choose a starting character, then customize every detail.</p></div>
+<div id="libraryTabs" class="library-tabs" role="tablist" aria-label="Character groups"></div>
+<div id="presetGrid" class="preset-grid" aria-label="Character portraits"></div>
+<div class="library-footer"><span id="libraryCount"></span><button id="saveToMyCharacters" type="button">+ Save current</button></div>
+</section><div id="editorPanel" hidden><nav class="features" aria-label="Character features"></nav><div class="pickerHeading"><h2 id="pickerTitle">Mouth style</h2><label class="colorLabel"><span id="featureColourTitle">Colour</span> <input id="partColor" type="color" value="#efa66a" aria-label="Feature colour"></label></div><div id="glassesSettings" hidden style="padding:0 0 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><label class="colorLabel">Lens colour <input id="lensColor" type="color" aria-label="Lens colour"></label><label style="font-size:12px">Lens opacity <output id="lensOpacityValue"></output><input id="lensOpacity" type="range" min="0" max="100" aria-label="Lens opacity" style="display:block;width:180px"></label><span style="font-size:11px;color:#777">0% clear · 100% opaque</span></div><div id="designs" class="designs"></div><p id="facialHairHint" class="hint" hidden>Choose a complete beard and moustache look. Colour applies to both. Includes full, flowing, tucked, trimmed and moustache-only options.</p><div id="adjustMount"></div><details class="advanced"><summary>Drawing & export tools</summary><div id="exportMount"></div><div id="advancedMount"></div></details></div></section></div>`;
+document.body.appendChild(app);
+document.querySelector('.footer').remove();
+document.getElementById('previewMount').append(document.getElementById('stage'));
+
+const cameraRow=document.createElement('div');
+cameraRow.className='camera-row';
+cameraRow.innerHTML='<span class="camera-label">CAMERA VIEW</span><div class="camera-options" role="group" aria-label="Camera view"><button type="button" data-camera-view="left" aria-pressed="false">◀ Left ¾</button><button type="button" data-camera-view="front" aria-pressed="true">Front</button><button type="button" data-camera-view="right" aria-pressed="false">Right ¾ ▶</button></div>';
+document.getElementById('previewMount').after(cameraRow);
+function selectCameraView(view){
+ if(!Object.hasOwn(cameraDirections,view))return;
+ cameraView=view;
+ const animatedArms=document.getElementById('headshotArms');if(animatedArms)animatedArms.remove();
+ for(const b of cameraRow.querySelectorAll('[data-camera-view]'))b.setAttribute('aria-pressed',String(b.dataset.cameraView===view));
+ render();
+ try{localStorage.setItem('anitoons-camera-view',view)}catch{}
+}
+cameraRow.querySelectorAll('[data-camera-view]').forEach(b=>b.onclick=()=>selectCameraView(b.dataset.cameraView));
+
+document.getElementById('adjustMount').append(document.querySelector('.sliders'));
+document.getElementById('advancedMount').append(document.querySelector('.motion-panel'));
+for(const id of ['png','exportSvg','exportSheet','saveJson'])document.getElementById('exportMount').append(document.getElementById(id));
+
+const hairSheetButton=document.createElement('button');hairSheetButton.className='btn';hairSheetButton.textContent='Export hair sheet';document.getElementById('exportMount').append(hairSheetButton);
+hairSheetButton.onclick=async()=>{
+ stopDemo();hairSheetButton.disabled=true;hairSheetButton.textContent='Preparing hair sheet…';
+ const keys=Object.keys(catalogs.hair),cols=8,tile=300,labelH=36;
+ const canvas=document.createElement('canvas');canvas.width=cols*tile;canvas.height=Math.ceil(keys.length/cols)*(tile+labelH);
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#f7f7f4';ctx.fillRect(0,0,canvas.width,canvas.height);
+ try{for(const [i,key] of keys.entries()){
+  const clone=svg.cloneNode(true);clone.querySelector('#headwearFront').innerHTML='';clone.querySelector('#headwearBack').innerHTML='';clone.querySelector('#frontHair').innerHTML=hairFront[key];clone.querySelector('#hairBack').innerHTML=hairBack[key];
+  const url=URL.createObjectURL(new Blob([toSVGString(clone)],{type:'image/svg+xml'}));const img=new Image();
+  try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url});ctx.drawImage(img,(i%cols)*tile,Math.floor(i/cols)*(tile+labelH),tile,tile)}finally{URL.revokeObjectURL(url)}
+  ctx.font='600 16px system-ui';ctx.fillStyle='#292929';ctx.textAlign='center';ctx.fillText(catalogs.hair[key],(i%cols)*tile+tile/2,Math.floor(i/cols)*(tile+labelH)+tile+24);
+ }
+ await new Promise(resolve=>canvas.toBlob(blob=>{if(blob)saveFile(blob,'anitoons-v25-all-hairstyles.png','image/png');resolve()},'image/png'));
+ }catch(e){document.getElementById('saveStatus').textContent='Hair sheet export failed: '+e.message}finally{hairSheetButton.disabled=false;hairSheetButton.textContent='Export hair sheet'}
+};
+
+let feature='shirt',expression='neutral';const history=[];
+const freshCharacterDefaults={...JSON.parse(JSON.stringify(state)),skinColour:'#efa66a',shirtColour:'#e56879',hairColour:'#2b2727',backgroundColour:'#229af0'};
+const featureControls=document.createElement('div');featureControls.className='featureControls';featureControls.setAttribute('role','group');featureControls.setAttribute('aria-label','Selected feature position and size');
+featureControls.innerHTML='<strong id="fitFeatureName">Mouth</strong><div class="fitArrows"><button type="button" data-move="up">↑</button><button type="button" data-move="left">←</button><button type="button" data-move="reset" title="Reset position and size">↺</button><button type="button" data-move="right">→</button><button type="button" data-move="down">↓</button></div><label>Width <output id="fitWValue">100%</output><input id="fitW" type="range" min="65" max="140" value="100" aria-label="Selected feature width"></label><label>Height <output id="fitHValue">100%</output><input id="fitH" type="range" min="65" max="140" value="100" aria-label="Selected feature height"></label>';
+document.getElementById('previewMount').append(featureControls);
+function syncFeatureControls(){
+ const enabled=adjustableFeatures.includes(feature);featureControls.hidden=!enabled;if(!enabled)return;
+ document.getElementById('fitFeatureName').textContent=featureNames[feature];
+ for(const button of featureControls.querySelectorAll('[data-move]'))button.setAttribute('aria-label',button.dataset.move==='reset'?`Reset ${featureNames[feature].toLowerCase()} position and size`:`Move ${featureNames[feature].toLowerCase()} ${button.dataset.move}`);
+ for(const axis of ['W','H']){
+  const value=state[feature+axis]||100;document.getElementById('fit'+axis).value=value;document.getElementById('fit'+axis+'Value').textContent=value+'%';
+ }
+}
+for(const button of featureControls.querySelectorAll('[data-move]'))button.onclick=()=>{
+ checkpoint();const direction=button.dataset.move;
+ if(direction==='reset')Object.assign(state,{[feature+'X']:0,[feature+'Y']:0,[feature+'W']:100,[feature+'H']:100});
+ else{const axis=direction==='left'||direction==='right'?'X':'Y',delta=direction==='up'||direction==='left'?-8:8;state[feature+axis]=Math.max(-70,Math.min(70,(state[feature+axis]||0)+delta));}
+ render();syncFeatureControls();
+};
+for(const axis of ['W','H']){
+ const input=document.getElementById('fit'+axis);input.onpointerdown=checkpoint;input.onkeydown=e=>{if(e.key.startsWith('Arrow'))checkpoint()};
+ input.oninput=()=>{state[feature+axis]=+input.value;render();syncFeatureControls()};
+}
+
+const featureNames={head:'Head',bodyType:'Body size',mouth:'Mouth',eyes:'Eyes',glasses:'Glasses',brows:'Eyebrows',nose:'Nose',ears:'Ears',hair:'Hair',facialHair:'Beard & moustache',headwear:'Headwear',skin:'Skin',shirt:'Tops',bottom:'Bottoms',dress:'Dresses',background:'Backdrop'};
+const icons={pose:'M12 1 A3 3 0 1 0 12 7 A3 3 0 1 0 12 1 M8 9 H16 L20 17 M8 9 L4 17 M9 10 V18 L7 25 M15 10 V18 L17 25 M9 18 H15',head:'M12 2 C2 2 2 9 3 15 Q4 23 12 25 Q20 23 21 15 C22 9 22 2 12 2Z',glasses:'M1 12 A5 5 0 1 0 11 12 A5 5 0 1 0 1 12 M13 12 A5 5 0 1 0 23 12 A5 5 0 1 0 13 12 M11 12 Q12 10 13 12',facialHair:'M3 8 Q5 13 8 12 L9 16 Q12 19 15 16 L16 12 Q19 13 21 8 L21 17 Q12 29 3 17Z M7 10 Q10 7 12 10 Q14 7 17 10',beard:'M3 8 Q5 13 8 12 L9 16 Q12 19 15 16 L16 12 Q19 13 21 8 L21 17 Q12 29 3 17Z',moustache:'M12 10 Q8 5 5 10 Q2 13 1 8 Q0 16 7 15 Q10 15 12 12 Q14 15 17 15 Q24 16 23 8 Q22 13 19 10 Q16 5 12 10Z',headwear:'M3 15 Q1 7 7 4 Q12 0 18 5 Q24 9 21 16 L18 19 Q12 13 6 19Z M4 12 Q12 5 20 8 M6 15 Q13 9 22 12',mouth:'M3 10 Q12 3 21 10 Q12 21 3 10Z M3 10 Q12 13 21 10',eyes:'M2 12 Q12 -1 22 12 Q12 25 2 12Z M16 12 A4 4 0 1 0 8 12 A4 4 0 1 0 16 12',brows:'M3 12 Q12 3 21 10 L21 13 Q12 7 3 15Z',nose:'M9 3 Q10 12 6 16 Q12 23 18 16 Q14 12 15 3',ears:'M17 19 Q8 27 5 14 Q3 2 13 2 Q23 4 17 13 Q12 12 12 17',hair:'M3 22 L3 10 Q1 0 11 3 Q21 -2 22 12 L20 22 L17 11 Q10 13 7 7Z',skin:'M12 2 C0 2 0 22 12 22 C24 22 24 2 12 2Z',bottom:'M5 3 H19 L21 24 H13 L12 10 L11 24 H3Z',dress:'M8 3 Q12 7 16 3 L18 10 L16 11 L22 24 H2 L8 11 L6 10Z',shirt:'M7 3 L2 6 L4 12 L7 11 L7 22 L17 22 L17 11 L20 12 L22 6 L17 3 Q12 8 7 3Z',background:'M2 3 H22 V22 H2Z M2 20 L9 12 L14 17 L18 10 L22 16'};
+function checkpoint(){history.push(JSON.stringify(state));if(history.length>40)history.shift()}
+const EXPRESSIONS={neutral:['closed','open','neutral'],smile:['smile','happy','raised'],sad:['sad','open','sad'],laugh:['laugh','happy','raised'],surprise:['O','surprised','raised'],angry:['MBP','open','angry'],worried:['sad','open','worried'],confused:['U','open','oneRaised'],calm:['closed','closed','neutral'],determined:['MBP','sleepy','angry'],proud:['smile','open','oneRaised'],shy:['smile','sleepy','sad'],fear:['A','surprised','worried'],delight:['laugh','open','raised'],relief:['smile','closed','neutral'],skeptical:['closed','sleepy','oneRaised'],curious:['O','open','oneRaised'],embarrassed:['MBP','sleepy','sad'],disgust:['sad','sleepy','angry'],astonished:['O','surprised','worried'],pout:['U','sleepy','sad']};
+function currentExpression(){return Object.keys(EXPRESSIONS).find(key=>EXPRESSIONS[key].every((value,i)=>value===state[['mouth','eyes','brows'][i]]))||({smile:'smile',sad:'sad',laugh:'laugh',O:'surprise',MBP:state.brows==='angry'?'angry':'neutral'})[state.mouth]||'neutral';}
+function updateApp(){expression=currentExpression();if(reaction.button)reaction.button.disabled=expression==='neutral';render();drawDesigns();document.querySelectorAll('.expressions button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.expression===expression)))}
+function chooseExpression(key){stopDemo();expression=key;[state.mouth,state.eyes,state.brows]=EXPRESSIONS[key];updateApp();if(reaction.button)reaction.button.disabled=key==='neutral';startReaction(key)}
+for(const [key,label] of Object.entries({neutral:'Neutral',smile:'Smile',sad:'Sad',laugh:'Laugh',surprise:'Surprise',angry:'Angry',worried:'Worried',confused:'Confused',calm:'Calm',determined:'Determined',proud:'Proud',shy:'Shy',fear:'Afraid',delight:'Delighted',relief:'Relieved',skeptical:'Skeptical',curious:'Curious',embarrassed:'Embarrassed',disgust:'Disgusted',astonished:'Astonished',pout:'Pouting'})){const b=document.createElement('button');b.textContent=label;b.dataset.expression=key;b.onclick=()=>{checkpoint();chooseExpression(key)};document.querySelector('.expressions').append(b)}
+reaction.button=document.createElement('button');
+reaction.button.type='button';reaction.button.className='reactionControl';reaction.button.textContent='▶ Animate reaction';reaction.button.disabled=true;
+reaction.button.onclick=()=>{if(reaction.playing)stopReaction();else if(expression!=='neutral'){stopDemo();startReaction(expression,true)}};
+document.querySelector('.expressions').after(reaction.button);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&reaction.playing)stopReaction()});
+icons.bodyType=icons.pose;
+for(const [key,label] of Object.entries(featureNames)){const b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 24 26" aria-hidden="true"><path d="${icons[key]}"/></svg><span>${label}</span>`;b.dataset.feature=key;b.onclick=()=>{feature=key;if(['bottom','dress','bodyType'].includes(key)){state.framing='full';render();}drawDesigns()};document.querySelector('.features').append(b)}
+function drawDesigns(){
+ document.getElementById('bottomSettings').hidden=feature!=='bottom';document.getElementById('shoeColor').value=state.shoeColour;
+ document.getElementById('headSettings').hidden=feature!=='head';document.getElementById('gazeSettings').hidden=feature!=='eyes';document.getElementById('headSize').value=state.headSize;document.getElementById('headSizeValue').textContent=state.headSize+'%';syncGaze();for(const [id,key] of [['handPoseControl','handPose'],['handSurfaceControl','handSurface']]){const control=document.getElementById(id);if(control)control.value=state[key];}
+ document.getElementById('glassesSettings').hidden=feature!=='glasses';
+ document.getElementById('featureColourTitle').textContent=feature==='glasses'?'Frame colour':feature==='bottom'?'Bottom colour':'Colour';
+ document.getElementById('lensColor').value=state.lensColour;document.getElementById('lensOpacity').value=state.lensOpacity;document.getElementById('lensOpacityValue').value=state.lensOpacity+'%';
+ document.getElementById('facialHairHint').hidden=!['facialHair'].includes(feature);
+ document.getElementById('partColor').value=(feature==='bottom'?state.trouserColour:feature==='dress'?state.shirtColour:state[feature+'Colour'])||({skin:'#efa66a',shirt:'#e56879',hair:'#2b2727',headwear:state.headwearColour,background:'#229af0'})[feature]||'#efa66a';
+ document.querySelectorAll('[data-feature]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.feature===feature)));
+ document.getElementById('designs').dataset.feature=feature;
+ document.getElementById('pickerTitle').textContent=featureNames[feature]+(['skin','background'].includes(feature)?' colour':' styles');
+ document.getElementById('adjustMount').hidden=true;syncFeatureControls();
+ document.querySelector('.colorLabel').hidden=!['skin','shirt','bottom','dress','background','hair','headwear','facialHair','glasses'].includes(feature);
+ const entries=feature==='mouth'?mouthStyles:feature==='eyes'?eyeStyles:feature==='shirt'?topNames:feature==='dress'?dressNames:catalogs[feature];const root=document.getElementById('designs');root.replaceChildren();
+ if(!entries){const colours=feature==='skin'?['#f8d4b4','#efa66a','#ca895a','#925b3c','#593a2c']:feature==='shirt'?['#e56879','#999999','#287fd2','#e8b448','#4e8171']:['#229af0','#ff438a','#c4d8f8','#e8c596','#a9c7af'];for(const c of colours){const b=document.createElement('button');b.className='colourChoice';b.style.background=c;b.setAttribute('aria-label',c);b.onclick=()=>{checkpoint();setColour(c)};root.append(b)}return}
+ if(feature==='hair'){const nav=document.createElement('div');nav.style.cssText='grid-column:1/-1;display:flex;gap:8px';for(const [key,label] of Object.entries(hairSections)){const b=document.createElement('button');b.className='design';b.textContent=label;b.dataset.hairSection=key;b.setAttribute('aria-pressed',String(key===hairSection));b.onclick=()=>{hairSection=key;drawDesigns()};nav.append(b)}root.append(nav);}
+ for(const [key,label] of Object.entries(entries)){if(feature==='hair'&&hairSection!=='all'&&hairSectionFor(key)!==hairSection)continue;const b=document.createElement('button');b.className='design';const selected=feature==='mouth'?state.mouthStyle:feature==='eyes'?state.eyeStyle:feature==='dress'?state.shirt:state[feature];b.setAttribute('aria-pressed',String(selected===key));
+ let art=feature==='bodyType'?bodySizeTile(key):feature==='pose'?poseTile(key):feature==='head'?headTile(key):feature==='mouth'?mouthStyleTile(key):['shirt','bottom','dress'].includes(feature)?clothingTile(key,feature):feature==='eyes'?`<svg viewBox="425 520 405 170">${eyesSvg('open',key)}</svg>`:smallTile(feature,key);
+ b.innerHTML=art+`<span>${label}</span>`;b.onclick=()=>{checkpoint();stopDemo();if(feature==='mouth')state.mouthStyle=key;else if(feature==='eyes')state.eyeStyle=key;else if(feature==='facialHair'){state.facialHair=key;const look=facialHairLooks[key];state.beard=look.beard;state.moustache=look.moustache;state.beardColour=state.moustacheColour=state.facialHairColour}else if(feature==='headwear'){state.headwear=key}else{if(feature==='bottom'&&garmentDesign().template==='dress')state.shirt='crew';state[feature==='dress'?'shirt':feature]=key;if(['shirt','dress'].includes(feature)&&WARDROBE[key]?.suggestedColour)state.shirtColour=WARDROBE[key].suggestedColour;if(['bottom','dress','bodyType'].includes(feature))state.framing='full';if(feature==='hair')state.headwear='none'}updateApp()};root.append(b)}
+}
+function setColour(c){state[feature==='bottom'?'trouserColour':feature==='dress'?'shirtColour':feature+'Colour']=c;if(feature==='facialHair')state.beardColour=state.moustacheColour=c;applyColours();document.getElementById('partColor').value=c}
+function applyColours(skipPreviewTiles=false){for(const [key,id] of [['skin','skinFill'],['shirt','shirtFill'],['hair','hairFill']])if(state[key+'Colour'])document.querySelectorAll('#'+id+' stop').forEach(n=>n.setAttribute('stop-color',state[key+'Colour']));const backdrop=state.backgroundColour||'#229af0';document.getElementById('background').setAttribute('fill',backdrop);document.getElementById('stage').style.background=backdrop;render(skipPreviewTiles)}
+for(const [id,key] of [['lensColor','lensColour'],['lensOpacity','lensOpacity']]){const input=document.getElementById(id);input.onpointerdown=checkpoint;input.oninput=()=>{state[key]=key==='lensOpacity'?+input.value:input.value;render();drawDesigns()}}
+const framingRow=document.createElement('div');framingRow.className='camera-row';framingRow.innerHTML='<span class="camera-label">FRAMING</span><div class="camera-options" role="group" aria-label="Character framing"><button data-framing="head">Headshot</button><button data-framing="full">Full body</button></div>';cameraRow.before(framingRow);
+framingRow.querySelectorAll('button').forEach(b=>b.onclick=()=>{checkpoint();state.framing=b.dataset.framing;render()});
+const bottomSettings=document.createElement('div');bottomSettings.id='bottomSettings';bottomSettings.hidden=true;bottomSettings.innerHTML='<label class="colorLabel" style="margin:0 0 15px">Shoe colour <input id="shoeColor" type="color" aria-label="Shoe colour"></label>';document.getElementById('designs').before(bottomSettings);
+document.getElementById('shoeColor').onpointerdown=checkpoint;document.getElementById('shoeColor').oninput=e=>{state.shoeColour=e.target.value;render();};
+const headSettings=document.createElement('div');headSettings.id='headSettings';headSettings.hidden=true;
+headSettings.innerHTML='<label>Head size <output id="headSizeValue">100%</output><input id="headSize" aria-label="Head size" type="range" min="75" max="103" value="100" style="width:100%;margin:16px 0"></label><p class="hint">Full-body heads are now scaled to match the shoulders. Hair, facial features and headwear stay aligned; use this slider to adjust further.</p>';
+document.getElementById('designs').before(headSettings);
+document.getElementById('headSize').onpointerdown=checkpoint;
+document.getElementById('headSize').onkeydown=e=>{if(e.key.startsWith('Arrow'))checkpoint()};
+document.getElementById('headSize').oninput=e=>{state.headSize=+e.target.value;render();document.getElementById('headSizeValue').textContent=state.headSize+'%'};
+const gazeSettings=document.createElement('div');gazeSettings.id='gazeSettings';gazeSettings.hidden=true;
+gazeSettings.innerHTML='<span>Look direction</span><div role="group" aria-label="Look direction" style="display:grid;grid-template-columns:repeat(3,44px);gap:5px;margin:12px 0"></div><p class="hint">Neutral eyes follow the camera direction. These controls offset the gaze; blinks and reactions still work.</p>';
+document.getElementById('designs').before(gazeSettings);
+for(const [x,y,label,symbol] of [[-100,-100,'Up left','↖'],[0,-100,'Up','↑'],[100,-100,'Up right','↗'],[-100,0,'Left','←'],[0,0,'Centre','•'],[100,0,'Right','→'],[-100,100,'Down left','↙'],[0,100,'Down','↓'],[100,100,'Down right','↘']]){const b=document.createElement('button');b.textContent=symbol;b.setAttribute('aria-label','Look '+label.toLowerCase());b.dataset.gaze=x+','+y;b.style.cssText='height:40px;border:1px solid #ccc;border-radius:12px;background:#fff;color:#20272b;font-size:20px';b.onclick=()=>{checkpoint();state.gazeX=x;state.gazeY=y;if(['left','right'].includes(state.eyes))state.eyes='open';render();syncGaze()};gazeSettings.querySelector('[role=group]').append(b)}
+function syncGaze(){document.querySelectorAll('[data-gaze]').forEach(b=>{const selected=b.dataset.gaze===state.gazeX+','+state.gazeY;b.setAttribute('aria-pressed',String(selected));b.style.background=selected?'#eee5d5':'#fff'})}
+document.getElementById('partColor').oninput=e=>setColour(e.target.value);
+document.getElementById('partColor').onpointerdown=checkpoint;
+document.getElementById('undoCharacter').onclick=()=>{if(!history.length)return;for(const k of Object.keys(state))delete state[k];Object.assign(state,JSON.parse(history.pop()));for(const [id,colors] of [['skinFill',['#f6b36e','#eca064','#e79560']],['shirtFill',['#f0828c','#e56879']],['hairFill',['#2b2727','#2b2727','#2b2727']]])document.querySelectorAll('#'+id+' stop').forEach((n,i)=>n.setAttribute('stop-color',colors[i]));document.getElementById('background').setAttribute('fill','#229af0');document.getElementById('width').value=state.width;document.getElementById('position').value=state.position;applyColours();updateApp()};
+document.getElementById('talkPreview').onclick=()=>{expression='neutral';reaction.button.disabled=true;document.getElementById('demo').click()};
+document.getElementById('blinkPreview').onclick=()=>document.getElementById('blink').click();
+
+/**
+ * Generate a whole character exclusively from the same editable SVG catalogs as
+ * the manual pickers. Preserves the current camera view, but presents the result
+ * full-body. Each click creates one undo checkpoint; nothing is autosaved.
+ */
+const randomAppearancePalettes=[
+ {skin:'#f8d8ba',hair:'#442d26',shirt:'#c35c63',trousers:'#36485c',shoes:'#e8dfd1',background:'#e6f0ed',headwear:'#744d67'},
+ {skin:'#eebd93',hair:'#24201e',shirt:'#3183a2',trousers:'#4b3d4a',shoes:'#f6eee0',background:'#f8e8d9',headwear:'#234b6b'},
+ {skin:'#cf966b',hair:'#211c1c',shirt:'#e0a52e',trousers:'#355248',shoes:'#ece6df',background:'#dce9ed',headwear:'#933f41'},
+ {skin:'#a66d4c',hair:'#2c211d',shirt:'#5c799a',trousers:'#40383b',shoes:'#e6d8bf',background:'#f4e9d9',headwear:'#27475b'},
+ {skin:'#784e37',hair:'#1a1b22',shirt:'#cf7771',trousers:'#293b51',shoes:'#ded2bd',background:'#e0ebe5',headwear:'#ad8f50'},
+ {skin:'#5c3c2c',hair:'#15171b',shirt:'#77a787',trousers:'#474250',shoes:'#f1e3ce',background:'#f3e2df',headwear:'#433858'},
+ {skin:'#e6b19c',hair:'#704d36',shirt:'#ab85b8',trousers:'#344d61',shoes:'#eee8de',background:'#eaf1d9',headwear:'#774e6b'},
+ {skin:'#b67d59',hair:'#51332b',shirt:'#d17536',trousers:'#354350',shoes:'#eae2d7',background:'#dfe9f7',headwear:'#445e44'}
+];
+function randomChoice(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function randomAppearance(){
+ checkpoint();
+ stopDemo();
+ const palette=randomChoice(randomAppearancePalettes);
+ const glassesOn=Math.random()<.28,coveringOn=Math.random()<.18,facialHairOn=Math.random()<.36;
+ // Prefer eye styles with clear, readable eyeballs and pupils at small sizes.
+ const attractiveEyes=['round','almond','toon','oval','wideOval','bold','ring','hooded','heavyLid','tapered'];
+ const hairstyles=Object.keys(catalogs.hair);
+ const facialHairChoices=Object.keys(catalogs.facialHair).filter(k=>k!=='none'&&k!=='savedCustom');
+ const coveringChoices=Object.keys(catalogs.headwear).filter(k=>k!=='none');
+ const posture=randomChoice(['relaxed','straight','wide','hip']);
+ const gestureSide=posture==='hip'?-1:randomChoice([-1,1]);
+ const facialHair=facialHairOn&&facialHairChoices.length?randomChoice(facialHairChoices):'none';
+ const look=facialHairLooks[facialHair]||facialHairLooks.none;
+ const headwear=coveringOn&&coveringChoices.length?randomChoice(coveringChoices):'none';
+ const next={
+  framing:'full',pose:posture,armPose:randomChoice(['rest','rest','explain','present','point']),gestureSide,
+  head:randomChoice(Object.keys(catalogs.head)),headSize:randomChoice([85,88,91,94,97,99]),
+  hair:randomChoice(hairstyles),headwear,headwearColour:palette.headwear,
+  faceColour:palette.skin,skinColour:palette.skin,hairColour:palette.hair,
+  mouth:'smile',mouthStyle:randomChoice(Object.keys(mouthStyles)),width:randomChoice([97,104,110,115]),position:randomChoice([-2,2,5,9]),
+  eyes:'open',eyeStyle:randomChoice(attractiveEyes.filter(k=>Object.hasOwn(eyeStyles,k))),
+  gazeX:randomChoice([-25,0,0,0,25]),gazeY:0,brows:randomChoice(['neutral','neutral','raised','oneRaised']),
+  nose:randomChoice(Object.keys(catalogs.nose)),ears:randomChoice(Object.keys(catalogs.ears)),
+  facialHair,beard:look.beard,moustache:look.moustache,
+  facialHairColour:palette.hair,beardColour:palette.hair,moustacheColour:palette.hair,
+  glasses:glassesOn?randomChoice(Object.keys(catalogs.glasses).filter(k=>k!=='none')):'none',
+  glassesColour:randomChoice(['#232b34','#563c2e','#8e663f']),
+  lensColour:'#7c8b98',lensOpacity:15,
+  shirt:randomChoice(Object.keys(catalogs.shirt)),shirtColour:palette.shirt,
+  trouserColour:palette.trousers,shoeColour:palette.shoes,backgroundColour:palette.background
+ };
+ Object.assign(state,next);
+ for(const key of adjustableFeatures)Object.assign(state,{[key+'X']:0,[key+'Y']:0,[key+'W']:100,[key+'H']:100});
+ document.getElementById('width').value=state.width;
+ document.getElementById('position').value=state.position;
+ applyColours();
+ updateApp();
+ document.getElementById('saveStatus').textContent='New character created · Customize or Save character';
+}
+document.getElementById('randomCharacter').onclick=randomAppearance;
+
+
+const premadeCharacters=[
+ {"id":"kid-amir","category":"kids","name":"Amir","changes":{"skinColour":"#c08b63","hair":"curlyFringe","hairColour":"#25201f","head":"round","headSize":88,"eyeStyle":"button","brows":"raised","mouth":"smile","shirt":"hoodie","shirtColour":"#5c97b9","backgroundColour":"#e5f2f8"}},
+ {"id":"kid-sofia","category":"kids","name":"Sofia","changes":{"skinColour":"#f0c8a1","hair":"twinBraids","hairColour":"#4d3026","headwear":"headband","headwearColour":"#e89771","head":"petite","headSize":92,"eyeStyle":"wideOval","mouth":"smile","shirt":"dress","shirtColour":"#b998c6","backgroundColour":"#fff0ed"}},
+ {"id":"kid-meher","category":"kids","name":"Meher","changes":{"skinColour":"#c18a60","hair":"sideBraid","hairColour":"#252026","head":"soft","headSize":90,"eyeStyle":"almond","mouth":"smile","shirt":"kurti","shirtColour":"#e2aa4a","backgroundColour":"#f3f2dc"}},
+ {"id":"kid-oliver","category":"kids","name":"Oliver","changes":{"skinColour":"#f0c39e","hair":"windswept","hairColour":"#b17746","head":"bold","headSize":84,"eyeStyle":"toon","mouth":"smile","shirt":"tee","shirtColour":"#61a5ad","backgroundColour":"#e7f6e9"}},
+ {"id":"kid-zoya","category":"kids","name":"Zoya","changes":{"skinColour":"#ba7b54","hair":"longBluntBangs","hairColour":"#171c22","head":"oval","headSize":89,"eyeStyle":"round","mouth":"smile","shirt":"vneck","shirtColour":"#c96d8f","backgroundColour":"#f9ebf2"}},
+ {"id":"kid-kiara","category":"kids","name":"Kiara","changes":{"skinColour":"#8c5a45","hair":"afro","hairColour":"#202024","head":"round","headSize":94,"eyeStyle":"wideOval","brows":"raised","mouth":"smile","shirt":"hoodie","shirtColour":"#e5a74f","backgroundColour":"#eef6ec"}},
+ {"id":"kid-leo","category":"kids","name":"Leo","changes":{"skinColour":"#ddb18b","hair":"spiked","hairColour":"#62462d","head":"slender","headSize":91,"eyeStyle":"bold","mouth":"smile","shirt":"polo","shirtColour":"#6b81c1","backgroundColour":"#e8edfd"}},
+ {"id":"kid-noor","category":"kids","name":"Noor","changes":{"skinColour":"#d49e78","hair":"shoulderLayers","hairColour":"#47312e","headwear":"headband","headwearColour":"#65a4a6","head":"petite","headSize":93,"eyeStyle":"oval","mouth":"smile","shirt":"cardigan","shirtColour":"#dc8c85","backgroundColour":"#f2f7ea"}},
+ {"id":"adult-priya","category":"adults","name":"Priya","changes":{"skinColour":"#b17b55","hair":"longSoftWaves","hairColour":"#262125","head":"oval","headSize":98,"eyeStyle":"almond","mouthStyle":"soft","mouth":"smile","shirt":"kurti","shirtColour":"#8b72b3","backgroundColour":"#efebfa"}},
+ {"id":"adult-harpreet","category":"adults","name":"Harpreet","changes":{"skinColour":"#b4805f","hair":"crop","hairColour":"#212124","headwear":"dumalla","headwearColour":"#4f648f","head":"broad","headSize":98,"facialHair":"wideCurled","beard":"wide","moustache":"handlebar","beardColour":"#282322","moustacheColour":"#282322","shirt":"button","shirtColour":"#738d92","backgroundColour":"#e5ede9"}},
+ {"id":"adult-fatima","category":"adults","name":"Fatima","changes":{"skinColour":"#af775a","headwear":"wrappedHijab","headwearColour":"#ad768d","hairColour":"#221f20","head":"soft","headSize":96,"eyeStyle":"oval","mouth":"smile","shirt":"dress","shirtColour":"#e2bca0","backgroundColour":"#fff3e9"}},
+ {"id":"adult-omar","category":"adults","name":"Omar","changes":{"skinColour":"#7c5039","hair":"highFade","hairColour":"#19181d","head":"slender","headSize":98,"eyeStyle":"hooded","facialHair":"beard_boxed","beard":"boxed","moustache":"natural","beardColour":"#201c1e","moustacheColour":"#201c1e","shirt":"blazer","shirtColour":"#46516b","backgroundColour":"#e9edf5"}},
+ {"id":"adult-carmen","category":"adults","name":"Carmen","changes":{"skinColour":"#d69c79","hair":"wavyLob","hairColour":"#603d2d","head":"balanced","eyeStyle":"tapered","mouthStyle":"bow","mouth":"smile","shirt":"vneck","shirtColour":"#e1957d","backgroundColour":"#fdf0e6"}},
+ {"id":"adult-jun","category":"adults","name":"Jun","changes":{"skinColour":"#edc49b","hair":"sidePart","hairColour":"#252b32","head":"slender","eyeStyle":"hooded","mouth":"smile","shirt":"crew","shirtColour":"#64918e","backgroundColour":"#e8f1f1"}},
+ {"id":"adult-aisha","category":"adults","name":"Aisha","changes":{"skinColour":"#704936","hair":"curlyUpdo","hairColour":"#20191b","headwear":"headband","headwearColour":"#f0ba64","head":"broad","eyeStyle":"round","mouth":"smile","shirt":"cardigan","shirtColour":"#b77f8f","backgroundColour":"#f1e9e3"}},
+ {"id":"adult-sam","category":"adults","name":"Sam","changes":{"skinColour":"#e7b693","hair":"tousled","hairColour":"#6a4738","head":"balanced","eyeStyle":"toon","glasses":"rectangle","glassesColour":"#2f3237","lensOpacity":10,"mouth":"smile","shirt":"hoodie","shirtColour":"#7a9bce","backgroundColour":"#edf2fa"}},
+ {"id":"adult-nisha","category":"adults","name":"Nisha","changes":{"skinColour":"#966247","hair":"sleekLob","hairColour":"#211c24","head":"petite","eyeStyle":"almond","mouth":"smile","shirt":"dress","shirtColour":"#55a497","backgroundColour":"#e8f7ef"}},
+ {"id":"adult-marcus","category":"adults","name":"Marcus","changes":{"skinColour":"#754b38","hair":"tightCurls","hairColour":"#1b2021","head":"bold","eyeStyle":"toon","facialHair":"beard_short","beard":"short","moustache":"natural","beardColour":"#24211f","moustacheColour":"#24211f","mouth":"smile","shirt":"polo","shirtColour":"#c5874f","backgroundColour":"#f6eadc"}},
+ {"id":"elder-bibi","category":"elders","name":"Bibi Ji","changes":{"skinColour":"#b98767","hair":"lowBun","hairColour":"#85888a","headwear":"chunni","headwearColour":"#c77f88","head":"soft","headSize":97,"glasses":"oval","glassesColour":"#5b564d","lensOpacity":7,"eyeStyle":"droop","mouth":"smile","shirt":"kurti","shirtColour":"#5f958d","backgroundColour":"#f2eee6"}},
+ {"id":"elder-baldev","category":"elders","name":"Baldev","changes":{"skinColour":"#bc855e","headwear":"dastaar","headwearColour":"#b9a389","head":"round","headSize":97,"facialHair":"beard_tied","beard":"tied","moustache":"thick","beardColour":"#858487","moustacheColour":"#858487","eyeStyle":"hooded","shirt":"crew","shirtColour":"#728b75","backgroundColour":"#eff3e8"}},
+ {"id":"elder-rosa","category":"elders","name":"Rosa","changes":{"skinColour":"#d3a082","hair":"bobSide","hairColour":"#98979a","head":"oval","eyeStyle":"droop","glasses":"catEye","glassesColour":"#795755","lensOpacity":4,"mouth":"smile","shirt":"cardigan","shirtColour":"#b68eab","backgroundColour":"#f8eff1"}},
+ {"id":"elder-kenji","category":"elders","name":"Kenji","changes":{"skinColour":"#e2b38d","hair":"receding","hairColour":"#8a8b8e","head":"slender","headSize":97,"eyeStyle":"heavyLid","glasses":"rectangle","glassesColour":"#4a4644","lensOpacity":8,"mouth":"smile","shirt":"button","shirtColour":"#68899c","backgroundColour":"#eaf4f5"}},
+ {"id":"elder-mary","category":"elders","name":"Mary","changes":{"skinColour":"#f0c19d","hair":"shortTucked","hairColour":"#b0aa9e","head":"round","headSize":95,"eyeStyle":"wideOval","mouth":"smile","shirt":"vneck","shirtColour":"#9a80ae","backgroundColour":"#f2edf5"}},
+ {"id":"elder-hassan","category":"elders","name":"Hassan","changes":{"skinColour":"#967053","headwear":"kufi","headwearColour":"#e3ded2","head":"broad","headSize":96,"facialHair":"beard_round","beard":"round","moustache":"natural","beardColour":"#999a99","moustacheColour":"#999a99","eyeStyle":"hooded","mouth":"smile","shirt":"cardigan","shirtColour":"#718d84","backgroundColour":"#e8efeb"}},
+ {id:'kid-ava',category:'kids',name:'Ava',changes:{skinColour:'#e6aa7b',hairColour:'#28242b',hair:'bun',head:'soft',headSize:91,shirt:'hoodie',shirtColour:'#d77a8c',mouth:'smile',eyeStyle:'round',backgroundColour:'#e9f0ff'}},
+ {id:'kid-noah',category:'kids',name:'Noah',changes:{skinColour:'#dc965f',hairColour:'#262329',hair:'crop',head:'round',headSize:88,shirt:'polo',shirtColour:'#3675cb',mouth:'smile',eyeStyle:'toon',backgroundColour:'#eef2ff'}},
+ {id:'kid-rohan',category:'kids',name:'Rohan',changes:{skinColour:'#a86e4c',hairColour:'#282020',hair:'crop',head:'balanced',headSize:93,shirt:'hoodie',shirtColour:'#e3b12e',eyeStyle:'round',mouth:'smile',backgroundColour:'#fff2d5'}},
+ {id:'kid-maya',category:'kids',name:'Maya',changes:{skinColour:'#efbd99',hairColour:'#4c342c',hair:'long',head:'petite',headSize:95,shirt:'dress',shirtColour:'#f1e5d7',eyeStyle:'oval',mouth:'smile',backgroundColour:'#f5e9f1'}},
+ {id:'adult-arjan',category:'adults',name:'Arjan',changes:{skinColour:'#c98b62',hairColour:'#2a241f',headwear:'punjabiTurban',headwearColour:'#de822a',facialHair:'beard_flowing',beard:'flowing',moustache:'thick',beardColour:'#28221f',moustacheColour:'#28221f',shirt:'button',shirtColour:'#52818a',head:'broad',mouth:'smile',backgroundColour:'#eef4ef'}},
+ {id:'adult-anaya',category:'adults',name:'Anaya',changes:{skinColour:'#b47655',hairColour:'#211b1e',hair:'long',shirt:'kurti',shirtColour:'#bc8a6b',eyeStyle:'oval',head:'oval',mouth:'smile',backgroundColour:'#f7eeea'}},
+ {id:'adult-yusuf',category:'adults',name:'Yusuf',changes:{skinColour:'#c28a65',headwear:'kufi',headwearColour:'#eee9da',facialHair:'beard_short',beard:'short',moustache:'natural',beardColour:'#282a2c',moustacheColour:'#282a2c',shirt:'crew',shirtColour:'#455363',head:'balanced',backgroundColour:'#eaf2f5'}},
+ {id:'adult-sara',category:'adults',name:'Sara',changes:{skinColour:'#ce9a78',headwear:'hijab',headwearColour:'#373941',shirt:'dress',shirtColour:'#835f52',head:'oval',eyeStyle:'toon',mouth:'smile',backgroundColour:'#eae7f1'}},
+ {id:'adult-leena',category:'adults',name:'Leena',changes:{skinColour:'#d3a07a',hair:'long',hairColour:'#322928',head:'soft',shirt:'cardigan',shirtColour:'#907ab5',mouth:'smile',backgroundColour:'#e6f3eb'}},
+ {id:'elder-patel',category:'elders',name:'Mr. Patel',changes:{skinColour:'#b7815f',hair:'crop',hairColour:'#777778',head:'slender',shirt:'blazer',shirtColour:'#4d5263',glasses:'round',glassesColour:'#343b40',lensOpacity:5,facialHair:'moustache_short',beard:'none',moustache:'short',moustacheColour:'#777778',backgroundColour:'#e9eef7'}},
+ {id:'elder-kaur',category:'elders',name:'Mrs. Kaur',changes:{skinColour:'#c89975',hairColour:'#98969a',hair:'bun',head:'round',shirt:'cardigan',shirtColour:'#63968f',glasses:'oval',glassesColour:'#5c514b',lensOpacity:5,mouth:'smile',backgroundColour:'#f5f1eb'}},
+ {id:'elder-david',category:'elders',name:'David',changes:{skinColour:'#e2b08e',hair:'crop',hairColour:'#88898c',head:'broad',shirt:'button',shirtColour:'#a09caa',glasses:'browline',glassesColour:'#464045',lensOpacity:5,facialHair:'beard_light',beard:'light',moustache:'natural',beardColour:'#89868a',moustacheColour:'#89868a',mouth:'smile',backgroundColour:'#eef2e8'}}
+];
+premadeCharacters.push(...[
+ ['meera','Meera','adults','indianSilky','kurti','#c56a80','#bd875f'],['kavya','Kavya','adults','indianWaves','kurti','#397c78','#a96c47'],['simran','Simran','adults','indianSideBraid','kurti','#d5a141','#d19a73'],['isha','Isha','kids','indianTwinBraids','dress','#6f86ba','#c98c61'],['priya','Priya','adults','indianPonytail','hoodie','#a15f85','#9c6446'],['lakshmi','Lakshmi','adults','indianJasmine','kurti','#a65343','#865239'],['arjun','Arjun','adults','crop','button','#478080','#b77c52'],['gurleen','Gurleen','kids','indianSideBraid','kurti','#9c79b7','#cf946c']
+].map(([id,name,category,hair,shirt,shirtColour,skinColour])=>({id:'india-'+id,name,category,changes:{hair,shirt,shirtColour,skinColour,hairColour:'#26201d',headwear:'none',head:'balanced',headSize:category==='kids'?92:98,mouth:'smile',eyeStyle:'round',backgroundColour:'#edf1e9'}})));
+const worldCharacters=[["Avery","Canada","adults","shoulderLayers","cardigan","#9670ac","#e1ae89","soft","wideOval","#704d36"],["Jordan","United States","adults","tightCurls","hoodie","#ca7558","#8b5b43","balanced","toon","#201b1b"],["Valeria","Mexico","adults","longSoftWaves","vneck","#d99442","#c48d68","oval","almond","#30231f"],["Rafael","Brazil","adults","curlyFringe","polo","#4c9b80","#aa7354","broad","bold","#251f1e"],["Lucia","Colombia","adults","indianWaves","tee","#bd6893","#cd9a78","soft","round","#3c2820"],["Amelia","United Kingdom","adults","bobSide","blazer","#65768f","#ebbd9e","slender","oval","#8c4a32"],["Camille","France","adults","chinBob","stripeTank","#568c98","#ddb08d","petite","wideOval","#473027"],["Diego","Spain","adults","sideFringe","button","#9c7a59","#d49c71","balanced","tapered","#302620"],["Lukas","Germany","adults","quiff","crew","#6b876c","#efc6a5","broad","toon","#9f763e"],["Freja","Sweden","adults","indianSilky","cardigan","#7a84b2","#f0c9ad","oval","ring","#b28a50"],["Giulia","Italy","adults","wavyLob","dress","#af5e64","#d5a180","soft","almond","#3c2924"],["Eleni","Greece","adults","longLooseCurls","vneck","#4c879f","#d09c78","balanced","round","#28201f"],["Amara","Nigeria","adults","volumeCurls","blazer","#c68b3b","#70452f","round","wideOval","#1c181c"],["Kwame","Ghana","adults","crop","button","#5d9183","#6e4937","broad","bold","#201c1c"],["Wanjiku","Kenya","adults","bun","dress","#b66784","#85543d","oval","round","#201a1b"],["Hana","Ethiopia","adults","shoulderCurls","cardigan","#6d87a5","#9a654b","slender","almond","#25201d"],["Omar","Egypt","adults","crop","polo","#c08a58","#b98059","broad","hooded","#24201f"],["Salma","Morocco","adults","longSideSweep","kurti","#648f96","#c18a69","soft","wideOval","#2b2320"],["Yara","Lebanon","adults","softLongLayers","blazer","#a17aab","#d5aa87","petite","round","#362622"],["Deniz","Turkey","adults","sweptWave","hoodie","#ba7757","#d3a27f","balanced","toon","#3b2923"],["Haruka","Japan","adults","longBluntBangs","cardigan","#779886","#e8b996","oval","tapered","#211d21"],["Min-jun","South Korea","adults","centerPart","crew","#7c89aa","#e3b18c","slender","lowAlmond","#252028"],["Mei","China","adults","sleekLob","blazer","#b46d6b","#dfae86","soft","almond","#242024"],["Mika","Philippines","adults","indianPonytail","tee","#b5964c","#bd875e","round","toon","#2c221f"],["Putri","Indonesia","adults","longStraight","dress","#668ca0","#bd8b69","oval","round","#262020"],["Isla","Australia","kids","shoulderWave","hoodie","#b97495","#eabd99","soft","button","#98623e"],["Aria","New Zealand","kids","bobBangs","tee","#65938b","#b88361","round","wideOval","#33241f"],["Santiago","Argentina","elders","receding","cardigan","#7b899a","#dab08e","broad","hooded","#9b9590"]].map(([name,country,category,hair,shirt,shirtColour,skinColour,head,eyeStyle,hairColour],i)=>({id:'world-'+i,name,country,category,changes:{hair,shirt,shirtColour,skinColour,head,eyeStyle,hairColour,headSize:category==='kids'?91:97,mouth:'smile',backgroundColour:['#eaf1ec','#f3eee5','#eaf0f7','#f5eaf0'][i%4]}}));
+premadeCharacters.push(...worldCharacters,
+ {id:'kid-sidak',category:'kids',name:'Sidak',changes:{skinColour:'#bc885f',hair:'crop',hairColour:'#2c2119',headwear:'patka',headwearColour:'#344a74',head:'round',headSize:89,eyeStyle:'almond',mouth:'smile',shirt:'kurta',shirtColour:'#a9553d',bottom:'salwar',trouserColour:'#ddc397',shoeColour:'#6a4536',bodyType:'short',backgroundColour:'#eee2c8'}},
+ {id:'elder-bibi-ji',category:'elders',name:'Bibi Ji',changes:{skinColour:'#bd8c69',hair:'bun',hairColour:'#77727a',headwear:'chunni',headwearColour:'#c77f88',head:'round',headSize:96,eyeStyle:'hooded',mouth:'smile',shirt:'salwarChunni',shirtColour:'#5f958d',bottom:'salwar',trouserColour:'#b7d1c6',shoeColour:'#5a4036',bodyType:'classic',backgroundColour:'#eee2d9'}}
+);
+const worldWardrobe={
+ 'Avery':{shirt:'overshirt',bottom:'jeans'},
+ 'Valeria':{shirt:'huipil',bottom:'straight',shirtColour:'#c46b76'},
+ 'Rafael':{shirt:'sportTee',bottom:'shorts',shirtColour:'#dbb449'},
+ 'Lucia':{shirt:'guayabera',bottom:'chinos'},
+ 'Camille':{shirt:'breton',bottom:'wide'},
+ 'Freja':{shirt:'sweatshirt',bottom:'jeans'},
+ 'Amara':{shirt:'dashiki',bottom:'wide',shirtColour:'#bc8142'},
+ 'Kwame':{shirt:'dashiki',bottom:'straight',shirtColour:'#458c79'},
+ 'Omar':{shirt:'linenTunic',bottom:'chinos'},
+ 'Salma':{shirt:'kaftan',bottom:'leggings',shirtColour:'#559493'},
+ 'Yara':{shirt:'abaya',bottom:'leggings'},
+ 'Deniz':{shirt:'bandCollar',bottom:'chinos'},
+ 'Haruka':{shirt:'happi',bottom:'hakama'},
+ 'Mei':{shirt:'qipao',bottom:'leggings'},
+ 'Mika':{shirt:'barong',bottom:'straight',shirtColour:'#dfcba0'},
+ 'Putri':{shirt:'batik',bottom:'wide'},
+ 'Santiago':{shirt:'guayabera',bottom:'chinos',shirtColour:'#c8ba9e'}
+};
+for(const preset of worldCharacters)if(worldWardrobe[preset.name])Object.assign(preset.changes,worldWardrobe[preset.name]);
+for(const preset of premadeCharacters)if(preset.id==='india-meera')Object.assign(preset.changes,{shirt:'kurtaChunni',bottom:'salwar'});
+for(const preset of premadeCharacters)if(preset.id==='india-arjun'||preset.id==='adult-arjan')Object.assign(preset.changes,{shirt:'embroideredKurta',bottom:'straight'});
+
+const referenceOutfits={'adult-harpreet':'punjabiVestKurta','adult-omar':'suitTie','adult-jun':'rolledShirt','adult-marcus':'formalVest','india-arjun':'sherwani','world-7':'shirtTie','world-8':'safetyVest','world-21':'utilityVest'};
+for(const p of premadeCharacters)if(referenceOutfits[p.id]){p.changes.shirt=referenceOutfits[p.id];p.changes.shirtColour=WARDROBE[p.changes.shirt].suggestedColour;}
+
+for(const p of premadeCharacters)if(p.category==='kids')p.changes.bodyType='child';
+const variedBodies={'adult-harpreet':'broad','adult-omar':'slim','adult-marcus':'broad','adult-aisha':'rounded','adult-carmen':'short','world-8':'tall','world-10':'rounded','world-15':'slim','world-27':'short'};
+for(const p of premadeCharacters)if(variedBodies[p.id])p.changes.bodyType=variedBodies[p.id];
+Object.assign(premadeCharacters.find(p=>p.id==='adult-harpreet').changes,{bodyType:'classic',bottom:'salwar',headSize:94,skinColour:'#c79559',headwearColour:'#58688e',shirtColour:'#b99a32',trouserColour:'#f3efe4',shoeColour:'#79552e',pose:'relaxed'});
+premadeCharacters.push(...[
+ {id:'toddler-milo',name:'Milo',category:'kids',changes:{bodyType:'toddler',hair:'crop',shirt:'hoodie',shirtColour:'#d89a47',skinColour:'#d8a07b',headSize:97,mouth:'smile'}},
+ {id:'toddler-asha',name:'Asha',category:'kids',changes:{bodyType:'toddler',hair:'bobBangs',shirt:'dress',shirtColour:'#9274bd',skinColour:'#b8805c',headSize:97,mouth:'smile'}}
+]);
+
+const libraryCategories={all:'All',world:'World',mine:'My Characters',kids:'Kids',adults:'Adults',elders:'Elders',custom:'Custom'};
+const libraryStorageKey='anitoons-library-v1';
+let libraryCategory='all',libraryMode='characters',selectedCharacterId='';
+function readCharacterLibrary(){
+ try{const val=JSON.parse(localStorage.getItem(libraryStorageKey)||'[]');return Array.isArray(val)?val.filter(p=>p&&p.id&&p.changes).slice(0,40):[]}catch{return []}
+}
+function writeCharacterLibrary(list){
+ try{localStorage.setItem(libraryStorageKey,JSON.stringify(list.slice(0,40)));return true}catch{return false}
+}
+function applyPremade(preset){
+ Object.assign(state,JSON.parse(JSON.stringify(freshCharacterDefaults)));
+ for(const [k,v] of Object.entries(preset.changes)){
+  if(Object.hasOwn(freshCharacterDefaults,k)&&typeof v===typeof freshCharacterDefaults[k])state[k]=v;
+ }
+ if(!preset.saved)state.framing='full';
+}
+function switchStudioMode(mode){
+ stopDemo();
+ libraryMode=['customize','animations'].includes(mode)?mode:'characters';
+ const animationPanel=document.getElementById('animationPanel');
+ if(animationPanel)animationPanel.hidden=libraryMode!=='animations';
+ const nextButton=document.getElementById('nextAnimations');if(nextButton)nextButton.hidden=libraryMode==='animations';
+ const animationsTab=document.getElementById('animationsMode');if(animationsTab)animationsTab.setAttribute('aria-selected',String(libraryMode==='animations'));
+ document.querySelector('.app').classList.toggle('animating-screen',libraryMode==='animations');if(libraryMode!=='animations')delete svg.dataset.animationFrame;
+ if(libraryMode==='animations')document.getElementById('saveStatus').textContent='Your character · choose an animation to preview';
+ if(libraryMode==='animations'){applyAnimationFraming();render();drawAnimationPosters();}else if(typeof animationPosterRevision!=='undefined'){++animationPosterRevision;}
+ document.getElementById('characterLibrary').hidden=libraryMode!=='characters';
+ document.getElementById('editorPanel').hidden=libraryMode!=='customize';
+ if(typeof featureControls!=='undefined')featureControls.hidden=libraryMode!=='customize'||!adjustableFeatures.includes(feature);
+ document.getElementById('charactersMode').setAttribute('aria-selected',String(libraryMode==='characters'));
+ document.getElementById('customizeMode').setAttribute('aria-selected',String(libraryMode==='customize'));
+ if(libraryMode==='characters'){try{drawLibrary()}catch(error){console.error('Anitoons character library failed to render:',error);document.getElementById('presetGrid').textContent='Character previews could not load. Choose Customize to continue editing.';}}
+}
+document.getElementById('charactersMode').onclick=()=>switchStudioMode('characters');
+document.getElementById('customizeMode').onclick=()=>switchStudioMode('customize');
+function chooseLibraryCharacter(preset){
+ checkpoint();stopDemo();applyPremade(preset);selectedCharacterId=preset.id;
+ document.getElementById('width').value=state.width;document.getElementById('position').value=state.position;
+ applyColours();updateApp();
+ document.querySelectorAll('.preset-card').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.characterId===preset.id)));
+ document.getElementById('saveStatus').textContent='Selected '+preset.name+' · click Next: Animations when ready';
+}
+function libraryThumbnail(preset,i){
+ const snapshot=JSON.parse(JSON.stringify(state)),previousView=cameraView;
+ try{
+  applyPremade(preset);state.framing='head';cameraView='front';applyColours(true);
+  const clone=svg.cloneNode(true);clone.removeAttribute('id');
+  clone.setAttribute('viewBox','130 15 994 1240');clone.setAttribute('role','img');
+  clone.setAttribute('aria-label',preset.name+' portrait');
+  const ids=new Map();
+  for(const el of clone.querySelectorAll('[id]')){const id=el.id;ids.set(id,'preset-'+i+'-'+id);el.id=ids.get(id);}
+  for(const el of [clone,...clone.querySelectorAll('*')])for(const attr of [...el.attributes]){
+   let val=attr.value;
+   for(const [key,value] of ids){val=val.replaceAll('url(#'+key+')','url(#'+value+')');if(val==='#'+key)val='#'+value;}
+   if(val!==attr.value)el.setAttribute(attr.name,val);
+  }
+  return clone;
+ }finally{
+  for(const k of Object.keys(state))delete state[k];
+  Object.assign(state,snapshot);cameraView=previousView;applyColours(true);
+ }
+}
+let galleryObserver=null;
+let galleryRevision=0;
+function drawLibrary(){
+ ++galleryRevision;
+ if(galleryObserver){galleryObserver.disconnect();galleryObserver=null;}
+ const tabs=document.getElementById('libraryTabs'),grid=document.getElementById('presetGrid');
+ if(!tabs.childElementCount)for(const [id,label] of Object.entries(libraryCategories)){
+  const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.dataset.category=id;btn.setAttribute('role','tab');
+  btn.onclick=()=>{libraryCategory=id;drawLibrary()};tabs.append(btn);
+ }
+ tabs.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-selected',String(btn.dataset.category===libraryCategory)));
+ const mine=readCharacterLibrary();
+ const current={id:'current',name:'Current character',category:'custom',saved:true,changes:JSON.parse(JSON.stringify(state))};
+ const items=libraryCategory==='all'?[...premadeCharacters,...mine]:
+  libraryCategory==='world'?premadeCharacters.filter(p=>p.country):libraryCategory==='mine'?mine:libraryCategory==='custom'?[current]:
+  premadeCharacters.filter(p=>p.category===libraryCategory);
+ const fragment=document.createDocumentFragment();
+ const queuedThumbnails=[];
+ for(const [i,preset] of items.entries()){
+  const wrap=document.createElement('div');wrap.className='preset-wrap';
+  const card=document.createElement('button');card.type='button';card.className='preset-card';card.title='Use '+preset.name;
+  card.dataset.characterId=preset.id;card.setAttribute('aria-pressed',String(selectedCharacterId===preset.id));
+  const art=document.createElement('div');art.className='preset-art';
+  // Placeholder first; generate only visible actual SVG portraits to keep the
+  // larger character library responsive on phones and low-power devices.
+  art.setAttribute('aria-label',preset.name+' portrait');
+  queuedThumbnails.push({art,preset,index:i});
+  const label=document.createElement('span');label.className='preset-name';label.textContent=preset.name;
+  card.append(art,label);if(preset.country){const country=document.createElement('small');country.className='preset-country';country.textContent=preset.country;card.append(country);card.title=preset.name+' · '+preset.country;}card.onclick=()=>chooseLibraryCharacter(preset);wrap.append(card);
+  if(preset.saved&&preset.id!=='current'){
+   const del=document.createElement('button');del.className='preset-delete';del.textContent='×';del.type='button';del.title='Delete saved character';del.setAttribute('aria-label','Delete '+preset.name);
+   del.onclick=()=>{if(writeCharacterLibrary(readCharacterLibrary().filter(item=>item.id!==preset.id)))drawLibrary();};
+   wrap.append(del);
+  }
+  fragment.append(wrap);
+ }
+ if(!items.length){const msg=document.createElement('p');msg.className='preset-empty';msg.textContent='No saved characters yet. Customize a premade character, then click Save character.';fragment.append(msg);}
+ grid.replaceChildren(fragment);
+ const revision=galleryRevision;
+ const paint=(item)=>{
+  if(revision!==galleryRevision||!grid.contains(item.art))return;
+  try{item.art.replaceChildren(libraryThumbnail(item.preset,item.index))}
+  catch(error){console.error('Character thumbnail failed:',item.preset.id,error);item.art.textContent='Preview unavailable';}
+ };
+ if(typeof IntersectionObserver==='function'){
+  const pending=new Map(queuedThumbnails.map(item=>[item.art,item]));
+  galleryObserver=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting){
+    const item=pending.get(entry.target);
+    if(!item)continue;
+    pending.delete(entry.target);
+    galleryObserver?.unobserve(entry.target);
+    paint(item);
+   }
+  },{root:grid,rootMargin:'100px 0px'});
+  for(const item of queuedThumbnails)galleryObserver.observe(item.art);
+ }else{
+  // Fallback: three portraits per frame rather than blocking startup.
+  let cursor=0;
+  const next=()=>{
+   if(revision!==galleryRevision)return;
+   for(let count=0;count<3&&cursor<queuedThumbnails.length;count++)paint(queuedThumbnails[cursor++]);
+   if(cursor<queuedThumbnails.length)requestAnimationFrame(next);
+  };
+  requestAnimationFrame(next);
+ }
+ document.getElementById('libraryCount').textContent=items.length+' character'+(items.length===1?'':'s');
+}
+function saveCurrentCharacter(){
+ const items=readCharacterLibrary(),now=new Date(),id='saved-'+now.getTime()+'-'+Math.random().toString(36).slice(2,6);
+ const label='My character · '+now.toLocaleDateString();
+ const saved=writeCharacterLibrary([{id,name:label,category:'mine',saved:true,changes:JSON.parse(JSON.stringify(state))},...items]);
+ document.getElementById('saveStatus').textContent=saved?'Saved to My Characters on this device':'Unable to save locally · use Save rig JSON';
+ return saved;
+}
+document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';drawLibrary();}};
+
+document.getElementById('saveCharacter').onclick=()=>{try{localStorage.setItem('anitoons-character-v21',JSON.stringify(state));saveCurrentCharacter()}catch{document.getElementById('saveStatus').textContent='Device storage unavailable — use Save rig JSON below'}};
+try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(k==='talkGestures'){state[k]=saved[k]}else if(['gazeX','gazeY','headSize'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','beardColour','moustacheColour','facialHairColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}
+// Migrate existing separately selected facial hair without discarding the saved look.
+if(state.facialHair==='none'&&(state.beard!=='none'||state.moustache!=='none')){const match=Object.entries(facialHairLooks).find(([,v])=>v.beard===state.beard&&v.moustache===state.moustache);if(match)state.facialHair=match[0];else{facialHairLooks.savedCustom={label:'Saved custom look',beard:state.beard,moustache:state.moustache};catalogs.facialHair.savedCustom='Saved custom look';state.facialHair='savedCustom'}state.facialHairColour=state.beard!=='none'?state.beardColour:state.moustacheColour}
+document.getElementById('width').value=state.width;document.getElementById('position').value=state.position;
+for(const id of ['width','position'])document.getElementById(id).addEventListener('pointerdown',checkpoint);
+applyColours();updateApp();
+try{const previousCamera=localStorage.getItem('anitoons-camera-view');if(Object.hasOwn(cameraDirections,previousCamera))selectCameraView(previousCamera)}catch{}
+switchStudioMode('characters');

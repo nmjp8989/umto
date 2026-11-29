@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 240 650 720">
+<title>Shared head</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="artwork">
+  <path class="ink" fill="url(#skinFill)" d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550 Z"/>
+  <path d="M463 684 Q468 789 545 849" fill="none" stroke="#ffd2a0" stroke-width="8" opacity=".28"/>
+  <path d="M805 696 Q797 790 740 829" fill="none" stroke="#ba744f" stroke-width="5" opacity=".17"/>
+  <path d="M474 734 Q487 740 497 736 M763 736 Q778 742 789 734" fill="none" stroke="#d58a61" stroke-width="4" opacity=".4" stroke-linecap="round"/>
+</g>
+</svg>

@@ -1,0 +1,132 @@
+'use strict';
+// Shared Umto character component. Preserve registration and rig IDs.
+function longSleevePath(elbow){
+ const {upperArm:upper,forearm:fore}=BODY_RIG;
+ const angle=elbow*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle);
+ const turned=(x,y)=>[x*cos-y*sin,upper+x*sin+y*cos];
+ const xy=p=>p.map(n=>n.toFixed(2)).join(' ');
+ const joinRadius=46;
+ const tangent=Math.tan(Math.min(Math.abs(angle),Math.PI-.001)/2);
+ // The inside cloth compresses as the arm folds. The outside stays round.
+ const inset=88*Math.tanh(joinRadius*tangent/88);
+ const tuck=Math.min(16,Math.abs(elbow)*.16);
+ function edge(sign){
+  const outside=sign*elbow>=0;
+  const radius=outside||!tangent?joinRadius:inset/tangent;
+  const turnAt=outside?0:inset+tuck;
+  const entry=[sign*radius,upper-turnAt],exit=turned(sign*radius,turnAt);
+  const corner=xy([sign*radius,upper-inset]);
+  const arc=(to,sweep)=>Math.abs(elbow)<.001?'L'+xy(to):'A'+joinRadius+' '+joinRadius+' 0 0 '+sweep+' '+xy(to);
+  return {
+   entry:xy(entry),exit:xy(exit),shoulder:xy([sign*58,entry[1]-42]),
+   forward:outside?arc(exit,elbow>0?1:0):'Q'+corner+' '+xy(exit),
+   reverse:outside?arc(entry,elbow>0?0:1):'Q'+corner+' '+xy(entry),
+   forearm:xy(turned(sign*42,turnAt+43)),wrist:xy(turned(sign*36,fore-52)),
+   cuff:xy(turned(sign*35,fore-5))
+  };
+ }
+ const a=edge(1),b=edge(-1);
+ return 'M-63 54 C-61 21 -33 -1 -6 2 C28 6 53 30 60 64'+
+  'C64 104 '+a.shoulder+' '+a.entry+a.forward+'C'+a.forearm+' '+a.wrist+' '+a.cuff+
+  'Q'+xy(turned(0,fore+3))+' '+b.cuff+'C'+b.wrist+' '+b.forearm+' '+b.exit+b.reverse+
+  'C'+b.shoulder+' -64 107 -63 54Z';
+}
+function rigArmSvg(side,view=cameraView){
+ const turn=cameraDirections[view]||0,far=turn&&side===turn;
+ const x=bodyCameraX(bodyShapeX(627+side*BODY_RIG.shoulderX,BODY_RIG.shoulderY),turn);
+ const t=garmentTemplate(),cloth=t.sleeveColour||rigCloth();
+ const upper=BODY_RIG.upperArm,fore=BODY_RIG.forearm;
+ const socket='M-57 48 C-54 19 -32 0 -7 1 C25 2 47 24 54 56 C60 108 49 175 43 222 Q42 246 0 249 Q-41 245 -43 225 C-46 174 -59 100 -57 48Z';
+ // The skin is inked as one silhouette. The elbow bones also carry prop anchors.
+ const hand=handSurface('relaxed',turn?'edge':'back',0,1,t.sleeve===1);
+ const sleeveBase=t.sleeve*upper-12;
+ const upperSkin=t.sleeve===0?socket:`M-45 ${sleeveBase} Q0 ${sleeveBase-15} 48 ${sleeveBase} C51 ${sleeveBase+14} 46 209 43 222 Q40 247 0 249 Q-41 245 -43 225Z`;
+ const skin=`<g filter="url(#armInk)">${t.sleeve===1?'':rigFill(upperSkin,'url(#skinFill)')}
+  <g transform="translate(0 ${upper})"><g data-rig-elbow><g transform="translate(0 ${fore})"><g data-rig-wrist>
+  <g data-hand-action display="inline"><g data-action-hand="relaxed" data-hand-surface="${hand.view}" transform="scale(${hand.width} 1)">
+  <path data-arm-skin d="${hand.d}" fill="url(#skinFill)" fill-rule="evenodd"/>
+  <path data-hand-lines d="${hand.lines}" fill="none" stroke="#261d19" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g></g></g></g></g></g></g>`;
+ let sleeve='';
+ if(t.sleeve>0){
+  if(t.sleeve===1){
+   sleeve=`<path data-sleeve-surface="" d="${longSleevePath(0)}" fill="${cloth}"/>`+
+    `<g transform="translate(0 ${upper})"><g data-sleeve-elbow>`+
+    rigFill(`M-34 ${fore-26} Q0 ${fore-18} 34 ${fore-26} L35 ${fore-5} Q0 ${fore+3} -35 ${fore-5}Z`,bodyShade(cloth,.09))+
+    rigDetail(`M-35 ${fore-5} Q0 ${fore+3} 35 ${fore-5}`,3.5)+'</g></g>';
+  }else{
+   const end=t.sleeve*upper,inside=60-end*.045,outside=66-end*.043;
+   const crown='M-63 54 C-61 21 -33 -1 -6 2 C28 6 53 30 60 64';
+   sleeve=rigFill(crown+` C${outside+5} ${end*.62+30} ${outside+3} ${end-20} ${outside} ${end}`+
+    ` Q3 ${end+20} ${-inside} ${end-1} C${-inside-1} ${end-25} -64 90 -63 54Z`,cloth);
+   if(t.rolled)sleeve+=rigFill(`M${-inside} ${end-19} Q3 ${end+1} ${outside+1} ${end-18} L${outside} ${end} Q3 ${end+20} ${-inside} ${end-1}Z`,bodyShade(cloth,.12));
+   sleeve+=rigDetail(`M${-inside} ${end-1} Q3 ${end+20} ${outside} ${end}`,4.2);
+  }
+ }
+ return `<g data-rig-arm="${side}"${t.sleeve===1?' data-long-sleeve=""':''} transform="translate(${x} ${BODY_RIG.shoulderY+(far?-9:0)}) scale(${side*(far?.82:1)*bodyShapeProfile().arm} 1)"><g data-rig-shoulder>${skin}${sleeve}</g></g>`;
+}
+
+function poseRigArm(arm,angles,spec,turn){
+ const side=+arm.dataset.rigArm,view=spec.view||'palm',roll=angles[2]+(spec.roll||0);
+ arm.querySelector('[data-rig-shoulder]').setAttribute('transform',`rotate(${angles[0]} 0 48)`);
+ const elbow=`rotate(${angles[1]})`;
+ arm.querySelector('[data-rig-elbow]').setAttribute('transform',elbow);
+ arm.querySelector('[data-sleeve-elbow]')?.setAttribute('transform',elbow);
+ const sleeve=arm.querySelector('[data-sleeve-surface]');
+ if(sleeve&&sleeve.dataset.bend!==String(angles[1])){
+  sleeve.dataset.bend=String(angles[1]);
+  sleeve.setAttribute('d',longSleevePath(angles[1]));
+ }
+ arm.querySelector('[data-rig-wrist]').setAttribute('transform',`rotate(${roll})`);
+ const hand=arm.querySelector('[data-action-hand]'),depth=turn?(side===turn?.86:.96):1;
+ const signature=[spec.pose,view,roll,depth].join(':');
+ if(hand.dataset.signature===signature)return;
+ const shape=handSurface(spec.pose==='palm'?'relaxed':spec.pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'));
+ hand.dataset.signature=signature;hand.dataset.actionHand=shape.key;hand.dataset.handSurface=view;
+ hand.setAttribute('transform',`scale(${shape.width} 1)`);
+ hand.querySelector('[data-arm-skin]').setAttribute('d',shape.d);
+ hand.querySelector('[data-hand-lines]').setAttribute('d',shape.lines);
+}
+function setBodyArmPose(poses,hands={},root=document){
+ const turn=cameraDirections[cameraView]||0;
+ for(const arm of root.querySelectorAll('#torso [data-rig-arm]')){
+  const side=+arm.dataset.rigArm,which=side===-1?'left':'right',angles=poses[which]||[0,0,0];
+  const gesture=Math.abs(angles[1])>40;
+  const selected=hands[which]||(gesture?{pose:'open',view:'palm'}:{pose:'relaxed',view:turn&&side===turn?'edge':'back'});
+  poseRigArm(arm,angles,typeof selected==='string'?{pose:selected,view:'palm'}:selected,turn);
+ }
+}
+function restingBodyPose(){
+ const poses={left:[-3,0,0],right:[-3,0,0]};
+ if(state.pose==='hip')poses.right=[-18,95,15];
+ const p={rest:[-3,0,0],explain:[-33,-89,-8],present:[-36,-77,-10],point:[-51,-42,3],wave:[-45,-99,10]};
+ if(state.armPose!=='rest')poses[state.gestureSide===1?'right':'left']=p[state.armPose]||p.rest;
+ return poses;
+}
+function armGestureWeight(time,end){
+ const ease=value=>{
+  const t=Math.max(0,Math.min(1,value));
+  return t*t*(3-2*t);
+ };
+ return ease(time/.46)*ease((end-time)/.52);
+}
+function blendGestureArm(rest,goal,weight){
+ // The shoulder initiates the lift and the hand follows the forearm.
+ const progress=[1-(1-weight)**1.24,weight,weight**1.24];
+ return goal.map((angle,i)=>rest[i]+(angle-rest[i])*progress[i]);
+}
+function poseTalkingArms(ms=0,duration=0){
+ if(svg.dataset.animationFrame==='bust'){setBodyArmPose({left:[-3,0,0],right:[-3,0,0]});return;}
+ const p=restingBodyPose();
+ const which=state.gestureSide===1?'right':'left';
+ let lift=0;
+ if(duration>0&&state.talkGestures&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  lift=armGestureWeight(ms/1000,duration/1000);
+  const gesture=[-30+4*Math.sin(ms/500),-80+7*Math.sin(ms/420),-5+7*Math.sin(ms/395)];
+  p[which]=blendGestureArm(p[which],gesture,lift);
+ }
+ const hands=state.handPose!=='auto'?{[which]:{pose:state.handPose,view:state.handSurface==='auto'?'palm':state.handSurface}}:state.armPose==='point'?{[which]:{pose:'point',view:'palm'}}:state.armPose==='wave'?{[which]:{pose:'wave',view:'palm'}}:(lift>.13||['explain','present'].includes(state.armPose))?{[which]:{pose:'palmUp',view:'up'}}:{};
+ setBodyArmPose(p,hands);
+}
+function armRigSnapshot(){return {version:4,proportions:bodyShapeProfile(),coordinateSpace:'nested local joint coordinates',body:BODY_RIG,garment:garmentDesign(),pose:restingBodyPose()};}
+

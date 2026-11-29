@@ -6,7 +6,8 @@ const {JSDOM,VirtualConsole}=require(process.env.JSDOM_PATH||'jsdom');
 const sharp=require(process.env.SHARP_PATH||'sharp');
 const out=process.env.RENDER_OUTPUT||'/tmp/umto-character-review';fs.mkdirSync(out,{recursive:true});
 const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
-const dom=new JSDOM(fs.readFileSync(path.join(__dirname,'../index.html'),'utf8'),{url:'https://nmjp8989.github.io/umto/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').replace(/<script src="(characters\/[^"]+)"\s*><\/script>/g,(_,source)=>'<script>'+fs.readFileSync(path.join(__dirname,'..',source),'utf8').replace(/<\/script/gi,'<\\/script')+'</script>');
+const dom=new JSDOM(html,{url:'https://nmjp8989.github.io/umto/',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
  w.matchMedia=()=>({matches:false,addEventListener(){}});w.requestAnimationFrame=()=>0;w.cancelAnimationFrame=()=>{};
  w.ResizeObserver=class{observe(){}};w.fetch=async()=>({ok:false,json:async()=>({})});w.HTMLMediaElement.prototype.pause=()=>{};
  w.HTMLCanvasElement.prototype.getContext=()=>null;

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Swept pixie</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M13 74 L5 98 L19 107 L30 88 L79 87 L91 108 L106 97 L98 72Z" fill="url(#hairFill)" stroke-width="1.65"/></g></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 78 C3 56 9 32 24 20 C41 4 64 4 81 16 C102 29 109 52 101 73 L95 84 L90 66 Q72 59 55 44 L39 28 Q35 42 26 47 Q17 55 20 69 L16 84Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M24 26 Q48 16 69 34 M42 23 Q59 43 82 51 M91 49 Q98 61 95 69" fill="none" stroke-width="1.05"/></g></g>
+</svg>

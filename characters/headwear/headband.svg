@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 -20 950 1320">
+<title>Fabric headband</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round"><path d="M7 62 C5 25 23 8 51 7 C80 7 98 27 96 62 L90 67 C91 35 76 17 51 17 C27 17 12 35 14 67Z" fill="#5a4f91" fill-rule="evenodd" stroke="#211d1d" stroke-width="1.4" stroke-linejoin="round"/><path d="M10 52 C11 24 29 12 51 12 C74 12 91 28 93 52" fill="none" stroke="#fff5ef" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>

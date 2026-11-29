@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -30 240 170">
+<title>sneaker front</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="artwork"><path d="M-43 -8 Q-2 -15 43 -8 C45 11 49 34 62 49 C76 64 87 77 85 94 Q84 110 35 112 Q-24 116 -59 105 C-64 87 -58 68 -53 47Z" fill="#5b7395" stroke="none"/><path d="M-58 88 Q9 107 84 89 M-30 28 Q-7 23 17 31 M-33 43 Q-10 37 16 47 M-36 59 Q-12 52 12 62" fill="none" stroke="#161011" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

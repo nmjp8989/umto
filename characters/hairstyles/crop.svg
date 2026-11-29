@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Short crop</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M9 76 C0 55 7 31 19 18 C29 7 42 8 52 3 C68 -2 88 10 98 24 C109 39 110 58 100 76 L94 83 L89 67 Q83 47 73 43 Q60 48 48 39 Q32 46 24 45 Q16 55 18 68 L14 82Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M19 35 Q31 20 46 21 M47 25 Q62 13 78 26 M73 34 Q88 35 97 51 M12 58 Q12 46 17 42" fill="none" stroke-width="1.05"/></g></g>
+</svg>

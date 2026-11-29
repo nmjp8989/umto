@@ -1,0 +1,39 @@
+'use strict';
+// Shared Umto character component. Preserve registration and rig IDs.
+// Match each hip to its own side of the turned garment. A single average
+// depth left a step on the near side and a protrusion on the far side.
+// A trouser or bare leg has one outside edge from hip to ankle. Standing and
+// walking move the same knee and cuff landmarks on that contour.
+function legOutline(p,knee,foot){
+ const thighSlope=(knee.x-p.hip*.52)/(knee.y+50),shinSlope=(foot.x-knee.x)/(foot.y-knee.y);
+ const normalY=-Math.sin(Math.atan((thighSlope+shinSlope)*.5));
+ const lower=foot.y-knee.y,calf=p.gathered?1.12:1.02;
+ const inner=knee.x-p.knee,outer=knee.x+p.knee,iy=knee.y-normalY*p.knee,oy=knee.y+normalY*p.knee;
+ const left=foot.x-p.cuff,right=foot.x+p.cuff;
+ return `M0 -50 H${p.hip}
+ C${p.hip+5} 75 ${outer-thighSlope*76} ${oy-76} ${outer} ${oy}
+ C${outer+shinSlope*58+5} ${oy+58} ${foot.x+p.knee*calf} ${foot.y-lower*.33} ${right} ${foot.y}
+ Q${foot.x} ${foot.y+(p.gathered?15:5)} ${left} ${foot.y}
+ C${foot.x-p.knee*calf} ${foot.y-lower*.33} ${inner+shinSlope*52-3} ${iy+52} ${inner} ${iy}
+ C${inner-thighSlope*70} ${iy-70} 6 181 0 140Z`;
+}
+function shortsOutline(p,knee){
+ const u=p.length/400,x=p.hip*.52+(knee.x-p.hip*.52)*u,y=knee.y*u,w=p.knee+12;
+ return `M0 -50 H${p.hip} Q${p.hip+4} ${y*.5} ${x+w} ${y} Q${x} ${y+8} ${x-w} ${y} Q4 ${y*.5} 0 140Z`;
+}
+function standingKneeX(profile,ankle){return profile.hip*.52+(ankle-profile.hip*.52)*.57;}
+function rigLegSvg(side,pose,view){
+ const p=bodyBottomProfile(),ankle=bodyAnkleX(pose),turn=cameraDirections[view]||0;
+ const knee={x:standingKneeX(p,ankle),y:380},foot={x:ankle,y:740};
+ const bare=!!p.length||p.skirt,colour=bare?'url(#skinFill)':state.trouserColour;
+ const folds=p.gathered?rigDetail('M-64 70 Q-62 174 -24 205 M60 90 Q56 213 22 251 M-25 286 Q-8 310 14 311',3):'';
+ return `<g data-rig-leg="${side}" transform="translate(${bodyCameraX(627,turn)} 1450) scale(${(bodyCameraX(627+side*p.hip,turn)-bodyCameraX(627,turn))/p.hip} 1)"><g data-rig-hip>`+
+ `<path data-leg-surface fill="${colour}" d="${legOutline(p,knee,foot)}"/>`+
+ (p.length?`<path data-shorts fill="${state.trouserColour}" d="${shortsOutline(p,knee)}"/>`:'')+
+ `<g data-moving-leg-details>${bottomDetailsSvg(p)}</g><g data-rig-knee transform="translate(${knee.x} 380)">${folds}`+
+ `<g data-rig-ankle transform="translate(${ankle-knee.x} 360) scale(${turn&&side!==turn?-1:1} 1)">`+
+ `<g data-rig-foot transform="translate(0 111) scale(${bodyShapeProfile().foot} ${Math.max(1,bodyShapeProfile().foot/bodyHeight())}) translate(0 -111)">`+
+ (p.cuffed?rigFill(`M${-p.cuff} -18 H${p.cuff} V5 H${-p.cuff}Z`,bodyShade(state.trouserColour,.2)):'')+
+ (garmentDesign().jutti?juttiSvg(turn):sneakerSvg(turn))+'</g></g></g></g></g>';
+}
+

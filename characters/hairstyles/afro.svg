@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Full afro</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 82 Q-6 87 -9 74 Q-21 72 -16 58 Q-28 50 -19 39 Q-26 26 -12 21 Q-14 7 1 5 Q3 -9 18 -6 Q26 -20 39 -12 Q52 -23 65 -12 Q79 -18 87 -5 Q103 -7 105 8 Q122 12 117 26 Q132 34 123 46 Q134 59 121 68 Q123 82 106 85 L95 91 L91 71 Q91 50 79 44 Q65 41 54 45 Q40 39 27 46 Q16 54 19 73 L16 89Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M-8 27 Q-16 36 -8 45 M9 1 Q17 -8 27 -1 M47 -8 Q58 -14 68 -5 M95 11 Q107 10 109 22 M114 44 Q122 52 113 61 M-8 61 Q-17 70 -5 77" fill="none" stroke-width="1.05"/></g></g>
+</svg>

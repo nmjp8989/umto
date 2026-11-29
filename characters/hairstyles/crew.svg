@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Crew cut</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C5 56 9 34 22 24 Q28 19 34 20 Q40 14 46 18 Q53 12 59 17 Q65 13 72 18 Q82 16 86 24 C102 34 105 54 98 73 L94 82 L90 65 Q89 49 80 44 Q55 40 27 44 Q19 50 20 66 L16 82Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M26 33 Q52 26 79 34 M19 45 L18 52 M94 45 L95 52" fill="none" stroke-width="1.05"/></g></g>
+</svg>

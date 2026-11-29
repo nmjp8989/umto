@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Swept waves</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M92 57 Q108 64 105 78 Q112 86 99 92 L89 80Z" fill="url(#hairFill)" stroke-width="1.65"/></g></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C4 59 8 36 22 25 Q34 10 48 14 Q66 4 81 18 C101 29 108 52 101 72 L95 83 L90 66 Q75 60 73 43 Q55 50 29 39 Q19 49 20 66 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M25 30 Q46 22 65 29 M72 25 Q91 34 96 49 M77 44 Q81 57 88 61" fill="none" stroke-width="1.05"/></g></g>
+</svg>

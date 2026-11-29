@@ -1,0 +1,107 @@
+'use strict';
+// Shared Umto character component. Preserve registration and rig IDs.
+const BODY_PROFILES={
+ classic:{label:'Classic',shoulder:1,waist:1,hip:1,arm:1,leg:1,height:1,head:1,foot:1},
+ slim:{label:'Slim',shoulder:.88,waist:.76,hip:.84,arm:.82,leg:.80,height:1,head:.97,foot:.94},
+ broad:{label:'Broad',shoulder:1.19,waist:1.12,hip:1.10,arm:1.18,leg:1.10,height:1.02,head:1.02,foot:1.04},
+ rounded:{label:'Rounded',shoulder:1.10,waist:1.38,hip:1.30,arm:1.17,leg:1.23,height:.94,head:1.03,foot:1.03},
+ short:{label:'Short',shoulder:1.02,waist:1.04,hip:1.04,arm:1.04,leg:1.02,height:.82,head:1.02,foot:.97},
+ tall:{label:'Tall',shoulder:.94,waist:.91,hip:.92,arm:.91,leg:.91,height:1.14,head:.97,foot:1},
+ child:{label:'Child',shoulder:.78,waist:.82,hip:.81,arm:.76,leg:.83,height:.70,head:1.07,foot:.83},
+ toddler:{label:'Toddler',shoulder:.78,waist:.97,hip:.97,arm:.78,leg:.94,height:.50,head:1.12,foot:.75}
+};
+
+function bodyShapeProfile(){return BODY_PROFILES[state.bodyType]||BODY_PROFILES.classic;}
+function bodyHeight(full=state.framing==='full'){return full?bodyShapeProfile().height:1;}
+function bodyHeadShift(){return (2239.36-890)*(1-bodyHeight());}
+function bodyHeadPivot(){return 900+bodyHeadShift();}
+function bodyShapeX(x,y){
+ const p=bodyShapeProfile(),anchors=[[830,1],[960,1],[1000,p.shoulder],[1210,p.shoulder],[1400,p.waist],[1550,p.hip],[2454,p.hip]];
+ let width=anchors.at(-1)[1];
+ for(let i=1;i<anchors.length;i++)if(y<=anchors[i][0]){const [a,wa]=anchors[i-1],[b,wb]=anchors[i];width=wa+(wb-wa)*Math.max(0,Math.min(1,(y-a)/(b-a)));break;}
+ return 627+(x-627)*width;
+}
+function bodyBottomProfile(){
+ const p=bottomProfile(),b=bodyShapeProfile(),top=garmentTemplate();
+ // Short tops and trousers meet at one hip width, then taper gradually to the knee.
+ const hemHip=top.hem<1535?bodyShapeX(627+218+top.flare,top.hem)-627:0;
+ return {...p,hip:Math.max(p.hip*b.hip,hemHip),knee:p.knee*b.leg,cuff:p.cuff*b.leg};
+}
+function bodyAnkleX(pose=state.pose){return (100+(pose==='wide'?70:pose==='straight'?-15:12))*bodyShapeProfile().hip;}
+
+
+const BODY_RIG=Object.freeze({shoulderX:270,shoulderY:1028,upperArm:230,forearm:228,hipY:1450,kneeY:1830,ankleY:2190});
+
+function bodyCameraX(x,turn){
+ const u=x-627;return turn?627+turn*52+.84*u-turn*.20*(Math.sqrt(u*u+6400)-80):x;
+}
+function bodySurfaceSvg(art,turn,mapY=y=>y){
+ const counts={M:2,L:2,H:1,V:1,C:6,Q:4,S:4,T:2,Z:0};
+ const project=(x,y)=>bodyCameraX(bodyShapeX(x,y),turn);
+ return art.replace(/ d="([^"]+)"/g,(_,path)=>{
+  const tokens=path.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g)||[];let cmd='',i=0,x=627,y=1000,out=[];
+  while(i<tokens.length){
+   if(/^[a-zA-Z]$/.test(tokens[i])){cmd=tokens[i++];if(cmd==='Z'){out.push('Z');continue;}}
+   const n=counts[cmd];if(!n){if(i<tokens.length)i++;continue;}
+   const values=tokens.slice(i,i+n).map(Number);i+=n;
+   if(cmd==='H'){x=values[0];out.push('L',project(x,y),mapY(y));}
+   else if(cmd==='V'){y=values[0];out.push('L',project(x,y),mapY(y));}
+   else {out.push(cmd);for(let j=0;j<n;j+=2)out.push(project(values[j],values[j+1]),mapY(values[j+1]));x=values[n-2];y=values[n-1];}
+  }
+  return ' d="'+out.join(' ')+'"';
+ }).replace(/<(?:circle|ellipse)\b[^>]*>/g,tag=>{const cx=tag.match(/ cx="([\d.-]+)"/),cy=tag.match(/ cy="([\d.-]+)"/);return cx&&cy?tag.replace(cx[0],` cx="${project(+cx[1],+cy[1])}"`).replace(cy[0],` cy="${mapY(+cy[1])}"`):tag;});
+}
+
+
+function silhouetteInk(id,edge){
+ return `<filter id="${id}" x="-30%" y="-30%" width="160%" height="160%">
+  ${edge}
+  <feFlood flood-color="#201917"/><feComposite in2="edge" operator="in"/>
+  <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+}
+// Folded floor poses retain the normal head, upper-body joints and wardrobe.
+const FLOOR_POSTURES=Object.freeze({sit:510,kneel:355});
+function isFloorPosture(key){return Object.hasOwn(FLOOR_POSTURES,key);}
+function floorPostureOffset(key){return (FLOOR_POSTURES[key]||0)*bodyHeight();}
+function floorRigSvg(pose,view){
+ const turn=cameraDirections[view]||0,near=turn?-turn:-1,far=-near;
+ const drop=FLOOR_POSTURES[pose],ground=2239.36-drop,p=bodyBottomProfile(),b=bodyShapeProfile();
+ const seated=pose==='sit',colour=p.length||p.skirt?'url(#skinFill)':state.trouserColour;
+ const fitX=x=>bodyCameraX(627+x*b.hip,turn);
+ const lowerScale=seated?1:1.15,lowerShift=ground-1759.36*lowerScale;
+ const leg=(side)=>{
+  const cx=fitX(0),scale=(fitX(side*100)-cx)/100;
+  const art=seated
+   ? rigFill('M-12 1435 Q115 1408 202 1480 Q300 1518 319 1600 Q344 1668 287 1701 Q208 1744 69 1730 L-74 1703 Q-103 1672 -66 1647 Q9 1617 106 1612 Q69 1558 -12 1530Z',colour)
+   : rigFill('M-4 1420 Q126 1402 183 1460 Q220 1507 214 1603 Q243 1652 227 1702 Q213 1750 155 1752 Q77 1754 32 1727 Q-6 1705 10 1654 L35 1607 Q8 1518 -4 1420Z',colour);
+  const shorts=p.length?rigFill(seated?'M8 1435 Q150 1415 202 1480 Q293 1510 312 1577 L186 1612 Q98 1563 18 1530Z':'M0 1420 Q138 1405 190 1460 Q228 1500 232 1588 L39 1595 Q9 1520 0 1420Z',state.trouserColour):'';
+  const folds=rigDetail(seated?'M154 1535 Q232 1566 264 1615 M-28 1681 Q95 1725 223 1700':'M113 1502 Q181 1534 185 1627 M65 1690 Q117 1728 175 1708',3);
+  const shoeX=seated?-68:158,shoeScale=(seated?.43:.29)*Math.max(1,b.foot/bodyHeight(true))/lowerScale,shoeY=1759.36-116*shoeScale-(seated?7:23);
+  const shoe='<g data-rig-foot transform="translate('+shoeX+' '+shoeY+') scale('+((seated?.66:.48)*b.foot)+' '+shoeScale+')">'+(garmentDesign().jutti?juttiSvg(0):sneakerSvg(0))+'</g>';
+  return '<g data-rig-leg="'+side+'" transform="translate('+cx+' 0) scale('+scale+' 1)">'+(seated?art+shorts+folds+shoe:shoe+art+shorts+folds)+'</g>';
+ };
+ const longest=Math.max(garmentTemplate().hem,bottomProfile().skirt?bottomProfile().hem:0,1451);
+ const hemScale=Math.min(1,(ground-1470)/(longest-1450));
+ const mapY=y=>y<=1450?y:1450+(y-1450)*hemScale;
+ const filter='<defs>'+silhouetteInk('sharedBodyInk','<feMorphology in="SourceAlpha" operator="dilate" radius="3.7"/><feGaussianBlur stdDeviation="1.5"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="3" intercept="-1"/></feComponentTransfer>')+silhouetteInk('armInk','<feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="16" intercept="-.7"/></feComponentTransfer>')+'</defs>';
+ const skirt=bottomProfile().skirt?bodySurfaceSvg(bottomSkirtSvg(),turn,mapY):'';
+ return filter+'<g data-body-rig="1" data-floor-posture="'+pose+'" data-garment="'+(Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew')+'" transform="translate(37.62 0) scale(.94 1)"><ellipse cx="627" cy="2239.36" rx="'+(seated?330:245)+'" ry="24" fill="#102b42" opacity=".14"/><g data-body-shape="'+state.bodyType+'" transform="translate(0 2239.36) scale(1 '+bodyHeight(true)+') translate(0 '+(-2239.36+drop)+')"><g filter="url(#sharedBodyInk)"><g data-lower-body transform="translate(0 '+lowerShift+') scale(1 '+lowerScale+')">'+leg(far)+leg(near)+'</g>'+skirt+'<g data-moving-garment>'+bodySurfaceSvg(garmentBodiceSvg()+shoulderChunniSvg(),turn,mapY)+'</g>'+rigArmSvg(far,view)+rigArmSvg(near,view)+'</g></g></g>';
+}
+function bodyRigSvg(pose=state.pose,view=cameraView,full=state.framing==='full'){
+ if(full&&isFloorPosture(pose))return floorRigSvg(pose,view);
+ const turn=cameraDirections[view]||0,near=turn?-turn:-1,far=-near;
+ const sx=full?.94:1,shift=627*(1-sx);
+ // This bridge stays INSIDE the thighs. The old oversized, independently
+ // projected pelvis protruded past them and made a diagonal notch under every shirt.
+ const hip=bodyBottomProfile().hip,centre=bodyCameraX(627,turn);
+ const px=x=>bodyCameraX(627+x,turn);
+ const pelvis=`M${px(-hip)} 1380 H${px(hip)} L${px(hip-8)} 1470 Q${px(hip-12)} 1530 ${px(hip*.65)} 1570 Q${px(hip*.32)} 1570 ${px(0)} 1620 Q${px(-hip*.32)} 1570 ${px(-hip*.65)} 1570 Q${px(-hip+12)} 1530 ${px(-hip+8)} 1470Z`;
+ // Follow the curved garment edge and keep a generous hidden underlap.
+ const lower='translate(0 1450) scale(1 .92) translate(0 -1450)';
+ const filter='<defs>'+silhouetteInk('sharedBodyInk','<feMorphology in="SourceAlpha" operator="dilate" radius="3.7"/><feGaussianBlur stdDeviation="1.5"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="3" intercept="-1"/></feComponentTransfer>')+
+  silhouetteInk('armInk','<feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="16" intercept="-.7"/></feComponentTransfer>')+'</defs>';
+ return filter+`<g data-body-rig="1" data-garment="${Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew'}" transform="matrix(${sx} 0 0 1 ${shift} 0)">`+(full?'<ellipse cx="627" cy="2239.36" rx="300" ry="24" fill="#102b42" opacity=".14"/>':'')+`<g data-body-shape="${state.bodyType||'classic'}" transform="translate(0 2239.36) scale(1 ${bodyHeight(full)}) translate(0 -2239.36)"><g filter="url(#sharedBodyInk)">`+(full?`<defs><clipPath id="garmentLegClip"><path data-leg-occlusion d="${garmentLegClipPath(0,view)}"/></clipPath></defs><g clip-path="url(#garmentLegClip)"><g data-lower-body transform="${lower}">${rigLegSvg(far,pose,view)+rigLegSvg(near,pose,view)}</g>`:'')+(full?`<g data-rig-pelvis transform="${lower}">`+(rigFill(pelvis,state.trouserColour)+rigDetail(`M${centre} 1450 V1515`,3))+'</g></g>':'')+(full&&bottomProfile().skirt?`<g data-moving-garment data-cloth-hem="${bottomProfile().hem}">${bodySurfaceSvg(bottomSkirtSvg(),turn)}</g>`:'')+rigArmSvg(far,view)+`<g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(garmentBodiceSvg()+shoulderChunniSvg(),turn)}</g>`+rigArmSvg(near,view)+'</g></g></g>';
+}
+function torsoSvg(){return bodyRigSvg(state.pose,'front',false);}
+function standingBodyCompositeSvg(pose=state.pose,view=cameraView){return bodyRigSvg(pose,view,true);}
+

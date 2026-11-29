@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Long side fringe</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M10 77 C4 59 6 37 18 23 C35 6 60 4 79 16 C101 29 108 51 101 70 L95 84 L89 66 Q72 58 52 45 L37 30 Q39 43 47 49 Q29 46 25 41 Q18 52 20 67 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M25 25 Q48 17 68 34 M45 24 Q62 43 83 49 M92 48 Q96 60 94 66" fill="none" stroke-width="1.05"/></g></g>
+</svg>

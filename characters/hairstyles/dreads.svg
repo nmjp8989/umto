@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Short locs</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke="#171414" stroke-linecap="round" stroke-linejoin="round"><path d="M11 77 C5 58 8 35 22 24 Q44 7 68 15 C91 20 106 40 101 62 L95 83 L90 65 L89 54 L89 64 Q85 69 82 63 L81 48 L77 48 L77 66 Q73 72 70 65 L69 47 L65 47 L65 68 Q61 74 58 67 L57 47 L53 47 L53 68 Q49 73 46 66 L45 47 L41 47 L41 66 Q37 71 34 64 L33 48 L29 48 L29 62 Q25 68 23 60 L23 53 L20 68 L16 83Z" fill="url(#hairFill)" stroke-width="1.65"/><path d="M25 34 Q49 23 78 34 M35 42 L35 52 M58 38 L58 51 M79 41 L79 52" fill="none" stroke-width="1.05"/></g></g>
+</svg>
