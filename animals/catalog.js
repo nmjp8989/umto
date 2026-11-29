@@ -46,51 +46,6 @@ window.UmtoAnimalCatalog = [
     ]
   },
   {
-    "id": "fox/mission-031",
-    "file": "fox/mission-031.svg",
-    "root": "fox",
-    "name": "Fox · Well story",
-    "category": "mammals",
-    "rig": "fox",
-    "mission": 31,
-    "modes": [
-      "idle",
-      "walk",
-      "run",
-      "talk"
-    ]
-  },
-  {
-    "id": "fox/mission-032",
-    "file": "fox/mission-032.svg",
-    "root": "fox",
-    "name": "Fox · Forest story",
-    "category": "mammals",
-    "rig": "fox",
-    "mission": 32,
-    "modes": [
-      "idle",
-      "walk",
-      "run",
-      "talk"
-    ]
-  },
-  {
-    "id": "cat/mission-032",
-    "file": "cat/mission-032.svg",
-    "root": "cat",
-    "name": "Cat · Forest story",
-    "category": "mammals",
-    "rig": "cat",
-    "mission": 32,
-    "modes": [
-      "idle",
-      "walk",
-      "run",
-      "talk"
-    ]
-  },
-  {
     "id": "cat/mission-035",
     "file": "cat/mission-035.svg",
     "root": "cat",
@@ -161,20 +116,6 @@ window.UmtoAnimalCatalog = [
     "palette": "goat"
   },
   {
-    "id": "goat/mission-031",
-    "file": "goat/mission-031.svg",
-    "root": "goat",
-    "name": "Goat · Well story",
-    "category": "mammals",
-    "rig": "goat",
-    "mission": 31,
-    "modes": [
-      "idle",
-      "walk",
-      "talk"
-    ]
-  },
-  {
     "id": "hare/mission-007",
     "file": "hare/mission-007.svg",
     "root": "hare",
@@ -234,21 +175,6 @@ window.UmtoAnimalCatalog = [
       "run",
       "talk"
     ]
-  },
-  {
-    "id": "mouse/mission-018",
-    "file": "mouse/mission-018.svg",
-    "root": "mouse-art",
-    "name": "Country mouse",
-    "category": "mammals",
-    "rig": "mouse18",
-    "mission": 18,
-    "modes": [
-      "idle",
-      "walk",
-      "talk"
-    ],
-    "palette": "mouse"
   },
   {
     "id": "mouse/young-035",
@@ -432,20 +358,6 @@ window.UmtoAnimalCatalog = [
     ]
   },
   {
-    "id": "ant/mission-010",
-    "file": "ant/mission-010.svg",
-    "root": "ant",
-    "name": "Ant · River story",
-    "category": "insects",
-    "rig": "ant10",
-    "mission": 10,
-    "modes": [
-      "idle",
-      "walk",
-      "talk"
-    ]
-  },
-  {
     "id": "ant/mission-033",
     "file": "ant/mission-033.svg",
     "root": "ant",
@@ -527,5 +439,20 @@ window.UmtoAnimalCatalog = [
       "idle",
       "sway"
     ]
-  }
+  },
+  { "id": "owl/character", "file": "owl/character.svg", "root": "owl", "name": "Owl", "category": "birds", "rig": "generic", "modes": ["idle", "fly", "talk"] },
+  { "id": "eagle/character", "file": "eagle/character.svg", "root": "eagle", "name": "Eagle", "category": "birds", "rig": "generic", "modes": ["idle", "fly", "talk"] },
+  { "id": "peacock/character", "file": "peacock/character.svg", "root": "peacock", "name": "Peacock", "category": "birds", "rig": "generic", "modes": ["idle", "walk", "talk"] },
+  { "id": "duck/character", "file": "duck/character.svg", "root": "duck", "name": "Duck", "category": "birds", "rig": "generic", "modes": ["idle", "walk", "fly", "talk"] },
+  { "id": "swan/character", "file": "swan/character.svg", "root": "swan", "name": "Swan", "category": "birds", "rig": "generic", "modes": ["idle", "fly", "talk"] },
+  { "id": "frog/character", "file": "frog/character.svg", "root": "frog", "name": "Frog", "category": "reptiles", "rig": "generic", "modes": ["idle", "walk", "talk"] },
+  { "id": "snake/character", "file": "snake/character.svg", "root": "snake", "name": "Snake", "category": "reptiles", "rig": "generic", "modes": ["idle", "walk", "talk"] },
+  { "id": "horse/character", "file": "horse/character.svg", "root": "horse", "name": "Horse", "category": "mammals", "rig": "generic", "modes": ["idle", "walk", "run", "talk"] },
+  { "id": "donkey/character", "file": "donkey/character.svg", "root": "donkey", "name": "Donkey", "category": "mammals", "rig": "generic", "modes": ["idle", "walk", "run", "talk"] },
+  { "id": "bear/character", "file": "bear/character.svg", "root": "bear", "name": "Bear", "category": "mammals", "rig": "generic", "modes": ["idle", "walk", "run", "talk"] },
+  { "id": "deer/character", "file": "deer/character.svg", "root": "deer", "name": "Deer", "category": "mammals", "rig": "generic", "modes": ["idle", "walk", "run", "talk"] },
+  { "id": "pig/character", "file": "pig/character.svg", "root": "pig", "name": "Pig", "category": "mammals", "rig": "generic", "modes": ["idle", "walk", "run", "talk"] },
+  { "id": "bat/character", "file": "bat/character.svg", "root": "bat", "name": "Bat", "category": "mammals", "rig": "generic", "modes": ["idle", "fly", "talk"] },
+  { "id": "bee/character", "file": "bee/character.svg", "root": "bee", "name": "Bee", "category": "insects", "rig": "generic", "modes": ["idle", "fly", "talk"] },
+  { "id": "butterfly/character", "file": "butterfly/character.svg", "root": "butterfly", "name": "Butterfly", "category": "insects", "rig": "generic", "modes": ["idle", "fly", "talk"] }
 ];

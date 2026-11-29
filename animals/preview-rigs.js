@@ -513,5 +513,17 @@ p['oak-mouth'].setAttribute('ry',String(1+opening(m,t)*6));op(p['oak-mouth'],tal
 rigs.reeds=(p,r,m,t)=>{const storm=m==='sway'?.7:0,bend=(14+storm*75)*(1+Math.sin(t/420)*.15);
 for(let i=0;i<7;i++){const root=828+i*33,h=[133,182,156,210,170,147,121][i],f=(i-3)*3,dx=bend*(.77+(i%3)*.13),topX=root+dx,topY=604-h+storm*(35+(i%2)*15);path(p['reed-body-'+i],'M'+xy(root,604)+' Q'+xy(root+f,604-h*.45)+' '+xy(topX,topY));path(p['reed-leaf-'+i],'M'+xy(root+dx*.35,604-h*.37)+' Q'+xy(root-34+dx*.35,604-h*.78)+' '+xy(root-36+dx*.68,604-h*.92)+' Q'+xy(root+9+dx*.45,604-h*.66)+' '+xy(root+dx*.35,604-h*.37)+' Z');tx(p['reed-tip-'+i],'translate('+topX+' '+topY+') rotate('+(Math.atan2(dx,h-storm*40)*180/Math.PI)+')');}
 };
+// Reusable data-attribute rig for the extended Aesop library. Any source SVG that
+// labels its parts (data-leg/head/tail/wing/eye/lid/mouth) animates without bespoke code.
+rigs.generic=(p,r,m,t)=>{
+ const w=walk(m,t),fly=m==='fly',o=opening(m,t);
+ [...r.querySelectorAll('[data-leg]')].forEach((n,i)=>{tx(n,'rotate('+(fly?18:(w*(i%2?1:-1)))+' '+n.dataset.leg+')');});
+ const head=r.querySelector('[data-head]');if(head)tx(head,'translate(0 '+(Math.sin(t/500)*2+(fly?-6:0))+') rotate('+(w*.12)+' '+head.dataset.head+')');
+ const tail=r.querySelector('[data-tail]');if(tail)tx(tail,'rotate('+(Math.sin(t/300)*8+w*.2)+' '+tail.dataset.tail+')');
+ [...r.querySelectorAll('[data-wing]')].forEach(n=>{tx(n,'rotate('+(fly?(-30+Math.sin(t/90)*55):(Math.sin(t/400)*3))+' '+n.dataset.wing+')');});
+ const c=(t+900)%4200>4050,eye=r.querySelector('[data-eye]'),lid=r.querySelector('[data-lid]');
+ if(eye)op(eye,!c);if(lid)op(lid,c);
+ const mouth=r.querySelector('[data-mouth]');if(mouth)op(mouth,o>0?1:0);
+};
 window.UmtoAnimalRigs=rigs;
 })();
