@@ -415,7 +415,7 @@ switchStudioMode=function(mode){
  pauseScene();characterStudioSwitch(mode==='scenes'?'scenes':mode);
  const inScene=mode==='scenes';if(inScene)libraryMode='scenes';
  document.querySelector('.app').classList.toggle('scene-screen',inScene);scenePanel.hidden=!inScene;sceneMount.hidden=!inScene;sceneTab.setAttribute('aria-selected',String(inScene));
- if(inScene){for(const id of ['charactersMode','customizeMode','animationsMode'])document.getElementById(id).setAttribute('aria-selected','false');document.getElementById('characterLibrary').hidden=true;document.getElementById('nextAnimations').hidden=true;initializeScene();}
+ if(inScene){for(const id of ['charactersMode','sikhCharactersMode','customizeMode','animationsMode'])document.getElementById(id).setAttribute('aria-selected','false');document.getElementById('characterLibrary').hidden=true;document.getElementById('nextAnimations').hidden=true;initializeScene();}
 };
 sceneTab.onclick=()=>switchStudioMode('scenes');
 document.getElementById('sceneAdd').onclick=()=>{if(scene.cast.length>=4)return;pauseScene();scene.cast.push(newSceneActor(premadeCharacters[(scene.cast.length*7)%premadeCharacters.length].id,scene.cast.length));drawSceneCastControls();rebuildSceneCast();persistScene();};

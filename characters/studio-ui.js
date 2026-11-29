@@ -5,9 +5,9 @@ const app=document.createElement('div');app.className='app';
 app.innerHTML=`<header class="appbar"><strong>anitoons<span>CHARACTER STUDIO · ${document.title.match(/v\d+$/)?.[0] || ''}</span></strong><div><button id="undoCharacter" aria-label="Undo last edit">↶</button><button id="randomCharacter" class="random" type="button" aria-label="Create random character" title="Generate a new character from the existing parts"><span class="randomIcon" aria-hidden="true">🎲</span><span class="randomText"> Random</span></button><button id="saveCharacter" class="save">Save character</button></div></header>
 <div class="workspace"><section class="portrait"><div id="previewMount"></div><div class="previewbar"><span>YOUR CHARACTER</span><button id="blinkPreview">Blink</button><button id="talkPreview">▶ Try talking</button></div><div class="expressions" aria-label="Expression preview"></div><span class="saveStatus" role="status" id="saveStatus">Choose a feature to make it yours</span></section>
 <section class="customizer">
-<div class="studio-switch" role="tablist" aria-label="Studio mode"><a href="missions/" style="padding:10px 16px;border-radius:12px;background:#edf0df;color:#425436;font:600 12px system-ui;text-decoration:none;display:inline-flex;align-items:center">Missions ↗</a><button id="charactersMode" type="button" role="tab" aria-selected="true">Characters</button><button id="customizeMode" type="button" role="tab" aria-selected="false">Customize</button></div>
+<div class="studio-switch" role="tablist" aria-label="Studio mode"><a href="missions/" style="padding:10px 16px;border-radius:12px;background:#edf0df;color:#425436;font:600 12px system-ui;text-decoration:none;display:inline-flex;align-items:center">Missions ↗</a><button id="charactersMode" type="button" role="tab" aria-selected="true">Characters</button><button id="sikhCharactersMode" type="button" role="tab" aria-selected="false" aria-controls="characterLibrary">Sikh Characters</button><button id="customizeMode" type="button" role="tab" aria-selected="false">Customize</button></div>
 <section id="characterLibrary" aria-label="Premade characters">
-<div class="library-heading"><h2>Characters</h2><p>Choose a starting character, then customize every detail.</p></div>
+<div class="library-heading"><h2 id="characterGalleryTitle">Characters</h2><p id="characterGalleryDescription">Choose a starting character, then customize every detail.</p></div>
 <div id="libraryTabs" class="library-tabs" role="tablist" aria-label="Character groups"></div>
 <div id="presetGrid" class="preset-grid" aria-label="Character portraits"></div>
 <div class="library-footer"><span id="libraryCount"></span><button id="saveToMyCharacters" type="button">+ Save current</button></div>
@@ -202,7 +202,7 @@ const premadeCharacters=[
  {"id":"kid-leo","category":"kids","name":"Leo","changes":{"skinColour":"#ddb18b","hair":"spiked","hairColour":"#62462d","head":"slender","headSize":91,"eyeStyle":"bold","mouth":"smile","shirt":"polo","shirtColour":"#6b81c1","backgroundColour":"#e8edfd"}},
  {"id":"kid-noor","category":"kids","name":"Noor","changes":{"skinColour":"#d49e78","hair":"shoulderLayers","hairColour":"#47312e","headwear":"headband","headwearColour":"#65a4a6","head":"petite","headSize":93,"eyeStyle":"oval","mouth":"smile","shirt":"cardigan","shirtColour":"#dc8c85","backgroundColour":"#f2f7ea"}},
  {"id":"adult-priya","category":"adults","name":"Priya","changes":{"skinColour":"#b17b55","hair":"longSoftWaves","hairColour":"#262125","head":"oval","headSize":98,"eyeStyle":"almond","mouthStyle":"soft","mouth":"smile","shirt":"kurti","shirtColour":"#8b72b3","backgroundColour":"#efebfa"}},
- {"id":"adult-harpreet","category":"adults","name":"Harpreet","changes":{"skinColour":"#b4805f","hair":"crop","hairColour":"#212124","headwear":"dumalla","headwearColour":"#4f648f","head":"broad","headSize":98,"facialHair":"wideCurled","beard":"wide","moustache":"handlebar","beardColour":"#282322","moustacheColour":"#282322","shirt":"button","shirtColour":"#738d92","backgroundColour":"#e5ede9"}},
+ {"id":"adult-harpreet","category":"adults","name":"Harpreet Singh","changes":{"skinColour":"#b4805f","hair":"crop","hairColour":"#212124","headwear":"dumalla","headwearColour":"#4f648f","head":"broad","headSize":98,"facialHair":"wideCurled","beard":"wide","moustache":"handlebar","beardColour":"#282322","moustacheColour":"#282322","shirt":"button","shirtColour":"#738d92","backgroundColour":"#e5ede9"}},
  {"id":"adult-fatima","category":"adults","name":"Fatima","changes":{"skinColour":"#af775a","headwear":"wrappedHijab","headwearColour":"#ad768d","hairColour":"#221f20","head":"soft","headSize":96,"eyeStyle":"oval","mouth":"smile","shirt":"dress","shirtColour":"#e2bca0","backgroundColour":"#fff3e9"}},
  {"id":"adult-omar","category":"adults","name":"Omar","changes":{"skinColour":"#7c5039","hair":"highFade","hairColour":"#19181d","head":"slender","headSize":98,"eyeStyle":"hooded","facialHair":"beard_boxed","beard":"boxed","moustache":"natural","beardColour":"#201c1e","moustacheColour":"#201c1e","shirt":"blazer","shirtColour":"#46516b","backgroundColour":"#e9edf5"}},
  {"id":"adult-carmen","category":"adults","name":"Carmen","changes":{"skinColour":"#d69c79","hair":"wavyLob","hairColour":"#603d2d","head":"balanced","eyeStyle":"tapered","mouthStyle":"bow","mouth":"smile","shirt":"vneck","shirtColour":"#e1957d","backgroundColour":"#fdf0e6"}},
@@ -267,7 +267,7 @@ for(const p of premadeCharacters)if(referenceOutfits[p.id]){p.changes.shirt=refe
 for(const p of premadeCharacters)if(p.category==='kids')p.changes.bodyType='child';
 const variedBodies={'adult-harpreet':'broad','adult-omar':'slim','adult-marcus':'broad','adult-aisha':'rounded','adult-carmen':'short','world-8':'tall','world-10':'rounded','world-15':'slim','world-27':'short'};
 for(const p of premadeCharacters)if(variedBodies[p.id])p.changes.bodyType=variedBodies[p.id];
-Object.assign(premadeCharacters.find(p=>p.id==='adult-harpreet').changes,{bodyType:'classic',bottom:'salwar',headSize:94,skinColour:'#c79559',headwearColour:'#58688e',shirtColour:'#b99a32',trouserColour:'#f3efe4',shoeColour:'#79552e',pose:'relaxed'});
+Object.assign(premadeCharacters.find(p=>p.id==='adult-harpreet').changes,{bodyType:'classic',bottom:'salwar',headSize:94,skinColour:'#c79559',headwearColour:'#58688e',shirtColour:'#b99a32',trouserColour:'#f3efe4',shoeColour:'#79552e',pose:'relaxed',eyeStyle:'warmAlmond'});
 premadeCharacters.push(...[
  {id:'toddler-milo',name:'Milo',category:'kids',changes:{bodyType:'toddler',hair:'crop',shirt:'hoodie',shirtColour:'#d89a47',skinColour:'#d8a07b',headSize:97,mouth:'smile'}},
  {id:'toddler-asha',name:'Asha',category:'kids',changes:{bodyType:'toddler',hair:'bobBangs',shirt:'dress',shirtColour:'#9274bd',skinColour:'#b8805c',headSize:97,mouth:'smile'}}
@@ -305,7 +305,11 @@ premadeCharacters.push(...[
  {id:'kid-tara',name:'Tara',category:'kids',changes:{hair:'indianTwinBraids',hairColour:'#26201d',shirt:'dress',shirtColour:'#6f86ba',skinColour:'#c98c61',head:'petite',eyeStyle:'round',mouth:'smile',backgroundColour:'#fff2d5'}},
  {id:'kid-felix',name:'Felix',category:'kids',changes:{hair:'windswept',hairColour:'#b17746',shirt:'stripedTee',shirtColour:'#61a5ad',skinColour:'#f0c39e',head:'bold',eyeStyle:'toon',mouth:'smile',backgroundColour:'#e7f6e9'}}
 ]);
-const libraryCategories={all:'All',sikh:'Sikh',world:'World',mine:'My Characters',kids:'Kids',adults:'Adults',elders:'Elders',custom:'Custom'};
+// Keep existing preset IDs and age categories stable for Little Panth. The
+// dedicated Sikh gallery includes the Sikh collection and earlier story presets.
+const sikhStoryPresets=new Set(['adult-harpreet','adult-arjan','kid-sidak','kid-meher','elder-baldev','elder-bibi','elder-bibi-ji','elder-kaur']);
+const isSikhGalleryPreset=p=>p.category==='sikh'||sikhStoryPresets.has(p.id);
+const libraryCategories={all:'All',world:'World',mine:'My Characters',kids:'Kids',adults:'Adults',elders:'Elders',custom:'Custom'};
 const libraryStorageKey='anitoons-library-v1';
 let libraryCategory='all',libraryMode='characters',selectedCharacterId='';
 function readCharacterLibrary(){
@@ -323,7 +327,8 @@ function applyPremade(preset){
 }
 function switchStudioMode(mode){
  stopDemo();
- libraryMode=['customize','animations'].includes(mode)?mode:'characters';
+ libraryMode=['customize','animations','sikh'].includes(mode)?mode:'characters';
+ const galleryMode=libraryMode==='characters'||libraryMode==='sikh';
  const animationPanel=document.getElementById('animationPanel');
  if(animationPanel)animationPanel.hidden=libraryMode!=='animations';
  const nextButton=document.getElementById('nextAnimations');if(nextButton)nextButton.hidden=libraryMode==='animations';
@@ -331,14 +336,16 @@ function switchStudioMode(mode){
  document.querySelector('.app').classList.toggle('animating-screen',libraryMode==='animations');if(libraryMode!=='animations')delete svg.dataset.animationFrame;
  if(libraryMode==='animations')document.getElementById('saveStatus').textContent='Your character · choose an animation to preview';
  if(libraryMode==='animations'){applyAnimationFraming();render();drawAnimationPosters();}else if(typeof animationPosterRevision!=='undefined'){++animationPosterRevision;}
- document.getElementById('characterLibrary').hidden=libraryMode!=='characters';
+ document.getElementById('characterLibrary').hidden=!galleryMode;
  document.getElementById('editorPanel').hidden=libraryMode!=='customize';
  if(typeof featureControls!=='undefined')featureControls.hidden=libraryMode!=='customize'||!adjustableFeatures.includes(feature);
  document.getElementById('charactersMode').setAttribute('aria-selected',String(libraryMode==='characters'));
  document.getElementById('customizeMode').setAttribute('aria-selected',String(libraryMode==='customize'));
- if(libraryMode==='characters'){try{drawLibrary()}catch(error){console.error('Anitoons character library failed to render:',error);document.getElementById('presetGrid').textContent='Character previews could not load. Choose Customize to continue editing.';}}
+ document.getElementById('sikhCharactersMode').setAttribute('aria-selected',String(libraryMode==='sikh'));
+ if(galleryMode){try{drawLibrary()}catch(error){console.error('Anitoons character library failed to render:',error);document.getElementById('presetGrid').textContent='Character previews could not load. Choose Customize to continue editing.';}}
 }
 document.getElementById('charactersMode').onclick=()=>switchStudioMode('characters');
+document.getElementById('sikhCharactersMode').onclick=()=>switchStudioMode('sikh');
 document.getElementById('customizeMode').onclick=()=>switchStudioMode('customize');
 function chooseLibraryCharacter(preset){
  checkpoint();stopDemo();applyPremade(preset);selectedCharacterId=preset.id;
@@ -380,9 +387,14 @@ function drawLibrary(){
  tabs.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-selected',String(btn.dataset.category===libraryCategory)));
  const mine=readCharacterLibrary();
  const current={id:'current',name:'Current character',category:'custom',saved:true,changes:JSON.parse(JSON.stringify(state))};
- const items=libraryCategory==='all'?[...premadeCharacters,...mine]:
-  libraryCategory==='world'?premadeCharacters.filter(p=>p.country):libraryCategory==='mine'?mine:libraryCategory==='custom'?[current]:
-  premadeCharacters.filter(p=>p.category===libraryCategory);
+ const sikh=libraryMode==='sikh',general=premadeCharacters.filter(p=>!isSikhGalleryPreset(p));
+ tabs.hidden=sikh;
+ document.getElementById('characterGalleryTitle').textContent=sikh?'Sikh Characters':'Characters';
+ document.getElementById('characterGalleryDescription').textContent=sikh?'Explore the dedicated Sikh character collection, including Little Panth favourites. Choose a character to customize and animate.':'Choose a starting character, then customize every detail.';
+ const items=sikh?premadeCharacters.filter(isSikhGalleryPreset):
+  libraryCategory==='all'?[...general,...mine]:
+  libraryCategory==='world'?general.filter(p=>p.country):libraryCategory==='mine'?mine:libraryCategory==='custom'?[current]:
+  general.filter(p=>p.category===libraryCategory);
  const fragment=document.createDocumentFragment();
  const queuedThumbnails=[];
  for(const [i,preset] of items.entries()){
@@ -442,7 +454,7 @@ function saveCurrentCharacter(){
  document.getElementById('saveStatus').textContent=saved?'Saved to My Characters on this device':'Unable to save locally · use Save rig JSON';
  return saved;
 }
-document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';drawLibrary();}};
+document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';switchStudioMode('characters');}};
 
 document.getElementById('saveCharacter').onclick=()=>{try{localStorage.setItem('anitoons-character-v21',JSON.stringify(state));saveCurrentCharacter()}catch{document.getElementById('saveStatus').textContent='Device storage unavailable — use Save rig JSON below'}};
 try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(k==='talkGestures'){state[k]=saved[k]}else if(['gazeX','gazeY','headSize'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','beardColour','moustacheColour','facialHairColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}

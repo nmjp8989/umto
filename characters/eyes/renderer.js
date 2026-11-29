@@ -47,7 +47,7 @@ function eyeGaze(key){
  return {x:key==='left'?-1:key==='right'?1:Math.max(-1,Math.min(1,turn*.8+offset)),y:Math.max(-1,Math.min(1,(state.gazeY||0)/100))};
 }
 
-const eyeStyles={halfCircle:'Flat-top half circle',lowAlmond:'Low almond',slit:'Narrow crescent',heavyLid:'Heavy-lid cartoon',round:'Round lashes',almond:'Almond lashes',compact:'Compact lashes',toon:'Classic cartoon',oval:'Tall oval',wideOval:'Soft oval',button:'Button eyes',dot:'Dot eyes',bold:'Bold pupils',hooded:'Hooded',tapered:'Tapered',droop:'Gentle droop',ring:'Ring iris'};
+const eyeStyles={halfCircle:'Flat-top half circle',lowAlmond:'Low almond',slit:'Narrow crescent',heavyLid:'Heavy-lid cartoon',round:'Round lashes',almond:'Almond lashes',compact:'Compact lashes',toon:'Classic cartoon',oval:'Tall oval',wideOval:'Soft oval',button:'Button eyes',dot:'Dot eyes',bold:'Bold pupils',hooded:'Hooded',tapered:'Tapered',droop:'Gentle droop',ring:'Ring iris',warmAlmond:'Warm natural almond'};
 const eyeProfiles={
  toon:{w:70,h:64,pupil:14},oval:{w:51,h:70,pupil:15,vertical:true},wideOval:{w:70,h:44,pupil:14},
  button:{w:43,h:44,pupil:12,iris:true},dot:{w:43,h:40,pupil:13,dot:true},
@@ -90,6 +90,7 @@ function styledEyesSvg(key,p){
 }
 
 function eyesSvg(key,style=state.eyeStyle){
+ if(style==='warmAlmond')return warmAlmondEyesSvg(key);
  if(['halfCircle','lowAlmond','slit','heavyLid'].includes(style))return referenceEyesSvg(key,style);
  if(eyeProfiles[style])return styledEyesSvg(key,eyeProfiles[style]);
  const scale=style==='almond'?'1.16 .78':style==='compact'?'.92 .95':'1.12 1.12';
@@ -115,3 +116,27 @@ function referenceEyesSvg(key,style){
  }).join('');
 }
 
+
+// A softer adult eye, with a curved upper lid, clean corners and warm brown
+// irises. Designed for Harpreet without changing other presets or eye styles.
+// Register both eyes on the same shared centres as the original rig.
+function warmAlmondEyesSvg(key){
+ const gaze=eyeGaze(key),closed=key==='closed'||key==='blink',happy=key==='happy';
+ const wide=key==='surprised'||key==='wide',sleepy=key==='sleepy'||key==='half';
+ return [[546,-1],[711,1]].map(([cx,side])=>{
+  const w=57,upper=wide?48:sleepy?17:33,lower=wide?35:sleepy?15:23;
+  const tilt=side*-0.035;
+  const wrap=art=>`<g transform="translate(${cx} 607) matrix(1 ${tilt} 0 1 0 0)">${art}</g>`;
+  if(closed||happy){
+   const arch=happy?-32:12;
+   return wrap(line(`M-${w} 1 Q-4 ${arch} ${w} 1`,6.5)+(happy?`<path d="M-35 -5 Q0 -24 35 -5" fill="none" stroke="#9c6446" stroke-width="2.5" opacity=".45"/>`:''));
+  }
+  const top=`M-${w} 2 C-42 ${-upper*.78} -19 ${-upper} 1 ${-upper} C23 ${-upper} 43 ${-upper*.72} ${w} 2`;
+  const contour=`${top} C40 ${lower*.86} 19 ${lower} 0 ${lower} C-24 ${lower} -42 ${lower*.73} -${w} 2Z`;
+  const id=`warm-eye-${cx}-${key}`,dx=gaze.x*21,dy=gaze.y*13-2,r=wide?24:sleepy?23:26;
+  const iris=`<circle cx="${dx}" cy="${dy}" r="${r}" fill="#3e2b22" stroke="#241813" stroke-width="2.4"/><circle cx="${dx}" cy="${dy+3}" r="${r*.73}" fill="#67452e"/><circle cx="${dx}" cy="${dy+1}" r="${r*.49}" fill="#1d1512"/><circle cx="${dx-r*.33}" cy="${dy-r*.36}" r="${r*.20}" fill="#fffdf6"/><circle cx="${dx+r*.30}" cy="${dy+r*.30}" r="${r*.085}" fill="#fffdf6" opacity=".78"/>`;
+  // Fine lower outline; the upper lid provides the visual weight. No
+  // exaggerated outer eyelashes, and no disconnected details.
+  return wrap(`<defs><clipPath id="${id}"><path d="${contour}"/></clipPath></defs><path d="${contour}" fill="#fffaf3" stroke="#372821" stroke-width="4.1" stroke-linejoin="round"/><g clip-path="url(#${id})">${iris}</g><path d="${top}" stroke="#241914" stroke-width="6.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M-32 ${lower+8} Q0 ${lower+15} 32 ${lower+8}" stroke="#a7684b" stroke-width="2.4" fill="none" opacity=".40" stroke-linecap="round"/>`);
+ }).join('');
+}
