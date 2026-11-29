@@ -13,7 +13,7 @@ concurrency:
 jobs:
   voices:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,21 +25,30 @@ jobs:
           base=https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main
           curl -fL --retry 3 "$base/pa/model.int8.onnx" -o /tmp/lp-pa.onnx
           curl -fL --retry 3 "$base/tokens.txt" -o /tmp/lp-tokens.txt
-      - name: Generate narration sequentially and align
+      - name: Retry missing Mission 040 recordings and align
         env:
           GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
           GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for id in 036 037 038 039 040; do
-            python tools/build_little_panth_audio.py --mission "mission-$id" --model gemini-3.8-flash-lite-tts || python tools/build_little_panth_audio.py --mission "mission-$id"
-            python tools/little-panth-004-align.py /tmp/lp-pa.onnx /tmp/lp-tokens.txt --mission "mission-$id"
-            git add "little panth/mission-$id/audio/"
-            if ! git diff --cached --quiet; then
-              git commit -m "Record and align Little Panth mission $id"
-              git pull --rebase origin main
-              git push origin HEAD:main
+          for attempt in 1 2 3 4 5; do
+            if python tools/build_little_panth_audio.py --mission mission-040 --model gemini-3.8-flash-lite-tts || python tools/build_little_panth_audio.py --mission mission-040; then
+              python tools/little-panth-004-align.py /tmp/lp-pa.onnx /tmp/lp-tokens.txt --mission mission-040
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then
+              sleep "$((60 * attempt))"
             fi
           done
+          exit 1
+      - name: Preserve completed clips and alignment, even on a partial failure
+        if: always()
+        run: |
+          test -d 'little panth/mission-040/audio' || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'little panth/mission-040/audio/'
+          git diff --cached --quiet && exit 0
+          git commit -m 'Cache Gemini narration and alignment for mission 040'
+          git pull --rebase origin main
+          git push origin HEAD:main
