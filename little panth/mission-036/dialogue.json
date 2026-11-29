@@ -1,0 +1,282 @@
+{
+  "mission": 36,
+  "title": "ਕੁੱਤਾ ਤੇ ਬਘਿਆੜ",
+  "englishTitle": "The Dog and the Wolf",
+  "score": "orchard",
+  "source": {
+    "title": "The Dog and the Wolf",
+    "author": "Aesop",
+    "collection": "Aesop's Fables",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi adaptation for Little Panth.",
+    "url": "https://www.read.gov/aesop/"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "dog": "Dog",
+    "wolf": "Wolf"
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "A hungry wolf meets a well-fed dog",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 410
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ],
+      "review": "A hungry wolf meets a well-fed dog. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
+      "art": {
+        "theme": "forest",
+        "actors": [
+          [
+            "wolf",
+            280,
+            1,
+            125
+          ],
+          [
+            "dog",
+            850,
+            -1,
+            -55
+          ]
+        ],
+        "props": [],
+        "width": 1280
+      }
+    },
+    {
+      "id": "scene-2",
+      "title": "The dog offers a comfortable life",
+      "framing": "two-shot",
+      "focus": {
+        "x": 640,
+        "y": 410
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ],
+      "review": "The dog offers a comfortable life. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
+      "art": {
+        "theme": "forest",
+        "actors": [
+          [
+            "wolf",
+            390,
+            1,
+            0
+          ],
+          [
+            "dog",
+            780,
+            -1,
+            0
+          ]
+        ],
+        "props": [],
+        "width": 1100
+      }
+    },
+    {
+      "id": "scene-3",
+      "title": "On the way to the house",
+      "framing": "follow",
+      "focus": {
+        "x": 640,
+        "y": 410
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ],
+      "review": "On the way to the house. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
+      "layout": "cinema",
+      "caption": "top",
+      "art": {
+        "theme": "farm",
+        "actors": [
+          [
+            "wolf",
+            290,
+            1,
+            180
+          ],
+          [
+            "dog",
+            570,
+            1,
+            180
+          ]
+        ],
+        "props": [],
+        "width": 1200
+      }
+    },
+    {
+      "id": "scene-4",
+      "title": "The collar mark",
+      "framing": "two-shot",
+      "focus": {
+        "x": 640,
+        "y": 410
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ],
+      "review": "The collar mark. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
+      "art": {
+        "theme": "farm",
+        "actors": [
+          [
+            "wolf",
+            370,
+            1,
+            0
+          ],
+          [
+            "dog",
+            780,
+            -1,
+            0
+          ]
+        ],
+        "props": [
+          [
+            "collar",
+            795,
+            436,
+            0.7
+          ]
+        ],
+        "width": 1100
+      }
+    },
+    {
+      "id": "scene-5",
+      "title": "The wolf decides",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 410
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ],
+      "review": "The wolf decides. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
+      "art": {
+        "theme": "farm",
+        "actors": [
+          [
+            "wolf",
+            400,
+            -1,
+            -200
+          ],
+          [
+            "dog",
+            820,
+            -1,
+            0
+          ]
+        ],
+        "props": [
+          [
+            "bowl",
+            1000,
+            575,
+            0.8
+          ]
+        ],
+        "width": 1280
+      }
+    },
+    {
+      "id": "scene-6",
+      "title": "Freedom under the open sky",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 410
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "review": "Freedom under the open sky. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
+      "layout": "cinema",
+      "caption": "top",
+      "art": {
+        "theme": "dusk",
+        "actors": [
+          [
+            "wolf",
+            920,
+            -1,
+            -270
+          ]
+        ],
+        "props": [],
+        "width": 1280
+      }
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਸਰਦੀਲੀ ਸ਼ਾਮ ਜੰਗਲ ਦੇ ਕੰਢੇ ਇੱਕ ਭੁੱਖਾ ਬਘਿਆੜ ਭੋਜਨ ਲੱਭ ਰਿਹਾ ਸੀ। ਸਾਰਾ ਦਿਨ ਤੁਰਨ ਮਗਰੋਂ ਵੀ ਉਸ ਨੂੰ ਕੁਝ ਨਾ ਮਿਲਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਨੂੰ ਇੱਕ ਤੰਦਰੁਸਤ ਕੁੱਤਾ ਮਿਲਿਆ। ਉਸ ਦੇ ਚਮਕਦੇ ਵਾਲ ਅਤੇ ਭਰਿਆ ਹੋਇਆ ਪੇਟ ਵੇਖ ਕੇ ਬਘਿਆੜ ਬਹੁਤ ਹੈਰਾਨ ਹੋਇਆ।"
+    },
+    "s2-1": {
+      "speaker": "dog",
+      "pa": "ਮੇਰੇ ਮਾਲਕ ਦੇ ਘਰ ਰੋਜ਼ ਖਾਣਾ ਮਿਲਦਾ ਹੈ। ਮੈਨੂੰ ਸਿਰਫ਼ ਘਰ ਦੀ ਰਾਖੀ ਕਰਨੀ ਪੈਂਦੀ ਹੈ। ਤੂੰ ਵੀ ਮੇਰੇ ਨਾਲ ਚੱਲ ਸਕਦਾ ਹੈਂ।"
+    },
+    "s2-2": {
+      "speaker": "wolf",
+      "pa": "ਫਿਰ ਤਾਂ ਮੇਰੀ ਭੁੱਖ ਦੀ ਚਿੰਤਾ ਦੂਰ ਹੋ ਜਾਵੇਗੀ! ਮੈਂ ਵੀ ਤੇਰੇ ਨਾਲ ਚੱਲਦਾ ਹਾਂ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਦੋਵੇਂ ਖੇਤਾਂ ਵੱਲ ਤੁਰ ਪਏ। ਬਘਿਆੜ ਨੇ ਸੋਚਿਆ ਕਿ ਹੁਣ ਉਸ ਨੂੰ ਠੰਢੀਆਂ ਰਾਤਾਂ ਵਿੱਚ ਭੋਜਨ ਲਈ ਭਟਕਣਾ ਨਹੀਂ ਪਵੇਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਪਰ ਤੁਰਦਿਆਂ ਉਸ ਦੀ ਨਜ਼ਰ ਕੁੱਤੇ ਦੀ ਧੌਣ ਉੱਤੇ ਪਈ। ਉੱਥੇ ਵਾਲ ਘਸੇ ਹੋਏ ਸਨ।"
+    },
+    "s4-1": {
+      "speaker": "wolf",
+      "pa": "ਦੋਸਤ, ਤੇਰੀ ਧੌਣ ਉੱਤੇ ਇਹ ਨਿਸ਼ਾਨ ਕਿਸ ਚੀਜ਼ ਦਾ ਹੈ? ਕੀ ਤੈਨੂੰ ਕੋਈ ਸੱਟ ਲੱਗੀ ਸੀ?"
+    },
+    "s4-2": {
+      "speaker": "dog",
+      "pa": "ਨਹੀਂ, ਇਹ ਪਟੇ ਦਾ ਨਿਸ਼ਾਨ ਹੈ। ਦਿਨ ਵੇਲੇ ਮੈਨੂੰ ਕਈ ਵਾਰ ਬੰਨ੍ਹ ਕੇ ਰੱਖਿਆ ਜਾਂਦਾ ਹੈ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਬਘਿਆੜ ਥੋੜ੍ਹਾ ਚਿਰ ਚੁੱਪ ਰਿਹਾ। ਉਸ ਨੇ ਘਰ ਵੱਲ ਅਤੇ ਫਿਰ ਖੁੱਲ੍ਹੇ ਜੰਗਲ ਵੱਲ ਵੇਖਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "wolf",
+      "pa": "ਮੈਂ ਘੱਟ ਖਾ ਕੇ ਗੁਜ਼ਾਰਾ ਕਰ ਲਵਾਂਗਾ, ਪਰ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਤੁਰਨ ਦੀ ਆਜ਼ਾਦੀ ਨਹੀਂ ਛੱਡਾਂਗਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਮੁੜ ਜੰਗਲ ਵੱਲ ਚਲਾ ਗਿਆ। ਕੁੱਤਾ ਉਸ ਦੀ ਗੱਲ ਬਾਰੇ ਸੋਚਦਾ ਰਿਹਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਹਰ ਸੁੱਖ ਦੀ ਕੀਮਤ ਸਮਝਣੀ ਚਾਹੀਦੀ ਹੈ। ਆਜ਼ਾਦੀ ਬਹੁਤ ਕੀਮਤੀ ਹੁੰਦੀ ਹੈ।"
+    }
+  },
+  "moral": "Freedom matters more than comfort bought at the cost of freedom."
+}
