@@ -23,32 +23,13 @@
       "framing": "wide",
       "focus": {
         "x": 640,
-        "y": 410
+        "y": 430
       },
       "lines": [
         "s1-1",
         "s1-2"
       ],
-      "review": "A hungry wolf meets a well-fed dog. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
-      "art": {
-        "theme": "forest",
-        "actors": [
-          [
-            "wolf",
-            280,
-            1,
-            125
-          ],
-          [
-            "dog",
-            850,
-            -1,
-            -55
-          ]
-        ],
-        "props": [],
-        "width": 1280
-      }
+      "review": "Cold woodland opening; wolf searches slowly, nose down. On the second narration line a healthy dog enters from the right. Both stop on the same path."
     },
     {
       "id": "scene-2",
@@ -56,32 +37,13 @@
       "framing": "two-shot",
       "focus": {
         "x": 640,
-        "y": 410
+        "y": 430
       },
       "lines": [
         "s2-1",
         "s2-2"
       ],
-      "review": "The dog offers a comfortable life. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
-      "art": {
-        "theme": "forest",
-        "actors": [
-          [
-            "wolf",
-            390,
-            1,
-            0
-          ],
-          [
-            "dog",
-            780,
-            -1,
-            0
-          ]
-        ],
-        "props": [],
-        "width": 1100
-      }
+      "review": "Medium two-shot: friendly dog speaks with a relaxed tail; the wolf listens, raises his ears and answers hopefully."
     },
     {
       "id": "scene-3",
@@ -89,114 +51,43 @@
       "framing": "follow",
       "focus": {
         "x": 640,
-        "y": 410
+        "y": 430
       },
       "lines": [
         "s3-1",
         "s3-2"
       ],
-      "review": "On the way to the house. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
+      "review": "Track both animals to the farmhouse. The wolf follows behind, then slows as he notices the worn fur band on the dog's neck; cut to a neck insert.",
       "layout": "cinema",
-      "caption": "top",
-      "art": {
-        "theme": "farm",
-        "actors": [
-          [
-            "wolf",
-            290,
-            1,
-            180
-          ],
-          [
-            "dog",
-            570,
-            1,
-            180
-          ]
-        ],
-        "props": [],
-        "width": 1200
-      }
+      "caption": "top"
     },
     {
       "id": "scene-4",
       "title": "The collar mark",
-      "framing": "two-shot",
+      "framing": "medium-close",
       "focus": {
         "x": 640,
-        "y": 410
+        "y": 430
       },
       "lines": [
         "s4-1",
         "s4-2"
       ],
-      "review": "The collar mark. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
-      "art": {
-        "theme": "farm",
-        "actors": [
-          [
-            "wolf",
-            370,
-            1,
-            0
-          ],
-          [
-            "dog",
-            780,
-            -1,
-            0
-          ]
-        ],
-        "props": [
-          [
-            "collar",
-            795,
-            436,
-            0.7
-          ]
-        ],
-        "width": 1100
-      }
+      "review": "Wolf asks the question in a two-shot, then a close-up on the dog's neck and face during the explanation. Show a real worn band on his neck, not a floating collar."
     },
     {
       "id": "scene-5",
       "title": "The wolf decides",
-      "framing": "wide",
+      "framing": "two-shot",
       "focus": {
         "x": 640,
-        "y": 410
+        "y": 430
       },
       "lines": [
         "s5-1",
         "s5-2"
       ],
-      "review": "The wolf decides. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
-      "art": {
-        "theme": "farm",
-        "actors": [
-          [
-            "wolf",
-            400,
-            -1,
-            -200
-          ],
-          [
-            "dog",
-            820,
-            -1,
-            0
-          ]
-        ],
-        "props": [
-          [
-            "bowl",
-            1000,
-            575,
-            0.8
-          ]
-        ],
-        "width": 1280
-      }
+      "review": "At the fork in the path the wolf considers the house, looks back toward the forest, then speaks firmly. The dog quietly listens."
     },
     {
       "id": "scene-6",
@@ -204,28 +95,15 @@
       "framing": "wide",
       "focus": {
         "x": 640,
-        "y": 410
+        "y": 430
       },
       "lines": [
         "s6-1",
         "s6-2"
       ],
-      "review": "Freedom under the open sky. Check grounded actor positions, speaker focus, prop continuity and clear Gurmukhi.",
+      "review": "Wolf turns away and walks toward the forest. Dog stays near the farmhouse, watching. End with a still wide composition and open sky.",
       "layout": "cinema",
-      "caption": "top",
-      "art": {
-        "theme": "dusk",
-        "actors": [
-          [
-            "wolf",
-            920,
-            -1,
-            -270
-          ]
-        ],
-        "props": [],
-        "width": 1280
-      }
+      "caption": "top"
     }
   ],
   "lines": {

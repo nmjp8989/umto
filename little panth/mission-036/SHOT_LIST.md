@@ -1,10 +1,12 @@
-# The Dog and the Wolf
+# Mission 036 — The Dog and the Wolf
 
-1. **A hungry wolf meets a well-fed dog** — wide, forest. wolf travels 125 px; dog travels -55 px. Props: none.
-2. **The dog offers a comfortable life** — two-shot, forest. wolf holds position; dog holds position. Props: none.
-3. **On the way to the house** — follow, farm. wolf travels 180 px; dog travels 180 px. Props: none.
-4. **The collar mark** — two-shot, farm. wolf holds position; dog holds position. Props: collar.
-5. **The wolf decides** — wide, farm. wolf travels -200 px; dog holds position. Props: bowl.
-6. **Freedom under the open sky** — wide, dusk. wolf travels -270 px. Props: none.
+Dedicated 1280×720 SVG scenery and independently rigged canine actors. Preserve all twelve existing Gemini Punjabi recordings and word timings.
 
-205 Punjabi spoken words; estimated 102 seconds. Recorded narration and alignment pending.
+1. Cold woodland opening; wolf searches slowly, nose down. On the second narration line a healthy dog enters from the right. Both stop on the same path.
+2. Medium two-shot: friendly dog speaks with a relaxed tail; the wolf listens, raises his ears and answers hopefully.
+3. Track both animals to the farmhouse. The wolf follows behind, then slows as he notices the worn fur band on the dog's neck; cut to a neck insert.
+4. Wolf asks the question in a two-shot, then a close-up on the dog's neck and face during the explanation. Show a real worn band on his neck, not a floating collar.
+5. At the fork in the path the wolf considers the house, looks back toward the forest, then speaks firmly. The dog quietly listens.
+6. Wolf turns away and walks toward the forest. Dog stays near the farmhouse, watching. End with a still wide composition and open sky.
+
+205 Punjabi words. Approximate duration 1:37. Owner review required; no test render triggered.
