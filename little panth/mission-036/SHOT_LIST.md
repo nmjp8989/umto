@@ -10,3 +10,6 @@ Dedicated 1280×720 SVG scenery and independently rigged canine actors. Preserve
 6. Wolf turns away and walks toward the forest. Dog stays near the farmhouse, watching. End with a still wide composition and open sky.
 
 205 Punjabi words. Approximate duration 1:37. Owner review required; no test render triggered.
+
+
+Revision 3: near legs and torso use one continuously deformed outline; no separate hip/shoulder seams. Smaller character scale, conservative scene separation, and reframed dialogue/neck inserts. Existing recordings unchanged.

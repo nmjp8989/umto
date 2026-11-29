@@ -25,21 +25,57 @@ function landscape(theme){
  return h;
 }
 const rigs={
- wolf:{scale:1.28,head:[57,-133],rear:-66,front:64,hipY:-103,thick:15,far:11,step:108,lift:19},
- dog:{scale:1.17,head:[76,-150],rear:-72,front:72,hipY:-107,thick:19,far:13,step:104,lift:17}
+ wolf:{scale:0.98,head:[52,-137],rear:-67,front:67,hipY:-103,thick:15,far:11,step:105,lift:15},
+ dog:{scale:0.94,head:[66,-144],rear:-73,front:67,hipY:-107,thick:19,far:13,step:100,lift:14}
 };
 function walk(x,dir,time,start,end,distance){const progress=between(time,start,end);return {x:x+dir*distance*progress,dir,travel:distance*progress,moving:progress>0&&progress<1};}
-function stance(a,rig,offset,phase,rear,far){
- // World-space planted contact: during stance the local foot moves backward exactly
- // as the body advances; swing alone lifts and returns the paw.
- const stride=rig.step, local=a.travel/rig.scale, cycle=local/stride+phase;
- const u=cycle-Math.floor(cycle),stancePart=.64;
- let dx=0,dy=0;
- if(a.moving){if(u<stancePart)dx=stride*(stancePart/2-u);else{const s=(u-stancePart)/(1-stancePart);dx=mix(-stride*stancePart/2,stride*stancePart/2,smooth(s));dy=-rig.lift*Math.sin(Math.PI*s);}}
- else if(a.travel>0){const q=clamp(a.settle??1);const endDx=u<stancePart?stride*(stancePart/2-u):mix(-stride*stancePart/2,stride*stancePart/2,smooth((u-stancePart)/(1-stancePart)));const endDy=u<stancePart?0:-rig.lift*Math.sin(Math.PI*(u-stancePart)/(1-stancePart));dx=endDx*(1-q);dy=endDy*(1-q);}
- const hx=offset,hy=rig.hipY+(far?6:0),fx=offset+dx,fy=(far?-4:0)+dy;
- const kneeX=mix(hx,fx,.49)+(rear?-14:8),kneeY=mix(hy,fy,.52),w=far?rig.far:rig.thick,ankle=fx-4;
- return 'M'+p(hx-w,hy)+' Q'+p(hx-w*1.4,kneeY-17)+' '+p(kneeX-w*.6,kneeY)+' Q'+p(ankle-w*.42,fy-18)+' '+p(fx-w*.62,fy-6)+' Q'+p(fx-w*.5,fy+1)+' '+p(fx+8,fy)+' L'+p(fx+18,fy)+' Q'+p(fx+22,fy-5)+' '+p(fx+10,fy-10)+' Q'+p(ankle+7,fy-23)+' '+p(kneeX+w*.58,kneeY)+' Q'+p(hx+w*1.2,kneeY-18)+' '+p(hx+w,hy)+' Q'+p(hx,hy-15)+' '+p(hx-w,hy)+'Z';
+function foot(a,r,offset,phase,far){
+ const local=a.travel/r.scale,cycle=local/r.step+phase,u=cycle-Math.floor(cycle),stance=.66;
+ const swing=clamp((u-stance)/(1-stance));
+ let dx=u<stance?r.step*(stance/2-u):mix(-r.step*stance/2,r.step*stance/2,smooth(swing));
+ let dy=u<stance?0:-r.lift*Math.sin(Math.PI*swing);
+ const gain=a.moving?1: a.travel>0?1-clamp(a.settle??1):0;
+ return {x:offset+dx*gain,y:(far?-4:0)+dy*gain};
+}
+// Trace a leg from its outer shoulder to rounded paw and inner shoulder.
+// This segment is part of the body perimeter, not a separate outlined piece.
+function legContour(f,hx,hy,ex,ey,rear,wide){
+ const x=f.x,y=f.y,k=mix(hx,x,.47)+(rear?-12:5),ky=mix(hy,y,.49),w=wide;
+ return ' C'+p(hx-5,hy+18)+' '+p(k-w,ky-10)+' '+p(k-w*.62,ky)
+ +' C'+p(k-w*.4,ky+15)+' '+p(x-w*.58,y-20)+' '+p(x-w*.56,y-8)
+ +' Q'+p(x-w*.56,y)+' '+p(x+2,y)
+ +' L'+p(x+15,y)+' Q'+p(x+23,y-2)+' '+p(x+18,y-7)
+ +' Q'+p(x+13,y-12)+' '+p(x+7,y-12)
+ +' C'+p(x+3,y-27)+' '+p(k+w*.6,ky+10)+' '+p(k+w*.68,ky)
+ +' Q'+p(ex+7,ey+18)+' '+p(ex,ey);
+}
+function farLeg(a,r,offset,phase,rear){
+ const f=foot(a,r,offset,phase,true),hy=-105,w=r.far;
+ return 'M'+p(offset-w,hy)+legContour(f,offset-w,hy,offset+w,hy,rear,w)+'Z';
+}
+function silhouette(kind,a,r,tilt){
+ const rear=foot(a,r,r.rear,0,false),front=foot(a,r,r.front,.5,false);
+ // Clockwise from the back, along the rump, hind paw, belly, front paw,
+ // chest and neck. No closed hip/shoulder seams can be produced.
+ const dog=kind==='dog', belly=dog?-58:-83, chest=dog?-72:-78;
+ const rearStart=dog?-101:-95, rearEnd=dog?-43:-45;
+ const foreStart=dog?37:39,foreEnd=dog?91:88;
+ return (dog?'M-109-91 C-120-125 -91-151 -49-151 C-7-151 10-142 41-151 C70-159 91-166 110-150 C124-139 124-110 111-91':
+ 'M-103-104 C-110-132 -86-151 -48-148 C-12-140 16-134 42-148 C70-161 94-158 109-138 C120-121 117-96 103-81')
+ + ' Q'+p(106,chest-8)+' '+p(foreEnd,chest)
+ // front leg traced in reverse by explicitly traversing outer front side
+ +' C'+p(foreEnd+4,-46)+' '+p(front.x+10,-28)+' '+p(front.x+8,front.y-12)
+ +' Q'+p(front.x+26,front.y-11)+' '+p(front.x+21,front.y-3)
+ +' Q'+p(front.x+18,front.y)+' '+p(front.x+8,front.y)
+ +' L'+p(front.x-5,front.y)+' Q'+p(front.x-13,front.y)+' '+p(front.x-13,front.y-8)
+ +' C'+p(front.x-14,-25)+' '+p(foreStart+4,-40)+' '+p(foreStart,belly)
+ +' C'+p(7,belly-5)+' '+p(-17,belly+3)+' '+p(rearEnd,belly)
+ +' C'+p(rearEnd+4,-44)+' '+p(rear.x+6,-31)+' '+p(rear.x+6,rear.y-12)
+ +' Q'+p(rear.x+24,rear.y-10)+' '+p(rear.x+20,rear.y-3)
+ +' Q'+p(rear.x+17,rear.y)+' '+p(rear.x+5,rear.y)
+ +' L'+p(rear.x-8,rear.y)+' Q'+p(rear.x-15,rear.y)+' '+p(rear.x-15,rear.y-9)
+ +' C'+p(rear.x-19,-27)+' '+p(rearStart-9,-39)+' '+p(rearStart,-72)
+ +' Q-111-83 '+(dog?'-109-91':'-103-104')+'Z';
 }
 function wordTime(line,word,fallback){const idx=line.reading.words.findIndex(w=>w.replace(/\p{P}/gu,'')===word);return idx<0?line.start+line.duration*fallback:line.start+(line.reading.timings[idx]?.[0]??line.duration*fallback);}
 class Stage{
@@ -51,29 +87,31 @@ class Stage{
  const travel=(x,dir,start,end,dist)=>{const s=walk(x,dir,at,start,end,dist);if(reduced){s.x=x+dir*dist*(at>=end?1:0);s.moving=false;s.travel=0;}else s.settle=ease(at,end,end+420);return s;};
  if(i===1){
    const entry=b.start+250;
-   w=travel(135,1,a.start+400,a.end-600,340); wh=9-8*ease(at,b.start,b.start+900);
-   d=travel(1180,-1,entry,b.end-1100,300);showDog=at>=entry;dh=-3;
+   w=travel(220,1,a.start+400,a.end-600,190); wh=9-8*ease(at,b.start,b.start+900);
+   d=travel(1080,-1,entry,b.end-1100,160);showDog=at>=entry;dh=-3;
    shot=at<b.start?['follow',mix(460,555,ease(at,a.start,a.end)),430,1080]:['wide',640,360,1280];mood='tired';
  }else if(i===2){
-   w.x=475;d.x=880;wh=3-7*ease(at,b.start,b.start+800);dh=-3;shot=['two-shot',680,460,1000];mood='hope';
+   w.x=410;d.x=920;wh=3-7*ease(at,b.start,b.start+800);dh=-3;shot=['two-shot',665,470,1180];mood='hope';
  }else if(i===3){
    const notice=wordTime(b,'ਧੌਣ',.44);
-   w=travel(225,1,a.start+150,notice-600,325);d=travel(620,1,a.start+150,notice-600,325);
-   wh=3-7*ease(at,notice-800,notice+200);dh=0;shot=at<notice?['follow',mix(615,780,ease(at,a.start,notice)),435,1160]:['medium-close',d.x+52,440,625];mood='curious';
+   w=travel(225,1,a.start+150,notice-600,230);d=travel(710,1,a.start+150,notice-600,230);
+   wh=3-7*ease(at,notice-800,notice+200);dh=0;shot=at<notice?['follow',mix(640,720,ease(at,a.start,notice)),440,1280]:['medium-close',d.x+40,462,530];mood='curious';
  }else if(i===4){
-   w.x=460;d.x=870;wh=-4;dh=5*ease(at,b.start,b.start+800);shot=at<b.start?['two-shot',665,452,1000]:['close-up',d.x-58,435,490];mood='concern';
+   w.x=410;d.x=920;wh=-4;dh=5*ease(at,b.start,b.start+800);shot=at<b.start?['two-shot',665,470,1180]:['close-up',d.x-55,458,450];mood='concern';
  }else if(i===5){
-   w.x=455;d.x=870;wh=4+5*Math.sin(Math.PI*ease(at,a.start,a.end))-9*ease(at,b.start,b.start+700);
-   dh=2+6*ease(at,b.end-700,b.end+350);shot=at<b.start?['wide',640,360,1280]:['medium',455,458,800];mood='resolve';
+   w.x=410;d.x=920;wh=4+5*Math.sin(Math.PI*ease(at,a.start,a.end))-9*ease(at,b.start,b.start+700);
+   dh=2+6*ease(at,b.end-700,b.end+350);shot=at<b.start?['wide',640,360,1280]:['medium',410,480,670];mood='resolve';
  }else{
-   w=travel(455,-1,a.start+150,a.end-250,325);d.x=870;dh=9;wh=-5;shot=['wide',640,360,1280];mood='free';
+   w=travel(410,-1,a.start+150,a.end-250,200);d.x=920;dh=9;wh=-5;shot=['wide',640,360,1280];mood='free';
  }
+ // Conservative separation for all frames, not only scene endpoints.
+ if(showDog&&d.x-w.x<450)w.x=d.x-450;
  this.drawAnimal('wolf',w,wh,speech,word,at,mood,false);
  this.drawAnimal('dog',d,dh,speech,word,at,mood,mark);
  this.n.dog.setAttribute('visibility',showDog?'visible':'hidden');this.n['dog-shadow'].setAttribute('visibility',showDog?'visible':'hidden');
  if(reduced)shot=['wide',640,360,1280];
  const key=shot.join(':');if(key!==this.key){this.camera.cue({preset:shot[0],focus:{x:shot[1],y:shot[2]},width:shot[3],cut:true});this.key=key;}
- this.svg.dataset.scene=this.scene.id;this.svg.dataset.animation='mission-036-grounded-quadrupeds';
+ this.svg.dataset.scene=this.scene.id;this.svg.dataset.animation='mission-036-continuous-contour-v3';
  }
  drawAnimal(kind,a,tilt,speech,word,ms,mood,mark){
  const n=this.n,r=rigs[kind],reduced=this.reduced.matches,footY=598;
@@ -82,8 +120,10 @@ class Stage{
  const talk=reduced?0:Math.max(0,v);
  n[kind].setAttribute('transform','translate('+p(a.x,footY)+') scale('+(r.scale*a.dir)+' '+r.scale+')');
  n[kind+'-shadow'].setAttribute('transform','translate('+p(a.x,footY+4)+') scale('+r.scale+' 1)');
- const legs=[['rf',r.rear+18,.5,true,true],['ff',r.front-20,.0,false,true],['rn',r.rear,.0,true,false],['fn',r.front,.5,false,false]];
- for(const [id,x,phase,rear,far] of legs)n[kind+'-'+id].setAttribute('d',stance(a,r,x,phase,rear,far));
+ n[kind+'-rf'].setAttribute('d',farLeg(a,r,r.rear+18,.5,true));
+ n[kind+'-ff'].setAttribute('d',farLeg(a,r,r.front-20,0,false));
+ n[kind+'-body'].setAttribute('d',silhouette(kind,a,r,tilt));
+ if(kind==='wolf')n['wolf-throat'].setAttribute('d','M39-151 Q80-168 105-138 L111-104 Q91-75 61-83 L37-102Z');
  const headX=r.head[0],headY=r.head[1];const nod=reduced?0:talk*2.5;
  n[kind+'-head'].setAttribute('transform','translate('+p(headX,headY)+') rotate('+(tilt+nod).toFixed(2)+')');
  const tail=reduced?0:kind==='dog'?Math.sin(ms/290)*(mood==='concern'||mood==='free'?2:7):Math.sin(ms/580)*2;
