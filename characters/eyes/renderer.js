@@ -10,16 +10,25 @@ function baseEyesSvg(key){
      if(happy)out+=`<path d="M${cx-39} ${cy-3} Q${cx} ${cy-24} ${cx+37} ${cy-3}" stroke="#ab6b50" stroke-width="3" opacity=".8" fill="none"/>`;
    }else{
      const wide=key==='surprised',half=key==='sleepy';
-     const w=wide?57:58,h=wide?62:51;
-     const upper=`M${cx-w} ${cy-9} Q${cx-w+11} ${cy-h-14} ${cx} ${cy-h-14} Q${cx+w-13} ${cy-h-12} ${cx+w} ${cy-9}`;
+     const w=wide?57:58,h=wide?58:40;
+     const upper=`M${cx-w} ${cy-9} Q${cx-w+11} ${cy-h-12} ${cx} ${cy-h-12} Q${cx+w-13} ${cy-h-10} ${cx+w} ${cy-9}`;
      const p=`${upper} Q${cx+w-10} ${cy+h-8} ${cx} ${cy+h-6} Q${cx-w+8} ${cy+h-7} ${cx-w} ${cy-9}Z`;
      out+=shape(p,'#fffefa',9.2);
-     // Pupil and catchlight move together, with consistent registration across visemes.
-     out+=`<circle cx="${cx+looking}" cy="${cy+2+lookY}" r="13" fill="#241916"/><circle cx="${cx+looking-4}" cy="${cy-2+lookY}" r="3.5" fill="#fff"/>`;
+     // A large expressive iris fills most of the opening; pupil and catchlights
+     // travel with the gaze and stay clipped inside the lid across visemes.
+     const ix=cx+looking,iy=cy-8+lookY,ir=wide?26:28,clip=`base-eye-${cx}-${key}`;
+     out+=`<defs><clipPath id="${clip}"><path d="${p}"/></clipPath></defs><g clip-path="url(#${clip})">`;
+     out+=`<circle cx="${ix}" cy="${iy}" r="${ir}" fill="#3a2a23"/>`;
+     out+=`<circle cx="${ix}" cy="${iy}" r="${ir-1.5}" fill="none" stroke="#1a1210" stroke-width="3" opacity=".5"/>`;
+     out+=`<circle cx="${ix}" cy="${iy+2}" r="${(ir*.5).toFixed(1)}" fill="#1a1210"/>`;
+     out+=`<path d="M${(ix-ir*.936).toFixed(1)} ${(iy-ir*.35).toFixed(1)} A${ir} ${ir} 0 0 1 ${(ix+ir*.936).toFixed(1)} ${(iy-ir*.35).toFixed(1)}Z" fill="#1a1210" opacity=".22"/>`;
+     out+=`<circle cx="${(ix-ir*.34).toFixed(1)} ${(iy-ir*.4).toFixed(1)}" r="${(ir*.24).toFixed(1)}" fill="#fff"/>`;
+     out+=`<circle cx="${(ix+ir*.32).toFixed(1)} ${(iy+ir*.36).toFixed(1)}" r="${(ir*.11).toFixed(1)}" fill="#fff" opacity=".75"/>`;
+     out+=`</g>`;
      if(half){
        out+=shape(`${upper} Q${cx+24} ${cy+7} ${cx} ${cy+4} Q${cx-24} ${cy+7} ${cx-w} ${cy-9}Z`,'url(#skinFill)',5.3);
      }else{
-       out+=line(upper,6);
+       out+=line(upper,7);
      }
      out+=`<path d="M${cx-34} ${cy+h-2} Q${cx} ${cy+h+5} ${cx+34} ${cy+h-2}" stroke="#b97954" stroke-width="2.5" opacity=".32" fill="none"/>`;
    }

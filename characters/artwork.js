@@ -1,6 +1,6 @@
 // Generated from characters/manifest.json and SVG source files. Edit the SVGs, then run node characters/build-assets.cjs.
 globalThis.UmtoArtwork = {
-  "head": "\n  <path class=\"ink\" fill=\"url(#skinFill)\" d=\"M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550 Z\"/>\n  <path d=\"M463 684 Q468 789 545 849\" fill=\"none\" stroke=\"#ffd2a0\" stroke-width=\"8\" opacity=\".28\"/>\n  <path d=\"M805 696 Q797 790 740 829\" fill=\"none\" stroke=\"#ba744f\" stroke-width=\"5\" opacity=\".17\"/>\n  <path d=\"M474 734 Q487 740 497 736 M763 736 Q778 742 789 734\" fill=\"none\" stroke=\"#d58a61\" stroke-width=\"4\" opacity=\".4\" stroke-linecap=\"round\"/>\n",
+  "head": "\n  <path class=\"ink\" fill=\"url(#skinFill)\" d=\"M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550 Z\"/>\n  <path d=\"M463 684 Q468 789 545 849\" fill=\"none\" stroke=\"#ffd2a0\" stroke-width=\"8\" opacity=\".28\"/>\n  <path d=\"M805 696 Q797 790 740 829\" fill=\"none\" stroke=\"#ba744f\" stroke-width=\"5\" opacity=\".17\"/>\n  <path d=\"M474 734 Q487 740 497 736 M763 736 Q778 742 789 734\" fill=\"none\" stroke=\"#d58a61\" stroke-width=\"4\" opacity=\".4\" stroke-linecap=\"round\"/>\n  <ellipse cx=\"502\" cy=\"706\" rx=\"30\" ry=\"16\" fill=\"#e07a52\" opacity=\".13\"/>\n  <ellipse cx=\"752\" cy=\"706\" rx=\"30\" ry=\"16\" fill=\"#e07a52\" opacity=\".13\"/>\n  <path d=\"M596 856 Q627 868 658 856\" fill=\"none\" stroke=\"#ffd2a0\" stroke-width=\"6\" opacity=\".25\" stroke-linecap=\"round\"/>\n",
   "hairBack": {
     "longStraight": "<g transform=\"translate(377 210) scale(5)\" stroke=\"#171414\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M-2 46 C-18 76 -16 130 -10 158 C-3 177 10 180 24 172 L29 111 L78 111 L85 173 C100 180 114 169 119 149 C125 112 123 65 107 39Z\" fill=\"url(#hairFill)\" stroke-width=\"1.65\"/></g>",
     "longSideSweep": "<g transform=\"translate(377 210) scale(5)\" stroke=\"#171414\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 50 C-3 77 -15 102 -24 118 C-39 142 -30 160 -15 167 Q-19 156 -7 151 L28 143 L31 113 L77 110 L83 144 L109 153 Q125 162 127 151 C137 132 122 117 116 98 L105 48Z\" fill=\"url(#hairFill)\" stroke-width=\"1.65\"/></g>",
@@ -307,7 +307,7 @@ globalThis.UmtoArtwork = {
     "relaxed": {
       "label": "Relaxed",
       "edge": "C-28 16 -41 29 -45 48 C-50 67 -49 84 -40 86 C-31 89 -28 77 -26 65 L-21 49 C-17 70 -21 88 -34 108 C-45 125 -43 136 -34 137 Q-27 139 -18 127 C-18 139 -8 144 2 135 C26 114 42 85 40 59 C39 35 30 14 26 0",
-      "lines": "M0 62 C4 84 -6 111 -18 127 M18 67 Q20 93 3 117"
+      "lines": "M0 62 C4 84 -6 111 -18 130 M18 67 Q20 93 3 124 M33 70 Q35 96 24 120 M-24 62 Q-19 70 -16 80"
     },
     "open": {
       "label": "Open palm",

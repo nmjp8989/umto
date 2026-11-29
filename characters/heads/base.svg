@@ -6,5 +6,8 @@
   <path d="M463 684 Q468 789 545 849" fill="none" stroke="#ffd2a0" stroke-width="8" opacity=".28"/>
   <path d="M805 696 Q797 790 740 829" fill="none" stroke="#ba744f" stroke-width="5" opacity=".17"/>
   <path d="M474 734 Q487 740 497 736 M763 736 Q778 742 789 734" fill="none" stroke="#d58a61" stroke-width="4" opacity=".4" stroke-linecap="round"/>
+  <ellipse cx="502" cy="706" rx="30" ry="16" fill="#e07a52" opacity=".13"/>
+  <ellipse cx="752" cy="706" rx="30" ry="16" fill="#e07a52" opacity=".13"/>
+  <path d="M596 856 Q627 868 658 856" fill="none" stroke="#ffd2a0" stroke-width="6" opacity=".25" stroke-linecap="round"/>
 </g>
 </svg>
