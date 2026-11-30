@@ -101,7 +101,7 @@
   <g id="mehar-plane"><g id="mehar"/><g id="mehar-props"/></g>
   <g id="boy-plane"><g id="boy"/><g id="boy-props"/></g>
 
-  <g data-animal-src="../../animals/dog/sheru-017.svg" data-animal-id="sheru"/>
+  <g data-animal-src="../../animals/dog/character.svg" data-animal-id="dog" data-animal-instance="sheru"/>
   <g id="free-bread" opacity="0"><use href="#roti-shape"/></g>
   <g id="splash-drops" fill="#ecf0cb" opacity="0">
     <path d="M-31-9q-3-17-16-20 5 14 16 20ZM18-14q11-17 18-20-3 14-18 20Z"/>

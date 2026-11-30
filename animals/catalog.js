@@ -1,35 +1,6 @@
 // Original source SVGs, including mission-specific variants; sheep assembles all three rig parts.
 window.UmtoAnimalCatalog = [
-  {
-    "id": "dog/sheru-017",
-    "file": "dog/sheru-017.svg",
-    "root": "sheru",
-    "name": "Sheru · Dog",
-    "category": "mammals",
-    "rig": "dog",
-    "mission": 17,
-    "modes": [
-      "idle",
-      "walk",
-      "run",
-      "talk"
-    ]
-  },
-  {
-    "id": "dog/moti-029",
-    "file": "dog/moti-029.svg",
-    "root": "moti",
-    "name": "Moti · Puppy",
-    "category": "mammals",
-    "rig": "dog",
-    "mission": 29,
-    "modes": [
-      "idle",
-      "walk",
-      "run",
-      "talk"
-    ]
-  },
+  { "id":"dog/character", "file":"dog/character.svg", "root":"dog", "name":"Dog", "category":"mammals", "rig":"dog", "mission":17, "sourceVersion":"shared-pets-20261129-16", "modes":["idle","walk","run","sit","talk"], "motionBounds":{"idle":[-180,-177,338,190],"walk":[-185,-180,351,195],"run":[-190,-184,365,203],"sit":[-185,-181,348,194],"talk":[-180,-177,338,190]} },
   {
     "id": "fox/character",
     "file": "fox/character.svg",

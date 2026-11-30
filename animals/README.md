@@ -10,7 +10,7 @@ This is the central SVG source library for Little Panth. The original art and ri
 | cat | Missions 032 and 035 |
 | chicken | Original hen/chicken and Mission 014 chick |
 | crow | Mission 005 (also Mission 019) |
-| dog | Sheru (017), Moti (029) |
+| dog | Shared character (017, 029) |
 | dove | Mission 010 |
 | elephant | Mission 025 |
 | fox | Shared fox and variants 031, 032 |
@@ -91,3 +91,7 @@ The bat has deforming scalloped wing membranes, finger-bone contours, thumb claw
 ### Sheep
 
 The three Mission 013 sources now contain a redrawn layered cream fleece, a tapered leg with a split hoof, and a friendly face with a natural sheep eye and expressive ears. The studio assembles independent editable limb and face instances; idle, walk, run, graze and talk are available. Walk uses a four-beat gait, run a diagonal trot, and hoof orientation is corrected in the studio. Mission 013 retains its original flock placement, timing and activity labels with smoother head and leg motion. The studio uses in-place animation, not world-space foot locking.
+
+### Shared dog
+
+The studio lists one dog, `dog/character.svg`, with a refined portrait and coat, smooth stance/swing timing, sit, talk and tail wag. Missions 017 and 029 use the same artwork, preserving Sheru and Moti root IDs, collar colours and story prop attachment points.

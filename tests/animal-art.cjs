@@ -18,7 +18,16 @@ function group(svg, id) {
 }
 module.exports=function readStage(dir){
   return fs.readFileSync(path.join(dir,'art/stage.svg'),'utf8').replace(
-    /<g data-animal-src="([^"]+)" data-animal-id="([^"]+)"\s*\/>/g,
-    (_,src,id)=>group(fs.readFileSync(path.resolve(dir,src),'utf8'),id)
+    /<g data-animal-src="([^"]+)" data-animal-id="([^"]+)"(?: data-animal-instance="([^"]+)")?\s*\/>/g,
+    (_,src,id,instance)=>{
+      let art=group(fs.readFileSync(path.resolve(dir,src),'utf8'),id);
+      if(!instance)return art;
+      if(id==='mouse'&&instance.startsWith('mouse-')&&instance!=='mouse-art'){
+        const role=instance.slice(6);
+        art=art.replace(/id="mouse-([^"]+)"/g, (_,suffix)=>'id="'+role+'-'+suffix+'"');
+        art=art.replace('data-role="mouse"','data-role="'+role+'"').replace('data-face="mouse"','data-face="'+role+'"');
+      }
+      return art.replace('id="'+id+'"','id="'+instance+'"');
+    }
   );
 };

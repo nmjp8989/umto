@@ -7,7 +7,24 @@ const talk=(m,t)=>m==='talk'?.22+.76*Math.abs(Math.sin(t*.011)):0;
 const spin=(p,id,a,pivot,pre='')=>tx(p[id],pre+' rotate('+a+' '+pivot+')');
 const blink=(p,a,b,t,shift=0)=>{const c=(t+shift)%4200>4050;op(p[a],!c);op(p[b],c);};
 rigs.static=()=>{};
-rigs.dog=(p,r,m,t)=>{let w=s(m,t),o=talk(m,t);tx(p['dog-head'],'translate(42 -108) rotate('+(o?Math.sin(t/300)*2:0)+')');spin(p,'dog-tail',Math.sin(t/163)*7,'-82 -80');spin(p,'dog-front-far',w,'29 -80');spin(p,'dog-front-near',-w,'56 -82');spin(p,'dog-rear-far',-w*.8,'-55 -72');spin(p,'dog-rear-near',w*.85,'-70 -78');op(p['dog-sit'],0);op(p['dog-bread'],0);op(p['dog-open-mouth'],o);spin(p,'dog-jaw',26*o,'53 23');blink(p,'dog-eye','dog-lid',t,970);op(p['dog-eye-glint'],(t+970)%4200<4050);};
+rigs.dog=(p,r,m,t)=>{
+ const run=m==='run',travel=moving(m),sit=m==='sit',phase=t/(run?660:1300),o=talk(m,t),bob=travel?(run?2.4:1.1)*Math.cos(phase*4*Math.PI):.3*Math.sin(t/620);
+ tx(r,'translate(0 '+bob.toFixed(2)+')');
+ tx(p['dog-head'],'translate(42 -108) rotate('+((o?Math.sin(t/300)*2:Math.sin(t/640)*1.3)+(sit?-4:0))+')');
+ spin(p,'dog-tail',Math.sin(t/180)*(sit?12:7)-(sit?10:0),'-82 -80');
+ spin(p,'dog-ear',Math.sin(t/380)*(travel?5:1.8),'-10 -39');
+ spin(p,'dog-body',sit?-18:0,'43 -91');
+ const legs=[['dog-rear-far',-55,-72,.5,0],['dog-front-far',29,-80,.25,.5],['dog-rear-near',-70,-78,0,.5],['dog-front-near',56,-82,.75,0]];
+ for(const [id,x,y,walkOffset,runOffset] of legs){
+  const step=travel?window.UmtoMotion.stride(phase+(run?runOffset:walkOffset),run?.48:.66,run?23:12,run?13:7):{x:0,lift:0};
+  const dy=-y-bob-step.lift,angle=-Math.atan2(step.x,dy)*180/Math.PI,scale=Math.hypot(step.x,dy)/(-y);
+  tx(p[id],'translate('+x+' '+y+') rotate('+angle.toFixed(3)+') scale(1 '+scale.toFixed(4)+') translate('+(-x)+' '+(-y)+')');
+  op(p[id],sit&&id.includes('rear')?0:1);
+ }
+ op(p['dog-sit'],sit?1:0);op(p['dog-bread'],0);op(p['dog-open-mouth'],o);spin(p,'dog-jaw',26*o,'53 23');
+ const bt=(t+970)%4200,blink=bt>4020?Math.sin(Math.PI*(bt-4020)/180)**2:0;
+ op(p['dog-eye'],1-blink);op(p['dog-eye-glint'],1-blink);op(p['dog-lid'],blink);
+};
 rigs.hare=(p,r,m,t)=>{let w=s(m,t),o=talk(m,t)||.08;spin(p,'hare-fore-near',w,'27 -61');spin(p,'hare-fore-far',-w*.72,'33 -68');spin(p,'hare-rear-near',-w*.82,'-46 -45');spin(p,'hare-rear-far',w*.47,'-52 -43');tx(p['hare-head'],'translate(39 -98)');spin(p,'hare-ear-near',w*.4,'6 -38');spin(p,'hare-ear-far',w*.34-9,'26 -38');blink(p,'hare-eye','hare-lid',t,1560);tx(p['hare-mouth'],'translate(0 '+20*(1-o)+') scale(1 '+o+')');};
 rigs.tortoise=(p,r,m,t)=>{let w=s(m,t)*.55,o=talk(m,t)||.08;spin(p,'tortoise-front-near',w,'43 -28');spin(p,'tortoise-front-far',-w*.72,'54 -28');spin(p,'tortoise-rear-near',-w*.86,'-49 -28');spin(p,'tortoise-rear-far',w*.61,'-55 -28');tx(p['tortoise-head'],'translate('+(72+w*.23)+' -47) rotate('+w*.22+')');blink(p,'tortoise-eye','tortoise-lid',t,780);tx(p['tortoise-mouth'],'translate(0 '+(-2*(1-o))+') scale(1 '+o+')');};
 rigs.wolf=(p,r,m,t)=>{let w=s(m,t)*.7;spin(p,'wolf-tail',Math.sin(t/550)*2-w*.12,'-55 -70');spin(p,'wolf-head',w*.15,'51 -69');[...r.querySelectorAll('[data-stride]')].forEach((leg,i)=>tx(leg,'rotate('+(w*(i===0||i===3?1:-1))+' '+leg.dataset.stride+')'));};

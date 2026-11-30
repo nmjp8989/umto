@@ -136,7 +136,7 @@
     <path d="M794 548l285 1 2 12-287 6Z" fill="#8d654c" opacity=".69"/>
   </g>
   <g id="puppy-back">
-  <g data-animal-src="../../animals/dog/moti-029.svg" data-animal-id="moti"/>
+  <g data-animal-src="../../animals/dog/character.svg" data-animal-id="dog" data-animal-instance="moti"/>
   </g>
   <g id="charpai-front">
     <path d="M750 513l18 2-4 99-13 11-13-6Zm372 1 18 2 12 91-12 13-12-9Z" fill="url(#jutti-wood)" stroke="#754a3a" stroke-width="3.5"/>
