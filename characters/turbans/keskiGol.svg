@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="340 80 650 580">
+<title>Keski — rounded wrap</title>
+<desc>Close-fitting round keski with gently arcing layers and a broad, neat forehead wrap; a descriptive studio variation.</desc>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 73 C5 62 3 47 5 33 C8 16 19 3 34 -3 C48 -9 64 -8 77 -3 C94 5 104 18 106 35 C108 49 103 64 96 73 Q83 55 55 49 Q28 53 13 73Z" fill="#5a4f91" stroke="#211d1d" stroke-width="1.55"/>
+  <defs><clipPath id="turban-edge-1"><path d="M13 73 C5 62 3 47 5 33 C8 16 19 3 34 -3 C48 -9 64 -8 77 -3 C94 5 104 18 106 35 C108 49 103 64 96 73 Q83 55 55 49 Q28 53 13 73Z" /></clipPath></defs>
+  <g clip-path="url(#turban-edge-1)">
+  <path d="M4 37 Q19 7 53 2 Q90 2 105 33 L104 44 Q57 20 5 46Z" fill="#4b4278" opacity="0.42"/>
+<path d="M15 14 Q51 -9 92 13" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M15 14 Q51 -9 92 13" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M9 25 Q52 -2 100 22" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M9 25 Q52 -2 100 22" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M6 36 Q53 8 105 33" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M6 36 Q53 8 105 33" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M7 47 Q54 20 105 44" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M7 47 Q54 20 105 44" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M10 58 Q54 31 101 55" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M10 58 Q54 31 101 55" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M14 67 Q54 41 97 65" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M14 67 Q54 41 97 65" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M16 18 Q52 -3 91 17" fill="none" stroke="#ffffff" stroke-width="1.05" opacity="0.2"/>
+<path d="M8 39 Q54 13 103 37" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+<path d="M13 60 Q55 34 99 58" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+  </g>
+  <path d="M13 73 C5 62 3 47 5 33 C8 16 19 3 34 -3 C48 -9 64 -8 77 -3 C94 5 104 18 106 35 C108 49 103 64 96 73 Q83 55 55 49 Q28 53 13 73Z" fill="none" stroke="#211d1d" stroke-width="1.55"/>
+</g></g>
+</svg>

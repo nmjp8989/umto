@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="340 80 650 580">
+<title>Keski — crossed folds</title>
+<desc>Small keski with alternating diagonal wraps crossing at the front; descriptive variation rather than a prescribed religious style.</desc>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 72 C4 59 4 43 8 30 Q16 7 39 2 Q48 -5 61 -4 Q77 -2 86 8 Q105 18 106 40 C107 53 101 64 95 72 L55 45 Q32 52 13 72Z" fill="#5a4f91" stroke="#211d1d" stroke-width="1.55"/>
+  <defs><clipPath id="turban-edge-1"><path d="M13 72 C4 59 4 43 8 30 Q16 7 39 2 Q48 -5 61 -4 Q77 -2 86 8 Q105 18 106 40 C107 53 101 64 95 72 L55 45 Q32 52 13 72Z" /></clipPath></defs>
+  <g clip-path="url(#turban-edge-1)">
+  <path d="M5 41 Q32 14 81 8 L91 17 Q42 22 7 51Z" fill="#4b4278" opacity="0.6"/>
+<path d="M18 12 Q46 21 71 40 Q91 50 101 64 L94 72 Q77 57 55 45 Q30 26 16 20Z" fill="#4b4278" opacity="0.82"/>
+<path d="M10 29 Q38 11 84 11" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M10 29 Q38 11 84 11" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M7 40 Q42 20 98 23" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M7 40 Q42 20 98 23" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M9 51 Q31 36 47 31" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M9 51 Q31 36 47 31" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M13 62 Q35 48 52 42" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M13 62 Q35 48 52 42" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M19 10 Q53 21 94 51" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M19 10 Q53 21 94 51" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M15 20 Q51 30 99 62" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M15 20 Q51 30 99 62" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M31 6 Q63 16 104 42" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M31 6 Q63 16 104 42" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M20 13 Q54 25 93 53" fill="none" stroke="#ffffff" stroke-width="1.05" opacity="0.21"/>
+<path d="M10 41 Q30 29 43 25" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.18"/>
+<path d="M54 45 Q76 54 95 72" fill="none" stroke="#3d3663" stroke-width="1.2" opacity="0.8"/>
+  </g>
+  <path d="M13 72 C4 59 4 43 8 30 Q16 7 39 2 Q48 -5 61 -4 Q77 -2 86 8 Q105 18 106 40 C107 53 101 64 95 72 L55 45 Q32 52 13 72Z" fill="none" stroke="#211d1d" stroke-width="1.55"/>
+</g></g>
+</svg>

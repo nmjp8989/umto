@@ -2968,6 +2968,63 @@
           ]
         }
       ]
+    },
+    {
+      "file": "turbans/keskiGol.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "keskiGol"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "keskiGol"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "turbans/keskiCross.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "keskiCross"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "keskiCross"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "turbans/keskiRaised.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "headwearBack",
+            "keskiRaised"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "headwear",
+            "keskiRaised"
+          ]
+        }
+      ]
     }
   ]
 }

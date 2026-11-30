@@ -1,6 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 -20 950 1320">
-<title>Patiala / Shahi dastaar</title>
-<defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="340 80 650 580">
+<title>Patiala Shahi dastaar</title>
+<desc>Structured Punjabi dastaar with a broad, slightly raised right crown, two converging fans of pleats, and a small matching underwrap. Original illustration based on researched tying examples.</desc>
 <g id="back"></g>
-<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round"><path d="M13 70 C4 56 4 34 14 16 Q24 -2 40 -14 L52 -30 L62 -14 Q80 -4 92 14 C102 32 102 54 94 70 Q76 52 52 46 Q28 52 13 70Z" fill="#5a4f91" fill-rule="evenodd" stroke="#211d1d" stroke-width="1.65" stroke-linejoin="round"/><defs><clipPath id="turban-edge-1"><path d="M13 70 C4 56 4 34 14 16 Q24 -2 40 -14 L52 -30 L62 -14 Q80 -4 92 14 C102 32 102 54 94 70 Q76 52 52 46 Q28 52 13 70Z"/></clipPath></defs><g clip-path="url(#turban-edge-1)"><path d="M12 52 Q40 26 96 36 M10 62 Q44 36 98 48 M16 34 Q40 12 88 20 M24 12 Q44 -6 80 4 M40 -12 L52 -26 L62 -12" fill="none" stroke="#292525" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 58 Q46 34 96 44" fill="none" stroke="#3d3663" stroke-width="2.2" opacity=".5" stroke-linecap="round"/><path d="M20 24 Q44 4 86 12 M44 -10 L52 -22 L60 -10" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".16" stroke-linecap="round"/></g></g></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 78 C3 65 -1 49 1 35 C3 18 14 7 32 1 Q48 -5 64 -9 Q83 -13 96 -8 C106 5 111 21 111 37 C112 55 104 70 95 79 L61 43 Q55 40 49 43 L13 78Z" fill="#5a4f91" stroke="#211d1d" stroke-width="1.55"/>
+  <defs><clipPath id="turban-edge-1"><path d="M13 78 C3 65 -1 49 1 35 C3 18 14 7 32 1 Q48 -5 64 -9 Q83 -13 96 -8 C106 5 111 21 111 37 C112 55 104 70 95 79 L61 43 Q55 40 49 43 L13 78Z" /></clipPath></defs>
+  <g clip-path="url(#turban-edge-1)">
+  <path d="M0 35 C20 15 44 10 60 16 L49 43 L13 78 Q-2 59 0 35Z" fill="#4b4278" opacity="0.66"/>
+<path d="M54 17 Q82 -2 104 10 L114 33 Q91 20 60 32Z" fill="#4b4278" opacity="0.5"/>
+<path d="M48 39 L56 28 L64 43 Q55 39 48 43Z" fill="#3d3663" opacity="0.95"/>
+<path d="M5 31 C20 19 39 15 56 21" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M5 31 C20 19 39 15 56 21" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M2 40 C16 25 37 20 55 25" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M2 40 C16 25 37 20 55 25" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M3 48 C17 32 35 26 54 29" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M3 48 C17 32 35 26 54 29" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M5 57 C19 39 35 31 53 33" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M5 57 C19 39 35 31 53 33" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M9 65 C23 47 37 38 51 37" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M9 65 C23 47 37 38 51 37" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M13 73 C28 55 40 43 49 41" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M13 73 C28 55 40 43 49 41" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M54 18 C75 8 95 9 108 22" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M54 18 C75 8 95 9 108 22" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M53 23 C76 14 98 17 110 30" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M53 23 C76 14 98 17 110 30" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M54 27 C78 21 101 25 110 39" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M54 27 C78 21 101 25 110 39" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M55 31 C80 28 100 35 109 48" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M55 31 C80 28 100 35 109 48" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M56 35 C79 35 98 45 105 56" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M56 35 C79 35 98 45 105 56" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M58 39 C78 41 95 54 101 65" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M58 39 C78 41 95 54 101 65" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M60 42 C76 49 89 63 96 73" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M60 42 C76 49 89 63 96 73" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M6 30 C21 15 42 10 55 16" fill="none" stroke="#ffffff" stroke-width="1.25" opacity="0.18"/>
+<path d="M59 14 C75 3 94 2 103 12" fill="none" stroke="#ffffff" stroke-width="1.35" opacity="0.19"/>
+<path d="M9 49 C20 35 36 29 51 26" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.15"/>
+<path d="M59 28 C77 22 96 27 105 35" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.19"/>
+<path d="M60 36 C80 35 96 44 104 55" fill="none" stroke="#ffffff" stroke-width="0.8" opacity="0.15"/>
+<path d="M72 -8 C65 2 61 10 56 19 Q49 33 47 45" fill="none" stroke="#3d3663" stroke-width="1.7" opacity="0.93"/>
+<path d="M74 -7 C67 4 62 10 58 18" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.16"/>
+  </g>
+  <path d="M13 78 C3 65 -1 49 1 35 C3 18 14 7 32 1 Q48 -5 64 -9 Q83 -13 96 -8 C106 5 111 21 111 37 C112 55 104 70 95 79 L61 43 Q55 40 49 43 L13 78Z" fill="none" stroke="#211d1d" stroke-width="1.55"/>
+</g></g>
 </svg>

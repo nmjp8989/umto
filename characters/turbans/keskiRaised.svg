@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="340 80 650 580">
+<title>Keski — raised wrap</title>
+<desc>Compact taller wrap accommodating a covered joora, with overlapping spiral-like bands inspired by smaller dumalla variations.</desc>
+<g id="back"></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 75 C4 64 3 47 7 32 C10 18 18 9 29 3 C30 -9 40 -18 51 -20 C63 -23 77 -17 82 -6 C97 1 106 16 109 32 C112 48 105 65 96 75 Q77 55 55 48 Q30 54 13 75Z" fill="#5a4f91" stroke="#211d1d" stroke-width="1.55"/>
+  <defs><clipPath id="turban-edge-1"><path d="M13 75 C4 64 3 47 7 32 C10 18 18 9 29 3 C30 -9 40 -18 51 -20 C63 -23 77 -17 82 -6 C97 1 106 16 109 32 C112 48 105 65 96 75 Q77 55 55 48 Q30 54 13 75Z" /></clipPath></defs>
+  <g clip-path="url(#turban-edge-1)">
+  <path d="M30 -2 Q50 -16 77 -10 L83 1 Q48 -2 29 11Z" fill="#4b4278" opacity="0.6"/>
+<path d="M5 40 Q42 8 103 19 L107 29 Q48 20 5 52Z" fill="#4b4278" opacity="0.48"/>
+<path d="M33 -8 Q51 -23 77 -11" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M33 -8 Q51 -23 77 -11" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M25 5 Q49 -10 85 0" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M25 5 Q49 -10 85 0" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M17 15 Q45 0 95 9" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M17 15 Q45 0 95 9" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M9 27 Q43 7 103 20" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M9 27 Q43 7 103 20" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M6 39 Q45 17 109 31" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M6 39 Q45 17 109 31" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M6 51 Q46 28 107 43" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M6 51 Q46 28 107 43" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M11 63 Q51 39 101 56" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M11 63 Q51 39 101 56" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M17 70 Q53 47 96 66" fill="none" stroke="#3d3663" stroke-width="2.15" opacity="0.42"/><path d="M17 70 Q53 47 96 66" fill="none" stroke="#463e71" stroke-width="0.95" opacity="0.95"/>
+<path d="M36 -7 Q53 -17 73 -12" fill="none" stroke="#ffffff" stroke-width="1.1" opacity="0.19"/>
+<path d="M13 25 Q43 6 99 18" fill="none" stroke="#ffffff" stroke-width="1.05" opacity="0.19"/>
+<path d="M9 47 Q47 23 104 38" fill="none" stroke="#ffffff" stroke-width="1.05" opacity="0.17"/>
+<path d="M15 64 Q53 41 99 57" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.16"/>
+  </g>
+  <path d="M13 75 C4 64 3 47 7 32 C10 18 18 9 29 3 C30 -9 40 -18 51 -20 C63 -23 77 -17 82 -6 C97 1 106 16 109 32 C112 48 105 65 96 75 Q77 55 55 48 Q30 54 13 75Z" fill="none" stroke="#211d1d" stroke-width="1.55"/>
+</g></g>
+</svg>

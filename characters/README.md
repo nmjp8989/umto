@@ -41,3 +41,13 @@ Do not edit artwork.js directly: it is generated from manifest.json and the SVG 
 - The existing studio-core.js, studio-ui.js and studio-scenes.js contain the original application logic; missions/character-bridge.js and missions/native-character-player.js continue to use the same shared rig interface.
 
 The women's keski is an additional independently editable headwear option: `turbans/womensKeski.svg`. It uses the existing head registration, dynamic fabric palette, and automatic head projection. The original short keski remains available.
+
+## Patiala Shahi and keski headwear references
+
+`turbans/patialaDastaar.svg` is a complete replacement for the earlier pointed silhouette; its preset key is preserved. The new artwork illustrates two converging fans of folded cloth, a small matching underwrap, and a structured, slightly asymmetric crown. The three additional keski SVGs (`turbans/keskiGol.svg`, `turbans/keskiCross.svg`, `turbans/keskiRaised.svg`) are distinct, descriptive studio variants, not official named religious categories. Keep the existing local head coordinates and palette tokens when editing.
+
+References consulted (2026-11-29):
+- https://ascr.com.au/dastaar — keski reference photograph and explanation of individual variations.
+- https://sikhsinindia.com/02-sikh-heritage/02-01-discover-sikhi/02-01-03-sikh-turbans.html — Patiala Shahi reference illustration.
+- https://www.tribuneindia.com/news/amritsar/turbaned-glory-363169/amp — Patiala Shahi's clearly defined pleats on both sides and smaller dumalla variations.
+- https://sikhnet.com/pages/tyingturbans — Sikh turban tying variations, including smaller dumalla styles.
