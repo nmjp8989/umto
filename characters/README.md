@@ -51,3 +51,7 @@ References consulted (2026-11-29):
 - https://sikhsinindia.com/02-sikh-heritage/02-01-discover-sikhi/02-01-03-sikh-turbans.html — Patiala Shahi reference illustration.
 - https://www.tribuneindia.com/news/amritsar/turbaned-glory-363169/amp — Patiala Shahi's clearly defined pleats on both sides and smaller dumalla variations.
 - https://sikhnet.com/pages/tyingturbans — Sikh turban tying variations, including smaller dumalla styles.
+
+### Sikh gallery portrait refinements
+
+The `naturalChild`, `naturalYouth`, `naturalSoft`, `naturalStrong`, `naturalMature`, and `naturalToddler` profiles in `eyes/renderer.js` provide individual eye shapes, clipped brown irises, clean upper/lower lids, and expression/gaze support. Gallery assignments live in `sikhPortraitEyeStyles` in `studio-ui.js`; Harpreet retains `warmAlmond`. Mrs. Kaur uses the editable `hairstyles/sweptLowBun.svg`, phulkari kameez with shoulder dupatta and salwar. The original presets' IDs and all unrelated eye/hairstyle options remain available.

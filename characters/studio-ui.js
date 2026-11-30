@@ -227,7 +227,7 @@ const premadeCharacters=[
  {id:'adult-sara',category:'adults',name:'Sara',changes:{skinColour:'#ce9a78',headwear:'hijab',headwearColour:'#373941',shirt:'dress',shirtColour:'#835f52',head:'oval',eyeStyle:'toon',mouth:'smile',backgroundColour:'#eae7f1'}},
  {id:'adult-leena',category:'adults',name:'Leena',changes:{skinColour:'#d3a07a',hair:'long',hairColour:'#322928',head:'soft',shirt:'cardigan',shirtColour:'#907ab5',mouth:'smile',backgroundColour:'#e6f3eb'}},
  {id:'elder-patel',category:'elders',name:'Mr. Patel',changes:{skinColour:'#b7815f',hair:'crop',hairColour:'#777778',head:'slender',shirt:'blazer',shirtColour:'#4d5263',glasses:'round',glassesColour:'#343b40',lensOpacity:5,facialHair:'moustache_short',beard:'none',moustache:'short',moustacheColour:'#777778',backgroundColour:'#e9eef7'}},
- {id:'elder-kaur',category:'elders',name:'Mrs. Kaur',changes:{skinColour:'#c89975',hairColour:'#98969a',hair:'bun',head:'round',shirt:'cardigan',shirtColour:'#63968f',glasses:'oval',glassesColour:'#5c514b',lensOpacity:5,mouth:'smile',backgroundColour:'#f5f1eb'}},
+ {id:'elder-kaur',category:'elders',name:'Mrs. Kaur',changes:{skinColour:'#c89975',hairColour:'#77747b',hair:'sweptLowBun',headwear:'none',head:'soft',headSize:97,eyeStyle:'naturalMature',shirt:'phulkariKameez',shirtColour:'#82536c',bottom:'salwar',trouserColour:'#e6d8cb',shoeColour:'#694b50',bodyType:'classic',glasses:'oval',glassesColour:'#635953',lensOpacity:3,mouth:'smile',backgroundColour:'#eee8e1'}},
  {id:'elder-david',category:'elders',name:'David',changes:{skinColour:'#e2b08e',hair:'crop',hairColour:'#88898c',head:'broad',shirt:'button',shirtColour:'#a09caa',glasses:'browline',glassesColour:'#464045',lensOpacity:5,facialHair:'beard_light',beard:'light',moustache:'natural',beardColour:'#89868a',moustacheColour:'#89868a',mouth:'smile',backgroundColour:'#eef2e8'}}
 ];
 premadeCharacters.push(...[
@@ -307,6 +307,33 @@ premadeCharacters.push(...[
 ]);
 // Keep existing preset IDs and age categories stable for Little Panth. The
 // dedicated Sikh gallery includes the Sikh collection and earlier story presets.
+// Curated portrait styles: retain distinct character proportions, avoid the
+// old dot-like pupils and oversized/flat eyelid shapes in this collection.
+const sikhPortraitEyeStyles={
+  "kid-meher": "naturalYouth",
+  "elder-baldev": "naturalMature",
+  "adult-arjan": "naturalStrong",
+  "elder-kaur": "naturalMature",
+  "kid-sidak": "naturalChild",
+  "elder-bibi-ji": "naturalMature",
+  "sikh-jathedar": "naturalStrong",
+  "sikh-nihang": "naturalStrong",
+  "sikh-grandfather": "naturalMature",
+  "sikh-young-man": "naturalYouth",
+  "sikh-young-woman": "naturalSoft",
+  "sikh-boy": "naturalChild",
+  "sikh-girl": "naturalChild",
+  "sikh-bride": "naturalSoft",
+  "sikh-groom": "naturalStrong",
+  "sikh-farmer": "naturalStrong",
+  "sikh-granthi": "naturalMature",
+  "sikh-uncle": "naturalYouth",
+  "sikh-aunty": "naturalSoft",
+  "sikh-teen-boy": "naturalYouth",
+  "sikh-teen-girl": "naturalYouth",
+  "sikh-toddler": "naturalToddler"
+};
+for(const preset of premadeCharacters)if(sikhPortraitEyeStyles[preset.id])Object.assign(preset.changes,{eyeStyle:sikhPortraitEyeStyles[preset.id]});
 const sikhStoryPresets=new Set(['adult-harpreet','adult-arjan','kid-sidak','kid-meher','elder-baldev','elder-bibi','elder-bibi-ji','elder-kaur']);
 const isSikhGalleryPreset=p=>p.category==='sikh'||sikhStoryPresets.has(p.id);
 // Retire duplicate gallery looks without breaking existing scene/story preset IDs.

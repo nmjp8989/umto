@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 -10 900 1330">
+<title>Swept low bun</title>
+<defs><linearGradient id="hairFill"><stop stop-color="#77747b"/><stop offset="1" stop-color="#77747b"/></linearGradient></defs>
+<g id="back"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M13 55 C5 76 11 95 24 107 C21 116 25 127 36 132 C47 140 65 140 77 133 C90 131 99 122 97 109 C111 91 106 68 97 53 L84 64 C84 86 73 99 55 101 C36 100 24 84 26 65Z" fill="url(#hairFill)" stroke="#2a2528" stroke-width="1.45"/>
+  <path d="M24 108 C30 100 40 97 51 100 Q65 94 78 102 C93 105 100 117 88 128 Q76 138 56 136 Q39 138 29 130 C20 125 18 114 24 108Z" fill="url(#hairFill)" stroke="#2a2528" stroke-width="1.45"/>
+  <path d="M25 115 Q39 104 56 109 Q72 112 87 106 M28 122 Q42 114 60 118 Q76 121 91 115 M36 130 Q53 123 70 128 Q81 130 86 123" stroke="#201e23" stroke-opacity=".47" stroke-width=".95" fill="none"/>
+  <path d="M29 111 Q42 103 53 106 M35 124 Q49 116 63 120 M67 105 Q80 102 88 111" stroke="#fff" stroke-opacity=".23" stroke-width="1.05" fill="none"/>
+</g></g>
+<g id="front"><g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M12 81 C4 69 3 53 7 37 C11 22 20 13 34 8 C43 4 51 5 57 10 C73 4 86 12 96 25 C107 39 109 57 103 71 L96 84 L90 70 C91 57 84 48 73 43 C59 40 47 32 42 24 C38 37 25 44 20 53 C15 61 17 72 12 81Z" fill="url(#hairFill)" stroke="#2a2528" stroke-width="1.55"/>
+  <path d="M42 24 C49 32 58 36 72 40 C87 44 95 55 96 68" stroke="#211e22" stroke-opacity=".55" stroke-width="1.15" fill="none"/>
+  <path d="M42 24 C42 16 48 11 55 10" stroke="#29242a" stroke-opacity=".72" stroke-width="1.35" fill="none"/>
+  <path d="M37 14 Q19 24 13 47 M35 22 Q25 29 18 43 M48 16 Q69 15 87 32 M51 22 Q71 22 91 42 M59 31 Q78 34 94 49" stroke="#26242a" stroke-opacity=".38" stroke-width="1.05" fill="none"/>
+  <path d="M33 11 Q19 17 12 32 M48 12 Q68 8 82 19 M49 18 Q69 17 84 32 M23 29 Q15 40 13 53" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.15" fill="none"/>
+  <path d="M15 67 Q16 54 24 47 M96 68 Q97 57 92 48" stroke="#ffffff" stroke-opacity=".15" stroke-width=".9" fill="none"/>
+</g></g>
+</svg>

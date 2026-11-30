@@ -80,7 +80,8 @@
     "indianPonytail": "Long ponytail",
     "indianSideBraid": "Long side braid",
     "indianTwinBraids": "Long twin braids",
-    "indianJasmine": "Braid with jasmine"
+    "indianJasmine": "Braid with jasmine",
+    "sweptLowBun": "Swept low bun"
   },
   "hands": {
     "cupped": {
@@ -3022,6 +3023,25 @@
           "target": [
             "headwear",
             "keskiRaised"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "hairstyles/sweptLowBun.svg",
+      "parts": [
+        {
+          "id": "back",
+          "target": [
+            "hairBack",
+            "sweptLowBun"
+          ]
+        },
+        {
+          "id": "front",
+          "target": [
+            "hairFront",
+            "sweptLowBun"
           ]
         }
       ]
