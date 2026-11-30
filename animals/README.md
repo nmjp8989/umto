@@ -423,3 +423,7 @@ Independent amber scorpion with plated abdomen, eight articulated walking legs, 
 ### Emerald cicada
 
 Independent green cicada with a segmented abdomen, translucent separately articulated forewings and hindwings, individually drawn wing veins, six jointed legs, large compound-style eyes and short antennae. Nine modes: idle, walk, fly, hover, land, sing, rest, sleep and talk. Singing animates abdominal tymbal pulses and subtle body vibrations rather than a human-style singing mouth; audio is not included. Existing assets and missions are unchanged.
+
+### Griffon vulture
+
+Independent tan vulture with pale feather ruff, bare grey head and hooked beak. Broad wings with ten separate flight feathers on each side deform about fixed shoulder roots. Folded wings, articulated feet, feeding, grounded resting posture and expressive mouth are included. Eleven modes: idle, walk, fly, glide, soar, bank, land, feed, sleep, call and talk. Existing assets and missions unchanged.
