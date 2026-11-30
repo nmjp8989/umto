@@ -291,3 +291,7 @@ Reusable paper wasp for the wasp fables. The slender yellow-and-dark banded abdo
 ### Hornet
 
 Reusable Asian hornet-inspired character with a prominent orange head, robust dark thorax, broader orange-and-dark banded abdomen, short overlapping waist, strong mandibles and translucent amber-tinted wings. It is visually distinct from the slender paper wasp and bee. The six leg assemblies use alternating tripod steps, while the two pairs of wings, antennae, abdomen and mandibles articulate separately. Modes: idle, walk, run, fly, hover, groom, feed, sting pose and talk. The sting pose flexes the abdomen without depicting injury. Neutral SVG is self-contained; no existing insect or mission is changed.
+
+### Mosquito (Aedes-inspired)
+
+Reusable mosquito with a slender dark-grey body, pale abdominal rings and lyre-like thorax markings, six long white-banded articulated legs, a single pair of narrow translucent wings, two halteres, curved bristled antennae, compound-eye details and a gently flexible proboscis. Tarsal markings follow the curved leg surfaces during the tripod gait and trailing-flight pose. Modes: idle, walk, fly, hover, land, groom, feed and talk. The landing cycle extends the legs before touchdown and folds the wings afterward. Feeding is a visual pose without a host or injury. Wingbeat frequency is intentionally stylized for on-screen readability. Neutral SVG is self-contained; existing insects and missions are unchanged.
