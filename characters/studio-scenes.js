@@ -21,7 +21,7 @@ const headshotAnimations=[
  ['angry','Angry','😠','Frown & head shake'],['think','Thinking','🤔','Look up & consider'],
  ['nod','Yes / nod','🙂','An approving nod'],['shake','No / head shake','😕','Side-to-side motion'],
  ['wave','Hello / wave','👋','Raised hand & wrist wave'],['explain','Explaining','💬','Open-palm arm gesture'],
- ["explainLeft","Explain · left hand","🫲","One palm; other arm resting"],["explainRight","Explain · right hand","🫱","One palm; other arm resting"],["explainAlternate","Explain · alternate","💬","Alternate hands between ideas"],["explainGentle","Explain · gently","🤲","Small inviting gesture"],["explainEmphasis","Explain · emphasize","☝","Index finger and emphasis"],["explainCompare","Explain · compare","⚖","Both hands weigh ideas"],["explainCount","Explain · count","☝","Raise one finger and nod"],["explainPresent","Explain · present","🫴","Sweep toward a subject"],["explainHeart","Explain · sincerely","💛","Hand to chest"],
+ ["explainLeft","Explain · left hand","🫲","One palm; other arm resting"],["explainRight","Explain · right hand","🫱","One palm; other arm resting"],["explainAlternate","Explain · alternate","💬","Alternate hands between ideas"],["explainGentle","Explain · gently","🤲","Small inviting gesture"],["explainEmphasis","Explain · emphasize","☝","Index finger and emphasis"],["explainCompare","Explain · compare","⚖","Both hands weigh ideas"],["explainCount","Explain · count","☝","Raise one finger and nod"],["explainPresent","Explain · present","🫴","Sweep toward a subject"],["explainHeart","Explain · sincerely","💛","Hand over heart · other palm open"],
  ['seva','Seva / offering','🤲','Both palms offer · gentle bow'],['bless','Blessing','🙏','Raised open palm · calm smile'],
  ['clap','Clapping','👏','Both palms meet · cheerful'],['stretch','Stretching','🙆','Arms overhead · big yawn'],
  ['shrug','Shrugging','🤷','Both palms up'],['celebrate','Celebrating','🙌','Both arms lifted'],
@@ -31,7 +31,7 @@ const headshotAnimations=[
 ];
 let chosenAnimation='smile',animationFraming='full';
 function applyAnimationFraming(key=chosenAnimation){
- const frame=isFloorPosture(key)?'full':animationFraming==='auto'?(['walk','dance','bow'].includes(key)?'full':['wave','explain','shrug','celebrate','point'].includes(key)?'upper':'bust'):animationFraming;
+ const frame=isFloorPosture(key)?'full':animationFraming==='auto'?(['walk','dance','bow'].includes(key)?'full':(key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key))?'upper':'bust'):animationFraming;
  svg.dataset.animationFrame=frame;
  // The medium crop retains pelvis and legs underneath the top.
  state.framing=frame==='bust'?'head':'full';
@@ -77,7 +77,19 @@ function extendAnimationPose(key,t,w,p,armWeight){
   if(key==='explainCompare'){p.arms={left:[-35+7*beat,-70-8*beat,-14],right:[-35-7*beat,-70+8*beat,-14]};p.hands={left:palm(),right:palm()};}
   if(key==='explainCount'){single('left',[-30,-104+8*beat,2],hand('point'));p.y=5*Math.sin(t*5)*w;}
   if(key==='explainPresent')single('right',[-46+12*beat,-46-12*beat,-8],palm());
-  if(key==='explainHeart'){single('right',[-10,100+4*beat,-15],hand('open','back'));p.brows='neutral';p.angle=2*w;}
+  if(key==='explainHeart'){
+   // A crossing arm must be the foreground arm. The far arm is inked behind
+   // the bodice by the shared rig, so folding that arm inward hides its hand.
+   // Match bodyRigSvg's near-side selection in front and both 3/4 views.
+   const chest=(cameraDirections[cameraView]||0)===-1?'right':'left';
+   const offering=chest==='left'?'right':'left';
+   p.arms={
+    [chest]:[-12+2*beat,106+3*beat,-5-2*beat],
+    [offering]:[-30+4*beat,-61+6*beat,-12+3*beat]
+   };
+   p.hands={[chest]:hand('open','back'),[offering]:palm()};
+   p.brows='neutral';p.angle=1.5*w+beat*.5*w;
+  }
  }
  if(key==='wave')p.hands={left:hand('wave','palm'),right:hand('relaxed','back')};
  if(key==='shrug')p.hands={left:hand('palmUp','up'),right:hand('palmUp','up')};
@@ -100,7 +112,14 @@ function extendAnimationPose(key,t,w,p,armWeight){
  if(key==='breathe')Object.assign(p,{mouth:'closed',eyes:'sleepy',y:-4*Math.sin(t*1.75)*w,body:-3*Math.sin(t*1.75)*w,arms:{left:[-3,0,0],right:[-3,0,0]},hands:{left:hand('relaxed','palm'),right:hand('relaxed','palm')}});
  if(key==='sleepy')Object.assign(p,{mouth:t>1.4&&t<2.3?'O':'closed',eyes:t>1?'closed':'sleepy',brows:'sad',y:8*w,angle:5*w});
  if(p.arms){
-  const rest=restingBodyPose();
+  let rest=restingBodyPose();
+  if(key==='explainHeart'){
+   // Keep the supporting hand slightly away from the torso during entry
+   // and release too, rather than returning to a hidden far-side pose.
+   const chest=(cameraDirections[cameraView]||0)===-1?'right':'left';
+   const offering=chest==='left'?'right':'left';
+   rest={[chest]:[-7,-3,0],[offering]:[-16,-8,-3]};
+  }
   for(const side of ['left','right']) p.arms[side]=blendGestureArm(rest[side],p.arms[side],armWeight);
   if(armWeight<.12)p.hands=null;
  }
