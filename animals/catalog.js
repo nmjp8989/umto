@@ -128,7 +128,7 @@ window.UmtoAnimalCatalog = [
     "category": "mammals",
     "rig": "monkey",
     "mission": 22,
-    "sourceVersion": "storybook-macaque-20261129-26",
+    "sourceVersion": "monkey-shoulders-20261129-27",
     "motionBounds": {"idle":[-102,-114,159,126],"walk":[-113,-100,199,115],"run":[-115,-103,204,120],"sit":[-102,-114,159,126],"wave":[-102,-114,164,126],"talk":[-102,-114,159,126]},
     "modes": [
       "idle",

@@ -127,3 +127,7 @@ The shared hen now has a rounded feathered breast, compact hen tail, layered win
 ### Storybook monkey
 
 The Indian macaque is restyled to match the other Umto animals: rounded silhouette, warm golden-brown fur, soft dimensional highlights, friendly eyes, rounded ears, cream chest and natural muzzle. The same vector anatomy supports upright gestures and sitting, plus four-legged walk/run in the studio. Mission 022 retains its upright performance, crown coordinates and exact hand targets. Shading overlays keep existing per-monkey fur palette overrides working.
+
+### Monkey shoulder connections
+
+Arm roots are now embedded in the torso, including the transformed shoulder during quadrupedal locomotion. A smoothly tapered, two-cubic-curve arm silhouette replaces the previous angular contours. Near shoulder shading fades into the torso using a unique per-instance mask, and the shoulder outline begins below the joint. Hand centers, crown anchors, story targets and leg animation are unchanged.

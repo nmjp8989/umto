@@ -519,10 +519,13 @@ const methods={
    const shift=run?(arm?(near?0:.5):(near?.5:0)):(arm?(near?.25:.75):(near?0:.5));
    const step=window.UmtoMotion.stride(cycle+shift,run?.48:.66,run?11:7,run?9:5);
    const x=arm?(near?27:36):(near?-24:-13),hy=arm?(near?-43:-46):-36;
-   from=point(x,hy);to=point(x+(arm?4:-2)+step.x,(arm?-10:-5)-(near?0:1.5)-step.lift-bob);
+   // Place the arm root inside the transformed shoulder, using the exact body rotation.
+   const shoulder=near?point(9,-59):point(-4,-59),rad=68*Math.PI/180;
+   from=arm?point(shoulder.x*Math.cos(rad)-(shoulder.y+39)*Math.sin(rad),-38+shoulder.x*Math.sin(rad)+(shoulder.y+39)*Math.cos(rad)):point(x,hy);
+   to=point(x+(arm?4:-2)+step.x,(arm?-10:-5)-(near?0:1.5)-step.lift-bob);
    bend=offset(between(from,to,.55),arm?-4:6,arm?1:-2);
   }else{
-   from=point(side*(arm?20:14),arm?-56+(sit?6:0):-29+(sit?6:0));
+   from=point(side*(arm?13:14),arm?-54+(sit?6:0):-29+(sit?6:0));
    to=arm?point(side*(sit?24:32+beat*.8),sit?-10:-12):point(side*(sit?24:18),-5-bob);
    if(arm&&near&&m==='wave')to=point(42+4*Math.sin(t/230),-82+3*Math.cos(t/230));
    bend=offset(between(from,to,.54),side*(arm?6:5),arm?3:-2);

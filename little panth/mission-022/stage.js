@@ -379,7 +379,7 @@
         let from = point(direction * 14, -29);
         let to = point(direction * 18 + 7 * step * direction, -5 - 5.5 * Math.max(0, step * direction));
         if (isArm) {
-          from = point(direction * 20, -56);
+          from = point(direction * 13, -54);
           to = point(direction * (32 + 2 * beat), -12 - 4 * step * direction);
           if (front && pose.vine) to = local(pose.vine);
           if (front && pose.paw) to = local(pose.paw);
