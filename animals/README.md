@@ -403,3 +403,7 @@ Independent zebra with curved black-and-white torso stripes, a dark muzzle, erec
 ### Crocodile
 
 Independent olive-green crocodile with a long tapering snout, raised dorsal scutes, textured body scales, slit-pupil eyes, four splayed articulated feet and a continuous flexible tail. The tail bands and scutes deform with its silhouette. Eleven modes: idle, crawl, walk, run, swim, bask, sleep, gape, snap, hiss and talk. Swim animates the tucked legs and undulating tail without adding a water layer. Existing animals and missions remain unchanged.
+
+### Chameleon
+
+Independent leaf-green chameleon with crested head, textured skin, two independently tracking turret-eye pupils, opposing gripping toes and a continuously regenerated curled prehensile tail. Tail bands follow the changing silhouette. Ten modes: idle, walk, crawl, climb, scan, alert, catch, color-shift, sleep and talk. Catch animates aiming and an extending/retracting tongue; the climb mode animates gripping steps and partially unrolls the tail without adding a branch. Color-shift transitions gradient stops through green, teal and warm yellow palettes. Existing characters and missions remain unchanged.
