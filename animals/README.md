@@ -263,3 +263,7 @@ Reusable common raven, distinct from the existing crow: heavier curved bill, blu
 ### Western jackdaw
 
 Reusable jackdaw for the jackdaw fables, distinct from both crow and raven. Its compact body, silver-grey nape, dark cap and face, pale ivory-blue iris, short bill, compact graduated tail and layered blue-grey feathers form a separate character. The wings deform independently, the tail fans, and the four toes and claws on each foot articulate during perching, walking, hopping and flight. Modes: idle, perch, walk, hop, fly, glide, peck, call and talk. Neutral SVG is self-contained; no existing character or mission is changed.
+
+### Eurasian jay
+
+Reusable Eurasian jay with pinkish-brown plumage, a pale streaked crown and animated crest, pale blue iris, dark moustachial marking, white rump, dark graduated tail, and individually drawn blue-and-black barred wing coverts. Folded and flight wings have separate artwork; flight feather and barring geometry moves together as the wing bends. Both feet and the nine tail feathers articulate independently. Modes: idle, perch, walk, hop, fly, glide, forage, call and talk. A foraging pose lowers the beak toward the ground. The self-contained SVG and dedicated rig do not change existing missions or other birds.
