@@ -1,1 +1,427 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-160 -160 320 320"><title>Peacock</title><g id="peacock" stroke="#3a2f28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g data-tail="-18 -42"><path d="M-16 -46C-52 -56 -94 -48 -116 -20C-98 -6 -64 -8 -32 -24Z" fill="#2e7d6b"/><path d="M-40 -30C-62 -24 -84 -20 -102 -18" fill="none" stroke="#256b5b" stroke-width="2.5"/><g stroke-width="2.5"><circle cx="-92" cy="-26" r="8" fill="#2b5f8f"/><circle cx="-92" cy="-26" r="4" fill="#e0a23f"/><circle cx="-70" cy="-34" r="8" fill="#2b5f8f"/><circle cx="-70" cy="-34" r="4" fill="#e0a23f"/><circle cx="-48" cy="-38" r="7" fill="#2b5f8f"/><circle cx="-48" cy="-38" r="3.5" fill="#e0a23f"/></g></g><g data-leg="8 -14"><path d="M2 -14L0 2M16 -14L16 2" fill="none" stroke="#8a8a7a" stroke-width="5"/><path d="M0 2L-8 8M0 2L0 9M0 2L8 8M16 2L8 8M16 2L16 9M16 2L24 8" fill="none" stroke="#8a8a7a" stroke-width="3.5"/></g><path d="M-20 -18C-32 -44 -18 -68 6 -72C26 -75 40 -60 40 -40C40 -22 26 -10 4 -10C-6 -10 -14 -12 -20 -18Z" fill="#2b6f9e"/><path d="M26 -64C36 -54 40 -42 36 -30C32 -18 22 -12 10 -11C26 -18 32 -30 32 -44C32 -52 30 -59 26 -64Z" fill="#245b83" opacity=".5"/><path d="M-16 -60C-24 -50 -26 -36 -22 -26C-18 -38 -14 -50 -8 -58Z" fill="#ffffff" opacity=".14"/><g data-wing="-2 -48"><path d="M-2 -48C-18 -42 -26 -28 -22 -14C-10 -22 0 -34 4 -46Z" fill="#2e7d6b"/><path d="M-16 -22C-10 -28 -4 -36 0 -42M-10 -16C-5 -22 0 -29 3 -35" fill="none" stroke="#256b5b" stroke-width="2.5"/></g><g data-head="10 -64"><ellipse cx="12" cy="-56" rx="15" ry="11" fill="#2b6f9e" stroke="none"/><path d="M2 -60C4 -82 8 -96 18 -104C25 -110 36 -110 42 -103C47 -96 46 -87 39 -83C32 -79 27 -74 25 -66C24 -61 22 -58 20 -56Z" fill="#2b6f9e"/><path d="M20 -60C22 -72 27 -80 34 -85" fill="none" stroke="#245b83" stroke-width="2.5"/><path d="M44 -98L60 -93L44 -86Z" fill="#e0a23f"/><path d="M30 -106C30 -114 28 -119 26 -124M37 -108C38 -116 38 -121 38 -126M43 -105C45 -112 47 -117 49 -121" fill="none" stroke="#2b6f9e" stroke-width="2.5"/><g stroke-width="2.5"><circle cx="25" cy="-127" r="4" fill="#2b5f8f"/><circle cx="38" cy="-129" r="4" fill="#2b5f8f"/><circle cx="50" cy="-124" r="4" fill="#2b5f8f"/></g><ellipse cx="33" cy="-95" rx="8" ry="6" fill="#f3ead6" stroke="none"/><g data-eye=""><circle cx="34" cy="-95" r="4" fill="#2a2018"/><circle cx="32.6" cy="-96.6" r="1.5" fill="#ffffff"/></g><g data-lid="" opacity="0"><path d="M29 -95Q34 -90 39 -95" fill="none"/></g><path data-mouth="" d="M44 -92L56 -88L44 -84Z" fill="#7a4a2a" opacity="0"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-205 -218 365 247">
+<title>Indian peacock - Umto character</title><desc>Blue peacock with a three-layer train of 39 detailed eyespot feathers, iridescent neck, white eye markings and delicate crown crest.</desc>
+<defs>
+ <linearGradient id="peacock-train-outer" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#315d45"/><stop offset=".38" stop-color="#4c8860"/><stop offset=".72" stop-color="#93a45a"/><stop offset="1" stop-color="#d0b46b"/></linearGradient>
+ <linearGradient id="peacock-train-middle" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#295e55"/><stop offset=".5" stop-color="#508b5a"/><stop offset="1" stop-color="#b4bc71"/></linearGradient>
+ <linearGradient id="peacock-train-inner" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#285752"/><stop offset=".45" stop-color="#44866d"/><stop offset="1" stop-color="#a7b66d"/></linearGradient>
+ <linearGradient id="peacock-blue" x1=".12" y1="0" x2=".85" y2="1"><stop stop-color="#398ba8"/><stop offset=".27" stop-color="#2369aa"/><stop offset=".53" stop-color="#214e93"/><stop offset=".78" stop-color="#176e82"/><stop offset="1" stop-color="#204f66"/></linearGradient>
+ <linearGradient id="peacock-neck" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#2da0af"/><stop offset=".28" stop-color="#2579b4"/><stop offset=".60" stop-color="#244f98"/><stop offset="1" stop-color="#183f72"/></linearGradient>
+ <linearGradient id="peacock-wing-colour" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#a9ae6f"/><stop offset=".42" stop-color="#6a9368"/><stop offset=".82" stop-color="#31796b"/><stop offset="1" stop-color="#286052"/></linearGradient>
+ <linearGradient id="peacock-crest-colour" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#28628c"/><stop offset="1" stop-color="#5fb3aa"/></linearGradient>
+</defs>
+<g id="peacock" stroke-linecap="round" stroke-linejoin="round">
+<g id="peacock-train" data-tail="-25 -45"><g id="peacock-feather-0-0" transform="translate(-25 -45) rotate(-96) scale(1.02 1.392)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-1" transform="translate(-25 -45) rotate(-85.486) scale(1.02 1.41)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-2" transform="translate(-25 -45) rotate(-75.004) scale(1.02 1.427)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-3" transform="translate(-25 -45) rotate(-64.578) scale(1.02 1.444)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-4" transform="translate(-25 -45) rotate(-54.218) scale(1.02 1.461)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-5" transform="translate(-25 -45) rotate(-43.922) scale(1.02 1.478)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-6" transform="translate(-25 -45) rotate(-33.672) scale(1.02 1.496)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-7" transform="translate(-25 -45) rotate(-23.44) scale(1.02 1.513)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-8" transform="translate(-25 -45) rotate(-13.193) scale(1.02 1.53)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-9" transform="translate(-25 -45) rotate(-2.902) scale(1.02 1.513)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-10" transform="translate(-25 -45) rotate(7.451) scale(1.02 1.496)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-11" transform="translate(-25 -45) rotate(17.872) scale(1.02 1.478)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-12" transform="translate(-25 -45) rotate(28.35) scale(1.02 1.461)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-13" transform="translate(-25 -45) rotate(38.862) scale(1.02 1.444)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-14" transform="translate(-25 -45) rotate(49.377) scale(1.02 1.427)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-15" transform="translate(-25 -45) rotate(59.863) scale(1.02 1.41)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-0-16" transform="translate(-25 -45) rotate(70.295) scale(1.02 1.392)" data-train-row="0">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-outer)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-0" transform="translate(-25 -45) rotate(-90) scale(0.93 1.083)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-1" transform="translate(-25 -45) rotate(-77.028) scale(0.93 1.101)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-2" transform="translate(-25 -45) rotate(-64.088) scale(0.93 1.119)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-3" transform="translate(-25 -45) rotate(-51.203) scale(0.93 1.136)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-4" transform="translate(-25 -45) rotate(-38.385) scale(0.93 1.154)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-5" transform="translate(-25 -45) rotate(-25.631) scale(0.93 1.172)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-6" transform="translate(-25 -45) rotate(-12.922) scale(0.93 1.19)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-7" transform="translate(-25 -45) rotate(-0.232) scale(0.93 1.172)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-8" transform="translate(-25 -45) rotate(12.474) scale(0.93 1.154)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-9" transform="translate(-25 -45) rotate(25.223) scale(0.93 1.136)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-10" transform="translate(-25 -45) rotate(38.034) scale(0.93 1.119)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-11" transform="translate(-25 -45) rotate(50.914) scale(0.93 1.101)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-1-12" transform="translate(-25 -45) rotate(63.85) scale(0.93 1.083)" data-train-row="1">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-middle)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-2-0" transform="translate(-25 -45) rotate(-84) scale(0.8 0.755)" data-train-row="2">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-inner)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-2-1" transform="translate(-25 -45) rotate(-66.111) scale(0.8 0.774)" data-train-row="2">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-inner)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-2-2" transform="translate(-25 -45) rotate(-48.254) scale(0.8 0.793)" data-train-row="2">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-inner)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-2-3" transform="translate(-25 -45) rotate(-30.453) scale(0.8 0.811)" data-train-row="2">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-inner)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-2-4" transform="translate(-25 -45) rotate(-12.718) scale(0.8 0.83)" data-train-row="2">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-inner)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-2-5" transform="translate(-25 -45) rotate(4.953) scale(0.8 0.811)" data-train-row="2">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-inner)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-2-6" transform="translate(-25 -45) rotate(22.578) scale(0.8 0.793)" data-train-row="2">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-inner)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-2-7" transform="translate(-25 -45) rotate(40.185) scale(0.8 0.774)" data-train-row="2">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-inner)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g>
+<g id="peacock-feather-2-8" transform="translate(-25 -45) rotate(57.807) scale(0.8 0.755)" data-train-row="2">
+ <path d="M0 1 C-2 -19 -7 -40 -11 -62 C-15 -77 -15 -91 -8 -97 Q0 -104 8 -97 C15 -91 15 -77 11 -62 C7 -40 2 -19 0 1Z" fill="url(#peacock-train-inner)" stroke="#416b46" stroke-width=".95"/>
+ <path d="M0 -2 Q-1 -45 0 -91" fill="none" stroke="#d1bb76" stroke-width="1.05" opacity=".85"/><path d="M0 -16 Q-1.53 -22 -3.4 -27 M0 -16 Q1.53 -22 3.4 -27" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -26 Q-2.1825 -32 -4.85 -37 M0 -26 Q2.1825 -32 4.85 -37" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -36 Q-2.835 -42 -6.3 -47 M0 -36 Q2.835 -42 6.3 -47" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -46 Q-3.4875000000000003 -52 -7.75 -57 M0 -46 Q3.4875000000000003 -52 7.75 -57" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/><path d="M0 -56 Q-4.14 -62 -9.2 -67 M0 -56 Q4.14 -62 9.2 -67" fill="none" stroke="#427c54" stroke-width=".7" opacity=".72"/><path d="M0 -66 Q-4.680000000000001 -72 -10.4 -77 M0 -66 Q4.680000000000001 -72 10.4 -77" fill="none" stroke="#b0b96c" stroke-width=".7" opacity=".72"/>
+ <path d="M0 -98 C-9 -98 -12 -91 -11 -83 C-10 -75 -5 -68 0 -67 C5 -68 10 -75 11 -83 C12 -91 9 -98 0 -98Z" fill="#947c41" stroke="#d2b36a" stroke-width=".8"/>
+ <path d="M0 -95 C-7 -96 -9 -90 -8.6 -84 C-8 -77 -4 -72 0 -71 C4 -72 8 -77 8.6 -84 C9 -90 7 -96 0 -95Z" fill="#b9ad52"/>
+ <path d="M0 -92 C-6 -93 -7 -88 -6.5 -83 Q-6 -76 0 -75 Q6 -76 6.5 -83 C7 -88 6 -93 0 -92Z" fill="#388c73"/>
+ <path d="M0 -89 C-4.9 -90 -5.4 -86 -4.7 -82 Q-4 -78 0 -78 Q4 -78 4.7 -82 C5.4 -86 4.9 -90 0 -89Z" fill="#459db2"/>
+ <path d="M-3.5 -84 Q-5 -88 -1 -88 Q0 -86 1 -88 Q5 -88 3.5 -84 Q3 -81 0 -80 Q-3 -81 -3.5 -84Z" fill="#203b65"/>
+ <path d="M-7 -90 Q-6 -93 -3 -94" stroke="#f4d18a" stroke-width=".8" opacity=".85" fill="none"/>
+ </g></g>
+<g id="peacock-leg-far" data-leg="3 -37" opacity=".82" stroke="#7e7161" stroke-linecap="round" stroke-linejoin="round"><path id="peacock-leg-far-skin" d="M-0.4 -37 Q-3 -29 -4.6 -18 Q0.5 -15 0.5 -8 L5.5 -8 Q6.3 -16 0.8 -18 Q7 -30 6.5 -37 Z" fill="#b5a78e" stroke-width="1.25"/><path id="peacock-leg-far-toes" d="M0.5 -8 Q0 -7 -7 -4 Q-8 -2 -4 -3 L3 -5 L10.2 -3 Q14 -3 12 -5 L6 -7 L5.5 -8 Z" fill="#b5a78e" stroke-width="1.2"/><path id="peacock-leg-far-scales" d="M0.9 -18 L5.3 -17 M0.9 -14 L5.3 -13" fill="none" stroke-width=".85"/><path id="peacock-leg-far-claw" d="M10 -3.5 Q14 -3.7 14.6 -2 M-5 -3.5 Q-8 -3.4 -9 -2" stroke="#6c6358" fill="none" stroke-width="1.25"/></g>
+<g id="peacock-leg-near" data-leg="19 -37" opacity="1" stroke="#7e7161" stroke-linecap="round" stroke-linejoin="round"><path id="peacock-leg-near-skin" d="M15.6 -37 Q13 -29 11.4 -18 Q16.5 -11 16.5 -4 L21.5 -4 Q22.3 -12 16.8 -18 Q23 -30 22.5 -37 Z" fill="#b5a78e" stroke-width="1.25"/><path id="peacock-leg-near-toes" d="M16.5 -4 Q16 -3 9 0 Q8 2 12 1 L19 -1 L26.2 1 Q30 1 28 -1 L22 -3 L21.5 -4 Z" fill="#b5a78e" stroke-width="1.2"/><path id="peacock-leg-near-scales" d="M16.9 -14 L21.3 -13 M16.9 -10 L21.3 -9" fill="none" stroke-width=".85"/><path id="peacock-leg-near-claw" d="M26 0.5 Q30 0.3 30.6 2 M11 0.5 Q8 0.6 7 2" stroke="#6c6358" fill="none" stroke-width="1.25"/></g>
+<g id="peacock-body">
+<path d="M-46 -37 C-50 -53 -36 -66 -17 -68 C-5 -69 5 -72 9 -85 C13 -95 10 -104 16 -113 C20 -121 32 -124 40 -117 C47 -111 46 -100 38 -96 C32 -92 30 -87 30 -80 C29 -64 41 -57 42 -43 C44 -27 33 -15 14 -12 C-10 -9 -38 -20 -46 -37Z" fill="url(#peacock-blue)" stroke="#244d66" stroke-width="2.35"/>
+<path d="M15 -110 Q22 -121 34 -115 C24 -107 21 -99 23 -86 C22 -71 11 -61 8 -50 C1 -37 6 -23 17 -15 Q-8 -17 -11 -33 C-15 -53 1 -61 9 -82 Q13 -96 15 -110Z" fill="url(#peacock-neck)" opacity=".95"/>
+<path d="M17 -101 Q16 -82 7 -70 Q0 -57 1 -48" fill="none" stroke="#75c2c8" stroke-width="2.5" opacity=".65"/>
+<path d="M-33 -58 Q-20 -65 -10 -64" fill="none" stroke="#7aaba8" stroke-width="2.2" opacity=".5"/>
+<path d="M21 -75 Q26 -61 33 -52 Q40 -38 33 -27" fill="none" stroke="#173f75" stroke-width="2.1" opacity=".55"/>
+<g id="peacock-wing" data-wing="-3 -48">
+ <path d="M-3 -60 C-22 -70 -43 -57 -46 -42 C-51 -27 -61 -17 -70 -11 Q-52 -11 -42 -19 Q-46 -12 -43 -10 Q-21 -14 -10 -24 C1 -34 7 -48 -3 -60Z" fill="url(#peacock-wing-colour)" stroke="#426b56" stroke-width="2"/>
+ <path d="M-4 -58 Q-24 -64 -37 -50 Q-21 -53 -9 -49 Q-24 -43 -35 -31 Q-19 -36 -13 -42" fill="#b5b77b" opacity=".61"/>
+ <g fill="none" stroke="#376b57" stroke-width="1.35"><path d="M-9 -45 Q-23 -28 -45 -19 M-20 -48 Q-33 -34 -56 -20 M-31 -46 Q-44 -30 -62 -18 M-6 -37 Q-16 -23 -33 -16"/><path d="M-35 -53 Q-30 -47 -25 -53 M-24 -55 Q-18 -48 -12 -54 M-34 -43 Q-27 -37 -21 -43 M-24 -35 Q-18 -29 -13 -35"/></g>
+ <path d="M-6 -57 Q-24 -65 -39 -49" fill="none" stroke="#d8d39a" stroke-width="2" opacity=".72"/>
+</g>
+<g id="peacock-head" data-head="18 -95">
+ <path d="M11 -107 C12 -119 23 -126 33 -122 C44 -119 48 -110 45 -101 C42 -95 35 -91 28 -92 L21 -90 Q13 -96 11 -107Z" fill="url(#peacock-neck)" stroke="#244d66" stroke-width="2.1"/>
+ <path d="M18 -117 Q26 -123 34 -119" stroke="#6db9c5" stroke-width="2.15" fill="none" opacity=".8"/>
+ <g id="peacock-crest"><path d="M25 -120 Q19 -132 12.6 -132" fill="none" stroke="#417b9a" stroke-width="1.45"/><path d="M9.5 -137 Q12.6 -140 15.7 -137 L14.7 -131.8 Q12.6 -130 10.5 -131.8Z" fill="url(#peacock-crest-colour)" stroke="#336878" stroke-width=".8"/><path d="M25 -120 Q22 -132 18.8 -134.5" fill="none" stroke="#417b9a" stroke-width="1.45"/><path d="M15.7 -139.5 Q18.8 -142.5 21.9 -139.5 L20.9 -134.3 Q18.8 -132.5 16.7 -134.3Z" fill="url(#peacock-crest-colour)" stroke="#336878" stroke-width=".8"/><path d="M25 -120 Q25 -132 25 -137" fill="none" stroke="#417b9a" stroke-width="1.45"/><path d="M21.9 -142 Q25 -145 28.1 -142 L27.1 -136.8 Q25 -135 22.9 -136.8Z" fill="url(#peacock-crest-colour)" stroke="#336878" stroke-width=".8"/><path d="M25 -120 Q28 -132 31.2 -134.5" fill="none" stroke="#417b9a" stroke-width="1.45"/><path d="M28.1 -139.5 Q31.2 -142.5 34.3 -139.5 L33.3 -134.3 Q31.2 -132.5 29.1 -134.3Z" fill="url(#peacock-crest-colour)" stroke="#336878" stroke-width=".8"/><path d="M25 -120 Q31 -132 37.4 -132" fill="none" stroke="#417b9a" stroke-width="1.45"/><path d="M34.3 -137 Q37.4 -140 40.5 -137 L39.5 -131.8 Q37.4 -130 35.3 -131.8Z" fill="url(#peacock-crest-colour)" stroke="#336878" stroke-width=".8"/></g>
+ <path d="M24 -111 Q31 -118 40 -113 Q38 -111 34 -111 Q29 -113 24 -111Z" fill="#f6f0da"/>
+ <path d="M22 -104 Q29 -100 37 -102 L42 -106 Q40 -98 33 -97 Q25 -98 22 -104Z" fill="#f6f0da"/>
+ <g id="peacock-eye" data-eye=""><path d="M27 -107 C28 -112 34 -113 38 -110 Q42 -106 37 -103 Q30 -101 27 -107Z" fill="#d8b881" stroke="#31556c" stroke-width="1.25"/><ellipse cx="35" cy="-107" rx="3.8" ry="4.5" fill="#302c32"/><circle cx="33.7" cy="-108.9" r="1.4" fill="#fff8e8"/><circle cx="36.4" cy="-105.5" r=".65" fill="#fff8e8" opacity=".75"/></g>
+ <g id="peacock-lid" data-lid="" opacity="0"><path d="M27 -107 Q33 -103 39 -108" fill="none" stroke="#27465b" stroke-width="1.5"/></g>
+ <g id="peacock-lower-beak"><path d="M43 -107 Q49 -105 56 -105 Q51 -100 44 -101Z" fill="#b3a08a" stroke="#82715e" stroke-width="1.25"/></g>
+ <path d="M42 -111 Q48 -111 57 -105 L44 -104 Q41 -106 42 -111Z" fill="#d4c2a3" stroke="#82715e" stroke-width="1.35"/><ellipse cx="46.7" cy="-108.3" rx="1.2" ry=".75" fill="#877661"/>
+</g></g></g></svg>
