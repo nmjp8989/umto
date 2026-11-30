@@ -62,7 +62,7 @@ async function makeModel(entry){
  actorLayer.append(root);
  const parts=Object.fromEntries([...drawing.querySelectorAll('[id]')].map(n=>[n.id,n]));
  const object={entry,drawing,frame,actorLayer,root,parts,box:null,error:null};
- try{rigs[entry.rig](parts,root,'idle',200);}catch(e){object.error=e;console.warn('Animal rig preview unavailable:',entry.name,e.message);}
+ try{if(typeof rigs[entry.rig]!=='function')throw Error('Motion rig not loaded: '+entry.rig+'. Refresh the studio to load the latest scripts.');rigs[entry.rig](parts,root,'idle',200);}catch(e){object.error=e;console.warn('Animal rig preview unavailable:',entry.name,e.message);}
  return object;
 }
 function boxFor(object,motion='idle'){
@@ -80,7 +80,7 @@ function viewFor(object,scale=1,flipped=false){
 function capturePose(){const a=[];if(!model)return a;for(const el of [model.root,...model.root.querySelectorAll('[d],[transform]')])for(const key of ['d','transform']){const v=el.getAttribute(key);if(v!==null)a.push([el,key,v]);}return a;}
 function frame(){
  if(!active||!model||model.error)return;
- try{rigs[selected.rig](model.parts,model.root,mode,time+200);if(transition){const weight=UmtoMotion.smooth(time/200);for(const [el,k,from] of transition){const to=el.getAttribute(k);if(to!==null)UmtoMotion.attr(el,k,UmtoMotion.interpolateAttribute(from,to,weight));}if(weight>=1)transition=null;}}catch(e){model.error=e;playing=false;$('animalStatus').textContent='Animation error: '+e.message+' — source SVG remains available.';console.warn(e);syncPlay();}
+ try{rigs[selected.rig](model.parts,model.root,mode,time+200);if(transition){const weight=UmtoMotion.smooth(time/200);for(const [el,k,from] of transition){const to=el.getAttribute(k);if(to!==null)UmtoMotion.attr(el,k,UmtoMotion.interpolateAttribute(from,to,weight));}if(weight>=1)transition=null;}}catch(e){model.error=e;playing=false;$('animalStatus').textContent='Animation error: '+e.message+' — source SVG remains available.';console.warn(e);motionButtons();syncPlay();}
 }
 function tick(now){raf=0;if(!active||!playing||document.hidden)return;time+=last?Math.min(250,Math.max(0,now-last))*Number($('animalSpeed').value):0;last=now;frame();if(playing)raf=requestAnimationFrame(tick);}
 function stop(){playing=false;last=0;if(raf)cancelAnimationFrame(raf);raf=0;syncPlay();}
@@ -99,7 +99,7 @@ function details(){
 const labels={idle:'Idle',walk:'Walk',crawl:'Crawl',trot:'Trot',climb:'Climb uphill',strut:'Strut',run:'Run',charge:'Charge',headbutt:'Headbutt',threat:'Lower head',paw:'Paw ground',stalk:'Stalk',pounce:'Pounce',play:'Play bow',talk:'Talk',roar:'Roar',bellow:'Bellow',howl:'Howl',sleep:'Sleep',curl:'Curl into ball',defend:'Raise quills',dig:'Dig',root:'Root',groom:'Groom',sniff:'Sniff',alert:'Alert',sting:'Sting pose',feed:'Feed',nibble:'Nibble',peck:'Peck',crow:'Crow',flap:'Flap wings',forage:'Forage',fish:'Fish',call:'Call',croak:'Croak',sing:'Sing',songflight:'Song flight',cluck:'Cluck',bark:'Bark',bray:'Bray',bleat:'Bleat',moo:'Moo',grunt:'Grunt',pant:'Pant',fly:'Fly',flush:'Burst flight',hover:'Hover',land:'Land',unfold:'Open wings',open:'Open shell',close:'Close shell',snap:'Snap shut',retract:'Retract into shell',emerge:'Emerge',hide:'Hide and emerge',glide:'Glide',soar:'Soar',bank:'Bank',swoop:'Swoop',perch:'Perch',graze:'Graze',ruminate:'Chew cud','trunk-lift':'Raise trunk',sit:'Sit',kneel:'Kneel',hang:'Hang',spin:'Spin silk',rest:'Rest wings',swim:'Swim',dart:'Dart',leap:'Leap',breach:'Breach',spout:'Spout',dive:'Dive',turn:'Turn',hop:'Hop',jump:'Jump',slither:'Slither',display:'Display fan',wave:'Wave',pinch:'Pinch',sway:'Sway'};
 function motionButtons(){
  const box=$('animalMotions');box.replaceChildren();
- for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=!model||Boolean(model.error);b.onclick=()=>{transition=!reduced&&m!==mode?capturePose():null;mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();start();};box.append(b);}
+ for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=!model||Boolean(model.error);if(b.disabled)b.title=model?.error?.message||'Character is still loading';b.onclick=()=>{transition=!reduced&&m!==mode?capturePose():null;mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();start();};box.append(b);}
 }
 async function select(entry){
  selected=entry;const token=++serial;stop();model=null;transition=null;mode=reduced?'idle':(entry.defaultMode||'idle');time=0;mirror=false;zoom=1;$('animalZoom').value='100';$('animalOriginal').setAttribute('aria-pressed','true');$('animalMirror').setAttribute('aria-pressed','false');$('animalName').textContent=entry.name;$('animalStatus').textContent='Loading original SVG…';$('animalRigBadge').textContent=entry.rig==='static'?'STATIC SVG':'SVG RIG';$('animalSave').disabled=true;details();motionButtons();renderSelection();

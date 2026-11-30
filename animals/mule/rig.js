@@ -54,7 +54,7 @@ function pose(p,mode,t,o={}){
  const cycle=o.cycle??t/(run?590:trot?830:1510),phase=cycle*Math.PI*2,weight=still?0:o.weight??1;
  const graze=clamp(o.graze??(mode==='graze'?still?1:ease((t-80)/1250):0));
  const bray=mode==='bray'?(still?.8:Math.sin(Math.PI*((t%4200)/4200))**2):0;
- const bob=still?0:travel?-Math.sin(phase*2)**2*(run?3:trot?2:1)*weight:.35*Math.sin(t/850);
+ const bob=still?0:travel?-(Math.sin(phase*2)**2)*(run?3:trot?2:1)*weight:.35*Math.sin(t/850);
  set(p,'mule-assembly','transform','translate(0 '+n(bob)+')');
  const ng=neckGeometry(graze,bray,still?0:travel?Math.sin(phase)*1.8:Math.sin(t/710)*.7);
  for(const id of ['mule-neck-outline','mule-neck-skin'])set(p,id,'d',ng.skin);

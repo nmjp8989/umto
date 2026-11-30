@@ -56,7 +56,7 @@ function pose(p,mode,t,o={}){
  const neigh=mode==='neigh'?(still?.8:Math.sin(Math.PI*((t%4200)/4200))**2):0;
  const alert=mode==='alert'?ease(t/600):0;
  const kick=mode==='kick'?(still?1:Math.sin(Math.PI*Math.min(1,Math.max(0,((t%1800)-220)/880)))**2):0;
- const bob=still?0:travel?-Math.sin(phase*2)**2*(run?3:trot?2:1)*weight:.35*Math.sin(t/850);
+ const bob=still?0:travel?-(Math.sin(phase*2)**2)*(run?3:trot?2:1)*weight:.35*Math.sin(t/850);
  set(p,'wild-horse-assembly','transform','scale(1.04 1) translate(0 '+n(bob)+')');
  const ng=neckGeometry(graze,Math.max(neigh,alert*.6),still?0:travel?Math.sin(phase)*1.8:Math.sin(t/710)*.7);
  for(const id of ['wild-horse-neck-outline','wild-horse-neck-skin'])set(p,id,'d',ng.skin);

@@ -61,7 +61,7 @@ function pose(p,mode,t,o={}){
  const air=jump&&ju>.20&&ju<.67?36*Math.sin(Math.PI*(ju-.20)/.47)**2:0;
  const crouch=jump?ju<.20?10*Math.sin(Math.PI*ju/.20)**2:ju>.67&&ju<.85?9*Math.sin(Math.PI*(ju-.67)/.18)**2:0:0;
  const tuck=air/36;
- const bob=jump?crouch:still?0:travel?-Math.sin(phase*2)**2*(run?3:trot?2:1)*weight:.35*Math.sin(t/850);
+ const bob=jump?crouch:still?0:travel?-(Math.sin(phase*2)**2)*(run?3:trot?2:1)*weight:.35*Math.sin(t/850);
  set(p,'foal-assembly','transform','scale(.68 .74) translate(0 '+n(bob)+')');
  const ng=neckGeometry(graze,Math.max(neigh,alert*.6),still?0:travel?Math.sin(phase)*1.8:Math.sin(t/710)*.7);
  for(const id of ['foal-neck-outline','foal-neck-skin'])set(p,id,'d',ng.skin);

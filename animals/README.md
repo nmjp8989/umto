@@ -439,3 +439,7 @@ Independent black-and-white magpie with a white shoulder patch, pale belly, blac
 ### Common quail
 
 Compact buff-brown quail with cream feather streaks, pale eyebrow, dark throat, short tail and rounded folded wings. Independently articulated feet and flight feathers support ground walking, running, pecking, foraging and rapid flush flight. Eleven modes: idle, walk, run, peck, forage, sleep, fly, glide, flush, call and talk. Existing partridge and other characters remain unchanged.
+
+### Motion initialization correction
+
+Corrected the JavaScript exponentiation expression in the mule, wild ass, wild horse, foal and zebra rigs so each script parses and registers. The studio also reports the exact missing-rig initialization error and exposes it as the disabled button's tooltip. Script cache versions were updated.

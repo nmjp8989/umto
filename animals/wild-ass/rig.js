@@ -56,7 +56,7 @@ function pose(p,mode,t,o={}){
  const bray=mode==='bray'?(still?.8:Math.sin(Math.PI*((t%4200)/4200))**2):0;
  const alert=mode==='alert'?ease(t/600):0;
  const kick=mode==='kick'?(still?1:Math.sin(Math.PI*Math.min(1,Math.max(0,((t%1800)-220)/880)))**2):0;
- const bob=still?0:travel?-Math.sin(phase*2)**2*(run?3:trot?2:1)*weight:.35*Math.sin(t/850);
+ const bob=still?0:travel?-(Math.sin(phase*2)**2)*(run?3:trot?2:1)*weight:.35*Math.sin(t/850);
  set(p,'wild-ass-assembly','transform','scale(.94 1) translate(0 '+n(bob)+')');
  const ng=neckGeometry(graze,Math.max(bray,alert*.6),still?0:travel?Math.sin(phase)*1.8:Math.sin(t/710)*.7);
  for(const id of ['wild-ass-neck-outline','wild-ass-neck-skin'])set(p,id,'d',ng.skin);
