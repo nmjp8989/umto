@@ -96,7 +96,7 @@ function details(){
   d.append(el('a',{href:mission.href,target:'_blank',rel:'noopener',class:'animal-story'},'View character in its original story ↗'));
  }else d.append(el('p',{},'Reusable library character · not yet assigned to a story.'));
 }
-const labels={idle:'Idle',walk:'Walk',run:'Run',talk:'Talk',roar:'Roar',howl:'Howl',sleep:'Sleep',peck:'Peck',cluck:'Cluck',bark:'Bark',pant:'Pant',fly:'Fly',glide:'Glide',graze:'Graze','trunk-lift':'Raise trunk',sit:'Sit',kneel:'Kneel',hang:'Hang',rest:'Rest wings',swim:'Swim',hop:'Hop',slither:'Slither',display:'Display fan',wave:'Wave',sway:'Sway'};
+const labels={idle:'Idle',walk:'Walk',run:'Run',stalk:'Stalk',talk:'Talk',roar:'Roar',howl:'Howl',sleep:'Sleep',peck:'Peck',cluck:'Cluck',bark:'Bark',pant:'Pant',fly:'Fly',glide:'Glide',graze:'Graze','trunk-lift':'Raise trunk',sit:'Sit',kneel:'Kneel',hang:'Hang',rest:'Rest wings',swim:'Swim',hop:'Hop',slither:'Slither',display:'Display fan',wave:'Wave',sway:'Sway'};
 function motionButtons(){
  const box=$('animalMotions');box.replaceChildren();
  for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=!model||Boolean(model.error);b.onclick=()=>{transition=!reduced&&m!==mode?capturePose():null;mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();start();};box.append(b);}
