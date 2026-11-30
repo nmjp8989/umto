@@ -267,3 +267,7 @@ Reusable jackdaw for the jackdaw fables, distinct from both crow and raven. Its 
 ### Eurasian jay
 
 Reusable Eurasian jay with pinkish-brown plumage, a pale streaked crown and animated crest, pale blue iris, dark moustachial marking, white rump, dark graduated tail, and individually drawn blue-and-black barred wing coverts. Folded and flight wings have separate artwork; flight feather and barring geometry moves together as the wing bends. Both feet and the nine tail feathers articulate independently. Modes: idle, perch, walk, hop, fly, glide, forage, call and talk. A foraging pose lowers the beak toward the ground. The self-contained SVG and dedicated rig do not change existing missions or other birds.
+
+### Black kite
+
+Reusable black kite (Milvus migrans) with warm brown feather layers, pale streaked head, amber iris, yellow cere, hooked bill, broad fingered wings, pale wing windows and ten graduated tail feathers arranged in a shallow fork. Both wings deform independently, tail fan and steering follow flight mode, and the talons reach in the swoop pose. Modes: idle, perch, walk, fly, glide, soar, bank, swoop, call and talk. Soaring uses subtle wing adjustments and a slow tail steering cycle; banking changes body pitch and wing angles. Existing hawk, eagle and missions are unchanged.
