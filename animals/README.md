@@ -435,3 +435,7 @@ Independent green parrot with male-style rose and dark neck ring, curved crimson
 ### Eurasian magpie
 
 Independent black-and-white magpie with a white shoulder patch, pale belly, black head, pointed bill, iridescent blue-green wings and six graduated long tail feathers. Both flight wings have separately generated feather shapes and white patches that follow their deformation. Twelve modes: idle, walk, hop, fly, glide, land, peck, preen, tail-flick, sleep, call and talk. Audio not included. Other character assets and missions remain unchanged.
+
+### Common quail
+
+Compact buff-brown quail with cream feather streaks, pale eyebrow, dark throat, short tail and rounded folded wings. Independently articulated feet and flight feathers support ground walking, running, pecking, foraging and rapid flush flight. Eleven modes: idle, walk, run, peck, forage, sleep, fly, glide, flush, call and talk. Existing partridge and other characters remain unchanged.
