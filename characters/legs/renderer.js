@@ -27,12 +27,18 @@ function rigLegSvg(side,pose,view){
  const knee={x:standingKneeX(p,ankle),y:380},foot={x:ankle,y:740};
  const bare=!!p.length||p.skirt,colour=bare?'url(#skinFill)':state.trouserColour;
  const folds=p.gathered?rigDetail('M-64 70 Q-62 174 -24 205 M60 90 Q56 213 22 251 M-25 286 Q-8 310 14 311',3):'';
+ // Churidar gathers are attached at the ankle, so they travel with the
+ // shin when walking instead of remaining fixed on the standing silhouette.
+ const ankleFolds=p.ankleGather?[-74,-55,-36,-17].map((y,i)=>{
+  const w=p.cuff*(.66+i*.06);
+  return `<path d="M${-w} ${y} Q0 ${y+8} ${w} ${y-2}" fill="none" stroke="${bodyShade(state.trouserColour,.23)}" stroke-width="3" stroke-linecap="round"/>`;
+ }).join(''):'';
  return `<g data-rig-leg="${side}" transform="translate(${bodyCameraX(627,turn)} 1450) scale(${(bodyCameraX(627+side*p.hip,turn)-bodyCameraX(627,turn))/p.hip} 1)"><g data-rig-hip>`+
  `<path data-leg-surface fill="${colour}" d="${legOutline(p,knee,foot)}"/>`+
  (p.length?`<path data-shorts fill="${state.trouserColour}" d="${shortsOutline(p,knee)}"/>`:'')+
  `<g data-moving-leg-details>${bottomDetailsSvg(p)}</g><g data-rig-knee transform="translate(${knee.x} 380)">${folds}`+
  `<g data-rig-ankle transform="translate(${ankle-knee.x} 360) scale(${turn&&side!==turn?-1:1} 1)">`+
- `<g data-rig-foot transform="translate(0 111) scale(${bodyShapeProfile().foot} ${Math.max(1,bodyShapeProfile().foot/bodyHeight())}) translate(0 -111)">`+
+ ankleFolds+`<g data-rig-foot transform="translate(0 111) scale(${bodyShapeProfile().foot} ${Math.max(1,bodyShapeProfile().foot/bodyHeight())}) translate(0 -111)">`+
  (p.cuffed?rigFill(`M${-p.cuff} -18 H${p.cuff} V5 H${-p.cuff}Z`,bodyShade(state.trouserColour,.2)):'')+
  (garmentDesign().jutti?juttiSvg(turn):sneakerSvg(turn))+'</g></g></g></g></g>';
 }

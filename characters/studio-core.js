@@ -171,13 +171,16 @@ const standingPoses={relaxed:'Relaxed standing',straight:'Straight standing',wid
 catalogs.pose=standingPoses;catalogs.framing={head:'Headshot',full:'Full body'};
 function poseTile(key){return `<svg viewBox="220 800 820 1600" aria-hidden="true">${bodyRigSvg(key,'front',true)}</svg>`;}
 function clothingTile(key,section='shirt'){
- const oldShirt=state.shirt,oldBottom=state.bottom,oldColour=state.shirtColour;
+ const oldShirt=state.shirt,oldBottom=state.bottom,oldColour=state.shirtColour,oldTrouser=state.trouserColour,oldShoe=state.shoeColour,oldFrame=state.framing;
  try{
-  if(section==='bottom'){state.bottom=key;state.shirt='crew';}else {state.shirt=key;if(WARDROBE[key]?.suggestedColour)state.shirtColour=WARDROBE[key].suggestedColour;}
-  const full=section!=='shirt',box=section==='bottom'?'220 1310 820 1050':section==='dress'?'220 880 820 1500':'220 900 814 650';
+  const outfit=section!=='bottom'&&WARDROBE[key]?.outfitDefaults;
+  if(section==='bottom'){state.bottom=key;state.shirt='crew';}else {state.shirt=key;if(WARDROBE[key]?.suggestedColour)state.shirtColour=WARDROBE[key].suggestedColour;if(outfit)Object.assign(state,outfit);}
+  const full=section!=='shirt'||!!outfit;
+  if(outfit)state.framing='full';
+  const box=section==='bottom'?'220 1310 820 1050':section==='dress'||outfit?'220 810 820 1550':'220 900 814 650';
   const art=bodyRigSvg('straight','front',full),prefix='clothes-'+section+'-'+key+'-';
   return `<svg viewBox="${box}" aria-hidden="true">${art.replace(/id="([^"]+)"/g,(_,id)=>`id="${prefix+id}"`).replace(/url\(#([^)]*)\)/g,(_,id)=>id==='skinFill'?'url(#skinFill)':`url(#${prefix+id})`)}</svg>`;
- }finally{state.shirt=oldShirt;state.bottom=oldBottom;state.shirtColour=oldColour;}
+ }finally{state.shirt=oldShirt;state.bottom=oldBottom;state.shirtColour=oldColour;state.trouserColour=oldTrouser;state.shoeColour=oldShoe;state.framing=oldFrame;}
 }
 function bodySizeTile(key){
  const old=state.bodyType,frame=state.framing;

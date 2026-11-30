@@ -55,3 +55,7 @@ References consulted (2026-11-29):
 ### Sikh gallery portrait refinements
 
 The `naturalChild`, `naturalYouth`, `naturalSoft`, `naturalStrong`, `naturalMature`, and `naturalToddler` profiles in `eyes/renderer.js` provide individual eye shapes, clipped brown irises, clean upper/lower lids, and expression/gaze support. Gallery assignments live in `sikhPortraitEyeStyles` in `studio-ui.js`; Harpreet retains `warmAlmond`. Mrs. Kaur uses the editable `hairstyles/sweptLowBun.svg`, phulkari kameez with shoulder dupatta and salwar. The original presets' IDs and all unrelated eye/hairstyle options remain available.
+
+### Formal Punjabi achkan
+
+`formalAchkan` in `clothing/renderer.js` adds an elegant deep-blue, knee-length formal coat with a standing collar, gold-coloured brocade detailing, buttoned front, embroidered hem/cuffs, and a coordinated cream churidar (`churidar`) and jutti. Choosing the top applies its matching bottoms and shoe colours as a starting point; headwear and all colours remain individually editable. The garment and sleeve details reuse the existing moving torso/elbow layers; trouser gathers follow the ankle rig. The original sherwani and other outfits remain unchanged. Reference: https://www.theknot.com/content/sikh-wedding and https://apnaorg.com/books/english/sikhs-legacy-of-the-punjab/sikhs-legacy-of-the-punjab.pdf (Sikh groom and bridal clothing). This is a formal fashion option, not a religious uniform.

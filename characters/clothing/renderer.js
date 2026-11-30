@@ -71,6 +71,7 @@ Object.assign(WARDROBE,{
  kurtaChunni:{label:'Kurta with draped chunni',template:'tunic',neck:'round',sleeve:.74,hem:1790,flare:35,dupatta:true,trim:'embroidery',suggestedColour:'#487d80'},
  salwarChunni:{label:'Long kurta with chunni',template:'dress',neck:'round',sleeve:1,hem:1970,flare:50,dupatta:true,suggestedColour:'#a5647e'},
  sherwani:{label:'Sherwani · formal long coat',template:'tunic',neck:'high',sleeve:1,hem:1850,flare:22,buttons:true,trim:'piping',suggestedColour:'#70436e'},
+ formalAchkan:{label:'Sikh formal achkan · embroidered',template:'tunic',neck:'high',sleeve:1,hem:1845,flare:28,trim:'formalBrocade',cuffTrim:'brocade',jutti:true,suggestedColour:'#284263',outfitDefaults:{bottom:'churidar',trouserColour:'#f1e5cf',shoeColour:'#77542d'}},
  punjabiVestKurta:{label:'Punjabi waistcoat & kurta',template:'tunic',hem:1800,flare:12,sleeve:1,sleeveColour:'#f3efe4',layeredVest:true,jutti:true,suggestedColour:'#b99a32'},
  nehruVest:{label:'Nehru waistcoat & shirt',template:'long',neck:'high',sleeveColour:'#f5f0e7',buttons:true,pocket:true,suggestedColour:'#bb9140'},
  suitTie:{label:'Business suit & tie',template:'jacket',neck:'lapel',tie:true,pocket:true,suggestedColour:'#364e62'},
@@ -91,6 +92,7 @@ Object.assign(WARDROBE,{
 const BOTTOMS={
  straight:{label:'Straight trousers',hip:183,knee:66,cuff:51},
  slim:{label:'Slim trousers',hip:171,knee:55,cuff:41},
+ churidar:{label:'Churidar · fitted gathered trousers',hip:178,knee:57,cuff:40,ankleGather:true},
  jeans:{label:'Classic jeans',hip:185,knee:68,cuff:53,seams:true},
  chinos:{label:'Chinos',hip:180,knee:63,cuff:49,crease:true},
  wide:{label:'Wide-leg trousers',hip:203,knee:94,cuff:90},
@@ -184,6 +186,7 @@ function garmentBodiceSvg(){
   a+=`<defs><clipPath id="regionalTrim"><path d="${body}"/></clipPath></defs><g clip-path="url(#regionalTrim)">`;
   const accent=bodyShade(rigCloth(),.33),gold='#e7c57c';
   if(d.trim==='piping')a+=`<path d="M546 1009 Q627 1085 708 1009 M642 1065 V${hem-25}" fill="none" stroke="${gold}" stroke-width="7"/>`;
+  if(d.trim==='formalBrocade')a+=formalBrocadeSvg(hem,half);
   if(d.trim==='wideBand')a+=rigFill(`M530 995 L657 1140 L740 1000 L766 1010 L658 1183 L504 1010Z`,accent)+rigFill('M414 1350 H840 V1413 H414Z',accent);
   if(d.trim==='pleats')for(const x of [499,514,529,725,740,755])a+=rigDetail(`M${x} 1080 V${hem-35}`,2);
   if(d.trim==='embroidery'){
@@ -206,6 +209,7 @@ function garmentBodiceSvg(){
  if(d.panel)a+=rigDetail('M545 1007 L407 1195 M709 1007 L847 1195',4);
  if(d.rib)a+=rigDetail(`M${627-half+12} ${hem-31} Q627 ${hem-12} ${627+half-12} ${hem-31}`,4);
  if(d.neck==='high')a+=rigFill('M542 1005 V948 Q627 925 712 948 V1005 Q627 1080 542 1005Z')+rigDetail('M542 948 Q627 971 712 948 M542 1005 Q627 1030 712 1005',3);
+ if(d.trim==='formalBrocade')a+=formalAchkanCollarSvg();
  if(d.neck==='henley')a+=rigDetail('M608 1053 V1165 H646 V1053',3)+rigDetail('M627 1080 V1084 M627 1120 V1124',5);
  if(d.neck==='wrap')a+=rigDetail(`M542 1005 L735 ${Math.min(1390,hem-30)} M712 1005 L627 1130`,3);
  if(d.zip) a+=rigDetail(`M627 1063 V${hem-27}`,4)+rigFill('M619 1130 H635 V1153 H619Z',bodyShade(rigCloth(),.35));
@@ -270,3 +274,58 @@ function punjabiVestKurtaSvg(hem,half){
  return art;
 }
 
+
+// Formal achkan embroidery remains in the same moving bodice and cuff
+// coordinate spaces as the rest of the wardrobe. No static arm overlays.
+function formalGoldLine(d,w=3,opacity=1,colour='#ddbb76'){
+ return `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${w}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function formalLeaf(x,y,side=1,scale=1){
+ const sx=v=>Number((x+v*side*scale).toFixed(2)),sy=v=>Number((y+v*scale).toFixed(2));
+ const d=`M${sx(0)} ${sy(0)} Q${sx(13)} ${sy(-22)} ${sx(27)} ${sy(-19)} Q${sx(25)} ${sy(-4)} ${sx(0)} ${sy(0)}Z`;
+ return `<path d="${d}" fill="#d8b773" opacity=".72"/>`+formalGoldLine(`M${sx(0)} ${sy(0)} Q${sx(12)} ${sy(-11)} ${sx(22)} ${sy(-16)}`,1.7,.88,'#f0d5a0');
+}
+function formalBrocadeSvg(hem,half){
+ const c=rigCloth(),deep=bodyShade(c,.20);
+ let a=rigFill(`M589 1024 H665 L666 ${hem+28} H588Z`,deep);
+ // Small tone-on-tone woven motifs, rather than large symbols or jewellery.
+ for(let y=1160;y<hem-65;y+=100){
+  const offset=(Math.round((y-1160)/100)%2)*18;
+  for(const x of [477+offset,539+offset,716-offset,778-offset]){
+   a+=formalGoldLine(`M${x} ${y-10} Q${x+7} ${y} ${x} ${y+10} Q${x-7} ${y} ${x} ${y-10}Z`,2,.23,'#e1c286');
+  }
+ }
+ a+=formalGoldLine(`M591 1039 L591 ${hem+15} M663 1039 L663 ${hem+15}`,5,.95);
+ a+=formalGoldLine(`M597 1055 V${hem+10} M657 1055 V${hem+10}`,2,.9,'#f1d69e');
+ a+=formalGoldLine(`M627 1037 V${hem+14}`,2.8,.7,'#17181c');
+ for(let y=1093;y<hem-50;y+=61){
+  a+=`<circle cx="627" cy="${y}" r="10" fill="#9d7841"/><circle cx="627" cy="${y-1}" r="7.5" fill="#ddbd77"/><circle cx="625" cy="${y-3}" r="2.7" fill="#fff0bd" opacity=".85"/>`;
+  a+=formalGoldLine(`M609 ${y-17} Q614 ${y-7} 609 ${y+4} Q604 ${y+14} 609 ${y+24} M645 ${y-17} Q640 ${y-7} 645 ${y+4} Q650 ${y+14} 645 ${y+24}`,2.5,.85);
+ }
+ // Fine floral embroidery follows the curved hem and is clipped to the coat.
+ const l=627-half,r=627+half;
+ a+=rigFill(`M${l-10} ${hem-65} Q627 ${hem-35} ${r+10} ${hem-65} L${r+10} ${hem+18} Q627 ${hem+42} ${l-10} ${hem+18}Z`,deep);
+ a+=formalGoldLine(`M${l} ${hem-64} Q627 ${hem-36} ${r} ${hem-64} M${l} ${hem-11} Q627 ${hem+16} ${r} ${hem-11}`,5,.98);
+ for(let x=l+23;x<r-10;x+=39){
+  const arc=1-Math.pow((x-627)/half,2),y=hem-27+12*arc;
+  a+=formalLeaf(x,y,1,.7)+formalLeaf(x+20,y+4,-1,.56);
+  a+=formalGoldLine(`M${x} ${y+3} Q${x+12} ${y-6} ${x+31} ${y+2}`,2,.86);
+ }
+ return a;
+}
+function formalAchkanCollarSvg(){
+ let a=formalGoldLine('M544 950 Q627 974 710 950 M544 1003 Q627 1028 710 1003',4.5,.95);
+ for(let x=562;x<=692;x+=21){
+  const y=984+7*(1-Math.abs(x-627)/80);
+  a+=formalGoldLine(`M${x-5} ${y} L${x} ${y-8} L${x+5} ${y} L${x} ${y+8}Z`,2.7,.88);
+ }
+ return a;
+}
+function formalAchkanCuffSvg(fore,cloth){
+ let a=rigFill(`M-39 ${fore-62} Q0 ${fore-56} 39 ${fore-62} L35 ${fore-5} Q0 ${fore+3} -35 ${fore-5}Z`,bodyShade(cloth,.18));
+ a+=formalGoldLine(`M-38 ${fore-59} Q0 ${fore-51} 38 ${fore-59} M-34 ${fore-9} Q0 ${fore-1} 34 ${fore-9}`,4,.96);
+ for(let x=-24;x<=24;x+=16){
+  a+=formalGoldLine(`M${x-5} ${fore-34} L${x} ${fore-43} L${x+5} ${fore-34} L${x} ${fore-25}Z`,2.5,.95);
+ }
+ return a;
+}

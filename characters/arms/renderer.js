@@ -53,7 +53,8 @@ function rigArmSvg(side,view=cameraView){
    sleeve=`<path data-sleeve-surface="" d="${longSleevePath(0)}" fill="${cloth}"/>`+
     `<g transform="translate(0 ${upper})"><g data-sleeve-elbow>`+
     rigFill(`M-34 ${fore-26} Q0 ${fore-18} 34 ${fore-26} L35 ${fore-5} Q0 ${fore+3} -35 ${fore-5}Z`,bodyShade(cloth,.09))+
-    rigDetail(`M-35 ${fore-5} Q0 ${fore+3} 35 ${fore-5}`,3.5)+'</g></g>';
+    rigDetail(`M-35 ${fore-5} Q0 ${fore+3} 35 ${fore-5}`,3.5)+
+    (t.cuffTrim==='brocade'?formalAchkanCuffSvg(fore,cloth):'')+'</g></g>';
   }else{
    const end=t.sleeve*upper,inside=60-end*.045,outside=66-end*.043;
    const crown='M-63 54 C-61 21 -33 -1 -6 2 C28 6 53 30 60 64';
