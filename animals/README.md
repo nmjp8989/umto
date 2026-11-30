@@ -255,3 +255,7 @@ Reusable wild boar for Aesop's wild-boar fables. A high muscular shoulder, slopi
 ### Eurasian lynx
 
 Reusable lynx with a compact tawny spotted coat, long legs, broad furry paws, short black-tipped tail, pronounced cheek ruffs, dark ear tufts and expressive green-gold eyes. Solid spots distinguish it from the leopard's rosettes. Continuous coat contours join the four articulated limbs; the spot placement follows the moving body and limbs. Modes: idle, walk, run, stalk, pounce, sit, sleep, call and talk. A dedicated pounce cycle includes a preparatory crouch, hind-leg push-off, aerial reach and forepaw-first landing. The character is independent of existing feline rigs and does not modify any mission.
+
+### Common raven
+
+Reusable common raven, distinct from the existing crow: heavier curved bill, blue-black sheen, shaggy throat hackles, broad individually drawn wing feathers and a graduated nine-feather wedge tail. The two flight wings deform separately; the tail fans and the feet articulate for perching, walking and flight. Modes: idle, perch, walk, hop, fly, glide, peck, call and talk. The beak opens independently with coordinated throat movement. Neutral SVG is self-contained, and the existing crow and missions remain unchanged.
