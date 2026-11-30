@@ -367,3 +367,7 @@ Separate adult male deer with branching tapered antlers, chestnut coat, darker t
 ### Red deer hind (doe)
 
 Independent adult female deer derived from the red deer family's deforming limb system, with a smaller silhouette, antler-free head, enlarged ears, dark expressive eyes, lighter tawny coat and smooth neck. Articulated gait, leaps, alert ears, grazing, grounded sleep, call and speech. Existing deer and stag assets remain unchanged.
+
+### Spotted fawn
+
+Independent juvenile red deer, with a smaller body, rounder face, larger eyes and ears, cream camouflage spots, pale rump and articulated legs. Spot marks are clipped to the deforming coat and move with it. Modes: idle, walk, trot, run, leap, alert, sniff, graze, sleep, call and talk. Faster juvenile gait and ear flicks, coordinated jaw and tongue, and grounded resting pose. Existing stag, doe and deer assets are unchanged.
