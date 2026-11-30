@@ -383,3 +383,7 @@ Independent steppe horse inspired by Przewalski's horse: stockier golden dun bod
 ### Chestnut foal
 
 Independent juvenile horse with a smaller rounded body, long slender legs, cream facial marking, soft dark eyes, slightly oversized ears, short chestnut mane and fluffy tail. Uses continuously articulated single-hoof limbs, a deforming neck, faster juvenile walk, diagonal trot, gallop and a separate playful jump cycle with crouch, tucked legs, flight and landing. Also includes alert, kick, graze, neigh and talk. Existing adult horses and equids remain unchanged.
+
+### Hippopotamus
+
+Independent grey-violet hippopotamus with a rounded barrel, broad pink-grey muzzle, high-set eyes and nostrils, small animated ears, short tail and four rounded toenails per foot. Continuous limb geometry supports grounded gait and a low sleeping pose. The jaw, teeth, tongue and mouth cavity animate together for a large yawn, grunt and speech. Modes: idle, walk, run, wade (slow stepping, without a water layer), graze, sleep, yawn, grunt and talk. Existing animals and missions remain unchanged.
