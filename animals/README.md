@@ -355,3 +355,7 @@ Independent adult cow with a modest shoulder hump, cream and caramel coat, long 
 ### Bull (Indian zebu-inspired)
 
 Independent adult male cattle character with reddish-brown coat, exaggerated muscular shoulder hump, strong neck and chest, long curved horns, soft dewlap, dark lower legs, cloven hooves, broad muzzle and flexible tufted tail. Continuous geometry follows the articulated head, with separate shoulder shading and deforming legs. Modes: idle, walk, trot, run, lower head, paw ground, charge, graze, chew cud, sleep, moo and talk. Pawing uses the near forehoof while the other three feet remain grounded; charge uses a lowered head and faster gait. No contact partner or dust effect is included. Sleep folds the legs and lowers the torso. Mooing is visual only; story audio can drive mouth opening. Existing cow, ox and missions remain unchanged.
+
+### Calf (Indian zebu-inspired)
+
+Independent juvenile bovine with a tawny and cream coat, modest developing shoulder hump, rounded head, large floppy ears, small horn buds, wide pink-brown muzzle, slender articulated legs, cloven hooves and a shorter tufted tail. Neck and dewlap deform with the head, and overlapping shared-coat shapes conceal near-limb seams. Modes: idle, walk, trot, run, jump, graze, sleep, moo and talk. The jump has preparatory crouch, airborne tuck and recovery; sleeping folds the legs and lowers the body. Mooing is visual only. Neutral SVG is self-contained; adult cattle and missions remain unchanged.
