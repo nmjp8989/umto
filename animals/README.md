@@ -427,3 +427,7 @@ Independent green cicada with a segmented abdomen, translucent separately articu
 ### Griffon vulture
 
 Independent tan vulture with pale feather ruff, bare grey head and hooked beak. Broad wings with ten separate flight feathers on each side deform about fixed shoulder roots. Folded wings, articulated feet, feeding, grounded resting posture and expressive mouth are included. Eleven modes: idle, walk, fly, glide, soar, bank, land, feed, sleep, call and talk. Existing assets and missions unchanged.
+
+### Indian rose-ringed parakeet (parrot)
+
+Independent green parrot with male-style rose and dark neck ring, curved crimson beak, teal-tipped long tail, gripping toes, and two deforming wing fans with nine separate flight feathers per side. Eleven modes: idle, walk, hop, fly, glide, land, feed, preen, sleep, call and talk. Call and talk animate the beak, not audio. Existing character assets and missions remain unchanged.
