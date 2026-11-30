@@ -283,3 +283,7 @@ Reusable male common pheasant with copper-gold scalloped plumage, layered barred
 ### Partridge (grey francolin)
 
 Reusable Indian grey francolin-inspired partridge (teetar), with a rounded buff-brown body, finely barred plumage, russet facial patch, pale throat and dark throat necklace, chestnut short tail, detailed toes and pink-grey legs. The wing feather bars move with their respective shapes during flight, and the neck articulates for ground pecking, calling and resting. Modes: idle, walk, run, peck, forage, sleep, fly, glide, burst flight, call and talk. The dedicated flush cycle depicts rapid takeoff, short climb, descent and landing. Neutral SVG is self-contained; the existing pheasant and other birds are unchanged.
+
+### Paper wasp
+
+Reusable paper wasp for the wasp fables. The slender yellow-and-dark banded abdomen attaches through a narrow petiole, distinct from the existing bee. Six long articulated legs follow a tripod walking gait, and two pairs of translucent, veined wings have separate geometry and coordinated movement. Long curved antennae, shaded compound eyes with facet detail and articulated mandibles provide expressive close-ups. Modes: idle, walk, run, fly, hover, groom, feed, sting pose and talk. The abdomen pivots at the waist in the defensive pose; no target or injury is depicted. The neutral SVG is self-contained; existing insects and stories remain unchanged.
