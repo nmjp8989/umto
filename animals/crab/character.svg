@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-150 -156 300 174">
+ <title>Crab — Umto storybook character</title>
+ <desc>Warm orange-red coastal crab with a rounded sculpted carapace, expressive raised eyes, four pairs of jointed walking legs and two separately hinged pincers.</desc>
+ <defs>
+ <radialGradient id="crab-shell" cx=".37" cy=".16" r=".93"><stop stop-color="#ffce8a"/><stop offset=".27" stop-color="#e5a05f"/><stop offset=".55" stop-color="#c7754b"/><stop offset=".82" stop-color="#b4533d"/><stop offset="1" stop-color="#934636"/></radialGradient>
+ <linearGradient id="crab-limb" x1=".08" y1=".03" x2=".88" y2="1"><stop stop-color="#f0b477"/><stop offset=".42" stop-color="#d88b57"/><stop offset=".73" stop-color="#bb6244"/><stop offset="1" stop-color="#934b39"/></linearGradient>
+ <linearGradient id="crab-far-limb" x1=".08" y1="0" x2=".8" y2="1"><stop stop-color="#cc8b5c"/><stop offset=".52" stop-color="#af6848"/><stop offset="1" stop-color="#864936"/></linearGradient>
+ <radialGradient id="crab-palm" cx=".36" cy=".22" r=".94"><stop stop-color="#ffca87"/><stop offset=".36" stop-color="#eaa167"/><stop offset=".72" stop-color="#c8754d"/><stop offset="1" stop-color="#a54b3a"/></radialGradient>
+ <linearGradient id="crab-pincer" x1=".1" y1=".03" x2=".85" y2="1"><stop stop-color="#efae72"/><stop offset=".52" stop-color="#d57f53"/><stop offset="1" stop-color="#a64d3e"/></linearGradient>
+ <linearGradient id="crab-ivory" x1=".08" y1="0" x2=".85" y2="1"><stop stop-color="#fff3d6"/><stop offset=".57" stop-color="#e8c79d"/><stop offset="1" stop-color="#bd8d67"/></linearGradient>
+ <radialGradient id="crab-eye-iris" cx=".3" cy=".23" r=".85"><stop stop-color="#c99c5e"/><stop offset=".47" stop-color="#916a43"/><stop offset="1" stop-color="#4a352a"/></radialGradient>
+ </defs>
+ <g id="crab" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Four walking legs on each side. The chelipeds are separate from these eight legs. -->
+ <g id="crab-leg-left-0" data-crab-walking-leg="left-0">
+ <path id="crab-leg-left-0-skin" d="M-34.71 -80.48 C-39.82 -82.07 -81.13 -99.54 -88.52 -97.22 C-95.91 -94.89 -110.79 -62.91 -112.45 -56.03 C-114.12 -49.14 -106.69 -27.7 -106.08 -24.72 Q-106 -22 -101.92 -25.28 C-102.07 -27.98 -105.11 -48.08 -103.55 -53.73 C-101.98 -59.39 -91.39 -83.85 -85.48 -84.78 C-79.57 -85.71 -45.49 -65.54 -41.29 -63.52 Q-34 -72 -34.71 -80.48Z" fill="url(#crab-far-limb)" stroke="#9c543b" stroke-width="1.65"/>
+ <path id="crab-leg-left-0-crease" d="M-88.22 -95.97 Q-88.2 -89.8 -85.78 -86.03 M-111.56 -55.8 Q-109.2 -53.68 -104.44 -53.96" stroke="#9f583e" stroke-width="1.45" opacity=".83" fill="none"/>
+ <path id="crab-leg-left-0-light" d="M-44 -76 Q-79 -98 -87 -94 Q-108 -58.88 -101 -30" stroke="#f3c18b" stroke-width="1.35" opacity=".7" fill="none"/>
+ </g>
+<g id="crab-leg-right-0" data-crab-walking-leg="right-0">
+ <path id="crab-leg-right-0-skin" d="M41.29 -63.52 C45.49 -65.54 79.57 -85.71 85.48 -84.78 C91.39 -83.85 101.98 -59.39 103.55 -53.73 C105.11 -48.08 102.07 -27.98 101.92 -25.28 Q106 -22 106.08 -24.72 C106.69 -27.7 114.12 -49.14 112.45 -56.03 C110.79 -62.91 95.91 -94.89 88.52 -97.22 C81.13 -99.54 39.82 -82.07 34.71 -80.48 Q34 -72 41.29 -63.52Z" fill="url(#crab-far-limb)" stroke="#9c543b" stroke-width="1.65"/>
+ <path id="crab-leg-right-0-crease" d="M85.78 -86.03 Q88.2 -89.8 88.22 -95.97 M104.44 -53.96 Q109.2 -53.68 111.56 -55.8" stroke="#9f583e" stroke-width="1.45" opacity=".83" fill="none"/>
+ <path id="crab-leg-right-0-light" d="M44 -76 Q79 -98 87 -94 Q108 -58.88 101 -30" stroke="#f3c18b" stroke-width="1.35" opacity=".7" fill="none"/>
+ </g>
+<g id="crab-leg-left-1" data-crab-walking-leg="left-1">
+ <path id="crab-leg-left-1-skin" d="M-45.66 -68.28 C-50.41 -69.28 -88.65 -81.17 -95.6 -78.83 C-102.56 -76.5 -115.88 -49.66 -118.86 -43.66 C-121.84 -37.67 -126.2 -18.39 -126.97 -15.74 Q-127 -12 -123.03 -14.26 C-121.9 -16.66 -114.05 -34.51 -111.14 -39.54 C-108.23 -44.56 -98.17 -66.01 -92.4 -67.17 C-86.62 -68.32 -54.33 -53.19 -50.34 -51.72 Q-44 -60 -45.66 -68.28Z" fill="url(#crab-far-limb)" stroke="#9c543b" stroke-width="1.65"/>
+ <path id="crab-leg-left-1-crease" d="M-95.28 -77.67 Q-95.2 -71.8 -92.72 -68.33 M-118.09 -43.25 Q-116.2 -40.4 -111.91 -39.95" stroke="#9f583e" stroke-width="1.45" opacity=".83" fill="none"/>
+ <path id="crab-leg-left-1-light" d="M-54 -64 Q-86 -80 -94 -76 Q-115 -45.6 -122 -20" stroke="#f3c18b" stroke-width="1.35" opacity=".7" fill="none"/>
+ </g>
+<g id="crab-leg-right-1" data-crab-walking-leg="right-1">
+ <path id="crab-leg-right-1-skin" d="M50.34 -51.72 C54.33 -53.19 86.62 -68.32 92.4 -67.17 C98.17 -66.01 108.23 -44.56 111.14 -39.54 C114.05 -34.51 121.9 -16.66 123.03 -14.26 Q127 -12 126.97 -15.74 C126.2 -18.39 121.84 -37.67 118.86 -43.66 C115.88 -49.66 102.56 -76.5 95.6 -78.83 C88.65 -81.17 50.41 -69.28 45.66 -68.28 Q44 -60 50.34 -51.72Z" fill="url(#crab-far-limb)" stroke="#9c543b" stroke-width="1.65"/>
+ <path id="crab-leg-right-1-crease" d="M92.72 -68.33 Q95.2 -71.8 95.28 -77.67 M111.91 -39.95 Q116.2 -40.4 118.09 -43.25" stroke="#9f583e" stroke-width="1.45" opacity=".83" fill="none"/>
+ <path id="crab-leg-right-1-light" d="M54 -64 Q86 -80 94 -76 Q115 -45.6 122 -20" stroke="#f3c18b" stroke-width="1.35" opacity=".7" fill="none"/>
+ </g>
+<g id="crab-leg-left-2" data-crab-walking-leg="left-2">
+ <path id="crab-leg-left-2-skin" d="M-51 -56.1 C-55 -55.83 -87.56 -55.92 -93.11 -53.29 C-98.66 -50.66 -106.71 -32.78 -109.42 -28.4 C-112.14 -24.03 -120.55 -9.22 -121.72 -7.2 Q-122 -3 -118.28 -4.8 C-116.79 -6.59 -105.37 -20.07 -102.58 -23.68 C-99.78 -27.28 -93.79 -41.17 -88.89 -42.71 C-83.99 -44.25 -54.6 -40.17 -51 -39.9 Q-47 -48 -51 -56.1Z" fill="url(#crab-limb)" stroke="#9c543b" stroke-width="1.9"/>
+ <path id="crab-leg-left-2-crease" d="M-92.69 -52.23 Q-92.2 -46.8 -89.31 -43.77 M-108.74 -27.93 Q-107.2 -24.84 -103.26 -24.15" stroke="#9f583e" stroke-width="1.45" opacity=".83" fill="none"/>
+ <path id="crab-leg-left-2-light" d="M-57 -52 Q-83 -55 -91 -51 Q-106 -30.04 -117 -11" stroke="#f3c18b" stroke-width="1.35" opacity=".7" fill="none"/>
+ </g>
+<g id="crab-leg-right-2" data-crab-walking-leg="right-2">
+ <path id="crab-leg-right-2-skin" d="M51 -39.9 C54.6 -40.17 83.99 -44.25 88.89 -42.71 C93.79 -41.17 99.78 -27.28 102.58 -23.68 C105.37 -20.07 116.79 -6.59 118.28 -4.8 Q122 -3 121.72 -7.2 C120.55 -9.22 112.14 -24.03 109.42 -28.4 C106.71 -32.78 98.66 -50.66 93.11 -53.29 C87.56 -55.92 55 -55.83 51 -56.1 Q47 -48 51 -39.9Z" fill="url(#crab-limb)" stroke="#9c543b" stroke-width="1.9"/>
+ <path id="crab-leg-right-2-crease" d="M89.31 -43.77 Q92.2 -46.8 92.69 -52.23 M103.26 -24.15 Q107.2 -24.84 108.74 -27.93" stroke="#9f583e" stroke-width="1.45" opacity=".83" fill="none"/>
+ <path id="crab-leg-right-2-light" d="M57 -52 Q83 -55 91 -51 Q106 -30.04 117 -11" stroke="#f3c18b" stroke-width="1.35" opacity=".7" fill="none"/>
+ </g>
+<g id="crab-leg-left-3" data-crab-walking-leg="left-3">
+ <path id="crab-leg-left-3-skin" d="M-46.02 -42.97 C-48.83 -41.52 -71.71 -30.22 -75.58 -27.69 C-79.45 -25.15 -84.73 -18.58 -86.72 -16.28 C-88.71 -13.98 -95.58 -4.67 -96.51 -3.46 Q-97 1 -93.49 -0.54 C-92.33 -1.5 -83.47 -8.89 -81.28 -10.58 C-79.09 -12.27 -74.34 -16.56 -70.42 -18.31 C-66.5 -20.07 -42.87 -28.01 -39.98 -29.03 Q-39 -36 -46.02 -42.97Z" fill="url(#crab-limb)" stroke="#9c543b" stroke-width="1.9"/>
+ <path id="crab-leg-left-3-crease" d="M-75.06 -26.75 Q-74.2 -21.8 -70.94 -19.25 M-86.18 -15.71 Q-85.2 -12.23 -81.82 -11.15" stroke="#9f583e" stroke-width="1.45" opacity=".83" fill="none"/>
+ <path id="crab-leg-left-3-light" d="M-49 -40 Q-65 -30 -73 -26 Q-84 -17.43 -92 -7" stroke="#f3c18b" stroke-width="1.35" opacity=".7" fill="none"/>
+ </g>
+<g id="crab-leg-right-3" data-crab-walking-leg="right-3">
+ <path id="crab-leg-right-3-skin" d="M39.98 -29.03 C42.87 -28.01 66.5 -20.07 70.42 -18.31 C74.34 -16.56 79.09 -12.27 81.28 -10.58 C83.47 -8.89 92.33 -1.5 93.49 -0.54 Q97 1 96.51 -3.46 C95.58 -4.67 88.71 -13.98 86.72 -16.28 C84.73 -18.58 79.45 -25.15 75.58 -27.69 C71.71 -30.22 48.83 -41.52 46.02 -42.97 Q39 -36 39.98 -29.03Z" fill="url(#crab-limb)" stroke="#9c543b" stroke-width="1.9"/>
+ <path id="crab-leg-right-3-crease" d="M70.94 -19.25 Q74.2 -21.8 75.06 -26.75 M81.82 -11.15 Q85.2 -12.23 86.18 -15.71" stroke="#9f583e" stroke-width="1.45" opacity=".83" fill="none"/>
+ <path id="crab-leg-right-3-light" d="M49 -40 Q65 -30 73 -26 Q84 -17.43 92 -7" stroke="#f3c18b" stroke-width="1.35" opacity=".7" fill="none"/>
+ </g>
+ <g id="crab-left-arm">
+ <path id="crab-left-arm-skin" d="M-53.38 -73.96 Q-76 -38 -74.97 -60.15 Q-112 -71 -92.45 -88.85 Q-99 -94 -105.55 -81.15 Q-87 -71 -83.03 -41.85 Q-64 -54 -44.62 -52.04 Q-41 -69 -53.38 -73.96Z" fill="url(#crab-limb)" stroke="#9c543b" stroke-width="2.2"/>
+ <path id="crab-left-arm-ridge" d="M-73 -57 Q-79 -53 -85 -56" fill="none" stroke="#a85d42" stroke-width="1.65"/>
+ <path id="crab-left-arm-light" d="M-54 -70 Q-79 -60 -95 -78" fill="none" stroke="#f9c38a" stroke-width="1.8" opacity=".72"/>
+ <g id="crab-left-claw" transform="translate(-99 -85) scale(-1 1) rotate(0)">
+  <!-- A broad palm and fixed outer finger are one continuous shell surface. -->
+  <path d="M-10 6C-21-2-23-16-14-26Q-10-30-5-29Q-7-22-1-18Q6-15 10-23C15-30 8-41 0-46Q10-49 22-40C34-30 37-14 27-3Q18 11 3 13Q-4 13-10 6Z" fill="url(#crab-palm)" stroke="#a4533e" stroke-width="2.25"/>
+  <path d="M0-46Q10-49 19-42Q13-36 9-34Q6-40 0-46Z" fill="url(#crab-ivory)"/>
+  <path d="M-13 0Q-5 9 6 7Q19 5 24-6" fill="none" stroke="#b86447" stroke-width="1.65" opacity=".79"/>
+  <path d="M-13-17Q-20-8-12 0M13-43Q25-39 28-24Q31-16 26-10" fill="none" stroke="#ffe0a4" stroke-width="2.6" opacity=".78"/>
+  <g id="crab-left-finger" transform="rotate(0 -11 -17)">
+   <path d="M-15-10C-26-18-27-31-19-40Q-13-47-4-43Q-11-37-12-30Q-13-24-4-21L-1-17Q-7-9-15-10Z" fill="url(#crab-pincer)" stroke="#a7533d" stroke-width="1.9"/>
+   <path d="M-19-40Q-13-47-4-43Q-9-39-11-35Q-15-36-19-40Z" fill="url(#crab-ivory)"/>
+   <path d="M-21-34Q-24-25-17-18" stroke="#f9c18b" stroke-width="1.5" fill="none" opacity=".85"/>
+  </g>
+  <path d="M-12-12Q-5-7 1-12M4-7Q12-5 18-10" stroke="#a75b40" stroke-width="1.35" fill="none" opacity=".7"/>
+  <g fill="#ae6446" opacity=".63"><circle cx="13" cy="-11" r="1.25"/><circle cx="19" cy="-15" r="1.2"/><circle cx="17" cy="-4" r="1"/><circle cx="6" cy="1" r="1.0"/></g>
+ </g></g><g id="crab-right-arm">
+ <path id="crab-right-arm-skin" d="M44.62 -52.04 Q76 -38 83.03 -41.85 Q112 -71 105.55 -81.15 Q99 -94 92.45 -88.85 Q87 -71 74.97 -60.15 Q64 -54 53.38 -73.96 Q41 -69 44.62 -52.04Z" fill="url(#crab-limb)" stroke="#9c543b" stroke-width="2.2"/>
+ <path id="crab-right-arm-ridge" d="M73 -57 Q79 -53 85 -56" fill="none" stroke="#a85d42" stroke-width="1.65"/>
+ <path id="crab-right-arm-light" d="M54 -70 Q79 -60 95 -78" fill="none" stroke="#f9c38a" stroke-width="1.8" opacity=".72"/>
+ <g id="crab-right-claw" transform="translate(99 -85) scale(1 1) rotate(0)">
+  <!-- A broad palm and fixed outer finger are one continuous shell surface. -->
+  <path d="M-10 6C-21-2-23-16-14-26Q-10-30-5-29Q-7-22-1-18Q6-15 10-23C15-30 8-41 0-46Q10-49 22-40C34-30 37-14 27-3Q18 11 3 13Q-4 13-10 6Z" fill="url(#crab-palm)" stroke="#a4533e" stroke-width="2.25"/>
+  <path d="M0-46Q10-49 19-42Q13-36 9-34Q6-40 0-46Z" fill="url(#crab-ivory)"/>
+  <path d="M-13 0Q-5 9 6 7Q19 5 24-6" fill="none" stroke="#b86447" stroke-width="1.65" opacity=".79"/>
+  <path d="M-13-17Q-20-8-12 0M13-43Q25-39 28-24Q31-16 26-10" fill="none" stroke="#ffe0a4" stroke-width="2.6" opacity=".78"/>
+  <g id="crab-right-finger" transform="rotate(0 -11 -17)">
+   <path d="M-15-10C-26-18-27-31-19-40Q-13-47-4-43Q-11-37-12-30Q-13-24-4-21L-1-17Q-7-9-15-10Z" fill="url(#crab-pincer)" stroke="#a7533d" stroke-width="1.9"/>
+   <path d="M-19-40Q-13-47-4-43Q-9-39-11-35Q-15-36-19-40Z" fill="url(#crab-ivory)"/>
+   <path d="M-21-34Q-24-25-17-18" stroke="#f9c18b" stroke-width="1.5" fill="none" opacity=".85"/>
+  </g>
+  <path d="M-12-12Q-5-7 1-12M4-7Q12-5 18-10" stroke="#a75b40" stroke-width="1.35" fill="none" opacity=".7"/>
+  <g fill="#ae6446" opacity=".63"><circle cx="13" cy="-11" r="1.25"/><circle cx="19" cy="-15" r="1.2"/><circle cx="17" cy="-4" r="1"/><circle cx="6" cy="1" r="1.0"/></g>
+ </g></g>
+ <g id="crab-body">
+  <g id="crab-eye-stalk-left" transform="translate(-23 -78)">
+  <path d="M-7 8Q-8-7-6-20Q-5-27 1-27Q8-26 8-18Q6-4 8 7Z" fill="url(#crab-limb)" stroke="#a75941" stroke-width="1.65"/>
+  <path d="M-4 0Q-6-12-3-20" stroke="#f8cf97" stroke-width="1.6" fill="none" opacity=".8"/>
+  <ellipse cx="1" cy="-24" rx="14" ry="15.4" fill="url(#crab-palm)" stroke="#ad6145" stroke-width="1.8"/>
+  <g id="crab-eye-left">
+   <ellipse cx="1" cy="-24" rx="10.7" ry="12.1" fill="#fff0d1" stroke="#b18158" stroke-width=".95"/>
+   <g id="crab-pupil-left"><ellipse cx="1.5" cy="-23.5" rx="7.1" ry="8.5" fill="url(#crab-eye-iris)"/><ellipse cx="2" cy="-23.5" rx="4.6" ry="6.0" fill="#392e29"/><circle cx="-.3" cy="-27" r="2.3" fill="#fff9e8"/><circle cx="4.4" cy="-20.2" r=".85" fill="#dbbc8d"/></g>
+  </g>
+  <path id="crab-lid-left" d="M-9-24Q1-18 11-24" stroke="#9e553f" stroke-width="2.2" fill="none" opacity="0"/>
+  <path d="M-10-31Q-5-39 4-37" stroke="#ffdda1" stroke-width="1.6" fill="none" opacity=".8"/>
+ </g><g id="crab-eye-stalk-right" transform="translate(23 -78)">
+  <path d="M-7 8Q-8-7-6-20Q-5-27 1-27Q8-26 8-18Q6-4 8 7Z" fill="url(#crab-limb)" stroke="#a75941" stroke-width="1.65"/>
+  <path d="M-4 0Q-6-12-3-20" stroke="#f8cf97" stroke-width="1.6" fill="none" opacity=".8"/>
+  <ellipse cx="1" cy="-24" rx="14" ry="15.4" fill="url(#crab-palm)" stroke="#ad6145" stroke-width="1.8"/>
+  <g id="crab-eye-right">
+   <ellipse cx="1" cy="-24" rx="10.7" ry="12.1" fill="#fff0d1" stroke="#b18158" stroke-width=".95"/>
+   <g id="crab-pupil-right"><ellipse cx="1.5" cy="-23.5" rx="7.1" ry="8.5" fill="url(#crab-eye-iris)"/><ellipse cx="2" cy="-23.5" rx="4.6" ry="6.0" fill="#392e29"/><circle cx="-.3" cy="-27" r="2.3" fill="#fff9e8"/><circle cx="4.4" cy="-20.2" r=".85" fill="#dbbc8d"/></g>
+  </g>
+  <path id="crab-lid-right" d="M-9-24Q1-18 11-24" stroke="#9e553f" stroke-width="2.2" fill="none" opacity="0"/>
+  <path d="M-10-31Q-5-39 4-37" stroke="#ffdda1" stroke-width="1.6" fill="none" opacity=".8"/>
+ </g>
+  <path d="M-63-64Q-60-78-45-86Q-24-97 0-94Q24-97 45-86Q61-78 63-64L69-59L63-51L67-44L59-39Q56-28 44-24Q24-17 0-20Q-24-17-44-24Q-56-28-59-39L-67-44L-63-51L-69-59Z" fill="url(#crab-shell)" stroke="#a15a42" stroke-width="2.65"/>
+  <path d="M-61-61Q-49-79-27-83Q-6-89 14-85Q39-86 57-69Q50-73 38-72Q14-78-3-73Q-30-76-61-61Z" fill="#ffd59a" opacity=".48"/>
+  <path d="M-56-42Q-34-26 0-30Q34-26 56-42Q49-25 29-23Q0-17-29-23Q-49-25-56-42Z" fill="#9c4b38" opacity=".28"/>
+  <path d="M-52-68Q-38-85-16-86M-10-86Q8-89 21-85M29-84Q43-81 51-72" stroke="#ffe5ab" stroke-width="3.2" fill="none" opacity=".84"/>
+  <path d="M-39-56Q-27-65-15-60Q-7-55-8-44M39-56Q27-65 15-60Q7-55 8-44" stroke="#a65c41" stroke-width="1.65" fill="none" opacity=".65"/>
+  <path d="M-53-47Q-45-43-40-44M53-47Q45-43 40-44M-40-29Q-32-25-25-26M40-29Q32-25 25-26" stroke="#e9a877" stroke-width="2.0" fill="none" opacity=".8"/>
+  <g fill="#ae6748" opacity=".63"><circle cx="-41" cy="-71" r="1.6"/><circle cx="-33" cy="-75" r="1.25"/><circle cx="-46" cy="-65" r="1.15"/><circle cx="-24" cy="-70" r="1.05"/><circle cx="38" cy="-72" r="1.5"/><circle cx="46" cy="-65" r="1.2"/><circle cx="29" cy="-76" r="1.2"/><circle cx="23" cy="-69" r="1.0"/></g>
+  <path d="M-21-50Q-25-46-29-48M21-50Q25-46 29-48" fill="none" stroke="#d7825c" stroke-width="1.4" opacity=".85"/>
+  <path id="crab-mouth-cavity" d="M-14-44Q0-39 14-44Q10-32 0-32Q-10-32-14-44Z" fill="#713c32" opacity="0"/>
+  <path id="crab-mouth-line" d="M-14-44Q0-39 14-44" stroke="#914b38" stroke-width="2.15" fill="none"/>
+  <path id="crab-tongue" d="M-6-35Q0-38 6-35Q4-31 0-31Q-4-31-6-35Z" fill="#ec9b85" opacity="0"/>
+  <path d="M-14-46Q-16-44-15-42M14-46Q16-44 15-42" stroke="#c67852" stroke-width="1.25" fill="none"/>
+  <path d="M-7-29Q0-27 7-29" stroke="#f2b77f" stroke-width="1.25" fill="none" opacity=".73"/>
+ </g>
+ </g>
+</svg>

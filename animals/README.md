@@ -215,3 +215,7 @@ New reusable common nightingale for The Hawk and the Nightingale and related fab
 ### Shikra hawk
 
 New reusable hawk based on the Indian shikra for The Hawk and the Nightingale and other fables. Distinct from the white-headed eagle: slate-grey head and upperparts, warm rust bars across the cream breast, orange eye, yellow cere, hooked grey bill, long barred tail and independently drawn rounded wing feathers. Each articulated wing follows continuously generated shoulder-to-tip contours with separate feather bars and shafts. Talons have separate toes and curved claws. The rig supports idle, perch, walk, fly, glide, swoop, call and talk; the swoop tilts the body, partially sweeps the wings and extends the feet. Neutral SVG is standalone and no existing mission is changed.
+
+### Crab
+
+New reusable coastal crab for The Young Crab and His Mother and related fables. A warm orange-red sculpted carapace, short expressive stalk eyes, eight separately articulated walking legs, and two independently hinged chelipeds distinguish the character. The sideways gait alternates leg groups and preserves a staggered ground plane. The claw arms deform from shoulder to wrist while each movable pincer opens independently. Modes: idle, walk, run, pinch, wave and talk. The studio includes a new Crustaceans category. Neutral SVG is self-contained and no existing mission is changed.
