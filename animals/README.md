@@ -391,3 +391,7 @@ Independent grey-violet hippopotamus with a rounded barrel, broad pink-grey muzz
 ### Rhinoceros (white rhino-inspired)
 
 Independent broad-bodied grey rhinoceros with high shoulders, continuous skin folds, two tapered horns, broad grazing lips, small expressive eyes and independently moving ears. Three rounded toenails on each articulated foot. Separate threat, pawing and charging modes lower the head and change the gait; grazing, grounded sleep, snort and speech are also available. No existing animals or missions are modified.
+
+### Giraffe
+
+Independent giraffe with golden coat and brown polygonal patches, two ossicones, large expressive eyes, short upright mane, long articulated legs, cloven hooves and tufted tail. The neck is a continuously regenerated curved surface and its patch shapes follow the bend; leg patches follow their moving limbs. Modes: idle, walk, run, browse, drink, alert and talk. Drinking widens the front-leg stance and lowers the head toward ground level; browsing includes a short articulated tongue. Existing characters and missions are unchanged.
