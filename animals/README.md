@@ -307,3 +307,7 @@ Reusable wingless flea, inspired by the laterally compressed form of a cat flea.
 ### Moth (tasar silk moth-inspired)
 
 Reusable Indian tasar silk moth-inspired character with warm copper-amber wings, four ringed translucent-looking eyespots, detailed veins and wing-scale flecks, soft furry thorax and segmented abdomen, two plumose antennae and six articulated legs. The four wings have independent projected wingbeat surfaces, with their patterns attached to the artwork. Rest mode folds the wings into a tent-like posture; landing transitions from flight to that resting pose. Modes: idle, walk, fly, hover, land, rest, groom and talk. Eye and mouth expressions and wingbeat frequency are stylized for storytelling. Neutral SVG is self-contained, and the existing butterfly and other insects are unchanged.
+
+### Toad (Asian common toad-inspired)
+
+Reusable stout terrestrial toad, distinct from the existing green pond frog. Ochre-brown coat with individually shaded raised warts, cream underside, prominent parotoid gland, golden horizontal-pupil eyes, broad mouth and short rounded legs with articulated toes. The dedicated rig deforms thigh and shin contours through walking, crouching, short-hop extension, airborne tuck and cushioned landing. Croaking visually expands the vocal throat with coordinated jaw movement; sleeping lowers the body and closes the near eye. Modes: idle, walk, hop, croak, sleep and talk. Croaking is a visual animation, ready for story audio. The neutral SVG is self-contained; existing frogs and missions are unchanged.
