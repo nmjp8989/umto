@@ -287,3 +287,7 @@ Reusable Indian grey francolin-inspired partridge (teetar), with a rounded buff-
 ### Paper wasp
 
 Reusable paper wasp for the wasp fables. The slender yellow-and-dark banded abdomen attaches through a narrow petiole, distinct from the existing bee. Six long articulated legs follow a tripod walking gait, and two pairs of translucent, veined wings have separate geometry and coordinated movement. Long curved antennae, shaded compound eyes with facet detail and articulated mandibles provide expressive close-ups. Modes: idle, walk, run, fly, hover, groom, feed, sting pose and talk. The abdomen pivots at the waist in the defensive pose; no target or injury is depicted. The neutral SVG is self-contained; existing insects and stories remain unchanged.
+
+### Hornet
+
+Reusable Asian hornet-inspired character with a prominent orange head, robust dark thorax, broader orange-and-dark banded abdomen, short overlapping waist, strong mandibles and translucent amber-tinted wings. It is visually distinct from the slender paper wasp and bee. The six leg assemblies use alternating tripod steps, while the two pairs of wings, antennae, abdomen and mandibles articulate separately. Modes: idle, walk, run, fly, hover, groom, feed, sting pose and talk. The sting pose flexes the abdomen without depicting injury. Neutral SVG is self-contained; no existing insect or mission is changed.
