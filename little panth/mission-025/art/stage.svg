@@ -5,14 +5,14 @@
       <stop stop-color="#5c422d" stop-opacity=".55"/>
       <stop offset="1" stop-color="#5c422d" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="elephant-hide" gradientUnits="userSpaceOnUse" x1="25" y1="-270" x2="100" y2="12">
-      <stop stop-color="#c4c9cd"/><stop offset=".32" stop-color="#aeb7be"/><stop offset=".66" stop-color="#8996a3"/><stop offset="1" stop-color="#747e8b"/>
+    <linearGradient id="elephant-hide" gradientUnits="userSpaceOnUse" x1="8" y1="-265" x2="65" y2="8">
+      <stop stop-color="#c0c7cb"/><stop offset=".38" stop-color="#aab5bf"/><stop offset="1" stop-color="#7b8a99"/>
     </linearGradient>
-    <linearGradient id="elephant-head-fill" gradientUnits="userSpaceOnUse" x1="-122" y1="-217" x2="-49" y2="-12">
-      <stop stop-color="#c4c9ce"/><stop offset=".51" stop-color="#a5afb9"/><stop offset="1" stop-color="#81909e"/>
+    <linearGradient id="elephant-head-fill" gradientUnits="userSpaceOnUse" x1="-85" y1="-250" x2="-100" y2="0">
+      <stop stop-color="#c6cbd0"/><stop offset=".38" stop-color="#aab5bf"/><stop offset="1" stop-color="#8596a4"/>
     </linearGradient>
-    <linearGradient id="elephant-ear" x1=".16" y1="0" x2=".83" y2=".95">
-      <stop stop-color="#c9b9b8"/><stop offset=".5" stop-color="#b0a1aa"/><stop offset="1" stop-color="#8d899c"/>
+    <linearGradient id="elephant-ear" x1=".18" y1="0" x2=".88" y2=".9">
+      <stop stop-color="#d5b8b8"/><stop offset=".55" stop-color="#b6a5ae"/><stop offset="1" stop-color="#9a94a5"/>
     </linearGradient>
     <linearGradient id="tailor-tub-metal" x2=".2" y2="1">
       <stop stop-color="#9aaeb1"/>

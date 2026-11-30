@@ -111,3 +111,7 @@ Mission 025's shared Asian elephant now has a more natural barrel and shoulder, 
 ### Dog mouth rig
 
 The shared dog uses a fixed upper muzzle with a matched deforming lower jaw and mouth cavity, a restrained canine tooth, and a tongue that appears as the jaw opens. The studio has Talk, Bark and Pant previews. Mission 017 and 029 call the same mouth geometry without changing mouth prop anchors or story cues.
+
+### Elephant full rebuild
+
+Replaced the previous elephant with a round-bodied, child-friendly Asian elephant, deeper forehead, larger ear, softly shaded cheeks, thicker pillar legs without closed hip seams, a longer relaxed trunk, and a small tusk. The trunk remains one continuous head silhouette, with 33 smoothly sampled stations and preserved animated contact coordinates. The studio and Mission 025 use the same updated outline logic. The explicit story grip points are unchanged; the neutral trunk resting position is lower.

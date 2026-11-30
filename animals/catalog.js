@@ -66,8 +66,8 @@ window.UmtoAnimalCatalog = [
     "category": "mammals",
     "rig": "elephant",
     "mission": 25,
-    "sourceVersion": "elephant-20261129-20",
-    "motionBounds": {"idle":[-210,-284,430,301],"walk":[-225,-288,450,306],"trunk-lift":[-235,-289,460,307],"talk":[-210,-284,430,301]},
+    "sourceVersion": "elephant-rebuild-20261129-22",
+    "motionBounds": {"idle":[-207,-284,430,305],"walk":[-220,-289,455,312],"trunk-lift":[-240,-290,470,314],"talk":[-207,-284,430,305]},
     "modes": [
       "idle",
       "walk",

@@ -17,12 +17,12 @@
   const stride = 96;
   const headPivot = point(-48, -160);
   const trunkBase = point(-104, -145);
-  const trunkTangent = point(-.28, .96);
+  const trunkTangent = point(-.20, .98);
   const legs = [
-    { id: 'hind-far', x: 126, hip: -128, width: 19, phase: .5, bend: -8 },
-    { id: 'front-far', x: -20, hip: -142, width: 19, phase: .74, bend: 7 },
-    { id: 'hind-near', x: 155, hip: -146, width: 23, phase: 0, bend: -10 },
-    { id: 'front-near', x: 15, hip: -153, width: 23, phase: .24, bend: 8 }
+    { id: 'hind-far', x: 124, hip: -145, width: 23, phase: .5, bend: -8 },
+    { id: 'front-far', x: -19, hip: -159, width: 22, phase: .74, bend: 7 },
+    { id: 'hind-near', x: 151, hip: -166, width: 29, phase: 0, bend: -10 },
+    { id: 'front-near', x: 9, hip: -171, width: 28, phase: .24, bend: 8 }
   ];
   const tailor = { preset: 'adult-harpreet', view: 'right', height: 299, serial: 571, hipHinge: true };
   const tableSide = point(459, 619);
@@ -114,8 +114,8 @@
   function trunkRest(elephant, ms, still) {
     const gait = elephant.gait;
     const step = !still && gait ? Math.sin(gait.distance * Math.PI * 2 / stride - .52) * gait.weight : 0;
-    return offset(elephant, -164 + (still ? 0 : Math.sin(ms / 660) * 6 + step * 13),
-      -86 + (still ? 0 : Math.sin(ms / 440) * 4.5 + step * 6.5));
+    return offset(elephant, -184 + (still ? 0 : Math.sin(ms / 660) * 6 + step * 10),
+      -43 + (still ? 0 : Math.sin(ms / 440) * 3 + step * 4.5));
   }
 
   function arc(from, to, t, height) {
@@ -330,7 +330,7 @@
       const foot = point(leg.x + direction * stride * (.34 - step + ease(swing)) * weight, -19 * lift);
       const kneeX = mix(hip.x, foot.x, .56) + leg.bend * (1 + lift);
       const kneeY = mix(hip.y, foot.y, .56);
-      const top = leg.width * .93;
+      const top = leg.width * 1.03;
       const width = leg.width;
       const x = foot.x;
       const y = foot.y;
@@ -344,8 +344,10 @@
         'Q' + coords(point(kneeX + width * .96, kneeY - 21)) + ' ' + coords(offset(hip, top, 0)) +
         'Q' + coords(offset(hip, 0, -21)) + ' ' + coords(offset(hip, -top, 0)) + 'Z';
       node.querySelector('[data-leg-fill]').setAttribute('d', contour);
+      const outline=node.querySelector('[data-leg-edge]');
+      if(outline)outline.setAttribute('d',contour.slice(0,contour.lastIndexOf('Q')));
       const toes = [-.55, -.04, .45].map((fraction, index) =>
-        'M' + coords(offset(foot, width * fraction, -1)) + 'v' + (-8 - index % 2 * 2));
+        'M' + coords(offset(foot, width * fraction, -1)) + 'q-1 ' + (-8-index%2*2) + ' 4 ' + (-8-index%2*2));
       node.querySelector('[data-leg-toes]').setAttribute('d', toes.join(''));
       const creases=node.querySelector('[data-leg-creases]');
       if(creases)creases.setAttribute('d','M'+coords(point(kneeX-width*.48,kneeY+3))+'Q'+coords(point(kneeX,kneeY+7))+' '+coords(point(kneeX+width*.46,kneeY+2))+' M'+coords(point(x-width*.44,y-23))+'Q'+coords(point(x,y-19))+' '+coords(point(x+width*.45,y-23)));
@@ -359,8 +361,8 @@
       const weight = still ? 0 : gait?.weight ?? 0;
       const sway = Math.sin(cycle) * weight;
       const breath = still ? 0 : Math.sin(ms / 720) * 1.7;
-      const bob = breath + Math.sin(cycle * 2 - .6) * weight * 3.4;
-      const pitch = -1.5 * sway;
+      const bob = breath*.6 + Math.sin(cycle * 2 - .6) * weight * 2.0;
+      const pitch = -.85 * sway;
       const bodyPivot = point(63, -157);
       transform(p.elephant, translate(pose) + ' scale(' + scale + ')');
       transform(p['elephant-shadow'], translate(offset(pose, 34, 2)));
@@ -370,14 +372,14 @@
         this.paintLeg(leg, gait, offset(hip, 0, bob), still);
       }
       const swing = still ? 0 : Math.sin(ms / 405) * 5.8 + 6.8 * sway;
-      transform(p['elephant-tail'], translate(point(0, bob)) + ' rotate(' + (swing + pitch) + ' 166 -198)');
+      transform(p['elephant-tail'], translate(point(0, bob)) + ' rotate(' + (swing + pitch) + ' 178 -190)');
       const nod = -10 * state.reach + 2.15 * sway + (still ? 0 : Math.sin(ms / 560) * 1.25);
       const headShift = point(-6 * state.reach + sway * 2.2, bob + 9 * state.reach + .7 * mouth);
       transform(p['elephant-face'], translate(headShift) + ' rotate(' + nod + ' ' + coords(headPivot) + ')');
-      transform(p['elephant-ear-pivot'], 'rotate(' + (swing * .62 + mouth * 1.9 - nod * .18) + ' -51 -188)');
+      transform(p['elephant-ear-pivot'], 'rotate(' + (swing * .62 + mouth * 1.9 - nod * .18) + ' -43 -202)');
       if(p['elephant-ear-far']) transform(p['elephant-ear-far'], 'rotate(' + (-swing * .36 - nod * .1) + ' -90 -192)');
       transform(p['elephant-jaw'], 'rotate(' + (mouth * 15) + ' -63 -112)');
-      opacity(p['elephant-mouth'], .32 + mouth * .62);
+      opacity(p['elephant-mouth'], .22 + mouth * .65);
       const blink = !still && (ms + 1920) % 4525 > 4325;
       opacity(p['elephant-lid'], blink);
       opacity(p['elephant-eye'], !blink);
@@ -392,10 +394,13 @@
         (state.tip.y - state.elephant.y) / scale - headShift.y);
       const tip = rotateAround(localTip, -nod, headPivot);
       const reach = Math.hypot(tip.x - trunkBase.x, tip.y - trunkBase.y);
-      const a = offset(trunkBase, trunkTangent.x * reach * .43, trunkTangent.y * reach * .43);
-      const b = offset(tip, 15 + Math.min(32, reach * .24), mix(-31, 37, state.curl));
-      const samples = Array.from({ length: 25 }, (_, i) => {
-        const t = i / 24;
+      const raised=tip.y<trunkBase.y-18;
+      const handle=Math.max(36,Math.min(85,reach*.46+18));
+      const a=offset(trunkBase,trunkTangent.x*handle,trunkTangent.y*handle);
+      // Keep the trunk descending at its root and curl from the end, not the forehead.
+      const b=offset(tip,tip.x<trunkBase.x?Math.min(25,8+reach*.12):-12,raised?Math.max(56,reach*.65):mix(-12,30,state.curl));
+      const samples = Array.from({ length: 33 }, (_, i) => {
+        const t = i / 32;
         const q0 = between(trunkBase, a, t);
         const q1 = between(a, b, t);
         const q2 = between(b, tip, t);
@@ -404,7 +409,7 @@
         const center = between(left, right, t);
         const length = Math.hypot(right.x - left.x, right.y - left.y) || 1;
         const tangent = point((right.x - left.x) / length, (right.y - left.y) / length);
-        return { center, tangent, radius: mix(17.7, 5.4, ease(t)) };
+        return { center, tangent, radius: mix(22, 6.2, t) };
       });
       const edge = ({ center, tangent, radius }, factor) =>
         offset(center, -tangent.y * radius * factor, tangent.x * radius * factor);
@@ -415,15 +420,15 @@
       const end = samples.at(-1);
       const endGuide = pt => offset(pt, end.tangent.x * 4, end.tangent.y * 4);
       // Trace the forehead, outer trunk, tip and cheek as one uninterrupted silhouette.
-      const skin = 'M-80-211C-105-201 ' + coords(offset(rootA, -trunkTangent.x * 27, -trunkTangent.y * 27)) + ' ' +
-        coords(rootA) + smoothEdge(upper) + 'C' + coords(endGuide(upper.at(-1))) + ' ' +
-        coords(endGuide(lower[0])) + ' ' + coords(lower[0]) + smoothEdge(lower) +
-        'C' + coords(offset(rootB, -trunkTangent.x * 16, -trunkTangent.y * 16)) +
-        ' -86-108 -72-101Q-60-92-42-103Q-9-119-17-160Q-20-193-52-207Q-68-213-80-211Z';
+      const skin = 'M-82-242C-106-241 -128-220 -132-194 C-135-175 -130-161 '+
+        coords(rootA)+smoothEdge(upper)+'C'+coords(endGuide(upper.at(-1)))+' '+
+        coords(endGuide(lower[0]))+' '+coords(lower[0])+smoothEdge(lower)+
+        'C'+coords(offset(rootB,3,-15))+
+        ' -83-119 -66-108Q-43-96-20-113Q8-135 7-172C5-208-27-237-53-242Q-68-248-82-242Z';
       p['elephant-head-skin'].setAttribute('d', skin);
       const highlight = samples.slice(5, -2).map(sample => edge(sample, .67));
       p['trunk-light'].setAttribute('d', 'M' + coords(highlight[0]) + smoothEdge(highlight));
-      p['trunk-folds'].setAttribute('d', [6, 10, 14, 17, 20, 22].map(i => {
+      p['trunk-folds'].setAttribute('d', [7, 12, 17, 22, 26, 29].map(i => {
         const sample = samples[i];
         const center = offset(sample.center, sample.tangent.x * 2.8, sample.tangent.y * 2.8);
         return 'M' + coords(edge(sample, .26)) + 'Q' + coords(center) + ' ' + coords(edge(sample, -.68));

@@ -1,53 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-235 -293 465 316">
-  <title>Asian elephant — mission-025</title>
-  <defs><linearGradient id="elephant-hide" gradientUnits="userSpaceOnUse" x1="25" y1="-270" x2="100" y2="12">
-      <stop stop-color="#c4c9cd"/><stop offset=".32" stop-color="#aeb7be"/><stop offset=".66" stop-color="#8996a3"/><stop offset="1" stop-color="#747e8b"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-246 -288 475 309">
+  <title>Elephant — shared storybook character</title>
+  <defs>
+    <linearGradient id="elephant-hide" gradientUnits="userSpaceOnUse" x1="8" y1="-265" x2="65" y2="8">
+      <stop stop-color="#c0c7cb"/><stop offset=".38" stop-color="#aab5bf"/><stop offset="1" stop-color="#7b8a99"/>
     </linearGradient>
-    <linearGradient id="elephant-head-fill" gradientUnits="userSpaceOnUse" x1="-122" y1="-217" x2="-49" y2="-12">
-      <stop stop-color="#c4c9ce"/><stop offset=".51" stop-color="#a5afb9"/><stop offset="1" stop-color="#81909e"/>
+    <linearGradient id="elephant-head-fill" gradientUnits="userSpaceOnUse" x1="-85" y1="-250" x2="-100" y2="0">
+      <stop stop-color="#c6cbd0"/><stop offset=".38" stop-color="#aab5bf"/><stop offset="1" stop-color="#8596a4"/>
     </linearGradient>
-    <linearGradient id="elephant-ear" x1=".16" y1="0" x2=".83" y2=".95">
-      <stop stop-color="#c9b9b8"/><stop offset=".5" stop-color="#b0a1aa"/><stop offset="1" stop-color="#8d899c"/>
-    </linearGradient><linearGradient id="elephant-tusk" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#fff8e6"/><stop offset="1" stop-color="#d8c7ac"/></linearGradient></defs>
-  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
-  <g id="elephant" stroke-linecap="round" stroke-linejoin="round">
-    <g id="elephant-tail"><path d="M171-203C197-186 205-155 201-123L197-108" fill="none" stroke="#606d7c" stroke-width="8"/><path d="M172-202C196-183 202-153 198-124L195-110" fill="none" stroke="#a1abb4" stroke-width="3.5"/><path d="M191-119Q197-124 202-117L204-104Q203-96 195-99Q187-103 191-119Z" fill="#596675" stroke="#56616e" stroke-width="2"/></g>
-    <g id="elephant-hind-far" fill="#84909d"><path data-leg-fill="" d="M107 -128Q104 -80 112.7 -48L107 -9Q105 2 126 2Q146 2 145 -10L139.68 -48Q146 -80 145 -128Q126 -148 107 -128Z" stroke="#667382" stroke-width="3.6"/><path data-leg-toes="" d="M115 0v-8M126 0v-10M136 0v-8" fill="none" stroke="#b8b4b6" stroke-width="3"/><path data-leg-creases="" fill="none" stroke="#677787" stroke-width="1.9" opacity=".55"/></g>
-    <g id="elephant-front-far" fill="#84909d"><path data-leg-fill="" d="M-39 -142Q-42 -94 -33.3 -48L-39 -9Q-41 2 -20 2Q0 2 -1 -10L-6.32 -48Q0 -94 -1 -142Q-20 -162 -39 -142Z" stroke="#667382" stroke-width="3.6"/><path data-leg-toes="" d="M-31 0v-8M-20 0v-10M-10 0v-8" fill="none" stroke="#b8b4b6" stroke-width="3"/><path data-leg-creases="" fill="none" stroke="#677787" stroke-width="1.9" opacity=".55"/></g>
-    <g id="elephant-torso">
-      <path d="M-66-209C-51-235-26-253 5-259Q44-276 93-269C137-269 167-250 183-225Q206-192 192-150C186-125 168-108 143-100Q107-89 69-96Q26-90-8-109Q-35-105-53-132C-74-161-81-184-66-209Z" fill="url(#elephant-hide)" stroke="#667382" stroke-width="4.1"/>
-      <path d="M-47-210Q-17-251 36-259Q99-274 148-240" fill="none" stroke="#e0e3e3" stroke-width="5.5" opacity=".61"/>
-      <path d="M-29-137Q11-112 63-112Q127-98 166-124" fill="none" stroke="#788594" stroke-width="7" opacity=".23"/>
-      <path d="M-42-213Q-34-200-29-192M-38-187Q-31-176-24-171M151-226Q164-217 169-204M159-187Q171-177 174-164M91-113Q108-108 120-112M-6-128Q5-122 16-121" fill="none" stroke="#758393" stroke-width="2.2" opacity=".42"/>
-      <path d="M11-237Q44-248 69-244M93-242Q118-239 135-228" fill="none" stroke="#d0d6db" stroke-width="2.5" opacity=".75"/>
+    <linearGradient id="elephant-ear" x1=".18" y1="0" x2=".88" y2=".9">
+      <stop stop-color="#d5b8b8"/><stop offset=".55" stop-color="#b6a5ae"/><stop offset="1" stop-color="#9a94a5"/>
+    </linearGradient>
+    <linearGradient id="elephant-tusk" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#fffbeb"/><stop offset="1" stop-color="#dccbb1"/></linearGradient>
+  </defs>
+  <g id="elephant" stroke-linejoin="round" stroke-linecap="round">
+    <g id="elephant-tail">
+      <path d="M178-190C199-167 207-125 202-89L200-65" fill="none" stroke="#657786" stroke-width="8"/>
+      <path d="M178-190C199-167 207-125 202-89L200-65" fill="none" stroke="#a8b5bf" stroke-width="3.8"/>
+      <path d="M195-72Q202-79 207-70Q211-56 203-46Q194-50 195-72Z" fill="#596775" stroke="#596775" stroke-width="1.8"/>
     </g>
-    <g id="elephant-hind-near" fill="url(#elephant-hide)"><path data-leg-fill="" d="M132 -146Q129 -98 138.9 -48L132 -9Q130 2 155 2Q179 2 178 -10L171.56 -48Q179 -98 178 -146Q155 -166 132 -146Z" stroke="#667382" stroke-width="3.8"/><path data-leg-toes="" d="M144 0v-8M155 0v-10M165 0v-8" fill="none" stroke="#e0d3c8" stroke-width="3.8"/><path data-leg-creases="" fill="none" stroke="#677787" stroke-width="1.9" opacity=".55"/></g>
-    <g id="elephant-front-near" fill="url(#elephant-hide)"><path data-leg-fill="" d="M-8 -153Q-11 -105 -1.0999999999999979 -48L-8 -9Q-10 2 15 2Q39 2 38 -10L31.56 -48Q39 -105 38 -153Q15 -173 -8 -153Z" stroke="#667382" stroke-width="3.8"/><path data-leg-toes="" d="M4 0v-8M15 0v-10M25 0v-8" fill="none" stroke="#e0d3c8" stroke-width="3.8"/><path data-leg-creases="" fill="none" stroke="#677787" stroke-width="1.9" opacity=".55"/></g>
+    <g id="elephant-hind-far" fill="#8794a0">
+      <path data-leg-fill="" d="M101 -145 C96 -100 108.91 -57 104.91 -13 Q101.91 0 109.91 1 L139.32 1 Q147.32 1 143.32 -12 C140.32 -57 150 -100 147 -145 Q124 -174 101 -145Z" stroke="none"/>
+      <path data-leg-edge="" d="M101 -145 C96 -100 108.91 -57 104.91 -13 Q101.91 0 109.91 1 L139.32 1 Q147.32 1 143.32 -12 C140.32 -57 150 -100 147 -145" fill="none" stroke="#687986" stroke-width="3.2" stroke-opacity="1"/>
+      <path data-leg-toes="" d="M112.03999999999999 -1q-1-8 4-8m5 8q-1-9 4-9m5 9q-1-7 4-7" fill="none" stroke="#c6c2be" stroke-width="4" stroke-linecap="round"/>
+      <path data-leg-creases="" d="M112.96000000000001 -51q11.5 4 23 0" fill="none" stroke="#6e7f8e" stroke-width="1.8" opacity=".45"/>
+    </g>
+    <g id="elephant-front-far" fill="#8794a0">
+      <path data-leg-fill="" d="M-41 -159 C-46 -114 -33.26 -57 -37.26 -13 Q-40.26 0 -32.26 1 L-4.52 1 Q3.4800000000000004 1 -0.5199999999999996 -12 C-3.5199999999999996 -57 6 -114 3 -159 Q-19 -188 -41 -159Z" stroke="none"/>
+      <path data-leg-edge="" d="M-41 -159 C-46 -114 -33.26 -57 -37.26 -13 Q-40.26 0 -32.26 1 L-4.52 1 Q3.4800000000000004 1 -0.5199999999999996 -12 C-3.5199999999999996 -57 6 -114 3 -159" fill="none" stroke="#687986" stroke-width="3.2" stroke-opacity="1"/>
+      <path data-leg-toes="" d="M-30.44 -1q-1-8 4-8m5 8q-1-9 4-9m5 9q-1-7 4-7" fill="none" stroke="#c6c2be" stroke-width="4" stroke-linecap="round"/>
+      <path data-leg-creases="" d="M-29.56 -51q11 4 22 0" fill="none" stroke="#6e7f8e" stroke-width="1.8" opacity=".45"/>
+    </g>
+    <g id="elephant-torso">
+      <path d="M-66-203C-66-244-29-267 20-268C55-273 78-262 103-259C157-255 191-227 197-184C207-135 180-97 139-85Q84-72 35-87Q5-91-17-109Q-50-119-63-155Q-70-182-66-203Z" fill="url(#elephant-hide)" stroke="#687987" stroke-width="3.8"/>
+      <path d="M-45-216Q-30-247 5-255C49-270 80-254 108-252Q153-243 176-214" fill="none" stroke="#e0e4e6" stroke-width="4.8" opacity=".56"/>
+      <path d="M-30-133C12-93 105-80 166-111" fill="none" stroke="#778998" stroke-width="6" opacity=".18"/>
+      <path d="M152-206Q164-194 166-176M153-185Q160-175 162-164M-10-122Q3-115 14-115M114-108Q128-105 141-110" stroke="#788b99" stroke-width="2" fill="none" opacity=".38"/>
+    </g>
+    <g id="elephant-hind-near" fill="url(#elephant-hide)">
+      <path data-leg-fill="" d="M122 -166 C117 -121 130.93 -57 126.93 -13 Q123.93 0 131.93 1 L171.36 1 Q179.36 1 175.36 -12 C172.36 -57 183 -121 180 -166 Q151 -195 122 -166Z" stroke="none"/>
+      <path data-leg-edge="" d="M122 -166 C117 -121 130.93 -57 126.93 -13 Q123.93 0 131.93 1 L171.36 1 Q179.36 1 175.36 -12 C172.36 -57 183 -121 180 -166" fill="none" stroke="#687986" stroke-width="3" stroke-opacity="0.7"/>
+      <path data-leg-toes="" d="M135.92 -1q-1-8 4-8m5 8q-1-9 4-9m5 9q-1-7 4-7" fill="none" stroke="#e1d9cb" stroke-width="4" stroke-linecap="round"/>
+      <path data-leg-creases="" d="M137.08 -51q14.5 4 29 0" fill="none" stroke="#6e7f8e" stroke-width="1.8" opacity=".45"/>
+    </g>
+    <g id="elephant-front-near" fill="url(#elephant-hide)">
+      <path data-leg-fill="" d="M-19 -171 C-24 -126 -10.239999999999998 -57 -14.239999999999998 -13 Q-17.24 0 -9.239999999999998 1 L28.519999999999996 1 Q36.519999999999996 1 32.519999999999996 -12 C29.519999999999996 -57 40 -126 37 -171 Q9 -200 -19 -171Z" stroke="none"/>
+      <path data-leg-edge="" d="M-19 -171 C-24 -126 -10.239999999999998 -57 -14.239999999999998 -13 Q-17.24 0 -9.239999999999998 1 L28.519999999999996 1 Q36.519999999999996 1 32.519999999999996 -12 C29.519999999999996 -57 40 -126 37 -171" fill="none" stroke="#687986" stroke-width="3" stroke-opacity="0.7"/>
+      <path data-leg-toes="" d="M-5.5600000000000005 -1q-1-8 4-8m5 8q-1-9 4-9m5 9q-1-7 4-7" fill="none" stroke="#e1d9cb" stroke-width="4" stroke-linecap="round"/>
+      <path data-leg-creases="" d="M-4.4399999999999995 -51q14 4 28 0" fill="none" stroke="#6e7f8e" stroke-width="1.8" opacity=".45"/>
+    </g>
     <g id="elephant-face">
-      <g id="elephant-ear-far" opacity=".9"><path d="M-84-205Q-121-225-138-196Q-145-170-125-148Q-111-136-96-153Z" fill="#8594a1" stroke="#677583" stroke-width="3.1"/><path d="M-119-205Q-136-194-129-175Q-124-162-114-158" fill="none" stroke="#b8acb3" stroke-width="3"/></g>
+      <g id="elephant-ear-far" opacity=".9">
+        <path d="M-96-221Q-120-242-137-223Q-143-202-129-186L-108-186Z" fill="#919eaa" stroke="#758492" stroke-width="2.8"/>
+      </g>
       <g id="elephant-trunk">
-        <path id="elephant-head-skin" d="M-80-211C-105-201-124-171-121-150C-123-126-145-92-158-61C-165-44-175-38-180-47Q-186-55-180-60C-173-55-171-69-164-86C-155-110-128-135-87-140C-82-121-86-108-72-101Q-60-92-42-103Q-9-119-17-160Q-20-193-52-207Q-68-213-80-211Z" fill="url(#elephant-head-fill)" stroke="#666977" stroke-width="3.6"/>
-        <path id="trunk-light" d="M-117-146Q-123-112-153-76Q-165-48-176-51" fill="none" stroke="#c7c6cc" stroke-width="2.4" opacity=".61"/>
-        <path id="trunk-folds" d="M-132-112q7 3 13 7m-22 9q7 3 11 8m-17 6q5 2 9 7m-16 5q5 2 9 6" fill="none" stroke="#747783" stroke-width="1.85" opacity=".59"/>
-        <ellipse id="trunk-tip" transform="translate(-180 -55)" rx="3.3" ry="1.85" fill="#777484"/>
+        <path id="elephant-head-skin" d="M-82-242C-106-241 -128-220 -132-194 C-135-175 -130-161 -125.5 -149.67C-125.65 -148.6 -126.1 -145.36 -126.41 -143.22C-126.72 -141.07 -127.04 -138.93 -127.35 -136.8C-127.67 -134.67 -128 -132.55 -128.32 -130.44C-128.65 -128.33 -128.98 -126.22 -129.32 -124.14C-129.65 -122.06 -129.99 -119.98 -130.33 -117.93C-130.68 -115.88 -131.02 -113.84 -131.37 -111.82C-131.72 -109.8 -132.08 -107.8 -132.44 -105.83C-132.79 -103.85 -133.15 -101.89 -133.52 -99.97C-133.88 -98.04 -134.25 -96.13 -134.62 -94.25C-134.99 -92.38 -135.37 -90.53 -135.74 -88.71C-136.12 -86.89 -136.5 -85.1 -136.88 -83.35C-137.26 -81.59 -137.64 -79.87 -138.03 -78.19C-138.42 -76.5 -138.8 -74.85 -139.19 -73.24C-139.58 -71.63 -139.97 -70.06 -140.37 -68.53C-140.76 -67 -141.15 -65.51 -141.55 -64.07C-141.94 -62.63 -142.34 -61.23 -142.73 -59.89C-143.12 -58.54 -143.52 -57.24 -143.91 -55.99C-144.3 -54.74 -144.69 -53.54 -145.08 -52.4C-145.46 -51.26 -145.85 -50.17 -146.22 -49.14C-146.6 -48.12 -146.98 -47.15 -147.34 -46.24C-147.7 -45.33 -148.06 -44.49 -148.4 -43.71C-148.74 -42.93 -149.08 -42.21 -149.39 -41.57C-149.69 -40.92 -149.99 -40.34 -150.25 -39.83C-150.51 -39.32 -150.76 -38.89 -150.95 -38.5C-151.15 -38.12 -151.32 -37.82 -151.43 -37.55C-151.55 -37.28 -151.62 -37.08 -151.66 -36.88C-151.7 -36.68 -151.67 -36.53 -151.67 -36.36C-151.67 -36.19 -151.62 -36.02 -151.66 -35.87C-151.7 -35.71 -151.75 -35.53 -151.91 -35.42C-152.08 -35.31 -152.32 -35.2 -152.64 -35.2C-152.97 -35.2 -153.4 -35.26 -153.88 -35.44C-154.36 -35.62 -155.24 -36.14 -155.52 -36.28C-158.28 -39.17 -167.25 -30.61 -164.48 -27.72C-164.1 -27.26 -163.02 -25.8 -162.19 -24.95C-161.36 -24.09 -160.48 -23.28 -159.51 -22.57C-158.53 -21.86 -157.47 -21.21 -156.34 -20.71C-155.2 -20.2 -153.96 -19.79 -152.7 -19.55C-151.45 -19.31 -150.11 -19.21 -148.82 -19.26C-147.54 -19.3 -146.22 -19.51 -144.98 -19.81C-143.74 -20.11 -142.53 -20.56 -141.37 -21.06C-140.22 -21.57 -139.11 -22.18 -138.05 -22.84C-136.98 -23.5 -135.96 -24.24 -134.96 -25.02C-133.97 -25.81 -133.01 -26.66 -132.07 -27.56C-131.13 -28.45 -130.22 -29.4 -129.32 -30.4C-128.42 -31.4 -127.54 -32.45 -126.68 -33.55C-125.81 -34.64 -124.96 -35.78 -124.12 -36.97C-123.27 -38.16 -122.44 -39.4 -121.62 -40.68C-120.79 -41.95 -119.98 -43.28 -119.17 -44.64C-118.36 -46.01 -117.57 -47.42 -116.77 -48.86C-115.98 -50.31 -115.19 -51.8 -114.41 -53.33C-113.63 -54.86 -112.85 -56.42 -112.08 -58.03C-111.31 -59.63 -110.54 -61.27 -109.78 -62.94C-109.02 -64.61 -108.27 -66.32 -107.52 -68.06C-106.77 -69.8 -106.02 -71.57 -105.28 -73.37C-104.54 -75.17 -103.8 -77 -103.07 -78.86C-102.34 -80.72 -101.61 -82.6 -100.89 -84.51C-100.16 -86.42 -99.45 -88.36 -98.73 -90.32C-98.02 -92.27 -97.31 -94.25 -96.6 -96.25C-95.9 -98.25 -95.2 -100.27 -94.5 -102.31C-93.81 -104.35 -93.12 -106.4 -92.43 -108.47C-91.75 -110.54 -91.06 -112.63 -90.39 -114.72C-89.71 -116.82 -89.04 -118.93 -88.37 -121.05C-87.71 -123.17 -87.04 -125.3 -86.39 -127.44C-85.73 -129.57 -85.08 -131.72 -84.43 -133.87C-83.78 -136.02 -82.82 -139.25 -82.5 -140.33C-79.5 -155.33 -83-119 -66-108Q-43-96-20-113Q8-135 7-172C5-208-27-237-53-242Q-68-248-82-242Z" fill="url(#elephant-head-fill)" stroke="#687987" stroke-width="3.8"/>
+        <path id="trunk-light" d="M-123-137Q-134-93-158-56" stroke="#dce1e3" stroke-width="2.6" fill="none" opacity=".62"/>
+        <path id="trunk-folds" d="M-127-121q7 4 14 4m-19 14q7 3 13 4m-20 13q6 2 12 3m-18 14q5 1 9 2" stroke="#6c7e8d" stroke-width="1.7" fill="none" opacity=".52"/>
+        <ellipse id="trunk-tip" transform="translate(-160 -32) rotate(-40)" rx="3.7" ry="2" fill="#657787"/>
       </g>
-      <g transform="translate(4 0)">
-        <path id="elephant-jaw" d="M-90-116Q-72-110-57-118Q-56-104-73-100Q-86-102-90-116Z" fill="#7f7887" stroke="#666977" stroke-width="2.4"/>
-        <path id="elephant-mouth" d="M-87-114Q-76-108-64-115Q-69-106-77-106Q-83-107-87-114Z" fill="#625463"/>
-      </g>
-      <path d="M-82-125Q-96-113-111-112Q-119-113-121-119Q-111-116-100-125L-91-134Z" fill="url(#elephant-tusk)" stroke="#aa9c8b" stroke-width="1.8"/>
       <g id="elephant-ear-pivot">
-        <path d="M-53-204C-30-225-1-224 17-213Q40-201 32-177Q24-167 20-151Q13-126-5-119Q-25-107-45-122C-60-133-65-151-61-171Z" fill="url(#elephant-head-fill)" stroke="#667382" stroke-width="3.8"/>
-        <path d="M-48-181Q-32-208-5-204Q18-202 22-186Q18-173 10-153Q2-132-15-127Q-34-120-46-138Z" fill="url(#elephant-ear)"/>
-        <path d="M-43-187Q-31-202-14-199M-18-137Q-5-142 3-160" fill="none" stroke="#e0c5c6" stroke-width="3.3" opacity=".66"/>
-        <path d="M-39-181Q-22-174-25-152M-13-183Q-4-175-8-159" fill="none" stroke="#807d90" stroke-width="1.8" opacity=".52"/>
+        <path d="M-43-218C-22-236 17-234 37-213Q55-192 44-161Q33-132 7-114Q-8-104-26-116C-43-130-54-155-56-182Q-59-201-43-218Z" fill="url(#elephant-head-fill)" stroke="#687987" stroke-width="3.5"/>
+        <path d="M-39-207C-17-224 12-224 29-206Q43-187 34-163Q25-137 7-124Q-6-116-19-128Q-39-146-43-177Q-46-193-39-207Z" fill="url(#elephant-ear)"/>
+        <path d="M-35-201Q-21-216-2-216M-18-144Q-6-129 4-130" fill="none" stroke="#e9d2ce" stroke-width="3" opacity=".7"/>
+        <path d="M-29-197Q-17-181-20-159M8-201Q17-185 7-159" stroke="#8f8696" stroke-width="1.6" fill="none" opacity=".45"/>
       </g>
-      <path d="M-100-188Q-92-203-79-204M-94-181Q-87-188-80-186" fill="none" stroke="#e2e4e5" stroke-width="2.8" opacity=".67"/>
-      <g id="elephant-eye"><ellipse cx="-82" cy="-157" rx="8.3" ry="9.5" fill="#e8d9cb" stroke="#74818e" stroke-width="1.4"/><ellipse cx="-83.2" cy="-157" rx="6.1" ry="7.4" fill="#6f5145"/><ellipse cx="-84.2" cy="-157" rx="4.2" ry="5.6" fill="#35343d"/></g>
-      <circle id="elephant-highlight" cx="-84.7" cy="-160" r="2.15" fill="#fff8e8"/>
-      <path id="elephant-lid" d="M-90-157Q-82-152-74-157" fill="none" stroke="#586575" stroke-width="2.5" opacity="0"/>
-      <path d="M-92-170q9-6 17-2M-67-121q6-1 8-5" fill="none" stroke="#777382" stroke-width="2.7"/>
-      <circle cx="-78" cy="-132" r="8" fill="#c897a2" opacity=".38"/>
+      <path id="elephant-jaw" d="M-90-118Q-79-110-58-120Q-61-106-74-103Q-85-104-90-118Z" fill="#a6b2bb" stroke="#748492" stroke-width="1.9"/>
+      <path id="elephant-mouth" d="M-89-118Q-75-112-61-119Q-74-105-89-118Z" fill="#59616e" opacity=".3"/>
+      <path d="M-91-137Q-101-123-119-119Q-126-119-133-125Q-122-125-115-134L-103-145Z" fill="url(#elephant-tusk)" stroke="#b1a38e" stroke-width="1.7"/>
+      <path d="M-110-207Q-101-227-80-230M-101-199Q-93-204-85-203" stroke="#e0e5e6" stroke-width="2.8" fill="none" opacity=".65"/>
+      <g id="elephant-eye">
+        <path d="M-106-179Q-100-190-90-187Q-81-184-79-176Q-84-167-93-168Q-102-168-106-179Z" fill="#f4e9d8" stroke="#758492" stroke-width="1.5"/>
+        <ellipse cx="-94" cy="-178" rx="7.5" ry="8.3" fill="#755a49"/>
+        <ellipse cx="-96" cy="-178" rx="4.8" ry="6.3" fill="#333d45"/>
+      </g>
+      <circle id="elephant-highlight" cx="-96.8" cy="-181.5" r="2.4" fill="#fffdf3"/>
+      <path id="elephant-lid" d="M-106-178Q-94-171-79-177" fill="none" stroke="#596c7a" stroke-width="2.6" opacity="0"/>
+      <path d="M-108-190Q-97-197-85-192" fill="none" stroke="#6e818e" stroke-width="2.4"/>
+      <path d="M-116-155Q-108-151-101-152M-111-147Q-104-143-98-144" fill="none" stroke="#8493a0" stroke-width="1.8"/>
+      <ellipse cx="-82" cy="-153" rx="10" ry="6.5" fill="#d3a6a9" opacity=".32"/>
     </g>
   </g>
 </svg>
