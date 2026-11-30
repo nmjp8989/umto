@@ -227,3 +227,7 @@ Reusable carp-inspired freshwater fish for The Fisherman and the Little Fish and
 ### Bottlenose dolphin
 
 Reusable marine mammal for The Monkey and the Dolphin and related fables. The streamlined blue-grey coat, pale underside, rounded forehead, bottlenose beak, blowhole, dorsal fin, two pectoral flippers and horizontal paired flukes are distinct from the freshwater fish. Its body and tail share a continuously evaluated vertical bend; the dorsal fin follows that contour and the pectoral flippers articulate separately. The rig provides idle, swim, dart, glide, leap, dive and talk. Leap and dive animate the entire body pitch and vertical movement without embedding water or terrain. The dolphin is categorized as a mammal, not a fish. Neutral artwork is self-contained; no existing mission is modified.
+
+### Scarab beetle
+
+Reusable scarab-inspired metallic green beetle for The Eagle and the Beetle and related fables. Paired ridged elytra, segmented abdomen, pronotum, expressive head, fan-shaped antenna clubs and six independently articulated legs form a three-quarter dorsal illustration. Both hard wing covers hinge open to reveal separate veined membranous wings. The walking and running rig uses alternating tripod steps; flight tucks the legs and flexes the wings. Modes: idle, walk, run, open wings, fly and talk. The neutral SVG is self-contained; no existing mission is changed.
