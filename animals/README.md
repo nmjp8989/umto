@@ -207,3 +207,7 @@ Reusable grey heron for The Heron and other fables. Its blue-grey body, layered 
 ### Barn swallow
 
 New reusable barn swallow for The Swallow and the Crow and related fables. The compact streamlined bird has glossy blue-black upperparts, a rust-red forehead and throat, dark breast band, cream belly, small bill, expressive dark eye, pointed wings and deeply forked tail with long streamers. Individually articulated primary feathers and coverts follow continuously recalculated wing geometry; the distal wing bends with its stroke. The forked tail spreads and adjusts with flight. Dedicated rig supplies idle, perch, hop, fly, glide, call and talk, with feet tucked in flight. The neutral SVG is standalone; no existing mission is modified.
+
+### Common nightingale
+
+New reusable common nightingale for The Hawk and the Nightingale and related fables. Rounded warm-brown body, pale buff breast and throat, soft eye ring, expressive dark eye, slim bill and a distinct straight russet feathered tail distinguish it from the swallow. Individual primary and covert shapes follow a flexible wing surface during flight. The rig supports idle, perch, hop, fly, glide, sing, call and talk. Singing coordinates raised head, throat and breast motion with phrased beak movements; it is a silent animation, with story audio supplied separately. The SVG is self-contained in its standing pose and no existing mission is modified.

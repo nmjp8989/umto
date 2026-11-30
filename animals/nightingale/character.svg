@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-139 -116 223 132">
+<title>Common nightingale — Umto storybook character</title>
+<desc>Warm brown songbird with russet tail, pale breast and throat, round head, dark expressive eye and independently articulated rounded wings and feet.</desc>
+<defs>
+ <linearGradient id="nightingale-back" x1=".14" y1=".04" x2=".82" y2="1"><stop stop-color="#d6bb95"/><stop offset=".26" stop-color="#bb9a75"/><stop offset=".58" stop-color="#9e7c5e"/><stop offset="1" stop-color="#82634d"/></linearGradient>
+ <linearGradient id="nightingale-wing" x1=".12" y1="0" x2=".78" y2="1"><stop stop-color="#c8a77e"/><stop offset=".37" stop-color="#aa865f"/><stop offset="1" stop-color="#806047"/></linearGradient>
+ <linearGradient id="nightingale-primary" x1=".11" y1="0" x2=".85" y2="1"><stop stop-color="#bca181"/><stop offset=".4" stop-color="#9c7d5e"/><stop offset="1" stop-color="#755640"/></linearGradient>
+ <linearGradient id="nightingale-far" x1=".11" y1="0" x2=".85" y2="1"><stop stop-color="#ae977a"/><stop offset=".48" stop-color="#90785f"/><stop offset="1" stop-color="#6f5847"/></linearGradient>
+ <linearGradient id="nightingale-tail" x1=".1" y1=".02" x2=".82" y2="1"><stop stop-color="#d5a57b"/><stop offset=".35" stop-color="#bc8a61"/><stop offset=".75" stop-color="#a16848"/><stop offset="1" stop-color="#85543d"/></linearGradient>
+ <radialGradient id="nightingale-belly" cx=".42" cy=".21" r=".9"><stop stop-color="#fff5e0"/><stop offset=".44" stop-color="#ecddc3"/><stop offset="1" stop-color="#c5ad91"/></radialGradient>
+ <radialGradient id="nightingale-head" cx=".32" cy=".18" r=".93"><stop stop-color="#ddc3a1"/><stop offset=".4" stop-color="#bb9a79"/><stop offset="1" stop-color="#94765c"/></radialGradient>
+ <linearGradient id="nightingale-bill" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#c2ae92"/><stop offset=".5" stop-color="#a08a72"/><stop offset="1" stop-color="#68594e"/></linearGradient>
+ <radialGradient id="nightingale-iris" cx=".35" cy=".25" r=".85"><stop stop-color="#ac8968"/><stop offset=".45" stop-color="#775a46"/><stop offset="1" stop-color="#3b302b"/></radialGradient>
+</defs>
+<g id="nightingale" stroke-linecap="round" stroke-linejoin="round">
+<g id="nightingale-tail" transform="rotate(12 -47 -43)"><g id="nightingale-tail-feather-0" transform="rotate(-32 -47 -43)">
+ <path d="M-43-49C-66-51 -108 -49.4 -116 -46.2 Q-120 -43 -116 -39.16 C-101 -36.6 -64-33 -43-35Z" fill="url(#nightingale-tail)" stroke="#926549" stroke-width="1.15"/>
+ <path d="M-49-43Q-78-44 -112 -43" fill="none" stroke="#e4b589" stroke-width="1.1" opacity=".63"/>
+ </g>
+<g id="nightingale-tail-feather-1" transform="rotate(-22.3 -47 -43)">
+ <path d="M-43-49C-66-51 -110.5 -49.4 -118.5 -46.2 Q-122.5 -43 -118.5 -39.16 C-103.5 -36.6 -64-33 -43-35Z" fill="url(#nightingale-tail)" stroke="#926549" stroke-width="1.15"/>
+ <path d="M-49-43Q-78-44 -114.5 -43" fill="none" stroke="#e4b589" stroke-width="1.1" opacity=".63"/>
+ </g>
+<g id="nightingale-tail-feather-2" transform="rotate(-12.6 -47 -43)">
+ <path d="M-43-49C-66-51 -112.33 -49.4 -120.33 -46.2 Q-124.33 -43 -120.33 -39.16 C-105.33 -36.6 -64-33 -43-35Z" fill="url(#nightingale-tail)" stroke="#926549" stroke-width="1.15"/>
+ <path d="M-49-43Q-78-44 -116.33 -43" fill="none" stroke="#e4b589" stroke-width="1.1" opacity=".63"/>
+ </g>
+<g id="nightingale-tail-feather-3" transform="rotate(-2.9 -47 -43)">
+ <path d="M-43-49C-66-51 -113 -49.4 -121 -46.2 Q-125 -43 -121 -39.16 C-106 -36.6 -64-33 -43-35Z" fill="url(#nightingale-tail)" stroke="#926549" stroke-width="1.15"/>
+ <path d="M-49-43Q-78-44 -117 -43" fill="none" stroke="#e4b589" stroke-width="1.1" opacity=".63"/>
+ </g>
+<g id="nightingale-tail-feather-4" transform="rotate(6.8 -47 -43)">
+ <path d="M-43-49C-66-51 -112.33 -49.4 -120.33 -46.2 Q-124.33 -43 -120.33 -39.16 C-105.33 -36.6 -64-33 -43-35Z" fill="url(#nightingale-tail)" stroke="#926549" stroke-width="1.15"/>
+ <path d="M-49-43Q-78-44 -116.33 -43" fill="none" stroke="#e4b589" stroke-width="1.1" opacity=".63"/>
+ </g>
+<g id="nightingale-tail-feather-5" transform="rotate(16.5 -47 -43)">
+ <path d="M-43-49C-66-51 -110.5 -49.4 -118.5 -46.2 Q-122.5 -43 -118.5 -39.16 C-103.5 -36.6 -64-33 -43-35Z" fill="url(#nightingale-tail)" stroke="#926549" stroke-width="1.15"/>
+ <path d="M-49-43Q-78-44 -114.5 -43" fill="none" stroke="#e4b589" stroke-width="1.1" opacity=".63"/>
+ </g>
+<g id="nightingale-tail-feather-6" transform="rotate(26.2 -47 -43)">
+ <path d="M-43-49C-66-51 -108 -49.4 -116 -46.2 Q-120 -43 -116 -39.16 C-101 -36.6 -64-33 -43-35Z" fill="url(#nightingale-tail)" stroke="#926549" stroke-width="1.15"/>
+ <path d="M-49-43Q-78-44 -112 -43" fill="none" stroke="#e4b589" stroke-width="1.1" opacity=".63"/>
+ </g></g>
+<g id="nightingale-feet-far" fill="none"><path id="nightingale-foot-far-edge" d="M-13 -27 Q-17.05 -17.28 -13 -10 M-13 -10 Q-8.95 -7.57 -0.85 -5.95 M-13 -10 Q-8.14 -5.95 -4.9 -5.14 M-13 -10 Q-11.38 -6.76 -8.95 -5.14 M-13 -10 Q-17.86 -6.76 -21.1 -5.95" stroke="#8f796a" stroke-width="3.2"/><path id="nightingale-foot-far-skin" d="M-13 -27 Q-17.05 -17.28 -13 -10 M-13 -10 Q-8.95 -7.57 -0.85 -5.95 M-13 -10 Q-8.14 -5.95 -4.9 -5.14 M-13 -10 Q-11.38 -6.76 -8.95 -5.14 M-13 -10 Q-17.86 -6.76 -21.1 -5.95" stroke="#aa9481" stroke-width="1.95"/></g>
+<g id="nightingale-feet-near" fill="none"><path id="nightingale-foot-near-edge" d="M9 -27 Q4 -15 9 -6 M9 -6 Q14 -3 24 -1 M9 -6 Q15 -1 19 0 M9 -6 Q11 -2 14 0 M9 -6 Q3 -2 -1 -1" stroke="#8f796a" stroke-width="4"/><path id="nightingale-foot-near-skin" d="M9 -27 Q4 -15 9 -6 M9 -6 Q14 -3 24 -1 M9 -6 Q15 -1 19 0 M9 -6 Q11 -2 14 0 M9 -6 Q3 -2 -1 -1" stroke="#c5ab94" stroke-width="2.65"/></g>
+<g id="nightingale-far-flight" opacity="0">
+ <path id="nightingale-far-feather-9" d="M-62.51 -50.85 C-75.67 -49.86 -87.4 -28.53 -90.45 -19.93 Q-93.75 -12.09 -86.92 -11.83 C-74.01 -13.58 -51.67 -33.37 -62.51 -50.85Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-9" d="M-65.31 -44.02 Q-76.53 -27.91 -85.9 -16.38" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-far-feather-8" d="M-55.91 -51.52 C-69.07 -50.53 -79.83 -28.08 -82.88 -19.49 Q-86.19 -11.65 -79.36 -11.39 C-66.45 -13.13 -45.06 -34.04 -55.91 -51.52Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-8" d="M-58.7 -44.69 Q-69.23 -27.38 -78.34 -15.94" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-far-feather-7" d="M-49.31 -52.19 C-62.46 -51.2 -72.27 -27.64 -75.32 -19.04 Q-78.62 -11.21 -71.79 -10.94 C-58.89 -12.69 -38.46 -34.71 -49.31 -52.19Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-7" d="M-52.1 -45.36 Q-61.94 -26.85 -70.77 -15.49" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-far-feather-6" d="M-42.7 -52.86 C-55.86 -51.87 -64.71 -27.2 -67.76 -18.6 Q-71.06 -10.76 -64.23 -10.5 C-51.32 -12.25 -31.85 -35.39 -42.7 -52.86Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-6" d="M-45.5 -46.03 Q-54.64 -26.32 -63.21 -15.05" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-far-feather-5" d="M-36.1 -53.53 C-49.25 -52.54 -57.14 -26.75 -60.19 -18.16 Q-63.5 -10.32 -56.67 -10.06 C-43.76 -11.8 -25.25 -36.06 -36.1 -53.53Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-5" d="M-38.89 -46.71 Q-47.34 -25.79 -55.65 -14.61" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-far-feather-4" d="M-29.49 -54.2 C-42.65 -53.21 -49.58 -26.31 -52.63 -17.71 Q-55.93 -9.88 -49.1 -9.61 C-36.2 -11.36 -18.65 -36.73 -29.49 -54.2Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-4" d="M-32.29 -47.38 Q-40.04 -25.26 -48.08 -14.16" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-far-feather-3" d="M-22.89 -54.88 C-36.05 -53.89 -42.02 -25.87 -45.07 -17.27 Q-48.37 -9.43 -41.54 -9.17 C-28.63 -10.92 -12.04 -37.4 -22.89 -54.88Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-3" d="M-25.68 -48.05 Q-32.75 -24.72 -40.52 -13.72" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-far-feather-2" d="M-16.29 -55.55 C-29.44 -54.56 -34.45 -25.42 -37.5 -16.83 Q-40.81 -8.99 -33.97 -8.73 C-21.07 -10.47 -5.44 -38.07 -16.29 -55.55Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-2" d="M-19.08 -48.72 Q-25.45 -24.19 -32.96 -13.28" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-far-feather-1" d="M-9.68 -56.22 C-22.84 -55.23 -26.89 -24.98 -29.94 -16.38 Q-33.24 -8.55 -26.41 -8.28 C-13.51 -10.03 1.17 -38.74 -9.68 -56.22Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-1" d="M-12.48 -49.39 Q-18.15 -23.66 -25.39 -12.83" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-far-feather-0" d="M-3.08 -56.89 C-16.23 -55.9 -19.32 -24.54 -22.38 -15.94 Q-25.68 -8.1 -18.85 -7.84 C-5.94 -9.59 7.77 -39.41 -3.08 -56.89Z" fill="url(#nightingale-far)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-far-shaft-0" d="M-5.87 -50.06 Q-10.85 -23.13 -17.83 -12.39" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+ <path id="nightingale-far-cover" d="M-0.26 -73.83 C-17.45 -82.47 -35.67 -78.96 -51.37 -70.38 Q-72.38 -62.58 -85.56 -48.94 Q-100.26 -34.8 -93.7 -27.7 C-76.25 -20.84 -49.18 -23.07 -29.44 -29.61 C-10.46 -33.38 3.48 -44.73 -0.26 -73.83Z" fill="url(#nightingale-far)" stroke="#907354" stroke-width="1.65"/>
+ <path id="nightingale-far-covert-0" d="M-5.84 -70.3 Q-16.97 -70.83 -17.99 -63.75 Q-15.48 -53.62 -4.86 -52.09 Q0.98 -59.92 -5.84 -70.3Z" fill="url(#nightingale-far)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-far-covert-1" d="M-15.11 -67.78 Q-26.24 -68.3 -27.27 -61.22 Q-24.76 -51.1 -14.13 -49.56 Q-8.3 -57.39 -15.11 -67.78Z" fill="url(#nightingale-far)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-far-covert-2" d="M-24.39 -65.25 Q-35.52 -65.78 -36.54 -58.69 Q-34.03 -48.57 -23.41 -47.03 Q-17.58 -54.87 -24.39 -65.25Z" fill="url(#nightingale-far)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-far-covert-3" d="M-33.67 -62.72 Q-44.8 -63.25 -45.82 -56.17 Q-43.31 -46.04 -32.69 -44.51 Q-26.85 -52.34 -33.67 -62.72Z" fill="url(#nightingale-far)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-far-covert-4" d="M-42.94 -60.2 Q-54.07 -60.72 -55.1 -53.64 Q-52.58 -43.52 -41.96 -41.98 Q-36.13 -49.81 -42.94 -60.2Z" fill="url(#nightingale-far)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-far-covert-5" d="M-52.22 -57.67 Q-63.35 -58.2 -64.37 -51.12 Q-61.86 -40.99 -51.24 -39.45 Q-45.41 -47.29 -52.22 -57.67Z" fill="url(#nightingale-far)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-far-covert-6" d="M-61.49 -55.15 Q-72.62 -55.67 -73.65 -48.59 Q-71.14 -38.47 -60.51 -36.93 Q-54.68 -44.76 -61.49 -55.15Z" fill="url(#nightingale-far)" stroke="#a18465" stroke-width=".85"/>
+ <path id="nightingale-far-highlight" d="M-5.58 -72.07 Q-28.59 -77.93 -49.86 -68.36 Q-71.12 -61.31 -85.57 -46.41" stroke="#e9d3b0" stroke-width="2" opacity=".73" fill="none"/></g>
+<g id="nightingale-body">
+ <path d="M-60-48C-64-63-42-77-20-78Q7-83 29-70C51-60 58-40 45-22Q31-4 6-6C-20-5-48-22-60-48Z" fill="url(#nightingale-belly)" stroke="#a58a6b" stroke-width="2.1"/>
+ <path d="M-60-48C-64-63-42-77-20-78Q7-83 29-70Q18-58 3-53Q-14-49-27-42Q-46-40-60-48Z" fill="url(#nightingale-back)"/>
+ <path d="M-58-51Q-46-67-25-70Q-6-75 9-72" stroke="#e7d1ae" stroke-width="2.7" opacity=".83" fill="none"/>
+ <path id="nightingale-breast" d="M26-66Q48-60 50-39Q52-23 35-13Q17 0-4-8Q-22-11-31-20Q-1-13 17-27Q30-42 26-66Z" fill="url(#nightingale-belly)"/>
+ <path d="M-34-25Q-16-11 2-10Q21-7 35-16" stroke="#fff3dc" stroke-width="2.85" opacity=".79" fill="none"/>
+ <path d="M-20-23l7 4m6 4 7 2m6 1 8-1m7-3 6-4" stroke="#c8af93" stroke-width="1.05" opacity=".54" fill="none"/>
+ <g id="nightingale-folded-wing">
+  <path d="M19-60C5-80-22-74-41-60Q-67-45-96-35Q-95-24-78-25Q-52-24-27-26C-1-25 24-42 19-60Z" fill="url(#nightingale-wing)" stroke="#977758" stroke-width="1.9"/>
+  <path d="M-37.6 -58.6Q-48.6 -63.6 -58.6 -49.6Q-81 -38.2 -86 -29.2Q-68 -21.2 -37.6 -58.6Z" fill="url(#nightingale-primary)" stroke="#866a50" stroke-width="1.05"/><path d="M-46.6 -52.6Q-64 -33.2 -82 -29.2" fill="none" stroke="#ddc19d" stroke-width="1.0" opacity=".67"/>
+<path d="M-31.4 -59.15Q-42.4 -64.15 -52.4 -50.15Q-74 -38.8 -79 -29.8Q-61 -21.8 -31.4 -59.15Z" fill="url(#nightingale-primary)" stroke="#866a50" stroke-width="1.05"/><path d="M-40.4 -53.15Q-57 -33.8 -75 -29.8" fill="none" stroke="#ddc19d" stroke-width="1.0" opacity=".67"/>
+<path d="M-25.2 -59.7Q-36.2 -64.7 -46.2 -50.7Q-67 -39.4 -72 -30.4Q-54 -22.4 -25.2 -59.7Z" fill="url(#nightingale-primary)" stroke="#866a50" stroke-width="1.05"/><path d="M-34.2 -53.7Q-50 -34.4 -68 -30.4" fill="none" stroke="#ddc19d" stroke-width="1.0" opacity=".67"/>
+<path d="M-19 -60.25Q-30 -65.25 -40 -51.25Q-60 -40 -65 -31Q-47 -23 -19 -60.25Z" fill="url(#nightingale-primary)" stroke="#866a50" stroke-width="1.05"/><path d="M-28 -54.25Q-43 -35 -61 -31" fill="none" stroke="#ddc19d" stroke-width="1.0" opacity=".67"/>
+<path d="M-12.8 -60.8Q-23.8 -65.8 -33.8 -51.8Q-53 -40.6 -58 -31.6Q-40 -23.6 -12.8 -60.8Z" fill="url(#nightingale-primary)" stroke="#866a50" stroke-width="1.05"/><path d="M-21.8 -54.8Q-36 -35.6 -54 -31.6" fill="none" stroke="#ddc19d" stroke-width="1.0" opacity=".67"/>
+<path d="M-6.6 -61.35Q-17.6 -66.35 -27.6 -52.35Q-46 -41.2 -51 -32.2Q-33 -24.2 -6.6 -61.35Z" fill="url(#nightingale-primary)" stroke="#866a50" stroke-width="1.05"/><path d="M-15.6 -55.35Q-29 -36.2 -47 -32.2" fill="none" stroke="#ddc19d" stroke-width="1.0" opacity=".67"/>
+<path d="M-0.4 -61.9Q-11.4 -66.9 -21.4 -52.9Q-39 -41.8 -44 -32.8Q-26 -24.8 -0.4 -61.9Z" fill="url(#nightingale-primary)" stroke="#866a50" stroke-width="1.05"/><path d="M-9.4 -55.9Q-22 -36.8 -40 -32.8" fill="none" stroke="#ddc19d" stroke-width="1.0" opacity=".67"/>
+<path d="M5.8 -62.45Q-5.2 -67.45 -15.2 -53.45Q-32 -42.4 -37 -33.4Q-19 -25.4 5.8 -62.45Z" fill="url(#nightingale-primary)" stroke="#866a50" stroke-width="1.05"/><path d="M-3.2 -56.45Q-15 -37.4 -33 -33.4" fill="none" stroke="#ddc19d" stroke-width="1.0" opacity=".67"/>
+<path d="M12 -63Q1 -68 -9 -54Q-25 -43 -30 -34Q-12 -26 12 -63Z" fill="url(#nightingale-primary)" stroke="#866a50" stroke-width="1.05"/><path d="M3 -57Q-8 -38 -26 -34" fill="none" stroke="#ddc19d" stroke-width="1.0" opacity=".67"/><path d="M2 -67Q12 -69 16 -61Q14 -53 3 -49Q-5 -56 2 -67Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M4 -65Q8 -67 13 -62" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-10 -65.78Q0 -67.78 4 -59.78Q2 -51.78 -9 -47.78Q-17 -54.78 -10 -65.78Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-8 -63.78Q-4 -65.78 1 -60.78" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-22 -65.3Q-12 -67.3 -8 -59.3Q-10 -51.3 -21 -47.3Q-29 -54.3 -22 -65.3Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-20 -63.3Q-16 -65.3 -11 -60.3" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-34 -65.85Q-24 -67.85 -20 -59.85Q-22 -51.85 -33 -47.85Q-41 -54.85 -34 -65.85Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-32 -63.85Q-28 -65.85 -23 -60.85" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-46 -67.1Q-36 -69.1 -32 -61.1Q-34 -53.1 -45 -49.1Q-53 -56.1 -46 -67.1Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-44 -65.1Q-40 -67.1 -35 -62.1" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-2 -58Q8 -60 12 -52Q10 -44 -1 -40Q-9 -47 -2 -58Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M0 -56Q4 -58 9 -53" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-14 -56.78Q-4 -58.78 0 -50.78Q-2 -42.78 -13 -38.78Q-21 -45.78 -14 -56.78Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-12 -54.78Q-8 -56.78 -3 -51.78" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-26 -56.3Q-16 -58.3 -12 -50.3Q-14 -42.3 -25 -38.3Q-33 -45.3 -26 -56.3Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-24 -54.3Q-20 -56.3 -15 -51.3" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-38 -56.85Q-28 -58.85 -24 -50.85Q-26 -42.85 -37 -38.85Q-45 -45.85 -38 -56.85Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-36 -54.85Q-32 -56.85 -27 -51.85" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-6 -49Q4 -51 8 -43Q6 -35 -5 -31Q-13 -38 -6 -49Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-4 -47Q0 -49 5 -44" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-18 -47.78Q-8 -49.78 -4 -41.78Q-6 -33.78 -17 -29.78Q-25 -36.78 -18 -47.78Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-16 -45.78Q-12 -47.78 -7 -42.78" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+<path d="M-30 -47.3Q-20 -49.3 -16 -41.3Q-18 -33.3 -29 -29.3Q-37 -36.3 -30 -47.3Z" fill="url(#nightingale-wing)" stroke="#9b7b5b" stroke-width=".85"/><path d="M-28 -45.3Q-24 -47.3 -19 -42.3" stroke="#e8cfaa" stroke-width="1" fill="none" opacity=".75"/>
+  <path d="M11-61Q-9-75-32-61Q-49-54-60-46" stroke="#e9d1ab" stroke-width="2.25" fill="none" opacity=".79"/>
+ </g>
+</g>
+<g id="nightingale-near-flight" opacity="0">
+ <path id="nightingale-near-feather-9" d="M-71.85 -81.33 C-87.01 -87.83 -112.32 -70.94 -120.67 -63.17 Q-128.85 -56.39 -121.43 -52.15 C-106.12 -46.64 -69.91 -55.69 -71.85 -81.33Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-9" d="M-78.89 -75.37 Q-100.63 -63.99 -117.68 -56.61" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-near-feather-8" d="M-64.14 -78.26 C-79.3 -84.76 -104.19 -66.09 -112.54 -58.32 Q-120.72 -51.53 -113.3 -47.3 C-97.99 -41.79 -62.2 -52.62 -64.14 -78.26Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-8" d="M-71.18 -72.31 Q-92.85 -59.19 -109.55 -51.76" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-near-feather-7" d="M-56.43 -75.19 C-71.59 -81.69 -96.06 -61.23 -104.41 -53.46 Q-112.59 -46.68 -105.17 -42.44 C-89.86 -36.93 -54.49 -49.56 -56.43 -75.19Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-7" d="M-63.47 -69.24 Q-85.06 -54.39 -101.42 -46.9" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-near-feather-6" d="M-48.72 -72.13 C-63.88 -78.62 -87.93 -56.37 -96.28 -48.6 Q-104.46 -41.82 -97.04 -37.58 C-81.73 -32.07 -46.78 -46.49 -48.72 -72.13Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-6" d="M-55.76 -66.17 Q-77.28 -49.59 -93.29 -42.04" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-near-feather-5" d="M-41.01 -69.06 C-56.17 -75.56 -79.8 -51.51 -88.15 -43.74 Q-96.33 -36.96 -88.91 -32.73 C-73.6 -27.21 -39.07 -43.42 -41.01 -69.06Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-5" d="M-48.05 -63.1 Q-69.5 -44.79 -85.16 -37.18" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-near-feather-4" d="M-33.3 -65.99 C-48.46 -72.49 -71.67 -46.66 -80.02 -38.89 Q-88.2 -32.1 -80.78 -27.87 C-65.47 -22.36 -31.36 -40.35 -33.3 -65.99Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-4" d="M-40.34 -60.04 Q-61.71 -39.98 -77.03 -32.33" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-near-feather-3" d="M-25.59 -62.92 C-40.75 -69.42 -63.54 -41.8 -71.89 -34.03 Q-80.07 -27.25 -72.65 -23.01 C-57.34 -17.5 -23.65 -37.29 -25.59 -62.92Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-3" d="M-32.63 -56.97 Q-53.93 -35.18 -68.9 -27.47" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-near-feather-2" d="M-17.88 -59.86 C-33.04 -66.35 -55.41 -36.94 -63.76 -29.17 Q-71.94 -22.39 -64.52 -18.15 C-49.21 -12.64 -15.94 -34.22 -17.88 -59.86Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-2" d="M-24.92 -53.9 Q-46.14 -30.38 -60.77 -22.61" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-near-feather-1" d="M-10.18 -56.79 C-25.33 -63.29 -47.28 -32.09 -55.63 -24.32 Q-63.81 -17.53 -56.39 -13.3 C-41.08 -7.79 -8.23 -31.15 -10.18 -56.79Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-1" d="M-17.21 -50.83 Q-38.36 -25.58 -52.64 -17.75" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+<path id="nightingale-near-feather-0" d="M-2.47 -53.72 C-17.62 -60.22 -39.15 -27.23 -47.5 -19.46 Q-55.68 -12.68 -48.26 -8.44 C-32.95 -2.93 -0.53 -28.08 -2.47 -53.72Z" fill="url(#nightingale-primary)" stroke="#80674f" stroke-width="1.2"/><path id="nightingale-near-shaft-0" d="M-9.5 -47.77 Q-30.57 -20.78 -44.51 -12.9" stroke="#e1c8a4" stroke-width=".95" opacity=".55" fill="none"/>
+ <path id="nightingale-near-cover" d="M10.43 -70.89 C-3.64 -90.38 -25.87 -97 -48.23 -96.56 Q-76.03 -100.03 -98.51 -92.52 Q-122.97 -85.32 -119.79 -73.67 C-104.41 -55.99 -73.1 -42.84 -47.43 -38.69 C-24.22 -31.91 -2.21 -36.46 10.43 -70.89Z" fill="url(#nightingale-wing)" stroke="#907354" stroke-width="1.65"/>
+ <path id="nightingale-near-covert-0" d="M2.22 -70.19 Q-9.82 -77.19 -15.04 -69.93 Q-18.1 -57.26 -7.21 -49.42 Q3.78 -54.74 2.22 -70.19Z" fill="url(#nightingale-wing)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-near-covert-1" d="M-9.53 -72.74 Q-21.56 -79.75 -26.79 -72.49 Q-29.84 -59.81 -18.95 -51.98 Q-7.97 -57.29 -9.53 -72.74Z" fill="url(#nightingale-wing)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-near-covert-2" d="M-21.27 -75.29 Q-33.31 -82.3 -38.53 -75.04 Q-41.59 -62.36 -30.7 -54.53 Q-19.71 -59.85 -21.27 -75.29Z" fill="url(#nightingale-wing)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-near-covert-3" d="M-33.01 -77.85 Q-45.05 -84.85 -50.27 -77.59 Q-53.33 -64.92 -42.44 -57.08 Q-31.45 -62.4 -33.01 -77.85Z" fill="url(#nightingale-wing)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-near-covert-4" d="M-44.76 -80.4 Q-56.79 -87.41 -62.02 -80.15 Q-65.07 -67.47 -54.18 -59.64 Q-43.2 -64.95 -44.76 -80.4Z" fill="url(#nightingale-wing)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-near-covert-5" d="M-56.5 -82.95 Q-68.54 -89.96 -73.76 -82.7 Q-76.82 -70.02 -65.93 -62.19 Q-54.94 -67.51 -56.5 -82.95Z" fill="url(#nightingale-wing)" stroke="#a18465" stroke-width=".85"/>
+<path id="nightingale-near-covert-6" d="M-68.24 -85.51 Q-80.28 -92.51 -85.5 -85.25 Q-88.56 -72.58 -77.67 -64.74 Q-66.68 -70.06 -68.24 -85.51Z" fill="url(#nightingale-wing)" stroke="#a18465" stroke-width=".85"/>
+ <path id="nightingale-near-highlight" d="M3.52 -72 Q-18.61 -91.78 -47.72 -93.44 Q-75.36 -97.9 -99.98 -89.72" stroke="#e9d3b0" stroke-width="2" opacity=".73" fill="none"/></g>
+<g id="nightingale-head" transform="translate(27 -72)">
+ <path d="M-20 3C-27-10-19-27-5-32Q12-38 27-27Q39-18 38-4Q38 12 25 22Q10 32-8 24Q-19 18-20 3Z" fill="url(#nightingale-head)" stroke="#a18566" stroke-width="1.95"/>
+ <path d="M-17-14Q-7-30 9-30Q24-30 32-19" stroke="#efdab8" stroke-width="2.65" opacity=".86" fill="none"/>
+ <path d="M-18 5Q-6 4 3 8Q13 9 21 4Q32 0 35 8Q30 23 16 28Q-3 31-14 17Z" fill="url(#nightingale-belly)"/>
+ <path id="nightingale-throat" d="M-8 9Q2 14 12 9Q25 4 33 6Q32 23 17 27Q-2 32-10 18Z" fill="#f2e3c8" opacity=".68"/>
+ <path d="M-15-6l6-4m-7 12 7-3m-4 11 6 0m3 11 5 2M-2-23l7-2m5 1 7 1" stroke="#d8bb98" stroke-width="1.1" opacity=".8" fill="none"/>
+ <path d="M5-13Q14-22 25-15" stroke="#9d7d60" stroke-width="1.7" fill="none"/>
+ <path d="M7-7Q15-19 29-9Q31 3 20 7Q8 7 7-7Z" fill="#ead7b8" opacity=".94"/>
+ <g id="nightingale-eye">
+  <path d="M9-7Q16-16 27-8Q28 2 20 4Q11 4 9-7Z" fill="#f5e3c4" stroke="#8f7159" stroke-width="1"/>
+  <ellipse cx="20" cy="-7" rx="7.3" ry="7.7" fill="url(#nightingale-iris)"/>
+  <ellipse cx="21.5" cy="-7" rx="4.9" ry="5.9" fill="#372e2a"/>
+  <circle cx="18.4" cy="-10.5" r="2.1" fill="#fff8e8"/><circle cx="24.2" cy="-3.1" r=".85" fill="#ccb18d"/>
+ </g>
+ <path id="nightingale-lid" d="M9-7Q19 1 27-8" fill="none" stroke="#8b705a" stroke-width="1.85" opacity="0"/>
+ <path d="M10 6Q17 10 24 6" stroke="#c8ad89" stroke-width="1.25" opacity=".8" fill="none"/>
+ <path id="nightingale-cavity" d="M34-4L54 0L34 5Z" fill="#67483e" opacity="0"/>
+ <path id="nightingale-lower-bill" d="M34-2L54 0Q45 7 34 5Z" fill="#a38a6e" stroke="#856f5b" stroke-width="1.0"/>
+ <path d="M33-8Q42-8 55 0Q44 0 34-2Z" fill="url(#nightingale-bill)" stroke="#887360" stroke-width="1.15"/>
+ <path d="M36-6Q41-5 47-2" fill="none" stroke="#e8d4b4" stroke-width=".95" opacity=".82"/>
+ <ellipse cx="39" cy="-5" rx="1.25" ry=".7" fill="#7b6858"/>
+</g>
+</g>
+</svg>
