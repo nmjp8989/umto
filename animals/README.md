@@ -243,3 +243,7 @@ Reusable compact cottontail-style rabbit distinct from the lean, long-eared Indi
 ### Bay mule
 
 Reusable bay-coated mule for Aesop's mule fables. Its broad horse-like barrel, long upright ears, short dark mane, pale muzzle, dark lower legs and single strong hooves distinguish it from the horse and donkey. A shared coat gradient, continuously evaluated neck and foreground leg contours maintain a connected silhouette. The legs compensate for body bob to preserve hoof contact. Modes: idle, walk, trot, run, graze, bray and talk. A four-beat walking cycle, diagonal paired trot and faster running gait are distinct; grazing bends the neck and muzzle downward, and braying moves the head, ears and mouth. Neutral SVG is self-contained; no existing mission or character is changed.
+
+### Brown rat
+
+Reusable brown-rat character, distinct from the shared mouse: sturdier barrel, longer wedge-shaped muzzle, smaller ears, warm grey-brown coat, pale underside, pink paws and a long tapering ringed tail. The tail is a continuous animated surface with matching highlights and rings; the body and leg shoulders deform together, with a shared coat gradient and ground-compensated paw placement. Modes: idle, walk, run, sniff, sit, nibble, groom, sleep and talk. Sitting and feeding raise the shoulders and front paws; sniffing animates the nose and whiskers. The existing mouse, hare and missions remain unchanged.
