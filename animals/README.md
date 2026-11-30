@@ -191,3 +191,7 @@ The short tail now begins well inside a fuller rump contour, moves and compresse
 ### Mole
 
 New reusable mole for The Mole and His Mother and other fables. Its compact velvety charcoal-grey body, pointed pink snout, tiny eyes, lack of projecting external ears, broad outward-facing forepaws with five distinct ivory claws, smaller hind paws and short attached tail are drawn as editable SVG shapes. The near limbs and torso share one coat surface with behind-fill outlines. The shared mole rig supports idle, walk, run, dig, ground sleep and talk. Dig alternates forepaw lifts, reaches and backward scraping strokes, with independent nose movement and head nod. The asset has no terrain or dirt embedded, so it can be placed in any scene. No existing mission is modified.
+
+### Rooster
+
+New reusable domestic rooster for The Cock and the Jewel and related fables. Its prominent red comb and double wattles, pale earlobe, golden-copper neck hackles, green-black curved sickle tail, layered copper wing coverts, amber eye, separately animated beak and spurred feet distinguish it from the hen. Seven curved tail feathers and individual wing and neck feather shapes remain editable. Dedicated rig provides idle, walk, run, peck, crow, flap wings and talk. The neck pivot overlaps the breast and lowers the beak toward the ground for pecking; crow raises the head and opens the beak, with secondary tail, comb and wattle movement. The neutral SVG is self-contained; no existing mission is modified.

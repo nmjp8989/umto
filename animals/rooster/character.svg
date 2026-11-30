@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-197 -204 318 219">
+ <title>Rooster — Umto storybook character</title>
+ <desc>Domestic rooster with a bright red comb and wattles, copper-gold hackles, layered copper wing, iridescent green-black sickle tail, expressive amber eye and two articulated spurred feet.</desc>
+ <defs>
+ <linearGradient id="rooster-breast" gradientUnits="userSpaceOnUse" x1="-37" y1="-118" x2="41" y2="-26"><stop stop-color="#72594a"/><stop offset=".23" stop-color="#374c49"/><stop offset=".57" stop-color="#243f41"/><stop offset="1" stop-color="#263136"/></linearGradient>
+ <linearGradient id="rooster-neck" gradientUnits="userSpaceOnUse" x1="18" y1="-155" x2="56" y2="-61"><stop stop-color="#ffe0a0"/><stop offset=".27" stop-color="#eeb35f"/><stop offset=".56" stop-color="#d17d39"/><stop offset="1" stop-color="#af5933"/></linearGradient>
+ <linearGradient id="rooster-hackle" x1="0" y1="0" x2=".76" y2="1"><stop stop-color="#f8d092"/><stop offset=".28" stop-color="#e9a54f"/><stop offset=".72" stop-color="#bb682e"/><stop offset="1" stop-color="#814829"/></linearGradient>
+ <linearGradient id="rooster-copper" x1=".1" y1="0" x2=".85" y2="1"><stop stop-color="#e5a36d"/><stop offset=".38" stop-color="#b96c3d"/><stop offset=".78" stop-color="#95502f"/><stop offset="1" stop-color="#713c2b"/></linearGradient>
+ <linearGradient id="rooster-sickle" x1=".05" y1=".04" x2=".94" y2=".83"><stop stop-color="#72948a"/><stop offset=".2" stop-color="#3e756c"/><stop offset=".48" stop-color="#244f50"/><stop offset=".72" stop-color="#24383e"/><stop offset="1" stop-color="#253031"/></linearGradient>
+ <linearGradient id="rooster-sickle-far" x1="0" y1="0" x2=".95" y2=".9"><stop stop-color="#60827e"/><stop offset=".35" stop-color="#355a5b"/><stop offset="1" stop-color="#28363b"/></linearGradient>
+ <linearGradient id="rooster-wing-dark" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#64877a"/><stop offset=".4" stop-color="#3a6962"/><stop offset=".77" stop-color="#2b4447"/><stop offset="1" stop-color="#243336"/></linearGradient>
+ <linearGradient id="rooster-comb" x1=".05" y1="0" x2=".75" y2="1"><stop stop-color="#f8816e"/><stop offset=".4" stop-color="#dd5146"/><stop offset="1" stop-color="#b63737"/></linearGradient>
+ <linearGradient id="rooster-wattle" x1=".05" y1="0" x2=".75" y2="1"><stop stop-color="#e9735b"/><stop offset=".5" stop-color="#c9483c"/><stop offset="1" stop-color="#9e3436"/></linearGradient>
+ <linearGradient id="rooster-beak" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffe3a3"/><stop offset=".52" stop-color="#e5b05c"/><stop offset="1" stop-color="#bc8342"/></linearGradient>
+ <linearGradient id="rooster-leg" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e9bf80"/><stop offset=".55" stop-color="#c49659"/><stop offset="1" stop-color="#ac7b49"/></linearGradient>
+ <radialGradient id="rooster-iris" cx=".36" cy=".24" r=".85"><stop stop-color="#f5d789"/><stop offset=".48" stop-color="#d59d47"/><stop offset="1" stop-color="#8f5b30"/></radialGradient>
+ <linearGradient id="rooster-earlobe" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff1d8"/><stop offset="1" stop-color="#d8af91"/></linearGradient>
+ </defs>
+ <g id="rooster" stroke-linecap="round" stroke-linejoin="round">
+ <g id="rooster-leg-far" fill="none">
+ <path id="rooster-leg-far-edge" d="M-5 -62 Q-9 -39.91 -13 -31.91 Q-14 -22.91 -10 -6.6 M-10 -6.6 Q-2.8 -5.4 8.4 -4.44 M-10 -6.6 Q-5.2 -3.72 1.2 -3 M-10 -6.6 Q-2.8 -7.8 3.6 -8.6 M-10 -6.6 Q-16.4 -4.6 -19.6 -3.8" stroke="#89633e" stroke-width="6.1"/>
+ <path id="rooster-leg-far-skin" d="M-5 -62 Q-9 -39.91 -13 -31.91 Q-14 -22.91 -10 -6.6 M-10 -6.6 Q-2.8 -5.4 8.4 -4.44 M-10 -6.6 Q-5.2 -3.72 1.2 -3 M-10 -6.6 Q-2.8 -7.8 3.6 -8.6 M-10 -6.6 Q-16.4 -4.6 -19.6 -3.8" stroke="#ae824d" stroke-width="4"/>
+ <path id="rooster-leg-far-spur" d="M-12.79 -18.2 Q-18.31 -20.12 -19.91 -23.96 Q-19.91 -16.76 -11.11 -14.36Z" fill="#cfaf86" stroke="#94734f" stroke-width="1.05"/>
+ <path id="rooster-leg-far-scales" d="M-14.26 -26.34 Q-12.34 -25.46 -10.42 -26.14 M-13.72 -21.79 Q-11.8 -20.91 -9.88 -21.59 M-13.18 -17.23 Q-11.26 -16.35 -9.34 -17.03 M-12.64 -12.67 Q-10.72 -11.79 -8.8 -12.47 " stroke="#9e7549" stroke-width="1.05" opacity=".83"/>
+ <path id="rooster-leg-far-claws" d="M7.6 -4.44 Q11.6 -6.04 11.6 -2.92 L9.2 -3.08Z M0.4 -3.4 Q4 -3.88 4.4 -2.2Z M2.8 -8.6 Q6 -9.88 6.8 -7.64Z M-19.6 -3.8 Q-22.8 -4.6 -22.8 -2.36Z" fill="#e4c9a1" stroke="#a08768" stroke-width=".8"/>
+ </g>
+<g id="rooster-leg-near" fill="none">
+ <path id="rooster-leg-near-edge" d="M16 -58 Q12 -36.42 8 -28.42 Q14 -19.42 18 -4.5 M18 -4.5 Q27 -3 41 -1.8 M18 -4.5 Q24 -0.9 32 0 M18 -4.5 Q27 -6 35 -7 M18 -4.5 Q10 -2 6 -1" stroke="#89633e" stroke-width="7.2"/>
+ <path id="rooster-leg-near-skin" d="M16 -58 Q12 -36.42 8 -28.42 Q14 -19.42 18 -4.5 M18 -4.5 Q27 -3 41 -1.8 M18 -4.5 Q24 -0.9 32 0 M18 -4.5 Q27 -6 35 -7 M18 -4.5 Q10 -2 6 -1" stroke="url(#rooster-leg)" stroke-width="4.9"/>
+ <path id="rooster-leg-near-spur" d="M12.2 -16.15 Q5.3 -18.55 3.3 -23.35 Q3.3 -14.35 14.3 -11.35Z" fill="#cfaf86" stroke="#94734f" stroke-width="1.05"/>
+ <path id="rooster-leg-near-scales" d="M7.8 -23.16 Q10.2 -22.06 12.6 -22.91 M9.6 -18.85 Q12 -17.75 14.4 -18.6 M11.4 -14.55 Q13.8 -13.45 16.2 -14.3 M13.2 -10.24 Q15.6 -9.14 18 -9.99 " stroke="#9e7549" stroke-width="1.05" opacity=".83"/>
+ <path id="rooster-leg-near-claws" d="M40 -1.8 Q45 -3.8 45 0.1 L42 -0.1Z M31 -0.5 Q35.5 -1.1 36 1Z M34 -7 Q38 -8.6 39 -5.8Z M6 -1 Q2 -2 2 0.8Z" fill="#e4c9a1" stroke="#a08768" stroke-width=".8"/>
+ </g>
+ <g id="rooster-body-assembly">
+  <g id="rooster-tail"><g id="rooster-tail-feather-0">
+ <path d="M-49-90 C-65-131-101-160-139-143 C-166-131-173-100-165-69 Q-156-98-141-113 C-116-138-85-120-61-83Z" fill="url(#rooster-sickle-far)" stroke="#314747" stroke-width="1.8"/>
+ <path d="M-58-90C-90-144-146-149-165-83" fill="none" stroke="#91a89a" stroke-width="1.5" opacity=".59"/>
+ </g>
+<g id="rooster-tail-feather-1">
+ <path d="M-47-96 C-66-154-114-180-151-153 C-176-135-187-106-179-72 Q-170-111-151-126 C-120-150-91-125-60-83Z" fill="url(#rooster-sickle-far)" stroke="#314747" stroke-width="1.8"/>
+ <path d="M-56-95C-93-163-157-176-180-86" fill="none" stroke="#91a89a" stroke-width="1.5" opacity=".59"/>
+ </g>
+<g id="rooster-tail-feather-2">
+ <path d="M-43-94 C-47-157-91-198-135-174 C-166-157-178-122-169-87 Q-160-124-138-146 C-109-168-76-141-59-84Z" fill="url(#rooster-sickle)" stroke="#314747" stroke-width="1.8"/>
+ <path d="M-53-94C-69-180-144-199-169-100" fill="none" stroke="#7eaa97" stroke-width="1.5" opacity=".59"/>
+ </g>
+<g id="rooster-tail-feather-3">
+ <path d="M-46-88 C-76-141-126-154-157-120 C-180-95-175-58-161-38 Q-168-74-151-96 C-130-127-91-119-60-79Z" fill="url(#rooster-sickle)" stroke="#314747" stroke-width="1.8"/>
+ <path d="M-56-88C-110-153-171-128-165-53" fill="none" stroke="#7eaa97" stroke-width="1.5" opacity=".59"/>
+ </g>
+<g id="rooster-tail-feather-4">
+ <path d="M-53-85 C-90-126-137-127-156-91 C-171-65-158-36-143-22 Q-152-48-142-70 C-130-98-93-105-62-77Z" fill="url(#rooster-sickle)" stroke="#314747" stroke-width="1.8"/>
+ <path d="M-61-86C-111-133-156-107-147-37" fill="none" stroke="#7eaa97" stroke-width="1.5" opacity=".59"/>
+ </g>
+<g id="rooster-tail-feather-5">
+ <path d="M-54-78 C-86-101-128-103-142-78 Q-155-54-129-29 Q-136-49-124-65 C-108-88-86-85-58-72Z" fill="url(#rooster-sickle)" stroke="#314747" stroke-width="1.8"/>
+ <path d="M-61-78Q-137-115-132-42" fill="none" stroke="#7eaa97" stroke-width="1.5" opacity=".59"/>
+ </g>
+<g id="rooster-tail-feather-6">
+ <path d="M-52-72 C-85-86-115-73-117-52 Q-117-34-101-24 Q-109-47-88-60 Q-69-68-52-65Z" fill="url(#rooster-sickle)" stroke="#314747" stroke-width="1.8"/>
+ <path d="M-59-73Q-109-83-105-36" fill="none" stroke="#7eaa97" stroke-width="1.5" opacity=".59"/>
+ </g></g>
+  <path id="rooster-torso" d="M-70-89C-64-107-44-113-23-108Q3-116 24-106C48-101 65-85 64-66C64-44 44-31 21-28Q-9-20-33-35C-58-45-76-68-70-89Z" fill="url(#rooster-breast)" stroke="#554a3d" stroke-width="2.8"/>
+  <path d="M-65-88Q-48-110-24-103Q-6-106 8-102Q-16-98-28-87Q-43-82-57-69Z" fill="#a56f44" opacity=".66"/>
+  <path d="M-64-83Q-48-95-38-88M-60-72Q-53-78-45-75M-50-58Q-42-65-34-61M-37-42Q-30-48-22-45M-12-34Q-5-41 4-36M12-35Q20-43 29-38M39-40Q49-48 50-58" stroke="#7f9c89" stroke-width="1.65" fill="none" opacity=".65"/>
+  <path d="M-57-56Q-39-34-16-33Q13-26 38-40" stroke="#9d9f79" stroke-width="2.15" fill="none" opacity=".48"/>
+  <g id="rooster-wing">
+   <path d="M-32-94C-8-112 24-104 39-84Q49-69 31-55C13-38-19-40-42-57Q-55-71-32-94Z" fill="url(#rooster-copper)" stroke="#794e34" stroke-width="2.2"/>
+   <g><path d="M19 -86 Q31 -86 33 -73 C32 -62 2 -44 -6 -40 Q-13 -43 -11 -52 Q15 -78 19 -86Z" fill="url(#rooster-wing-dark)" stroke="#334946" stroke-width="1.25"/><path d="M25 -80 Q22 -65 -6 -44" fill="none" stroke="#88a99b" stroke-width="1.02" opacity=".72"/></g>
+<g><path d="M11.9 -85.1 Q23.9 -85.1 25.9 -72.1 C24.9 -61.1 -3.8 -44.18 -11.8 -40.18 Q-18.8 -43.18 -16.8 -52.18 Q7.9 -77.1 11.9 -85.1Z" fill="url(#rooster-wing-dark)" stroke="#334946" stroke-width="1.25"/><path d="M17.9 -79.1 Q14.9 -64.1 -11.8 -44.18" fill="none" stroke="#88a99b" stroke-width="1.02" opacity=".72"/></g>
+<g><path d="M4.8 -84.2 Q16.8 -84.2 18.8 -71.2 C17.8 -60.2 -9.6 -44.36 -17.6 -40.36 Q-24.6 -43.36 -22.6 -52.36 Q0.8 -76.2 4.8 -84.2Z" fill="url(#rooster-wing-dark)" stroke="#334946" stroke-width="1.25"/><path d="M10.8 -78.2 Q7.8 -63.2 -17.6 -44.36" fill="none" stroke="#88a99b" stroke-width="1.02" opacity=".72"/></g>
+<g><path d="M-2.3 -83.3 Q9.7 -83.3 11.7 -70.3 C10.7 -59.3 -15.4 -44.54 -23.4 -40.54 Q-30.4 -43.54 -28.4 -52.54 Q-6.3 -75.3 -2.3 -83.3Z" fill="url(#rooster-wing-dark)" stroke="#334946" stroke-width="1.25"/><path d="M3.7 -77.3 Q0.7 -62.3 -23.4 -44.54" fill="none" stroke="#88a99b" stroke-width="1.02" opacity=".72"/></g>
+<g><path d="M-9.4 -82.4 Q2.6 -82.4 4.6 -69.4 C3.6 -58.4 -21.2 -44.72 -29.2 -40.72 Q-36.2 -43.72 -34.2 -52.72 Q-13.4 -74.4 -9.4 -82.4Z" fill="url(#rooster-wing-dark)" stroke="#334946" stroke-width="1.25"/><path d="M-3.4 -76.4 Q-6.4 -61.4 -29.2 -44.72" fill="none" stroke="#88a99b" stroke-width="1.02" opacity=".72"/></g>
+<g><path d="M-16.5 -81.5 Q-4.5 -81.5 -2.5 -68.5 C-3.5 -57.5 -27 -44.9 -35 -40.9 Q-42 -43.9 -40 -52.9 Q-20.5 -73.5 -16.5 -81.5Z" fill="url(#rooster-wing-dark)" stroke="#334946" stroke-width="1.25"/><path d="M-10.5 -75.5 Q-13.5 -60.5 -35 -44.9" fill="none" stroke="#88a99b" stroke-width="1.02" opacity=".72"/></g>
+<g><path d="M-23.6 -80.6 Q-11.6 -80.6 -9.6 -67.6 C-10.6 -56.6 -32.8 -45.08 -40.8 -41.08 Q-47.8 -44.08 -45.8 -53.08 Q-27.6 -72.6 -23.6 -80.6Z" fill="url(#rooster-wing-dark)" stroke="#334946" stroke-width="1.25"/><path d="M-17.6 -74.6 Q-20.6 -59.6 -40.8 -45.08" fill="none" stroke="#88a99b" stroke-width="1.02" opacity=".72"/></g>
+<g><path d="M-30.7 -79.7 Q-18.7 -79.7 -16.7 -66.7 C-17.7 -55.7 -38.6 -45.26 -46.6 -41.26 Q-53.6 -44.26 -51.6 -53.26 Q-34.7 -71.7 -30.7 -79.7Z" fill="url(#rooster-wing-dark)" stroke="#334946" stroke-width="1.25"/><path d="M-24.7 -73.7 Q-27.7 -58.7 -46.6 -45.26" fill="none" stroke="#88a99b" stroke-width="1.02" opacity=".72"/></g>
+   <g><path d="M-35 -95 Q-25 -98 -20 -91 Q-18 -83 -29 -77 Q-39 -83 -35 -95Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-32 -93 Q-26 -94 -24 -90" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-25 -93.57 Q-15 -96.57 -10 -89.57 Q-8 -81.57 -19 -75.57 Q-29 -81.57 -25 -93.57Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-22 -91.57 Q-16 -92.57 -14 -88.57" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-15 -93 Q-5 -96 0 -89 Q2 -81 -9 -75 Q-19 -81 -15 -93Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-12 -91 Q-6 -92 -4 -88" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-5 -93.65 Q5 -96.65 10 -89.65 Q12 -81.65 1 -75.65 Q-9 -81.65 -5 -93.65Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-2 -91.65 Q4 -92.65 6 -88.65" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M5 -95.12 Q15 -98.12 20 -91.12 Q22 -83.12 11 -77.12 Q1 -83.12 5 -95.12Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M8 -93.12 Q14 -94.12 16 -90.12" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M15 -96.51 Q25 -99.51 30 -92.51 Q32 -84.51 21 -78.51 Q11 -84.51 15 -96.51Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M18 -94.51 Q24 -95.51 26 -91.51" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-31 -86 Q-21 -89 -16 -82 Q-14 -74 -25 -68 Q-35 -74 -31 -86Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-28 -84 Q-22 -85 -20 -81" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-21 -84.57 Q-11 -87.57 -6 -80.57 Q-4 -72.57 -15 -66.57 Q-25 -72.57 -21 -84.57Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-18 -82.57 Q-12 -83.57 -10 -79.57" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-11 -84 Q-1 -87 4 -80 Q6 -72 -5 -66 Q-15 -72 -11 -84Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-8 -82 Q-2 -83 0 -79" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-1 -84.65 Q9 -87.65 14 -80.65 Q16 -72.65 5 -66.65 Q-5 -72.65 -1 -84.65Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M2 -82.65 Q8 -83.65 10 -79.65" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M9 -86.12 Q19 -89.12 24 -82.12 Q26 -74.12 15 -68.12 Q5 -74.12 9 -86.12Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M12 -84.12 Q18 -85.12 20 -81.12" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-27 -77 Q-17 -80 -12 -73 Q-10 -65 -21 -59 Q-31 -65 -27 -77Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-24 -75 Q-18 -76 -16 -72" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-17 -75.57 Q-7 -78.57 -2 -71.57 Q0 -63.57 -11 -57.57 Q-21 -63.57 -17 -75.57Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-14 -73.57 Q-8 -74.57 -6 -70.57" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M-7 -75 Q3 -78 8 -71 Q10 -63 -1 -57 Q-11 -63 -7 -75Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M-4 -73 Q2 -74 4 -70" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+<g><path d="M3 -75.65 Q13 -78.65 18 -71.65 Q20 -63.65 9 -57.65 Q-1 -63.65 3 -75.65Z" fill="url(#rooster-copper)" stroke="#875033" stroke-width=".95"/><path d="M6 -73.65 Q12 -74.65 14 -70.65" fill="none" stroke="#f3be83" stroke-width="1" opacity=".77"/></g>
+   <path d="M-37-87Q-13-106 8-96Q22-94 33-85" fill="none" stroke="#f4be80" stroke-width="2.45" opacity=".85"/>
+   <path d="M-27-65Q-12-55 7-60Q22-65 31-71" stroke="#dc9a5d" stroke-width="1.7" fill="none" opacity=".72"/>
+  </g>
+  <g id="rooster-neck">
+   <!-- The comb is painted behind the crown, the hackles overlap the torso. -->
+   <g id="rooster-comb">
+    <path d="M30-151Q24-164 29-172L35-166Q36-182 43-187Q48-183 49-171Q54-186 62-184Q67-179 63-167Q72-176 77-169Q80-165 73-157Q84-162 86-153Q84-147 75-145L41-143Z" fill="url(#rooster-comb)" stroke="#b23c35" stroke-width="2"/>
+    <path d="M34-167Q36-172 40-176M48-176Q49-180 53-180M62-171Q65-172 70-170M77-155Q81-157 83-154" stroke="#ffab87" stroke-width="1.5" fill="none" opacity=".9"/>
+   </g>
+   <path d="M20-71C10-82 12-103 21-115C25-126 25-141 34-150C43-159 58-160 69-151C79-143 81-129 73-118C66-107 66-89 57-77Q48-68 42-72L35-63L31-72L24-65Z" fill="url(#rooster-neck)"/>
+   <path d="M20-71C10-82 12-103 21-115C25-126 25-141 34-150C43-159 58-160 69-151C79-143 81-129 73-118C66-107 66-89 57-77" fill="none" stroke="#ad6f39" stroke-width="2.2"/>
+   <g><path d="M23 -137 Q31 -139 34 -131 Q35 -124.5 25 -117 Q19 -124.2 23 -137Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M28 -134 Q30 -125.25 25 -120" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M30.3 -137 Q38.3 -139 41.3 -131 Q42.3 -123.57 32.3 -115.14 Q26.3 -123.23 30.3 -137Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M35.3 -134 Q37.3 -124.41 32.3 -118.14" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M37.6 -137 Q45.6 -139 48.6 -131 Q49.6 -123.82 39.6 -115.65 Q33.6 -123.5 37.6 -137Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M42.6 -134 Q44.6 -124.64 39.6 -118.65" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M44.9 -137 Q52.9 -139 55.9 -131 Q56.9 -124.94 46.9 -117.89 Q40.9 -124.66 44.9 -137Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M49.9 -134 Q51.9 -125.65 46.9 -120.89" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M19.5 -125 Q27.5 -127 30.5 -119 Q31.5 -111.5 21.5 -103 Q15.5 -111.16 19.5 -125Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M24.5 -122 Q26.5 -112.35 21.5 -106" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M26.8 -125 Q34.8 -127 37.8 -119 Q38.8 -110.57 28.8 -101.14 Q22.8 -110.19 26.8 -125Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M31.8 -122 Q33.8 -111.51 28.8 -104.14" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M34.1 -125 Q42.1 -127 45.1 -119 Q46.1 -110.82 36.1 -101.65 Q30.1 -110.46 34.1 -125Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M39.1 -122 Q41.1 -111.74 36.1 -104.65" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M41.4 -125 Q49.4 -127 52.4 -119 Q53.4 -111.94 43.4 -103.89 Q37.4 -111.62 41.4 -125Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M46.4 -122 Q48.4 -112.75 43.4 -106.89" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M48.7 -125 Q56.7 -127 59.7 -119 Q60.7 -112.5 50.7 -104.99 Q44.7 -112.2 48.7 -125Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M53.7 -122 Q55.7 -113.25 50.7 -107.99" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M16 -113 Q24 -115 27 -107 Q28 -98.5 18 -89 Q12 -98.12 16 -113Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M21 -110 Q23 -99.45 18 -92" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M23.3 -113 Q31.3 -115 34.3 -107 Q35.3 -97.57 25.3 -87.14 Q19.3 -97.15 23.3 -113Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M28.3 -110 Q30.3 -98.61 25.3 -90.14" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M30.6 -113 Q38.6 -115 41.6 -107 Q42.6 -97.82 32.6 -87.65 Q26.6 -97.42 30.6 -113Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M35.6 -110 Q37.6 -98.84 32.6 -90.65" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M37.9 -113 Q45.9 -115 48.9 -107 Q49.9 -98.94 39.9 -89.89 Q33.9 -98.58 37.9 -113Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M42.9 -110 Q44.9 -99.85 39.9 -92.89" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M45.2 -113 Q53.2 -115 56.2 -107 Q57.2 -99.5 47.2 -90.99 Q41.2 -99.16 45.2 -113Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M50.2 -110 Q52.2 -100.35 47.2 -93.99" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M12.5 -101 Q20.5 -103 23.5 -95 Q24.5 -85.5 14.5 -75 Q8.5 -85.08 12.5 -101Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M17.5 -98 Q19.5 -86.55 14.5 -78" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M19.8 -101 Q27.8 -103 30.8 -95 Q31.8 -84.57 21.8 -73.14 Q15.8 -84.11 19.8 -101Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M24.8 -98 Q26.8 -85.71 21.8 -76.14" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M27.1 -101 Q35.1 -103 38.1 -95 Q39.1 -84.82 29.1 -73.65 Q23.1 -84.38 27.1 -101Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M32.1 -98 Q34.1 -85.94 29.1 -76.65" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M34.4 -101 Q42.4 -103 45.4 -95 Q46.4 -85.94 36.4 -75.89 Q30.4 -85.54 34.4 -101Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M39.4 -98 Q41.4 -86.95 36.4 -78.89" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+<g><path d="M41.7 -101 Q49.7 -103 52.7 -95 Q53.7 -86.5 43.7 -76.99 Q37.7 -86.12 41.7 -101Z" fill="url(#rooster-hackle)" stroke="#b87336" stroke-width=".65"/><path d="M46.7 -98 Q48.7 -87.45 43.7 -79.99" fill="none" stroke="#ffe1a3" stroke-width="1.05" opacity=".73"/></g>
+   <path d="M32-141Q42-156 57-153Q69-151 74-141" stroke="#ffe1a1" stroke-width="2.7" fill="none" opacity=".85"/>
+   <path d="M30-117Q29-103 22-92M48-104Q49-89 43-80M63-108Q63-94 58-87" stroke="#f5cc80" stroke-width="1.8" fill="none" opacity=".68"/>
+   <!-- Red facial skin and pale earlobe. -->
+   <path d="M55-151Q69-154 75-144Q82-136 76-126Q68-122 59-128Q54-137 55-151Z" fill="url(#rooster-comb)" stroke="#b4573c" stroke-width="1.25"/>
+   <path d="M50-130Q57-134 62-129Q64-121 56-118Q49-121 50-130Z" fill="url(#rooster-earlobe)" stroke="#bc8c66" stroke-width=".8"/>
+   <g id="rooster-wattles">
+    <path d="M71-128Q75-126 78-120Q85-112 81-105Q77-98 71-105Q67-113 70-121Z" fill="url(#rooster-wattle)" stroke="#ac3b35" stroke-width="1.45"/>
+    <path d="M75-129Q84-126 86-118Q89-110 83-107Q77-105 74-113Z" fill="url(#rooster-comb)" stroke="#ab3a33" stroke-width="1.25"/>
+    <path d="M74-119Q77-114 75-110M81-121Q84-117 82-113" stroke="#f7a18a" stroke-width="1.1" fill="none" opacity=".8"/>
+   </g>
+   <path id="rooster-beak-cavity" d="M78-138L97-134Q92-128 79-129Z" fill="#71483a" opacity="0"/>
+   <path id="rooster-lower-beak" d="M77-136L98-134Q91-127 79-129Q76-131 77-136Z" fill="#cf914b" stroke="#a7763c" stroke-width="1.25"/>
+   <path id="rooster-upper-beak" d="M76-144Q85-144 99-134Q89-131 77-135Q73-139 76-144Z" fill="url(#rooster-beak)" stroke="#ab783e" stroke-width="1.5"/>
+   <path d="M79-140Q84-141 89-138" fill="none" stroke="#fff0b6" stroke-width="1.15" opacity=".85"/>
+   <ellipse cx="82.5" cy="-140.3" rx="1.5" ry=".9" fill="#9b6c39"/>
+   <path id="rooster-brow" d="M60-149Q67-153 74-148" fill="none" stroke="#963e35" stroke-width="1.6"/>
+   <g id="rooster-eye">
+    <path d="M58-141Q63-150 73-145Q79-139 73-133Q62-131 58-141Z" fill="#ffe6a8" stroke="#a75238" stroke-width="1"/>
+    <ellipse cx="69" cy="-140.9" rx="6.3" ry="6.7" fill="url(#rooster-iris)"/>
+    <ellipse cx="70.6" cy="-140.9" rx="3.6" ry="4.5" fill="#352c29"/>
+    <circle cx="67.8" cy="-143.8" r="1.85" fill="#fff9e8"/><circle cx="72.5" cy="-137.7" r=".7" fill="#efd190"/>
+   </g>
+   <path id="rooster-lid" d="M58-141Q67-135 75-142" fill="none" stroke="#9e4937" stroke-width="1.75" opacity="0"/>
+  </g>
+ </g>
+ </g>
+</svg>
