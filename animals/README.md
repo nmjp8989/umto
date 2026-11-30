@@ -415,3 +415,7 @@ Independent sandy-grey gecko with a rounded head, large slit-pupil eyes, mottled
 ### Spider (storybook orb-weaver)
 
 Independent brown spider with two body segments, patterned abdomen, eight eyes (two large expressive eyes and six smaller eyes), eight continuously articulated legs, pedipalps and spinnerets. Alternating four-leg support gait, vertical climbing, hanging from silk and a silk-handling spin pose. Spin produces a strand, not a complete web. Ten modes: idle, walk, crawl, run, climb, spin, hang, alert, sleep and talk. Adds the Arachnids category to the library; existing character assets remain unchanged.
+
+### Amber scorpion
+
+Independent amber scorpion with plated abdomen, eight articulated walking legs, two independently opening pincers and a curved five-section tail. The tail begins inside the abdomen, uses an interrupted outline for a connected silhouette, and animates its stinger with the flexible centerline. Nine modes: idle, walk, crawl, run, alert, pinch, sting, sleep and talk. Uses the existing Arachnids category. Other character assets and missions remain unchanged.
