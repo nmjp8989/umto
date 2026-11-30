@@ -275,3 +275,7 @@ Reusable black kite (Milvus migrans) with warm brown feather layers, pale streak
 ### Eurasian skylark
 
 Reusable skylark for the lark fables, including The Lark and Her Young Ones. Warm buff-brown streaked plumage, pale eyebrow and belly, short animated crown crest, fine pointed bill, white outer tail feathers and elongated hind claws distinguish it from other small songbirds. Flight feathers and feet articulate separately. The dedicated song-flight mode depicts takeoff, climbing while singing, a high song phrase, controlled descent with partially folded wings, and landing. Singing moves the beak, throat and crest; it is visual only and can be driven by story audio via the opening option. Modes: idle, perch, walk, hop, fly, glide, forage, sing, song flight, call and talk. No existing mission or bird is changed.
+
+### Ring-necked pheasant
+
+Reusable male common pheasant with copper-gold scalloped plumage, layered barred wing feathers, iridescent green-blue head and neck, white collar, red facial patch, expressive amber eye and long tapering barred tail. The neck and head articulate separately, the ten tail feathers fan and steer, and the feet include separately animated toes, claws and spurs. Modes: idle, walk, run, strut, peck, fly, glide, burst flight and talk/call. A dedicated short flight cycle models a rapid takeoff, climb, controlled descent and landing. Neutral SVG is self-contained; existing birds and missions remain unchanged.
