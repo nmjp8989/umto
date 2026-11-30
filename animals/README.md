@@ -179,3 +179,7 @@ New reusable long-bodied weasel for The Bat and the Weasels and other fables. Th
 ### Hedgehog
 
 New reusable hedgehog for The Fox and the Hedgehog and other fables. The soft cream face has a pointed muzzle, rounded ears, brown eyes, nose twitch and fine whiskers. 75 individually varied, short curved quills have pale shaft bands, darker tips and layered shading, forming a soft irregular silhouette rather than long porcupine spines. A dedicated rig supplies idle, walk, run, protective curl, sleep and talk. Curl gradually tucks the limbs, head and tail underneath the coat and reshapes the coat toward a ball; it holds the curled pose. Sleep lowers the head and folds the paws without fully curling. Neutral artwork is self-contained, with no existing mission changes.
+
+### Indian crested porcupine
+
+New reusable Indian crested porcupine for The Porcupine and the Snakes and other fables. Unlike the hedgehog, this stocky animal has a grey-brown coat, robust paws, a rounded face, a short rattling tail, 69 independently hinged long, tapered banded quills, and a separate 22-strand crest. Its quill shafts carry alternating pale and dark sections and an individual pivot. The rig supplies idle, walk, run, raise quills, sleep and talk. Defense raises the crest and fans the quills without projecting them; sleep lowers the torso and folds the paws. The neutral SVG is standalone and does not modify any existing mission.
