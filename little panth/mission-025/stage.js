@@ -347,6 +347,8 @@
       const toes = [-.55, -.04, .45].map((fraction, index) =>
         'M' + coords(offset(foot, width * fraction, -1)) + 'v' + (-8 - index % 2 * 2));
       node.querySelector('[data-leg-toes]').setAttribute('d', toes.join(''));
+      const creases=node.querySelector('[data-leg-creases]');
+      if(creases)creases.setAttribute('d','M'+coords(point(kneeX-width*.48,kneeY+3))+'Q'+coords(point(kneeX,kneeY+7))+' '+coords(point(kneeX+width*.46,kneeY+2))+' M'+coords(point(x-width*.44,y-23))+'Q'+coords(point(x,y-19))+' '+coords(point(x+width*.45,y-23)));
     }
 
     paintElephant(state, ms, mouth, still) {
@@ -373,6 +375,7 @@
       const headShift = point(-6 * state.reach + sway * 2.2, bob + 9 * state.reach + .7 * mouth);
       transform(p['elephant-face'], translate(headShift) + ' rotate(' + nod + ' ' + coords(headPivot) + ')');
       transform(p['elephant-ear-pivot'], 'rotate(' + (swing * .62 + mouth * 1.9 - nod * .18) + ' -51 -188)');
+      if(p['elephant-ear-far']) transform(p['elephant-ear-far'], 'rotate(' + (-swing * .36 - nod * .1) + ' -90 -192)');
       transform(p['elephant-jaw'], 'rotate(' + (mouth * 15) + ' -63 -112)');
       opacity(p['elephant-mouth'], .32 + mouth * .62);
       const blink = !still && (ms + 1920) % 4525 > 4325;
@@ -420,7 +423,7 @@
       p['elephant-head-skin'].setAttribute('d', skin);
       const highlight = samples.slice(5, -2).map(sample => edge(sample, .67));
       p['trunk-light'].setAttribute('d', 'M' + coords(highlight[0]) + smoothEdge(highlight));
-      p['trunk-folds'].setAttribute('d', [12, 16, 19].map(i => {
+      p['trunk-folds'].setAttribute('d', [6, 10, 14, 17, 20, 22].map(i => {
         const sample = samples[i];
         const center = offset(sample.center, sample.tangent.x * 2.8, sample.tangent.y * 2.8);
         return 'M' + coords(edge(sample, .26)) + 'Q' + coords(center) + ' ' + coords(edge(sample, -.68));

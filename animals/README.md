@@ -103,3 +103,7 @@ One `mouse/character.svg` supplies the studio and Missions 006, 018 and 035. Old
 ### Dog portrait and anatomy
 
 The canonical dog has a continuous shoulder/neck profile, overlapping unoutlined neck joint concealed by the collar, softer limb sockets, shaped paws, floppy ears and an expressive eye and muzzle. Studio walk/run deforms four continuous leg silhouettes and keeps stance soles level. Missions 017 and 029 retain the original group IDs and mouth/roti attachment coordinates; their story-specific rotation rigs remain intact.
+
+### Elephant refinement
+
+Mission 025's shared Asian elephant now has a more natural barrel and shoulder, layered ears, a small tusk, refined eye, continuous head and trunk, broad feet and moving skin folds. The studio includes a raise-trunk loop and relaxed trunk pose. The story retains its original trunk endpoint, gripping coordinates and travel gait.
