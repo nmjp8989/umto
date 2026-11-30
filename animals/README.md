@@ -347,3 +347,7 @@ Independent juvenile sheep with a scalloped ivory fleece silhouette, 45 layered 
 ### Ram
 
 Independent adult male sheep with a strong stocky silhouette, 66 layered body wool locks, dark taupe face and legs, two tapered spiral horns with individual growth ridges, horizontal pupils, short woolly tail and broad cloven hooves. Horns remain fixed to the skull while the articulated head and neck move. Modes: idle, walk, trot, run, charge, headbutt, graze, sleep, bleat and talk. Headbutting is a non-contact preview: preparatory brace, head lowering, forward thrust and recovery, with compensated hoof positions. Story scenes can supply another character and contact timing if needed. Sleep lowers the body to the ground and folds the legs. Bleating is visual only. The sheep and lamb remain independent, and existing missions are unchanged.
+
+### Cow (Indian zebu-inspired)
+
+Independent adult cow with a modest shoulder hump, cream and caramel coat, long swept ears, curved horns, gentle horizontal-pupil eyes, broad pink-brown muzzle, dewlap, udder, four cloven hooves and a flexible tufted tail. Continuous neck and dewlap contours follow the head; near limbs share the body coat and overlap their outlines. Modes: idle, walk, trot, run, graze, chew cud, sleep, moo and talk. Lying rest folds the legs, lowers the torso, tucks the udder upward and closes the eye. Chewing and mooing use separate jaw motion; mooing is visual only. Neutral SVG is self-contained; the existing ox and missions remain unchanged.
