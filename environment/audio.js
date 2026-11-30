@@ -1,15 +1,14 @@
-/* Umto Environment Audio — synthesized ambience with licensed field recordings for thunder.
-   Recorded thunder is loaded on demand; an improved local synthesis is the offline fallback. */
+/* Umto Environment Audio — local procedural nature ambience and Thunder-Synth integration. */
 (function(g){
 'use strict';
-const RATE=24000,LOOP=16,CROSS=.65,THUNDER=11,PERIOD=12;
+const RATE=24000,LOOP=16,CROSS=.65,THUNDER=3.1,PERIOD=12;
 const tracks=Object.freeze([
  Object.freeze({id:'rain',label:'Rain',detail:'Soft patter and heavier rain',volume:.80}),
  Object.freeze({id:'water',label:'River',detail:'Flowing water and bubbling currents',volume:.78}),
  Object.freeze({id:'wind',label:'Wind',detail:'Low gusts and airy movement',volume:.70}),
  Object.freeze({id:'leaves',label:'Leaves',detail:'Gentle rustling',volume:.58}),
  Object.freeze({id:'snow',label:'Winter air',detail:'Soft, muffled winter ambience',volume:.48}),
- Object.freeze({id:'lightning',label:'Thunder',detail:'Recorded thunderclaps and distant rolling thunder',volume:.65})
+ Object.freeze({id:'lightning',label:'Thunder',detail:'Thunder-Synth thunderclaps and rolling thunder',volume:.65})
 ]);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const number=(x,d)=>Number.isFinite(Number(x))?Number(x):d;
@@ -29,62 +28,18 @@ function volume(config,mix,id){
  const i=level(config,id);
  return i===0?0:v.volume*(.15+.85*Math.sqrt(i))*({rain:.58,water:.64,wind:.54,leaves:.46,snow:.34,lightning:.93}[id]||.5);
 }
-const cache=new Map(),recordings=new Map();
-const THUNDER_FILES=Object.freeze([
- {id:'close',name:'sfx_thunder blast.wav',author:'bajko',source:'https://freesound.org/people/bajko/sounds/399656/',url:'https://raw.githubusercontent.com/StarKnightt/island/a8dfe84cf3d8a174d452446d50b07276496750fd/public/assets/audio/thunder_3.ogg'},
- {id:'distant',name:'Thunder.ogg',author:'lennyboy',source:'https://freesound.org/people/lennyboy/sounds/244053/',url:'https://raw.githubusercontent.com/StarKnightt/island/a8dfe84cf3d8a174d452446d50b07276496750fd/public/assets/audio/thunder_2.ogg'}
-]);
-let thunderLoad=null,loadState='not loaded',lastAttempt=0;
-function thunderStatus(){return {state:loadState,recordings:recordings.size,total:THUNDER_FILES.length};}
-// Normalize the transient and remove inaudible leading space. Preserve the genuine rolling texture.
-function processRecording(buffer,kind){
- const sourceRate=buffer.sampleRate,n=Math.floor(buffer.duration*RATE);
- if(n<RATE*.65)throw Error('Recording too short');
- const src=[buffer.getChannelData(0),buffer.getChannelData(Math.min(1,buffer.numberOfChannels-1))],pair=[new Float32Array(n),new Float32Array(n)];
- const hp=coeff(23);
- for(let ch=0;ch<2;ch++){
-  let dc=0;const a=pair[ch],b=src[ch];for(let i=0;i<n;i++){const j=i*sourceRate/RATE,k=Math.min(b.length-1,Math.floor(j)),v=b[k]+(b[Math.min(k+1,b.length-1)]-b[k])*(j-k);dc+=hp*(v-dc);a[i]=v-dc;}
- }
- const block=Math.round(RATE*.035),rms=[];let maximum=0;
- for(let i=0;i<n;i+=block){let sum=0,end=Math.min(n,i+block);for(let j=i;j<end;j++)sum+=pair[0][j]*pair[0][j]+pair[1][j]*pair[1][j];const r=Math.sqrt(sum/(2*(end-i)));rms.push(r);maximum=Math.max(maximum,r);}
- if(maximum<.001)throw Error('Recording is silent');
- const threshold=maximum*(kind==='close'?.19:.105);
- const first=Math.max(0,rms.findIndex(x=>x>=threshold)),start=Math.max(0,first*block-Math.round(.11*RATE)),end=Math.min(n,start+Math.round(THUNDER*RATE));
- const out=pair.map(a=>a.slice(start,end));let peak=0,sum=0,samples=0;
- for(const a of out)for(let i=0;i<a.length;i++){peak=Math.max(peak,Math.abs(a[i]));if(i<RATE*4){sum+=a[i]*a[i];samples++;}}
- const rms4=Math.sqrt(sum/Math.max(1,samples)),amp=Math.min(8,Math.max(.65,Math.min(.94/Math.max(.001,peak),(kind==='close'?.24:.18)/Math.max(.001,rms4))));
- for(const a of out){for(let i=0;i<a.length;i++){const t=i/RATE,left=fade(t,0,.012),right=1-fade(t,a.length/RATE-.65,a.length/RATE);a[i]=Math.tanh(a[i]*amp*1.12)*left*right;}}
- return out;
-}
-async function fetchRecording(file,decoder){
- const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),6500);
- try{
-  const response=await fetch(file.url,{signal:controller.signal,mode:'cors',credentials:'omit',cache:'force-cache',referrerPolicy:'no-referrer'});
-  if(!response.ok)throw Error('HTTP '+response.status);const raw=await response.arrayBuffer();if(raw.byteLength>2000000)throw Error('Unexpected recording size');
-  const magic=new Uint8Array(raw,0,4);if(magic[0]!==79||magic[1]!==103||magic[2]!==103||magic[3]!==83)throw Error('Invalid Ogg recording');
-  const decoded=await decoder.decodeAudioData(raw);return processRecording(decoded,file.id);
- }finally{clearTimeout(timeout);}
-}
-async function prepareThunder(decoder){
- if(recordings.size===THUNDER_FILES.length)return thunderStatus();
+const cache=new Map();
+let thunderReady=0,thunderLoad=null;
+function thunderStatus(){return {state:!g.UmtoThunderSynth?'unavailable':thunderReady===4?'ready':thunderLoad?'generating':'local',variants:thunderReady,total:4};}
+async function prepareThunder(){
+ if(!g.UmtoThunderSynth)throw Error('Thunder-Synth failed to load; refresh Umto.');
+ if(thunderReady===4)return thunderStatus();
  if(thunderLoad)return thunderLoad;
- if(Date.now()-lastAttempt<15000&&lastAttempt)return thunderStatus();
- lastAttempt=Date.now();loadState='loading';
- thunderLoad=(async()=>{
-  try{
-   if(!decoder){const Offline=g.OfflineAudioContext||g.webkitOfflineAudioContext;if(!Offline)throw Error('Audio decoding unavailable');decoder=new Offline(2,1,RATE);}
-   await Promise.all(THUNDER_FILES.map(async file=>{if(recordings.has(file.id))return;try{recordings.set(file.id,await fetchRecording(file,decoder));}catch(e){console.warn('Thunder recording unavailable:',file.id,e.message);}}));
-  }catch(e){console.warn('Thunder audio preparation failed:',e.message);}
-  finally{for(const key of [...cache.keys()])if(key.startsWith('thunder-'))cache.delete(key);loadState=recordings.size?'recorded':'local fallback';thunderLoad=null;}
-  return thunderStatus();
- })();
+ thunderLoad=(async()=>{try{
+  // Yield between renders to keep the studio responsive on mobile.
+  for(let i=0;i<4;i++){if(!cache.has('thunder-'+i)){await new Promise(resolve=>setTimeout(resolve,0));thunder(i);}}
+ }finally{thunderLoad=null;}return thunderStatus();})();
  return thunderLoad;
-}
-function recordedVariant(variant){
- const kind=variant%2===0?'close':'distant',base=recordings.get(kind)||recordings.get(kind==='close'?'distant':'close');
- if(!base)return null;
- const rate=[1,.99,.94,1.055][variant],n=Math.min(Math.round(THUNDER*RATE),Math.floor(base[0].length/rate));
- return base.map(a=>{const b=new Float32Array(n);for(let i=0;i<n;i++){const j=i*rate,k=Math.floor(j),f=j-k;b[i]=(a[k]+((a[Math.min(k+1,a.length-1)]||0)-a[k])*f)*(1-fade(i/RATE,n/RATE-.30,n/RATE));}return b;});
 }
 function sourcePair(seconds){const n=Math.round(seconds*RATE);return [new Float32Array(n),new Float32Array(n)];}
 // Use smoothly filtered noise, irregular drop/bubble events and slow gust envelopes;
@@ -143,34 +98,14 @@ function ambient(id){
  });
  cache.set(id,result);return result;
 }
-// Field recordings are the primary source. Offline, generate a physical-style shock
-// and long irregular echoes, not the previous thin filtered noise.
+// Use the upstream statistical thunder models. Resample mono 22.05 kHz
+// to the existing stereo 24 kHz mixer without changing pitch or timing.
 function thunder(variant){
  variant=((Math.floor(variant)%4)+4)%4;const key='thunder-'+variant;if(cache.has(key))return cache.get(key);
- const recorded=recordedVariant(variant);if(recorded){cache.set(key,recorded);return recorded;}
- const out=sourcePair(THUNDER),seed=78413+variant*3691,shape=random(seed),close=variant%2===0;
- const strikes=[{time:0,weight:1,width:.11},{time:.095+shape()*.10,weight:.72,width:.19},{time:.30+shape()*.28,weight:.51,width:.26},{time:.68+shape()*.44,weight:.43,width:.40}];
- const echoes=Array.from({length:11},(_,i)=>({time:.44+i*.66+shape()*.42,weight:(1-i*.067)*(.65+shape()*.35),attack:.15+shape()*.35,decay:.40+shape()*.6}));
- const shared=new Float32Array(out[0].length),r=random(seed+371),co=[coeff(28),coeff(78),coeff(225),coeff(720),coeff(1800)],z=[0,0,0,0,0];
- let hp=0;const dc=coeff(21);
- for(let n=0;n<shared.length;n++){
-  const t=n/RATE,w=2*r()-1;for(let j=0;j<z.length;j++)z[j]+=co[j]*(w-z[j]);
-  let bang=0,crack=0;for(const s of strikes){const x=t-s.time;if(x>=0){bang+=s.weight*fade(x,0,.016)*Math.exp(-x/s.width);crack+=s.weight*fade(x,0,.004)*Math.exp(-x/(.022+s.width*.09));}}
-  let roll=0;for(const e of echoes){const x=t-e.time;if(x>=0)roll+=e.weight*fade(x,0,e.attack)*Math.exp(-x/e.decay);}
-  const air=fade(t,0,.07)*Math.exp(-t*.65),tail=1-fade(t,THUNDER-1.2,THUNDER);
-  const body=(z[1]-z[0])*5.3+(z[2]-z[1])*2.7+(z[3]-z[2])*.92+z[0]*1.35;
-  const edge=(z[4]-z[3])*(close?1.75:.53)+(z[3]-z[2])*(close?1.55:.76);
-  const raw=body*(bang*(close?1.18:.80)+roll*.88+air*.40)+edge*crack;
-  hp+=dc*(raw-hp);shared[n]=Math.tanh((raw-hp)*1.24)*tail;
- }
- for(let ch=0;ch<2;ch++){
-  const r=random(seed+ch*347),a=out[ch];let l=0,m=0;const c1=coeff(65),c2=coeff(320),delay=Math.round((ch===0?.006:.014)*RATE),delay2=Math.round((ch===0?.177:.231)*RATE);
-  for(let n=0;n<a.length;n++){const t=n/RATE,w=2*r()-1;l+=c1*(w-l);m+=c2*(w-m);
-   const reverberant=(shared[Math.max(0,n-delay)]||0)*.24+(shared[Math.max(0,n-delay2)]||0)*.12;
-   a[n]=Math.tanh((shared[n]*.79+reverberant+(m-l)*.20*fade(t,.1,.5)*Math.exp(-t*.52))*.98)*(1-fade(t,THUNDER-.4,THUNDER));
-  }
- }
- cache.set(key,out);return out;
+ const synth=g.UmtoThunderSynth;if(!synth)throw Error('Thunder-Synth module unavailable');
+ const kind=variant%2===0?'clap':'roll',seeds=[42,713,1567,9103],a=synth.render(kind,seeds[variant]),ratio=synth.sampleRate/RATE,n=Math.floor(a.length/ratio),mono=new Float32Array(n);
+ for(let i=0;i<n;i++){const x=i*ratio,k=Math.floor(x),f=x-k;mono[i]=a[k]+(a[Math.min(k+1,a.length-1)]-a[k])*f;}
+ const pair=[mono,mono.slice()];cache.set(key,pair);thunderReady++;return pair;
 }
 function cue(hit,config){
  const speed=clamp(number(config?.effects?.lightning?.speed,1),.25,2.5),r=random(917+hit*6719);
@@ -212,8 +147,7 @@ function create(){
   if(!ctx||ctx.state==='closed')init();
   if(ctx.state!=='running')await ctx.resume();
   if(ctx.state!=='running')throw Error('Browser audio is blocked. Click Enable sound again.');
-  await prepareThunder(ctx);
-  for(const key of [...buffers.keys()])if(key.startsWith('thunder-'))buffers.delete(key);
+  await prepareThunder();
   return true;
  }
  function shot(variant,amplitude,delay=0,rate=1,offset=0){
