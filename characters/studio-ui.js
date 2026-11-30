@@ -310,7 +310,10 @@ premadeCharacters.push(...[
 const sikhStoryPresets=new Set(['adult-harpreet','adult-arjan','kid-sidak','kid-meher','elder-baldev','elder-bibi','elder-bibi-ji','elder-kaur']);
 const isSikhGalleryPreset=p=>p.category==='sikh'||sikhStoryPresets.has(p.id);
 // Retire duplicate gallery looks without breaking existing scene/story preset IDs.
-const retiredGalleryPresets=new Set(['elder-bibi','sikh-grandmother']);
+const retiredGalleryPresets=new Set(['elder-bibi','sikh-grandmother','sikh-dadi']);
+// Archived looks are addressable by old story IDs only, not new character pickers.
+const archivedCharacterPresets=premadeCharacters.filter(p=>retiredGalleryPresets.has(p.id));
+for(let i=premadeCharacters.length-1;i>=0;i--)if(retiredGalleryPresets.has(premadeCharacters[i].id))premadeCharacters.splice(i,1);
 const libraryCategories={all:'All',world:'World',mine:'My Characters',kids:'Kids',adults:'Adults',elders:'Elders',custom:'Custom'};
 const libraryStorageKey='anitoons-library-v1';
 let libraryCategory='all',libraryMode='characters',selectedCharacterId='';
@@ -389,7 +392,7 @@ function drawLibrary(){
  tabs.querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-selected',String(btn.dataset.category===libraryCategory)));
  const mine=readCharacterLibrary();
  const current={id:'current',name:'Current character',category:'custom',saved:true,changes:JSON.parse(JSON.stringify(state))};
- const sikh=libraryMode==='sikh',galleryPresets=premadeCharacters.filter(p=>!retiredGalleryPresets.has(p.id)),general=galleryPresets.filter(p=>!isSikhGalleryPreset(p));
+ const sikh=libraryMode==='sikh',galleryPresets=premadeCharacters,general=galleryPresets.filter(p=>!isSikhGalleryPreset(p));
  tabs.hidden=sikh;
  document.getElementById('characterGalleryTitle').textContent=sikh?'Sikh Characters':'Characters';
  document.getElementById('characterGalleryDescription').textContent=sikh?'Explore the dedicated Sikh character collection, including Little Panth favourites. Choose a character to customize and animate.':'Choose a starting character, then customize every detail.';

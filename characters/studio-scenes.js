@@ -305,7 +305,7 @@ function sceneWithState(actor,fn){
  try{Object.assign(state,actor.appearance,{framing:'full'});cameraView=actor.view;return fn();}
  finally{Object.assign(state,before);cameraView=oldView;}
 }
-function scenePreset(id){return [...premadeCharacters,...readCharacterLibrary()].find(p=>p.id===id);}
+function scenePreset(id){return [...premadeCharacters,...archivedCharacterPresets,...readCharacterLibrary()].find(p=>p.id===id);}
 function newSceneActor(id,index){
  let appearance;if(id==='current')appearance=JSON.parse(JSON.stringify(state));else{const p=scenePreset(id)||premadeCharacters[0];appearance={...freshCharacterDefaults,...p.changes};}
  return {id,appearance,view:index%2?'left':'right',action:'talk',position:50};
@@ -388,7 +388,9 @@ function drawSceneCastControls(){
    for(const [value,text] of options){const option=document.createElement('option');option.value=value;option.textContent=text;input.append(option);}input.value=field==='bodyType'?(actor.appearance.bodyType||'classic'):actor[field];
    input.onchange=()=>{pauseScene();if(field==='id'){Object.assign(actor,{...newSceneActor(input.value,i),view:actor.view,action:actor.action,position:actor.position});drawSceneCastControls();}else if(field==='bodyType')actor.appearance.bodyType=input.value;else actor[field]=input.value;rebuildSceneCast();persistScene();};wrap.append(input);grid.append(wrap);return wrap;
   };
-  select('Character','id',all.map(p=>[p.id,p.name+(p.country?' · '+p.country:'')])).className='scene-character';
+  const options=all.map(p=>[p.id,p.name+(p.country?' · '+p.country:'')]);
+  if(!options.some(([id])=>id===actor.id)&&archivedCharacterPresets.some(p=>p.id===actor.id))options.push([actor.id,scenePreset(actor.id).name+' · existing scene']);
+  select('Character','id',options).className='scene-character';
   select('Action','action',Object.entries(sceneActions));select('Facing','view',[['right','Right ¾'],['front','Front'],['left','Left ¾']]);select('Body size','bodyType',Object.entries(catalogs.bodyType));
   const label=document.createElement('label');label.textContent='Move left / right';label.className='scene-character';const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=100;slider.value=actor.position;slider.setAttribute('aria-label',`Position for character ${i+1}`);slider.style.width='100%';slider.oninput=()=>{actor.position=+slider.value;layoutSceneActors();persistScene();};label.append(slider);grid.append(label);
   if(actor.id==='current'){const refresh=document.createElement('button');refresh.type='button';refresh.textContent='Use latest customizations';refresh.onclick=()=>{pauseScene();actor.appearance=JSON.parse(JSON.stringify(state));rebuildSceneCast();persistScene();};grid.append(refresh);}
