@@ -425,7 +425,8 @@ const methods={
       p['elephant-trunk'].dataset.grip = state.handleGrip ? 'tub' : state.trunkGrip ? 'cloth' : state.suck ? 'pail' : 'none';
     }
 };rigs.elephant=(p,r,m,t)=>{
- const walking=m==='walk',lift=m==='trunk-lift',elephant={x:0,y:0,gait:walking?{distance:t*.053,direction:1,weight:1}:null};
+ // The elephant faces left; stance travels right and the lifted foot swings left.
+ const walking=m==='walk',lift=m==='trunk-lift',elephant={x:0,y:0,gait:walking?{distance:t*.053,direction:-1,weight:1}:null};
  const breathe=Math.sin(t/680),cycle=t/3300*Math.PI*2,raising=lift?(1-Math.cos(cycle))/2:0;
  const tip=lift?point(scale*mix(-160,-198,raising),scale*mix(-32,-205,raising)):point(scale*(-160+breathe*5+(walking?Math.sin(t*.0035)*5:0)),scale*(-32+Math.sin(t/810)*3));
  methods.paintElephant.call({...methods,parts:{...p,'elephant-shadow':stub()}},{elephant,tip,reach:raising*.25,curl:.58+raising*.42},t,opening(m,t),false);r.removeAttribute('transform');
