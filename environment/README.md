@@ -5,8 +5,9 @@ A separate Studio tab at the root Umto Studio page: ?studio=environment.
 ## Effects
 
 - Rain: seeded slanted rain streaks and small ground splashes.
+- Snow: three seeded depth layers (219 flakes at maximum), individual flake drift, six-point foreground crystals, wind coupling, and intensity-based snow cover on banks and tree. Transparent overlay exports snowfall only. Gentle snowfall and snowstorm presets are included; older v1 JSON settings remain compatible.
 - Wind: flowing gust marks, tree-crown sway and rooted grass/reed motion.
-- Flowing water: perspective-scaled highlights and ripples clipped to a river.
+- Flowing water: curved downstream/upstream current lanes, animated depth ribbons and reflections, perspective-scaled ripples, foam trails, rotating bank eddies and rainfall impact rings. The river gradient and clip use separate IDs. Leftward flows downstream toward the foreground.
 - Falling leaves: seeded drift, flutter, rotation and edge fading.
 - Clouds: layered drifting cloud silhouettes with storm-responsive shading.
 - Lightning: deterministic irregular cloud-to-ground leaders, tapered forks, fine secondary branches, layered blue-white glow, localized cloud illumination and a smooth afterglow. Each 12-second source-time strike has a different shape. A dedicated Preview lightning strike control seeks to the next strike (or its still frame when paused). No rapid or full-screen flashes. The illustrated storm cloud bank is landscape-only.
