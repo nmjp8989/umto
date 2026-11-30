@@ -442,7 +442,7 @@ const methods={
         transform(limb.paw, place(foot));
       }
     }
-};rigs.jackal=(p,r,m,t)=>{const limbs=legs.map(spec=>({...spec,paths:[...p[spec.id].querySelectorAll('path')],paw:p[spec.id].querySelector('ellipse')}));methods.paintJackal.call({parts:{...p,'jackal-shadow':stub()},legs:limbs},{position:point(0,0),distance:t*(m==='run'?.17:.07),strength:moving(m)?1:0,angle:0,ears:0,surprise:0,grin:0,paw:null},t,opening(m,t),false);};
+};rigs.jackal=(p,r,m,t)=>window.UmtoJackal.apply(p,r,m,t);
 }
 {const headPivot=point(0,-62);const methods={
     paintMonkey(view, pose, ms, still) {

@@ -164,10 +164,7 @@
       this.camera = new window.UmtoCamera.DeliveryCamera(svg);
       this.reduced = matchMedia('(prefers-reduced-motion: reduce)');
       this.parts = Object.fromEntries([...svg.querySelectorAll('[id]')].map(node => [node.id, node]));
-      this.legs = legs.map(spec => {
-        const group = this.parts[spec.id];
-        return { ...spec, paths: [...group.querySelectorAll('path')], paw: group.querySelector('ellipse') };
-      });
+      // Leg contours and paw contact are driven by the shared jackal rig.
     }
 
     select(scene) {
@@ -215,28 +212,12 @@
       transform(p.jackal, place(state.position));
       p['jackal-shadow'].setAttribute('cx', String(x - 9));
       p['jackal-shadow'].setAttribute('cy', String(y + 3));
-      transform(p['jackal-head'], 'translate(58 -105) rotate(' + state.angle + ')');
-      transform(p['jackal-ear-near'], 'rotate(' + (-11 * state.ears + 10 * state.surprise) + ' -4 -16)');
-      transform(p['jackal-ear-far'], 'rotate(' + (-8 * state.ears + 7 * state.surprise) + ' 14 -16)');
-      transform(p['jackal-tail'], 'rotate(' + ((still ? 0 : Math.sin(ms / 352) * 4.7) - 9 * state.grin) + ' -75 -84)');
-      transform(p['jackal-jaw'], 'rotate(' + (opening * 18 + state.grin * 2) + ' 19 7)');
-      const blink = !still && (ms + 920) % 3950 > 3800 && !state.surprise;
-      opacity(p['jackal-eye'], !blink);
-      opacity(p['eye-shine'], !blink);
-      opacity(p['jackal-lid'], blink);
-      transform(p['jackal-brow'], 'rotate(' + (state.surprise * 15 - state.grin * 8) + ' 22 -14)');
-      p.jackal.dataset.speaking = String(opening > 0);
-      for (const limb of this.legs) {
-        const step = state.distance / 63 + limb.shift;
-        const swing = Math.sin(step * 2 * Math.PI) * state.strength;
-        const rise = Math.max(0, Math.cos(step * 2 * Math.PI)) * state.strength;
-        const resting = point(limb.foot.x - 19 * swing, limb.foot.y - 12 * rise);
-        const foot = limb.id === 'front-near' && state.paw ? state.paw : resting;
-        const joint = point(mix(limb.hip.x, foot.x, .43) + limb.knee, mix(limb.hip.y, foot.y, .53));
-        const curve = 'M' + limb.hip.x + ' ' + limb.hip.y + ' Q' + joint.x + ' ' + joint.y + ' ' + foot.x + ' ' + foot.y;
-        limb.paths.forEach(node => node.setAttribute('d', curve));
-        transform(limb.paw, place(foot));
-      }
+      const direction=state.distance<0?-1:1;
+      window.UmtoJackal.pose(p,state.strength>0.001?'walk':'idle',ms,{
+        cycle:Math.abs(state.distance)/63,direction,strength:state.strength,angle:state.angle,
+        ears:state.ears,surprise:state.surprise,grin:state.grin,paw:state.paw,opening,still
+      });
+      p.jackal.dataset.speaking=String(opening>0);
     }
 
     draw(ms, line, word) {

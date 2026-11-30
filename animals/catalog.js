@@ -130,10 +130,13 @@ window.UmtoAnimalCatalog = [
     "category": "mammals",
     "rig": "jackal",
     "mission": 24,
+    "sourceVersion": "jackal-golden-20261129-35",
+    "motionBounds": {"idle":[-178,-174,327,187],"walk":[-182,-177,334,192],"run":[-186,-180,343,198],"howl":[-181,-208,337,224],"talk":[-178,-174,327,187]},
     "modes": [
       "idle",
       "walk",
       "run",
+      "howl",
       "talk"
     ]
   },

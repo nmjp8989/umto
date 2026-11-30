@@ -159,3 +159,7 @@ Both goat SVG sources (Missions 015 and 031) are rebuilt from the same domestic-
 ### Indian hare
 
 Mission 007's hare has a slender tawny body, agouti saddle, powerful haunches, long black-tipped ears, elongated hind feet, tapered face, warm brown eye, whiskers and a dark-topped short tail. The near limbs and torso use one coordinate-space coat gradient and an outline beneath their opaque surfaces. The dedicated shared rig offers idle, four-beat walk, paired bounding run, sleep and talk. During the bounding preview the fore/hind pairs alternate stance and suspension, with grounded feet and independent ear follow-through. Sleep folds the limbs, lowers the torso and head and relaxes the ears, instead of vertically squashing the animal. Mission 007 uses these poses at the original story locations and timing, retaining the race and dialogue cues. No narration is modified.
+
+### Indian golden jackal
+
+Mission 024's jackal is fully redrawn with a slender body, golden-grey grizzled saddle, pale neck ruff, tall triangular ears, narrow tapered muzzle, amber eye, dark-tipped tail and articulated tapered legs. Opaque torso and near-leg surfaces share the same coat gradient and are painted over their outlines, removing shoulder seams. The shared rig offers idle, walk, run, howl and talk. The story uses its original signed travel distance, expressions and exact near-paw drum target; the `near-paw` marker remains at the original contact center, and the limb deforms toward that point. Existing narrative, camera, and sound cues are unchanged.

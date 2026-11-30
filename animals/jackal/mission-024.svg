@@ -1,45 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
-  <title>jackal — mission-024</title>
-  <defs><linearGradient id="jackal-coat" x2=".28" y2="1">
-      <stop stop-color="#cba171"/>
-      <stop offset=".63" stop-color="#ba895a"/>
-      <stop offset="1" stop-color="#9d6c53"/>
-    </linearGradient></defs>
-  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
-  <g id="jackal" stroke-linecap="round" stroke-linejoin="round">
-    <g id="jackal-tail">
-      <path d="M-69-92Q-101-82-129-70Q-154-59-174-74Q-170-53-150-48Q-118-41-88-58L-58-76Z" fill="#956d56" stroke="#55423c" stroke-width="2.8"/>
-      <path d="M-128-69Q-158-60-174-74Q-170-52-150-48Q-134-44-119-52L-129-53-123-58-133-61Z" fill="#624e45"/>
-      <path d="M-120-65q28-7 49-18" fill="none" stroke="#d09f70" stroke-width="2.5" opacity=".69"/>
-    </g>
-    <g id="hind-far" class="jackal-leg"><path d="" stroke-width="18" stroke="#59483d"/><path d="" stroke-width="13" stroke="#967056"/><ellipse rx="12" ry="5" fill="#85624d" stroke="#59483d" stroke-width="2"/></g>
-    <g id="front-far" class="jackal-leg"><path d="" stroke-width="15" stroke="#59483d"/><path d="" stroke-width="10" stroke="#997052"/><ellipse rx="11" ry="5" fill="#85624d" stroke="#59483d" stroke-width="2"/></g>
-    <path d="M-82-82Q-78-107-45-110Q-14-113 20-109Q39-126 58-118Q78-112 79-92Q68-64 49-60Q21-61-11-63Q-43-47-70-60Q-83-64-82-82Z" fill="url(#jackal-coat)" stroke="#543f38" stroke-width="3.4"/>
-    <path d="M-76-92Q-61-108-30-107Q-10-104 16-107L35-111 26-101 39-101Q22-91 4-94L-7-88-22-93-34-87-39-92-48-89Q-58-97-76-92Z" fill="#796651"/>
-    <path d="M-67-81q22-22 55-13m-32 26q29-10 44-12" fill="none" stroke="#dcb183" stroke-width="3" opacity=".64"/>
-    <path d="M35-98Q45-111 64-107Q79-100 77-91Q69-70 51-65Q43-71 46-79Q35-80 35-98Z" fill="#e5bd8c"/>
-    <g id="hind-near" class="jackal-leg"><path d="" stroke-width="21" stroke="#66483b"/><path d="" stroke-width="16" stroke="#bc8b61"/><ellipse rx="12" ry="5.2" fill="#aa7b55" stroke="#66483b" stroke-width="2"/></g>
-    <g id="front-near" class="jackal-leg"><path d="" stroke-width="17" stroke="#66483b"/><path d="" stroke-width="12" stroke="#c29466"/><ellipse id="near-paw" rx="11.5" ry="5.2" fill="#bd8c5f" stroke="#66483b" stroke-width="2"/></g>
-    <g id="jackal-head">
-      <g id="jackal-ear-far">
-        <path d="M6-9Q-7-26 6-49Q21-40 28-16Z" fill="#a57656" stroke="#62483e" stroke-width="2.6"/>
-        <path d="M9-16q-7-14-2-22 11 5 13 20" fill="#c6977e"/>
-      </g>
-      <g id="jackal-ear-near">
-        <path d="M-13-8Q-26-29-20-58Q3-48 15-22L11-9Z" fill="#c2986c" stroke="#62483e" stroke-width="2.8"/>
-        <path d="M-11-15q-10-15-8-32Q-5-40 5-20Z" fill="#a77166"/>
-        <path d="M-10-15l5-12 7 7" fill="none" stroke="#e3b89a" stroke-width="2.1"/>
-      </g>
-      <path id="jackal-jaw" d="M18 7Q36 13 60 9L62 16Q43 26 24 20L14 15Z" fill="#d6aa7e" stroke="#61463e" stroke-width="2.7"/>
-      <path d="M-16 8Q-24-5-14-17Q-6-27 13-23Q31-22 39-10L55-2Q69-1 66 9Q61 16 43 15Q28 19 19 23Q3 26-6 18Z" fill="url(#jackal-coat)" stroke="#61463e" stroke-width="3"/>
-      <path d="M-10 5q11-13 24-7l17 9 34-1Q62 15 42 15Q28 19 17 23Q3 24-6 17Z" fill="#e9c495"/>
-      <path d="M40 12q8 0 15-2" fill="none" stroke="#714d42" stroke-width="1.9"/>
-      <path d="M61 0q8-1 10 4 2 5-7 7-5-3-3-11Z" fill="#483b39"/>
-      <path d="M63 2l4 1" fill="none" stroke="#b68d7e" stroke-width="1.5"/>
-      <ellipse id="jackal-eye" cx="22" cy="-7" rx="4.2" ry="5" fill="#382f34"/>
-      <circle id="eye-shine" cx="23.5" cy="-8.7" r="1.15" fill="#fff3cf"/>
-      <path id="jackal-lid" d="M18-6q4 4 8 0" fill="none" stroke="#533f38" stroke-width="2.1" opacity="0"/>
-      <path id="jackal-brow" d="M16-15q6-3 12 0" fill="none" stroke="#7c573e" stroke-width="2.2"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-181 -177 330 193">
+ <title>Indian golden jackal — Umto storybook character</title>
+ <desc>Lean golden jackal with a grizzled saddle, fine tawny fur, triangular ears, narrow muzzle, amber eye, articulated legs and a dark-tipped tail.</desc>
+ <defs>
+ <linearGradient id="jackal-v6-coat" gradientUnits="userSpaceOnUse" x1="-38" y1="-129" x2="25" y2="5"><stop stop-color="#d9b17d"/><stop offset=".35" stop-color="#c59b6b"/><stop offset=".7" stop-color="#a87950"/><stop offset="1" stop-color="#bc9567"/></linearGradient>
+ <linearGradient id="jackal-v6-far" gradientUnits="userSpaceOnUse" x1="-15" y1="-103" x2="25" y2="5"><stop stop-color="#a98a66"/><stop offset="1" stop-color="#80644c"/></linearGradient>
+ <linearGradient id="jackal-v6-saddle" x1=".2" y1="0" x2=".65" y2="1"><stop stop-color="#625d50"/><stop offset=".45" stop-color="#82765f"/><stop offset="1" stop-color="#b09b77"/></linearGradient>
+ <linearGradient id="jackal-v6-head" x1=".12" y1="0" x2=".78" y2="1"><stop stop-color="#dfb98b"/><stop offset=".45" stop-color="#c79c70"/><stop offset="1" stop-color="#ad7d55"/></linearGradient>
+ <linearGradient id="jackal-v6-ruff" x1=".12" y1="0" x2=".84" y2="1"><stop stop-color="#f5deb6"/><stop offset=".45" stop-color="#e4c69b"/><stop offset="1" stop-color="#bc9c73"/></linearGradient>
+ <linearGradient id="jackal-v6-tail" x1=".12" y1="0" x2=".82" y2="1"><stop stop-color="#b29770"/><stop offset=".48" stop-color="#927b61"/><stop offset="1" stop-color="#716251"/></linearGradient>
+ <linearGradient id="jackal-v6-ear" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#c99c88"/><stop offset="1" stop-color="#906957"/></linearGradient>
+ <linearGradient id="jackal-v6-iris" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e9c783"/><stop offset=".5" stop-color="#bc9454"/><stop offset="1" stop-color="#79572d"/></linearGradient>
+ <linearGradient id="jackal-v6-nose" x1=".12" y1="0" x2=".8" y2="1"><stop stop-color="#74675d"/><stop offset="1" stop-color="#413a35"/></linearGradient>
+ </defs>
+ <g id="jackal" stroke-linecap="round" stroke-linejoin="round">
+ <g id="jackal-tail">
+  <path d="M-72-96C-98-95-111-82-132-75Q-152-67-169-75C-163-59-150-53-135-55L-140-51Q-117-53-99-65Q-85-73-66-82Z" fill="url(#jackal-v6-tail)" stroke="#78634f" stroke-width="2.1"/>
+  <path d="M-169-75Q-154-68-143-73L-147-67L-137-69L-133-61L-123-63Q-128-55-140-51L-135-55Q-157-52-169-75Z" fill="#5d5549"/>
+  <path d="M-160-69Q-138-61-111-77Q-94-86-83-88M-142-62l9-3m8-5 9-5m7-2 8-4" stroke="#d3b38a" stroke-width="1.7" fill="none" opacity=".68"/>
+ </g>
+ <g id="hind-far" class="jackal-leg">
+  <path id="jackal-hind-far-surface" d="M-41.94 -93.26 C-41.05 -89.42 -37.04 -75.68 -36.01 -67.68 C-34.98 -59.68 -29.73 -46.99 -35.08 -39.93 C-40.43 -32.87 -67.42 -25.1 -71.66 -20.61 C-75.9 -16.12 -64.59 -11.59 -63.34 -10 Q-58.31 -9 -57.91 -4 Q-57.52 0 -60.68 0 L-72.53 0 Q-74.9 0 -74.9 -4 Q-74.9 -9 -72.66 -10 C-73.51 -12.39 -82.2 -20.2 -78.34 -25.91 C-74.48 -31.63 -49.97 -42.95 -46.92 -48.09 C-43.87 -53.23 -54.52 -54.98 -57.99 -60.18 C-61.46 -65.38 -68.25 -79.36 -70.06 -82.74 Q-56 -100 -41.94 -93.26Z" fill="url(#jackal-v6-far)" stroke="#796149" stroke-width="1.7"/>
+  <path id="jackal-hind-far-fold" d="M-45.17 -45.01 Q-41 -41.91 -36.83 -45.01" stroke="#856244" stroke-width="1.5" fill="none" opacity=".47"/>
+  <path id="jackal-hind-far-light" d="M-70.95 -7 Q-66.21 -9 -61.47 -6.8" stroke="#e2bd8a" stroke-width="1.55" fill="none" opacity=".57"/>
+  <path id="jackal-hind-far-toes" d="M-65.42 -0.6 Q-65.03 -3.2 -65.74 -5.8 M-62.66 -0.6 Q-62.26 -3.2 -62.97 -5.8 M-60.28 -0.6 Q-59.89 -3.2 -60.6 -5.8" stroke="#74573f" stroke-width="1.2" fill="none"/>
+  <ellipse  data-contact="hind-far" transform="translate(-67 -5)" rx="11.5" ry="5" fill="none" stroke="none" pointer-events="none"/>
+ </g>
+<g id="front-far" class="jackal-leg">
+  <path id="jackal-front-far-surface" d="M47.52 -94.02 C46.29 -89.9 40.56 -73.88 39.29 -66.54 C38.02 -59.19 38.52 -51.73 39.06 -45.04 C39.61 -38.35 41.81 -27.19 42.92 -21.94 C44.02 -16.68 45.9 -11.79 46.42 -10 Q51.69 -9 52.09 -4 Q52.48 0 49.32 0 L37.47 0 Q35.1 0 35.1 -4 Q35.1 -9 37.58 -10 C37.2 -11.51 36.42 -15.08 35.08 -20.06 C33.74 -25.05 30.49 -36.15 28.64 -43.22 C26.78 -50.29 23.34 -59.01 22.71 -67.22 C22.09 -75.44 24.21 -93.37 24.48 -97.98 Q36 -108 47.52 -94.02Z" fill="url(#jackal-v6-far)" stroke="#796149" stroke-width="1.7"/>
+  <path id="jackal-front-far-fold" d="M30.78 -45.13 Q33.85 -42.03 36.92 -45.13" stroke="#856244" stroke-width="1.5" fill="none" opacity=".47"/>
+  <path id="jackal-front-far-light" d="M39.05 -7 Q43.79 -9 48.53 -6.8" stroke="#e2bd8a" stroke-width="1.55" fill="none" opacity=".57"/>
+  <path id="jackal-front-far-toes" d="M44.58 -0.6 Q44.98 -3.2 44.26 -5.8 M47.34 -0.6 Q47.74 -3.2 47.03 -5.8 M49.72 -0.6 Q50.11 -3.2 49.4 -5.8" stroke="#74573f" stroke-width="1.2" fill="none"/>
+  <ellipse  data-contact="front-far" transform="translate(43 -5)" rx="11.5" ry="5" fill="none" stroke="none" pointer-events="none"/>
+ </g>
+ <g fill="none" stroke="#806449" stroke-width="3.4">
+  <path id="jackal-torso-outline" d="M-84-82C-87-99-67-112-43-113C-19-115-6-108 14-109Q30-112 43-123C61-133 78-119 82-101C88-82 75-65 57-56Q44-50 31-56C17-66 1-67-16-60Q-39-50-61-57C-76-61-84-68-84-82Z"/>
+  <path id="jackal-hind-near-outline" d="M-30.2 -94.65 C-29.44 -90.76 -25.92 -76.82 -25.09 -68.67 C-24.26 -60.53 -20.62 -47.5 -24.68 -40.33 C-28.74 -33.15 -49.26 -25.39 -52.17 -20.85 C-55.08 -16.3 -45.31 -11.63 -44.1 -10 Q-38 -9 -37.5 -4 Q-37 0 -41 0 L-56 0 Q-59 0 -59 -4 Q-59 -9 -55.9 -10 C-56.79 -12.35 -64.02 -20.02 -61.83 -25.67 C-59.64 -31.33 -42.66 -42.67 -41.32 -47.69 C-39.98 -52.72 -49.24 -54.14 -52.91 -59.19 C-56.58 -64.23 -63.86 -78.02 -65.8 -81.35 Q-48 -100 -30.2 -94.65Z"/>
+<path id="jackal-front-near-outline" d="M69.59 -93.5 C68.22 -89.49 61.79 -73.95 60.5 -66.78 C59.21 -59.61 60.2 -52.35 61.02 -45.69 C61.83 -39.03 64.63 -27.72 65.91 -22.37 C67.2 -17.01 69.05 -11.86 69.6 -10 Q76 -9 76.5 -4 Q77 0 73 0 L58 0 Q55 0 55 -4 Q55 -9 58.4 -10 C58.05 -11.44 57.65 -14.75 56.09 -19.63 C54.52 -24.52 50.47 -35.47 47.98 -42.57 C45.5 -49.67 40.64 -58.59 39.5 -66.98 C38.36 -75.37 40.28 -93.78 40.41 -98.5 Q55 -108 69.59 -93.5Z"/>
+ </g>
+ <g id="jackal-body">
+  <path d="M-84-82C-87-99-67-112-43-113C-19-115-6-108 14-109Q30-112 43-123C61-133 78-119 82-101C88-82 75-65 57-56Q44-50 31-56C17-66 1-67-16-60Q-39-50-61-57C-76-61-84-68-84-82Z" fill="url(#jackal-v6-coat)"/>
+  <path d="M-82-83C-86-99-67-112-43-113Q-18-115 4-110Q26-109 43-123Q63-132 77-116Q58-117 48-108Q38-97 28-96L19-99L11-90L5-95L-4-90L-13-96L-22-91L-31-98L-39-94Q-63-103-82-83Z" fill="url(#jackal-v6-saddle)"/>
+  <path d="M-65-69Q-48-58-27-61Q-7-70 14-65Q27-62 34-57Q14-69-16-60Q-39-50-61-57Q-72-63-65-69Z" fill="#e4c396" opacity=".77"/>
+  <path d="M35-111Q48-118 64-111Q77-105 78-94Q72-75 58-65L56-60L49-61L50-71L42-66L46-80L38-76Q39-90 35-111Z" fill="url(#jackal-v6-ruff)"/>
+  <path d="M-76-95Q-61-108-43-106M-37-106Q-24-105-13-101M-8-102Q4-100 17-103" stroke="#e5c08e" stroke-width="2.4" opacity=".75" fill="none"/>
+  <path d="M-72-91l7-5m1 8 8-4m6-8 8 2m-2 6 9 3m5-8 8 3m7 1 8 1m6-6 9-2m4 4 8-4m6-5 8-5m-62 34 9-2m7 5 9-3m8-4 8-1m9 5 7 2" stroke="#e4c49a" stroke-width="1.45" opacity=".65" fill="none"/>
+  <path d="M-75-79Q-62-91-47-85Q-35-81-36-70M51-103Q39-90 42-73" stroke="#946f4d" stroke-width="1.85" fill="none" opacity=".47"/>
+ </g>
+ <g id="hind-near" class="jackal-leg">
+  <path id="jackal-hind-near-surface" d="M-30.2 -94.65 C-29.44 -90.76 -25.92 -76.82 -25.09 -68.67 C-24.26 -60.53 -20.62 -47.5 -24.68 -40.33 C-28.74 -33.15 -49.26 -25.39 -52.17 -20.85 C-55.08 -16.3 -45.31 -11.63 -44.1 -10 Q-38 -9 -37.5 -4 Q-37 0 -41 0 L-56 0 Q-59 0 -59 -4 Q-59 -9 -55.9 -10 C-56.79 -12.35 -64.02 -20.02 -61.83 -25.67 C-59.64 -31.33 -42.66 -42.67 -41.32 -47.69 C-39.98 -52.72 -49.24 -54.14 -52.91 -59.19 C-56.58 -64.23 -63.86 -78.02 -65.8 -81.35 Q-48 -100 -30.2 -94.65Z" fill="url(#jackal-v6-coat)" />
+  <path id="jackal-hind-near-fold" d="M-38.28 -45.01 Q-33 -41.91 -27.72 -45.01" stroke="#856244" stroke-width="1.5" fill="none" opacity=".47"/>
+  <path id="jackal-hind-near-light" d="M-54 -7 Q-48 -9 -42 -6.8" stroke="#e2bd8a" stroke-width="1.55" fill="none" opacity=".57"/>
+  <path id="jackal-hind-near-toes" d="M-47 -0.6 Q-46.5 -3.2 -47.4 -5.8 M-43.5 -0.6 Q-43 -3.2 -43.9 -5.8 M-40.5 -0.6 Q-40 -3.2 -40.9 -5.8" stroke="#74573f" stroke-width="1.2" fill="none"/>
+  <ellipse  data-contact="hind-near" transform="translate(-49 -5)" rx="11.5" ry="5" fill="none" stroke="none" pointer-events="none"/>
+ </g>
+<g id="front-near" class="jackal-leg">
+  <path id="jackal-front-near-surface" d="M69.59 -93.5 C68.22 -89.49 61.79 -73.95 60.5 -66.78 C59.21 -59.61 60.2 -52.35 61.02 -45.69 C61.83 -39.03 64.63 -27.72 65.91 -22.37 C67.2 -17.01 69.05 -11.86 69.6 -10 Q76 -9 76.5 -4 Q77 0 73 0 L58 0 Q55 0 55 -4 Q55 -9 58.4 -10 C58.05 -11.44 57.65 -14.75 56.09 -19.63 C54.52 -24.52 50.47 -35.47 47.98 -42.57 C45.5 -49.67 40.64 -58.59 39.5 -66.98 C38.36 -75.37 40.28 -93.78 40.41 -98.5 Q55 -108 69.59 -93.5Z" fill="url(#jackal-v6-coat)" />
+  <path id="jackal-front-near-fold" d="M50.61 -45.13 Q54.5 -42.03 58.39 -45.13" stroke="#856244" stroke-width="1.5" fill="none" opacity=".47"/>
+  <path id="jackal-front-near-light" d="M60 -7 Q66 -9 72 -6.8" stroke="#e2bd8a" stroke-width="1.55" fill="none" opacity=".57"/>
+  <path id="jackal-front-near-toes" d="M67 -0.6 Q67.5 -3.2 66.6 -5.8 M70.5 -0.6 Q71 -3.2 70.1 -5.8 M73.5 -0.6 Q74 -3.2 73.1 -5.8" stroke="#74573f" stroke-width="1.2" fill="none"/>
+  <ellipse id="near-paw" data-contact="front-near" transform="translate(65 -5)" rx="11.5" ry="5" fill="none" stroke="none" pointer-events="none"/>
+ </g>
+ <g id="jackal-head" transform="translate(58 -105)">
+  <g id="jackal-ear-far">
+   <path d="M5-12Q-4-32 10-53Q24-43 29-20L24-13Z" fill="#b08a62" stroke="#846348" stroke-width="1.9"/>
+   <path d="M9-20Q4-34 11-44Q20-34 21-20Z" fill="url(#jackal-v6-ear)"/>
   </g>
+  <path d="M-20-11C-18-24-5-31 12-27Q31-27 40-13Q47-5 63-2Q77 1 75 9Q73 17 58 19Q47 18 37 23Q24 30 10 25L3 30L0 24L-10 27L-9 19L-18 21L-14 13Q-24 4-20-11Z" fill="url(#jackal-v6-head)" stroke="#806148" stroke-width="2.4"/>
+  <g id="jackal-ear-near">
+   <path d="M-15-13C-28-23-31-42-26-62Q-5-52 9-30L15-18Q4-8-15-13Z" fill="url(#jackal-v6-head)" stroke="#806148" stroke-width="2.1"/>
+   <path d="M-18-20Q-27-35-23-52Q-7-44 3-26L5-21Z" fill="url(#jackal-v6-ear)"/>
+   <path d="M-20-44Q-13-36-10-29M-20-34Q-17-28-12-24" fill="none" stroke="#e3b99a" stroke-width="1.45" opacity=".82"/>
+  </g>
+  <path d="M-18-8Q-8-17 8-14Q17-10 30-7Q43 0 53 2L73 8Q71 17 54 18Q43 18 36 22Q22 30 11 25L4 29L0 23L-10 25L-8 17L-17 19Q-9 5-18-8Z" fill="url(#jackal-v6-ruff)"/>
+  <path d="M-16-9Q-7-5 0-10M-14-1Q-5 2 2-4M-12 7Q-3 10 5 4M-7 15Q0 17 7 11M5 21l8-3" stroke="#ae8a63" stroke-width="1.35" opacity=".62" fill="none"/>
+  <path d="M-7-23Q8-29 21-22M25-20Q32-17 37-11" fill="none" stroke="#f0cc98" stroke-width="1.8" opacity=".83"/>
+  <path id="jackal-brow" d="M12-17Q23-23 32-16" fill="none" stroke="#876047" stroke-width="2.1"/>
+  <g id="jackal-eye">
+   <path d="M12-8Q21-17 33-9Q28 1 20-1Q15-2 12-8Z" fill="#f8e5bc" stroke="#725540" stroke-width="1.2"/>
+   <ellipse cx="24" cy="-8.2" rx="6.1" ry="6.5" fill="url(#jackal-v6-iris)"/>
+   <ellipse cx="26" cy="-8.2" rx="3.2" ry="4.7" fill="#3c332a"/>
+  </g>
+  <circle id="eye-shine" cx="23.3" cy="-10.5" r="1.65" fill="#fff6db"/>
+  <path id="jackal-lid" d="M12-8Q22-2 33-9" stroke="#725540" stroke-width="1.9" fill="none" opacity="0"/>
+  <!-- Fixed upper muzzle and independently deforming jaw. -->
+  <path id="jackal-mouth-cavity" d="M34 16Q54 20 70 11Q67 24 50 24Q39 23 34 16Z" fill="#65443c" opacity="0"/>
+  <path id="jackal-jaw" d="M30 16Q48 21 70 11Q68 23 53 25Q38 29 30 20Z" fill="url(#jackal-v6-ruff)" stroke="#a47e58" stroke-width="1"/>
+  <path id="jackal-tooth" d="M62 16L67 14L64 22Z" fill="#fff3d8" opacity="0"/>
+  <path id="jackal-tongue" d="M42 21Q53 19 59 22Q54 27 45 26Z" fill="#c88a7f" opacity="0"/>
+  <path d="M31-7Q44-1 60 1Q72 2 75 8Q72 15 59 16Q43 18 34 16Q28 12 31-7Z" fill="url(#jackal-v6-ruff)"/>
+  <path d="M67 0Q74-1 78 3Q80 7 75 11L69 11Q64 7 67 0Z" fill="url(#jackal-v6-nose)" stroke="#59493e" stroke-width="1"/>
+  <path d="M69 2Q72 1 75 3" stroke="#b9a48e" stroke-width="1.2" fill="none"/>
+  <path d="M35 16Q53 20 70 11" stroke="#805b43" stroke-width="1.55" fill="none"/>
+  <g fill="#a88a68"><circle cx="54" cy="7" r="1"/><circle cx="58" cy="10" r=".8"/><circle cx="50" cy="12" r=".75"/></g>
+  <path d="M52 9l-13-4m14 7-14 2" stroke="#f4dab0" stroke-width=".8" fill="none"/>
+ </g>
+ </g>
 </svg>
