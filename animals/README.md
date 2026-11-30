@@ -83,3 +83,7 @@ Bear and chital stag artwork was rebuilt with shared trunk/limb colour coordinat
 ### Owl preview correction
 
 The owl now starts in Fly mode unless reduced motion is requested. Selecting a motion explicitly always starts playback, even with automatic playback disabled by the system preference. Source versioning prevents the previous SVG from being reused with a newer rig. Flight and folded surfaces are switched explicitly, the beak opens vertically, and the motion envelope is expanded for the deeper wingbeat. Preview errors show the actual exception rather than a generic message.
+
+### Bat, honey bee and butterfly
+
+The bat has deforming scalloped wing membranes, finger-bone contours, thumb claws, fur and large ears, with idle, fly, glide, hang and talk. The honey bee has three body sections, six legs, two pairs of translucent veined wings and stylized flutter rather than a high-frequency strobe. The monarch-inspired butterfly has mirrored orange and black forewings and hindwings, pale border spots and independent wing pivots, with idle, fly, rest wings and talk. All three preserve their canonical SVG paths and share `small-flyers-rig.js`, change-only SVG attributes and versioned source URLs. The motion previews are stylized and in-place. No story artwork or narration is modified.
