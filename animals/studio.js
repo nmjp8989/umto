@@ -91,7 +91,7 @@ function details(){
  const mission=new URL('../little panth/mission-'+String(selected.mission).padStart(3,'0')+'/',base);
  d.append(el('a',{href:mission.href,target:'_blank',rel:'noopener',class:'animal-story'},'View character in its original story ↗'));
 }
-const labels={idle:'Idle',walk:'Walk',run:'Run',talk:'Talk',fly:'Fly',glide:'Glide',swim:'Swim',display:'Display fan',wave:'Wave',sway:'Sway'};
+const labels={idle:'Idle',walk:'Walk',run:'Run',talk:'Talk',fly:'Fly',glide:'Glide',swim:'Swim',hop:'Hop',slither:'Slither',display:'Display fan',wave:'Wave',sway:'Sway'};
 function motionButtons(){
  const box=$('animalMotions');box.replaceChildren();
  for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=Boolean(model?.error);b.onclick=()=>{mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();if(!reduced)start();};box.append(b);}
@@ -105,7 +105,7 @@ async function select(entry){
  }catch(e){if(token===serial){$('animalStatus').textContent=e.message;syncPlay();}}
 }
 function renderSelection(){for(const b of $('animalGrid').querySelectorAll('[data-animal]'))b.setAttribute('aria-pressed',String(b.dataset.animal===selected.id));}
-const filters=[['all','All'],['mammals','Mammals'],['birds','Birds'],['reptiles','Reptiles'],['insects','Insects'],['nature','Nature']];
+const filters=[['all','All'],['mammals','Mammals'],['birds','Birds'],['reptiles','Reptiles'],['amphibians','Amphibians'],['insects','Insects'],['nature','Nature']];
 for(const [id,label] of filters){const b=el('button',{type:'button','data-filter':id,'aria-pressed':String(id==='all')},label);b.onclick=()=>{category=id;for(const item of $('animalFilters').children)item.setAttribute('aria-pressed',String(item.dataset.filter===id));renderGrid();};$('animalFilters').append(b);}
 function renderGrid(){
  const q=$('animalSearch').value.trim().toLowerCase(),filtered=catalog.filter(e=>(category==='all'||category===e.category)&&(!q||(e.name+' '+e.file+' '+e.category).toLowerCase().includes(q)));

@@ -63,3 +63,7 @@ Open the main Umto Studio and select Animals & Birds, or use `?studio=animals`. 
 ### Duck and swan
 
 `duck/character.svg` is a mallard with green head, white neck band, chestnut breast, blue speculum and webbed feet. `swan/character.svg` is a white mute swan with a curved neck, layered ivory feathers and orange/black bill. Both use their species-specific registrations in `waterfowl-rig.js`: alternating webbed-foot stance/swing, swimming (feet hidden under the implied waterline), flight with eight separately drawn primary feathers on each wing, and idle/talking facial movements. The studio uses motion-specific preview bounds. Swimming is an in-place pose without water scenery, not world-space locomotion. Both preserve their source paths and catalog IDs.
+
+### Frog, snake and donkey
+
+The frog has a dedicated crouch, launch, hop and landing cycle, continuous hind legs and forelimbs, webbed toes, bulging eyes and a talking mouth. Its library category is Amphibians. The snake uses one tapered body curve with a synchronized belly and scale pattern, a moving head, tongue flick and talking jaw; its Slither mode uses in-place undulation, with no artificial legs or blinking. The donkey has a compact grey equine body, long ears, short upright mane, pale muzzle, tufted tail, independently deforming fore/hind legs and single hooves. Walk and run are four-beat walk and diagonal trot previews. All three have dedicated rigs in their respective directories, with preserved root IDs and SVG paths. The artwork is a single view with mirroring, not a full turnaround.
