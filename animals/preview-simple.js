@@ -8,18 +8,24 @@ const spin=(p,id,a,pivot,pre='')=>tx(p[id],pre+' rotate('+a+' '+pivot+')');
 const blink=(p,a,b,t,shift=0)=>{const c=(t+shift)%4200>4050;op(p[a],!c);op(p[b],c);};
 rigs.static=()=>{};
 rigs.dog=(p,r,m,t)=>{
- const run=m==='run',travel=moving(m),sit=m==='sit',phase=t/(run?660:1300),o=talk(m,t),bob=travel?(run?2.4:1.1)*Math.cos(phase*4*Math.PI):.3*Math.sin(t/620);
- tx(r,'translate(0 '+bob.toFixed(2)+')');
- tx(p['dog-head'],'translate(42 -108) rotate('+((o?Math.sin(t/300)*2:Math.sin(t/640)*1.3)+(sit?-4:0))+')');
+ const run=m==='run',travel=moving(m),sit=m==='sit',phase=t/(run?650:1300),o=talk(m,t),bob=travel?(run?2.4:1.1)*Math.cos(phase*4*Math.PI):.4*Math.sin(t/620);
+ const n=v=>+v.toFixed(3),xy=(x,y)=>n(x)+' '+n(y);
+ tx(r,'translate(0 '+n(bob)+')');
+ tx(p['dog-head'],'translate(42 -108) rotate('+n((o?Math.sin(t/300)*2:Math.sin(t/640)*1.3)+(sit?-4:0))+')');
  spin(p,'dog-tail',Math.sin(t/180)*(sit?12:7)-(sit?10:0),'-82 -80');
  spin(p,'dog-ear',Math.sin(t/380)*(travel?5:1.8),'-10 -39');
  spin(p,'dog-body',sit?-18:0,'43 -91');
- const legs=[['dog-rear-far',-55,-72,.5,0],['dog-front-far',29,-80,.25,.5],['dog-rear-near',-70,-78,0,.5],['dog-front-near',56,-82,.75,0]];
- for(const [id,x,y,walkOffset,runOffset] of legs){
+ const legs=[['rear-far',-55,-72,-53,12,.5,0],['front-far',29,-80,30,11,.25,.5],['rear-near',-70,-78,-65,16,0,.5],['front-near',56,-82,60,13,.75,0]];
+ for(const [id,x,y,home,w,walkOffset,runOffset] of legs){
   const step=travel?window.UmtoMotion.stride(phase+(run?runOffset:walkOffset),run?.48:.66,run?23:12,run?13:7):{x:0,lift:0};
-  const dy=-y-bob-step.lift,angle=-Math.atan2(step.x,dy)*180/Math.PI,scale=Math.hypot(step.x,dy)/(-y);
-  tx(p[id],'translate('+x+' '+y+') rotate('+angle.toFixed(3)+') scale(1 '+scale.toFixed(4)+') translate('+(-x)+' '+(-y)+')');
-  op(p[id],sit&&id.includes('rear')?0:1);
+  const rear=id.startsWith('rear'),fx=home+step.x,fy=-bob-step.lift,kx=x+(rear?16:-3)+step.x*.45,ky=y*.49+fy*.51,ax=fx+(rear?-4:-1),ay=fy-15;
+  const outer='C'+xy(x+w+4,y+19)+' '+xy(kx+w*.68,ky-9)+' '+xy(kx+w*.6,ky)+' Q'+xy(ax+w*.5,ay-7)+' '+xy(ax+w*.45,ay)+' Q'+xy(fx+w+3,fy-7)+' '+xy(fx+w+1,fy-2)+' Q'+xy(fx+w,fy)+' '+xy(fx+w-4,fy)+' L'+xy(fx-w+2,fy)+' Q'+xy(fx-w-3,fy)+' '+xy(fx-w,fy-6)+' Q'+xy(ax-w*.5,ay-3)+' '+xy(kx-w*.61,ky)+' C'+xy(kx-w*.76,ky-9)+' '+xy(x-w-4,y+20)+' '+xy(x-w,y);
+  const leg=p['dog-'+id],set=(attr,d)=>path(leg.querySelector('[data-dog-'+attr+']'),d);
+  tx(leg,'');set('skin','M'+xy(x-w,y)+' Q'+xy(x,y-20)+' '+xy(x+w,y)+' '+outer+'Z');
+  set('edge','M'+xy(x+w,y)+' '+outer);
+  set('paw','M'+xy(ax-w*.46,ay+1)+' Q'+xy(ax,ay+5)+' '+xy(ax+w*.45,ay)+' Q'+xy(fx+w+3,fy-7)+' '+xy(fx+w+1,fy-2)+' Q'+xy(fx+w,fy)+' '+xy(fx+w-4,fy)+' L'+xy(fx-w+2,fy)+' Q'+xy(fx-w-3,fy)+' '+xy(fx-w,fy-6)+'Z');
+  set('toes','M'+xy(fx+2,fy-1)+'q0-4 2-5M'+xy(fx+8,fy-1)+'q0-3 1-4');
+  op(leg,sit&&rear?0:1);
  }
  op(p['dog-sit'],sit?1:0);op(p['dog-bread'],0);op(p['dog-open-mouth'],o);spin(p,'dog-jaw',26*o,'53 23');
  const bt=(t+970)%4200,blink=bt>4020?Math.sin(Math.PI*(bt-4020)/180)**2:0;

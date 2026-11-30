@@ -99,3 +99,7 @@ The studio lists one dog, `dog/character.svg`, with a refined portrait and coat,
 ### Shared mouse
 
 One `mouse/character.svg` supplies the studio and Missions 006, 018 and 035. Older duplicates are removed. Story roles retain their names and individual colour palettes through the loader. Mission 018 uses the canonical mouse with its existing food-contact cues, and Mission 035 retains bell-contact and role-specific rig IDs. The preview uses a stable four-leg in-place stance/swing cycle, separate tail and head motion, and blinking/talking.
+
+### Dog portrait and anatomy
+
+The canonical dog has a continuous shoulder/neck profile, overlapping unoutlined neck joint concealed by the collar, softer limb sockets, shaped paws, floppy ears and an expressive eye and muzzle. Studio walk/run deforms four continuous leg silhouettes and keeps stance soles level. Missions 017 and 029 retain the original group IDs and mouth/roti attachment coordinates; their story-specific rotation rigs remain intact.
