@@ -8,7 +8,7 @@ const tracks=Object.freeze([
  Object.freeze({id:'wind',label:'Wind',detail:'Low gusts and airy movement',volume:.70}),
  Object.freeze({id:'leaves',label:'Leaves',detail:'Gentle rustling',volume:.58}),
  Object.freeze({id:'snow',label:'Winter air',detail:'Soft, muffled winter ambience',volume:.48}),
- Object.freeze({id:'lightning',label:'Thunder',detail:'Natural thunderclap with a continuous rolling decay',volume:.65})
+ Object.freeze({id:'lightning',label:'Thunder',detail:'Crackling thunderclap with a continuous rolling decay',volume:.65})
 ]);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const number=(x,d)=>Number.isFinite(Number(x))?Number(x):d;
@@ -98,13 +98,13 @@ function ambient(id){
  });
  cache.set(id,result);return result;
 }
-// Original Thunder-Synth clap and roll, with a gentle tail blend.
-// Each strike has the same sound profile; only the deterministic seeds vary.
-// There is no synthetic electrical accent and no second playback event.
+// Original Thunder-Synth clap, clustered shock-wave crackle and roll.
+// The crackle overlaps the clap's pressure front and fades INTO its body.
+// One composite buffer, one cue, one volume control; no separate electrical zap.
 function thunder(variant){
  variant=((Math.floor(variant)%4)+4)%4;const key='thunder-'+variant;if(cache.has(key))return cache.get(key);
  const synth=g.UmtoThunderSynth;if(!synth)throw Error('Thunder-Synth module unavailable');
- const clap=synth.render('clap',[42,1567,4081,11239][variant]),roll=synth.render('roll',[713,9103,2831,6337][variant]);
+ const clap=synth.render('clap',[42,1567,4081,11239][variant]),roll=synth.render('roll',[713,9103,2831,6337][variant]),crackle=synth.render('crackle',[801,4037,6203,18091][variant]);
  const ratio=synth.sampleRate/RATE,rollStart=Math.round(.92*RATE),n=Math.max(Math.ceil(clap.length/ratio),rollStart+Math.ceil(roll.length/ratio)),mono=new Float32Array(n);
  const sample=(a,x)=>{if(x<0||x>=a.length)return 0;const k=Math.floor(x);return a[k]+(a[Math.min(k+1,a.length-1)]-a[k])*(x-k);};
  let peak=0;
@@ -113,8 +113,16 @@ function thunder(variant){
   // Let the original clap ring out while the roll quietly fills its decay.
   // The roll never becomes a second loud bang.
   const tailGain=.32*fade(tailTime,0,.52)*(1-.42*fade(tailTime,1.25,2.85));
-  const v=sample(clap,i*ratio)+sample(roll,(i-rollStart)*ratio)*tailGain;
-  mono[i]=v;peak=Math.max(peak,Math.abs(v));
+  // The original far-crackle model has a gradual build. Start inside the
+  // developed cluster and compress its time slightly for a close crack.
+  // Its onset follows the clap's .05 s pre-onset, not the visual flash.
+  const u=t-.050,crackleGain=.65*fade(u,0,.013)*(1-fade(u,.21,.96));
+  const texture=u>=0&&u<.96?sample(crackle,(.50+u*1.48)*synth.sampleRate)*crackleGain:0;
+  const v=sample(clap,i*ratio)+texture+sample(roll,(i-rollStart)*ratio)*tailGain;
+  // Soft-knee peak control avoids attenuating the entire clap to contain
+  // a rare summed transient.
+  const mag=Math.abs(v),limited=mag<=.85?v:Math.sign(v)*(.85+.09*Math.tanh((mag-.85)/.09));
+  mono[i]=limited;peak=Math.max(peak,Math.abs(limited));
  }
  const gain=Math.min(1,.94/Math.max(1e-9,peak));if(gain<1)for(let i=0;i<n;i++)mono[i]*=gain;
  const pair=[mono,mono.slice()];cache.set(key,pair);thunderReady++;return pair;

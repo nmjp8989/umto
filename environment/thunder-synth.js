@@ -110,6 +110,6 @@ function clap(seed){
  return finish(out,-20,.005,.8);
 }
 function limit(v){const a=Math.abs(v);return a<.9?v:Math.sign(v)*(.9+.099*Math.tanh((a-.9)/.099));}
-function render(kind,seed=42){seed=Number(seed)>>>0;const a=kind==='clap'?scale(clap(seed),db(-.71)):kind==='roll'?scale(withFaint(roll(seed),seed),db(-.56)):null;if(!a)throw Error('Thunder-Synth: unknown kind');for(let i=0;i<a.length;i++)a[i]=limit(a[i]);return a;}
+function render(kind,seed=42){seed=Number(seed)>>>0;const a=kind==='clap'?scale(clap(seed),db(-.71)):kind==='roll'?scale(withFaint(roll(seed),seed),db(-.56)):kind==='crackle'?faintCrackle(seed):null;if(!a)throw Error('Thunder-Synth: unknown kind');for(let i=0;i<a.length;i++)a[i]=limit(a[i]);return a;}
 g.UmtoThunderSynth=Object.freeze({version:'0.1.0-js',upstream:'55f605981cdc27d81b5740acc9ada133715eaab5',sampleRate:RATE,render});
 })(globalThis);
