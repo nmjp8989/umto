@@ -271,3 +271,7 @@ Reusable Eurasian jay with pinkish-brown plumage, a pale streaked crown and anim
 ### Black kite
 
 Reusable black kite (Milvus migrans) with warm brown feather layers, pale streaked head, amber iris, yellow cere, hooked bill, broad fingered wings, pale wing windows and ten graduated tail feathers arranged in a shallow fork. Both wings deform independently, tail fan and steering follow flight mode, and the talons reach in the swoop pose. Modes: idle, perch, walk, fly, glide, soar, bank, swoop, call and talk. Soaring uses subtle wing adjustments and a slow tail steering cycle; banking changes body pitch and wing angles. Existing hawk, eagle and missions are unchanged.
+
+### Eurasian skylark
+
+Reusable skylark for the lark fables, including The Lark and Her Young Ones. Warm buff-brown streaked plumage, pale eyebrow and belly, short animated crown crest, fine pointed bill, white outer tail feathers and elongated hind claws distinguish it from other small songbirds. Flight feathers and feet articulate separately. The dedicated song-flight mode depicts takeoff, climbing while singing, a high song phrase, controlled descent with partially folded wings, and landing. Singing moves the beak, throat and crest; it is visual only and can be driven by story audio via the opening option. Modes: idle, perch, walk, hop, fly, glide, forage, sing, song flight, call and talk. No existing mission or bird is changed.
