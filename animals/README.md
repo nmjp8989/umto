@@ -151,3 +151,7 @@ Mission 013's wolf is redrawn with a charcoal saddle, layered grey coat and crea
 ### Dedicated monkey front view
 
 The default monkey artwork is now a separately drawn, symmetric front-facing macaque with balanced almond eyes, centered nose and muzzle, round ears, a warmer layered coat, narrower forearms and distinct knees and feet. Both arms and legs share the same opaque user-space coat surface; outer strokes are painted behind the fills, without alpha-faded shoulder joints. Idle, Sit, Wave and Talk use the front rig, while Walk/Run use the existing profile gait. Mission 022 continues to clone only the original profile, preserving cap crown/paw contacts and story palettes. A static front draft was rendered and inspected locally; runtime and deployment checks are separate.
+
+### Goat rebuild
+
+Both goat SVG sources (Missions 015 and 031) are rebuilt from the same domestic-goat illustration: long rib cage, smooth articulated limbs, ringed swept-back horns, pendulous ears, beard, horizontal pupils, tapered muzzle, cloven hooves and layered warm coat. A continuous compound body/near-leg surface and behind-fill outline replace the older silhouette; the moving neck follows the original head pivot at (26,-74). The shared goat rig provides idle, walk, run, graze and talk with velocity-matched studio gait, and the bridge/well stories retain their original foot targets, terrain, brace, drink, coat palettes and collar/bell cues. The source SVGs now include complete neutral geometry without requiring runtime animation.

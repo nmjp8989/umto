@@ -89,13 +89,17 @@ window.UmtoAnimalCatalog = [
     "id": "goat/mission-015",
     "file": "goat/mission-015.svg",
     "root": "goat-art",
-    "name": "Goat · Bridge story",
+    "name": "Goat",
     "category": "mammals",
     "rig": "goat",
     "mission": 15,
+    "sourceVersion": "goat-redesign-20261129-33",
+    "motionBounds": {"idle":[-107,-162,222,178],"walk":[-108,-162,224,178],"run":[-111,-165,230,183],"graze":[-108,-162,229,181],"talk":[-107,-162,222,178]},
     "modes": [
       "idle",
       "walk",
+      "run",
+      "graze",
       "talk"
     ],
     "palette": "goat"

@@ -61,37 +61,10 @@ function drawCat(p,c,ms,still,talking,opening){
  op(p['cat-eye'],blink?0:1);op(p['cat-lids'],blink?1:0);
  p['cat-mouth'].setAttribute('ry',talking?String(1+opening*3.5):'1');op(p['cat-mouth'],talking?1:0);
 }
-function drawGoat(p,g,ms,still,gt,opening,r){const set=(id,d)=>p[id].setAttribute('d',d);
- const gw=g.walk,gr=g.reach||0,br=clamp(g.angle/38);
- const gh=g.head+(gt&&!still?Math.sin(ms/340)*1.5:0);
- const gn=foot(47,gw,gr,true,false,true,br),grn=foot(-47,gw,gr,false,false,true);
- const gf=foot(29,gw,gr,true,true,true,br),grf=foot(-30,gw,gr,false,true,true);
- // A flexible neck joins the moving head and body; its endpoints rotate with the head.
- const n=bendHead(gh,26,-74,1,9),m=bendHead(gh,26,-74,34,23);
- const gd='M-81 -65 C-83 -84 -66 -95 -44 -93 Q-14 -87 7 -92 C'+xy(n.x-16,n.y-4)+' '+xy(n.x-10,n.y-21)+' '+xy(n.x+1,n.y-18)+' Q'+xy(n.x+23,n.y-13)+' '+xy(m.x,m.y-9)+' C'+xy(m.x+5,m.y+3)+' 64 -48 '+xy(gn.x+8,gn.y-24)+' C'+xy(gn.x+5,gn.y-13)+' '+xy(gn.x+10,gn.y-9)+' '+xy(gn.x+11,gn.y-2)+' Q'+xy(gn.x+10,gn.y)+' '+xy(gn.x+6,gn.y)+' L'+xy(gn.x-7,gn.y)+' Q'+xy(gn.x-10,gn.y-4)+' '+xy(gn.x-9,gn.y-11)+' C'+xy(gn.x-10,gn.y-29)+' 28 -40 24 -47 Q-5 -35 -29 -47 C-30 -33 '+xy(grn.x-1,grn.y-25)+' '+xy(grn.x-4,grn.y-12)+' Q'+xy(grn.x+9,grn.y-6)+' '+xy(grn.x+8,grn.y)+' L'+xy(grn.x-9,grn.y)+' Q'+xy(grn.x-14,grn.y-3)+' '+xy(grn.x-14,grn.y-12)+' C'+xy(grn.x-17,grn.y-30)+' -58 -47 -62 -50 Q-78 -52 -81 -65Z';
- set('goat-body',gd);set('goat-clip-shape',gd);
- set('goat-far-front',limb(gf,32,-48,true,true,true));set('goat-far-back',limb(grf,-38,-51,false,true,true));
- set('goat-far-hooves',boot(gf,6,10)+boot(grf,6,10));set('goat-near-hooves',boot(gn,7,11)+boot(grn,7,11));
- set('goat-hoof-splits','M'+xy(gn.x+1,gn.y-7)+' L'+xy(gn.x+1,gn.y)+' M'+xy(grn.x+1,grn.y-7)+' L'+xy(grn.x+1,grn.y));
- set('goat-leg-shade','M-69 -67Q-50 -59 -52 -47Q-61 -55 -69 -67Z M33 -71Q42 -54 33 -40Q36 -59 33 -71Z');
- const c1=bendHead(gh,26,-74,0,24),c2=bendHead(gh,26,-74,35,27);
- set('goat-collar-band','M'+xy(c1.x,c1.y)+' Q'+xy((c1.x+c2.x)/2,(c1.y+c2.y)/2+12)+' '+xy(c2.x,c2.y)+' L'+xy(c2.x,c2.y+6)+' Q'+xy((c1.x+c2.x)/2,(c1.y+c2.y)/2+18)+' '+xy(c1.x,c1.y+6)+' Z');
- tx(p['goat-bell-pendant'],'translate('+round((c1.x+c2.x)/2-44)+' '+round((c1.y+c2.y)/2+13+48)+') rotate('+round(still?0:gw*.15)+' 44 -48)');
- tx(p['goat-ear-near'],'rotate('+(-9*g.worry+(still?0:Math.sin(ms/870)*1.5))+' 15 -16)');
- tx(p['goat-ear-far'],'rotate('+(5*g.worry)+' 39 -24)');
- tx(p['goat-brow'],'rotate('+(-15*g.worry)+' 40 -23)');
- const gaze=g.head>10?1:g.head<0?-1:0;
- tx(p['goat-pupil'],'translate(0 '+gaze+')');tx(p['goat-glint'],'translate(0 '+gaze+')');
- tx(p['goat-jaw'],'rotate('+(gt?opening*5:0)+' 48 25)');
- p['goat-mouth'].setAttribute('ry',gt?String(1+opening*3.2):'1');op(p['goat-mouth'],gt?1:0);
- const gb=!still&&(ms+1520)%3970>3830;
- for(const id of ['goat-eye','goat-pupil','goat-glint'])op(p[id],gb?0:1);
- op(p['goat-lid'],gb?1:0);
- tx(r.querySelector('[data-head]'),'translate(26 -74) rotate('+gh+')');tx(r.querySelector('[data-tail]'),'rotate('+Math.sin(ms/410)*3.3+' -67 -68)');}
 rigs.fox=(p,r,m,t)=>drawFox(p,pose(m,t),t,false,talk(m),opening(m,t));
 rigs.sharedFox=(p,r,m,t)=>window.LittlePanthFox.draw(p,pose(m,t),t,false,talk(m),opening(m,t));
 rigs.cat=(p,r,m,t)=>drawCat(p,pose(m,t),t,false,talk(m),opening(m,t));
-rigs.goat=(p,r,m,t)=>drawGoat(p,pose(m,t),t,false,talk(m),opening(m,t),r);
+rigs.goat=(p,r,m,t)=>window.UmtoGoat.preview(p,r,m,t);
 function drawAnt(p,a,ms,still,talk,opening,carry){
  for(const far of [true,false])for(let i=0;i<3;i++){const sx=-56+i*33,sy=-42-i*3,step=a.walk*(i%2?1:-1)*(far?-1:1),x=sx+(i-1)*17+step,y=-Math.max(0,step)*.28;path(p['ant-'+(far?'far':'near')+'-'+i],'M'+xy(sx,sy)+' C'+xy(sx-8,sy+12)+' '+xy(x-9,y-23)+' '+xy(x,y-6)+' Q'+xy(x+7,y-1)+' '+xy(x+14,y-1));}
  const tilt=a.head+(talk&&!still?Math.sin(ms/310)*2:0);tx(p['ant-head'],'translate(47 -69) rotate('+tilt+')');

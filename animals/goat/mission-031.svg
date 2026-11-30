@@ -1,50 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-280 -280 560 560">
-  <title>goat — mission-031</title>
-  <defs><linearGradient id="goat-smooth-head" x1=".18" y1=".1" x2=".85" y2="1"><stop stop-color="#fff9e7"/><stop offset=".6" stop-color="#f6e4c7"/><stop offset="1" stop-color="#dfbf9b"/></linearGradient>
-<clipPath id="goat-far-clip"><use href="#goat-far-back"/><use href="#goat-far-front"/></clipPath>
-<linearGradient id="goat-smooth-coat" gradientUnits="userSpaceOnUse" x1="-36" y1="-110" x2="38" y2="5"><stop stop-color="#fff5db"/><stop offset=".5" stop-color="#f4e4c8"/><stop offset="1" stop-color="#d7b994"/></linearGradient>
-<clipPath id="goat-body-clip"><path id="goat-clip-shape"/></clipPath>
-<linearGradient id="goat-smooth-hoof" gradientUnits="userSpaceOnUse" x1="0" y1="-13" x2="0" y2="3"><stop stop-color="#9a785b"/><stop offset="1" stop-color="#5e473d"/></linearGradient>
-<linearGradient id="goat-smooth-horn" x1=".1" y1=".1" x2=".9" y2=".8"><stop stop-color="#ead2a7"/><stop offset=".5" stop-color="#c7a171"/><stop offset="1" stop-color="#9d784f"/></linearGradient>
-<linearGradient id="goat-smooth-ear" x2=".3" y2="1"><stop stop-color="#f7d7bd"/><stop offset="1" stop-color="#c68d79"/></linearGradient>
-<linearGradient id="goat-bell" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#ffe1a0"/><stop offset=".5" stop-color="#d9ae60"/><stop offset="1" stop-color="#ac7d43"/></linearGradient></defs>
-  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
-  <g id="goat" data-speaking="false" stroke-linecap="round" stroke-linejoin="round">
- <g data-tail=""><path d="M-68-65C-92-67-101-87-91-103Q-89-89-76-84Q-74-89-75-94Q-61-82-65-70Z" fill="url(#goat-smooth-head)" stroke="#a58a6d" stroke-width="1.5"/></g>
- <path id="goat-far-back" data-leg="back-far" fill="#c6aa8a" stroke="#a28a6f" stroke-width="1.4"/>
- <path id="goat-far-front" data-leg="front-far" fill="#cfb598" stroke="#a28a6f" stroke-width="1.4"/>
- <path id="goat-far-hooves" fill="#785d4b" clip-path="url(#goat-far-clip)"/>
- <path id="goat-body" fill="url(#goat-smooth-coat)" stroke="#a58a6d" stroke-width="1.7"/>
- <g clip-path="url(#goat-body-clip)">
-  <path d="M-77-70Q-70-89-41-87C-12-84 8-83 26-95Q22-83 12-77L22-80Q2-67-26-74L-21-79Q-49-86-77-70Z" fill="#fff8e2" opacity=".87"/>
-  <path d="M-55-52Q-4-35 45-63Q20-30-31-37Z" fill="#c9a780" opacity=".22"/>
-  <path d="M31-92Q20-77 22-67L30-73 25-56 38-65 36-47Q56-65 57-90Z" fill="#fff2d7"/>
-  <path id="goat-near-hooves" fill="url(#goat-smooth-hoof)"/>
-  <path id="goat-hoof-splits" stroke="#59463a" stroke-width="1.15" fill="none"/>
-  <path id="goat-leg-shade" fill="#bc9a77" opacity=".22"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-115 -164 240 180">
+ <title>Goat — Umto storybook character</title>
+ <desc>Indian domestic goat with swept-back ringed horns, pendulous ears, expressive horizontal pupils, layered cream coat, small beard and articulated cloven hooves.</desc>
+ <g id="goat" data-speaking="false" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+ <radialGradient id="goat-v5-shadow"><stop stop-color="#77614b" stop-opacity=".32"/><stop offset="1" stop-color="#77614b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="goat-v5-coat" gradientUnits="userSpaceOnUse" x1="-40" y1="-100" x2="42" y2="6"><stop stop-color="var(--goat-light,#fff7de)"/><stop offset=".38" stop-color="var(--goat-coat,#f2e2c4)"/><stop offset=".73" stop-color="var(--goat-shade,#d6b994)"/><stop offset="1" stop-color="var(--goat-coat,#f2e2c4)"/></linearGradient>
+ <linearGradient id="goat-v5-far" gradientUnits="userSpaceOnUse" x1="-20" y1="-70" x2="20" y2="4"><stop stop-color="var(--goat-shade,#d6b994)"/><stop offset="1" stop-color="var(--goat-outline,#ad9275)"/></linearGradient>
+ <linearGradient id="goat-v5-head" x1=".12" y1=".03" x2=".78" y2="1"><stop stop-color="var(--goat-head-light,#fff8e2)"/><stop offset=".5" stop-color="var(--goat-head,#f4e3c4)"/><stop offset="1" stop-color="var(--goat-head-shade,#d9bc96)"/></linearGradient>
+ <linearGradient id="goat-v5-horn" x1=".17" y1="0" x2=".78" y2="1"><stop stop-color="#dbccaf"/><stop offset=".42" stop-color="#ad9473"/><stop offset=".75" stop-color="#90795e"/><stop offset="1" stop-color="#78624d"/></linearGradient>
+ <linearGradient id="goat-v5-ear" x1=".12" y1=".05" x2=".68" y2="1"><stop stop-color="#e7c1ac"/><stop offset="1" stop-color="#bc8774"/></linearGradient>
+ <radialGradient id="goat-v5-muzzle" cx=".38" cy=".27" r=".86"><stop stop-color="#fff6e0"/><stop offset=".7" stop-color="#edcfb0"/><stop offset="1" stop-color="#d4ab8f"/></radialGradient>
+ <linearGradient id="goat-v5-iris" x1="0" y1="0" x2=".75" y2="1"><stop stop-color="#e0be7b"/><stop offset=".55" stop-color="#b58950"/><stop offset="1" stop-color="#8e653d"/></linearGradient>
+ <linearGradient id="goat-v5-hoof" gradientUnits="userSpaceOnUse" x1="0" y1="-13" x2="0" y2="3"><stop stop-color="#948477"/><stop offset=".35" stop-color="#746356"/><stop offset="1" stop-color="#51473f"/></linearGradient>
+ <linearGradient id="goat-v5-bell" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#ffe8a3"/><stop offset=".48" stop-color="#d8b263"/><stop offset="1" stop-color="#aa793c"/></linearGradient>
+ <clipPath id="goat-v5-body-clip"><path id="goat-clip-shape" d="M-80 -66 C-82 -83 -68 -94 -49 -95 C-32 -96 -14 -89 5 -92 Q13 -86 21 -83 C25 -93 34 -94 39 -94 Q51 -90 56 -57 C59 -49 60 -40 54 -37 Q38 -31 23 -39 C7 -33 -17 -34 -33 -41 Q-49 -36 -62 -43 Q-79 -50 -80 -66 ZM55.33 -64.4 C54.17 -61.82 49.18 -53.63 48.1 -48.25 C47.01 -42.86 48.44 -36.5 48.54 -30.76 C48.63 -25.01 48.41 -16.12 48.69 -12.32 C48.96 -8.52 50 -7.85 50.25 -7 Q54 -6 54.5 -2 Q54.5 0 52.5 0 L41 0 Q39.5 0 39.5 -2 Q40 -6 41.75 -7 C41.68 -7.75 41.68 -8.12 41.31 -11.68 C40.95 -15.24 41.29 -23.47 39.46 -29.24 C37.64 -35.02 31.31 -41.3 29.9 -47.75 C28.5 -54.21 30.55 -66.1 30.67 -69.6 Q43 -79 55.33 -64.4ZM-36.19 -72.51 C-35.84 -69.6 -34.55 -59.96 -34.01 -54.29 C-33.46 -48.62 -30.39 -42.28 -32.79 -37.09 C-35.19 -31.9 -47.25 -26.69 -49 -21.88 C-50.76 -17.06 -44.59 -9.38 -43.75 -7 Q-40 -6 -39.5 -2 Q-39.5 0 -41.5 0 L-53 0 Q-54.5 0 -54.5 -2 Q-54 -6 -52.25 -7 C-53.01 -9.74 -58.12 -18.7 -57 -24.12 C-55.87 -29.55 -45.37 -37.78 -45.21 -40.91 C-45.05 -44.04 -52.38 -40.74 -55.99 -43.71 C-59.61 -46.68 -65.92 -56.96 -67.81 -59.49 Q-52 -78 -36.19 -72.51Z"/></clipPath>
+ <clipPath id="goat-v5-far-clip"><use href="#goat-far-back"/><use href="#goat-far-front"/></clipPath>
+ </defs>
+ 
+ <g data-tail="">
+  <path d="M-68-71C-83-74-94-87-91-101Q-85-98-81-90L-81-97Q-67-91-65-80Q-62-75-68-71Z" fill="url(#goat-v5-head)" stroke="var(--goat-outline,#a58a6d)" stroke-width="1.6"/>
+  <path d="M-88-95Q-85-84-72-78M-81-90l8 7" stroke="var(--goat-accent,#fff8e2)" stroke-width="1.5" fill="none" opacity=".8"/>
  </g>
- <path data-leg="back-near" fill="none" stroke="none"/><path data-leg="front-near" fill="none" stroke="none"/>
- <g data-head="">
-  <path d="M10-24C-3-35-9-49-22-53C-15-66-1-61 8-50Q19-40 19-28Z" fill="url(#goat-smooth-horn)" stroke="#95734f" stroke-width="1.5"/>
-  <path d="M31-25C26-42 34-58 46-59Q53-55 51-49C44-51 42-38 44-27Z" fill="url(#goat-smooth-horn)" stroke="#95734f" stroke-width="1.5"/>
-  <path d="M-14-54l6 3m0 4 9 1m2 5 8-2M37-49l8 3m-10 5 8 2" fill="none" stroke="#a5845e" stroke-width="1.2" opacity=".7"/>
-  <g id="goat-ear-far"><path d="M39-25Q55-38 76-34Q72-17 52-13Z" fill="url(#goat-smooth-head)" stroke="#a58a6d" stroke-width="1.4"/><path d="M48-25Q62-30 70-30Q64-20 54-19Z" fill="url(#goat-smooth-ear)"/></g>
-  <path d="M-4-17C-2-33 16-39 32-35C48-33 57-20 61-7Q63-3 72 0C83 6 84 17 74 25Q61 36 44 32Q26 34 12 23C0 15-7 1-4-17Z" fill="url(#goat-smooth-head)" stroke="#a58a6d" stroke-width="1.7"/>
-  <path d="M11-31Q11-44 25-45Q21-40 30-38Q36-42 42-37Q35-30 28-28Q20-36 11-31Z" fill="#fff6e0"/>
-  <g id="goat-ear-near"><path d="M16-19C4-26-12-25-24-14C-21-3-9 6 4 2Q16-3 20-13Z" fill="url(#goat-smooth-head)" stroke="#a58a6d" stroke-width="1.5"/><path d="M10-16Q-5-21-17-13Q-10-4 0-5Q7-8 10-16Z" fill="url(#goat-smooth-ear)"/></g>
-  <g id="goat-jaw"><path d="M39 26Q53 29 65 24C61 34 57 43 48 46Q51 39 44 35Z" fill="url(#goat-smooth-head)" stroke="#ad9274" stroke-width="1.1"/><path d="M49 30Q56 31 59 29" stroke="#f9ead0" fill="none" stroke-width="1.8"/></g>
-  <path d="M51 5Q61-1 73 4Q83 9 78 18Q72 30 58 26Q48 24 46 16Q44 10 51 5Z" fill="#fff1d9"/>
-  <ellipse id="goat-mouth" cx="65" cy="21" rx="6.5" ry="1" fill="#754b3c" opacity="0"/>
-  <path d="M54 20Q65 27 75 19" fill="none" stroke="#8a614c" stroke-width="1.7"/>
-  <path d="M64 7Q72 4 77 9Q77 13 70 15Q64 13 64 7Z" fill="#94624b"/><path d="M70 15v4" stroke="#9d765e" fill="none" stroke-width="1.3"/>
-  <path id="goat-brow" d="M29-23Q39-31 49-24" fill="none" stroke="#8d6b4d" stroke-width="2.4"/>
-  <path id="goat-eye" d="M29-10Q30-24 43-23Q53-20 53-7Q43 2 29-10Z" fill="#fffdf0" stroke="#a78b6d" stroke-width="1.25"/>
-  <g id="goat-pupil"><ellipse cx="43" cy="-12" rx="7" ry="9" fill="#ad8954"/><ellipse cx="45" cy="-12" rx="4.7" ry="7" fill="#4f3b2c"/></g>
-  <circle id="goat-glint" cx="46.5" cy="-15.5" r="2.3" fill="#fffbee"/>
-  <path id="goat-lid" d="M31-11Q42-4 51-11" stroke="#806247" stroke-width="1.9" opacity="0" fill="none"/>
-  <ellipse cx="29" cy="11" rx="7" ry="3.6" fill="#d9a78c" opacity=".25"/>
+ <path id="goat-far-back" data-leg="back-far" d="M-25.35 -71.21 C-24.87 -68.39 -23.25 -58.5 -22.38 -53.57 C-21.51 -48.65 -18.26 -45.01 -19.91 -40.42 C-21.57 -35.83 -31.51 -29.84 -32.74 -24.89 C-33.97 -19.94 -28.42 -11.96 -27.6 -9.5 Q-24.4 -8.5 -24 -4.5 Q-24 -2.5 -25.6 -2.5 L-34.8 -2.5 Q-36 -2.5 -36 -4.5 Q-35.6 -8.5 -34.4 -9.5 C-35.18 -12.16 -39.95 -20.82 -39.26 -26.11 C-38.57 -31.4 -30.03 -39.65 -30.09 -42.58 C-30.14 -45.51 -36.33 -41.51 -39.62 -44.43 C-42.91 -47.34 -48.89 -58.17 -50.65 -60.79 Q-38 -78 -25.35 -71.21Z" fill="url(#goat-v5-far)" stroke="var(--goat-outline,#a58a6d)" stroke-width="1.55"/>
+ <path id="goat-far-front" data-leg="front-far" d="M38.86 -64.92 C37.81 -62.25 33.11 -53.36 32.28 -48.21 C31.45 -43.06 34.05 -38.15 33.67 -32.72 C33.3 -27.28 30.31 -17.96 29.95 -14.24 C29.59 -10.53 31.17 -10.26 31.4 -9.5 Q34.6 -8.5 35 -4.5 Q35 -2.5 33.4 -2.5 L24.2 -2.5 Q23 -2.5 23 -4.5 Q23.4 -8.5 24.6 -9.5 C24.51 -10.34 23.77 -11.11 24.05 -14.76 C24.33 -18.4 27.34 -27 26.33 -32.28 C25.31 -37.57 18.87 -41.9 17.72 -47.79 C16.57 -53.68 18.91 -65.67 19.14 -69.08 Q29 -79 38.86 -64.92Z" fill="url(#goat-v5-far)" stroke="var(--goat-outline,#a58a6d)" stroke-width="1.55"/>
+ <path id="goat-far-hooves" d="M21 -10.5 Q28.2 -12.5 37 -10.5 L37.8 -0.5 L20.2 -0.5 ZM-38 -10.5 Q-30.8 -12.5 -22 -10.5 L-21.2 -0.5 L-38.8 -0.5 Z" fill="#756254" clip-path="url(#goat-v5-far-clip)"/>
+ <!-- Paint the unified outline first and the opaque body/legs over it. -->
+ <path id="goat-outline-shape" d="M-80 -66 C-82 -83 -68 -94 -49 -95 C-32 -96 -14 -89 5 -92 Q13 -86 21 -83 C25 -93 34 -94 39 -94 Q51 -90 56 -57 C59 -49 60 -40 54 -37 Q38 -31 23 -39 C7 -33 -17 -34 -33 -41 Q-49 -36 -62 -43 Q-79 -50 -80 -66 ZM55.33 -64.4 C54.17 -61.82 49.18 -53.63 48.1 -48.25 C47.01 -42.86 48.44 -36.5 48.54 -30.76 C48.63 -25.01 48.41 -16.12 48.69 -12.32 C48.96 -8.52 50 -7.85 50.25 -7 Q54 -6 54.5 -2 Q54.5 0 52.5 0 L41 0 Q39.5 0 39.5 -2 Q40 -6 41.75 -7 C41.68 -7.75 41.68 -8.12 41.31 -11.68 C40.95 -15.24 41.29 -23.47 39.46 -29.24 C37.64 -35.02 31.31 -41.3 29.9 -47.75 C28.5 -54.21 30.55 -66.1 30.67 -69.6 Q43 -79 55.33 -64.4ZM-36.19 -72.51 C-35.84 -69.6 -34.55 -59.96 -34.01 -54.29 C-33.46 -48.62 -30.39 -42.28 -32.79 -37.09 C-35.19 -31.9 -47.25 -26.69 -49 -21.88 C-50.76 -17.06 -44.59 -9.38 -43.75 -7 Q-40 -6 -39.5 -2 Q-39.5 0 -41.5 0 L-53 0 Q-54.5 0 -54.5 -2 Q-54 -6 -52.25 -7 C-53.01 -9.74 -58.12 -18.7 -57 -24.12 C-55.87 -29.55 -45.37 -37.78 -45.21 -40.91 C-45.05 -44.04 -52.38 -40.74 -55.99 -43.71 C-59.61 -46.68 -65.92 -56.96 -67.81 -59.49 Q-52 -78 -36.19 -72.51Z" fill="none" stroke="var(--goat-outline,#a58a6d)" stroke-width="3.4"/>
+ <path id="goat-body" d="M-80 -66 C-82 -83 -68 -94 -49 -95 C-32 -96 -14 -89 5 -92 Q13 -86 21 -83 C25 -93 34 -94 39 -94 Q51 -90 56 -57 C59 -49 60 -40 54 -37 Q38 -31 23 -39 C7 -33 -17 -34 -33 -41 Q-49 -36 -62 -43 Q-79 -50 -80 -66 ZM55.33 -64.4 C54.17 -61.82 49.18 -53.63 48.1 -48.25 C47.01 -42.86 48.44 -36.5 48.54 -30.76 C48.63 -25.01 48.41 -16.12 48.69 -12.32 C48.96 -8.52 50 -7.85 50.25 -7 Q54 -6 54.5 -2 Q54.5 0 52.5 0 L41 0 Q39.5 0 39.5 -2 Q40 -6 41.75 -7 C41.68 -7.75 41.68 -8.12 41.31 -11.68 C40.95 -15.24 41.29 -23.47 39.46 -29.24 C37.64 -35.02 31.31 -41.3 29.9 -47.75 C28.5 -54.21 30.55 -66.1 30.67 -69.6 Q43 -79 55.33 -64.4ZM-36.19 -72.51 C-35.84 -69.6 -34.55 -59.96 -34.01 -54.29 C-33.46 -48.62 -30.39 -42.28 -32.79 -37.09 C-35.19 -31.9 -47.25 -26.69 -49 -21.88 C-50.76 -17.06 -44.59 -9.38 -43.75 -7 Q-40 -6 -39.5 -2 Q-39.5 0 -41.5 0 L-53 0 Q-54.5 0 -54.5 -2 Q-54 -6 -52.25 -7 C-53.01 -9.74 -58.12 -18.7 -57 -24.12 C-55.87 -29.55 -45.37 -37.78 -45.21 -40.91 C-45.05 -44.04 -52.38 -40.74 -55.99 -43.71 C-59.61 -46.68 -65.92 -56.96 -67.81 -59.49 Q-52 -78 -36.19 -72.51Z" fill="url(#goat-v5-coat)"/>
+ <g clip-path="url(#goat-v5-body-clip)">
+  <path d="M-77-69C-69-91-48-93-31-88Q-9-83 6-86Q16-90 28-90L22-84Q14-76 1-76Q-14-74-26-78L-22-83Q-54-89-77-69Z" fill="var(--goat-accent,#fff8e2)" opacity=".76"/>
+  <path d="M-73-55Q-51-43-31-45Q-8-39 15-46L32-39Q9-31-9-32Q-31-33-48-40Q-67-43-73-55Z" fill="var(--goat-head-shade,#d9bc96)" opacity=".42"/>
+  <path d="M-67-77Q-55-86-42-86M-38-84Q-23-80-13-81M-8-81Q1-81 12-86" stroke="var(--goat-light,#fff7de)" stroke-width="2.4" opacity=".85" fill="none"/>
+  <path d="M-70-69q4-5 8-6m-7 12 6-4m5-10 7-2m4 5 7-1m4 3 8 1M-25-51l8 2m6-1 8 1m8-3 8-2M29-64l-4 7m10-5-4 7m8-5-3 8" stroke="var(--goat-accent,#fff8e2)" stroke-width="1.35" opacity=".68" fill="none"/>
+  <path d="M22-84Q23-67 17-59L26-64L23-52L34-60L31-46Q43-53 52-66Q59-83 45-87Z" fill="var(--goat-accent,#fff8e2)" opacity=".8"/>
+  <path id="goat-leg-shade" d="M-70-66Q-56-53-54-43Q-64-48-70-66Z M39-68Q48-55 41-42Q42-56 39-68Z" fill="var(--goat-outline,#a58a6d)" opacity=".19"/>
+  <path id="goat-near-hooves" d="M37 -8 Q46 -10 57 -8 L58 2 L36 2 ZM-57 -8 Q-48 -10 -37 -8 L-36 2 L-58 2 Z" fill="url(#goat-v5-hoof)"/>
+  <path id="goat-hoof-splits" d="M48 -7 Q47.4 -3 48.3 0M-46 -7 Q-46.6 -3 -45.7 0" stroke="#4c4138" stroke-width="1" fill="none"/>
+  <path id="goat-joint-creases" d="M41.24 -30.6 Q44 -28.4 46.76 -30.3M-55.49 -23.6 Q-53 -21.4 -50.51 -23.3" stroke="var(--goat-outline,#a58a6d)" stroke-width="1.1" opacity=".52" fill="none"/>
  </g>
- <path id="goat-collar-band" fill="#7b5540" stroke="#674736" stroke-width="1"/>
- <g id="goat-bell-pendant"><ellipse cx="44" cy="-48" rx="3.1" ry="3.8" fill="none" stroke="#b38848" stroke-width="2.2"/><path d="M37-39Q37-46 44-46Q51-46 51-39L54-33Q44-28 34-33Z" fill="url(#goat-bell)" stroke="#a17a46" stroke-width="1.2"/><path d="M38-34Q44-32 51-34" fill="none" stroke="#ffdc94" stroke-width="1.5"/><circle cx="44" cy="-31" r="2.4" fill="#8d6540"/></g>
-</g>
+ <path data-leg="back-near" d="M-36.19 -72.51 C-35.84 -69.6 -34.55 -59.96 -34.01 -54.29 C-33.46 -48.62 -30.39 -42.28 -32.79 -37.09 C-35.19 -31.9 -47.25 -26.69 -49 -21.88 C-50.76 -17.06 -44.59 -9.38 -43.75 -7 Q-40 -6 -39.5 -2 Q-39.5 0 -41.5 0 L-53 0 Q-54.5 0 -54.5 -2 Q-54 -6 -52.25 -7 C-53.01 -9.74 -58.12 -18.7 -57 -24.12 C-55.87 -29.55 -45.37 -37.78 -45.21 -40.91 C-45.05 -44.04 -52.38 -40.74 -55.99 -43.71 C-59.61 -46.68 -65.92 -56.96 -67.81 -59.49 Q-52 -78 -36.19 -72.51Z" fill="none" stroke="none"/>
+ <path data-leg="front-near" d="M55.33 -64.4 C54.17 -61.82 49.18 -53.63 48.1 -48.25 C47.01 -42.86 48.44 -36.5 48.54 -30.76 C48.63 -25.01 48.41 -16.12 48.69 -12.32 C48.96 -8.52 50 -7.85 50.25 -7 Q54 -6 54.5 -2 Q54.5 0 52.5 0 L41 0 Q39.5 0 39.5 -2 Q40 -6 41.75 -7 C41.68 -7.75 41.68 -8.12 41.31 -11.68 C40.95 -15.24 41.29 -23.47 39.46 -29.24 C37.64 -35.02 31.31 -41.3 29.9 -47.75 C28.5 -54.21 30.55 -66.1 30.67 -69.6 Q43 -79 55.33 -64.4Z" fill="none" stroke="none"/>
+ <g data-head="" transform="translate(26 -74)">
+  <!-- Both horn tips sweep backwards; grooves follow their curvature. -->
+  <path d="M29-30C34-45 25-62 14-72Q9-75 9-69C15-56 16-43 16-32Z" fill="#91816a" stroke="#796953" stroke-width="1.5"/>
+  <path d="M26-43L17-44M24-51L15-53M20-59L13-60" fill="none" stroke="#c7b497" stroke-width="1.2" opacity=".75"/>
+  <path d="M9-29C0-40-15-42-22-55C-28-65-26-75-24-79Q-21-81-20-76C-18-65-11-60 0-54C10-48 20-39 21-31Z" fill="url(#goat-v5-horn)" stroke="#887258" stroke-width="1.7"/>
+  <path d="M-22-69Q-19-65-15-65M-20-61Q-14-58-10-59M-14-53Q-9-50-5-51M-5-48Q0-45 5-45M2-42Q8-39 13-39M7-35Q14-32 19-34" stroke="#826c54" stroke-width="1.3" opacity=".73" fill="none"/>
+  <path d="M-20-75Q-18-65-11-59Q-3-53 3-50" stroke="#e5d3b5" stroke-width="1.65" opacity=".72" fill="none"/>
+  <g id="goat-ear-far">
+   <path d="M31-27Q44-36 60-33Q72-31 78-19Q69-11 59-15Q42-18 31-27Z" fill="url(#goat-v5-head)" stroke="var(--goat-outline,#a58a6d)" stroke-width="1.65"/>
+   <path d="M43-27Q61-29 70-20Q60-18 50-23Z" fill="url(#goat-v5-ear)"/>
+  </g>
+  <!-- A longer caprine forehead and gently tapering muzzle. -->
+  <path d="M-5-18C-5-31 7-39 21-38C37-39 49-30 54-17Q61-3 70 4C80 9 82 18 75 24Q69 29 59 27Q50 37 36 31Q19 30 9 20C-3 12-10-3-5-18Z" fill="url(#goat-v5-head)" stroke="var(--goat-outline,#a58a6d)" stroke-width="1.75"/>
+  <path d="M-2-17Q2-31 16-33Q26-36 35-30" stroke="var(--goat-accent,#fff8e2)" stroke-width="3.1" fill="none" opacity=".87"/>
+  <path d="M7-33Q11-40 20-44L18-38Q25-42 31-39L27-35Q39-37 42-31Q31-31 26-28Q17-34 7-33Z" fill="var(--goat-accent,#fff8e2)"/>
+  <path d="M40-28Q47-18 49-9Q55-1 62 4" fill="none" stroke="var(--goat-head-shade,#dfbf9b)" stroke-width="2" opacity=".76"/>
+  <path d="M9-11Q11 3 23 12Q28 17 35 17" fill="none" stroke="var(--goat-outline,#a58a6d)" stroke-width="1.4" opacity=".48"/>
+  <g id="goat-ear-near">
+   <path d="M15-21C4-26-11-20-20-8C-26 0-29 13-25 23C-18 28-6 21-1 11Q6 0 15-8Q20-15 15-21Z" fill="url(#goat-v5-head)" stroke="var(--goat-outline,#a58a6d)" stroke-width="1.65"/>
+   <path d="M9-16Q-6-18-16-4Q-24 7-22 17Q-15 20-8 8Q-2-4 9-16Z" fill="url(#goat-v5-ear)"/>
+   <path d="M-21 16Q-16 6-11 1Q-5-6 6-12" stroke="#d8ad95" stroke-width="1.5" fill="none" opacity=".8"/>
+  </g>
+  <path id="goat-brow" d="M27-24Q39-31 49-23" fill="none" stroke="#98734e" stroke-width="2.3"/>
+  <path id="goat-eye" d="M27-12Q31-22 42-22Q51-21 53-12Q46-3 36-5Q29-6 27-12Z" fill="#fff5db" stroke="#987c5d" stroke-width="1.15"/>
+  <g id="goat-pupil">
+   <ellipse cx="42" cy="-13" rx="8.3" ry="7.5" fill="url(#goat-v5-iris)"/>
+   <rect x="35.2" y="-15.6" width="13.6" height="5.1" rx="2.35" fill="#473b30"/>
+  </g>
+  <circle id="goat-glint" cx="39.4" cy="-16.4" r="1.65" fill="#fff9e8"/>
+  <path id="goat-lid" d="M27-12Q40-6 53-12" stroke="#86664d" stroke-width="1.9" opacity="0" fill="none"/>
+  <path d="M30-3Q37 0 44-2M26 8Q32 12 39 10M12 18l5 2m4 3 6 1" stroke="var(--goat-head-shade,#d5b591)" stroke-width="1.25" fill="none" opacity=".73"/>
+  <!-- Animated cavity, lower jaw and a small tapering beard. -->
+  <path id="goat-mouth" d="M49 20Q63 25 76 18Q72 31 59 28Q52 26 49 20Z" fill="#795346" opacity="0"/>
+  <g id="goat-jaw">
+   <path d="M42 23Q56 27 72 22Q71 30 62 32Q51 37 42 29Z" fill="url(#goat-v5-muzzle)" stroke="#bc9a7d" stroke-width=".9"/>
+   <path d="M40 28Q49 31 59 29C57 38 55 46 46 50L47 44L42 47L43 40L38 42Q41 34 40 28Z" fill="url(#goat-v5-head)" stroke="var(--goat-outline,#a58a6d)" stroke-width="1.1"/>
+   <path d="M47 34Q48 41 45 44M52 34Q52 40 50 44" stroke="var(--goat-head-shade,#d5b591)" stroke-width="1.05" fill="none"/>
+  </g>
+  <path d="M51 3Q65 0 74 8Q81 14 76 21Q70 27 58 23Q47 22 46 14Q45 7 51 3Z" fill="url(#goat-v5-muzzle)"/>
+  <path d="M66 6Q72 4 77 9Q79 12 74 15L68 14Q64 11 66 6Z" fill="#856a59" stroke="#75594b" stroke-width=".8"/>
+  <path d="M68 8Q71 7 73 8" stroke="#c29d83" stroke-width="1.1" fill="none"/>
+  <path d="M71 15L71 18M50 20Q64 26 76 18" stroke="#89634d" stroke-width="1.5" fill="none"/>
+  <g fill="#bd9276"><circle cx="55" cy="12" r=".9"/><circle cx="60" cy="15" r=".7"/><circle cx="56" cy="17" r=".65"/></g>
+ </g>
+ <path id="goat-collar-band" d="M27 -62 Q39 -43 55 -44 L55 -39 Q39 -38 26 -57 Z" fill="var(--goat-collar,#9c5c51)" stroke="#886047" stroke-width=".95"/>
+ <g id="goat-bell-pendant" transform="translate(-5 7)">
+  <ellipse cx="44" cy="-48" rx="2.8" ry="3.5" stroke="#9b753f" stroke-width="1.8" fill="none"/>
+  <path d="M37.5-38Q37.5-45 44-45Q50.5-45 50.5-38L54-33Q44-28 34-33Z" fill="url(#goat-v5-bell)" stroke="#a17a46" stroke-width="1.15"/>
+  <path d="M39-39Q39-43 43-43M37-34Q44-32 51-34" stroke="#ffe1a0" stroke-width="1.4" fill="none"/><circle cx="44" cy="-31" r="2.15" fill="#795737"/>
+ </g>
+ </g>
 </svg>
