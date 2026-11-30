@@ -295,3 +295,7 @@ Reusable Asian hornet-inspired character with a prominent orange head, robust da
 ### Mosquito (Aedes-inspired)
 
 Reusable mosquito with a slender dark-grey body, pale abdominal rings and lyre-like thorax markings, six long white-banded articulated legs, a single pair of narrow translucent wings, two halteres, curved bristled antennae, compound-eye details and a gently flexible proboscis. Tarsal markings follow the curved leg surfaces during the tripod gait and trailing-flight pose. Modes: idle, walk, fly, hover, land, groom, feed and talk. The landing cycle extends the legs before touchdown and folds the wings afterward. Feeding is a visual pose without a host or injury. Wingbeat frequency is intentionally stylized for on-screen readability. Neutral SVG is self-contained; existing insects and missions are unchanged.
+
+### Gnat (non-biting midge-inspired)
+
+Reusable gnat for Aesop's gnat fables. A small slender olive-grey segmented abdomen, rounded thorax, feathery antennae, six fine articulated legs, a single pair of translucent narrow veined wings and two halteres distinguish the gnat from the mosquito and housefly. Short mouthparts replace the mosquito's long proboscis. Modes: idle, walk, fly, hover, dart, land, groom and talk. Individual darting flight uses an irregular smooth weaving path; the landing cycle extends the legs before touchdown. The stylized wingbeats are display-friendly rather than physically exact. Neutral SVG is self-contained; existing insects and missions remain unchanged.
