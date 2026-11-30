@@ -46,8 +46,11 @@ by mounting the engine group in the desired SVG layer of a scene.
 The browser begins silent. Click Enable sound to unlock Web Audio; the
 animation transport, tab switching and page visibility control the audio.
 Rain, river, wind, leaf rustle and quiet winter air are stereo ambient loops.
-Thunder is a generated rolling, low-frequency sound with four variants and
-a deterministic 0.44–1.06 second scene-time delay after each lightning strike.
+Thunder uses two actual CC0 field recordings (close blast and distant rumble),
+with four playback variants and a deterministic 0.44–1.06 second scene-time
+delay after each lightning strike. The recorded transient and decay are
+trimmed/normalized for playback and WAV export. A rebuilt 11-second, multi-shock
+synthesis is used only if recording download or decoding is unavailable.
 Clouds have no inherent sound. Each sound follows the corresponding enabled
 visual layer and its intensity. The mixer has master volume, per-layer
 mute/volume, and stores preferences; sound playback itself is opt-in. JSON
@@ -66,6 +69,25 @@ Load environment/audio.js for reusable runtime audio or offline mixing.
     // wav is a stereo 24 kHz, 16-bit PCM WAV ArrayBuffer
     audio.destroy();
 
-The ambient sound is synthesized rather than a field recording. No samples,
-third-party audio, network requests or API credits are needed. Existing
+Continuous ambience remains locally synthesized. The thunder recordings are
+loaded on demand from pinned public GitHub asset URLs (no API credits or key);
+therefore recorded thunder requires network access on first load. The GitHub
+connector could not transfer binary OGG assets to this repository. Local fallback
+works without network access. Call await UmtoEnvironmentAudio.prepareThunder()
+before using renderWav directly if recordings are desired. The Studio does this
+automatically for playback and export. Existing
 Scenes and Little Panth missions do not automatically use these sounds yet.
+
+
+## Thunder recording credits (CC0 1.0)
+
+- Close thunder: "sfx_thunder blast.wav" by bajko, field recording in Nessebar,
+  Bulgaria: https://freesound.org/people/bajko/sounds/399656/
+- Distant thunder: "Thunder.ogg" by lennyboy, field recording:
+  https://freesound.org/people/lennyboy/sounds/244053/
+
+Both primary sources specify Creative Commons Zero, including commercial use.
+The prepared Ogg Vorbis copies come from StarKnightt/island at immutable commit
+a8dfe84cf3d8a174d452446d50b07276496750fd, as documented in its CREDITS.md.
+Recordings are fetched with credentials omitted and no referrer. The local
+synthesis remains an offline fallback; other ambience and animation are unchanged.
