@@ -37,7 +37,7 @@ async function source(file){
 }
 const palettes={
  goat:{'--goat-coat':'#f4e4c8','--goat-shade':'#d7b994','--goat-accent':'#fff8e2','--goat-outline':'#a58a6d','--goat-light':'#fff5db','--goat-head-light':'#fff9e7','--goat-head':'#f6e4c7','--goat-head-shade':'#dfbf9b','--goat-collar':'#ab6379'},
- monkey:{'--monkey-fur':'#a27350','--monkey-edge':'#694938','--monkey-light':'#eed3ac'},
+ monkey:{'--monkey-fur':'#a98762','--monkey-edge':'#725840','--monkey-light':'#e1c4a0'},
  mouse:{'--coat':'#c6a083','--edge':'#8a716b','--light':'#edd0a9','--ear':'#da9fa1','--tail':'#b68b8e'}
 };
 function addDefs(defs,doc){

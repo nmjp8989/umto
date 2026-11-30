@@ -1,48 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-67 -124 172 134">
-  <title>Monkey — mission-022</title>
-  <g id="cap-monkey-template" stroke-linecap="round" stroke-linejoin="round">
-    <path data-tail="" d="M20-24C42-13 78-18 84-43C91-64 76-78 64-70Q54-65 60-56" fill="none" stroke="var(--monkey-edge,#694938)" stroke-width="10.4"/>
-    <path data-tail-light="" d="M20-24C42-13 78-18 84-43C91-64 76-78 64-70Q54-65 60-56" fill="none" stroke="var(--monkey-fur,#a27350)" stroke-width="7.2"/>
-    <g data-leg="far">
-      <path d="M-15 -20Q-24 -13-19 -6" fill="none" stroke="var(--monkey-edge,#694938)" stroke-width="13"/>
-      <path d="M-15 -20Q-24 -13-19 -6" fill="none" stroke="var(--monkey-fur,#a27350)" stroke-width="9.4"/>
-      <g data-foot="" transform="translate(-19 -6)" fill="var(--monkey-light,#eed3ac)" stroke="var(--monkey-edge,#694938)" stroke-width="1.5"><path d="M-10 4Q-13 1-10-3Q-6-7 1-4Q6-5 10-1Q12 2 9 5Q0 6-10 4Z"/><path d="M-7-1L-7 3M-3-2L-3 3M2-2L2 3" fill="none" stroke-width=".8"/></g>
-    </g>
-    <g data-arm="far">
-      <path d="M-20 -50Q-36 -38-32 -15" fill="none" stroke="var(--monkey-edge,#694938)" stroke-width="12.5"/>
-      <path d="M-20 -50Q-36 -38-32 -15" fill="none" stroke="var(--monkey-fur,#a27350)" stroke-width="9"/>
-      <g data-paw="" transform="translate(-32 -15)" fill="var(--monkey-light,#eed3ac)" stroke="var(--monkey-edge,#694938)" stroke-width="1.3"><path d="M-5-5Q-8-2-7 3Q-6 6-3 5Q-2 8 1 6Q5 8 6 4Q9 4 8 1L5-3Q1-8-5-5Z"/><path d="M-3 0L-3 5M1 0L1 5M5 0L5 3" fill="none" stroke-width=".85"/></g>
-    </g>
-    <path d="M-20-57C-29-50-30-36-27-24Q-24-13-13-10Q0-5 16-11C29-16 30-34 24-47Q18-61 0-63Q-12-63-20-57Z" fill="var(--monkey-fur,#a27350)" stroke="var(--monkey-edge,#694938)" stroke-width="2.4"/>
-    <path d="M-13-48Q-4-53 7-47Q19-41 18-29Q16-16 4-14Q-11-13-16-25Q-21-37-13-48Z" fill="var(--monkey-light,#eed3ac)" opacity=".85"/>
-    <path d="M-15-43Q-19-34-15-28M13-42Q19-34 15-26" fill="none" stroke="var(--monkey-edge,#694938)" stroke-width="1.1" opacity=".25"/>
-    <g data-leg="near">
-      <path d="M15 -20Q24 -13 19 -6" fill="none" stroke="var(--monkey-edge,#694938)" stroke-width="13.6"/>
-      <path d="M15 -20Q24 -13 19 -6" fill="none" stroke="var(--monkey-fur,#a27350)" stroke-width="10"/>
-      <g data-foot="" transform="translate(19 -6)" fill="var(--monkey-light,#eed3ac)" stroke="var(--monkey-edge,#694938)" stroke-width="1.5"><path d="M-10 4Q-13 1-10-3Q-6-7 1-4Q6-5 11-1Q13 3 9 5Q0 6-10 4Z"/><path d="M-6-1L-6 3M-2-2L-2 3M3-2L3 3" fill="none" stroke-width=".85"/></g>
-    </g>
-    <g data-head="">
-      <ellipse cx="-29" cy="-79" rx="12.8" ry="13.5" fill="var(--monkey-fur,#a27350)" stroke="var(--monkey-edge,#694938)" stroke-width="2.1"/>
-      <ellipse cx="29" cy="-79" rx="12.8" ry="13.5" fill="var(--monkey-fur,#a27350)" stroke="var(--monkey-edge,#694938)" stroke-width="2.1"/>
-      <ellipse cx="-30" cy="-79" rx="7.1" ry="8.4" fill="var(--monkey-light,#eed3ac)"/><ellipse cx="30" cy="-79" rx="7.1" ry="8.4" fill="var(--monkey-light,#eed3ac)"/>
-      <path d="M-31-78C-31-91-22-101-9-103Q-11-107-7-111Q-2-106 3-105Q6-111 12-109Q10-105 16-102C29-97 34-84 31-69Q28-54 12-50Q-8-46-23-54Q-33-62-31-78Z" fill="var(--monkey-fur,#a27350)" stroke="var(--monkey-edge,#694938)" stroke-width="2.5"/>
-      <path d="M-23-80C-24-91-16-96-8-93Q-3-92 0-85Q4-93 12-93C23-94 27-84 25-76Q30-68 22-60Q14-52 0-54Q-15-51-24-61Q-30-68-23-80Z" fill="var(--monkey-light,#eed3ac)" stroke="var(--monkey-edge,#694938)" stroke-opacity=".43" stroke-width="1.6"/>
-      <path d="M-21-67Q-13-74 0-70Q13-74 21-67Q23-57 10-55Q-7-53-18-57Q-24-61-21-67Z" fill="#fff0d5" opacity=".36"/>
-      <path d="M-18-86Q-12-90-6-86M7-86Q13-90 19-85" fill="none" stroke="var(--monkey-edge,#694938)" stroke-width="1.9"/>
-      <g data-eyes="">
-        <ellipse cx="-11" cy="-78" rx="5.4" ry="6.3" fill="#fff8eb"/><ellipse cx="12" cy="-78" rx="5.4" ry="6.3" fill="#fff8eb"/>
-        <ellipse cx="-10" cy="-77.5" rx="3.7" ry="4.9" fill="#4b352a"/><ellipse cx="12.8" cy="-77.5" rx="3.7" ry="4.9" fill="#4b352a"/>
-        <circle cx="-11.1" cy="-79.4" r="1.5" fill="#fff"/><circle cx="11.7" cy="-79.4" r="1.5" fill="#fff"/>
-      </g>
-      <path d="M-4-69Q0-72 5-69Q4-65 0-65Q-4-66-4-69Z" fill="#805747"/>
-      <path data-monkey-mouth="" d="M-8-61Q0-56 10-62" fill="none" stroke="#634438" stroke-width="1.8"/>
-      <ellipse cx="-17" cy="-65" rx="3.8" ry="2.4" fill="#c98069" opacity=".45"/><ellipse cx="19" cy="-65" rx="3.8" ry="2.4" fill="#c98069" opacity=".45"/>
-      <circle data-monkey-crown="" cy="-96" r="1" visibility="hidden"/>
-    </g>
-    <g data-arm="near">
-      <path d="M20 -50Q36 -38 32 -15" fill="none" stroke="var(--monkey-edge,#694938)" stroke-width="12.8"/>
-      <path d="M20 -50Q36 -38 32 -15" fill="none" stroke="var(--monkey-fur,#a27350)" stroke-width="9.4"/>
-      <g data-paw="" transform="translate(32 -15)" fill="var(--monkey-light,#eed3ac)" stroke="var(--monkey-edge,#694938)" stroke-width="1.3"><path d="M-5-5Q-8-2-7 3Q-6 6-3 5Q-2 8 1 6Q5 8 6 4Q9 4 8 1L5-3Q1-8-5-5Z"/><path d="M-3 0L-3 5M1 0L1 5M5 0L5 3" fill="none" stroke-width=".85"/></g>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-58 -111 177 125">
+ <title>Indian rhesus macaque — Little Panth</title>
+ <g id="cap-monkey-template" stroke-linecap="round" stroke-linejoin="round">
+   <path data-tail="" d="M17 -27 C37 -20 52 -8 73 -12 Q92 -16 98 -32 Q105 -48 97 -61" fill="none" stroke="var(--monkey-edge,#725840)" stroke-width="7.6"/>
+   <path data-tail-light="" d="M17 -27 C37 -20 52 -8 73 -12 Q92 -16 98 -32 Q105 -48 97 -61" fill="none" stroke="var(--monkey-fur,#a98762)" stroke-width="5.3"/>
+   <g data-leg="far">
+     <path data-limb-skin="" d="M-20.882 -33.817 Q-23.836 -27.839 -27.51 -20.085 Q-25.317 -10.168 -22.302 -4.078 L-13.698 -5.922 Q-13.443 -12.712 -14.49 -17.915 Q-11.724 -19.361 -7.118 -24.183 Q-14 -29 -20.882 -33.817Z" fill="#967d63"/>
+     <path data-limb-edge="" d="M-20.882 -33.817 Q-23.836 -27.839 -27.51 -20.085 Q-25.317 -10.168 -22.302 -4.078 M-13.698 -5.922 Q-13.443 -12.712 -14.49 -17.915 Q-11.724 -19.361 -7.118 -24.183" fill="none" stroke="var(--monkey-edge,#725840)" stroke-opacity="0.85" stroke-width="1.45"/>
+     <g data-foot="" transform="translate(-18 -5)" fill="#bc9689" stroke="#816155" stroke-width="1.1">
+       <path d="M-6-5Q-12-4-12-1Q-12 1-8 1L-10 3Q-10 5-7 5L6 5Q12 5 12 2Q13-1 9-3Q5-5 0-5Z"/>
+       <path d="M-6 1L-6 4M-2 0L-2 4M2 0L2 4M6 0L7 4" fill="none" stroke="#99736a" stroke-width=".75"/>
+     </g>
+   </g>
+   <g data-arm="far">
+     <path data-limb-skin="" d="M-25.159 -59.326 Q-31.71 -45.427 -37.583 -32.502 Q-37.104 -20.612 -35.699 -11.903 L-28.301 -12.097 Q-27.356 -20.868 -27.417 -29.498 Q-20.87 -39.573 -12.841 -52.674 Q-19 -56 -25.159 -59.326Z" fill="#967d63"/>
+     <path data-limb-edge="" d="M-25.159 -59.326 Q-31.71 -45.427 -37.583 -32.502 Q-37.104 -20.612 -35.699 -11.903 M-28.301 -12.097 Q-27.356 -20.868 -27.417 -29.498 Q-20.87 -39.573 -12.841 -52.674" fill="none" stroke="var(--monkey-edge,#725840)" stroke-opacity="0.85" stroke-width="1.45"/>
+     <g data-paw="" transform="translate(-32 -12)" fill="#be9387" stroke="#816155" stroke-width="1.1">
+       <path d="M-4-5Q-7-5-7-1L-9 3Q-9 5-7 5L-4 2L-4 8Q-3 11-1.5 8L-1 5L0 9Q2 11 3 8L3 5L4.5 7Q6 8 6 5L6 2Q8 5 9 2L7-2Q6-7 1-7Z"/>
+       <path d="M-3 1L-3 5M0 2L0 6M3 2L3 5M-6-1Q-3-3-1-2" fill="none" stroke="#99736a" stroke-width=".7"/>
+     </g>
+   </g>
+   <!-- Narrow shoulders, longer torso, compact hindquarters: not an ape silhouette. -->
+   <path d="M-13-66C-24-62-28-51-25-39Q-27-27-20-19Q-12-12-1-13Q13-11 23-19C29-25 25-37 24-47Q23-60 12-65Q0-70-13-66Z" fill="var(--monkey-fur,#a98762)" stroke="var(--monkey-edge,#725840)" stroke-width="2"/>
+   <path d="M-11-55Q-3-60 7-55Q16-46 16-34Q15-21 4-18Q-8-15-15-25Q-20-41-11-55Z" fill="var(--monkey-light,#e1c4a0)" opacity=".79"/>
+   <path d="M-20-53Q-16-62-10-62M-22-45l3-4m-1 10 2-4M14-57q5 5 7 11M-11-25q4 5 10 5" fill="none" stroke="var(--monkey-edge,#725840)" opacity=".3" stroke-width="1.25"/>
+   <g data-leg="near">
+     <path data-limb-skin="" d="M6.545 -23.781 Q11.22 -19.008 14.49 -17.915 Q13.443 -12.712 13.698 -5.922 L22.302 -4.078 Q25.317 -10.168 27.51 -20.085 Q24.34 -28.192 21.455 -34.219 Q14 -29 6.545 -23.781Z" fill="var(--monkey-fur,#a98762)"/>
+     <path data-limb-edge="" d="M6.545 -23.781 Q11.22 -19.008 14.49 -17.915 Q13.443 -12.712 13.698 -5.922 M22.302 -4.078 Q25.317 -10.168 27.51 -20.085 Q24.34 -28.192 21.455 -34.219" fill="none" stroke="var(--monkey-edge,#725840)" stroke-opacity="0.7" stroke-width="1.45"/>
+     <g data-foot="" transform="translate(18 -5)" fill="#bc9689" stroke="#816155" stroke-width="1.1">
+       <path d="M-6-5Q-12-4-12-1Q-12 1-8 1L-10 3Q-10 5-7 5L6 5Q12 5 12 2Q13-1 9-3Q5-5 0-5Z"/>
+       <path d="M-6 1L-6 4M-2 0L-2 4M2 0L2 4M6 0L7 4" fill="none" stroke="#99736a" stroke-width=".75"/>
+     </g>
+   </g>
+   <g data-head="">
+     <!-- Small partially fur-covered ears characteristic of macaques. -->
+     <path d="M-21-89Q-31-94-32-84Q-33-75-24-72L-17-78Z" fill="#b58c79" stroke="#846857" stroke-width="1.6"/>
+     <path d="M-28-86Q-31-81-26-78" fill="none" stroke="#90695f" stroke-width="1.3"/>
+     <path d="M21-88Q29-94 31-84Q32-76 24-72L18-78Z" fill="#b58c79" stroke="#846857" stroke-width="1.6"/>
+     <path d="M27-86Q30-81 25-78" fill="none" stroke="#90695f" stroke-width="1.3"/>
+     <!-- Flat brow and modest crown, short natural cheek fur. -->
+     <path d="M-25-83C-25-95-17-103-6-104Q-2-107 3-103Q7-106 12-102C21-100 27-93 27-83L25-71L20-64L16-61L11-57Q0-54-11-58L-18-61L-23-66Q-28-73-25-83Z" fill="var(--monkey-fur,#a98762)" stroke="var(--monkey-edge,#725840)" stroke-width="1.9"/>
+     <path d="M-24-82Q-25-72-20-68L-14-63L-17-71L-12-67L-14-80Z M25-82Q27-72 21-66L15-62L18-71L13-67L15-80Z" fill="#d7bd98" opacity=".83"/>
+     <path d="M-18-95Q-8-103 5-101Q15-101 20-94M-20-89l5-6m32 5-4-5" stroke="#e1c4a0" stroke-width="1.4" opacity=".72" fill="none"/>
+     <!-- Bare, softly pink face, not the heart-shaped chimp mask. -->
+     <path d="M-18-87Q-14-94-6-92Q0-94 7-92Q17-94 19-86Q20-79 16-75Q21-69 17-63Q11-57 0-57Q-11-57-17-63Q-21-70-16-75Q-21-80-18-87Z" fill="#cba195" stroke="#a37b6e" stroke-width="1.1"/>
+     <path d="M-15-84Q-10-88-5-85M5-85Q11-88 16-84" stroke="#806256" stroke-width="2.3" fill="none"/>
+     <g data-eyes="">
+       <path d="M-17-80Q-12-85-6-82Q-3-79-6-76Q-12-73-17-80Z M6-81Q12-85 17-80Q14-74 8-76Q5-77 6-81Z" fill="#f5e6d7" stroke="#9b7468" stroke-width=".75"/>
+       <ellipse cx="-10.3" cy="-79.5" rx="3.8" ry="4.1" fill="#75533d"/><ellipse cx="12.5" cy="-79.5" rx="3.8" ry="4.1" fill="#75533d"/>
+       <ellipse cx="-9.4" cy="-79.5" rx="2.45" ry="3" fill="#352c2a"/><ellipse cx="13.4" cy="-79.5" rx="2.45" ry="3" fill="#352c2a"/>
+       <circle cx="-11" cy="-81" r="1.1" fill="#fff6ea"/><circle cx="11.8" cy="-81" r="1.1" fill="#fff6ea"/>
+     </g>
+     <!-- Forward muzzle, prominent nose bridge and close-set nostrils. -->
+     <path d="M-4-83Q-3-77-7-73Q-15-71-16-66Q-16-59-5-57Q5-55 14-61Q20-68 11-72Q5-75 4-83Z" fill="#d8b0a0"/>
+     <path d="M-5-74Q0-77 5-74Q9-71 5-69Q1-68-5-69Q-9-72-5-74Z" fill="#ad8175"/>
+     <ellipse cx="-3.5" cy="-71.7" rx="1.5" ry="1" fill="#79524d"/><ellipse cx="4.2" cy="-71.7" rx="1.5" ry="1" fill="#79524d"/>
+     <path d="M0-69L0-66" stroke="#a0786b" stroke-width="1.05" fill="none"/>
+     <path data-monkey-mouth="" d="M-10 -63 Q0 -60 11 -63 Q0 -58 -10 -63Z" fill="none" stroke="#81584f" stroke-width="1.25"/>
+     <path data-monkey-lower-lip="" d="M-7-60Q1-57 8-60" stroke="#b18479" stroke-width="1.05" fill="none"/>
+     <path d="M-15-71q-2 3-1 5m32-5q2 3 1 5" stroke="#b78c80" fill="none" stroke-width=".95"/>
+     <circle data-monkey-crown="" cx="0" cy="-96" r="1" visibility="hidden"/>
+   </g>
+   <g data-arm="near">
+     <path data-limb-skin="" d="M12.401 -52.436 Q20.483 -39.364 27.417 -29.498 Q27.356 -20.868 28.301 -12.097 L35.699 -11.903 Q37.104 -20.612 37.583 -32.502 Q32.097 -45.636 25.599 -59.564 Q19 -56 12.401 -52.436Z" fill="var(--monkey-fur,#a98762)"/>
+     <path data-limb-edge="" d="M12.401 -52.436 Q20.483 -39.364 27.417 -29.498 Q27.356 -20.868 28.301 -12.097 M35.699 -11.903 Q37.104 -20.612 37.583 -32.502 Q32.097 -45.636 25.599 -59.564" fill="none" stroke="var(--monkey-edge,#725840)" stroke-opacity="0.7" stroke-width="1.45"/>
+     <g data-paw="" transform="translate(32 -12)" fill="#be9387" stroke="#816155" stroke-width="1.1">
+       <path d="M-4-5Q-7-5-7-1L-9 3Q-9 5-7 5L-4 2L-4 8Q-3 11-1.5 8L-1 5L0 9Q2 11 3 8L3 5L4.5 7Q6 8 6 5L6 2Q8 5 9 2L7-2Q6-7 1-7Z"/>
+       <path d="M-3 1L-3 5M0 2L0 6M3 2L3 5M-6-1Q-3-3-1-2" fill="none" stroke="#99736a" stroke-width=".7"/>
+     </g>
+   </g>
+ </g>
 </svg>

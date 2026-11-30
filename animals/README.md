@@ -115,3 +115,7 @@ The shared dog uses a fixed upper muzzle with a matched deforming lower jaw and 
 ### Elephant full rebuild
 
 Replaced the previous elephant with a round-bodied, child-friendly Asian elephant, deeper forehead, larger ear, softly shaded cheeks, thicker pillar legs without closed hip seams, a longer relaxed trunk, and a small tusk. The trunk remains one continuous head silhouette, with 33 smoothly sampled stations and preserved animated contact coordinates. The studio and Mission 025 use the same updated outline logic. The explicit story grip points are unchanged; the neutral trunk resting position is lower.
+
+### Indian rhesus macaque
+
+The shared monkey is now a stylized Indian rhesus macaque: earthy golden-brown fur, smaller ears, pinkish bare face, defined muzzle, narrow shoulders, longer tapered limbs and a naturally arcing non-grasping tail. The shared rig draws continuous limb contours in the studio and Mission 022. Existing cap crown, hand targets, root IDs and character colour overrides are retained. The standing and walking previews remain stylized upright poses to match the cap-seller story.

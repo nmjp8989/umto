@@ -368,27 +368,25 @@
       const step = pose.walk == null || still ? 0 : Math.sin(pose.walk);
       const blinkTime = (ms + 720 + Math.abs(pose.x) * 3) % 4100;
       const blink = !still && blinkTime > 3910 ? Math.sin(Math.PI * (blinkTime - 3910) / 190) : 0;
-      transform(eyes, 'translate(0 ' + (-78 + Math.max(0, pose.bow) / 30) + ') scale(1 ' + (1 - .94 * blink) + ') translate(0 78)');
-      const tailPath = 'M20-24C42-13 78-18 ' + (84 + 3 * beat) + ' -43C' + (91 + 3 * beat) + ' -64 ' + (76 + 4 * beat) + ' -78 ' + (64 + 4 * beat) + ' -70Q' + (54 + 4 * beat) + ' -65 ' + (60 + 4 * beat) + ' -56';
-      for (const path of tail) path.setAttribute('d', tailPath);
+      transform(eyes, 'translate(0 -79.5) scale(1 ' + (1 - .94 * blink) + ') translate(0 79.5)');
+      window.UmtoMacaque.tail(root,beat);
+      window.UmtoMacaque.mouth(root,0);
       const local = target => point((target.x - pose.x) / (pose.face * pose.size), (target.y - pose.y) / pose.size);
       for (const limb of limbs) {
         const front = (limb.dataset.arm ?? limb.dataset.leg) === 'near';
         const direction = front ? 1 : -1;
         const isArm = limb.hasAttribute('data-arm');
-        let from = point(direction * 15, -20);
-        let to = point(direction * 19 + 8 * step * direction, -5 - 7 * Math.max(0, step * direction));
+        let from = point(direction * 14, -29);
+        let to = point(direction * 18 + 7 * step * direction, -5 - 5.5 * Math.max(0, step * direction));
         if (isArm) {
-          from = point(direction * 20, -50);
-          to = point(direction * (31 + 3 * beat), -21 - 7 * step * direction);
+          from = point(direction * 19, -56);
+          to = point(direction * (32 + 2 * beat), -12 - 4 * step * direction);
           if (front && pose.vine) to = local(pose.vine);
           if (front && pose.paw) to = local(pose.paw);
           if (front && pose.wave) to = between(to, point(42 + 5 * beat, -85 + 6 * beat), pose.wave);
         }
-        const bend = offset(between(from, to, .54), direction * (isArm ? 8 : 4), isArm ? 7 : -3);
-        const path = 'M' + from.x + ' ' + from.y + ' Q' + bend.x + ' ' + bend.y + ' ' + to.x + ' ' + to.y;
-        for (const stroke of limb.querySelectorAll(':scope > path')) stroke.setAttribute('d', path);
-        transform(limb.querySelector('[data-paw], [data-foot]'), translate(to));
+        const bend = offset(between(from, to, .54), direction * (isArm ? 7 : 5), isArm ? 3 : -2);
+        window.UmtoMacaque.limb(limb,from,bend,to);
       }
     }
 
