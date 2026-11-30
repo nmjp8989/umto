@@ -143,3 +143,7 @@ Mission 006's male lion has a layered 33-lock mane, warm golden coat, three-quar
 ### Lion resting pose
 
 Sleep now uses a dedicated recumbent pose: chest and belly lowered toward the ground, folded hind legs, forward resting forepaws, a lowered tilted head, closed eyes and a settled tail. Subtle breathing moves the torso rather than floating the whole character. The resting near paw remains within the original Mission 006 mouse support region. Morning and Scamper use the same resting pose, and leaving Sleep restores the standing torso and regular leg geometry.
+
+### Grey wolf
+
+Mission 013's wolf is redrawn with a charcoal saddle, layered grey coat and cream neck ruff, upright pointed ears, long tapered muzzle, amber eye and bushy dark-tipped tail. The torso and near legs use the same coordinate-space coat gradient and a behind-fill outline to remove internal seams. A dedicated rig supplies four-beat walk, faster diagonal trot, talking, blinking and a silent raised-head howl. The story retains its original root ID, placement, facing and timing; the moving wolf now uses the shared deforming limbs instead of rigid rotations. All artwork remains editable SVG.

@@ -239,7 +239,7 @@
       this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       this.parts = Object.fromEntries([...svg.querySelectorAll('[id]')].map(node => [node.id, node]));
       this.sheep = flock.map((_, index) => sheepSprite(this.parts.flock, index));
-      this.wolfLegs = [...this.parts.wolf.querySelectorAll('[data-stride]')];
+      // Wolf geometry is driven by the shared dedicated rig.
       this.puppets = Object.fromEntries(Object.entries(cast).map(([id, spec]) => [
         id, new Character(studio, svg, this.parts[id], this.parts[id + '-props'], spec)
       ]));
@@ -295,18 +295,9 @@
       const { wolf, sheep } = state;
       opacity(this.parts.wolf, wolf.visible);
       transform(this.parts.wolf, 'translate(' + wolf.x + ' 404) scale(' + (.87 * wolf.facing) + ' .87)');
-      const progress = still ? 0 : wolf.steps ?? 0;
-      const cycle = 6 * Math.PI * progress;
-      const effort = Math.sin(Math.PI * progress);
-      const stride = Math.sin(cycle) * effort;
-      const tail = still ? 0 : 1.5 * Math.sin(ms / 550) - 3.6 * stride;
-      transform(this.parts['wolf-tail'], 'rotate(' + tail + ' -55 -70)');
-      transform(this.parts['wolf-body'], 'translate(0 ' + (-2.5 * Math.sin(cycle) ** 2 * effort) + ')');
-      transform(this.parts['wolf-head'], 'rotate(' + (2.8 * stride) + ' 51 -69)');
-      this.wolfLegs.forEach((leg, index) => {
-        const step = 16 * stride * (index === 0 || index === 3 ? 1 : -1);
-        transform(leg, 'rotate(' + step + ' ' + leg.dataset.stride + ')');
-      });
+      const progress=still?0:wolf.steps??0;
+      const effort=Math.max(0,Math.sin(Math.PI*progress));
+      window.UmtoWolf.pose(this.parts,effort>0.001?'run':'idle',ms,{cycle:progress*3,effort,still});
       sheep.forEach((pose, index) => {
         const { root, body, legs, head } = this.sheep[index];
         const fleeing = pose.activity === 'running' && !still;

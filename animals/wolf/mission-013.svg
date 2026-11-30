@@ -1,59 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
-  <title>wolf — mission-013</title>
-  <defs><radialGradient id="shadow">
-      <stop stop-color="#51361e" stop-opacity=".54"/>
-      <stop offset="1" stop-color="#51361e" stop-opacity="0"/>
-    </radialGradient>
-<linearGradient id="wolf-coat" x2=".25" y2="1">
-      <stop stop-color="#a99b89"/>
-      <stop offset=".53" stop-color="#7d7473"/>
-      <stop offset="1" stop-color="#615b65"/>
-    </linearGradient>
-<linearGradient id="wolf-ruff" x2=".28" y2="1">
-      <stop stop-color="#c5b29b"/>
-      <stop offset="1" stop-color="#92847e"/>
-    </linearGradient></defs>
-  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
-  <g id="wolf" opacity="0">
-    <ellipse cx="-6" cy="3" rx="91" ry="14" fill="url(#shadow)"/>
-    <g id="wolf-body" stroke="#4b454b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <g id="wolf-tail">
-        <path d="M-57-75C-77-79-90-60-105-48c-13 11-25 13-38 11 9 13 31 17 49 9l-3 5c19-5 38-20 48-38Z" fill="url(#wolf-coat)"/>
-        <path d="M-143-37c12 5 26 4 36-1l-4 6 11-1c-16 12-34 7-43-4Z" fill="#595562" stroke="none"/>
-        <path d="M-126-38c21-2 31-16 46-24" fill="none" stroke="#b4a494" stroke-width="1.5" opacity=".65"/>
-      </g>
-      <path data-stride="-37 -56" d="M-46-64q12-9 23 0c4 14-5 22-16 35l8 20q9 1 9 6h-16q-3-1-4-5l-9-22 6-14q-4-8-1-20Z" fill="#625961"/>
-      <path data-stride="23 -50" d="M16-61q11-5 19 2l-3 24-5 25q9 1 10 7H20q-5 0-5-5l4-27q-5-10-3-26Z" fill="#635b65"/>
-      <path d="M-66-64c2-13 12-20 26-21 16-2 29 5 49 1 15-2 21-13 36-14 15 0 28 12 28 27 0 17-10 28-23 34l-6 5-3-4-8 4c-14-6-27-12-45-10-12 1-26 3-39-2-12-5-17-11-15-20Z" fill="url(#wolf-coat)"/>
-      <path d="M-61-71c14-13 29-8 44-5 21 4 37-1 50-10 10-7 20-7 30 3-12-2-20 1-30 7-17 11-38 12-58 7-14-4-25-5-36-2Z" fill="#60585b" opacity=".67" stroke="none"/>
-      <path d="M-32-52c14 4 29 4 48 5 7 1 15 4 22 9-14-6-28-7-44-4-10 2-19 1-26-1Z" fill="#a08b7b" opacity=".72" stroke="none"/>
-      <g data-stride="-42 -51">
-        <path d="M-55-68c10-6 25-1 26 12 1 12-8 16-16 24l-7 9 7 14q9 1 10 9h-16q-4-1-5-5l-9-18q-1-4 2-8l7-13c-5-6-7-16 1-24Z" fill="url(#wolf-coat)"/>
-        <path d="M-52-6q5-2 10-1m-7 2 1 5m5-6 2 5" fill="none" stroke="#51474e" stroke-width="1.2"/>
-      </g>
-      <g data-stride="48 -50">
-        <path d="M39-64c5-6 16-6 20 2 4 8-1 15-5 23l-8 30q9 1 10 9H39q-5 0-4-6l4-25c1-7-9-21 0-33Z" fill="url(#wolf-coat)"/>
-        <path d="M58-57c-2 9-6 14-7 20l-8 29-3 1 4-29c2-8 5-17 5-23Z" fill="#a08f82" stroke="none"/>
-        <path d="M39-7q5-1 9 0m-6 2 1 5m5-5 2 5" fill="none" stroke="#51474e" stroke-width="1.2"/>
-      </g>
-      <path d="M-57-60q2-7 10-9m7 5-5 4m48-11q8-1 13-5m9 16-6 2m-3 4q7-1 11-5" fill="none" stroke="#b2a294" stroke-width="1.5" opacity=".64"/>
-      <g id="wolf-head">
-        <path d="M71-96q5-16 17-28 10 14 6 33l-14 8Z" fill="#746971"/>
-        <path d="M81-100q2-8 7-15 4 9 2 16Z" fill="#ac8c8b" stroke="none"/>
-        <path d="M39-98q-5-11-4-26 14 1 25 20c17-3 33 2 39 17 6 7 19 11 29 16 4 3 3 8-1 11l-8 4c-9 5-18 4-26 5-9 5-17 0-26 5l-3 5-5-4-7 3c-10-3-18-11-16-23l-7 4 3-10-6 2c4-7 2-18 13-29Z" fill="url(#wolf-coat)"/>
-        <path d="M40-115q9 3 14 15l-9 7q-5-9-5-22Z" fill="#a98484" stroke="none"/>
-        <path d="M47-96q-4-6-5-13 6 5 9 10Z" fill="#ceb09f" stroke="none"/>
-        <path d="M42-77c14 5 17-7 31-2 15 7 19 5 31 7l22 10q-11 10-35 9c-10 6-18 2-25 6l-5 4-4-4-6 3c-11-3-15-14-11-23l-5 4Z" fill="url(#wolf-ruff)" stroke="none"/>
-        <path d="M48-77q6 1 14-5m-18 14q7 1 13-4m-12 12 10-2m-5 8q5 1 10-2" fill="none" stroke="#786d6f" stroke-width="1.55"/>
-        <path d="M68-90q7-5 15-1" fill="none" stroke="#55484c" stroke-width="2.1"/>
-        <path d="M69-85q7-6 15-1-7 8-15 1Z" fill="#d8ad68" stroke-width="1.25"/>
-        <circle cx="78" cy="-85.5" r="2.1" fill="#332c31" stroke="none"/>
-        <circle cx="78.8" cy="-86.5" r=".7" fill="#fff0cc" stroke="none"/>
-        <path d="M118-73q8 0 12 3 2 5-4 8l-6-2-3-5Z" fill="#3f3a41" stroke-width="1.2"/>
-        <path d="m121-70 4 1m-2 7q-8 6-21 4" fill="none" stroke="#56494e" stroke-width="1.45"/>
-        <path d="M118-70.5q3-1 5 .4" fill="none" stroke="#958287" stroke-width="1.25"/>
-        <g fill="#75676b" stroke="none"><circle cx="111" cy="-65" r="1"/><circle cx="115" cy="-64" r=".75"/><circle cx="108" cy="-63" r=".8"/></g>
-      </g>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-163 -150 320 168">
+ <title>Grey wolf — Umto storybook character</title>
+ <desc>Original grey wolf with upright ears, long angular muzzle, layered neck ruff, charcoal saddle, tapered articulated legs and a bushy tail.</desc>
+ <defs>
+ <radialGradient id="wolf-shadow-v4"><stop stop-color="#634f3f" stop-opacity=".36"/><stop offset="1" stop-color="#634f3f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wolf-coat-v4" gradientUnits="userSpaceOnUse" x1="-26" y1="-113" x2="15" y2="4"><stop stop-color="#b3b2af"/><stop offset=".22" stop-color="#95979a"/><stop offset=".52" stop-color="#767e85"/><stop offset=".79" stop-color="#676e75"/><stop offset="1" stop-color="#97938a"/></linearGradient>
+ <linearGradient id="wolf-far-v4" gradientUnits="userSpaceOnUse" x1="0" y1="-87" x2="6" y2="2"><stop stop-color="#808487"/><stop offset="1" stop-color="#525b63"/></linearGradient>
+ <linearGradient id="wolf-saddle-v4" x1="0" y1="0" x2=".54" y2="1"><stop stop-color="#4e5963"/><stop offset=".58" stop-color="#65717b"/><stop offset="1" stop-color="#81888b" stop-opacity=".15"/></linearGradient>
+ <linearGradient id="wolf-head-v4" x1=".10" y1="0" x2=".74" y2="1"><stop stop-color="#a5a8a6"/><stop offset=".42" stop-color="#818991"/><stop offset="1" stop-color="#616b74"/></linearGradient>
+ <linearGradient id="wolf-ruff-v4" x1=".05" y1=".1" x2=".8" y2="1"><stop stop-color="#e6dfce"/><stop offset=".48" stop-color="#cac7b9"/><stop offset="1" stop-color="#969b99"/></linearGradient>
+ <linearGradient id="wolf-ear-v4" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#bfa5a0"/><stop offset="1" stop-color="#77777f"/></linearGradient>
+ <linearGradient id="wolf-nose-v4" x1="0" y1="0" x2=".5" y2="1"><stop stop-color="#626c74"/><stop offset="1" stop-color="#292f36"/></linearGradient>
+ <linearGradient id="wolf-iris-v4" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e6c57c"/><stop offset=".6" stop-color="#c39a4c"/><stop offset="1" stop-color="#82622f"/></linearGradient>
+ </defs>
+ <g id="wolf" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse id="wolf-shadow" cx="-6" cy="3" rx="91" ry="12" fill="url(#wolf-shadow-v4)"/>
+ <g id="wolf-body">
+  <g id="wolf-tail">
+   <path d="M-62-75C-81-81-91-69-105-56C-120-42-132-35-148-36Q-142-24-126-23Q-115-20-100-26L-101-21Q-83-28-73-40Q-63-48-54-62Z" fill="url(#wolf-coat-v4)" stroke="#545e66" stroke-width="2.15"/>
+   <path d="M-148-36Q-137-32-126-35L-130-30L-120-32Q-112-26-100-26L-101-21Q-115-17-126-23Q-142-24-148-36Z" fill="#555d67"/>
+   <path d="M-139-34Q-120-35-108-45Q-96-54-85-63M-127-27Q-112-29-104-35M-115-42l8-6m7-6 8-5" stroke="#c1bfaf" stroke-width="1.5" fill="none" opacity=".6"/>
+   <path d="M-93-46Q-79-53-73-65" stroke="#515c66" stroke-width="2" fill="none" opacity=".5"/>
   </g>
+  <g id="wolf-hind-far" data-wolf-leg="hind-far">
+  <path id="wolf-hind-far-surface" d="M-27.16 -76.02 C-25.82 -72.74 -17.95 -59.78 -17.94 -53.4 C-17.92 -47.02 -24.65 -36.6 -27.08 -32.03 C-29.51 -27.45 -34.24 -25.06 -34.72 -21.86 C-35.2 -18.67 -31.03 -11.72 -30.4 -10 Q-24 -10 -24 -6 Q-24 -3 -26.4 -3 L-37.6 -3 Q-39.2 -3 -39.2 -6 Q-39.2 -9 -37.6 -10 C-38.13 -11.76 -41.09 -18.37 -41.28 -22.14 C-41.47 -25.9 -39.39 -31.85 -38.92 -35.97 C-38.45 -40.1 -36.63 -46.54 -38.06 -50.6 C-39.5 -54.66 -47.28 -62.04 -48.84 -63.98 Q-38 -79 -27.16 -76.02Z" fill="url(#wolf-far-v4)" stroke="#515c64" stroke-width="1.6"/>
+  <path id="wolf-hind-far-fold" d="M-37.06 -34 Q-33 -32 -28.94 -34.5" fill="none" stroke="#4e5962" stroke-width="1.2" opacity=".38"/>
+  <path id="wolf-hind-far-light" d="M-35.2 -8 Q-31.2 -10 -27.2 -8.5" fill="none" stroke="#d2ccbb" stroke-width="1.2" opacity=".52"/>
+  <path id="wolf-hind-far-toes" d="M-31.04 -3.6 Q-30.64 -5.4 -31.36 -7 M-28.56 -3.6 Q-28.16 -5.4 -28.88 -7 M-26.16 -3.6 Q-25.76 -5.4 -26.48 -7" fill="none" stroke="#4b555d" stroke-width="1.1" opacity=".88"/>
+ </g>
+<g id="wolf-front-far" data-wolf-leg="front-far">
+  <path id="wolf-front-far-surface" d="M37.62 -73.91 C36.57 -70.83 31.46 -58.4 30.43 -52.65 C29.41 -46.9 30.85 -39.27 30.55 -34.26 C30.25 -29.25 28.41 -21.59 28.36 -18.07 C28.31 -14.55 29.92 -11.17 30.18 -10 Q36 -10 36 -6 Q36 -3 33.6 -3 L22.4 -3 Q20.8 -3 20.8 -6 Q20.8 -9 22.82 -10 C22.65 -11.15 21.84 -14.49 21.64 -17.93 C21.44 -21.37 22.33 -28.6 21.45 -33.74 C20.57 -38.88 16.01 -46.92 15.57 -53.35 C15.12 -59.78 17.98 -74.5 18.38 -78.09 Q28 -85 37.62 -73.91Z" fill="url(#wolf-far-v4)" stroke="#515c64" stroke-width="1.6"/>
+  <path id="wolf-front-far-fold" d="M23.04 -34 Q26 -32 28.96 -34.5" fill="none" stroke="#4e5962" stroke-width="1.2" opacity=".38"/>
+  <path id="wolf-front-far-light" d="M24.8 -8 Q28.8 -10 32.8 -8.5" fill="none" stroke="#d2ccbb" stroke-width="1.2" opacity=".52"/>
+  <path id="wolf-front-far-toes" d="M28.96 -3.6 Q29.36 -5.4 28.64 -7 M31.44 -3.6 Q31.84 -5.4 31.12 -7 M33.84 -3.6 Q34.24 -5.4 33.52 -7" fill="none" stroke="#4b555d" stroke-width="1.1" opacity=".88"/>
+ </g>
+  <!-- The common coat and behind-fill outline give the shoulder and hips one silhouette. -->
+  <g fill="none" stroke="#535f67" stroke-width="2.65">
+   <path d="M-75-66C-76-82-59-91-40-91Q-23-91-6-87Q14-83 30-94C44-104 66-102 77-84C89-66 80-47 63-37Q50-29 39-32Q22-43 1-42C-17-42-29-35-46-39C-64-41-75-50-75-66Z"/>
+   <path id="wolf-hind-near-outline" d="M-36.45 -79.53 C-35.14 -76.08 -27.24 -62.45 -27.42 -55.75 C-27.6 -49.04 -34.57 -38.69 -37.69 -33.28 C-40.81 -27.87 -47.95 -22.25 -48.94 -18.44 C-49.93 -14.63 -45.14 -8.66 -44.5 -7 Q-37 -7 -37 -3 Q-37 0 -40 0 L-54 0 Q-56 0 -56 -3 Q-56 -6 -53.5 -7 C-54.02 -8.82 -57.23 -14.96 -57.06 -19.56 C-56.89 -24.16 -52.96 -33.98 -52.31 -38.72 C-51.66 -43.46 -50.95 -48.52 -52.58 -52.25 C-54.21 -55.99 -61.96 -62.7 -63.55 -64.47 Q-50 -81 -36.45 -79.53Z"/>
+<path id="wolf-front-near-outline" d="M60.02 -73.39 C58.9 -70.37 53.5 -58.25 52.29 -52.56 C51.08 -46.87 52.29 -39.61 51.7 -34.15 C51.1 -28.69 48.43 -18.86 48.2 -14.92 C47.97 -10.99 49.82 -8.15 50.1 -7 Q57 -7 57 -3 Q57 0 54 0 L40 0 Q38 0 38 -3 Q38 -6 40.9 -7 C40.74 -8.17 39.89 -11.18 39.8 -15.08 C39.71 -18.97 41.19 -28.29 40.3 -33.85 C39.42 -39.41 34.34 -46.95 33.71 -53.44 C33.08 -59.93 35.65 -74.96 35.98 -78.61 Q48 -85 60.02 -73.39Z"/>
+  </g>
+  <g id="wolf-torso">
+   <path d="M-75-66C-76-82-59-91-40-91Q-23-91-6-87Q14-83 30-94C44-104 66-102 77-84C89-66 80-47 63-37Q50-29 39-32Q22-43 1-42C-17-42-29-35-46-39C-64-41-75-50-75-66Z" fill="url(#wolf-coat-v4)"/>
+   <path d="M-73-68C-74-83-58-91-40-91Q-23-91-6-87Q14-83 30-94C46-105 64-100 76-86Q54-91 39-80Q22-70 2-71L-8-76L-13-72L-26-78L-30-74Q-54-83-73-68Z" fill="url(#wolf-saddle-v4)"/>
+   <path d="M-61-56Q-43-45-23-46Q-2-50 17-44L36-35Q18-42 1-42C-17-42-29-35-46-39Q-57-43-61-56Z" fill="#b7b4a7" opacity=".48"/>
+   <path d="M-65-77C-51-86-37-86-23-82Q-1-77 15-82M28-89Q40-96 53-94" fill="none" stroke="#d2d0c3" stroke-width="2.5" opacity=".65"/>
+   <path d="M-66-66l5-4m-1 9 6-4m-2 8 6-4M-35-77l8 2m-2 5 7 1M-6-79l9 1m-5 6 8-1M14-75l7-4m6-2 7-5M-29-49l7 2m9-1 9-1" stroke="#bfc0b6" stroke-width="1.2" opacity=".58" fill="none"/>
+   <path d="M-61-61Q-52-75-39-73Q-25-69-25-57M53-82Q39-75 34-58" stroke="#535f68" stroke-width="1.6" fill="none" opacity=".36"/>
+  </g>
+  <g id="wolf-hind-near" data-wolf-leg="hind-near">
+  <path id="wolf-hind-near-surface" d="M-36.45 -79.53 C-35.14 -76.08 -27.24 -62.45 -27.42 -55.75 C-27.6 -49.04 -34.57 -38.69 -37.69 -33.28 C-40.81 -27.87 -47.95 -22.25 -48.94 -18.44 C-49.93 -14.63 -45.14 -8.66 -44.5 -7 Q-37 -7 -37 -3 Q-37 0 -40 0 L-54 0 Q-56 0 -56 -3 Q-56 -6 -53.5 -7 C-54.02 -8.82 -57.23 -14.96 -57.06 -19.56 C-56.89 -24.16 -52.96 -33.98 -52.31 -38.72 C-51.66 -43.46 -50.95 -48.52 -52.58 -52.25 C-54.21 -55.99 -61.96 -62.7 -63.55 -64.47 Q-50 -81 -36.45 -79.53Z" fill="url(#wolf-coat-v4)" />
+  <path id="wolf-hind-near-fold" d="M-50.07 -36 Q-45 -34 -39.93 -36.5" fill="none" stroke="#4e5962" stroke-width="1.2" opacity=".38"/>
+  <path id="wolf-hind-near-light" d="M-51 -5 Q-46 -7 -41 -5.5" fill="none" stroke="#d2ccbb" stroke-width="1.2" opacity=".52"/>
+  <path id="wolf-hind-near-toes" d="M-45.8 -0.6 Q-45.3 -2.4 -46.2 -4 M-42.7 -0.6 Q-42.2 -2.4 -43.1 -4 M-39.7 -0.6 Q-39.2 -2.4 -40.1 -4" fill="none" stroke="#4b555d" stroke-width="1.1" opacity=".88"/>
+ </g>
+<g id="wolf-front-near" data-wolf-leg="front-near">
+  <path id="wolf-front-near-surface" d="M60.02 -73.39 C58.9 -70.37 53.5 -58.25 52.29 -52.56 C51.08 -46.87 52.29 -39.61 51.7 -34.15 C51.1 -28.69 48.43 -18.86 48.2 -14.92 C47.97 -10.99 49.82 -8.15 50.1 -7 Q57 -7 57 -3 Q57 0 54 0 L40 0 Q38 0 38 -3 Q38 -6 40.9 -7 C40.74 -8.17 39.89 -11.18 39.8 -15.08 C39.71 -18.97 41.19 -28.29 40.3 -33.85 C39.42 -39.41 34.34 -46.95 33.71 -53.44 C33.08 -59.93 35.65 -74.96 35.98 -78.61 Q48 -85 60.02 -73.39Z" fill="url(#wolf-coat-v4)" />
+  <path id="wolf-front-near-fold" d="M42.3 -34 Q46 -32 49.7 -34.5" fill="none" stroke="#4e5962" stroke-width="1.2" opacity=".38"/>
+  <path id="wolf-front-near-light" d="M43 -5 Q48 -7 53 -5.5" fill="none" stroke="#d2ccbb" stroke-width="1.2" opacity=".52"/>
+  <path id="wolf-front-near-toes" d="M48.2 -0.6 Q48.7 -2.4 47.8 -4 M51.3 -0.6 Q51.8 -2.4 50.9 -4 M54.3 -0.6 Q54.8 -2.4 53.9 -4" fill="none" stroke="#4b555d" stroke-width="1.1" opacity=".88"/>
+ </g>
+  <g id="wolf-head">
+   <!-- Far ear, then the broad head and tapered muzzle. -->
+   <path id="wolf-ear-far" d="M72-101Q75-119 87-131Q96-117 93-98L85-89Z" fill="url(#wolf-head-v4)" stroke="#515c66" stroke-width="2"/>
+   <path d="M80-102Q81-116 87-123Q91-112 88-102Z" fill="url(#wolf-ear-v4)"/>
+   <path d="M35-95Q28-112 32-133C43-131 55-116 59-104Q73-110 86-104Q99-100 103-90Q113-83 131-77Q139-74 136-68Q134-63 122-60Q108-59 98-56Q89-50 80-50L75-44L71-47L66-41L61-45L51-39L49-45L39-41L40-50L31-47L35-58L28-54Q34-67 32-77Q32-88 35-95Z" fill="url(#wolf-head-v4)" stroke="#515c66" stroke-width="2.25"/>
+   <path d="M36-127Q44-122 53-104L42-99Q37-111 36-127Z" fill="url(#wolf-ear-v4)"/>
+   <path d="M39-122Q44-117 48-107L43-104Z" fill="#d9c2b3" opacity=".82"/>
+   <path d="M34-77Q40-94 54-98Q66-102 75-98L67-89Q56-87 52-75Z" fill="#59656f" opacity=".67"/>
+   <!-- Fur follows the cheek and neck rather than outlining a separate circular head. -->
+   <path d="M40-77Q49-72 60-83Q72-89 86-82Q100-73 112-73L132-67Q120-59 101-59Q94-52 81-51L74-45L70-49L64-43L60-47L53-41L51-48L42-45L45-55L36-52Q41-66 40-77Z" fill="url(#wolf-ruff-v4)"/>
+   <path d="M41-75Q50-73 57-81M44-66Q52-66 60-74M44-57Q53-57 61-64M53-50Q59-51 65-56M65-47l8-6" stroke="#90958f" stroke-width="1.5" fill="none" opacity=".78"/>
+   <path d="M42-98Q53-104 63-101M56-95Q64-98 70-96M81-99Q92-95 97-89" stroke="#d0cec2" stroke-width="1.8" fill="none" opacity=".7"/>
+   <path d="M68-92Q78-99 87-92" fill="none" stroke="#535c64" stroke-width="2.35"/>
+   <g id="wolf-eye">
+    <path d="M68-86Q76-94 88-86Q82-78 75-80Q71-81 68-86Z" fill="#f0e0b8" stroke="#4e575e" stroke-width="1.15"/>
+    <ellipse cx="79.5" cy="-85.7" rx="4.8" ry="5" fill="url(#wolf-iris-v4)"/>
+    <ellipse cx="81" cy="-85.7" rx="2.6" ry="3.75" fill="#30343a"/>
+    <circle cx="79.3" cy="-87.6" r="1.35" fill="#fff6dd"/>
+   </g>
+   <path id="wolf-lid" d="M68-86Q78-81 88-86" fill="none" stroke="#4c555d" stroke-width="1.9" opacity="0"/>
+   <!-- Animated mouth cavity and lower jaw meet the fixed muzzle. -->
+   <path id="wolf-mouth-cavity" d="M94-59Q113-59 131-67Q128-57 115-54Q103-52 94-59Z" fill="#473d3c" opacity="0"/>
+   <path id="wolf-jaw" d="M91-61Q111-62 131-67Q127-55 111-52Q97-49 91-61Z" fill="url(#wolf-ruff-v4)" stroke="#687178" stroke-width="1.15"/>
+   <path id="wolf-tooth" d="M121-62L126-64L123-55Z" fill="#faf2df" opacity="0"/>
+   <path id="wolf-tongue" d="M104-53Q116-57 122-55Q116-49 106-49Z" fill="#c38b86" opacity="0"/>
+   <path d="M87-79Q103-76 112-74Q126-73 135-69Q131-62 120-62Q105-61 94-59Q90-62 87-67Z" fill="#d0cbbb"/>
+   <path d="M128-78Q135-77 138-73Q139-69 134-66L128-67L124-72Z" fill="url(#wolf-nose-v4)" stroke="#3c454e" stroke-width="1.35"/>
+   <path d="M128-74Q131-75 134-73" stroke="#aab0b3" stroke-width="1.2" opacity=".73" fill="none"/>
+   <path d="M95-59Q114-60 131-66" stroke="#4e5861" stroke-width="1.6" fill="none"/>
+   <g fill="#8d9693"><circle cx="112" cy="-67" r="1"/><circle cx="116" cy="-65" r=".8"/><circle cx="109" cy="-64" r=".8"/></g>
+   <path d="M109-66l-10-4m11 7-13 1" fill="none" stroke="#e7e0cf" stroke-width=".7" opacity=".78"/>
+  </g>
+ </g>
+ </g>
 </svg>

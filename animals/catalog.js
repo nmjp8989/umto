@@ -39,10 +39,14 @@ window.UmtoAnimalCatalog = [
     "category": "mammals",
     "rig": "wolf",
     "mission": 13,
+    "sourceVersion": "wolf-grey-20261129-31",
+    "motionBounds": {"idle":[-157,-142,310,159],"walk":[-160,-145,318,165],"run":[-166,-149,331,170],"howl":[-160,-183,325,204],"talk":[-157,-142,310,159]},
     "modes": [
       "idle",
       "walk",
-      "run"
+      "run",
+      "howl",
+      "talk"
     ]
   },
   {
