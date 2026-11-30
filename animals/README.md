@@ -231,3 +231,7 @@ Reusable marine mammal for The Monkey and the Dolphin and related fables. The st
 ### Scarab beetle
 
 Reusable scarab-inspired metallic green beetle for The Eagle and the Beetle and related fables. Paired ridged elytra, segmented abdomen, pronotum, expressive head, fan-shaped antenna clubs and six independently articulated legs form a three-quarter dorsal illustration. Both hard wing covers hinge open to reveal separate veined membranous wings. The walking and running rig uses alternating tripod steps; flight tucks the legs and flexes the wings. Modes: idle, walk, run, open wings, fly and talk. The neutral SVG is self-contained; no existing mission is changed.
+
+### Housefly
+
+Reusable housefly for The Flies and the Honey and other fables. The three-quarter design has a segmented abdomen, four dark longitudinal thoracic stripes, two reddish compound eyes with individually drawn facets on the near eye, short bristles, antennae, a sponging mouthpart, six articulated legs, one pair of translucent veined wings and small halteres. The dedicated rig alternates tripod walking steps, tucks the legs in flight, flexes the wings, moves the antennae, and raises the front legs for a grooming gesture. Modes: idle, walk, run, groom, feed, fly, hover and talk. Neutral SVG is self-contained; no existing story is modified.

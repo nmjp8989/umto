@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-142 -112 248 129">
+<title>Housefly — Umto storybook character</title><desc>Grey housefly with four dark thorax stripes, reddish compound eyes, six articulated legs, two translucent veined wings and halteres.</desc>
+<defs>
+<linearGradient id="housefly-abdomen" x1=".12" y1="0" x2=".82" y2="1"><stop stop-color="#b7b4a1"/><stop offset=".28" stop-color="#9a9d8e"/><stop offset=".56" stop-color="#777d74"/><stop offset="1" stop-color="#4c5b55"/></linearGradient>
+<radialGradient id="housefly-thorax" cx=".32" cy=".18" r=".94"><stop stop-color="#d5d1be"/><stop offset=".36" stop-color="#a4a79c"/><stop offset=".73" stop-color="#737f78"/><stop offset="1" stop-color="#46564f"/></radialGradient>
+<radialGradient id="housefly-head" cx=".32" cy=".16" r=".94"><stop stop-color="#c0c5b1"/><stop offset=".4" stop-color="#959f91"/><stop offset="1" stop-color="#586c62"/></radialGradient>
+<radialGradient id="housefly-eye" cx=".34" cy=".25" r=".86"><stop stop-color="#e3aa91"/><stop offset=".3" stop-color="#bf796c"/><stop offset=".67" stop-color="#914e4d"/><stop offset="1" stop-color="#653c40"/></radialGradient>
+<radialGradient id="housefly-eye-far" cx=".31" cy=".24" r=".85"><stop stop-color="#cf9682"/><stop offset=".53" stop-color="#a9655b"/><stop offset="1" stop-color="#74484b"/></radialGradient>
+<linearGradient id="housefly-wing" x1=".1" y1="0" x2=".87" y2="1"><stop stop-color="#fff7e2" stop-opacity=".87"/><stop offset=".38" stop-color="#dbe8e1" stop-opacity=".77"/><stop offset=".72" stop-color="#b9d0cd" stop-opacity=".66"/><stop offset="1" stop-color="#8daea9" stop-opacity=".54"/></linearGradient>
+<linearGradient id="housefly-mouth" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#cfb08f"/><stop offset=".56" stop-color="#a68d79"/><stop offset="1" stop-color="#796f66"/></linearGradient>
+<clipPath id="housefly-eye-clip"><path d="M-3-16C8-26 24-23 31-11Q40 4 30 17Q21 29 5 25Q-11 21-12 5Q-12-8-3-16Z"/></clipPath>
+<clipPath id="housefly-abdomen-clip"><path d="M-19-66C-37-82-67-76-84-59Q-94-47-81-35Q-60-17-37-20Q-16-23-11-43Q-8-56-19-66Z"/></clipPath>
+</defs>
+<g id="housefly" stroke-linecap="round" stroke-linejoin="round">
+ <g id="housefly-leg-far-hind" fill="none">
+ <path id="housefly-leg-far-hind-edge" d="M-18 -53 Q-32 -50.5 -53 -43 Q-62.75 -34.6 -68 -19 L-69 -7.17" stroke="#4d5651" stroke-width="3.98"/>
+ <path id="housefly-leg-far-hind-skin" d="M-18 -53 Q-32 -50.5 -53 -43 Q-62.75 -34.6 -68 -19 L-69 -7.17" stroke="#818a7a" stroke-width="2.42"/>
+ <path id="housefly-leg-far-hind-joint" d="M-53 -43 l0.04 0.04 M-68 -19 l0.04 0.04" stroke="#69756c" stroke-width="3.35"/>
+ <path id="housefly-leg-far-hind-light" d="M-18 -54 Q-32 -51.5 -53 -44 L-68 -20" stroke="#ced0b8" stroke-width="0.74" opacity=".68"/>
+ <path id="housefly-leg-far-hind-hairs" d="M-57.2 -36.28 l-2.81 -1.17 M-61.85 -28.84 l-2.81 -1.17 M-64.7 -24.28 l-2.81 -1.17" stroke="#606c62" stroke-width=".85"/>
+ <path id="housefly-leg-far-hind-fine" d="M-69 -7.17 Q-66.66 -6.47 -65.1 -6.47 M-69 -7.17 Q-68.22 -5.22 -66.58 -5.69" stroke="#4c5b54" stroke-width="1.15"/>
+ </g>
+<g id="housefly-leg-far-mid" fill="none">
+ <path id="housefly-leg-far-mid-edge" d="M2 -56 Q-2 -50.25 -8 -33 Q-23.6 -27.4 -32 -17 L-30 -6.17" stroke="#4d5651" stroke-width="3.98"/>
+ <path id="housefly-leg-far-mid-skin" d="M2 -56 Q-2 -50.25 -8 -33 Q-23.6 -27.4 -32 -17 L-30 -6.17" stroke="#818a7a" stroke-width="2.42"/>
+ <path id="housefly-leg-far-mid-joint" d="M-8 -33 l0.04 0.04 M-32 -17 l0.04 0.04" stroke="#69756c" stroke-width="3.35"/>
+ <path id="housefly-leg-far-mid-light" d="M2 -57 Q-2 -51.25 -8 -34 L-32 -18" stroke="#ced0b8" stroke-width="0.74" opacity=".68"/>
+ <path id="housefly-leg-far-mid-hairs" d="M-14.72 -28.52 l-2.81 -1.17 M-22.16 -23.56 l-2.81 -1.17 M-26.72 -20.52 l-2.81 -1.17" stroke="#606c62" stroke-width=".85"/>
+ <path id="housefly-leg-far-mid-fine" d="M-30 -6.17 Q-27.66 -5.47 -26.1 -5.47 M-30 -6.17 Q-29.22 -4.22 -27.58 -4.69" stroke="#4c5b54" stroke-width="1.15"/>
+ </g>
+<g id="housefly-leg-far-front" fill="none">
+ <path id="housefly-leg-far-front-edge" d="M23 -57 Q32.6 -52.75 47 -40 Q50.25 -32.3 52 -18 L54 -6.17" stroke="#4d5651" stroke-width="3.98"/>
+ <path id="housefly-leg-far-front-skin" d="M23 -57 Q32.6 -52.75 47 -40 Q50.25 -32.3 52 -18 L54 -6.17" stroke="#818a7a" stroke-width="2.42"/>
+ <path id="housefly-leg-far-front-joint" d="M47 -40 l0.04 0.04 M52 -18 l0.04 0.04" stroke="#69756c" stroke-width="3.35"/>
+ <path id="housefly-leg-far-front-light" d="M23 -58 Q32.6 -53.75 47 -41 L52 -19" stroke="#ced0b8" stroke-width="0.74" opacity=".68"/>
+ <path id="housefly-leg-far-front-hairs" d="M48.4 -33.84 l-2.81 -1.17 M49.95 -27.02 l-2.81 -1.17 M50.9 -22.84 l-2.81 -1.17" stroke="#606c62" stroke-width=".85"/>
+ <path id="housefly-leg-far-front-fine" d="M54 -6.17 Q56.34 -5.47 57.9 -5.47 M54 -6.17 Q54.78 -4.22 56.42 -4.69" stroke="#4c5b54" stroke-width="1.15"/>
+ </g>
+ <g id="housefly-body">
+ <g id="housefly-wing-far"><path id="housefly-wing-far-skin" d="M-9 -67 C-25.83 -59.72 -46.67 -53.77 -69.32 -61.58 Q-87.28 -67.98 -87.72 -81.57 Q-86.11 -94.91 -69.88 -97.19 C-44.86 -97.55 -24.79 -79.9 -9 -67Z" fill="url(#housefly-wing)" stroke="#9cae9f" stroke-width="1.4"/><path id="housefly-wing-far-veins" d="M-11.74 -67.33 Q-39.67 -71.54 -82.35 -80.08 M-24.25 -67.15 Q-46.15 -63.86 -76.54 -64.99 M-29.9 -72.06 Q-44.32 -84.8 -68.82 -94.52 M-48.36 -74.28 Q-56.59 -69.35 -61.6 -62.34 M-51.68 -75.53 Q-57.61 -83.86 -59.14 -94.2 M-70.14 -77.76 Q-74.71 -85.92 -73.5 -95.93 M-50.05 -66.03 Q-61.09 -66.51 -68.41 -69.09" stroke="#8ea69d" stroke-width=".95" opacity=".72" fill="none"/><path id="housefly-wing-far-shine" d="M-21.71 -65.15 Q-50.47 -56.77 -72.44 -64.5" stroke="#fff9e5" stroke-width="1.85" opacity=".86" fill="none"/></g>
+ <path d="M-19-66C-37-82-67-76-84-59Q-94-47-81-35Q-60-17-37-20Q-16-23-11-43Q-8-56-19-66Z" fill="url(#housefly-abdomen)" stroke="#65756a" stroke-width="2.0"/>
+ <g clip-path="url(#housefly-abdomen-clip)"><path d="M-79 -71 Q-73 -49 -80 -27" stroke="#535f58" stroke-width="5.1" opacity=".49" fill="none"/>
+<path d="M-66.8 -71 Q-60.8 -49 -67.8 -27" stroke="#535f58" stroke-width="3.4" opacity=".49" fill="none"/>
+<path d="M-54.6 -71 Q-48.6 -49 -55.6 -27" stroke="#535f58" stroke-width="5.1" opacity=".49" fill="none"/>
+<path d="M-42.4 -71 Q-36.4 -49 -43.4 -27" stroke="#535f58" stroke-width="3.4" opacity=".49" fill="none"/>
+<path d="M-30.2 -71 Q-24.2 -49 -31.2 -27" stroke="#535f58" stroke-width="5.1" opacity=".49" fill="none"/><path d="M-81-57Q-61-73-36-68" stroke="#e0ddc3" stroke-width="2.6" opacity=".81" fill="none"/><path d="M-78-40Q-57-23-32-28" stroke="#d3cdb2" stroke-width="1.9" opacity=".6" fill="none"/></g>
+ <!-- Halteres are the small club-shaped balancing organs behind the flight wings. -->
+ <g id="housefly-halteres"><path d="M-24-58Q-32-47-40-47" fill="none" stroke="#a5ac88" stroke-width="3"/><ellipse cx="-42" cy="-47" rx="4.5" ry="3.3" fill="#c6bd8b" stroke="#7d886d" stroke-width="1.0"/><path d="M-19-69Q-30-77-35-77" stroke="#9da77f" stroke-width="2.3" fill="none"/><ellipse cx="-37" cy="-77" rx="3.7" ry="2.7" fill="#b8b68c" stroke="#7d886d" stroke-width="1.0"/></g>
+ <path d="M-30 -82 l-3.8 -6.8" stroke="#57675c" stroke-width="1.05" opacity=".85"/>
+<path d="M-22.4 -80.43 l-2.8 -4.8" stroke="#57675c" stroke-width="1.05" opacity=".85"/>
+<path d="M-14.8 -79.33 l-1.8 -6.8" stroke="#57675c" stroke-width="1.05" opacity=".85"/>
+<path d="M-7.2 -79.01 l-3.8 -4.8" stroke="#57675c" stroke-width="1.05" opacity=".85"/>
+<path d="M0.4 -79.57 l-2.8 -6.8" stroke="#57675c" stroke-width="1.05" opacity=".85"/>
+<path d="M8 -80.86 l-1.8 -4.8" stroke="#57675c" stroke-width="1.05" opacity=".85"/>
+<path d="M15.6 -82.47 l-3.8 -6.8" stroke="#57675c" stroke-width="1.05" opacity=".85"/>
+<path d="M23.2 -83.95 l-2.8 -4.8" stroke="#57675c" stroke-width="1.05" opacity=".85"/>
+ <path d="M-34-68C-34-83-18-91 1-91Q27-93 38-76C51-57 36-36 17-30Q-5-24-24-36Q-37-45-34-68Z" fill="url(#housefly-thorax)" stroke="#66786c" stroke-width="2.15"/>
+ <!-- Four longitudinal thoracic stripes in foreshortened view. -->
+ <path d="M-28-70Q-7-82 22-80M-29-59Q-6-71 33-70M-25-48Q-2-57 35-55M-17-38Q6-44 28-42" stroke="#53645d" stroke-width="3.4" opacity=".73" fill="none"/>
+ <path d="M-28-72Q-15-87 3-86Q22-87 30-77" stroke="#e6e7d1" stroke-width="2.5" opacity=".8" fill="none"/>
+ <path d="M-25-44Q-11-33 6-35" stroke="#c6d1be" stroke-width="1.8" fill="none" opacity=".7"/>
+ <g id="housefly-wing-near"><path id="housefly-wing-near-skin" d="M-9 -61 C-29.52 -68.45 -54.71 -74.03 -81.07 -63.13 Q-101.95 -54.25 -101.51 -38.07 Q-98.64 -22.33 -79.19 -20.78 C-49.43 -22.13 -26.84 -44.54 -9 -61Z" fill="url(#housefly-wing)" stroke="#9cae9f" stroke-width="1.4"/><path id="housefly-wing-near-veins" d="M-12.23 -60.41 Q-45.12 -53.41 -95.23 -40.23 M-27.11 -59.74 Q-53.37 -62.07 -89.4 -58.57 M-33.47 -53.5 Q-49.7 -37.33 -78.12 -24.03 M-55.25 -49.53 Q-65.38 -54.81 -71.83 -62.78 M-59.11 -47.82 Q-65.57 -37.49 -66.64 -25.1 M-80.89 -43.85 Q-85.73 -33.82 -83.59 -22.02 M-57.85 -59.23 Q-70.94 -57.86 -79.45 -54.28" stroke="#8ea69d" stroke-width=".95" opacity=".72" fill="none"/><path id="housefly-wing-near-shine" d="M-24.24 -62.29 Q-59.01 -70.19 -84.56 -59.45" stroke="#fff9e5" stroke-width="1.85" opacity=".86" fill="none"/></g>
+ <g id="housefly-head" transform="translate(42 -61)">
+  <ellipse cx="11" cy="-13" rx="21" ry="22" fill="url(#housefly-eye-far)" stroke="#7d5050" stroke-width="1.6"/>
+  <path d="M-3-30Q10-37 22-27" stroke="#eab39d" stroke-width="2" opacity=".78" fill="none"/>
+  <path d="M-22-5C-24-23-8-34 8-32Q31-34 43-16Q51 2 38 19Q21 37-1 27Q-20 18-22-5Z" fill="url(#housefly-head)" stroke="#62766b" stroke-width="1.95"/>
+  <path d="M-17-18Q-6-30 5-27" stroke="#dce5ce" stroke-width="2.25" opacity=".85" fill="none"/>
+  <g id="housefly-eye-near">
+   <path d="M-3-16C8-26 24-23 31-11Q40 4 30 17Q21 29 5 25Q-11 21-12 5Q-12-8-3-16Z" fill="url(#housefly-eye)" stroke="#86504d" stroke-width="1.75"/>
+   <g clip-path="url(#housefly-eye-clip)"><path d="M0.15 -23 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M5.35 -23 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M10.55 -23 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M15.75 -23 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-7.65 -18 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-2.45 -18 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M2.75 -18 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M7.95 -18 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M13.15 -18 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M18.35 -18 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M23.55 -18 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-10.25 -13 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-5.05 -13 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M0.15 -13 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M5.35 -13 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M10.55 -13 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M15.75 -13 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M20.95 -13 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M26.15 -13 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M31.35 -13 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-12.85 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-7.65 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-2.45 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M2.75 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M7.95 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M13.15 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M18.35 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M23.55 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M28.75 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M33.95 -8 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-15.45 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-10.25 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-5.05 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M0.15 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M5.35 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M10.55 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M15.75 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M20.95 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M26.15 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M31.35 -3 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-12.85 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-7.65 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-2.45 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M2.75 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M7.95 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M13.15 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M18.35 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M23.55 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M28.75 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M33.95 2 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-15.45 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-10.25 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-5.05 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M0.15 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M5.35 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M10.55 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M15.75 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M20.95 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M26.15 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M31.35 7 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-12.85 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-7.65 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-2.45 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M2.75 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M7.95 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M13.15 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M18.35 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M23.55 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M28.75 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M33.95 12 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-15.45 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-10.25 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-5.05 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M0.15 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M5.35 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M10.55 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M15.75 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M20.95 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M26.15 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M31.35 17 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-7.65 22 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M-2.45 22 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M2.75 22 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M7.95 22 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M13.15 22 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M18.35 22 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M23.55 22 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/>
+<path d="M28.75 22 l1.2-2.1 2.4 0 1.25 2.1-1.25 2.1-2.4 0Z" fill="none" stroke="#7d4449" stroke-width=".43" opacity=".42"/><path d="M-7-8Q0-19 12-18Q22-18 27-11" stroke="#f5c4a8" stroke-width="3.2" fill="none" opacity=".82"/><ellipse cx="6" cy="-8" rx="4.3" ry="6" transform="rotate(25 6 -8)" fill="#fff2d5" opacity=".52"/><path d="M-5 16Q6 26 19 21" stroke="#e2a38a" stroke-width="1.5" opacity=".5" fill="none"/></g>
+  </g>
+  <path d="M35-19Q43-13 43-3Q42 5 38 10" stroke="#c4cfb9" stroke-width="2.2" fill="none" opacity=".79"/>
+  <g id="housefly-antenna-far" transform="translate(31 -22)"><path d="M0 0Q2-8 8-12" stroke="#64766b" stroke-width="2.5" fill="none"/><ellipse cx="9" cy="-13" rx="3.9" ry="4.5" fill="#849281" stroke="#596d62" stroke-width="1"/><path d="M9-16q1-5 5-7" stroke="#64776b" stroke-width=".9" fill="none"/></g>
+  <g id="housefly-antenna-near" transform="translate(40 -12)"><path d="M0 0Q4-7 10-9" stroke="#677a6c" stroke-width="2.6" fill="none"/><ellipse cx="10.9" cy="-9.5" rx="4.3" ry="4.5" fill="#a2ad94" stroke="#66796c" stroke-width="1"/><path d="M11-13q3-5 7-6" stroke="#64776b" stroke-width="1.05" fill="none"/></g>
+  <path d="M27 22Q34 26 41 18" stroke="#62766a" stroke-width="1.5" fill="none"/>
+  <g id="housefly-proboscis" transform="translate(34 17) rotate(0)"><path d="M-3-4Q6-6 8 0L7 9Q6 15 1 13Q-4 11-3 5Z" fill="url(#housefly-mouth)" stroke="#827d69" stroke-width="1.15"/><path d="M-4 10Q1 7 6 11Q9 16 3 17Q-3 17-4 13Z" fill="#b7a18a" stroke="#847b68" stroke-width="1.0"/><path d="M0 12l0 3m3-3 0 3" stroke="#8f8473" stroke-width=".8"/></g>
+  <path id="housefly-mouth-line" d="M26 20Q33 24 40 17" stroke="#5c6c5f" stroke-width="1.65" fill="none"/>
+ </g>
+ </g>
+ <g id="housefly-leg-near-hind" fill="none">
+ <path id="housefly-leg-near-hind-edge" d="M-13 -45 Q-24.6 -41 -42 -29 Q-53.7 -22.7 -60 -11 L-65 -1.5" stroke="#4d5651" stroke-width="5.1"/>
+ <path id="housefly-leg-near-hind-skin" d="M-13 -45 Q-24.6 -41 -42 -29 Q-53.7 -22.7 -60 -11 L-65 -1.5" stroke="#a0a697" stroke-width="3.1"/>
+ <path id="housefly-leg-near-hind-joint" d="M-42 -29 l0.05 0.05 M-60 -11 l0.05 0.05" stroke="#69756c" stroke-width="4.3"/>
+ <path id="housefly-leg-near-hind-light" d="M-13 -46 Q-24.6 -42 -42 -30 L-60 -12" stroke="#ced0b8" stroke-width="0.95" opacity=".68"/>
+ <path id="housefly-leg-near-hind-hairs" d="M-47.04 -23.96 l-3.6 -1.5 M-52.62 -18.38 l-3.6 -1.5 M-56.04 -14.96 l-3.6 -1.5" stroke="#606c62" stroke-width=".85"/>
+ <path id="housefly-leg-near-hind-fine" d="M-65 -1.5 Q-62 -0.6 -60 -0.6 M-65 -1.5 Q-64 1 -61.9 0.4" stroke="#4c5b54" stroke-width="1.15"/>
+ </g>
+<g id="housefly-leg-near-mid" fill="none">
+ <path id="housefly-leg-near-mid-edge" d="M8 -44 Q3.6 -38 -3 -20 Q-14.7 -16.15 -21 -9 L-17 -1.5" stroke="#4d5651" stroke-width="5.1"/>
+ <path id="housefly-leg-near-mid-skin" d="M8 -44 Q3.6 -38 -3 -20 Q-14.7 -16.15 -21 -9 L-17 -1.5" stroke="#a0a697" stroke-width="3.1"/>
+ <path id="housefly-leg-near-mid-joint" d="M-3 -20 l0.05 0.05 M-21 -9 l0.05 0.05" stroke="#69756c" stroke-width="4.3"/>
+ <path id="housefly-leg-near-mid-light" d="M8 -45 Q3.6 -39 -3 -21 L-21 -10" stroke="#ced0b8" stroke-width="0.95" opacity=".68"/>
+ <path id="housefly-leg-near-mid-hairs" d="M-8.04 -16.92 l-3.6 -1.5 M-13.62 -13.51 l-3.6 -1.5 M-17.04 -11.42 l-3.6 -1.5" stroke="#606c62" stroke-width=".85"/>
+ <path id="housefly-leg-near-mid-fine" d="M-17 -1.5 Q-14 -0.6 -12 -0.6 M-17 -1.5 Q-16 1 -13.9 0.4" stroke="#4c5b54" stroke-width="1.15"/>
+ </g>
+<g id="housefly-leg-near-front" fill="none">
+ <path id="housefly-leg-near-front-edge" d="M27 -45 Q34.6 -40 46 -25 Q55.75 -19.75 61 -10 L65 -1.5" stroke="#4d5651" stroke-width="5.1"/>
+ <path id="housefly-leg-near-front-skin" d="M27 -45 Q34.6 -40 46 -25 Q55.75 -19.75 61 -10 L65 -1.5" stroke="#a0a697" stroke-width="3.1"/>
+ <path id="housefly-leg-near-front-joint" d="M46 -25 l0.05 0.05 M61 -10 l0.05 0.05" stroke="#69756c" stroke-width="4.3"/>
+ <path id="housefly-leg-near-front-light" d="M27 -46 Q34.6 -41 46 -26 L61 -11" stroke="#ced0b8" stroke-width="0.95" opacity=".68"/>
+ <path id="housefly-leg-near-front-hairs" d="M50.2 -20.8 l-3.6 -1.5 M54.85 -16.15 l-3.6 -1.5 M57.7 -13.3 l-3.6 -1.5" stroke="#606c62" stroke-width=".85"/>
+ <path id="housefly-leg-near-front-fine" d="M65 -1.5 Q68 -0.6 70 -0.6 M65 -1.5 Q66 1 68.1 0.4" stroke="#4c5b54" stroke-width="1.15"/>
+ </g>
+</g></svg>
