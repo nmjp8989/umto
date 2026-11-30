@@ -47,3 +47,7 @@ Open the main Umto Studio and select Animals & Birds, or use `?studio=animals`. 
 ### Pig
 
 `pig/character.svg` is the redrawn pig; `pig/rig.js` supplies its dedicated deterministic idle, walk, run and talking poses. Four continuous leg silhouettes use individual stance/swing cycles and level cloven hooves. The walk is a four-beat gait and the run preview is a faster diagonal trot. The head, eyelids, jaw, ears and curled tail are attached to the shared body movement. Preview movement is in place, not world-space travel. The `pig` root and existing catalog ID are unchanged.
+
+### Horse
+
+`horse/character.svg` is a redrawn chestnut horse with a continuous neck and barrel, layered mane/tail, expressive face and four long leg silhouettes with solid single hooves. `horse/rig.js` exposes deterministic `pose(mode,time)` and `apply(parts,root,mode,time)`. Walk uses a four-beat in-place gait; run uses a faster diagonal trot with brief suspension. Distinct foreleg carpus and hind stifle/hock geometry deform with the stride; stance hoof heights remain constant. The original root, catalog ID and source path remain unchanged. Mirrored profile artwork is supported; no separately drawn front view.
