@@ -1,0 +1,464 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-104 -108 226 121">
+ <title>Hedgehog — Umto storybook character</title>
+ <desc>Small brown hedgehog with rounded layered quills, cream face, bright dark eye, tapered snout and four articulated paws. Dedicated curl pose tucks the head under the coat.</desc>
+ <defs>
+ <radialGradient id="hedgehog-shell" cx=".41" cy=".19" r=".86"><stop stop-color="#c4a17b"/><stop offset=".42" stop-color="#a27e58"/><stop offset=".75" stop-color="#826344"/><stop offset="1" stop-color="#694d39"/></radialGradient>
+ <linearGradient id="hedgehog-quill" x1=".08" y1=".2" x2=".91" y2=".84"><stop stop-color="#6d503a"/><stop offset=".32" stop-color="#957451"/><stop offset=".61" stop-color="#d2b38b"/><stop offset=".8" stop-color="#a17e59"/><stop offset="1" stop-color="#70533e"/></linearGradient>
+ <linearGradient id="hedgehog-fur" gradientUnits="userSpaceOnUse" x1="-32" y1="-43" x2="12" y2="5"><stop stop-color="#e2c6a0"/><stop offset=".5" stop-color="#c6a580"/><stop offset="1" stop-color="#a78667"/></linearGradient>
+ <linearGradient id="hedgehog-far-fur" x1="0" y1="0" x2=".72" y2="1"><stop stop-color="#bb9c7e"/><stop offset="1" stop-color="#8c7059"/></linearGradient>
+ <radialGradient id="hedgehog-face" cx=".36" cy=".25" r=".9"><stop stop-color="#f6e1bd"/><stop offset=".42" stop-color="#dec09a"/><stop offset="1" stop-color="#b8926d"/></radialGradient>
+ <radialGradient id="hedgehog-cream" cx=".35" cy=".2" r=".9"><stop stop-color="#fff3dc"/><stop offset=".62" stop-color="#e8d0ad"/><stop offset="1" stop-color="#cfaf8d"/></radialGradient>
+ <linearGradient id="hedgehog-ear" x1=".06" y1="0" x2=".85" y2="1"><stop stop-color="#dfb6a0"/><stop offset="1" stop-color="#ad7c69"/></linearGradient>
+ <radialGradient id="hedgehog-iris" cx=".3" cy=".23" r=".88"><stop stop-color="#a57d56"/><stop offset=".47" stop-color="#73533b"/><stop offset="1" stop-color="#3c3028"/></radialGradient>
+ <linearGradient id="hedgehog-nose" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#887065"/><stop offset="1" stop-color="#493c36"/></linearGradient>
+ <clipPath id="hedgehog-shell-clip"><path d="M-65 15C-76 0-69-21-55-33C-39-48-17-49 2-46C22-45 42-37 54-24C65-13 68 1 60 13Q51 27 31 32Q11 41-13 39Q-38 39-55 28Q-62 23-65 15Z"/></clipPath>
+ </defs>
+ <g id="hedgehog" stroke-linejoin="round" stroke-linecap="round">
+ <g id="hedgehog-tail">
+  <path d="M-73-20Q-86-19-86-12Q-84-7-77-11L-71-15Z" fill="url(#hedgehog-fur)" stroke="#ad8967" stroke-width="1.4"/>
+ </g>
+ <g id="hedgehog-hind-far" data-hedgehog-leg="hind-far">
+  <path id="hedgehog-hind-far-skin" d="M-54.97 -24 C-57.4 -18.33 -46.15 -15.96 -47.05 -8.67 Q-50.29 -7.05 -50.29 -4.62 Q-50.29 -3 -47.86 -3 L-36.52 -3 Q-33.28 -3 -33.28 -5.43 Q-34.09 -8.67 -38.95 -9.48 C-40.57 -16.77 -39.41 -17.52 -41.03 -24 Q-48 -31.29 -54.97 -24Z" fill="url(#hedgehog-far-fur)" stroke="#987759" stroke-width="1.2"/>
+  <path id="hedgehog-hind-far-toes" d="M-40.57 -3.5 Q-40.16 -5 -40.89 -6.7 M-38.14 -3.5 Q-37.73 -5 -38.46 -6.7 M-35.71 -3.5 Q-35.3 -5 -36.03 -6.7" fill="none" stroke="#8c6b54" stroke-width=".9"/>
+  <path id="hedgehog-hind-far-light" d="M-46.24 -7 Q-42.19 -8.7 -38.14 -7" fill="none" stroke="#f3dbb9" stroke-width="1.05" opacity=".78"/>
+ </g>
+<g id="hedgehog-front-far" data-hedgehog-leg="front-far">
+  <path id="hedgehog-front-far-skin" d="M12.03 -25 C9.6 -19.33 20.85 -15.96 19.95 -8.67 Q16.71 -7.05 16.71 -4.62 Q16.71 -3 19.14 -3 L30.48 -3 Q33.72 -3 33.72 -5.43 Q32.91 -8.67 28.05 -9.48 C26.43 -16.77 27.59 -18.52 25.97 -25 Q19 -32.29 12.03 -25Z" fill="url(#hedgehog-far-fur)" stroke="#987759" stroke-width="1.2"/>
+  <path id="hedgehog-front-far-toes" d="M26.43 -3.5 Q26.84 -5 26.11 -6.7 M28.86 -3.5 Q29.27 -5 28.54 -6.7 M31.29 -3.5 Q31.7 -5 30.97 -6.7" fill="none" stroke="#8c6b54" stroke-width=".9"/>
+  <path id="hedgehog-front-far-light" d="M20.76 -7 Q24.81 -8.7 28.86 -7" fill="none" stroke="#f3dbb9" stroke-width="1.05" opacity=".78"/>
+ </g>
+ <path id="hedgehog-underbelly" d="M-75-31C-75-49-53-56-25-56Q5-60 30-47Q43-36 42-22Q37-9 16-8Q-10-2-40-8Q-64-10-75-31Z" fill="url(#hedgehog-fur)" stroke="#a17f60" stroke-width="1.7"/>
+ <g id="hedgehog-hind-near" data-hedgehog-leg="hind-near">
+  <path id="hedgehog-hind-near-skin" d="M-65.6 -25 C-68.6 -18 -58.46 -16 -59 -7 Q-63 -5 -63 -2 Q-63 0 -60 0 L-46 0 Q-42 0 -42 -3 Q-43 -7 -49 -8 C-51 -17 -46.4 -17 -48.4 -25 Q-57 -34 -65.6 -25Z" fill="url(#hedgehog-fur)" stroke="#987759" stroke-width="1.5"/>
+  <path id="hedgehog-hind-near-toes" d="M-51 -0.5 Q-50.5 -2 -51.4 -3.7 M-48 -0.5 Q-47.5 -2 -48.4 -3.7 M-45 -0.5 Q-44.5 -2 -45.4 -3.7" fill="none" stroke="#8c6b54" stroke-width=".9"/>
+  <path id="hedgehog-hind-near-light" d="M-58 -4 Q-53 -5.7 -48 -4" fill="none" stroke="#f3dbb9" stroke-width="1.05" opacity=".78"/>
+ </g>
+<g id="hedgehog-front-near" data-hedgehog-leg="front-near">
+  <path id="hedgehog-front-near-skin" d="M25.4 -25 C22.4 -18 34.9 -16 34 -7 Q30 -5 30 -2 Q30 0 33 0 L47 0 Q51 0 51 -3 Q50 -7 44 -8 C42 -17 44.6 -17 42.6 -25 Q34 -34 25.4 -25Z" fill="url(#hedgehog-fur)" stroke="#987759" stroke-width="1.5"/>
+  <path id="hedgehog-front-near-toes" d="M42 -0.5 Q42.5 -2 41.6 -3.7 M45 -0.5 Q45.5 -2 44.6 -3.7 M48 -0.5 Q48.5 -2 47.6 -3.7" fill="none" stroke="#8c6b54" stroke-width=".9"/>
+  <path id="hedgehog-front-near-light" d="M35 -4 Q40 -5.7 45 -4" fill="none" stroke="#f3dbb9" stroke-width="1.05" opacity=".78"/>
+ </g>
+ <g id="hedgehog-head" transform="translate(40 -34)">
+ <!-- Rounded ears are much smaller than the long tapered muzzle. -->
+ <g id="hedgehog-ear-far">
+  <path d="M4-16Q0-31 10-34Q21-37 25-25Q28-18 20-12Z" fill="url(#hedgehog-face)" stroke="#ad8b6b" stroke-width="1.5"/>
+  <path d="M10-21Q6-30 13-30Q20-30 20-23Z" fill="url(#hedgehog-ear)"/>
+ </g>
+ <path d="M-30-2C-33-16-19-31-2-33Q17-36 29-22Q39-11 52-5Q65 1 61 9Q55 21 40 21Q25 29 7 26Q-14 26-25 15Q-32 9-30-2Z" fill="url(#hedgehog-face)" stroke="#ad8967" stroke-width="1.95"/>
+ <path d="M-20-17Q-10-30 6-28Q19-30 27-21" stroke="#f9e2bc" stroke-width="2.7" fill="none" opacity=".87"/>
+ <path d="M-27 6Q-14 17-1 14Q12 13 25 9Q40 4 53 5Q65 8 56 16Q49 24 37 22Q24 29 7 26Q-13 26-23 15Z" fill="url(#hedgehog-cream)"/>
+ <g id="hedgehog-ear-near">
+  <path d="M-13-15Q-28-19-27-30Q-25-40-15-38Q-5-36-5-26Q-5-19-13-15Z" fill="url(#hedgehog-face)" stroke="#ad8967" stroke-width="1.7"/>
+  <path d="M-14-21Q-23-23-22-30Q-21-35-16-33Q-9-31-10-25Z" fill="url(#hedgehog-ear)"/>
+  <path d="M-21-32Q-19-36-15-35" stroke="#fbe1bd" stroke-width="1.15" fill="none"/>
+ </g>
+ <path d="M-20-9q3-6 8-7m-9 12 8-4m-6 12 8-3m-5 10 6 2M1-25l5-1m-1 6 6-1" stroke="#caa781" stroke-width="1.1" fill="none" opacity=".8"/>
+ <path id="hedgehog-brow" d="M12-19Q21-25 30-19" stroke="#a47d5a" stroke-width="1.9" fill="none"/>
+ <g id="hedgehog-eye">
+  <path d="M9-11Q19-23 31-12Q31 0 21 2Q12 2 9-11Z" fill="#fff5df" stroke="#997655" stroke-width="1.05"/>
+  <ellipse cx="22" cy="-10" rx="8.1" ry="9.3" fill="url(#hedgehog-iris)"/>
+  <ellipse cx="24" cy="-10" rx="5" ry="6.9" fill="#3d3028"/>
+  <circle cx="20.4" cy="-14.2" r="2.5" fill="#fffaf1"/><circle cx="26.9" cy="-5.8" r="1.05" fill="#cbac85"/>
+ </g>
+ <path id="hedgehog-lid" d="M9-11Q20-2 31-12" stroke="#8c6b53" stroke-width="2" opacity="0" fill="none"/>
+ <path d="M11 1Q18 5 24 3M30-1Q35 2 39 1" stroke="#c5a180" stroke-width="1.05" opacity=".73" fill="none"/>
+ <path id="hedgehog-mouth-cavity" d="M33 13Q44 18 56 11Q55 21 44 23Q37 22 33 13Z" fill="#76544b" opacity="0"/>
+ <path id="hedgehog-jaw" d="M28 15Q42 21 56 11Q57 23 44 25Q33 28 28 21Z" fill="url(#hedgehog-cream)" stroke="#c1a17e" stroke-width=".85"/>
+ <path d="M35 1Q46-5 55-1Q63 2 61 9Q56 17 45 17Q37 21 31 15Q28 7 35 1Z" fill="url(#hedgehog-cream)"/>
+ <g id="hedgehog-nose-tip">
+  <path d="M53-5Q61-7 66-1Q69 4 64 9Q59 12 53 6Q49 0 53-5Z" fill="url(#hedgehog-nose)" stroke="#6d5549" stroke-width="1.15"/>
+  <path d="M55-3Q60-5 63-1" stroke="#d4bbb0" stroke-width="1.4" opacity=".8" fill="none"/>
+ </g>
+ <path d="M60 9L57 12Q45 20 33 13" stroke="#9b785c" stroke-width="1.35" fill="none"/>
+ <g fill="#ac9074"><circle cx="42" cy="8" r=".95"/><circle cx="46" cy="11" r=".85"/><circle cx="37" cy="12" r=".8"/></g>
+ <path d="M41 8Q27 3 16 3M37 12Q22 12 11 14M41 16Q26 22 17 25" stroke="#fff3dc" stroke-width=".95" opacity=".95" fill="none"/>
+ </g>
+ <g id="hedgehog-spine-coat" transform="translate(-12 -49) scale(1 1)">
+  <!-- The outer quills make a softly irregular silhouette rather than a sawtooth disk. -->
+  <g><g transform="translate(-60.67 -5.08) rotate(-178.23)">
+ <path d="M0 -3.29 Q6.45 -4.97 15 -1 Q8.25 1.96 0 3.36 Q-3 0 0 -3.29Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M6.15 -2.59 Q8.25 -1.96 10.8 -0.72 Q8.25 0.91 5.85 1.82 Q6.9 0 6.15 -2.59Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M11.1 -1.3 Q12.9 -0.82 15 -1 L10.8 0.03Z" fill="#654b39"/>
+ <path d="M1 -1.33 Q6.3 -2.73 10.35 -1.25" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-59.3 -10.14) rotate(-166.4)">
+ <path d="M0 -3.57 Q7.52 -5.4 17.48 -0.5 Q9.61 2.13 0 3.65 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M7.17 -2.81 Q9.61 -2.13 12.58 -0.36 Q9.61 0.99 6.82 1.98 Q8.04 0 7.17 -2.81Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M12.93 -1.06 Q15.03 -0.41 17.48 -0.5 L12.58 0.47Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q7.34 -2.96 12.06 -0.99" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-56.91 -15.04) rotate(-157.8)">
+ <path d="M0 -3.85 Q5.25 -5.82 12.21 0 Q6.71 2.3 0 3.94 Q-3 0 0 -3.85Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M5 -3.03 Q6.71 -2.3 8.79 0 Q6.71 1.07 4.76 2.13 Q5.61 0 5 -3.03Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M9.03 -0.82 Q10.5 0 12.21 0 L8.79 0.9Z" fill="#654b39"/>
+ <path d="M1 -1.56 Q5.13 -3.2 8.42 -0.74" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-53.53 -19.7) rotate(-152.75)">
+ <path d="M0 -3.29 Q6.74 -4.97 15.67 0.5 Q8.62 1.96 0 3.36 Q-3 0 0 -3.29Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M6.43 -2.59 Q8.62 -1.96 11.29 0.36 Q8.62 0.91 6.11 1.82 Q7.21 0 6.43 -2.59Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M11.6 -0.4 Q13.48 0.41 15.67 0.5 L11.29 1.14Z" fill="#654b39"/>
+ <path d="M1 -1.33 Q6.58 -2.73 10.82 -0.32" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-49.22 -24.03) rotate(-148.44)">
+ <path d="M0 -3.57 Q7.32 -5.4 17.03 1 Q9.37 2.13 0 3.65 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M6.98 -2.81 Q9.37 -2.13 12.26 0.72 Q9.37 0.99 6.64 1.98 Q7.84 0 6.98 -2.81Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M12.6 -0.16 Q14.65 0.82 17.03 1 L12.26 1.58Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q7.15 -2.96 11.75 -0.06" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-44.06 -27.97) rotate(-141.59)">
+ <path d="M0 -3.85 Q5.17 -5.82 12.03 -1 Q6.62 2.3 0 3.94 Q-3 0 0 -3.85Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M4.93 -3.03 Q6.62 -2.3 8.66 -0.72 Q6.62 1.07 4.69 2.13 Q5.53 0 4.93 -3.03Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M8.9 -1.42 Q10.35 -0.82 12.03 -1 L8.66 0.16Z" fill="#654b39"/>
+ <path d="M1 -1.56 Q5.05 -3.2 8.3 -1.36" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-38.14 -31.44) rotate(-131.45)">
+ <path d="M0 -3.29 Q7.02 -4.97 16.31 -0.5 Q8.97 1.96 0 3.36 Q-3 0 0 -3.29Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M6.69 -2.59 Q8.97 -1.96 11.75 -0.36 Q8.97 0.91 6.36 1.82 Q7.5 0 6.69 -2.59Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M12.07 -1 Q14.03 -0.41 16.31 -0.5 L11.75 0.4Z" fill="#654b39"/>
+ <path d="M1 -1.33 Q6.85 -2.73 11.26 -0.94" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-31.55 -34.38) rotate(-120.51)">
+ <path d="M0 -3.57 Q7.09 -5.4 16.49 0 Q9.07 2.13 0 3.65 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M6.76 -2.81 Q9.07 -2.13 11.87 0 Q9.07 0.99 6.43 1.98 Q7.58 0 6.76 -2.81Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M12.2 -0.76 Q14.18 0 16.49 0 L11.87 0.84Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q6.92 -2.96 11.37 -0.68" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-24.42 -36.74) rotate(-112.18)">
+ <path d="M0 -3.85 Q5.16 -5.82 12.01 0.5 Q6.61 2.3 0 3.94 Q-3 0 0 -3.85Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M4.92 -3.03 Q6.61 -2.3 8.65 0.36 Q6.61 1.07 4.68 2.13 Q5.52 0 4.92 -3.03Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M8.89 -0.52 Q10.33 0.41 12.01 0.5 L8.65 1.27Z" fill="#654b39"/>
+ <path d="M1 -1.56 Q5.04 -3.2 8.29 -0.43" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-16.87 -38.48) rotate(-107.64)">
+ <path d="M0 -3.29 Q7.26 -4.97 16.89 1 Q9.29 1.96 0 3.36 Q-3 0 0 -3.29Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M6.92 -2.59 Q9.29 -1.96 12.16 0.72 Q9.29 0.91 6.59 1.82 Q7.77 0 6.92 -2.59Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M12.5 -0.1 Q14.52 0.82 16.89 1 L12.16 1.51Z" fill="#654b39"/>
+ <path d="M1 -1.33 Q7.09 -2.73 11.65 -0.01" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-9.02 -39.57) rotate(-104.71)">
+ <path d="M0 -3.57 Q6.82 -5.4 15.86 -1 Q8.72 2.13 0 3.65 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M6.5 -2.81 Q8.72 -2.13 11.42 -0.72 Q8.72 0.99 6.19 1.98 Q7.3 0 6.5 -2.81Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M11.74 -1.36 Q13.64 -0.82 15.86 -1 L11.42 0.1Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q6.66 -2.96 10.94 -1.3" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-1.01 -39.99) rotate(-99.84)">
+ <path d="M0 -3.85 Q5.22 -5.82 12.14 -0.5 Q6.68 2.3 0 3.94 Q-3 0 0 -3.85Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M4.98 -3.03 Q6.68 -2.3 8.74 -0.36 Q6.68 1.07 4.74 2.13 Q5.58 0 4.98 -3.03Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M8.98 -1.12 Q10.44 -0.41 12.14 -0.5 L8.74 0.53Z" fill="#654b39"/>
+ <path d="M1 -1.56 Q5.1 -3.2 8.38 -1.05" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(7.01 -39.74) rotate(-91.3)">
+ <path d="M0 -3.29 Q7.47 -4.97 17.36 0 Q9.55 1.96 0 3.36 Q-3 0 0 -3.29Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M7.12 -2.59 Q9.55 -1.96 12.5 0 Q9.55 0.91 6.77 1.82 Q7.99 0 7.12 -2.59Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M12.85 -0.7 Q14.93 0 17.36 0 L12.5 0.77Z" fill="#654b39"/>
+ <path d="M1 -1.33 Q7.29 -2.73 11.98 -0.63" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(14.91 -38.82) rotate(-80.74)">
+ <path d="M0 -3.57 Q6.53 -5.4 15.19 0.5 Q8.36 2.13 0 3.65 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M6.23 -2.81 Q8.36 -2.13 10.94 0.36 Q8.36 0.99 5.93 1.98 Q6.99 0 6.23 -2.81Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M11.24 -0.46 Q13.07 0.41 15.19 0.5 L10.94 1.21Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q6.38 -2.96 10.48 -0.37" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(22.55 -37.24) rotate(-71.64)">
+ <path d="M0 -3.85 Q5.34 -5.82 12.42 1 Q6.83 2.3 0 3.94 Q-3 0 0 -3.85Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M5.09 -3.03 Q6.83 -2.3 8.94 0.72 Q6.83 1.07 4.84 2.13 Q5.71 0 5.09 -3.03Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M9.19 -0.22 Q10.68 0.82 12.42 1 L8.94 1.64Z" fill="#654b39"/>
+ <path d="M1 -1.56 Q5.22 -3.2 8.57 -0.12" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(29.81 -35.03) rotate(-66.04)">
+ <path d="M0 -3.29 Q7.62 -4.97 17.72 -1 Q9.75 1.96 0 3.36 Q-3 0 0 -3.29Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M7.26 -2.59 Q9.75 -1.96 12.76 -0.72 Q9.75 0.91 6.91 1.82 Q8.15 0 7.26 -2.59Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M13.11 -1.3 Q15.24 -0.82 17.72 -1 L12.76 0.03Z" fill="#654b39"/>
+ <path d="M1 -1.33 Q7.44 -2.73 12.23 -1.25" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(36.54 -32.23) rotate(-62.65)">
+ <path d="M0 -3.57 Q6.24 -5.4 14.51 -0.5 Q7.98 2.13 0 3.65 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M5.95 -2.81 Q7.98 -2.13 10.45 -0.36 Q7.98 0.99 5.66 1.98 Q6.68 0 5.95 -2.81Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M10.74 -1.06 Q12.48 -0.41 14.51 -0.5 L10.45 0.47Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q6.1 -2.96 10.02 -0.99" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(42.64 -28.89) rotate(-57.98)">
+ <path d="M0 -3.85 Q4.97 -5.82 11.55 0 Q6.35 2.3 0 3.94 Q-3 0 0 -3.85Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M4.73 -3.03 Q6.35 -2.3 8.31 0 Q6.35 1.07 4.5 2.13 Q5.31 0 4.73 -3.03Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M8.54 -0.82 Q9.93 0 11.55 0 L8.31 0.9Z" fill="#654b39"/>
+ <path d="M1 -1.56 Q4.85 -3.2 7.97 -0.74" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(48 -25.06) rotate(-49.55)">
+ <path d="M0 -3.29 Q4.6 -4.97 10.7 0.5 Q5.88 1.96 0 3.36 Q-3 0 0 -3.29Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M4.39 -2.59 Q5.88 -1.96 7.7 0.36 Q5.88 0.91 4.17 1.82 Q4.92 0 4.39 -2.59Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M7.92 -0.4 Q9.2 0.41 10.7 0.5 L7.7 1.14Z" fill="#654b39"/>
+ <path d="M1 -1.33 Q4.49 -2.73 7.38 -0.32" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(52.53 -20.82) rotate(-38.1)">
+ <path d="M0 -3.57 Q3.44 -5.4 8 1 Q4.4 2.13 0 3.65 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M3.28 -2.81 Q4.4 -2.13 5.76 0.72 Q4.4 0.99 3.12 1.98 Q3.68 0 3.28 -2.81Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M5.92 -0.16 Q6.88 0.82 8 1 L5.76 1.58Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q3.36 -2.96 5.52 -0.06" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(56.15 -16.24) rotate(-26.97)">
+ <path d="M0 -3.85 Q4.55 -5.82 10.59 -1 Q5.83 2.3 0 3.94 Q-3 0 0 -3.85Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M4.34 -3.03 Q5.83 -2.3 7.63 -0.72 Q5.83 1.07 4.13 2.13 Q4.87 0 4.34 -3.03Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M7.84 -1.42 Q9.11 -0.82 10.59 -1 L7.63 0.16Z" fill="#654b39"/>
+ <path d="M1 -1.56 Q4.45 -3.2 7.31 -1.36" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(58.8 -11.39) rotate(-19)">
+ <path d="M0 -3.29 Q4.99 -4.97 11.62 -0.5 Q6.39 1.96 0 3.36 Q-3 0 0 -3.29Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M4.76 -2.59 Q6.39 -1.96 8.36 -0.36 Q6.39 0.91 4.53 1.82 Q5.34 0 4.76 -2.59Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M8.6 -1 Q9.99 -0.41 11.62 -0.5 L8.36 0.4Z" fill="#654b39"/>
+ <path d="M1 -1.33 Q4.88 -2.73 8.02 -0.94" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(60.42 -6.36) rotate(-13.95)">
+ <path d="M0 -3.57 Q3.6 -5.4 8.36 0 Q4.6 2.13 0 3.65 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M3.43 -2.81 Q4.6 -2.13 6.02 0 Q4.6 0.99 3.26 1.98 Q3.85 0 3.43 -2.81Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M6.19 -0.76 Q7.19 0 8.36 0 L6.02 0.84Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q3.51 -2.96 5.77 -0.68" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(61 -1.24) rotate(-8.78)">
+ <path d="M0 -3.85 Q4.06 -5.82 9.44 0.5 Q5.19 2.3 0 3.94 Q-3 0 0 -3.85Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M3.87 -3.03 Q5.19 -2.3 6.8 0.36 Q5.19 1.07 3.68 2.13 Q4.34 0 3.87 -3.03Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M6.99 -0.52 Q8.12 0.41 9.44 0.5 L6.8 1.27Z" fill="#654b39"/>
+ <path d="M1 -1.56 Q3.97 -3.2 6.52 -0.43" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(60.52 3.89) rotate(-0.5)">
+ <path d="M0 -3.29 Q5.16 -4.97 12 1 Q6.6 1.96 0 3.36 Q-3 0 0 -3.29Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M4.92 -2.59 Q6.6 -1.96 8.64 0.72 Q6.6 0.91 4.68 1.82 Q5.52 0 4.92 -2.59Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M8.88 -0.1 Q10.32 0.82 12 1 L8.64 1.51Z" fill="#654b39"/>
+ <path d="M1 -1.33 Q5.04 -2.73 8.28 -0.01" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(58.99 8.93) rotate(11.04)">
+ <path d="M0 -3.57 Q3.98 -5.4 9.27 -1 Q5.1 2.13 0 3.65 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#705139" stroke-width="1"/>
+ <path d="M3.8 -2.81 Q5.1 -2.13 6.67 -0.72 Q5.1 0.99 3.61 1.98 Q4.26 0 3.8 -2.81Z" fill="#ead0a3" opacity="0.84"/>
+ <path d="M6.86 -1.36 Q7.97 -0.82 9.27 -1 L6.67 0.1Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q3.89 -2.96 6.39 -1.3" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g></g>
+  <path d="M-65 15C-76 0-69-21-55-33C-39-48-17-49 2-46C22-45 42-37 54-24C65-13 68 1 60 13Q51 27 31 32Q11 41-13 39Q-38 39-55 28Q-62 23-65 15Z" fill="url(#hedgehog-shell)" stroke="#74553e" stroke-width="2.15"/>
+  <g clip-path="url(#hedgehog-shell-clip)">
+   <path d="M-66 14Q-46 30-20 29Q10 32 32 19Q46 8 59-2Q62 22 35 33Q10 42-13 39Q-43 39-57 27Z" fill="#6f523c" opacity=".46"/>
+   <g transform="translate(-33.75 -32.4) rotate(191.44)">
+ <path d="M0 -3.81 Q6.36 -5.75 14.8 -1 Q8.14 2.27 0 3.89 Q-3 0 0 -3.81Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.07 -3 Q8.14 -2.27 10.66 -0.72 Q8.14 1.05 5.77 2.11 Q6.81 0 6.07 -3Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M10.95 -1.41 Q12.73 -0.82 14.8 -1 L10.66 0.15Z" fill="#654b39"/>
+ <path d="M1 -1.54 Q6.22 -3.16 10.21 -1.35" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-19.13 -35.07) rotate(196.67)">
+ <path d="M0 -2.78 Q7.84 -4.19 18.23 -0.5 Q10.03 1.65 0 2.84 Q-3 0 0 -2.78Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.47 -2.19 Q10.03 -1.65 13.13 -0.36 Q10.03 0.77 7.11 1.54 Q8.39 0 7.47 -2.19Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.49 -0.89 Q15.68 -0.41 18.23 -0.5 L13.13 0.28Z" fill="#654b39"/>
+ <path d="M1 -1.12 Q7.66 -2.3 12.58 -0.84" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-0.87 -34.18) rotate(196.22)">
+ <path d="M0 -2.7 Q5.78 -4.07 13.44 0 Q7.39 1.61 0 2.75 Q-3 0 0 -2.7Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.51 -2.12 Q7.39 -1.61 9.68 0 Q7.39 0.75 5.24 1.49 Q6.18 0 5.51 -2.12Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M9.95 -0.57 Q11.56 0 13.44 0 L9.68 0.63Z" fill="#654b39"/>
+ <path d="M1 -1.09 Q5.65 -2.24 9.28 -0.52" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(18.74 -32.69) rotate(189.81)">
+ <path d="M0 -3.8 Q5.12 -5.74 11.91 0.5 Q6.55 2.26 0 3.88 Q-3 0 0 -3.8Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.88 -2.99 Q6.55 -2.26 8.57 0.36 Q6.55 1.05 4.64 2.1 Q5.48 0 4.88 -2.99Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.81 -0.51 Q10.24 0.41 11.91 0.5 L8.57 1.26Z" fill="#654b39"/>
+ <path d="M1 -1.54 Q5 -3.15 8.22 -0.42" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(33.58 -35.56) rotate(183.36)">
+ <path d="M0 -2.86 Q7.44 -4.32 17.3 1 Q9.52 1.71 0 2.92 Q-3 0 0 -2.86Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.09 -2.25 Q9.52 -1.71 12.46 0.72 Q9.52 0.79 6.75 1.58 Q7.96 0 7.09 -2.25Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M12.8 -0.01 Q14.88 0.82 17.3 1 L12.46 1.41Z" fill="#654b39"/>
+ <path d="M1 -1.16 Q7.27 -2.38 11.94 0.07" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-43.35 -23.04) rotate(190.77)">
+ <path d="M0 -2.62 Q7.18 -3.96 16.7 -1 Q9.19 1.56 0 2.68 Q-3 0 0 -2.62Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.85 -2.07 Q9.19 -1.56 12.03 -0.72 Q9.19 0.73 6.51 1.45 Q7.68 0 6.85 -2.07Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M12.36 -1.16 Q14.36 -0.82 16.7 -1 L12.03 -0.13Z" fill="#654b39"/>
+ <path d="M1 -1.06 Q7.02 -2.18 11.52 -1.12" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-28.8 -25.48) rotate(197.17)">
+ <path d="M0 -3.78 Q4.96 -5.71 11.54 -0.5 Q6.35 2.25 0 3.86 Q-3 0 0 -3.78Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.73 -2.98 Q6.35 -2.25 8.31 -0.36 Q6.35 1.05 4.5 2.09 Q5.31 0 4.73 -2.98Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.54 -1.1 Q9.93 -0.41 11.54 -0.5 L8.31 0.52Z" fill="#654b39"/>
+ <path d="M1 -1.53 Q4.85 -3.14 7.97 -1.03" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-12.35 -22.66) rotate(202.34)">
+ <path d="M0 -2.95 Q6.1 -4.46 14.19 0 Q7.8 1.76 0 3.02 Q-3 0 0 -2.95Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.82 -2.32 Q7.8 -1.76 10.21 0 Q7.8 0.82 5.53 1.63 Q6.53 0 5.82 -2.32Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M10.5 -0.63 Q12.2 0 14.19 0 L10.21 0.69Z" fill="#654b39"/>
+ <path d="M1 -1.19 Q5.96 -2.45 9.79 -0.57" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(1.31 -23.97) rotate(197.95)">
+ <path d="M0 -2.56 Q7.87 -3.87 18.3 0.5 Q10.06 1.52 0 2.61 Q-3 0 0 -2.56Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.5 -2.01 Q10.06 -1.52 13.18 0.36 Q10.06 0.71 7.14 1.42 Q8.42 0 7.5 -2.01Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.54 -0.24 Q15.74 0.41 18.3 0.5 L13.18 0.97Z" fill="#654b39"/>
+ <path d="M1 -1.03 Q7.69 -2.12 12.63 -0.18" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(18.6 -25.04) rotate(190.12)">
+ <path d="M0 -3.75 Q6.03 -5.67 14.03 1 Q7.72 2.23 0 3.83 Q-3 0 0 -3.75Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.75 -2.95 Q7.72 -2.23 10.1 0.72 Q7.72 1.04 5.47 2.08 Q6.45 0 5.75 -2.95Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M10.38 -0.2 Q12.07 0.82 14.03 1 L10.1 1.62Z" fill="#654b39"/>
+ <path d="M1 -1.52 Q5.89 -3.11 9.68 -0.1" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(31.49 -22.3) rotate(188.62)">
+ <path d="M0 -3.05 Q4.99 -4.6 11.61 -1 Q6.38 1.81 0 3.11 Q-3 0 0 -3.05Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.76 -2.4 Q6.38 -1.81 8.36 -0.72 Q6.38 0.84 4.53 1.68 Q5.34 0 4.76 -2.4Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.59 -1.25 Q9.98 -0.82 11.61 -1 L8.36 -0.03Z" fill="#654b39"/>
+ <path d="M1 -1.23 Q4.87 -2.53 8.01 -1.2" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(49.46 -24.88) rotate(192.74)">
+ <path d="M0 -2.5 Q7.24 -3.78 16.83 -0.5 Q9.26 1.49 0 2.56 Q-3 0 0 -2.5Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.9 -1.97 Q9.26 -1.49 12.12 -0.36 Q9.26 0.69 6.57 1.39 Q7.74 0 6.9 -1.97Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M12.46 -0.83 Q14.48 -0.41 16.83 -0.5 L12.12 0.22Z" fill="#654b39"/>
+ <path d="M1 -1.01 Q7.07 -2.08 11.62 -0.79" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-53.08 -14.47) rotate(203.98)">
+ <path d="M0 -3.71 Q7.39 -5.6 17.19 0 Q9.45 2.21 0 3.79 Q-3 0 0 -3.71Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.05 -2.92 Q9.45 -2.21 12.38 0 Q9.45 1.03 6.7 2.05 Q7.91 0 7.05 -2.92Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M12.72 -0.79 Q14.78 0 17.19 0 L12.38 0.87Z" fill="#654b39"/>
+ <path d="M1 -1.5 Q7.22 -3.08 11.86 -0.71" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-35.37 -14.44) rotate(205.01)">
+ <path d="M0 -3.14 Q5.08 -4.74 11.82 0.5 Q6.5 1.87 0 3.21 Q-3 0 0 -3.14Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.85 -2.47 Q6.5 -1.87 8.51 0.36 Q6.5 0.87 4.61 1.74 Q5.44 0 4.85 -2.47Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.75 -0.37 Q10.16 0.41 11.82 0.5 L8.51 1.1Z" fill="#654b39"/>
+ <path d="M1 -1.27 Q4.96 -2.61 8.16 -0.29" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-23.21 -12.28) rotate(199.68)">
+ <path d="M0 -2.46 Q5.84 -3.72 13.59 1 Q7.47 1.47 0 2.51 Q-3 0 0 -2.46Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.57 -1.94 Q7.47 -1.47 9.79 0.72 Q7.47 0.68 5.3 1.36 Q6.25 0 5.57 -1.94Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M10.06 0.08 Q11.69 0.82 13.59 1 L9.79 1.32Z" fill="#654b39"/>
+ <path d="M1 -0.99 Q5.71 -2.04 9.38 0.15" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-8.04 -15.18) rotate(192.11)">
+ <path d="M0 -3.66 Q7.85 -5.52 18.26 -1 Q10.04 2.18 0 3.73 Q-3 0 0 -3.66Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.49 -2.88 Q10.04 -2.18 13.15 -0.72 Q10.04 1.01 7.12 2.02 Q8.4 0 7.49 -2.88Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.51 -1.38 Q15.7 -0.82 18.26 -1 L13.15 0.12Z" fill="#654b39"/>
+ <path d="M1 -1.48 Q7.67 -3.03 12.6 -1.32" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(8.75 -13.48) rotate(193.4)">
+ <path d="M0 -3.23 Q6.3 -4.88 14.64 -0.5 Q8.05 1.93 0 3.3 Q-3 0 0 -3.23Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6 -2.55 Q8.05 -1.93 10.54 -0.36 Q8.05 0.89 5.71 1.79 Q6.73 0 6 -2.55Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M10.83 -0.99 Q12.59 -0.41 14.64 -0.5 L10.54 0.39Z" fill="#654b39"/>
+ <path d="M1 -1.31 Q6.15 -2.68 10.1 -0.93" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(20.4 -12.85) rotate(200.59)">
+ <path d="M0 -2.43 Q4.9 -3.67 11.4 0 Q6.27 1.45 0 2.48 Q-3 0 0 -2.43Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.68 -1.91 Q6.27 -1.45 8.21 0 Q6.27 0.67 4.45 1.34 Q5.25 0 4.68 -1.91Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.44 -0.52 Q9.81 0 11.4 0 L8.21 0.57Z" fill="#654b39"/>
+ <path d="M1 -0.98 Q4.79 -2.01 7.87 -0.46" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(37.15 -15.39) rotate(205.01)">
+ <path d="M0 -3.59 Q7.01 -5.43 16.3 0.5 Q8.97 2.14 0 3.67 Q-3 0 0 -3.59Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.68 -2.83 Q8.97 -2.14 11.74 0.36 Q8.97 0.99 6.36 1.99 Q7.5 0 6.68 -2.83Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M12.06 -0.46 Q14.02 0.41 16.3 0.5 L11.74 1.21Z" fill="#654b39"/>
+ <path d="M1 -1.45 Q6.85 -2.98 11.25 -0.38" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(52.37 -12.63) rotate(203.92)">
+ <path d="M0 -3.32 Q7.57 -5.02 17.6 1 Q9.68 1.98 0 3.39 Q-3 0 0 -3.32Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.22 -2.62 Q9.68 -1.98 12.67 0.72 Q9.68 0.92 6.86 1.84 Q8.1 0 7.22 -2.62Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.02 -0.11 Q15.14 0.82 17.6 1 L12.67 1.52Z" fill="#654b39"/>
+ <path d="M1 -1.34 Q7.39 -2.76 12.14 -0.02" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-53.13 -5.28) rotate(199.5)">
+ <path d="M0 -2.41 Q5.24 -3.63 12.19 -1 Q6.7 1.43 0 2.46 Q-3 0 0 -2.41Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5 -1.89 Q6.7 -1.43 8.78 -0.72 Q6.7 0.67 4.75 1.33 Q5.61 0 5 -1.89Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M9.02 -1.11 Q10.48 -0.82 12.19 -1 L8.78 -0.18Z" fill="#654b39"/>
+ <path d="M1 -0.97 Q5.12 -2 8.41 -1.08" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-37.07 -2.81) rotate(196.28)">
+ <path d="M0 -3.52 Q5.6 -5.32 13.03 -0.5 Q7.17 2.1 0 3.6 Q-3 0 0 -3.52Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.34 -2.77 Q7.17 -2.1 9.38 -0.36 Q7.17 0.97 5.08 1.95 Q6 0 5.34 -2.77Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M9.64 -1.05 Q11.21 -0.41 13.03 -0.5 L9.38 0.45Z" fill="#654b39"/>
+ <path d="M1 -1.42 Q5.47 -2.92 8.99 -0.98" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-19.69 -3.3) rotate(199.77)">
+ <path d="M0 -3.41 Q7.79 -5.15 18.11 0 Q9.96 2.03 0 3.48 Q-3 0 0 -3.41Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.43 -2.68 Q9.96 -2.03 13.04 0 Q9.96 0.94 7.06 1.89 Q8.33 0 7.43 -2.68Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.4 -0.73 Q15.58 0 18.11 0 L13.04 0.8Z" fill="#654b39"/>
+ <path d="M1 -1.38 Q7.61 -2.83 12.5 -0.65" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-3.9 -5.12) rotate(206.46)">
+ <path d="M0 -2.4 Q6.56 -3.62 15.26 0.5 Q8.39 1.43 0 2.45 Q-3 0 0 -2.4Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.26 -1.89 Q8.39 -1.43 10.98 0.36 Q8.39 0.66 5.95 1.33 Q7.02 0 6.26 -1.89Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M11.29 -0.21 Q13.12 0.41 15.26 0.5 L10.98 0.93Z" fill="#654b39"/>
+ <path d="M1 -0.97 Q6.41 -1.99 10.53 -0.15" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(9.68 -2.21) rotate(210.41)">
+ <path d="M0 -3.44 Q4.86 -5.2 11.31 1 Q6.22 2.05 0 3.52 Q-3 0 0 -3.44Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.64 -2.71 Q6.22 -2.05 8.14 0.72 Q6.22 0.95 4.41 1.9 Q5.2 0 4.64 -2.71Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.37 -0.13 Q9.73 0.82 11.31 1 L8.14 1.55Z" fill="#654b39"/>
+ <path d="M1 -1.39 Q4.75 -2.86 7.8 -0.04" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(23.57 -4.27) rotate(204.59)">
+ <path d="M0 -3.49 Q6.76 -5.28 15.73 -1 Q8.65 2.08 0 3.57 Q-3 0 0 -3.49Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.45 -2.75 Q8.65 -2.08 11.32 -0.72 Q8.65 0.97 6.13 1.93 Q7.23 0 6.45 -2.75Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M11.64 -1.34 Q13.52 -0.82 15.73 -1 L11.32 0.08Z" fill="#654b39"/>
+ <path d="M1 -1.41 Q6.6 -2.9 10.85 -1.29" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(39.88 -4.44) rotate(197.39)">
+ <path d="M0 -2.4 Q7.71 -3.63 17.93 -0.5 Q9.86 1.43 0 2.45 Q-3 0 0 -2.4Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.35 -1.89 Q9.86 -1.43 12.91 -0.36 Q9.86 0.66 6.99 1.33 Q8.25 0 7.35 -1.89Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.26 -0.81 Q15.42 -0.41 17.93 -0.5 L12.91 0.19Z" fill="#654b39"/>
+ <path d="M1 -0.97 Q7.53 -1.99 12.37 -0.77" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(57.22 -2.15) rotate(197.08)">
+ <path d="M0 -3.36 Q5.43 -5.07 12.64 0 Q6.95 2 0 3.43 Q-3 0 0 -3.36Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.18 -2.64 Q6.95 -2 9.1 0 Q6.95 0.93 4.93 1.86 Q5.81 0 5.18 -2.64Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M9.35 -0.71 Q10.87 0 12.64 0 L9.1 0.79Z" fill="#654b39"/>
+ <path d="M1 -1.36 Q5.31 -2.79 8.72 -0.64" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-53.37 5.35) rotate(206.15)">
+ <path d="M0 -3.57 Q5.39 -5.39 12.53 0.5 Q6.89 2.12 0 3.64 Q-3 0 0 -3.57Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.14 -2.81 Q6.89 -2.12 9.02 0.36 Q6.89 0.99 4.89 1.97 Q5.76 0 5.14 -2.81Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M9.27 -0.46 Q10.78 0.41 12.53 0.5 L9.02 1.2Z" fill="#654b39"/>
+ <path d="M1 -1.44 Q5.26 -2.96 8.65 -0.37" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-38.75 8) rotate(213.72)">
+ <path d="M0 -2.42 Q7.68 -3.65 17.86 1 Q9.82 1.44 0 2.47 Q-3 0 0 -2.42Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.32 -1.9 Q9.82 -1.44 12.86 0.72 Q9.82 0.67 6.97 1.34 Q8.22 0 7.32 -1.9Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.22 0.09 Q15.36 0.82 17.86 1 L12.86 1.31Z" fill="#654b39"/>
+ <path d="M1 -0.98 Q7.5 -2.01 12.32 0.16" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-24.06 5.31) rotate(212.25)">
+ <path d="M0 -3.27 Q6.82 -4.94 15.86 -1 Q8.72 1.95 0 3.34 Q-3 0 0 -3.27Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.5 -2.57 Q8.72 -1.95 11.42 -0.72 Q8.72 0.9 6.18 1.81 Q7.29 0 6.5 -2.57Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M11.73 -1.3 Q13.64 -0.82 15.86 -1 L11.42 0.03Z" fill="#654b39"/>
+ <path d="M1 -1.32 Q6.66 -2.71 10.94 -1.25" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-9.27 6.25) rotate(205.77)">
+ <path d="M0 -3.63 Q4.87 -5.49 11.32 -0.5 Q6.23 2.16 0 3.71 Q-3 0 0 -3.63Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.64 -2.86 Q6.23 -2.16 8.15 -0.36 Q6.23 1 4.41 2.01 Q5.21 0 4.64 -2.86Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.38 -1.07 Q9.74 -0.41 11.32 -0.5 L8.15 0.48Z" fill="#654b39"/>
+ <path d="M1 -1.47 Q4.75 -3.01 7.81 -1.01" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(5.64 7.69) rotate(200.76)">
+ <path d="M0 -2.45 Q6.5 -3.69 15.12 0 Q8.32 1.46 0 2.5 Q-3 0 0 -2.45Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.2 -1.93 Q8.32 -1.46 10.89 0 Q8.32 0.68 5.9 1.35 Q6.95 0 6.2 -1.93Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M11.19 -0.52 Q13 0 15.12 0 L10.89 0.57Z" fill="#654b39"/>
+ <path d="M1 -0.99 Q6.35 -2.03 10.43 -0.47" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(20.69 4.83) rotate(201.62)">
+ <path d="M0 -3.18 Q7.81 -4.8 18.15 0.5 Q9.98 1.89 0 3.24 Q-3 0 0 -3.18Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.44 -2.5 Q9.98 -1.89 13.07 0.36 Q9.98 0.88 7.08 1.76 Q8.35 0 7.44 -2.5Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.43 -0.38 Q15.61 0.41 18.15 0.5 L13.07 1.11Z" fill="#654b39"/>
+ <path d="M1 -1.28 Q7.62 -2.64 12.53 -0.3" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(35.87 7.2) rotate(209.88)">
+ <path d="M0 -3.69 Q5.66 -5.57 13.15 1 Q7.23 2.2 0 3.77 Q-3 0 0 -3.69Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.39 -2.9 Q7.23 -2.2 9.47 0.72 Q7.23 1.02 5.13 2.04 Q6.05 0 5.39 -2.9Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M9.73 -0.19 Q11.31 0.82 13.15 1 L9.47 1.6Z" fill="#654b39"/>
+ <path d="M1 -1.49 Q5.52 -3.06 9.08 -0.09" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(51.18 6.9) rotate(214.14)">
+ <path d="M0 -2.49 Q5.2 -3.75 12.1 -1 Q6.65 1.48 0 2.54 Q-3 0 0 -2.49Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.96 -1.96 Q6.65 -1.48 8.71 -0.72 Q6.65 0.69 4.72 1.37 Q5.57 0 4.96 -1.96Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.95 -1.13 Q10.4 -0.82 12.1 -1 L8.71 -0.16Z" fill="#654b39"/>
+ <path d="M1 -1 Q5.08 -2.06 8.35 -1.1" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-44.75 16.95) rotate(214.66)">
+ <path d="M0 -3.08 Q7.53 -4.66 17.52 -0.5 Q9.63 1.84 0 3.15 Q-3 0 0 -3.08Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.18 -2.43 Q9.63 -1.84 12.61 -0.36 Q9.63 0.85 6.83 1.71 Q8.06 0 7.18 -2.43Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M12.96 -0.96 Q15.06 -0.41 17.52 -0.5 L12.61 0.35Z" fill="#654b39"/>
+ <path d="M1 -1.25 Q7.36 -2.56 12.09 -0.9" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-28.13 17.34) rotate(207.39)">
+ <path d="M0 -3.74 Q7.06 -5.64 16.43 0 Q9.03 2.23 0 3.82 Q-3 0 0 -3.74Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.74 -2.94 Q9.03 -2.23 11.83 0 Q9.03 1.03 6.41 2.07 Q7.56 0 6.74 -2.94Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M12.16 -0.79 Q14.13 0 16.43 0 L11.83 0.87Z" fill="#654b39"/>
+ <path d="M1 -1.51 Q6.9 -3.1 11.33 -0.72" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-12.34 14.92) rotate(203.45)">
+ <path d="M0 -2.54 Q4.92 -3.83 11.44 0.5 Q6.29 1.51 0 2.59 Q-3 0 0 -2.54Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.69 -2 Q6.29 -1.51 8.24 0.36 Q6.29 0.7 4.46 1.4 Q5.26 0 4.69 -2Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.47 -0.24 Q9.84 0.41 11.44 0.5 L8.24 0.96Z" fill="#654b39"/>
+ <path d="M1 -1.03 Q4.8 -2.1 7.89 -0.18" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(2.74 17.76) rotate(209.42)">
+ <path d="M0 -2.99 Q6.24 -4.52 14.5 1 Q7.98 1.78 0 3.05 Q-3 0 0 -2.99Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.95 -2.35 Q7.98 -1.78 10.44 0.72 Q7.98 0.83 5.66 1.65 Q6.67 0 5.95 -2.35Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M10.73 -0.04 Q12.47 0.82 14.5 1 L10.44 1.44Z" fill="#654b39"/>
+ <path d="M1 -1.21 Q6.09 -2.48 10.01 0.05" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(17.6 16.4) rotate(216.07)">
+ <path d="M0 -3.77 Q7.86 -5.7 18.28 -1 Q10.05 2.25 0 3.85 Q-3 0 0 -3.77Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.49 -2.97 Q10.05 -2.25 13.16 -0.72 Q10.05 1.04 7.13 2.09 Q8.41 0 7.49 -2.97Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.53 -1.4 Q15.72 -0.82 18.28 -1 L13.16 0.14Z" fill="#654b39"/>
+ <path d="M1 -1.52 Q7.68 -3.13 12.61 -1.34" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(32.82 15.38) rotate(217.08)">
+ <path d="M0 -2.6 Q5.9 -3.92 13.72 -0.5 Q7.55 1.55 0 2.65 Q-3 0 0 -2.6Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.63 -2.04 Q7.55 -1.55 9.88 -0.36 Q7.55 0.72 5.35 1.44 Q6.31 0 5.63 -2.04Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M10.15 -0.85 Q11.8 -0.41 13.72 -0.5 L9.88 0.24Z" fill="#654b39"/>
+ <path d="M1 -1.05 Q5.76 -2.16 9.47 -0.81" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(48.81 18.1) rotate(212.23)">
+ <path d="M0 -2.9 Q5.05 -4.38 11.75 0 Q6.46 1.73 0 2.96 Q-3 0 0 -2.9Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.82 -2.28 Q6.46 -1.73 8.46 0 Q6.46 0.8 4.58 1.6 Q5.4 0 4.82 -2.28Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.69 -0.62 Q10.1 0 11.75 0 L8.46 0.68Z" fill="#654b39"/>
+ <path d="M1 -1.17 Q4.93 -2.4 8.11 -0.55" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-37.96 28.14) rotate(209.63)">
+ <path d="M0 -3.79 Q7.35 -5.73 17.09 0.5 Q9.4 2.26 0 3.88 Q-3 0 0 -3.79Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.01 -2.99 Q9.4 -2.26 12.3 0.36 Q9.4 1.05 6.66 2.1 Q7.86 0 7.01 -2.99Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M12.64 -0.51 Q14.69 0.41 17.09 0.5 L12.3 1.26Z" fill="#654b39"/>
+ <path d="M1 -1.53 Q7.18 -3.15 11.79 -0.42" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-24.38 25.91) rotate(208.93)">
+ <path d="M0 -2.67 Q7.29 -4.03 16.95 1 Q9.32 1.59 0 2.72 Q-3 0 0 -2.67Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M6.95 -2.1 Q9.32 -1.59 12.2 0.72 Q9.32 0.74 6.61 1.48 Q7.79 0 6.95 -2.1Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M12.54 0.03 Q14.57 0.82 16.95 1 L12.2 1.36Z" fill="#654b39"/>
+ <path d="M1 -1.08 Q7.12 -2.21 11.69 0.11" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(-9.68 25.98) rotate(215.73)">
+ <path d="M0 -2.81 Q5.02 -4.24 11.66 -1 Q6.42 1.67 0 2.87 Q-3 0 0 -2.81Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M4.78 -2.21 Q6.42 -1.67 8.4 -0.72 Q6.42 0.78 4.55 1.55 Q5.37 0 4.78 -2.21Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M8.63 -1.2 Q10.03 -0.82 11.66 -1 L8.4 -0.08Z" fill="#654b39"/>
+ <path d="M1 -1.14 Q4.9 -2.33 8.05 -1.16" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(8.55 28.11) rotate(222.3)">
+ <path d="M0 -3.81 Q5.98 -5.75 13.9 -0.5 Q7.64 2.27 0 3.89 Q-3 0 0 -3.81Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.7 -3 Q7.64 -2.27 10 -0.36 Q7.64 1.05 5.42 2.11 Q6.39 0 5.7 -3Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M10.28 -1.11 Q11.95 -0.41 13.9 -0.5 L10 0.52Z" fill="#654b39"/>
+ <path d="M1 -1.54 Q5.84 -3.16 9.59 -1.04" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(24.63 25.2) rotate(219.34)">
+ <path d="M0 -2.74 Q7.87 -4.15 18.29 0 Q10.06 1.64 0 2.8 Q-3 0 0 -2.74Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M7.5 -2.16 Q10.06 -1.64 13.17 0 Q10.06 0.76 7.13 1.52 Q8.41 0 7.5 -2.16Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M13.54 -0.58 Q15.73 0 18.29 0 L13.17 0.64Z" fill="#654b39"/>
+ <path d="M1 -1.11 Q7.68 -2.28 12.62 -0.53" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g><g transform="translate(37.81 26.95) rotate(212.76)">
+ <path d="M0 -2.73 Q6.16 -4.12 14.32 0.5 Q7.88 1.62 0 2.79 Q-3 0 0 -2.73Z" fill="url(#hedgehog-quill)" stroke="#806043" stroke-width="0.7"/>
+ <path d="M5.87 -2.15 Q7.88 -1.62 10.31 0.36 Q7.88 0.75 5.59 1.51 Q6.59 0 5.87 -2.15Z" fill="#ead0a3" opacity="0.78"/>
+ <path d="M10.6 -0.28 Q12.32 0.41 14.32 0.5 L10.31 1.01Z" fill="#654b39"/>
+ <path d="M1 -1.1 Q6.02 -2.26 9.88 -0.21" stroke="#ead1aa" stroke-width=".65" opacity=".65" fill="none"/>
+ </g>
+   <path d="M-52-26Q-33-43-9-41Q10-41 27-31M-64-9Q-65-21-55-29" stroke="#e4c496" stroke-width="2.2" fill="none" opacity=".45"/>
+  </g>
+  <!-- Short forward-facing tufts conceal the head / coat join. -->
+  <path d="M39-33Q58-27 62-14Q65-6 62 1L55-5L57 7L50 3L50 14L43 7L42 18L36 10" fill="none" stroke="#ac8b64" stroke-width="2.3" opacity=".65"/>
+ </g>
+ </g>
+</svg>

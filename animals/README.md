@@ -175,3 +175,7 @@ New reusable leopard character for Aesop and other stories, with golden coat, ir
 ### Weasel
 
 New reusable long-bodied weasel for The Bat and the Weasels and other fables. The chestnut coat, pale throat and belly, small round ears, tapered face, dark eyes, short narrow tail and compact paws distinguish it from the larger canids. The body contour and its fur highlights bend with the running spine, while the near limbs share one coat and behind-fill outline. The rig supports idle, walk, paired bounding run, curled ground rest and talk. During sleep the torso and head lower, the paws fold and the tail curls beside the body. The SVG has complete neutral artwork and no story dependency.
+
+### Hedgehog
+
+New reusable hedgehog for The Fox and the Hedgehog and other fables. The soft cream face has a pointed muzzle, rounded ears, brown eyes, nose twitch and fine whiskers. 75 individually varied, short curved quills have pale shaft bands, darker tips and layered shading, forming a soft irregular silhouette rather than long porcupine spines. A dedicated rig supplies idle, walk, run, protective curl, sleep and talk. Curl gradually tucks the limbs, head and tail underneath the coat and reshapes the coat toward a ball; it holds the curled pose. Sleep lowers the head and folds the paws without fully curling. Neutral artwork is self-contained, with no existing mission changes.
