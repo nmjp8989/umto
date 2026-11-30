@@ -235,3 +235,7 @@ Reusable scarab-inspired metallic green beetle for The Eagle and the Beetle and 
 ### Housefly
 
 Reusable housefly for The Flies and the Honey and other fables. The three-quarter design has a segmented abdomen, four dark longitudinal thoracic stripes, two reddish compound eyes with individually drawn facets on the near eye, short bristles, antennae, a sponging mouthpart, six articulated legs, one pair of translucent veined wings and small halteres. The dedicated rig alternates tripod walking steps, tucks the legs in flight, flexes the wings, moves the antennae, and raises the front legs for a grooming gesture. Modes: idle, walk, run, groom, feed, fly, hover and talk. Neutral SVG is self-contained; no existing story is modified.
+
+### Rabbit
+
+Reusable compact cottontail-style rabbit distinct from the lean, long-eared Indian hare. The round body and cheeks, soft warm-brown coat, pale belly, fluffy white tail, shorter broad ears, expressive eye, twitching nose and rounded paws form a separate character. Foreground limb outlines are under the continuous body and near limb fills, using a common coat gradient. The paired hopping cycle has a crouch, hind-leg push-off, suspension, forepaw landing and hindpaw recovery; the legs compensate for body movement. The rig provides idle, walk, hop, run, sit, sleep, nibble, dig and talk. Neutral SVG is standalone and the existing hare and missions are unchanged.
