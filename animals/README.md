@@ -399,3 +399,7 @@ Independent giraffe with golden coat and brown polygonal patches, two ossicones,
 ### Plains zebra
 
 Independent zebra with curved black-and-white torso stripes, a dark muzzle, erect mane, expressive eyes and tufted tail. Clipped neck and leg stripe bands regenerate with the moving surfaces. Nine modes: idle, walk, trot, run, graze, alert, kick, call and talk. Existing equids and missions are unchanged.
+
+### Crocodile
+
+Independent olive-green crocodile with a long tapering snout, raised dorsal scutes, textured body scales, slit-pupil eyes, four splayed articulated feet and a continuous flexible tail. The tail bands and scutes deform with its silhouette. Eleven modes: idle, crawl, walk, run, swim, bask, sleep, gape, snap, hiss and talk. Swim animates the tucked legs and undulating tail without adding a water layer. Existing animals and missions remain unchanged.
