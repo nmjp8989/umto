@@ -50,3 +50,27 @@
 #environmentLibrary .env-reset{margin-top:12px;font-size:11px}
 @media(max-width:700px){.environment-screen .workspace{padding:0}.environment-screen .portrait{position:static;background:#f4f4f2;padding:9px}.environment-screen #environmentPreview{padding:12px;border-radius:14px}.env-preview-heading h2{font-size:19px}.env-time{margin-left:0}.env-transport,.env-backgrounds,.env-export{gap:6px}#environmentPreview button{font-size:11px;padding:8px 9px}.env-layer-copy small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.env-toggle input,.env-toggle span{transition:none}}
+
+/* Environmental sound mixer */
+#envAudioPanel[hidden]{display:none!important}
+.env-audio{border:1px solid #e1e6e9;background:#f8faf9;border-radius:14px;padding:12px 13px;margin-top:13px}
+.env-audio .env-section-heading{margin:0 0 4px}
+#environmentPreview #envSoundToggle[aria-pressed=true]{background:#e9f3e9;border-color:#9dbf9e;color:#386841}
+#environmentPreview #envSoundToggle:disabled,#environmentPreview #envExportAudio:disabled{opacity:.55;cursor:default}
+.env-audio .env-note{font-size:11px;margin-top:6px}
+.env-audio-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:11px}
+.env-audio-track{background:#fff;border:1px solid #e4e9eb;border-radius:9px;padding:7px 8px;min-width:0}
+.env-audio-track[data-active=true]{border-color:#b8cddf;background:#f4f9ff}
+.env-audio-track-head{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.env-audio-check{display:flex;align-items:center;gap:4px;min-width:0;cursor:pointer}
+.env-audio-check input{accent-color:#2476de;margin:0;width:13px;height:13px}
+.env-audio-check strong{font:600 11px system-ui;color:#3e4f5b}
+.env-audio-track-head small{font:9px system-ui;color:#86929b;white-space:nowrap}
+.env-audio-track[data-active=true] small{color:#2c6b9d}
+.env-audio-range{display:flex;align-items:center;gap:6px;margin-top:5px}
+.env-audio-range input{min-width:0;width:100%;accent-color:#2476de;height:16px;margin:0}
+.env-audio-range output{font:10px system-ui;font-variant-numeric:tabular-nums;min-width:28px;text-align:right;color:#657480}
+.env-audio-export{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 0}
+.env-audio-export label{font:11px system-ui;color:#586675;display:flex;align-items:center;gap:6px}
+.env-audio-export select{font:600 11px system-ui;border:1px solid #dce2e7;border-radius:8px;padding:6px 8px;background:white;color:#344453}
+@media(max-width:365px){.env-audio-tracks{grid-template-columns:1fr}}

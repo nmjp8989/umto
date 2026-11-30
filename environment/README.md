@@ -15,8 +15,7 @@ A separate Studio tab at the root Umto Studio page: ?studio=environment.
 Each effect can be enabled separately or combined. Individual intensity, speed
 and direction controls, presets, playback controls, landscape or transparent
 overlay, and JSON settings import/export are included. Reduced-motion users
-start paused. The SVG export is a still frame, not an animated SVG. Audio is not
-included. Transparent mode removes the illustrative landscape; an enabled
+start paused. The SVG export is a still frame, not an animated SVG. Environmental sounds are locally synthesized; see the sound mixer below. Transparent mode removes the illustrative landscape; an enabled
 water layer retains the river's own fill and region.
 
 ## Reusable runtime API
@@ -41,3 +40,32 @@ can advance time directly per video frame; there is no internal timer inside
 the engine. The Studio owns the preview animation loop. Effects are not yet
 automatically applied to existing Scenes or Little Panth missions; integrate
 by mounting the engine group in the desired SVG layer of a scene.
+
+## Environmental sound mixer
+
+The browser begins silent. Click Enable sound to unlock Web Audio; the
+animation transport, tab switching and page visibility control the audio.
+Rain, river, wind, leaf rustle and quiet winter air are stereo ambient loops.
+Thunder is a generated rolling, low-frequency sound with four variants and
+a deterministic 0.44–1.06 second scene-time delay after each lightning strike.
+Clouds have no inherent sound. Each sound follows the corresponding enabled
+visual layer and its intensity. The mixer has master volume, per-layer
+mute/volume, and stores preferences; sound playback itself is opt-in. JSON
+settings include the mixer configuration. WAV export renders 10, 30 or
+60 seconds from scene time zero (1×), regardless of current playback speed
+or whether browser audio is enabled. It is separate audio, not a video.
+
+Load environment/audio.js for reusable runtime audio or offline mixing.
+
+    const audio = UmtoEnvironmentAudio.create();
+    const mix = UmtoEnvironmentAudio.defaults();
+    await audio.unlock(); // call directly in a user gesture
+    audio.update(config, mix, sceneSeconds, true, 1);
+    audio.pause();
+    const wav = UmtoEnvironmentAudio.renderWav(config, mix, {duration:30,start:0});
+    // wav is a stereo 24 kHz, 16-bit PCM WAV ArrayBuffer
+    audio.destroy();
+
+The ambient sound is synthesized rather than a field recording. No samples,
+third-party audio, network requests or API credits are needed. Existing
+Scenes and Little Panth missions do not automatically use these sounds yet.

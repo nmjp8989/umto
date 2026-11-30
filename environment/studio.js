@@ -8,7 +8,7 @@ const $=id=>document.getElementById(id),make=(tag,a={},txt='')=>{const n=documen
 const tab=make('button',{id:'environmentMode',type:'button',role:'tab','aria-selected':'false','aria-controls':'environmentLibrary'},'Environmental Animation');
 switcher.append(tab);
 const preview=make('section',{id:'environmentPreview',hidden:'','aria-label':'Environmental animation preview'});
-preview.innerHTML='<div class="env-preview-heading"><div><span class="env-kicker">ENVIRONMENT STUDIO</span><h2>Atmosphere &amp; nature</h2></div><span class="env-badge">EDITABLE SVG</span></div><div id="envStage" class="env-stage"><svg xmlns="http://www.w3.org/2000/svg" id="envCanvas" viewBox="0 0 1280 800" role="img" aria-label="Animated landscape and environmental effects"></svg></div><div class="env-transport"><button id="envPlay" type="button" class="env-primary">Pause</button><button id="envReset" type="button">Reset time</button><label>Playback <select id="envPlayback"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><span id="envTime" class="env-time">0.0 s</span></div><div class="env-backgrounds" role="group" aria-label="Preview background"><button id="envLandscape" type="button" aria-pressed="true">Landscape</button><button id="envTransparent" type="button" aria-pressed="false">Transparent overlay</button></div><p id="envStatus" class="env-note" role="status"></p><div class="env-export"><button id="envExportSvg" type="button">Save current frame SVG</button><button id="envExportConfig" type="button">Save effect settings JSON</button><button id="envImportConfig" type="button">Load settings</button><input id="envFile" type="file" accept=".json,application/json" hidden></div><p class="env-note">SVG export saves the current editable still frame. JSON preserves the animated layer settings for reuse with the Umto Environment engine. Effects are silent.</p>';
+preview.innerHTML='<div class="env-preview-heading"><div><span class="env-kicker">ENVIRONMENT STUDIO</span><h2>Atmosphere &amp; nature</h2></div><span class="env-badge">EDITABLE SVG</span></div><div id="envStage" class="env-stage"><svg xmlns="http://www.w3.org/2000/svg" id="envCanvas" viewBox="0 0 1280 800" role="img" aria-label="Animated landscape and environmental effects"></svg></div><div class="env-transport"><button id="envPlay" type="button" class="env-primary">Pause</button><button id="envReset" type="button">Reset time</button><label>Playback <select id="envPlayback"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><span id="envTime" class="env-time">0.0 s</span></div><div class="env-backgrounds" role="group" aria-label="Preview background"><button id="envLandscape" type="button" aria-pressed="true">Landscape</button><button id="envTransparent" type="button" aria-pressed="false">Transparent overlay</button></div><section id="envAudioPanel" class="env-audio" aria-labelledby="envAudioTitle"><div class="env-section-heading"><h3 id="envAudioTitle">Environmental sound</h3><button id="envSoundToggle" type="button" aria-pressed="false">Enable sound</button></div><p id="envSoundStatus" class="env-note" role="status">Sound starts only after you enable it.</p><label class="env-slider" for="envMasterVolume"><span>Master volume <output id="envMasterValue">64%</output></span><input id="envMasterVolume" type="range" min="0" max="100" step="1" value="64"></label><div id="envAudioTracks" class="env-audio-tracks"></div><div class="env-audio-export"><label for="envAudioDuration">WAV length <select id="envAudioDuration"><option value="10">10 s</option><option value="30" selected>30 s</option><option value="60">60 s</option></select></label><button id="envExportAudio" type="button">Export sound WAV</button></div><p class="env-note">Clouds are silent. Snow uses a quiet winter-air bed. Thunder follows the lightning with a short delay.</p></section><p id="envStatus" class="env-note" role="status"></p><div class="env-export"><button id="envExportSvg" type="button">Save current frame SVG</button><button id="envExportConfig" type="button">Save effect settings JSON</button><button id="envImportConfig" type="button">Load settings</button><input id="envFile" type="file" accept=".json,application/json" hidden></div><p class="env-note">SVG export saves the current editable still frame. JSON preserves the animated layer settings for reuse with the Umto Environment engine. Sound is synthesized locally. Enable sound to listen; WAV export contains the audio mix, not the animation.</p>';
 portrait.append(preview);
 const panel=make('section',{id:'environmentLibrary',role:'tabpanel','aria-labelledby':'environmentMode',hidden:''});
 panel.innerHTML='<div class="library-heading"><h2>Environmental animation</h2><p>Combine natural effects into a scene, or isolate one as a reusable layer.</p></div><div class="env-section-heading"><h3>Quick presets</h3><span>One-click combinations</span></div><div id="envPresets" class="env-presets"></div><div class="env-section-heading"><h3>Effect layers</h3><span id="envLayerCount"></span></div><div id="envEffects" class="env-effects"></div><section class="env-settings" aria-labelledby="envSelectedName"><div class="env-section-heading"><h3 id="envSelectedName">Rain settings</h3><button id="envSolo" type="button">Solo layer</button></div><p id="envSelectedDescription" class="env-note"></p><label class="env-slider" for="envIntensity"><span>Intensity <output id="envIntensityValue">52%</output></span><input id="envIntensity" type="range" min="0" max="100" step="1"></label><label class="env-slider" for="envEffectSpeed"><span>Layer speed <output id="envEffectSpeedValue">1×</output></span><input id="envEffectSpeed" type="range" min="25" max="250" step="5"></label><label id="envDirectionRow" class="env-direction" for="envDirection"><span>Direction</span><select id="envDirection"><option value="-1">Leftward</option><option value="0">Vertical</option><option value="1">Rightward</option></select></label><p id="envDirectionNote" class="env-note"></p><button id="envPreviewLightning" type="button" class="env-reset" hidden>Preview lightning strike</button><button id="envResetLayer" type="button" class="env-reset">Reset selected layer</button></section><p class="env-note">Tip: switch to Transparent overlay and solo an effect to export an isolated layer. Rain, snow, leaves and wind can be layered over clouds and water.</p>';
@@ -25,7 +25,51 @@ const icons={
 const icon=id=>'<svg viewBox="0 0 50 36" aria-hidden="true">'+icons[id]+'</svg>';
 let config=api.preset('shower'),selected='rain',presetId='shower',active=false,playing=false,raf=0,last=0,time=0,playback=1,lastTimeLabel=-1;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,canvas=$('envCanvas'),effect=api.create(canvas,config);
+const audioApi=window.UmtoEnvironmentAudio,sound=audioApi?.create(),audioRows=new Map();
+let mix=audioApi?.defaults(),soundEnabled=false,soundBusy=false,soundRequest=0;
 const storageKey='umto-environment-config-v1';
+const mixKey='umto-environment-audio-v1';
+if(audioApi)try{const saved=localStorage.getItem(mixKey);if(saved)mix=audioApi.normalize(JSON.parse(saved));}catch{}
+function persistMix(){if(!audioApi)return;try{localStorage.setItem(mixKey,JSON.stringify(mix));}catch{}}
+function audioStatus(message){
+ if(!sound)return;
+ $('envSoundToggle').setAttribute('aria-pressed',String(soundEnabled));
+ $('envSoundToggle').textContent=soundBusy?'Enabling…':soundEnabled?'Mute sound':'Enable sound';
+ $('envSoundToggle').disabled=soundBusy;
+ $('envSoundStatus').textContent=message||(soundEnabled?(playing?'Sound enabled · follows active animation layers.':'Sound enabled · press Play to listen. Preview thunder separately.'):'Sound muted · enable to listen.');
+}
+function syncMix(){
+ if(!audioApi)return;
+ $('envMasterVolume').value=Math.round(mix.master*100);$('envMasterValue').textContent=Math.round(mix.master*100)+'%';
+ for(const [id,row] of audioRows){const v=mix.tracks[id],effectConfig=config.effects[id],on=Boolean(effectConfig?.enabled&&effectConfig.intensity>0);
+  row.input.checked=v.enabled;row.range.value=Math.round(v.volume*100);row.output.textContent=Math.round(v.volume*100)+'%';row.wrap.dataset.active=String(on);row.indicator.textContent=on?'Active':'Layer off';
+ }
+}
+function updateSound(){if(sound&&soundEnabled&&active&&playing&&!document.hidden)sound.update(config,mix,time,true,playback);}
+if(audioApi&&sound){
+ for(const t of audioApi.tracks){
+  const wrap=make('div',{class:'env-audio-track','data-active':'false'}),head=make('div',{class:'env-audio-track-head'}),checkLabel=make('label',{class:'env-audio-check'}),input=make('input',{type:'checkbox','aria-label':'Enable '+t.label+' sound'}),name=make('strong',{},t.label),indicator=make('small',{},'Layer off'),rangeRow=make('div',{class:'env-audio-range'}),range=make('input',{type:'range',min:'0',max:'100',step:'1','aria-label':t.label+' volume'}),output=make('output',{},'');
+  checkLabel.append(input,name);head.append(checkLabel,indicator);rangeRow.append(range,output);wrap.append(head,rangeRow);$('envAudioTracks').append(wrap);
+  input.onchange=()=>{mix.tracks[t.id].enabled=input.checked;syncMix();persistMix();updateSound();};
+  range.oninput=()=>{mix.tracks[t.id].volume=Number(range.value)/100;syncMix();persistMix();updateSound();};
+  audioRows.set(t.id,{wrap,input,range,output,indicator});
+ }
+ $('envMasterVolume').oninput=()=>{mix.master=Number($('envMasterVolume').value)/100;syncMix();persistMix();updateSound();};
+ $('envSoundToggle').onclick=async()=>{
+  if(soundEnabled){soundEnabled=false;++soundRequest;sound.pause();audioStatus();return;}
+  const token=++soundRequest;let failure='';soundBusy=true;audioStatus('Starting browser audio…');
+  try{await sound.unlock();if(token!==soundRequest||!active||document.hidden){sound.pause();return;}soundEnabled=true;updateSound();}
+  catch(e){soundEnabled=false;failure=e.message;}
+  finally{soundBusy=false;if(token===soundRequest)audioStatus(failure);}
+ };
+ $('envExportAudio').onclick=()=>{
+  const button=$('envExportAudio');button.disabled=true;
+  try{const duration=Number($('envAudioDuration').value)||30;const raw=audioApi.renderWav(config,mix,{duration,start:0});download(raw,'umto-environment-'+duration+'s.wav','audio/wav');}
+  catch(e){$('envSoundStatus').textContent='Audio export failed: '+e.message;}
+  finally{button.disabled=false;}
+ };
+ syncMix();
+}else{$('envAudioPanel').hidden=true;}
 try{const raw=localStorage.getItem(storageKey);if(raw){const v=JSON.parse(raw);if(v?.version===1){config=api.normalize(v);presetId=null;}}}catch{}
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(config))}catch{}}
 const presetButtons=new Map(),layerButtons=new Map(),layerChecks=new Map();
@@ -36,7 +80,7 @@ for(const e of api.effects){
  b.onclick=()=>{selected=e.id;if(!config.effects[e.id].enabled){config.effects[e.id].enabled=true;presetId=null;}sync();persist();};
  input.onchange=()=>{config.effects[e.id].enabled=input.checked;selected=e.id;presetId=null;sync();persist();};layerButtons.set(e.id,b);layerChecks.set(e.id,input);
 }
-function paint(){effect.paint(time,config);const rounded=Math.floor(time*10);if(rounded!==lastTimeLabel){lastTimeLabel=rounded;$('envTime').textContent=time.toFixed(1)+' s';}}
+function paint(){effect.paint(time,config);updateSound();const rounded=Math.floor(time*10);if(rounded!==lastTimeLabel){lastTimeLabel=rounded;$('envTime').textContent=time.toFixed(1)+' s';}}
 function sync(){
  for(const [id,b] of presetButtons)b.setAttribute('aria-pressed',String(id===presetId));
  for(const e of api.effects){const b=layerButtons.get(e.id),on=config.effects[e.id].enabled;b.setAttribute('aria-pressed',String(selected===e.id));b.parentElement.dataset.enabled=String(on);layerChecks.get(e.id).checked=on;}
@@ -47,16 +91,16 @@ function sync(){
  $('envPreviewLightning').hidden=selected!=='lightning';$('envDirectionRow').hidden=selected==='lightning';$('envDirection').value=String(v.direction);$('envDirection').querySelector('[value="0"]').disabled=!['rain','snow','leaves'].includes(selected);
  $('envDirectionNote').textContent=selected==='lightning'?'Branching strikes illuminate nearby clouds and fade naturally. Preview a strike without waiting for the next interval.':selected==='wind'?'Wind bends the tree and reeds in the landscape and adds drifting gusts.':selected==='water'?'Currents follow the river bend; leftward flows downstream, rightward reverses it. Rain adds expanding water ripples.':selected==='rain'?'Direction changes the slant of falling drops.':selected==='snow'?'Snow drifts at three depths. Intensity adds seasonal snow cover in landscape mode.':selected==='leaves'?'Direction changes sideways drift.':'Direction changes cloud drift.';
  const count=api.effects.filter(e=>config.effects[e.id].enabled).length;
- $('envLayerCount').textContent=count+' / '+api.effects.length+' enabled';
+ $('envLayerCount').textContent=count+' / '+api.effects.length+' enabled';syncMix();
  $('envLandscape').setAttribute('aria-pressed',String(config.backdrop==='landscape'));$('envTransparent').setAttribute('aria-pressed',String(config.backdrop==='transparent'));
  $('envStage').classList.toggle('transparent',config.backdrop==='transparent');
  $('envStatus').textContent=count?count+' active '+(count===1?'layer':'layers')+' · '+(config.backdrop==='landscape'?'landscape preview':'transparent SVG overlay'):'No layers enabled · choose an effect or preset.';
  paint();
 }
-function stop(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0;last=0;$('envPlay').textContent='Play';}
+function stop(){playing=false;if(sound)sound.pause();if(soundEnabled)audioStatus();if(raf)cancelAnimationFrame(raf);raf=0;last=0;$('envPlay').textContent='Play';}
 function tick(now){raf=0;if(!active||!playing||document.hidden)return;if(last)time+=Math.min(.1,Math.max(0,(now-last)/1000))*playback;last=now;paint();raf=requestAnimationFrame(tick);}
-function start(){if(!active||playing)return;playing=true;last=0;$('envPlay').textContent='Pause';if(!document.hidden)raf=requestAnimationFrame(tick);}
-$('envPlay').onclick=()=>playing?stop():start();$('envReset').onclick=()=>{time=0;last=0;paint();};$('envPlayback').onchange=()=>{playback=Number($('envPlayback').value)||1;};
+function start(){if(!active||playing)return;playing=true;last=0;$('envPlay').textContent='Pause';if(soundEnabled){audioStatus();updateSound();}if(!document.hidden)raf=requestAnimationFrame(tick);}
+$('envPlay').onclick=()=>playing?stop():start();$('envReset').onclick=()=>{if(sound)sound.pause();time=0;last=0;paint();};$('envPlayback').onchange=()=>{playback=Number($('envPlayback').value)||1;};
 function adjust(key,value){config.effects[selected][key]=value;presetId=null;sync();persist();}
 $('envIntensity').oninput=()=>adjust('intensity',Number($('envIntensity').value)/100);
 $('envEffectSpeed').oninput=()=>adjust('speed',Number($('envEffectSpeed').value)/100);
@@ -66,18 +110,18 @@ $('envPreviewLightning').onclick=()=>{
  config.effects.lightning.enabled=true;if(config.effects.lightning.intensity===0)config.effects.lightning.intensity=.65;
  const speed=config.effects.lightning.speed,period=api.lightningPeriod;
  // Seek to the next strike. When paused/reduced-motion, show its bright still frame.
- const cycle=Math.floor(time*speed/period)+1;time=(cycle*period+(playing?.015:.12))/speed;last=0;
- presetId=null;sync();persist();
+ const cycle=Math.floor(time*speed/period)+1;if(sound)sound.pause();time=(cycle*period+(playing?.015:.12))/speed;last=0;
+ presetId=null;sync();persist();if(soundEnabled&&!playing)sound.preview(config,mix,cycle,playback);
 };
 $('envResetLayer').onclick=()=>{const enabled=config.effects[selected].enabled;config.effects[selected]={...api.defaults().effects[selected],enabled};presetId=null;sync();persist();};
 function backdrop(value){config.backdrop=value;sync();persist();}
 $('envLandscape').onclick=()=>backdrop('landscape');$('envTransparent').onclick=()=>backdrop('transparent');
 function download(raw,name,type){const url=URL.createObjectURL(new Blob([raw],{type})),a=make('a',{href:url,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 $('envExportSvg').onclick=()=>{const clone=canvas.cloneNode(true);clone.setAttribute('width','1280');clone.setAttribute('height','800');clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.removeAttribute('id');clone.setAttribute('aria-label','Umto environmental animation frame');download(new XMLSerializer().serializeToString(clone),'umto-environment-frame.svg','image/svg+xml');};
-$('envExportConfig').onclick=()=>download(JSON.stringify({...api.normalize(config),previewTime:Math.round(time*1000)/1000},null,2),'umto-environment-settings.json','application/json');
+$('envExportConfig').onclick=()=>download(JSON.stringify({...api.normalize(config),audio:audioApi?audioApi.normalize(mix):undefined,previewTime:Math.round(time*1000)/1000},null,2),'umto-environment-settings.json','application/json');
 $('envImportConfig').onclick=()=>$('envFile').click();
-$('envFile').onchange=async()=>{const f=$('envFile').files?.[0];if(!f)return;try{if(f.size>100000)throw Error('Settings file is too large');const data=JSON.parse(await f.text());if(data.version!==1||!data.effects||typeof data.effects!=='object')throw Error('Not an Umto environment settings file');stop();config=api.normalize(data);time=Math.max(0,Math.min(1e7,Number(data.previewTime)||0));presetId=null;sync();persist();}catch(e){$('envStatus').textContent='Could not load settings: '+e.message;}finally{$('envFile').value='';}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0;last=0;}else if(active&&playing&&!raf){last=0;raf=requestAnimationFrame(tick);}});
+$('envFile').onchange=async()=>{const f=$('envFile').files?.[0];if(!f)return;try{if(f.size>100000)throw Error('Settings file is too large');const data=JSON.parse(await f.text());if(data.version!==1||!data.effects||typeof data.effects!=='object')throw Error('Not an Umto environment settings file');stop();config=api.normalize(data);if(audioApi&&data.audio){mix=audioApi.normalize(data.audio);persistMix();}time=Math.max(0,Math.min(1e7,Number(data.previewTime)||0));presetId=null;sync();persist();}catch(e){$('envStatus').textContent='Could not load settings: '+e.message;}finally{$('envFile').value='';}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(sound)sound.pause();if(raf)cancelAnimationFrame(raf);raf=0;last=0;}else if(active&&playing&&!raf){last=0;updateSound();raf=requestAnimationFrame(tick);}});
 const previous=switchStudioMode;
 switchStudioMode=function(requested){
  if(requested==='environment'){
@@ -86,12 +130,12 @@ switchStudioMode=function(requested){
   for(const b of switcher.querySelectorAll('[role="tab"]'))b.setAttribute('aria-selected',String(b===tab));
   sync();if(!reduced)start();else stop();
  }else{
-  if(active){active=false;stop();app.classList.remove('environment-screen');preview.hidden=true;panel.hidden=true;tab.setAttribute('aria-selected','false');}
+  if(active){active=false;++soundRequest;soundBusy=false;stop();app.classList.remove('environment-screen');preview.hidden=true;panel.hidden=true;tab.setAttribute('aria-selected','false');}
   previous(requested);
  }
 };
 tab.onclick=()=>switchStudioMode('environment');
 sync();stop();
 if(new URLSearchParams(location.search).get('studio')==='environment')switchStudioMode('environment');
-window.UmtoEnvironmentStudio=Object.freeze({open:()=>switchStudioMode('environment'),status:()=>({active,playing,time,selected,config:api.normalize(config)}),setConfig:value=>{config=api.normalize(value);presetId=null;sync();persist();},seek:seconds=>{stop();time=Math.max(0,Math.min(1e7,Number(seconds)||0));paint();}});
+window.UmtoEnvironmentStudio=Object.freeze({open:()=>switchStudioMode('environment'),status:()=>({active,playing,time,selected,config:api.normalize(config),audio:{enabled:soundEnabled,mix:audioApi?.normalize(mix),...sound?.status()}}),setConfig:value=>{config=api.normalize(value);presetId=null;sync();persist();},seek:seconds=>{stop();time=Math.max(0,Math.min(1e7,Number(seconds)||0));paint();}});
 })();
