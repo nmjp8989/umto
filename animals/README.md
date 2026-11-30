@@ -183,3 +183,7 @@ New reusable hedgehog for The Fox and the Hedgehog and other fables. The soft cr
 ### Indian crested porcupine
 
 New reusable Indian crested porcupine for The Porcupine and the Snakes and other fables. Unlike the hedgehog, this stocky animal has a grey-brown coat, robust paws, a rounded face, a short rattling tail, 69 independently hinged long, tapered banded quills, and a separate 22-strand crest. Its quill shafts carry alternating pale and dark sections and an individual pivot. The rig supplies idle, walk, run, raise quills, sleep and talk. Defense raises the crest and fans the quills without projecting them; sleep lowers the torso and folds the paws. The neutral SVG is standalone and does not modify any existing mission.
+
+### Hedgehog visibility and attachment correction
+
+The short tail now begins well inside a fuller rump contour, moves and compresses with the underbelly, and disappears only during the protective tuck. The cream head is moved 28 units forward and the quill coat is slightly narrower and further back, revealing the eyes, forehead, ears and muzzle while retaining a continuous neck overlap. The curl still tucks the head beneath the coat. Neutral and animated view bounds are widened to contain the more visible head.

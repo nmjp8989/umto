@@ -26,7 +26,8 @@ function pose(p,mode,t,options={}){
  const drop=rest*4+bob;
  set(p,'hedgehog-underbelly','transform','translate('+xy(curl*7,drop)+') scale('+n(1-.22*curl)+' 1)');
  set(p,'hedgehog-underbelly','opacity',n(1-ease((curl-.62)/.36)));
- set(p,'hedgehog-tail','transform','translate('+xy(9*curl,drop)+')');
+ // Tail starts well inside the rump; match the belly's compression and motion.
+ set(p,'hedgehog-tail','transform','translate('+xy(7*curl,drop)+') scale('+n(1-.22*curl)+' 1)');
  set(p,'hedgehog-tail','opacity',n(1-ease((curl-.25)/.65)));
  for(const l of legs){
   let x=l.rest,y=l.ground;
@@ -39,11 +40,11 @@ function pose(p,mode,t,options={}){
   set(p,id,'opacity',n(1-ease((curl-.6)/.4)));
  }
  const nod=still?0:moving?Math.sin(phase)*1.5*weight:.55*Math.sin(t/690);
- set(p,'hedgehog-head','transform','translate('+xy(40-47*curl+rest*3,-34+drop+curl*2+rest*6)+') rotate('+n(73*curl+rest*11+nod)+' -9 3) scale('+n(1-.18*curl)+')');
+ set(p,'hedgehog-head','transform','translate('+xy(68-75*curl+rest*2,-36+drop+curl*4+rest*6)+') rotate('+n(73*curl+rest*11+nod)+' -9 3) scale('+n(1-.18*curl)+')');
  // The shell is painted in front: the face disappears progressively beneath it,
  // and the small remaining silhouette vanishes only after the tuck is complete.
  set(p,'hedgehog-head','opacity',n(1-ease((curl-.7)/.29)));
- set(p,'hedgehog-spine-coat','transform','translate('+xy(-12+9*curl,-49+drop-curl*2-rest*2)+') scale('+n(1-.24*curl+rest*.025)+' '+n(1+.18*curl-rest*.055)+')');
+ set(p,'hedgehog-spine-coat','transform','translate('+xy(-17+14*curl,-49+drop-curl*2-rest*2)+') scale('+n(.95-.19*curl+rest*.025)+' '+n(1+.18*curl-rest*.055)+')');
  set(p,'hedgehog-ear-near','transform','rotate('+n(-curl*26-rest*8+(still?0:Math.sin(t/480)*1.4))+' -13 -16)');
  set(p,'hedgehog-ear-far','transform','rotate('+n(curl*17+rest*7)+' 14 -16)');
  set(p,'hedgehog-nose-tip','transform','translate('+n(still?0:Math.sin(t/120)*.30*(1-tuck))+' '+n(still?0:Math.sin(t/145)*.26*(1-tuck))+')');
