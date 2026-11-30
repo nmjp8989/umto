@@ -162,10 +162,24 @@
   function prepareMouse(group, source, id) {
     const art = source.cloneNode(true);
     art.id = id;
-    for (const [name, color] of Object.entries(coats[id])) art.style.setProperty('--' + name, color);
-    group.append(art);
-    const parts = ['tail', 'head', 'mouth', 'eye', 'lid', 'back-foot', 'front-foot', 'arm-outline', 'arm', 'paw', 'bite'];
-    return { root: art, ...Object.fromEntries(parts.map(name => [name, art.querySelector('[data-' + name + ']')])) };
+    const coat=coats[id];
+    const defs=group.ownerSVGElement.querySelector('defs');
+    const paint=defs.querySelector('#mouse-fur').cloneNode(true);
+    paint.id='country-town-'+id+'-fur';
+    const colors=id==='mouse'?['#e1bfa0','#c6a083','#a28575']:['#c5c4d4','#9b9bb1','#77778e'];
+    [...paint.querySelectorAll('stop')].forEach((stop,i)=>stop.setAttribute('stop-color',colors[i]));
+    defs.append(paint);
+    for(const n of art.querySelectorAll('[fill="url(#mouse-fur)"]'))n.setAttribute('fill','url(#'+paint.id+')');
+    art.style.setProperty('--mouse-belly',coat.light);
+    for(const n of art.querySelectorAll('[id]'))n.removeAttribute('id');
+    const ns='http://www.w3.org/2000/svg';
+    const paw=art.ownerDocument.createElementNS(ns,'ellipse');
+    for(const [k,v] of Object.entries({'data-paw':'',cx:'35',cy:'-9',rx:'1',ry:'1',opacity:'0'}))paw.setAttribute(k,v);
+    const bite=art.ownerDocument.createElementNS(ns,'use');bite.setAttribute('data-bite','');bite.setAttribute('href','#grain');bite.setAttribute('opacity','0');
+    art.append(paw,bite);group.append(art);
+    const parts = ['tail', 'head', 'mouth', 'eye', 'lid', 'paw', 'bite'];
+    const feet=['back-far','front-far','back','front'].map(name=>({name,foot:art.querySelector('[data-mouse-foot="'+name+'"]'),leg:art.querySelector('[data-mouse-leg="'+name+'"]')}));
+    return { root: art, feet, ...Object.fromEntries(parts.map(name => [name, art.querySelector('[data-' + name + ']')])) };
   }
 
   class MiceStage {
@@ -218,15 +232,19 @@
 
     paintMouse(art, pose, ms, opening, still) {
       const stride = still ? 0 : pose.gait;
-      const bounce = Math.abs(stride) * 4.3;
-      transform(art.root, 'translate(' + pose.x + ' ' + (pose.y - bounce) + ') scale(' + pose.facing + ' 1)');
+      transform(art.root, 'translate(' + pose.x + ' ' + pose.y + ') scale(' + pose.facing + ' 1)');
       opacity(art.root, Number(pose.visible));
-      transform(art.tail, 'rotate(' + (still ? 0 : 6.4 * Math.sin(ms / 230) + stride * 3) + ' -28 -17)');
-      transform(art['back-foot'], 'translate(' + (stride * 15) + ' ' + (Math.min(stride, 0) * 5) + ')');
-      transform(art['front-foot'], 'translate(' + (-stride * 15) + ' ' + (-Math.max(stride, 0) * 6) + ')');
-      const arm = 'M19-23 Q' + ((pose.paw.x + 19) / 2) + ' ' + (pose.paw.y + 12) + ' ' + pose.paw.x + ' ' + pose.paw.y;
-      art.arm.setAttribute('d', arm);
-      art['arm-outline'].setAttribute('d', arm);
+      transform(art.tail, 'rotate(' + (still ? 0 : 4.5 * Math.sin(ms / 260) + stride * 3) + ' -40 -19)');
+      const specs=[[-17,-21,-20,5], [36,-24,27,4.5], [-31,-24,-32,7.5], [32,-25,35,6]];
+      const reaching=Boolean(pose.food?.visible)||Math.hypot(pose.paw.x-35,pose.paw.y+9)>2;
+      art.feet.forEach(({name,foot,leg},i)=>{
+        const [hx,hy,home,w]=specs[i],sign=i===0||i===3?1:-1;
+        let fx=home+stride*sign*12,fy=-Math.max(0,stride*sign)*6;
+        if(name==='front'&&reaching){fx=pose.paw.x-17;fy=pose.paw.y+1;}
+        const ax=fx,ay=fy-4,kx=(hx+ax)/2+(name.startsWith('back')?-3:2),ky=(hy+ay)/2;
+        leg.setAttribute('d','M'+(hx-w)+' '+hy+'Q'+hx+' '+(hy-5)+' '+(hx+w)+' '+hy+'C'+(kx+w)+' '+(ky-3)+' '+(ax+4)+' '+(ay-5)+' '+(ax+4)+' '+ay+'Q'+ax+' '+(ay+3)+' '+(ax-4)+' '+ay+'C'+(ax-4)+' '+(ay-5)+' '+(kx-w)+' '+ky+' '+(hx-w)+' '+hy+'Z');
+        transform(foot,'translate('+fx+' '+fy+')');
+      });
       art.paw.setAttribute('cx', pose.paw.x);
       art.paw.setAttribute('cy', pose.paw.y);
       const bite = pose.food?.visible ?? 0;
@@ -236,8 +254,7 @@
       const blink = !still && ((ms + (art.root.id === 'mouse' ? 810 : 1540)) % 4410) > 4260;
       opacity(art.eye, blink ? 0 : 1);
       opacity(art.lid, blink ? 1 : 0);
-      opacity(art.mouth, opening > 0 ? 1 : 0);
-      transform(art.mouth, 'translate(0 -17) scale(1 ' + Math.max(.02, opening) + ') translate(0 17)');
+      art.mouth.setAttribute('d','M61-28q8 '+(6+opening*10).toFixed(2)+' 16-3');
       art.root.dataset.speaking = String(opening > 0);
       art.root.dataset.holding = bite > .05 ? pose.food.kind : '';
     }

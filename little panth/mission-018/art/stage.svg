@@ -44,7 +44,7 @@
       <path d="M-7-8l10 5 10 3-6-10Z" fill="#f5cd8d"/>
       <path d="M-3-4l3 2m3 2 2 1" stroke="#fff0be" stroke-width="1.8" stroke-linecap="round"/>
     </g>
-    <g data-animal-src="../../animals/mouse/mission-018.svg" data-animal-id="mouse-art"/>
+    <g data-animal-src="../../animals/mouse/character.svg" data-animal-id="mouse" data-animal-instance="mouse-art"/>
   </defs>
   <g data-camera-depth="-.16">
     <rect x="-95" y="-55" width="1470" height="830" fill="#d9b382"/>

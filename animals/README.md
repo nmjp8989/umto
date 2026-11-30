@@ -21,7 +21,7 @@ This is the central SVG source library for Little Panth. The original art and ri
 | jackal | Mission 024 |
 | lion | Mission 006 |
 | monkey | Mission 022 |
-| mouse | Missions 006, 018, 035 |
+| mouse | Shared character (006, 018, 035) |
 | ox | Original standalone asset |
 | sheep | Mission 013 sheep rig parts |
 | sparrow | Mission 009 |
@@ -95,3 +95,7 @@ The three Mission 013 sources now contain a redrawn layered cream fleece, a tape
 ### Shared dog
 
 The studio lists one dog, `dog/character.svg`, with a refined portrait and coat, smooth stance/swing timing, sit, talk and tail wag. Missions 017 and 029 use the same artwork, preserving Sheru and Moti root IDs, collar colours and story prop attachment points.
+
+### Shared mouse
+
+One `mouse/character.svg` supplies the studio and Missions 006, 018 and 035. Older duplicates are removed. Story roles retain their names and individual colour palettes through the loader. Mission 018 uses the canonical mouse with its existing food-contact cues, and Mission 035 retains bell-contact and role-specific rig IDs. The preview uses a stable four-leg in-place stance/swing cycle, separate tail and head motion, and blinking/talking.

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-121 -126 237 145">
+  <title>Mouse — shared Umto character</title>
+  <defs><linearGradient id="mouse-fur" x1=".2" y1="0" x2=".65" y2="1">
+   <stop offset="0" stop-color="#d7c9b9" />
+   <stop offset=".5" stop-color="#b5a395" />
+   <stop offset="1" stop-color="#8f817a" />
+  </linearGradient>
+<linearGradient id="mouse-ear" x2=".2" y2="1">
+   <stop stop-color="#f0c0b7" />
+   <stop offset="1" stop-color="#cf9696" />
+  </linearGradient></defs>
+  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+  <g id="mouse" stroke-linecap="round" stroke-linejoin="round" data-animal="mouse" data-role="mouse" data-support-y="626" data-rig="continuous-curves">
+   <g id="mouse-tail" data-tail="">
+    <path d="M-40-19C-66-10-104-21-108-45S-97-77-81-65" fill="none" stroke="#ac7c79" stroke-width="6" />
+    <path d="M-43-21C-70-14-100-26-105-45S-96-73-84-65" fill="none" stroke="#dfb2a3" stroke-width="2.6" />
+   </g>
+   <path id="mouse-back-far-leg" data-mouse-leg="back-far" d="M-22 -21Q-17 -26 -12 -21C-16.5 -11.5 -16 -1 -16 4Q-20 7 -24 4C-24 -1 -26.5 -8.5 -22 -21Z" fill="#bd9d8d" stroke="#957e72" stroke-width="2" />
+   <g id="mouse-back-far-foot" transform="translate(-20 8)" data-mouse-foot="back-far" data-stance="true" data-support-y="626" data-bell-contact="false">
+    <path d="M-9-5Q-7-10-2-8L4-5Q14-5 14-1L10 0H-8Q-12-1-9-5Z" fill="#c6a390" stroke="#9a7f73" stroke-width="1.8" />
+   </g>
+   <path id="mouse-front-far-leg" data-mouse-leg="front-far" d="M31.5 -24Q36 -29 40.5 -24C38 -13 31 -1 31 4Q27 7 23 4C23 -1 29 -10 31.5 -24Z" fill="#bd9d8d" stroke="#957e72" stroke-width="2" />
+   <g id="mouse-front-far-foot" transform="translate(27 8)" data-mouse-foot="front-far" data-stance="true" data-support-y="626" data-bell-contact="false">
+    <path d="M-7-6Q-4-9 1-7L5-4Q14-4 14-1L10 0H-6Q-10-1-7-6Z" fill="#c6a390" stroke="#9a7f73" stroke-width="1.8" />
+   </g>
+   <path d="M-48-15C-63-35-48-62-25-66C-4-72 14-62 25-48L39-32Q47-9 25-4L-14-2C-33 2-44-4-48-15Z" fill="url(#mouse-fur)" stroke="#88786d" stroke-width="2.8" />
+   <path d="M-11-46Q-27-33-18-11Q-7 2 15-5L31-18L21-42Z" fill="var(--mouse-belly,#f0dfc6)" opacity=".88" />
+   <path d="M-42-43Q-31-60-12-54" stroke="#eadbc9" stroke-width="3.5" fill="none" opacity=".75"/>
+   <path d="M-39-55Q-31-62-22-61M-46-36Q-44-42-39-44M-30-12Q-23-9-17-10" fill="none" stroke="#e6d5c4" stroke-width="1.6" opacity=".65"/>
+   <path id="mouse-back-leg" data-mouse-leg="back" d="M-38.5 -24Q-31 -29 -23.5 -24C-27 -13 -28 -1 -28 4Q-32 7 -36 4C-36 -1 -42 -10 -38.5 -24Z" fill="#d6b09d" stroke="#9e8177" stroke-width="2.2" />
+   <g id="mouse-back-foot" transform="translate(-32 8)" data-mouse-foot="back" data-stance="true" data-support-y="626" data-bell-contact="false">
+    <path d="M-11-6Q-9-12-2-9L4-6Q17-6 17-1L12 0H-10Q-15-1-11-6Z" fill="#d6b09d" stroke="#9e8177" stroke-width="2.2" />
+    <path d="M5-1L5-4M11-1L10-4" stroke="#ad8c7f" stroke-width="1.3" />
+   </g>
+   <path id="mouse-front-leg" data-mouse-leg="front" d="M26 -25Q32 -30 38 -25C41.5 -13.5 39 -1 39 4Q35 7 31 4C31 -1 29.5 -10.5 26 -25Z" fill="#ddbaa5" stroke="#9e8177" stroke-width="2.2" />
+   <g id="mouse-front-foot" transform="translate(35 8)" data-mouse-foot="front" data-stance="true" data-support-y="626" data-bell-contact="false">
+    <path d="M-8-7Q-5-11 1-8L6-5Q17-5 17-1L12 0H-7Q-12-1-8-7Z" fill="#ddbaa5" stroke="#9e8177" stroke-width="2.2" />
+    <path d="M5-1L5-4M11-1L10-4" stroke="#ad8c7f" stroke-width="1.3" />
+    <g data-contact-paw="" transform="translate(17 -1)" />
+   </g>
+   <g id="mouse-head" data-face="mouse" data-head="">
+    <path d="M42-73C29-91 38-113 54-110C73-107 77-83 60-69Z" fill="url(#mouse-fur)" stroke="#8a7b70" stroke-width="2.8" />
+    <path d="M48-78C40-89 44-103 54-101Q70-96 59-78Z" fill="url(#mouse-ear)" />
+    <path d="M9-64C4-87 23-98 43-88C57-82 60-66 64-57L84-44Q92-37 79-28L59-18Q37-13 22-25C11-34 4-48 9-64Z" fill="url(#mouse-fur)" stroke="#88786d" stroke-width="2.8" />
+    <path d="M23-24Q38-15 59-23L79-32Q74-44 57-44L44-36Z" fill="var(--mouse-belly,#f0dfc6)" />
+    <path d="M12-65C-10-67-19-88-8-103C3-119 27-116 34-97C40-82 29-67 12-65Z" fill="url(#mouse-fur)" stroke="#8b7c72" stroke-width="2.7" />
+    <path d="M10-74C-4-75-10-91-2-100C7-110 22-105 25-94Q28-79 10-74Z" fill="url(#mouse-ear)" />
+    <path d="M-2-95Q4-104 15-98" fill="none" stroke="#f2cfc0" stroke-width="3" opacity=".8" />
+    <path d="M38-73Q48-78 55-70" stroke="#8d7664" stroke-width="2.5" fill="none" />
+    <g id="mouse-eye" data-eye="">
+     <ellipse cx="48" cy="-59" rx="8.4" ry="9.8" fill="#f6ead6" stroke="#8c776c" stroke-width="1.1"/>
+     <ellipse cx="49.2" cy="-59" rx="6.1" ry="7.4" fill="#71503e"/>
+     <ellipse cx="50" cy="-59" rx="4.2" ry="5.5" fill="#332b29"/>
+     <circle cx="47.8" cy="-62.3" r="2.3" fill="#fff9ed"/>
+    </g>
+    <path id="mouse-lid" data-lid="" d="M41-59Q48-54 55-59" fill="none" stroke="#766459" stroke-width="2.5" opacity="0" />
+    <path d="M78-45Q87-50 91-43Q91-37 82-36Q77-38 78-45" fill="#ba7a7a" />
+    <path d="M83-44l3 1" stroke="#f2c0b5" stroke-width="2" />
+    <path id="mouse-mouth" data-mouth="" d="M61-28q8 6 16-3" stroke="#885e57" stroke-width="2.5" fill="none" />
+    <path d="M67-37Q82-42 100-48M69-32Q87-33 105-31M67-28Q84-24 98-17" stroke="#8b7569" stroke-width="1.25" fill="none" opacity=".78"/>
+    <g fill="#9e8674">
+     <circle cx="65" cy="-36" r="1.2" />
+     <circle cx="61" cy="-32" r="1.2" />
+    </g>
+   </g>
+  </g>
+</svg>

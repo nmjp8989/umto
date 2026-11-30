@@ -1,5 +1,6 @@
 // Original source SVGs, including mission-specific variants; sheep assembles all three rig parts.
 window.UmtoAnimalCatalog = [
+  { "id":"mouse/character", "file":"mouse/character.svg", "root":"mouse", "name":"Mouse", "category":"mammals", "rig":"mouse6", "mission":6, "sourceVersion":"shared-pets-20261129-17", "modes":["idle","walk","run","talk"], "motionBounds":{"idle":[-119,-127,235,141],"walk":[-124,-129,247,146],"run":[-126,-131,250,150],"talk":[-119,-127,235,141]} },
   { "id":"dog/character", "file":"dog/character.svg", "root":"dog", "name":"Dog", "category":"mammals", "rig":"dog", "mission":17, "sourceVersion":"shared-pets-20261129-16", "modes":["idle","walk","run","sit","talk"], "motionBounds":{"idle":[-180,-177,338,190],"walk":[-185,-180,351,195],"run":[-190,-184,365,203],"sit":[-185,-181,348,194],"talk":[-180,-177,338,190]} },
   {
     "id": "fox/character",
@@ -134,66 +135,6 @@ window.UmtoAnimalCatalog = [
       "talk"
     ],
     "palette": "monkey"
-  },
-  {
-    "id": "mouse/mission-006",
-    "file": "mouse/mission-006.svg",
-    "root": "mouse",
-    "name": "Mouse · Lion story",
-    "category": "mammals",
-    "rig": "mouse6",
-    "mission": 6,
-    "modes": [
-      "idle",
-      "walk",
-      "run",
-      "talk"
-    ]
-  },
-  {
-    "id": "mouse/young-035",
-    "file": "mouse/young-035.svg",
-    "root": "mouse-young",
-    "name": "Young mouse",
-    "category": "mammals",
-    "rig": "mouse35",
-    "mission": 35,
-    "modes": [
-      "idle",
-      "walk",
-      "run",
-      "talk"
-    ]
-  },
-  {
-    "id": "mouse/friend-035",
-    "file": "mouse/friend-035.svg",
-    "root": "mouse-friend",
-    "name": "Friend mouse",
-    "category": "mammals",
-    "rig": "mouse35",
-    "mission": 35,
-    "modes": [
-      "idle",
-      "walk",
-      "run",
-      "talk"
-    ]
-  },
-  {
-    "id": "mouse/elder-035",
-    "file": "mouse/elder-035.svg",
-    "root": "mouse-elder",
-    "name": "Elder mouse",
-    "category": "mammals",
-    "rig": "mouse35",
-    "mission": 35,
-    "modes": [
-      "idle",
-      "walk",
-      "run",
-      "talk"
-    ]
   },
   {
     "id": "ox/character",

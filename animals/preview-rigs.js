@@ -253,7 +253,22 @@ rigs.hopper=(p,r,m,t)=>drawHopper(p,pose(m,t),t,false,talk(m),opening(m,t));
   }
 function gait(m,t){const distance=moving(m)?t*(m==='run'?.16:.075)%480:0;return {x:distance,y:0,scale:1,facing:1,head:0,gesture:0,visibility:1,running:m==='run',motion:{origin:0,direction:1,distance,total:480,moving:moving(m)}};}
 rigs.mouse35=(p,r,m,t)=>{const name=r.id.replace('mouse-','');drawMouse({...p,[name+'-shadow']:stub()},{...gait(m,t),id:name},{time:t,held:false,bell:{reach:0,contact:false}},talk(m),opening(m,t),false);tx(r,'translate(0 -8)');};
-rigs.mouse6=(p,r,m,t)=>{const map={...p,'mouse-preview':r,'preview-shadow':stub()};for(const [id,n] of Object.entries(p))if(id.startsWith('mouse-'))map['preview-'+id.slice(6)]=n;drawMouse(map,{...gait(m,t),id:'preview'},{time:t,held:false,bell:{reach:0,contact:false}},talk(m),opening(m,t),false);tx(r,'translate(0 -8)');};
+rigs.mouse6=(p,r,m,t)=>{
+ const run=m==='run',travel=moving(m),phase=t/(run?480:920),bob=travel?(run?1.7:.6)*Math.cos(phase*4*Math.PI):.3*Math.sin(t/650);
+ tx(r,'translate(0 '+round(bob-8)+')');
+ for(const foot of mouseFeet){
+  const offsets=run?foot.phase:({'back':0,'front-far':.75,'back-far':.5,'front':.25}[foot.id]);
+  const step=travel?window.UmtoMotion.stride(phase+offsets,run?.46:.65,run?11:6,run?9:4.6):{x:0,lift:0,stance:true};
+  const pose={...foot,local:{x:foot.home+step.x,y:8-bob-step.lift}};
+  tx(p['mouse-'+foot.id+'-foot'],'translate('+xy(pose.local.x,pose.local.y)+')');
+  path(p['mouse-'+foot.id+'-leg'],mouseLeg(pose));
+ }
+ tx(p['mouse-tail'],'rotate('+round(Math.sin(t/290)*(travel?4:1.6))+' -40 -19)');
+ tx(p['mouse-head'],'rotate('+round(Math.sin(t/650)*1.5+(travel?Math.sin(phase*2*Math.PI)*1.2:0))+' 24 -41)');
+ const b=(t+720)%4300,blink=b>4100?Math.sin(Math.PI*(b-4100)/200)**2:0;
+ op(p['mouse-eye'],1-blink);op(p['mouse-lid'],blink);
+ path(p['mouse-mouth'],'M61-28q8 '+round(6+opening(m,t)*10)+' 16-3');
+};
 rigs.cat35=(p,r,m,t)=>{drawCat({...p,'cat-shadow':stub()},gait(m,t),{time:t,held:false},false);r.removeAttribute('transform');};
 }
 {

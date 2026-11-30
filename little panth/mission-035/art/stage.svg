@@ -62,9 +62,9 @@
   <ellipse id="friend-shadow" cx="0" cy="628" rx="34" ry="5.5" fill="url(#floor-shadow)" />
  </g>
  <g id="mice">
-  <g data-animal-src="../../animals/mouse/friend-035.svg" data-animal-id="mouse-friend"/>
-  <g data-animal-src="../../animals/mouse/elder-035.svg" data-animal-id="mouse-elder"/>
-  <g data-animal-src="../../animals/mouse/young-035.svg" data-animal-id="mouse-young"/>
+  <g data-animal-src="../../animals/mouse/character.svg" data-animal-id="mouse" data-animal-instance="mouse-friend"/>
+  <g data-animal-src="../../animals/mouse/character.svg" data-animal-id="mouse" data-animal-instance="mouse-elder"/>
+  <g data-animal-src="../../animals/mouse/character.svg" data-animal-id="mouse" data-animal-instance="mouse-young"/>
  </g>
  <ellipse id="bell-shadow" cx="558" cy="627" rx="23" ry="4.5" fill="url(#floor-shadow)" />
  <g id="bell" transform="translate(558 626)" data-support="floor" data-attached="false" stroke-linecap="round" stroke-linejoin="round">
