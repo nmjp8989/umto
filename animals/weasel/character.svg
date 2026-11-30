@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-149 -104 286 119">
+ <title>Weasel — Umto storybook character</title>
+ <desc>Slender chestnut weasel with a long flexible body, cream throat and underside, small rounded ears, short fine tail and four articulated little paws.</desc>
+ <defs>
+ <linearGradient id="weasel-coat" gradientUnits="userSpaceOnUse" x1="-22" y1="-78" x2="12" y2="1"><stop stop-color="#dbad78"/><stop offset=".24" stop-color="#bd8854"/><stop offset=".56" stop-color="#a76f42"/><stop offset="1" stop-color="#9a6440"/></linearGradient>
+ <linearGradient id="weasel-far-coat" gradientUnits="userSpaceOnUse" x1="0" y1="-56" x2="6" y2="1"><stop stop-color="#b4875a"/><stop offset="1" stop-color="#795039"/></linearGradient>
+ <linearGradient id="weasel-tail-coat" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#c28d59"/><stop offset="1" stop-color="#925f3e"/></linearGradient>
+ <linearGradient id="weasel-head-coat" x1=".1" y1="0" x2=".72" y2="1"><stop stop-color="#d9a674"/><stop offset=".5" stop-color="#bf8752"/><stop offset="1" stop-color="#a66e43"/></linearGradient>
+ <radialGradient id="weasel-cream" cx=".35" cy=".21" r=".88"><stop stop-color="#fff4dc"/><stop offset=".58" stop-color="#f0dfba"/><stop offset="1" stop-color="#d8bb94"/></radialGradient>
+ <linearGradient id="weasel-ear" x1=".08" y1="0" x2=".8" y2="1"><stop stop-color="#dfb3a0"/><stop offset="1" stop-color="#ac7a65"/></linearGradient>
+ <radialGradient id="weasel-iris" cx=".29" cy=".22" r=".86"><stop stop-color="#aa8058"/><stop offset=".42" stop-color="#79583f"/><stop offset="1" stop-color="#392d26"/></radialGradient>
+ <linearGradient id="weasel-nose" x1=".18" y1="0" x2=".85" y2="1"><stop stop-color="#b68d82"/><stop offset="1" stop-color="#77554e"/></linearGradient>
+ <clipPath id="weasel-body-clip"><path id="weasel-clip-shape" d="M-83 -46 C-88 -61 -72 -70 -51 -69 C-33 -68 -17 -65 2 -65 C24 -65 39 -70 57 -67 Q75 -63 76 -50 C79 -38 66 -30 52 -30 C32 -27 12 -32 -9 -32 Q-35 -27 -55 -28 C-73 -29 -82 -34 -83 -46Z"/></clipPath>
+ </defs>
+ <g id="weasel" stroke-linejoin="round" stroke-linecap="round">
+ <g id="weasel-tail">
+ <path id="weasel-tail-skin" d="M-76.58 -55.48 C-78.45 -55.17 -87.16 -54.3 -90.48 -53.18 C-93.81 -52.07 -98.23 -47.67 -101.21 -47.22 C-104.19 -46.76 -109.27 -48.83 -112.54 -49.81 C-115.8 -50.78 -122.51 -52.9 -125.37 -54.45 C-128.23 -55.99 -132.6 -60.35 -133.73 -61.27 Q-137.12 -62.12 -136.27 -58.73 C-135.24 -57.49 -131.44 -51.79 -128.63 -49.55 C-125.82 -47.32 -119.22 -43.92 -115.46 -42.19 C-111.71 -40.47 -104.56 -36.97 -100.79 -36.78 C-97.02 -36.6 -90.94 -40.31 -87.52 -40.82 C-84.09 -41.32 -77.06 -40.56 -75.42 -40.52Z" fill="url(#weasel-tail-coat)" stroke="#90603f" stroke-width="1.7"/>
+ <path id="weasel-tail-light" d="M-87.52 -40.82 C-89.31 -40.27 -97.02 -36.6 -100.79 -36.78 C-104.56 -36.97 -111.71 -40.47 -115.46 -42.19 C-119.22 -43.92 -126.85 -48.56 -128.63 -49.55" stroke="#e8ba85" stroke-width="1.25" opacity=".66" fill="none"/>
+ </g>
+ <g id="weasel-hind-far" data-weasel-leg="hind-far">
+ <path id="weasel-hind-far-skin" d="M-44.1 -43.72 C-43.15 -41.6 -38.21 -32.14 -37.1 -28.01 C-35.99 -23.87 -34.35 -15.37 -35.9 -13.07 C-37.44 -10.78 -46.82 -11.28 -48.52 -11 Q-39.1 -9 -39.1 -5 Q-39.1 -3 -41.47 -3 L-52.53 -3 Q-54.11 -3 -54.11 -6 Q-54.11 -9 -55.48 -11 C-53.94 -11.96 -44.72 -16.91 -44.1 -18.13 C-43.49 -19.34 -48.5 -18.08 -50.9 -19.99 C-53.3 -21.91 -60.42 -30.62 -61.9 -32.28 Q-53 -46 -44.1 -43.72Z" fill="url(#weasel-far-coat)" stroke="#855b41" stroke-width="1.3"/>
+ <path id="weasel-hind-far-crease" d="M-43.08 -15.6 Q-40 -13.7 -36.92 -15.6" stroke="#8b593b" stroke-width="1.1" opacity=".51" fill="none"/>
+ <path id="weasel-hind-far-shine" d="M-50.16 -7 Q-46.21 -8.5 -42.66 -7" stroke="#d9ac79" stroke-width="1.15" opacity=".65" fill="none"/>
+ <path id="weasel-hind-far-toes" d="M-45.42 -3.5 Q-45.02 -5 -45.74 -6.5 M-43.05 -3.5 Q-42.66 -5 -43.37 -6.5 M-41 -3.5 Q-40.6 -5 -41.31 -6.5" stroke="#795139" stroke-width=".95" opacity=".9" fill="none"/>
+ </g>
+<g id="weasel-front-far" data-weasel-leg="front-far">
+ <path id="weasel-front-far-skin" d="M47.21 -39.66 C46.41 -38.18 41.5 -31.76 41.28 -28.67 C41.06 -25.58 45.15 -19.13 45.57 -16.74 C46 -14.36 44.56 -11.78 44.4 -11 Q50.11 -9 50.11 -5 Q50.11 -3 47.74 -3 L37.47 -3 Q35.89 -3 35.89 -6 Q35.89 -9 37.6 -11 C37.71 -11.43 39.62 -12.02 38.43 -14.22 C37.23 -16.41 29.75 -23.18 28.72 -27.25 C27.69 -31.32 30.51 -42.03 30.79 -44.34 Q39 -50 47.21 -39.66Z" fill="url(#weasel-far-coat)" stroke="#855b41" stroke-width="1.3"/>
+ <path id="weasel-front-far-crease" d="M39.57 -15.48 Q42 -13.58 44.43 -15.48" stroke="#8b593b" stroke-width="1.1" opacity=".51" fill="none"/>
+ <path id="weasel-front-far-shine" d="M39.84 -7 Q43.79 -8.5 47.34 -7" stroke="#d9ac79" stroke-width="1.15" opacity=".65" fill="none"/>
+ <path id="weasel-front-far-toes" d="M44.58 -3.5 Q44.98 -5 44.26 -6.5 M46.95 -3.5 Q47.34 -5 46.63 -6.5 M49 -3.5 Q49.4 -5 48.69 -6.5" stroke="#795139" stroke-width=".95" opacity=".9" fill="none"/>
+ </g>
+ <g fill="none" stroke="#90603f" stroke-width="2.75">
+ <path id="weasel-body-outline" d="M-83 -46 C-88 -61 -72 -70 -51 -69 C-33 -68 -17 -65 2 -65 C24 -65 39 -70 57 -67 Q75 -63 76 -50 C79 -38 66 -30 52 -30 C32 -27 12 -32 -9 -32 Q-35 -27 -55 -28 C-73 -29 -82 -34 -83 -46Z"/>
+ <path id="weasel-hind-near-outline" d="M-55.32 -46.57 C-54.47 -44.14 -49.91 -33.28 -48.99 -28.57 C-48.08 -23.86 -46.84 -14.45 -48.54 -11.67 C-50.25 -8.89 -59.84 -8.5 -61.6 -8 Q-51 -6 -51 -2 Q-51 0 -54 0 L-68 0 Q-70 0 -70 -3 Q-70 -6 -70.4 -8 C-68.92 -9.23 -59.91 -15.59 -59.46 -17.13 C-59 -18.67 -64.41 -17.23 -67.01 -19.43 C-69.6 -21.63 -77.1 -31.54 -78.68 -33.43 Q-67 -48 -55.32 -46.57Z"/>
+<path id="weasel-front-near-outline" d="M62.44 -39.24 C61.57 -37.68 56.34 -31 55.96 -27.72 C55.57 -24.43 59.26 -17.56 59.57 -14.89 C59.89 -12.23 58.47 -8.93 58.3 -8 Q65 -6 65 -2 Q65 0 62 0 L49 0 Q47 0 47 -3 Q47 -6 49.7 -8 C49.8 -8.54 51.73 -9.55 50.43 -11.99 C49.12 -14.42 41.24 -21.62 40.04 -26.04 C38.85 -30.47 41.35 -42.24 41.56 -44.76 Q52 -50 62.44 -39.24Z"/>
+ </g>
+ <g id="weasel-body">
+ <path id="weasel-torso" d="M-83 -46 C-88 -61 -72 -70 -51 -69 C-33 -68 -17 -65 2 -65 C24 -65 39 -70 57 -67 Q75 -63 76 -50 C79 -38 66 -30 52 -30 C32 -27 12 -32 -9 -32 Q-35 -27 -55 -28 C-73 -29 -82 -34 -83 -46Z" fill="url(#weasel-coat)"/>
+ <g clip-path="url(#weasel-body-clip)">
+ <path id="weasel-belly" d="M-77 -39 C-62 -31 -41 -38 -26 -39 Q-3 -43 18 -40 C40 -37 56 -39 69 -48 Q76 -42 69 -32 Q53 -21 26 -27 C9 -32 -15 -33 -37 -27 Q-68 -20 -77 -39Z" fill="url(#weasel-cream)"/>
+ <path id="weasel-back-light" d="M-76 -57 C-59 -72 -35 -61 -20 -62 Q6 -68 32 -65 Q48 -70 62 -62" stroke="#efc28d" stroke-width="2.8" opacity=".7" fill="none"/>
+ <path id="weasel-fur-lines" d="M-75 -52 l7 -4 M-64 -58 l7 -2 M-51 -56 l8 1 M-34 -55 l8 1 M-17 -55 l8 -.5 M2 -54 l8 -.7 M22 -55 l7 -2 M39 -58 l7 -2 M54 -57 l7 1" stroke="#dfae7a" stroke-width="1.1" opacity=".73" fill="none"/>
+ <path id="weasel-hip" d="M-74 -46 Q-66 -57 -54 -53 Q-47 -49 -48 -42" stroke="#965e3b" stroke-width="1.45" opacity=".47" fill="none"/>
+ </g>
+ </g>
+ <g id="weasel-hind-near" data-weasel-leg="hind-near">
+ <path id="weasel-hind-near-skin" d="M-55.32 -46.57 C-54.47 -44.14 -49.91 -33.28 -48.99 -28.57 C-48.08 -23.86 -46.84 -14.45 -48.54 -11.67 C-50.25 -8.89 -59.84 -8.5 -61.6 -8 Q-51 -6 -51 -2 Q-51 0 -54 0 L-68 0 Q-70 0 -70 -3 Q-70 -6 -70.4 -8 C-68.92 -9.23 -59.91 -15.59 -59.46 -17.13 C-59 -18.67 -64.41 -17.23 -67.01 -19.43 C-69.6 -21.63 -77.1 -31.54 -78.68 -33.43 Q-67 -48 -55.32 -46.57Z" fill="url(#weasel-coat)" />
+ <path id="weasel-hind-near-crease" d="M-57.9 -14.4 Q-54 -12.5 -50.1 -14.4" stroke="#8b593b" stroke-width="1.1" opacity=".51" fill="none"/>
+ <path id="weasel-hind-near-shine" d="M-65 -4 Q-60 -5.5 -55.5 -4" stroke="#d9ac79" stroke-width="1.15" opacity=".65" fill="none"/>
+ <path id="weasel-hind-near-toes" d="M-59 -0.5 Q-58.5 -2 -59.4 -3.5 M-56 -0.5 Q-55.5 -2 -56.4 -3.5 M-53.4 -0.5 Q-52.9 -2 -53.8 -3.5" stroke="#795139" stroke-width=".95" opacity=".9" fill="none"/>
+ </g>
+<g id="weasel-front-near" data-weasel-leg="front-near">
+ <path id="weasel-front-near-skin" d="M62.44 -39.24 C61.57 -37.68 56.34 -31 55.96 -27.72 C55.57 -24.43 59.26 -17.56 59.57 -14.89 C59.89 -12.23 58.47 -8.93 58.3 -8 Q65 -6 65 -2 Q65 0 62 0 L49 0 Q47 0 47 -3 Q47 -6 49.7 -8 C49.8 -8.54 51.73 -9.55 50.43 -11.99 C49.12 -14.42 41.24 -21.62 40.04 -26.04 C38.85 -30.47 41.35 -42.24 41.56 -44.76 Q52 -50 62.44 -39.24Z" fill="url(#weasel-coat)" />
+ <path id="weasel-front-near-crease" d="M51.93 -13.44 Q55 -11.54 58.07 -13.44" stroke="#8b593b" stroke-width="1.1" opacity=".51" fill="none"/>
+ <path id="weasel-front-near-shine" d="M52 -4 Q57 -5.5 61.5 -4" stroke="#d9ac79" stroke-width="1.15" opacity=".65" fill="none"/>
+ <path id="weasel-front-near-toes" d="M58 -0.5 Q58.5 -2 57.6 -3.5 M61 -0.5 Q61.5 -2 60.6 -3.5 M63.6 -0.5 Q64.1 -2 63.2 -3.5" stroke="#795139" stroke-width=".95" opacity=".9" fill="none"/>
+ </g>
+ <g id="weasel-head" transform="translate(64 -57)">
+ <g id="weasel-ear-far">
+  <path d="M10-17Q7-31 15-33Q26-34 27-23Q27-17 22-13Z" fill="url(#weasel-head-coat)" stroke="#90603f" stroke-width="1.5"/>
+  <path d="M15-21Q13-29 18-29Q23-29 23-22Z" fill="url(#weasel-ear)"/>
+ </g>
+ <path d="M-23-4C-26-15-19-28-5-30Q12-34 26-23Q33-16 37-9Q43-5 51-3Q59 0 56 8Q54 14 43 17Q37 23 24 24Q9 28-4 21Q-19 19-23-4Z" fill="url(#weasel-head-coat)" stroke="#90603f" stroke-width="1.9"/>
+ <path d="M-19-13Q-13-25 0-27Q15-29 23-22" stroke="#f0c794" stroke-width="2.2" opacity=".76" fill="none"/>
+ <path d="M-23 3Q-14 8-4 4Q5 1 13 6Q23 9 30 3Q42-3 52 1Q59 8 52 14Q45 19 37 18Q30 26 17 24Q1 24-9 20Q-19 15-23 3Z" fill="url(#weasel-cream)"/>
+ <g id="weasel-ear-near">
+  <path d="M-14-15Q-27-18-29-28Q-30-38-20-39Q-10-40-7-30Q-4-20-14-15Z" fill="url(#weasel-head-coat)" stroke="#90603f" stroke-width="1.65"/>
+  <path d="M-16-20Q-24-22-24-29Q-24-34-19-34Q-13-34-12-28Q-10-23-16-20Z" fill="url(#weasel-ear)"/>
+  <path d="M-25-30Q-24-36-20-36" stroke="#f5d1a5" stroke-width="1.1" fill="none"/>
+ </g>
+ <path d="M-17-10Q-10-15-5-13M-18 0Q-11 3-6 0M-13 11q4 4 8 3M-4 18l5 1" stroke="#d9b183" stroke-width="1.2" fill="none" opacity=".85"/>
+ <path id="weasel-brow" d="M11-17Q20-23 28-17" stroke="#92613f" stroke-width="1.65" fill="none"/>
+ <g id="weasel-eye">
+  <path d="M10-10Q17-20 29-11Q30-2 21-1Q13 0 10-10Z" fill="#fff0d2" stroke="#87583b" stroke-width="1"/>
+  <ellipse cx="21" cy="-10" rx="7.5" ry="7.8" fill="url(#weasel-iris)"/>
+  <ellipse cx="23" cy="-10" rx="4.3" ry="5.5" fill="#372d27"/>
+  <circle cx="19.8" cy="-13.1" r="2.0" fill="#fff9e7"/><circle cx="25" cy="-6.5" r=".75" fill="#c2a079"/>
+ </g>
+ <path id="weasel-lid" d="M10-10Q20-3 29-11" fill="none" stroke="#7e543b" stroke-width="1.8" opacity="0"/>
+ <path d="M12 0Q18 3 23 1M30-3Q35-2 38 1" stroke="#be8e60" stroke-width="1.05" opacity=".76" fill="none"/>
+ <path id="weasel-cavity" d="M30 13Q43 18 52 11Q51 20 42 21Q35 20 30 13Z" fill="#704f45" opacity="0"/>
+ <path id="weasel-jaw" d="M26 15Q39 21 52 11Q53 21 43 25Q31 28 26 21Z" fill="url(#weasel-cream)" stroke="#bc9872" stroke-width=".9"/>
+ <path id="weasel-tooth" d="M46 15L50 13L48 19Z" fill="#fff6e1" opacity="0"/>
+ <path d="M32 3Q43-4 51-1Q59 1 56 9Q53 15 44 17Q35 21 28 16Q23 9 32 3Z" fill="url(#weasel-cream)"/>
+ <path d="M50-4Q56-5 59 0Q60 4 55 7Q49 5 48 1Z" fill="url(#weasel-nose)" stroke="#805a50" stroke-width=".9"/>
+ <path d="M51-2Q55-3 57 0" stroke="#e1b6a5" stroke-width="1" fill="none"/>
+ <path d="M55 7L53 11Q43 19 30 13" stroke="#92694c" stroke-width="1.25" fill="none"/>
+ <g fill="#a7825d"><circle cx="39" cy="7" r=".85"/><circle cx="43" cy="10" r=".7"/><circle cx="35" cy="11" r=".7"/></g>
+ <path d="M38 7Q21 3 11 1M35 11Q17 11 8 13M38 15Q22 21 14 25" fill="none" stroke="#fff0d4" stroke-width="1" opacity=".95"/>
+ </g>
+ </g>
+</svg>

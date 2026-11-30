@@ -171,3 +171,7 @@ New reusable library character (not yet assigned to a mission). The single-humpe
 ### Indian leopard
 
 New reusable leopard character for Aesop and other stories, with golden coat, irregular individually drawn broken rosettes, creamy underside, muscular feline shoulders, long tapering ringed tail, rounded ears, green-gold eye and soft whisker pads. Markings are not a static repeating texture: the torso carries distinct rosettes, and clipped leg and tail markings follow their articulated geometry. A behind-fill outline and common coat gradient unify the foreground shoulders and legs. Dedicated rig offers idle, four-beat walk, galloping run, low stalking walk, ground-resting sleep, roar and talk. Sleep folds the limbs, lowers the chest, relaxes the head and places the tail near the ground. The source SVG is complete at its neutral pose; no existing story is altered.
+
+### Weasel
+
+New reusable long-bodied weasel for The Bat and the Weasels and other fables. The chestnut coat, pale throat and belly, small round ears, tapered face, dark eyes, short narrow tail and compact paws distinguish it from the larger canids. The body contour and its fur highlights bend with the running spine, while the near limbs share one coat and behind-fill outline. The rig supports idle, walk, paired bounding run, curled ground rest and talk. During sleep the torso and head lower, the paws fold and the tail curls beside the body. The SVG has complete neutral artwork and no story dependency.
