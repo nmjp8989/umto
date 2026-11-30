@@ -419,3 +419,7 @@ Independent brown spider with two body segments, patterned abdomen, eight eyes (
 ### Amber scorpion
 
 Independent amber scorpion with plated abdomen, eight articulated walking legs, two independently opening pincers and a curved five-section tail. The tail begins inside the abdomen, uses an interrupted outline for a connected silhouette, and animates its stinger with the flexible centerline. Nine modes: idle, walk, crawl, run, alert, pinch, sting, sleep and talk. Uses the existing Arachnids category. Other character assets and missions remain unchanged.
+
+### Emerald cicada
+
+Independent green cicada with a segmented abdomen, translucent separately articulated forewings and hindwings, individually drawn wing veins, six jointed legs, large compound-style eyes and short antennae. Nine modes: idle, walk, fly, hover, land, sing, rest, sleep and talk. Singing animates abdominal tymbal pulses and subtle body vibrations rather than a human-style singing mouth; audio is not included. Existing assets and missions are unchanged.
