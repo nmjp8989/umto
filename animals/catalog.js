@@ -441,7 +441,7 @@ window.UmtoAnimalCatalog = [
     ]
   },
   { "id": "owl/character", "file": "owl/character.svg", "root": "owl", "name": "Owl", "category": "birds", "rig": "generic", "modes": ["idle", "fly", "talk"] },
-  { "id": "eagle/character", "file": "eagle/character.svg", "root": "eagle", "name": "Eagle", "category": "birds", "rig": "generic", "modes": ["idle", "fly", "talk"] },
+  { "id": "eagle/character", "file": "eagle/character.svg", "root": "eagle", "name": "Eagle", "category": "birds", "rig": "eagle", "modes": ["idle", "fly", "glide", "talk"], "motionBounds": {"fly": [-205,-290,405,415], "glide": [-205,-290,405,415]} },
   { "id": "peacock/character", "file": "peacock/character.svg", "root": "peacock", "name": "Peacock", "category": "birds", "rig": "generic", "modes": ["idle", "walk", "talk"] },
   { "id": "duck/character", "file": "duck/character.svg", "root": "duck", "name": "Duck", "category": "birds", "rig": "generic", "modes": ["idle", "walk", "fly", "talk"] },
   { "id": "swan/character", "file": "swan/character.svg", "root": "swan", "name": "Swan", "category": "birds", "rig": "generic", "modes": ["idle", "fly", "talk"] },

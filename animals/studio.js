@@ -63,7 +63,9 @@ async function makeModel(entry){
  try{rigs[entry.rig](parts,root,'idle',200);}catch(e){object.error=e;console.warn('Animal rig preview unavailable:',entry.name,e.message);}
  return object;
 }
-function boxFor(object){
+function boxFor(object,motion='idle'){
+ const bounds=object.entry.motionBounds?.[motion];
+ if(bounds){const [x,y,width,height]=bounds;object.box={cx:x+width/2,cy:y+height/2,width,height};return object.box;}
  let b;try{b=object.actorLayer.getBBox();}catch{}
  if(!b||!Number.isFinite(b.width)||b.width<=0||b.height<=0)b={x:-160,y:-180,width:320,height:360};
  const cx=b.x+b.width/2,cy=b.y+b.height/2,pad=Math.max(b.width,b.height)*.16+8;
@@ -89,10 +91,10 @@ function details(){
  const mission=new URL('../little panth/mission-'+String(selected.mission).padStart(3,'0')+'/',base);
  d.append(el('a',{href:mission.href,target:'_blank',rel:'noopener',class:'animal-story'},'View character in its original story ↗'));
 }
-const labels={idle:'Idle',walk:'Walk',run:'Run',talk:'Talk',fly:'Fly',wave:'Wave',sway:'Sway'};
+const labels={idle:'Idle',walk:'Walk',run:'Run',talk:'Talk',fly:'Fly',glide:'Glide',wave:'Wave',sway:'Sway'};
 function motionButtons(){
  const box=$('animalMotions');box.replaceChildren();
- for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=Boolean(model?.error);b.onclick=()=>{mode=m;time=0;last=0;frame();motionButtons();if(!reduced)start();};box.append(b);}
+ for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=Boolean(model?.error);b.onclick=()=>{mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();if(!reduced)start();};box.append(b);}
 }
 async function select(entry){
  selected=entry;const token=++serial;stop();model=null;mode='idle';time=0;mirror=false;zoom=1;$('animalZoom').value='100';$('animalOriginal').setAttribute('aria-pressed','true');$('animalMirror').setAttribute('aria-pressed','false');$('animalName').textContent=entry.name;$('animalStatus').textContent='Loading original SVG…';$('animalRigBadge').textContent=entry.rig==='static'?'STATIC SVG':'SVG RIG';$('animalSave').disabled=true;details();motionButtons();renderSelection();

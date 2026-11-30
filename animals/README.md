@@ -51,3 +51,7 @@ Open the main Umto Studio and select Animals & Birds, or use `?studio=animals`. 
 ### Horse
 
 `horse/character.svg` is a redrawn chestnut horse with a continuous neck and barrel, layered mane/tail, expressive face and four long leg silhouettes with solid single hooves. `horse/rig.js` exposes deterministic `pose(mode,time)` and `apply(parts,root,mode,time)`. Walk uses a four-beat in-place gait; run uses a faster diagonal trot with brief suspension. Distinct foreleg carpus and hind stifle/hock geometry deform with the stride; stance hoof heights remain constant. The original root, catalog ID and source path remain unchanged. Mirrored profile artwork is supported; no separately drawn front view.
+
+### Eagle
+
+`eagle/character.svg` replaces the generic eagle with an original white-headed bald eagle, hooked golden beak, detailed talons and layered folded plumage. `eagle/rig.js` animates nine individual primary feather paths per wing, continuous shoulder/wrist deformation, secondary tail movement, tucked feet, head and beak motion. Fly and glide use the same articulated wings; the studio switches to an expanded motion envelope to avoid clipping at the top of a wingbeat. Idle and talk use folded wings. The original catalog ID and source path are unchanged. The artwork is a stylized side view, not a separate front-facing flight rig.
