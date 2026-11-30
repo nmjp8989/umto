@@ -1,91 +1,49 @@
-// Rhesus macaque anatomy: a single tapered silhouette per limb, not rigid segments.
+// Continuous macaque silhouette and tapered limb curves shared by the studio and Mission 022.
 (function(g){'use strict';
-const n=v=>+v.toFixed(3),xy=p=>n(p.x)+' '+n(p.y),p=(x,y)=>({x,y}),add=(a,b,k)=>p(a.x+b.x*k,a.y+b.y*k),mix=(a,b,t)=>p(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t);
-function normal(a,b){const dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return p(-dy/l,dx/l);}
-function armShape(from,bend,to,near){
- const point=(x,y)=>({x,y}),add=(a,b,k=1)=>point(a.x+b.x*k,a.y+b.y*k),sub=(a,b)=>point(a.x-b.x,a.y-b.y),unit=v=>{const l=Math.hypot(v.x,v.y)||1;return point(v.x/l,v.y/l)},norm=v=>point(-v.y,v.x),mix=(a,b,t)=>point(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t),n=v=>+v.toFixed(3),xy=v=>n(v.x)+' '+n(v.y),smooth=t=>t*t*(3-2*t);
- const d0=Math.hypot(bend.x-from.x,bend.y-from.y),d1=Math.hypot(to.x-bend.x,to.y-bend.y);
- const u=unit(sub(bend,from)),v=unit(sub(to,bend)),sum=add(u,v),tangent=Math.hypot(sum.x,sum.y)>.12?unit(sum):u;
- const controls=[[from,add(from,u,d0*.36),add(bend,tangent,-d0*.32),bend],[bend,add(bend,tangent,d1*.32),add(to,v,-d1*.36),to]];
- const widths=[near?9.4:8.7,6.8,4.35],left=[],right=[];
- for(let j=0;j<2;j++)for(let i=j?1:0;i<=10;i++){
-  const t=i/10,[a,b,c,d]=controls[j],q0=mix(a,b,t),q1=mix(b,c,t),q2=mix(c,d,t),r0=mix(q0,q1,t),r1=mix(q1,q2,t),center=mix(r0,r1,t);
-  const diff=sub(r1,r0),normal=norm(Math.hypot(diff.x,diff.y)>.0001?unit(diff):j?v:u);
-  const w=widths[j]+(widths[j+1]-widths[j])*smooth(t);
+const n=v=>+v.toFixed(2),p=(x,y)=>({x,y}),xy=q=>n(q.x)+' '+n(q.y),add=(a,b,k=1)=>p(a.x+k*b.x,a.y+k*b.y),sub=(a,b)=>p(a.x-b.x,a.y-b.y),mix=(a,b,t)=>p(a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t),unit=v=>{const l=Math.hypot(v.x,v.y)||1;return p(v.x/l,v.y/l)},norm=v=>p(-v.y,v.x),len=v=>Math.hypot(v.x,v.y);
+function shape(from,bend,to,arm,near){
+ const d0=len(sub(bend,from)),d1=len(sub(to,bend)),u=unit(sub(bend,from)),v=unit(sub(to,bend)),sum=add(u,v),tangent=len(sum)>.12?unit(sum):unit(sub(to,from));
+ const controls=[[from,add(from,u,d0*.34),add(bend,tangent,-d0*.3),bend],[bend,add(bend,tangent,d1*.3),add(to,v,-d1*.34),to]],widths=arm?[near?9.6:8.2,6.4,4.3]:[near?12:10.4,8,4.8],left=[],right=[];
+ for(let j=0;j<2;j++)for(let i=j?1:0;i<=8;i++){
+  const t=i/8,[a,b,c,d]=controls[j],q0=mix(a,b,t),q1=mix(b,c,t),q2=mix(c,d,t),r0=mix(q0,q1,t),r1=mix(q1,q2,t),center=mix(r0,r1,t),dv=sub(r1,r0),normal=norm(len(dv)>.0001?unit(dv):j?v:u),w=widths[j]+(widths[j+1]-widths[j])*(t*t*(3-2*t));
   left.push(add(center,normal,w));right.push(add(center,normal,-w));
  }
- function curve(points){
-  return points.slice(1).map((p,i)=>{const a=points[i],pre=points[i-1]||a,post=points[i+2]||p;
-   return 'C'+xy(add(a,sub(p,pre),1/6))+' '+xy(add(p,sub(a,post),1/6))+' '+xy(p);
-  }).join('');
- }
- const reverse=right.slice().reverse();
- const skin='M'+xy(left[0])+curve(left)+'L'+xy(reverse[0])+curve(reverse)+'Q'+xy(from)+' '+xy(left[0])+'Z';
- // Keep outline away from the actual shoulder socket.
- const trim=near?4:0,l=left.slice(trim),r=right.slice(trim);
- const edge='M'+xy(l[0])+curve(l)+'M'+xy(r[0])+curve(r);
+ function curve(a){return a.slice(1).map((v,i)=>{const q=a[i],before=a[i-1]||q,after=a[i+2]||v;return 'C'+xy(add(q,sub(v,before),1/6))+' '+xy(add(v,sub(q,after),1/6))+' '+xy(v)}).join('')}
+ const r=right.slice().reverse(),skin='M'+xy(left[0])+curve(left)+'L'+xy(r[0])+curve(r)+'Q'+xy(from)+' '+xy(left[0])+'Z';
+ // A small lower-limb crease, not a line across the shoulder or hip.
+ const inside=left.slice(9,15),edge=near?'M'+xy(inside[0])+curve(inside):'M'+xy(left[0])+curve(left)+'L'+xy(r[0])+curve(r);
  return {skin,edge};
 }
-// Blend the near shoulder only; the far shoulder is naturally hidden behind the torso.
-const armMasks=new WeakMap();let armMaskSerial=0;
-function blendShoulder(node,from,bend,to){
- let record=armMasks.get(node);
- if(!record){
-  const svg=node.ownerSVGElement;
-  if(!svg)return;
-  const ns='http://www.w3.org/2000/svg',make=(tag,attrs)=>{const e=svg.ownerDocument.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e;};
-  let defs=Array.from(svg.children).find(el=>el.localName==='defs');
-  if(!defs){defs=make('defs',{});svg.prepend(defs);}
-  const id='macaque-shoulder-live-'+(++armMaskSerial);
-  const gradient=make('radialGradient',{id:id+'-fade',gradientUnits:'userSpaceOnUse',r:12.5});
-  gradient.append(make('stop',{offset:'.76','stop-color':'white','stop-opacity':0}),make('stop',{offset:1,'stop-color':'white','stop-opacity':1}));
-  const mask=make('mask',{id,maskUnits:'userSpaceOnUse',maskContentUnits:'userSpaceOnUse',style:'mask-type:alpha'});
-  const rect=make('rect',{fill:'url(#'+id+'-fade)'});mask.append(rect);defs.append(gradient,mask);
-  for(const el of node.querySelectorAll(':scope > [data-limb-skin], :scope > [data-limb-shade], :scope > [data-limb-edge]'))el.setAttribute('mask','url(#'+id+')');
-  record={gradient,mask,rect};armMasks.set(node,record);
- }
- const {gradient,mask,rect}=record;
- gradient.setAttribute('cx',from.x);gradient.setAttribute('cy',from.y);
- const x=Math.min(from.x,bend.x,to.x)-20,y=Math.min(from.y,bend.y,to.y)-20,width=Math.max(from.x,bend.x,to.x)+20-x,height=Math.max(from.y,bend.y,to.y)+20-y;
- for(const el of [mask,rect])for(const [k,v] of Object.entries({x,y,width,height}))el.setAttribute(k,v);
+function tailPath(beat=0,travel=false,sit=false){
+ const x=travel?-38:-17,y=travel?-43:sit?-22:-26;
+ return 'M'+xy(p(x,y))+' C'+xy(p(x-21,y+10))+' '+xy(p(x-39,y+15))+' '+xy(p(x-56,y+6+beat*2))+' C'+xy(p(x-78,y-5+beat*2))+' '+xy(p(x-80,y-27+beat*3))+' '+xy(p(x-70,y-38+beat*3))+' Q'+xy(p(x-67,y-42+beat*3))+' '+xy(p(x-65,y-38+beat*3))+' C'+xy(p(x-74,y-24+beat*3))+' '+xy(p(x-68,y-7+beat*2))+' '+xy(p(x-53,y-1+beat*2))+' C'+xy(p(x-35,y+6))+' '+xy(p(x-17,y-3))+' '+xy(p(x-2,y-9))+'Z';
 }
-
+const upright="M -17 -67 C -31 -64 -36 -51 -32 -38 C -36 -24 -27 -12 -15 -9 Q 5 -3 22 -13 C 34 -21 35 -35 29 -49 Q 25 -63 13 -67 Q -2 -73 -17 -67 Z",walking="M -45 -49 C -49 -61 -33 -74 -15 -73 Q 5 -72 17 -76 Q 36 -79 45 -62 C 49 -50 39 -34 25 -31 Q 0 -22 -26 -30 C -43 -33 -48 -40 -45 -49 Z";
 function limb(node,from,bend,to,groundedHand=false){
- const arm=node.hasAttribute('data-arm'),near=(node.dataset.arm??node.dataset.leg)==='near';
- if(arm){
-  const shape=armShape(from,bend,to,near);
-  node.querySelector('[data-limb-skin]').setAttribute('d',shape.skin);
-  node.querySelector('[data-limb-shade]').setAttribute('d',shape.skin);
-  node.querySelector('[data-limb-edge]').setAttribute('d',shape.edge);
-  if(near)blendShoulder(node,from,bend,to);
-  const hand=node.querySelector('[data-paw]');
-  hand.setAttribute('transform','translate('+xy(to)+')'+(!groundedHand?' rotate('+n(Math.max(-55,Math.min(55,Math.atan2(-(to.x-bend.x),to.y-bend.y)*180/Math.PI)))+')':''));
-  return;
- }
- const w0=near?10.8:9.5,w1=7.4,w2=4.9;
- const a=normal(from,bend),b=normal(from,to),c=normal(bend,to);
- const L0=add(from,a,w0),R0=add(from,a,-w0),L1=add(bend,b,w1),R1=add(bend,b,-w1),L2=add(to,c,w2),R2=add(to,c,-w2);
- const l='M'+xy(L0)+' Q'+xy(add(mix(from,bend,.54),a,w0*.88))+' '+xy(L1)+' Q'+xy(add(mix(bend,to,.54),c,w1*.92))+' '+xy(L2);
- const r=' Q'+xy(add(mix(bend,to,.54),c,-w1*.92))+' '+xy(R1)+' Q'+xy(add(mix(from,bend,.54),a,-w0*.88))+' '+xy(R0);
- const skin=l+' L'+xy(R2)+r+' Q'+xy(from)+' '+xy(L0)+'Z';
- node.querySelector('[data-limb-skin]').setAttribute('d',skin);
- node.querySelector('[data-limb-shade]').setAttribute('d',skin);
- node.querySelector('[data-limb-edge]').setAttribute('d',l+' M'+xy(R2)+r);
- const end=node.querySelector('[data-paw],[data-foot]');
- end.setAttribute('transform','translate('+xy(to)+')'+(arm&&!groundedHand?' rotate('+n(Math.max(-55,Math.min(55,Math.atan2(-(to.x-bend.x),to.y-bend.y)*180/Math.PI)))+')':''));
+ const arm=node.hasAttribute('data-arm'),near=(node.dataset.arm??node.dataset.leg)==='near',q=shape(from,bend,to,arm,near);
+ node.querySelector('[data-limb-skin]').setAttribute('d',q.skin);
+ node.querySelector('[data-limb-edge]').setAttribute('d',q.edge);
+ const hand=node.querySelector('[data-paw],[data-foot]');
+ hand.setAttribute('transform','translate('+xy(to)+')'+(arm&&!groundedHand?' rotate('+n(Math.max(-55,Math.min(55,Math.atan2(-(to.x-bend.x),to.y-bend.y)*180/Math.PI)))+')':''));
 }
-function tail(root,beat,low=false){
- const x=low?-28:-17,y=low?-39:-26;
- const d='M'+x+' '+y+' C'+(x-19)+' '+(y+7)+' '+(x-36)+' '+(y+15)+' '+(x-53)+' '+n(y+8+beat*2)+' C'+(x-70)+' '+n(y+2+beat*2)+' '+(x-77)+' '+n(y-20+beat*3)+' '+n(x-70+beat*2)+' '+n(y-33+beat*3);
- for(const el of root.querySelectorAll('[data-tail],[data-tail-light]'))el.setAttribute('d',d);
+function finish(root,travel=false,sit=false){
+ let body=travel?walking:upright;
+ if(sit){const rad=-3*Math.PI/180;body=body.replace(/(-?\d+) (-?\d+)/g,(_,x,y)=>xy(p(+x*Math.cos(rad)-(+y+30)*Math.sin(rad),-25+(+x)*Math.sin(rad)+(+y+30)*Math.cos(rad))));}
+ const limbs=[...root.querySelectorAll('[data-arm="near"] [data-limb-skin],[data-leg="near"] [data-limb-skin]')].map(el=>el.getAttribute('d'));
+ const combined=body+limbs.join('');
+ // Stroke behind opaque fill merges all internal seams, with no fading mask.
+ root.querySelector('[data-monkey-unified-outline]').setAttribute('d',combined);
+ root.querySelector('[data-monkey-unified-surface]').setAttribute('d',combined);
+ root.querySelector('[data-monkey-body]').setAttribute('transform',sit?'translate(0 5) rotate(-3 0 -30)':'');
+ root.querySelector('[data-monkey-upright-detail]').setAttribute('opacity',travel?'0':'1');
+ root.querySelector('[data-monkey-walk-detail]').setAttribute('opacity',travel?'1':'0');
 }
+function tail(root,beat,travel=false,sit=false){root.querySelector('[data-tail]').setAttribute('d',tailPath(beat,travel,sit));}
 function mouth(root,opening){
  const a=Math.max(0,Math.min(1,opening||0)),el=root.querySelector('[data-monkey-mouth]');
- if(!el)return;
- el.setAttribute('d',a>.04?'M-7-64 Q4-62 17-65 Q14 '+n(-61+6*a)+' 7 '+n(-59+6*a)+' Q-1 '+n(-58+5*a)+' -7-64Z':'M-7-64Q4-58 17-65');
+ el.setAttribute('d',a>.04?'M5-65 Q17-63 31-66 Q27 '+n(-61+5*a)+' 18 '+n(-59+5*a)+' Q10 '+n(-59+4*a)+' 5-65Z':'M5-65Q17-60 31-66');
  el.setAttribute('fill',a>.04?'#764743':'none');
- const lip=root.querySelector('[data-monkey-lower-lip]');
- if(lip)lip.setAttribute('d','M-1 '+n(-59+5*a)+' Q6 '+n(-57+6*a)+' 12 '+n(-60+5*a));
+ root.querySelector('[data-monkey-lower-lip]').setAttribute('d','M11 '+n(-60+4*a)+' Q21 '+n(-57+5*a)+' 27 '+n(-61+4*a));
 }
-g.UmtoMacaque=Object.freeze({limb,tail,mouth});
+g.UmtoMacaque=Object.freeze({limb,finish,tail,mouth});
 })(globalThis);

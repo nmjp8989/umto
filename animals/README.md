@@ -131,3 +131,7 @@ The Indian macaque is restyled to match the other Umto animals: rounded silhouet
 ### Monkey shoulder connections
 
 Arm roots are now embedded in the torso, including the transformed shoulder during quadrupedal locomotion. A smoothly tapered, two-cubic-curve arm silhouette replaces the previous angular contours. Near shoulder shading fades into the torso using a unique per-instance mask, and the shoulder outline begins below the joint. Hand centers, crown anchors, story targets and leg animation are unchanged.
+
+### Continuous macaque illustration
+
+Inspired by the peacock's careful contours and coordinated gradients, the macaque uses one opaque compound surface for the torso and near limbs. Its outline is drawn underneath that surface; the shoulder mask has been removed. The far limbs use darker fur for depth, and the near limbs use the identical user-space coat gradient. The four-legged gait has a dedicated horizontal torso, while upright gestures retain their story anchors. The face, tapered tail and coat details were redrawn. The three cap-seller monkeys retain distinct gradient palettes, crown and palm coordinates.

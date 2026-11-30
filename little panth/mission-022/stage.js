@@ -280,6 +280,20 @@
       this.monkeys = colors.map(color => {
         const root = this.parts[color + '-monkey'];
         root.append(...template.cloneNode(true).children);
+        // Keep each story monkey's coat palette while sharing exactly the same geometry.
+        const defs=svg.querySelector('defs'),palette={
+          blue:{'macaque-coat':['#d5ac7d','#b68b61','#98734e','#76553e'],'macaque-head-paint':['#dfb78b','#ac835c','#8c664b']},
+          yellow:{'macaque-coat':['#ebc28e','#cfa06b','#ad7e51','#8d603e'],'macaque-head-paint':['#efc692','#c49661','#9f6e48']},
+          green:{'macaque-coat':['#dcb08a','#bd8e65','#9d6d4d','#7e533c'],'macaque-head-paint':['#e6ba93','#b88961','#986746']}
+        }[color];
+        for(const [id,colors] of Object.entries(palette)){
+          const source=defs.querySelector('#'+id);
+          if(!source)continue;
+          const gradient=source.cloneNode(true);gradient.id=color+'-'+id;
+          [...gradient.querySelectorAll('stop')].forEach((stop,i)=>stop.setAttribute('stop-color',colors[i]));
+          defs.append(gradient);
+          root.querySelectorAll('[fill="url(#'+id+')"]').forEach(el=>el.setAttribute('fill','url(#'+gradient.id+')'));
+        }
         return { root, head: root.querySelector('[data-head]'), eyes: root.querySelector('[data-eyes]'),
           limbs: [...root.querySelectorAll('[data-arm], [data-leg]')],
           tail: [...root.querySelectorAll('[data-tail], [data-tail-light]')] };
@@ -376,18 +390,19 @@
         const front = (limb.dataset.arm ?? limb.dataset.leg) === 'near';
         const direction = front ? 1 : -1;
         const isArm = limb.hasAttribute('data-arm');
-        let from = point(direction * 14, -29);
-        let to = point(direction * 18 + 7 * step * direction, -5 - 5.5 * Math.max(0, step * direction));
+        let from = point(direction * 14, -28);
+        let to = point(direction * 19 + 7 * step * direction, -5 - 5.5 * Math.max(0, step * direction));
         if (isArm) {
           from = point(direction * 13, -54);
-          to = point(direction * (32 + 2 * beat), -12 - 4 * step * direction);
+          to = point(direction * (40 + 2 * beat), -11 - 4 * step * direction);
           if (front && pose.vine) to = local(pose.vine);
           if (front && pose.paw) to = local(pose.paw);
           if (front && pose.wave) to = between(to, point(42 + 5 * beat, -85 + 6 * beat), pose.wave);
         }
-        const bend = offset(between(from, to, .54), direction * (isArm ? 6 : 5), isArm ? 3 : -2);
+        const bend = offset(between(from, to, .5), direction * (isArm ? 10 : 8), isArm ? 3 : -5);
         window.UmtoMacaque.limb(limb,from,bend,to);
       }
+      window.UmtoMacaque.finish(root);
     }
 
     paintProps(state) {
