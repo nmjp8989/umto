@@ -109,7 +109,47 @@ function clap(seed){
  for(let b=0;b<NB;b++){const e=envelope(b,frames,s,r),a=clapCarrier(n,b,r);for(let i=0;i<n;i++){const x=i/RATE*FPS,k=Math.min(frames-1,Math.floor(x));out[i]+=a[i]*lerp(e[k],e[Math.min(k+1,frames-1)],x-Math.floor(x));}}
  return finish(out,-20,.005,.8);
 }
+// Umto addition: cinematic near-field electrical discharge accent.
+// Seeded short N-wave shocklets, clustered micro-arcs and decaying
+// broadband grit, independently mixable from the delayed thunder.
+function lightningCrackle(seed){
+ const r=rng(seed^0x4c495447),n=Math.floor(.78*RATE),out=buf(n),arc=buf(n),shock=buf(n);
+ // A few irregular groups rather than a periodic buzz or repeating click.
+ const bursts=[{at:.003,level:1,span:.065},{at:r.range(.082,.145),level:r.range(.50,.75),span:.076},{at:r.range(.19,.275),level:r.range(.31,.55),span:.105},{at:r.range(.34,.43),level:r.range(.12,.30),span:.12}];
+ function pulse(at,length,gain){
+  const k=Math.floor(at*RATE),l=Math.max(5,Math.floor(length*RATE));
+  for(let i=0;i<l&&k+i<n;i++){
+   const u=i/(l-1),edge=Math.min(1,u*10,(1-u)*8);
+   shock[k+i]+=gain*(1-2*u)*edge;
+  }
+ }
+ for(const b of bursts){
+  // First snap is broad and forceful. Micro arcs have different durations,
+  // gains and polarities, so their attack is crisp without clipping.
+  pulse(b.at,r.range(.0015,.0035),b.level*1.2);
+  click(arc,Math.floor(b.at*RATE),r.range(1700,3500),r.range(.004,.012)*RATE,b.level*1.9,r);
+  let t=b.at+r.exp(.0032);
+  while(t<b.at+b.span){
+   const decay=Math.exp(-(t-b.at)/(b.span*.61)),gain=(r.uni()<.5?-1:1)*b.level*decay*r.range(.18,.76);
+   pulse(t,r.range(.00045,.0023),gain);
+   click(arc,Math.floor(t*RATE),r.range(1350,5700),r.range(.0015,.0055)*RATE,Math.abs(gain)*1.25,r);
+   t+=r.exp(.0032);
+  }
+ }
+ // Controlled broadband sizzling air, confined to the discharge clusters.
+ const fine=white(n,r),body=white(n,r);bandpass(fine,4200,.8);bandpass(body,1150,.95);highpass(shock,260);onepole(shock,6000);
+ for(let i=0;i<n;i++){
+  const t=i/RATE;let env=0;
+  for(const b of bursts){const u=t-b.at;if(u>=0)env+=b.level*Math.min(1,u/.004)*Math.exp(-u/(b.span*.42));}
+  out[i]=shock[i]*.94+arc[i]*.84+(fine[i]*.24+body[i]*.10)*env;
+ }
+ highpass(out,210);onepole(out,7500);
+ // Preserve the transient; normalize by peak and use a gentle final tail.
+ let peak=1e-9;for(const x of out)peak=Math.max(peak,Math.abs(x));const gain=Math.min(.94/peak,db(-16)/Math.max(1e-9,rms(out)));
+ for(let i=0;i<n;i++){const t=i/RATE,tail=1-clamp((t-.60)/.18);out[i]*=gain*Math.min(1,i/24)*tail*tail;}
+ return out;
+}
 function limit(v){const a=Math.abs(v);return a<.9?v:Math.sign(v)*(.9+.099*Math.tanh((a-.9)/.099));}
-function render(kind,seed=42){seed=Number(seed)>>>0;const a=kind==='clap'?scale(clap(seed),db(-.71)):kind==='roll'?scale(withFaint(roll(seed),seed),db(-.56)):null;if(!a)throw Error('Thunder-Synth: unknown kind');for(let i=0;i<a.length;i++)a[i]=limit(a[i]);return a;}
+function render(kind,seed=42){seed=Number(seed)>>>0;const a=kind==='clap'?scale(clap(seed),db(-.71)):kind==='roll'?scale(withFaint(roll(seed),seed),db(-.56)):kind==='crackle'?lightningCrackle(seed):null;if(!a)throw Error('Thunder-Synth: unknown kind');for(let i=0;i<a.length;i++)a[i]=limit(a[i]);return a;}
 g.UmtoThunderSynth=Object.freeze({version:'0.1.0-js',upstream:'55f605981cdc27d81b5740acc9ada133715eaab5',sampleRate:RATE,render});
 })(globalThis);
