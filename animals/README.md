@@ -375,3 +375,7 @@ Independent juvenile red deer, with a smaller body, rounder face, larger eyes an
 ### Asiatic wild ass (onager)
 
 Independent wild equid inspired by the onager, with a pale sandy dun coat, cream belly and rump, dark dorsal stripe, shorter upright ears, narrow body, short mane and dark tail tuft. Uses articulated single-hoof limb geometry and independently deforming neck, ears, tail and jaw. Modes: idle, walk, trot, run, alert, kick, graze, bray and talk. The kick animates one hind leg while the other three retain ground contact. Existing mule and donkey assets remain unchanged.
+
+### Wild horse (Przewalski-inspired)
+
+Independent steppe horse inspired by Przewalski's horse: stockier golden dun body, thick neck, short rounded ears, erect mane without a long forelock, dark dorsal stripe, dark lower legs, pale muzzle and longer dark tail. Continuous articulated limbs, separate four-beat gallop footfalls and suspension, diagonal trot, independent head and ear motion, grazing, alert pose, kick, neigh and talking. Domestic horse, donkey, mule and wild ass remain unchanged.
