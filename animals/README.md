@@ -407,3 +407,7 @@ Independent olive-green crocodile with a long tapering snout, raised dorsal scut
 ### Chameleon
 
 Independent leaf-green chameleon with crested head, textured skin, two independently tracking turret-eye pupils, opposing gripping toes and a continuously regenerated curled prehensile tail. Tail bands follow the changing silhouette. The fixed, widened tail root overlaps the rump; the body outline is interrupted at the root to avoid a visible attachment seam. Ten modes: idle, walk, crawl, climb, scan, alert, catch, color-shift, sleep and talk. Catch animates aiming and an extending/retracting tongue; the climb mode animates gripping steps and partially unrolls the tail without adding a branch. Color-shift transitions gradient stops through green, teal and warm yellow palettes. Existing characters and missions remain unchanged.
+
+### House gecko
+
+Independent sandy-grey gecko with a rounded head, large slit-pupil eyes, mottled coat and five padded digits on each articulated foot. A fixed, widened tail root is buried in the rump with an interrupted body outline to prevent an attachment seam; tail bands move with the flexible tail. Ten modes: idle, walk, crawl, run, climb, alert, tail-wag, lick, sleep and talk. Climb rotates the character upright and animates gripping steps without a wall layer. No other character assets are modified.
