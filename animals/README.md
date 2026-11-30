@@ -211,3 +211,7 @@ New reusable barn swallow for The Swallow and the Crow and related fables. The c
 ### Common nightingale
 
 New reusable common nightingale for The Hawk and the Nightingale and related fables. Rounded warm-brown body, pale buff breast and throat, soft eye ring, expressive dark eye, slim bill and a distinct straight russet feathered tail distinguish it from the swallow. Individual primary and covert shapes follow a flexible wing surface during flight. The rig supports idle, perch, hop, fly, glide, sing, call and talk. Singing coordinates raised head, throat and breast motion with phrased beak movements; it is a silent animation, with story audio supplied separately. The SVG is self-contained in its standing pose and no existing mission is modified.
+
+### Shikra hawk
+
+New reusable hawk based on the Indian shikra for The Hawk and the Nightingale and other fables. Distinct from the white-headed eagle: slate-grey head and upperparts, warm rust bars across the cream breast, orange eye, yellow cere, hooked grey bill, long barred tail and independently drawn rounded wing feathers. Each articulated wing follows continuously generated shoulder-to-tip contours with separate feather bars and shafts. Talons have separate toes and curved claws. The rig supports idle, perch, walk, fly, glide, swoop, call and talk; the swoop tilts the body, partially sweeps the wings and extends the feet. Neutral SVG is standalone and no existing mission is changed.
