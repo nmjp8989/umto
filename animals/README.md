@@ -239,3 +239,7 @@ Reusable housefly for The Flies and the Honey and other fables. The three-quarte
 ### Rabbit
 
 Reusable compact cottontail-style rabbit distinct from the lean, long-eared Indian hare. The round body and cheeks, soft warm-brown coat, pale belly, fluffy white tail, shorter broad ears, expressive eye, twitching nose and rounded paws form a separate character. Foreground limb outlines are under the continuous body and near limb fills, using a common coat gradient. The paired hopping cycle has a crouch, hind-leg push-off, suspension, forepaw landing and hindpaw recovery; the legs compensate for body movement. The rig provides idle, walk, hop, run, sit, sleep, nibble, dig and talk. Neutral SVG is standalone and the existing hare and missions are unchanged.
+
+### Bay mule
+
+Reusable bay-coated mule for Aesop's mule fables. Its broad horse-like barrel, long upright ears, short dark mane, pale muzzle, dark lower legs and single strong hooves distinguish it from the horse and donkey. A shared coat gradient, continuously evaluated neck and foreground leg contours maintain a connected silhouette. The legs compensate for body bob to preserve hoof contact. Modes: idle, walk, trot, run, graze, bray and talk. A four-beat walking cycle, diagonal paired trot and faster running gait are distinct; grazing bends the neck and muzzle downward, and braying moves the head, ears and mouth. Neutral SVG is self-contained; no existing mission or character is changed.
