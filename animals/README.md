@@ -195,3 +195,7 @@ New reusable mole for The Mole and His Mother and other fables. Its compact velv
 ### Rooster
 
 New reusable domestic rooster for The Cock and the Jewel and related fables. Its prominent red comb and double wattles, pale earlobe, golden-copper neck hackles, green-black curved sickle tail, layered copper wing coverts, amber eye, separately animated beak and spurred feet distinguish it from the hen. Seven curved tail feathers and individual wing and neck feather shapes remain editable. Dedicated rig provides idle, walk, run, peck, crow, flap wings and talk. The neck pivot overlaps the breast and lowers the beak toward the ground for pecking; crow raises the head and opens the beak, with secondary tail, comb and wattle movement. The neutral SVG is self-contained; no existing mission is modified.
+
+### Indian sarus crane
+
+New reusable sarus crane for The Wolf and the Crane and other fables. This species is distinct from the stork: silver-grey layered wing plumage, bare red head and upper neck, pale crown, long pale bill and tall pink legs. Both wings have separate primary, secondary and covert feathers. A sampled, tapered neck contour is shared by the red upper neck and grey lower neck to keep the connection continuous through foraging and flight. Dedicated rig supports idle, long-stride walk, forage, fly, glide, call and talk, with a forward-extended neck and trailing legs in flight. The source SVG is complete in its neutral pose; no existing mission is changed.
