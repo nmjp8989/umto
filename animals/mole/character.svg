@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-112 -96 252 112">
+ <title>Mole — Umto storybook character</title>
+ <desc>Compact charcoal-grey mole with smooth velvety coat, small eyes, no projecting ears, tapered pink snout, five-clawed spade-like digging paws, smaller hind feet and short tail.</desc>
+ <defs>
+ <linearGradient id="mole-coat" gradientUnits="userSpaceOnUse" x1="-32" y1="-90" x2="18" y2="2"><stop stop-color="#aaa4a0"/><stop offset=".23" stop-color="#837e7d"/><stop offset=".54" stop-color="#615d60"/><stop offset=".8" stop-color="#4e494e"/><stop offset="1" stop-color="#645b60"/></linearGradient>
+ <linearGradient id="mole-far" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#746e70"/><stop offset="1" stop-color="#51494d"/></linearGradient>
+ <radialGradient id="mole-head-coat" cx=".32" cy=".19" r=".92"><stop stop-color="#b4a9a5"/><stop offset=".37" stop-color="#8b8182"/><stop offset="1" stop-color="#655c61"/></radialGradient>
+ <radialGradient id="mole-snout" cx=".35" cy=".22" r=".85"><stop stop-color="#dec0b2"/><stop offset=".5" stop-color="#bd998c"/><stop offset="1" stop-color="#99746e"/></radialGradient>
+ <linearGradient id="mole-palm" x1=".1" y1="0" x2=".82" y2="1"><stop stop-color="#e1bdae"/><stop offset=".48" stop-color="#c59b8d"/><stop offset="1" stop-color="#9d776f"/></linearGradient>
+ <linearGradient id="mole-claw" x1="0" y1="0" x2=".84" y2="1"><stop stop-color="#f5e9d3"/><stop offset=".5" stop-color="#e1d1b9"/><stop offset="1" stop-color="#bba88e"/></linearGradient>
+ <linearGradient id="mole-tail-coat" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a18e89"/><stop offset="1" stop-color="#726064"/></linearGradient>
+ <radialGradient id="mole-eye-shade" cx=".34" cy=".25" r=".8"><stop stop-color="#836b5c"/><stop offset=".5" stop-color="#53473f"/><stop offset="1" stop-color="#302b29"/></radialGradient>
+ <clipPath id="mole-body-clip"><path d="M-85-39C-89-58-73-76-53-82C-28-91 0-86 21-78C40-80 57-72 65-55Q74-38 60-24C48-10 24-9 0-12Q-26-7-49-12C-71-15-83-23-85-39Z"/></clipPath>
+ </defs>
+ <g id="mole" stroke-linejoin="round" stroke-linecap="round">
+ <g id="mole-tail">
+  <path d="M-75-36Q-88-41-96-34Q-104-28-103-22Q-100-18-96-23Q-89-31-77-28Z" fill="url(#mole-tail-coat)" stroke="#77656a" stroke-width="1.65"/>
+  <path d="M-98-28Q-92-34-86-34" fill="none" stroke="#c0a6a2" stroke-width="1.25" opacity=".8"/>
+ </g>
+ <g id="mole-hind-far" data-mole-leg="hind-far">
+ <path id="mole-hind-far-skin" d="M-60.2 -29 C-62.6 -21 -53.3 -15.2 -47.24 -8.8 Q-43 -5.6 -38.76 -8.8 C-38.76 -16 -36.2 -21.8 -37.8 -29 Q-49 -37 -60.2 -29Z" fill="url(#mole-far)" stroke="#51494e" stroke-width="1.7"/>
+ <path id="mole-hind-far-crease" d="M-53 -20.2 Q-47.5 -17 -44.2 -21.8" stroke="#c0b0ae" stroke-width="1.25" opacity=".37" fill="none"/>
+ <g id="mole-hind-far-paw" transform="translate(-43 -8.8) rotate(0) scale(0.8)"><path d="M-7-4Q-5-8 2-6Q8-6 11-1Q16-1 17 3Q17 6 12 6L-6 6Q-10 5-10 2Q-10-2-7-4Z" fill="url(#mole-palm)" stroke="#886c68" stroke-width="1.25"/>
+ <path d="M2 2l2 3M6 1l2 4M10 1l2 4" stroke="#95736b" stroke-width="1" fill="none"/>
+ <path d="M11 1Q16-1 19 2L16 4Z M12 4Q17 3 19 6L15 6Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".6"/></g>
+ </g>
+<g id="mole-front-far" data-mole-leg="front-far">
+ <path id="mole-front-far-skin" d="M4.8 -34 C2.4 -26 15.1 -19.2 22.32 -12.8 Q28 -9.6 33.68 -12.8 C33.68 -20 32.8 -26.8 31.2 -34 Q18 -42 4.8 -34Z" fill="url(#mole-far)" stroke="#51494e" stroke-width="1.7"/>
+ <path id="mole-front-far-crease" d="M14 -25.2 Q20.5 -22 22.8 -26.8" stroke="#c0b0ae" stroke-width="1.25" opacity=".37" fill="none"/>
+ <g id="mole-front-far-paw" transform="translate(28 -12.8) rotate(0) scale(0.8)"><g transform="translate(0 -5) scale(.90 1)"><path d="M-8-5C-3-12 4-11 8-7Q13-10 16-6Q21-7 22-3Q26-2 24 2Q28 5 24 9Q21 12 17 10Q13 15 8 12Q3 14-2 10Q-10 7-9 1Z" fill="url(#mole-palm)" stroke="#886c68" stroke-width="1.55"/>
+ <path d="M-7-6Q-2-9 3-7Q7-4 7 0Q3 5-3 6Q-8 5-9 1Z" fill="#a79b99" opacity=".48"/>
+ <path d="M1-4Q8-7 12-3Q16 3 11 7Q5 10 1 5Z" fill="#d8b1a0" opacity=".74"/>
+ <!-- Five wide-set digging digits, each ending in a separately shaped ivory claw. -->
+ <path d="M10-7Q13-13 17-12Q22-11 22-8L17-4Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M17-12Q23-17 27-16Q26-12 22-8L19-8Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M16-4Q20-10 24-8Q29-7 27-3L22 1Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M24-8Q30-13 34-11Q33-7 27-3L24-3Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M20 0Q25-5 29-2Q33 1 30 5L24 6Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M29-2Q36-4 39-1Q36 3 30 5L28 3Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M19 5Q25 2 28 5Q31 9 27 12L21 12Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M28 5Q35 5 36 9Q33 12 27 12L25 10Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M12 9Q17 6 21 10Q22 14 18 16L12 15Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M21 10Q27 12 27 16Q22 18 18 16L17 14Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M1-3Q5-6 8-4M4 6Q9 9 13 6M15 0l3 2" stroke="#efd0bd" stroke-width="1.1" fill="none" opacity=".82"/></g></g>
+ </g>
+ <g stroke="#61565c" fill="none" stroke-width="3.1">
+  <path id="mole-torso-outline" d="M-85-39C-89-58-73-76-53-82C-28-91 0-86 21-78C40-80 57-72 65-55Q74-38 60-24C48-10 24-9 0-12Q-26-7-49-12C-71-15-83-23-85-39Z"/>
+  <path id="mole-hind-near-outline" d="M-73 -29 C-76 -19 -64.9 -14 -58.3 -6 Q-53 -2 -47.7 -6 C-47.7 -15 -43 -20 -45 -29 Q-59 -39 -73 -29Z"/>
+<path id="mole-front-near-outline" d="M21.5 -36 C18.5 -26 33.85 -19 41.9 -11 Q49 -7 56.1 -11 C56.1 -20 56.5 -27 54.5 -36 Q38 -46 21.5 -36Z"/>
+ </g>
+ <g id="mole-body">
+  <path d="M-85-39C-89-58-73-76-53-82C-28-91 0-86 21-78C40-80 57-72 65-55Q74-38 60-24C48-10 24-9 0-12Q-26-7-49-12C-71-15-83-23-85-39Z" fill="url(#mole-coat)"/>
+  <g clip-path="url(#mole-body-clip)">
+   <path d="M-83-42Q-79-66-56-75Q-33-85-9-79Q12-76 28-72Q-1-69-17-64Q-36-67-55-61Q-75-55-83-42Z" fill="#b3a7a4" opacity=".28"/>
+   <path d="M-77-29Q-56-20-35-22Q-11-16 15-22Q39-21 61-36Q59-20 38-14Q19-9 0-12Q-28-7-49-12Q-71-15-77-29Z" fill="#3f3840" opacity=".3"/>
+   <path d="M-73-63Q-58-77-38-78Q-18-79-3-74M5-73Q20-70 34-69Q48-69 55-61" stroke="#c6b9b5" stroke-width="3.2" opacity=".6" fill="none"/>
+   <g stroke="#c5b9b6" stroke-width="1.15" fill="none" opacity=".55"><path d="M-75-49l8-6m1-10 8-4m-3 12 10-4m5-7 10-2m-7 10 10-2m5-10 8 1m-3 8 9 1m4-7 9 2m4 7 9 1m4-6 8 1m8-3 8 2m4 5 7 3M-67-35l8-2m7 9 9 1m8 4 9 1m9 1 9-1m9-1 8-2m9 3 8-3m6-9 6-4"/></g>
+   <path d="M-69-45Q-59-59-45-54Q-35-51-32-43M41-59Q29-47 33-34" fill="none" stroke="#51474e" stroke-width="1.75" opacity=".54"/>
+  </g>
+ </g>
+ <g id="mole-hind-near" data-mole-leg="hind-near">
+ <path id="mole-hind-near-skin" d="M-73 -29 C-76 -19 -64.9 -14 -58.3 -6 Q-53 -2 -47.7 -6 C-47.7 -15 -43 -20 -45 -29 Q-59 -39 -73 -29Z" fill="url(#mole-coat)" />
+ <path id="mole-hind-near-crease" d="M-64 -18 Q-57.5 -14 -53 -20" stroke="#c0b0ae" stroke-width="1.25" opacity=".37" fill="none"/>
+ <g id="mole-hind-near-paw" transform="translate(-53 -6) rotate(0) scale(1)"><path d="M-7-4Q-5-8 2-6Q8-6 11-1Q16-1 17 3Q17 6 12 6L-6 6Q-10 5-10 2Q-10-2-7-4Z" fill="url(#mole-palm)" stroke="#886c68" stroke-width="1.25"/>
+ <path d="M2 2l2 3M6 1l2 4M10 1l2 4" stroke="#95736b" stroke-width="1" fill="none"/>
+ <path d="M11 1Q16-1 19 2L16 4Z M12 4Q17 3 19 6L15 6Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".6"/></g>
+ </g>
+<g id="mole-front-near" data-mole-leg="front-near">
+ <path id="mole-front-near-skin" d="M21.5 -36 C18.5 -26 33.85 -19 41.9 -11 Q49 -7 56.1 -11 C56.1 -20 56.5 -27 54.5 -36 Q38 -46 21.5 -36Z" fill="url(#mole-coat)" />
+ <path id="mole-front-near-crease" d="M33 -25 Q40.75 -21 44 -27" stroke="#c0b0ae" stroke-width="1.25" opacity=".37" fill="none"/>
+ <g id="mole-front-near-paw" transform="translate(49 -11) rotate(0) scale(1)"><g transform="translate(0 -5) scale(.90 1)"><path d="M-8-5C-3-12 4-11 8-7Q13-10 16-6Q21-7 22-3Q26-2 24 2Q28 5 24 9Q21 12 17 10Q13 15 8 12Q3 14-2 10Q-10 7-9 1Z" fill="url(#mole-palm)" stroke="#886c68" stroke-width="1.55"/>
+ <path d="M-7-6Q-2-9 3-7Q7-4 7 0Q3 5-3 6Q-8 5-9 1Z" fill="#a79b99" opacity=".48"/>
+ <path d="M1-4Q8-7 12-3Q16 3 11 7Q5 10 1 5Z" fill="#d8b1a0" opacity=".74"/>
+ <!-- Five wide-set digging digits, each ending in a separately shaped ivory claw. -->
+ <path d="M10-7Q13-13 17-12Q22-11 22-8L17-4Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M17-12Q23-17 27-16Q26-12 22-8L19-8Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M16-4Q20-10 24-8Q29-7 27-3L22 1Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M24-8Q30-13 34-11Q33-7 27-3L24-3Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M20 0Q25-5 29-2Q33 1 30 5L24 6Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M29-2Q36-4 39-1Q36 3 30 5L28 3Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M19 5Q25 2 28 5Q31 9 27 12L21 12Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M28 5Q35 5 36 9Q33 12 27 12L25 10Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M12 9Q17 6 21 10Q22 14 18 16L12 15Z" fill="url(#mole-palm)" stroke="#916f6a" stroke-width="1.0"/>
+ <path d="M21 10Q27 12 27 16Q22 18 18 16L17 14Z" fill="url(#mole-claw)" stroke="#a48f7d" stroke-width=".75"/>
+ <path d="M1-3Q5-6 8-4M4 6Q9 9 13 6M15 0l3 2" stroke="#efd0bd" stroke-width="1.1" fill="none" opacity=".82"/></g></g>
+ </g>
+ <g id="mole-head" transform="translate(53 -46)">
+ <!-- A mole has no projecting external ears. Its small eye nestles in the velvet fur. -->
+ <path d="M-27-1C-31-19-15-32 2-31C19-32 33-20 39-11Q49-4 63 1Q73 6 68 13Q62 21 47 23Q33 30 16 27Q1 30-13 22Q-26 15-27-1Z" fill="url(#mole-head-coat)" stroke="#665b60" stroke-width="2.0"/>
+ <path d="M-22-12Q-13-28 2-27Q16-28 29-19" fill="none" stroke="#c4b7b4" stroke-width="2.45" opacity=".66"/>
+ <path d="M-20-5Q-10-15 2-13Q12-10 13-2Q7 5-4 7Q-15 8-20-5Z" fill="#b5a5a4" opacity=".25"/>
+ <path d="M-21 6Q-9 17 6 15Q18 14 27 9Q39 7 46 10Q56 15 52 21Q35 29 16 27Q0 30-13 21Z" fill="#9e908e" opacity=".48"/>
+ <path d="M-19-10l7-6m-4 12 7-5m-4 12 7-3m-5 11 7 1m7 6 7 1M-4-23l7-2m4 0 7 1" stroke="#c6b7b2" stroke-width="1.1" opacity=".68" fill="none"/>
+ <path d="M15-14Q21-18 26-14" id="mole-brow" stroke="#706269" stroke-width="1.4" fill="none"/>
+ <g id="mole-eye">
+  <path d="M15-8Q20-14 28-9Q27-2 21-2Q16-3 15-8Z" fill="#e1c8ad" stroke="#65575a" stroke-width="1"/>
+  <ellipse cx="22" cy="-8" rx="4.3" ry="4.8" fill="url(#mole-eye-shade)"/>
+  <ellipse cx="23.3" cy="-8" rx="2.7" ry="3.4" fill="#302a2c"/>
+  <circle cx="21.1" cy="-10.1" r="1.3" fill="#fff2df"/>
+ </g>
+ <path id="mole-lid" d="M15-8Q22-3 28-9" fill="none" stroke="#5e5358" stroke-width="1.65" opacity="0"/>
+ <path d="M16-1Q20 2 25 0M29-4l6 2" fill="none" stroke="#b5a2a0" stroke-width="1.0" opacity=".8"/>
+ <path id="mole-mouth-cavity" d="M36 17Q49 22 61 14Q59 23 48 25Q42 25 36 17Z" fill="#67494b" opacity="0"/>
+ <path id="mole-jaw" d="M30 18Q46 25 61 14Q62 26 49 29Q36 31 30 23Z" fill="url(#mole-snout)" stroke="#9a7775" stroke-width=".95"/>
+ <path d="M33-3Q44-3 53 1Q62 5 67 8Q71 13 65 18Q57 23 47 21Q34 23 29 15Q26 5 33-3Z" fill="url(#mole-snout)"/>
+ <g id="mole-nose">
+  <path d="M61 2Q67 0 73 5Q77 10 72 14Q68 17 61 13Q57 8 61 2Z" fill="#c9958e" stroke="#96716d" stroke-width="1.15"/>
+  <ellipse cx="67.9" cy="7" rx="2.2" ry="1.2" fill="#8c6163"/>
+  <path d="M62 4Q66 2 69 4" stroke="#efc4b7" stroke-width="1.35" fill="none"/>
+ </g>
+ <path d="M66 14L62 17Q49 26 36 17" stroke="#8f6a68" stroke-width="1.35" fill="none"/>
+ <g fill="#987d79"><circle cx="44" cy="10" r=".9"/><circle cx="48" cy="13" r=".75"/><circle cx="40" cy="14" r=".8"/></g>
+ <path d="M44 10Q25 5 10 5M40 14Q23 14 9 17M44 18Q28 24 18 28" fill="none" stroke="#e8d4cc" stroke-width="1.05" opacity=".93"/>
+ </g>
+ </g>
+</svg>

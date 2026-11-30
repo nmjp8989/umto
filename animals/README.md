@@ -187,3 +187,7 @@ New reusable Indian crested porcupine for The Porcupine and the Snakes and other
 ### Hedgehog visibility and attachment correction
 
 The short tail now begins well inside a fuller rump contour, moves and compresses with the underbelly, and disappears only during the protective tuck. The cream head is moved 28 units forward and the quill coat is slightly narrower and further back, revealing the eyes, forehead, ears and muzzle while retaining a continuous neck overlap. The curl still tucks the head beneath the coat. Neutral and animated view bounds are widened to contain the more visible head.
+
+### Mole
+
+New reusable mole for The Mole and His Mother and other fables. Its compact velvety charcoal-grey body, pointed pink snout, tiny eyes, lack of projecting external ears, broad outward-facing forepaws with five distinct ivory claws, smaller hind paws and short attached tail are drawn as editable SVG shapes. The near limbs and torso share one coat surface with behind-fill outlines. The shared mole rig supports idle, walk, run, dig, ground sleep and talk. Dig alternates forepaw lifts, reaches and backward scraping strokes, with independent nose movement and head nod. The asset has no terrain or dirt embedded, so it can be placed in any scene. No existing mission is modified.
