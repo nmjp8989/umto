@@ -251,3 +251,7 @@ Reusable brown-rat character, distinct from the shared mouse: sturdier barrel, l
 ### Indian wild boar
 
 Reusable wild boar for Aesop's wild-boar fables. A high muscular shoulder, sloping rump, grey-brown coat, 28 separately drawn crest bristles, layered fur detail, pointed ears, long snout, paired curved tusks, and short tufted tail distinguish it from the domestic pig. A common coat gradient and continuous neck and near-limb contours preserve the silhouette. The gait rig independently controls four cloven hooves, body weight and ear and tail motion. Modes: idle, walk, run, charge, root, grunt, sleep and talk. Rooting lowers the snout, charging sets a forward head position, and sleeping lowers the body with folded legs. The existing pig and missions remain unchanged.
+
+### Eurasian lynx
+
+Reusable lynx with a compact tawny spotted coat, long legs, broad furry paws, short black-tipped tail, pronounced cheek ruffs, dark ear tufts and expressive green-gold eyes. Solid spots distinguish it from the leopard's rosettes. Continuous coat contours join the four articulated limbs; the spot placement follows the moving body and limbs. Modes: idle, walk, run, stalk, pounce, sit, sleep, call and talk. A dedicated pounce cycle includes a preparatory crouch, hind-leg push-off, aerial reach and forepaw-first landing. The character is independent of existing feline rigs and does not modify any mission.
