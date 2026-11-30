@@ -379,3 +379,7 @@ Independent wild equid inspired by the onager, with a pale sandy dun coat, cream
 ### Wild horse (Przewalski-inspired)
 
 Independent steppe horse inspired by Przewalski's horse: stockier golden dun body, thick neck, short rounded ears, erect mane without a long forelock, dark dorsal stripe, dark lower legs, pale muzzle and longer dark tail. Continuous articulated limbs, separate four-beat gallop footfalls and suspension, diagonal trot, independent head and ear motion, grazing, alert pose, kick, neigh and talking. Domestic horse, donkey, mule and wild ass remain unchanged.
+
+### Chestnut foal
+
+Independent juvenile horse with a smaller rounded body, long slender legs, cream facial marking, soft dark eyes, slightly oversized ears, short chestnut mane and fluffy tail. Uses continuously articulated single-hoof limbs, a deforming neck, faster juvenile walk, diagonal trot, gallop and a separate playful jump cycle with crouch, tucked legs, flight and landing. Also includes alert, kick, graze, neigh and talk. Existing adult horses and equids remain unchanged.
