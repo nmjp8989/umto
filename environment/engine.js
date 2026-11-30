@@ -17,7 +17,7 @@ const EFFECTS=[
 {id:'water',name:'Flowing water',description:'Layered current, ripples and moving highlights.',intensity:.58,speed:1,direction:-1},
 {id:'leaves',name:'Falling leaves',description:'Fluttering, tumbling autumn leaves.',intensity:.55,speed:1,direction:1},
 {id:'clouds',name:'Clouds',description:'Slow, layered drift and weather-responsive shading.',intensity:.55,speed:1,direction:1},
-{id:'lightning',name:'Lightning',description:'Infrequent distant bolts with a soft fade.',intensity:.65,speed:1,direction:0}
+{id:'lightning',name:'Lightning',description:'Branching cloud-to-ground strikes, localized cloud light and a lingering afterglow.',intensity:.65,speed:1,direction:0}
 ];
 function defaults(){return {version:VERSION,backdrop:'landscape',effects:Object.fromEntries(EFFECTS.map(e=>[e.id,{enabled:false,intensity:e.intensity,speed:e.speed,direction:e.direction}]))};}
 function normalize(input={}){
@@ -37,6 +37,43 @@ function preset(id){const c=defaults(),p=PRESETS.find(p=>p.id===id)||PRESETS[0];
 const RIVER='M1280 393C1104 397 1008 429 904 473C788 522 645 538 508 591C372 644 267 700 162 800H1280V612C1120 588 1030 567 1015 541C980 505 1104 456 1280 420Z';
 const CLOUD='M-142 21C-162 12-153-10-133-17Q-123-49-86-47Q-66-76-28-65Q3-100 40-78Q73-82 92-51Q128-51 137-23Q168-13 161 10Q157 32 116 34L-109 35Q-133 34-142 21Z';
 const leafPaths=['M0-17Q14-12 14 1Q11 13 0 18Q-13 11-14-1Q-13-10 0-17Z','M0-17Q6-12 7-7L13-10Q15-1 9 5L12 9Q5 17 0 19Q-7 15-12 7L-8 4Q-15-3-11-10L-5-7Z','M0-16Q10-9 12 2Q9 13 0 17Q-10 11-12 0Q-10-9 0-16Z'];
+// Seeded irregular fracture paths: each strike has its own leader, forks and fine channels.
+const LIGHTNING_PERIOD=12;
+function jagged(a,b,detail,jitter,random){
+ let points=[a,b];
+ for(let level=0;level<detail;level++){
+  const next=[points[0]];
+  for(let i=0;i<points.length-1;i++){
+   const p=points[i],q=points[i+1],f=.40+random()*.20,dx=q[0]-p[0],dy=q[1]-p[1],length=Math.hypot(dx,dy)||1;
+   const offset=(random()*2-1)*jitter*Math.pow(.50,level);
+   // Deflect across the segment rather than using a regular sawtooth.
+   next.push([p[0]+dx*f-dy/length*offset,p[1]+dy*f+dx/length*offset],q);
+  }
+  points=next;
+ }
+ return points;
+}
+const linePath=points=>points.map((p,i)=>(i?'L':'M')+num(p[0])+' '+num(p[1])).join(' ');
+function lightningShape(hit){
+ const random=rnd(7349+hit*10337),x=742+random()*290,y=112+random()*37;
+ const tip=[clamp(x+(random()*2-1)*164,495,1190),446+random()*73];
+ const bend=[x+(random()*2-1)*53,221+random()*34];
+ const top=jagged([x,y],bend,3,28,random),bottom=jagged(bend,tip,4,43,random),main=top.concat(bottom.slice(1));
+ const forks=[],twigs=[];
+ for(let i=0;i<5;i++){
+  const at=clamp(Math.floor((.17+i*.135+random()*.045)*(main.length-1)),1,main.length-3),p=main[at];
+  const sign=(i%2===0?1:-1)*(hit%2===0?1:-1),reach=64+random()*118,drop=(.48+random()*.52)*reach;
+  const end=[clamp(p[0]+sign*reach,70,1210),Math.min(474,p[1]+drop)];
+  const branch=jagged(p,end,3,18+random()*15,random);
+  forks.push(branch);
+  if(i!==4){
+   const q=branch[2+Math.floor(random()*4)],side=random()>.37?sign:-sign;
+   twigs.push(jagged(q,[clamp(q[0]+side*(26+random()*58),40,1240),Math.min(485,q[1]+22+random()*60)],2,11,random));
+  }
+ }
+ const ranges=[main.slice(0,Math.ceil(main.length*.40)),main.slice(Math.ceil(main.length*.40)-1,Math.ceil(main.length*.77)),main.slice(Math.ceil(main.length*.77)-1)];
+ return {x,y,tip,main:linePath(main),sections:ranges.map(linePath),forks:forks.map(linePath),twigs:twigs.map(linePath),all:[main,...forks,...twigs].map(linePath).join(' ')};
+}
 function create(svg,initial=defaults()){
  if(!svg||svg.namespaceURI!==NS)throw Error('UmtoEnvironment.create requires an SVG element');
  const prefix='umto-env-'+(++sequence)+'-',root=node('g',{'data-umto-environment':'v1'},svg),defs=node('defs',{},root);
@@ -58,9 +95,31 @@ function create(svg,initial=defaults()){
  const cr=rnd(411);
  for(let i=0;i<7;i++){const q=node('g',{},cloudGroup),shadow=node('path',{d:CLOUD,transform:'translate(5 9)',fill:'#9fb8be',opacity:.22},q),body=node('path',{d:CLOUD,fill:'#f4f1e1',stroke:'#d0d9d0','stroke-width':1.2},q),shine=node('path',{d:'M-127-11Q-114-39-86-35Q-62-63-30-53Q2-83 35-67Q72-70 88-41Q118-40 134-16',fill:'none',stroke:'#fffaf0','stroke-width':5,opacity:.53,'stroke-linecap':'round'},q);
  clouds.push({q,body,shadow,shine,x:i*242+cr()*115,y:90+cr()*138,scale:.53+cr()*.66,velocity:12+cr()*15,alpha:.5+cr()*.43});}
+ const stormClouds=node('g',{'data-environment-lightning-cloudbank':'true'},frame);
+ const stormCloudFill=grad('lightning-cloud',[['0%','#718697'],['52%','#8c9ca9'],['100%','#5f7489']]);
+ const cloudBank=[
+  [720,100,1.0],[856,77,1.24],[1002,100,1.14],[1125,126,.88]
+ ];
+ const cloudBodies=[];
+ for(const [x,y,s] of cloudBank){
+  const c=node('g',{transform:'translate('+x+' '+y+') scale('+s+')'},stormClouds);
+  node('path',{d:CLOUD,fill:'#52677c',opacity:.21,transform:'translate(7 13)'},c);
+  cloudBodies.push(node('path',{d:CLOUD,fill:stormCloudFill,stroke:'#879ba8','stroke-width':.8},c));
+ }
  const lightningGroup=node('g',{'data-environment-effect':'lightning',opacity:0},frame);
- const boltGlow=node('path',{fill:'none',stroke:'#fff3cd','stroke-width':15,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.13},lightningGroup);
- const bolt=node('path',{fill:'none',stroke:'#fff3c8','stroke-width':3.4,'stroke-linecap':'round','stroke-linejoin':'round'},lightningGroup);
+ const halo=(id,color)=>{const r=node('radialGradient',{id:prefix+id},defs);
+  for(const [offset,opacity] of [['0%',.84],['28%',.45],['66%',.14],['100%',0]])node('stop',{offset,'stop-color':color,'stop-opacity':opacity},r);
+  return 'url(#'+prefix+id+')';};
+ const cloudLight=node('ellipse',{rx:242,ry:139,fill:halo('cloud-light','#c1d8ff'),opacity:0},lightningGroup);
+ const strikeLight=node('ellipse',{rx:133,ry:188,fill:halo('strike-light','#bdceff'),opacity:0},lightningGroup);
+ const makeChannel=(parent,color,width,opacity=1)=>node('path',{fill:'none',stroke:color,'stroke-width':width,'stroke-linecap':'round','stroke-linejoin':'round',opacity},parent);
+ const outerGlow=makeChannel(lightningGroup,'#8faff8',24,.13);
+ const midGlow=makeChannel(lightningGroup,'#aec8ff',12,.26);
+ const closeGlow=makeChannel(lightningGroup,'#c9d8ff',5.8,.66);
+ const twigGroup=node('g',{},lightningGroup),twigChannels=Array.from({length:4},()=>makeChannel(twigGroup,'#d5e5ff',.85,.74));
+ const branchGroup=node('g',{},lightningGroup),branchChannels=Array.from({length:5},(_,i)=>makeChannel(branchGroup,'#e4edff',2.1-i*.19,.94));
+ const mainChannels=[makeChannel(lightningGroup,'#fffdf5',4.25),makeChannel(lightningGroup,'#f7fbff',3.05),makeChannel(lightningGroup,'#eff7ff',1.85)];
+ let currentStrike=-1,strikeGeometry=null;
  const terrain=node('g',{'data-environment-backdrop':'terrain'},frame);
  node('path',{d:'M0 365L0 246Q122 191 264 283Q363 345 466 266Q588 169 732 270Q825 338 937 263Q1084 192 1280 280V463H0Z',fill:'#91b1ae',opacity:.77},terrain);
  node('path',{d:'M0 357Q150 250 319 328Q467 389 590 304Q721 236 838 340Q1014 249 1280 333V490H0Z',fill:'#8ba79c'},terrain);
@@ -123,12 +182,36 @@ function create(svg,initial=defaults()){
   if(visible('clouds')){const t=clock('clouds'),d=c.clouds.direction;clouds.forEach((v,i)=>{const on=i<Math.ceil(2+cloudI*5);show(v.q,on);if(!on)return;
    const x=mod(v.x+d*t*v.velocity,W+410)-205;transform(v.q,x,v.y+Math.sin(t*.08+i)*3,' scale('+num(v.scale)+')');
    put(v.q,'opacity',v.alpha*(.48+cloudI*.52));put(v.body,'fill',storm>.52?'#a2b1bb':storm>.19?'#c8d3d3':'#f4f1e1');put(v.shadow,'opacity',.22+storm*.24);put(v.shine,'opacity',.53-storm*.38);});}
+  // A single fast onset and continuous decay, not a strobe. No full-screen flashes.
+  show(stormClouds,land&&visible('lightning'));
+  put(stormClouds,'opacity',lightI*(.68+.32*storm));
   show(lightningGroup,visible('lightning'));
-  if(visible('lightning')){const t=clock('lightning')+.24,period=12,phase=mod(t,period),hit=Math.floor(t/period),fade=phase<1.05?Math.sin(Math.PI*phase/1.05)**2:0;
-   put(lightningGroup,'opacity',fade*lightI);if(fade>.001){const a=rnd(2022+hit*23),x=600+a()*440;
-    const points=[[x,26],[x-22,96],[x+8,142],[x-38,218],[x-11,243],[x-55,340]];
-    const d='M'+points.map((p,i)=>(i?'L':'')+num(p[0])+' '+p[1]).join(' ')+' M'+num(x-38)+' 218L'+num(x-88)+' 256L'+num(x-100)+' 294 M'+num(x+8)+' 142L'+num(x+49)+' 179L'+num(x+32)+' 205';
-    put(bolt,'d',d);put(boltGlow,'d',d);}}
+  if(visible('lightning')){
+   const t=clock('lightning'),phase=mod(t,LIGHTNING_PERIOD),hit=Math.floor(t/LIGHTNING_PERIOD);
+   const attack=phase<.09?Math.sin(phase/.09*Math.PI/2):1;
+   const tail=phase<.13?1:Math.exp(-(phase-.13)*5.5);
+   const envelope=phase<1.12?attack*tail*clamp((1.12-phase)/.24,0,1):0;
+   const strength=.38+.62*lightI;
+   put(lightningGroup,'opacity',envelope*strength);
+   if(envelope>.002){
+    if(currentStrike!==hit||!strikeGeometry){
+     currentStrike=hit;strikeGeometry=lightningShape(hit);
+     const shape=strikeGeometry;
+     put(outerGlow,'d',shape.all);put(midGlow,'d',[shape.main,...shape.forks].join(' '));put(closeGlow,'d',shape.main);
+     mainChannels.forEach((p,i)=>put(p,'d',shape.sections[i]));
+     branchChannels.forEach((p,i)=>put(p,'d',shape.forks[i]));
+     twigChannels.forEach((p,i)=>put(p,'d',shape.twigs[i]));
+     put(cloudLight,'cx',shape.x);put(cloudLight,'cy',shape.y+10);
+     put(strikeLight,'cx',(shape.x+shape.tip[0])/2);put(strikeLight,'cy',(shape.y+shape.tip[1])/2);
+    }
+    const after=phase<.20?1:Math.exp(-(phase-.20)*2.25);
+    put(cloudLight,'opacity',.68*after);put(strikeLight,'opacity',.42*after);
+    put(outerGlow,'opacity',.13*after);put(midGlow,'opacity',.26*after);
+    put(closeGlow,'opacity',.68*Math.max(.3,tail));put(twigGroup,'opacity',Math.max(.25,tail));
+    put(branchGroup,'opacity',Math.max(.40,tail));
+    mainChannels.forEach((p,i)=>put(p,'stroke-width',[4.25,3.05,1.85][i]*(.72+.28*lightI)));
+   }
+  }else{put(lightningGroup,'opacity',0);}
   show(waterGroup,visible('water'));
   if(visible('water')){const t=clock('water'),i=strength('water'),d=c.water.direction;waves.forEach((v,j)=>{const on=j<Math.ceil(10+64*i);show(v.q,on);if(!on)return;const x=mod(v.x+d*t*v.velocity*(.55+i*.65),W+220)-110;transform(v.q,x,v.y+Math.sin(t*.7+j*.47)*2.8*v.k);
     put(v.q,'opacity',v.alpha*(.3+.7*i)*(.81+.19*Math.sin(t*.8+j)));});}
@@ -151,5 +234,5 @@ function create(svg,initial=defaults()){
  paint(0,config);
  return Object.freeze({root,paint,getConfig:()=>normalize(config),getTime:()=>elapsed,destroy:()=>root.remove()});
 }
-g.UmtoEnvironment=Object.freeze({version:VERSION,width:W,height:H,effects:Object.freeze(EFFECTS.map(x=>Object.freeze({...x}))),presets:Object.freeze(PRESETS.map(x=>Object.freeze({...x,effects:Object.freeze({...x.effects})}))),defaults,normalize,preset,create});
+g.UmtoEnvironment=Object.freeze({version:VERSION,width:W,height:H,effects:Object.freeze(EFFECTS.map(x=>Object.freeze({...x}))),presets:Object.freeze(PRESETS.map(x=>Object.freeze({...x,effects:Object.freeze({...x.effects})}))),defaults,normalize,preset,create,lightningPeriod:LIGHTNING_PERIOD});
 })(globalThis);

@@ -9,7 +9,7 @@ A separate Studio tab at the root Umto Studio page: ?studio=environment.
 - Flowing water: perspective-scaled highlights and ripples clipped to a river.
 - Falling leaves: seeded drift, flutter, rotation and edge fading.
 - Clouds: layered drifting cloud silhouettes with storm-responsive shading.
-- Lightning: infrequent, local bolt and soft fade, without rapid full-screen flashes.
+- Lightning: deterministic irregular cloud-to-ground leaders, tapered forks, fine secondary branches, layered blue-white glow, localized cloud illumination and a smooth afterglow. Each 12-second source-time strike has a different shape. A dedicated Preview lightning strike control seeks to the next strike (or its still frame when paused). No rapid or full-screen flashes. The illustrated storm cloud bank is landscape-only.
 
 Each effect can be enabled separately or combined. Individual intensity, speed
 and direction controls, presets, playback controls, landscape or transparent
