@@ -52,8 +52,11 @@ The four seeded variations alternate sharp claps and distant rolls. The 0.44–1
 second scene-time delay after each lightning strike is unchanged.
 A separate Lightning crackle track adds an optional cinematic, near-immediate
 short electrical discharge accent (four deterministic variants). The accent
-uses clustered N-wave shocklets, decaying band-passed noise snaps and a brief
-sizzling tail. It is synchronized to visual lightning phase .055, has its own
+uses asymmetric pressure-wave shocklets, tightly clustered irregular broadband
+snaps, midrange tearing noise, high-frequency arc grit and diffuse short
+reflections. Soft saturation preserves the initial transient and raises the
+body's energy without raising the peak limit. Normal live frame lateness no
+longer trims off the first crack. It is synchronized to visual lightning phase .055, has its own
 mute/volume, is included in preview and WAV export, and can be turned off for
 a strictly delayed natural thunder effect. This is a stylized sound-design
 accent, not a claim that distant lightning makes an immediate audible sound.
@@ -79,7 +82,7 @@ All effects are synthesized locally without downloads, API credits or external
 samples. Thunder-Synth output is mono at 22.05 kHz; the mixer resamples to dual
 mono at 24 kHz and exports stereo WAV alongside existing stereo ambience.
 The browser generates and caches four three-second thunder variants and four
-0.78-second crackle variants when sound is enabled. Direct WAV rendering also generates any missing variants. Existing
+1.04-second crackle variants when sound is enabled. Direct WAV rendering also generates any missing variants. Existing
 Scenes and Little Panth missions do not automatically use these sounds yet.
 
 ## Thunder-Synth attribution

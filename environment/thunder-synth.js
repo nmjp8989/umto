@@ -109,44 +109,81 @@ function clap(seed){
  for(let b=0;b<NB;b++){const e=envelope(b,frames,s,r),a=clapCarrier(n,b,r);for(let i=0;i<n;i++){const x=i/RATE*FPS,k=Math.min(frames-1,Math.floor(x));out[i]+=a[i]*lerp(e[k],e[Math.min(k+1,frames-1)],x-Math.floor(x));}}
  return finish(out,-20,.005,.8);
 }
-// Umto addition: cinematic near-field electrical discharge accent.
-// Seeded short N-wave shocklets, clustered micro-arcs and decaying
-// broadband grit, independently mixable from the delayed thunder.
+// Umto addition: a close, violent lightning discharge accent.
+// A broadband pressure front, densely overlapping irregular shocklets,
+// and torn, noisy air follow the violent first return stroke. No oscillator,
+// periodic electrical hum, or loop of little clicks. Thunder-Synth's
+// separate statistical clap/roll models are deliberately left intact.
 function lightningCrackle(seed){
- const r=rng(seed^0x4c495447),n=Math.floor(.78*RATE),out=buf(n),arc=buf(n),shock=buf(n);
- // A few irregular groups rather than a periodic buzz or repeating click.
- const bursts=[{at:.003,level:1,span:.065},{at:r.range(.082,.145),level:r.range(.50,.75),span:.076},{at:r.range(.19,.275),level:r.range(.31,.55),span:.105},{at:r.range(.34,.43),level:r.range(.12,.30),span:.12}];
+ const r=rng(seed^0x4c495447),n=Math.floor(1.04*RATE),out=buf(n),shock=buf(n),arc=buf(n),bodyEnv=buf(n),edgeEnv=buf(n);
+ const bursts=[
+  {at:.003,level:1,span:r.range(.115,.158),rise:.0012,fall:.055},
+  {at:r.range(.155,.209),level:r.range(.58,.76),span:.098,rise:.002,fall:.046},
+  {at:r.range(.286,.354),level:r.range(.37,.54),span:.105,rise:.0028,fall:.055},
+  {at:r.range(.443,.51),level:r.range(.20,.36),span:.112,rise:.003,fall:.066},
+  {at:r.range(.60,.68),level:r.range(.085,.18),span:.10,rise:.004,fall:.075}
+ ];
+ // N-waves have a fast compression front and a longer rarefaction.
+ // Vary the two lobes, duration and sign; never make a square wave.
  function pulse(at,length,gain){
-  const k=Math.floor(at*RATE),l=Math.max(5,Math.floor(length*RATE));
+  const k=Math.floor(at*RATE),l=Math.max(7,Math.floor(length*RATE)),turn=r.range(.28,.43);
   for(let i=0;i<l&&k+i<n;i++){
-   const u=i/(l-1),edge=Math.min(1,u*10,(1-u)*8);
-   shock[k+i]+=gain*(1-2*u)*edge;
+   const u=i/(l-1),shape=u<turn?Math.pow(1-u/turn,.72):-Math.sin(PI*(u-turn)/(1-turn))*.61,edge=Math.min(1,u*20,(1-u)*6);
+   shock[k+i]+=gain*shape*edge;
   }
  }
- for(const b of bursts){
-  // First snap is broad and forceful. Micro arcs have different durations,
-  // gains and polarities, so their attack is crisp without clipping.
-  pulse(b.at,r.range(.0015,.0035),b.level*1.2);
-  click(arc,Math.floor(b.at*RATE),r.range(1700,3500),r.range(.004,.012)*RATE,b.level*1.9,r);
-  let t=b.at+r.exp(.0032);
-  while(t<b.at+b.span){
-   const decay=Math.exp(-(t-b.at)/(b.span*.61)),gain=(r.uni()<.5?-1:1)*b.level*decay*r.range(.18,.76);
-   pulse(t,r.range(.00045,.0023),gain);
-   click(arc,Math.floor(t*RATE),r.range(1350,5700),r.range(.0015,.0055)*RATE,Math.abs(gain)*1.25,r);
-   t+=r.exp(.0032);
+ function noisySnap(at,gain,wide){
+  const k=Math.floor(at*RATE);
+  click(arc,k,r.range(850,1750),r.range(.0028,.0075)*RATE,gain*(wide?1.25:.58),r);
+  click(arc,k,r.range(2050,4650),r.range(.0011,.0038)*RATE,gain*(wide?1.15:.92),r);
+ }
+ for(const [j,b] of bursts.entries()){
+  pulse(b.at,r.range(.0026,.0055),b.level*2.2);
+  noisySnap(b.at,b.level*1.7,true);
+  // The larger channel breaks into irregular clusters of micro-shocks.
+  // The initial attack is exceptionally dense, then the stream breaks up.
+  for(let t=b.at+r.exp(.0016+j*.00022);t<b.at+b.span;t+=r.exp(.0017+j*.00032)){
+   const u=(t-b.at)/b.span,gate=.57+.43*Math.sin(PI*clamp(u)*3+r.range(-.7,.7))**2;
+   const gain=b.level*Math.exp(-u*1.85)*gate*r.range(.25,1.02);
+   pulse(t,r.range(.00045,.0027),gain*(r.uni()<.5?-1:1));
+   noisySnap(t,gain,false);
+  }
+  // Short pressure surges, not a sine tone: first violent front, jagged
+  // mid-range ripping texture and quickly diminishing high frequencies.
+  const start=Math.floor(b.at*RATE),end=Math.min(n,start+Math.ceil((b.span+.25)*RATE));
+  for(let i=start;i<end;i++){const t=(i-start)/RATE,attack=clamp(t/b.rise),decay=Math.exp(-t/b.fall),ragged=.82+.18*Math.sin(t*72+j)**2;
+   bodyEnv[i]+=b.level*attack*decay*ragged;
+   edgeEnv[i]+=b.level*attack*Math.exp(-t/(b.fall*.72))*ragged;
   }
  }
- // Controlled broadband sizzling air, confined to the discharge clusters.
- const fine=white(n,r),body=white(n,r);bandpass(fine,4200,.8);bandpass(body,1150,.95);highpass(shock,260);onepole(shock,6000);
+ // Spectral design emphasizes audible pressure in 250–1200 Hz as well as
+ // the brittle 2–7 kHz edge. Tiny speakers retain the midrange tearing sound.
+ const pressure=white(n,r),growl=white(n,r),tear=white(n,r),grit=white(n,r),air=white(n,r);
+ bandpass(pressure,320,.72);bandpass(growl,880,.82);bandpass(tear,1950,.82);bandpass(grit,4300,.93);bandpass(air,6500,1.15);
+ for(const c of [pressure,growl,tear,grit,air])unit(c);
+ highpass(shock,145);onepole(shock,6500);highpass(arc,170);onepole(arc,7800);
+ // A fast-changing stochastic envelope avoids the old thin isolated snaps.
+ const rough=wobble(n,90,3.2,r);
  for(let i=0;i<n;i++){
-  const t=i/RATE;let env=0;
-  for(const b of bursts){const u=t-b.at;if(u>=0)env+=b.level*Math.min(1,u/.004)*Math.exp(-u/(b.span*.42));}
-  out[i]=shock[i]*.94+arc[i]*.84+(fine[i]*.24+body[i]*.10)*env;
+  const e=bodyEnv[i],h=edgeEnv[i],g=clamp(rough[i],.36,2.0);
+  out[i]=shock[i]*.92+arc[i]*.65+
+   (pressure[i]*.39+growl[i]*.66)*e*g+
+   (tear[i]*.55+grit[i]*.35+air[i]*.13)*h*g;
  }
- highpass(out,210);onepole(out,7500);
- // Preserve the transient; normalize by peak and use a gentle final tail.
- let peak=1e-9;for(const x of out)peak=Math.max(peak,Math.abs(x));const gain=Math.min(.94/peak,db(-16)/Math.max(1e-9,rms(out)));
- for(let i=0;i<n;i++){const t=i/RATE,tail=1-clamp((t-.60)/.18);out[i]*=gain*Math.min(1,i/24)*tail*tail;}
+ highpass(out,100);onepole(out,8300);
+ // Add short diffuse reflections, rather than repeating the same clap.
+ const dry=out.slice(),delayA=Math.round(r.range(.017,.024)*RATE),delayB=Math.round(r.range(.049,.064)*RATE),echo=dry.slice();
+ onepole(echo,1550);
+ for(let i=0;i<n;i++){if(i>=delayA)out[i]+=.15*echo[i-delayA];if(i>=delayB)out[i]+=.09*echo[i-delayB];}
+ // Shape crest factor so the initial crack has sustained energy, instead
+ // of a single large sample forcing the rest of the sound to be quiet.
+ // A soft knee retains all attacks while bounding the peak below full scale.
+ let peak=1e-9;for(const x of out)peak=Math.max(peak,Math.abs(x));
+ const drive=Math.min(8,Math.max(.35, .29/Math.max(1e-9,rms(out))));
+ for(let i=0;i<n;i++){
+  const t=i/RATE,tail=1-clamp((t-.79)/.25),v=out[i]*drive;
+  out[i]=.94*Math.tanh(v*1.65)*Math.min(1,i/12)*tail*tail;
+ }
  return out;
 }
 function limit(v){const a=Math.abs(v);return a<.9?v:Math.sign(v)*(.9+.099*Math.tanh((a-.9)/.099));}

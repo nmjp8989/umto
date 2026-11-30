@@ -1,14 +1,14 @@
 /* Umto Environment Audio — local procedural nature ambience and Thunder-Synth integration. */
 (function(g){
 'use strict';
-const RATE=24000,LOOP=16,CROSS=.65,THUNDER=3.1,CRACKLE=.78,PERIOD=12;
+const RATE=24000,LOOP=16,CROSS=.65,THUNDER=3.1,CRACKLE=1.04,PERIOD=12;
 const tracks=Object.freeze([
  Object.freeze({id:'rain',label:'Rain',detail:'Soft patter and heavier rain',volume:.80}),
  Object.freeze({id:'water',label:'River',detail:'Flowing water and bubbling currents',volume:.78}),
  Object.freeze({id:'wind',label:'Wind',detail:'Low gusts and airy movement',volume:.70}),
  Object.freeze({id:'leaves',label:'Leaves',detail:'Gentle rustling',volume:.58}),
  Object.freeze({id:'snow',label:'Winter air',detail:'Soft, muffled winter ambience',volume:.48}),
- Object.freeze({id:'crackle',effect:'lightning',label:'Lightning crackle',detail:'Sharp electrical snap and clustered arcs',volume:.72}),
+ Object.freeze({id:'crackle',effect:'lightning',label:'Lightning crackle',detail:'Violent pressure crack, tearing arcs and sizzling decay',volume:.72}),
  Object.freeze({id:'lightning',label:'Thunder',detail:'Thunder-Synth thunderclaps and rolling thunder',volume:.65})
 ]);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -184,7 +184,7 @@ function create(){
   if(!ctx||ctx.state!=='running')return;
   if(!playing){if(live)setSilent();return;}
   const mix=normalize(input),now=Math.max(0,number(time,0)),speed=number(config?.effects?.lightning?.speed,1),was=live,prev=lastTime;
-  if(!live){live=true;gain(master.gain,mix.master*.85,.09);}
+  if(!live){live=true;gain(master.gain,mix.master*.85,.022);}
   else if(Math.abs(masterTarget-mix.master*.85)>.001)gain(master.gain,mix.master*.85,.09);
   masterTarget=mix.master*.85;
   for(const t of tracks){if(isStrikeTrack(t.id))continue;const target=volume(config,mix,t.id),v=target>0?ensureLoop(t.id):loops.get(t.id);if(v&&Math.abs(v.value-target)>.001){v.value=target;gain(v.amp.gain,target,.14);}}
@@ -193,7 +193,12 @@ function create(){
   if(was&&prev!==null&&lastSpeed===speed&&now>=prev&&now-prev<=.5*Math.max(1,rate)&&mix.master>0){
    for(const [id,events] of [['crackle',crackleCues],['lightning',cues]]){
     const v=volume(config,mix,id);if(v<=0)continue;
-    for(const c of events(prev,now,config))shot(id,c.variant,v,0,rate,Math.max(0,now-c.time));
+    for(const c of events(prev,now,config)){
+     // Never trim a brief pressure-crack transient for normal frame lateness.
+     // Large seeks are already rejected by the surrounding discontinuity guard.
+     const lateness=Math.max(0,now-c.time),offset=id==='crackle'&&lateness<=.15*Math.max(1,rate)?0:lateness;
+     shot(id,c.variant,v,0,rate,offset);
+    }
    }
   }
   lastTime=now;lastSpeed=speed;
