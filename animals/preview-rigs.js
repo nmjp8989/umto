@@ -503,24 +503,31 @@ const methods={
       }
     }
 };rigs.monkey=(p,r,m,t)=>{
- const movingNow=moving(m),run=m==='run',cycle=t/(run?600:1250),phase=cycle*Math.PI*2,beat=Math.sin(t/440),bob=movingNow?-(run?2.7:.95)*(1-Math.cos(phase*2))/2:Math.sin(t/730)*.2;
+ const travel=moving(m),run=m==='run',sit=m==='sit',cycle=t/(run?570:1100),phase=cycle*Math.PI*2,beat=Math.sin(t/440);
+ const bob=travel?-(run?1.9:.8)*(1-Math.cos(phase*2))/2:.25*Math.sin(t/730);
  tx(r,'translate(0 '+round(bob)+')');op(r,1);
- const head=r.querySelector('[data-head]'),eyes=r.querySelector('[data-eyes]');
- tx(head,'rotate('+round(movingNow?Math.sin(phase)*1.7:beat*.85)+' 0 -62)');
+ const body=r.querySelector('[data-monkey-body]'),head=r.querySelector('[data-head]'),eyes=r.querySelector('[data-eyes]');
+ tx(body,travel?'translate(0 1) rotate(68 0 -39)':sit?'translate(0 6) rotate(-4 0 -30)':'');
+ tx(head,(travel?'translate(33 23) ':sit?'translate(0 5) ':'')+'rotate('+round(travel?Math.sin(phase)*1.4:beat*.85)+' 0 -62)');
  const bt=(t+720)%4100,bl=bt>3910?Math.sin(Math.PI*(bt-3910)/190)**2:0;
- tx(eyes,'translate(0 -79.5) scale(1 '+round(1-.94*bl)+') translate(0 79.5)');
- window.UmtoMacaque.mouth(r,opening(m,t));
- window.UmtoMacaque.tail(r,beat);
+ tx(eyes,'translate(0 -80.5) scale(1 '+round(1-.94*bl)+') translate(0 80.5)');
+ window.UmtoMacaque.mouth(r,opening(m,t));window.UmtoMacaque.tail(r,beat,travel);
  for(const limb of r.querySelectorAll('[data-arm],[data-leg]')){
   const near=(limb.dataset.arm??limb.dataset.leg)==='near',side=near?1:-1,arm=limb.hasAttribute('data-arm');
-  const f=((cycle+(near?0:.5))%1+1)%1,stance=run?.48:.66,swing=f<stance?0:(f-stance)/(1-stance);
-  const step=movingNow?(f<stance?mix(1,-1,ease(f/stance)):mix(-1,1,ease(swing))):0;
-  const lift=movingNow&&f>=stance?(run?9:5.5)*Math.sin(Math.PI*swing)**2:0;
-  const from=point(side*(arm?19:14),arm?-56:-29);
-  let to=arm?point(side*(32+beat*.7)-step*(run?5:3),-12+step*3):point(side*18+step*(run?8:5),-5-lift-bob);
-  if(arm&&near&&m==='wave')to=point(40+4*Math.sin(t/230),-82+3*Math.cos(t/230));
-  const bend=offset(between(from,to,.54),side*(arm?7:5),arm?3:-2);
-  window.UmtoMacaque.limb(limb,from,bend,to);
+  let from,to,bend;
+  if(travel){
+   const shift=run?(arm?(near?0:.5):(near?.5:0)):(arm?(near?.25:.75):(near?0:.5));
+   const step=window.UmtoMotion.stride(cycle+shift,run?.48:.66,run?11:7,run?9:5);
+   const x=arm?(near?27:36):(near?-24:-13),hy=arm?(near?-43:-46):-36;
+   from=point(x,hy);to=point(x+(arm?4:-2)+step.x,(arm?-10:-5)-(near?0:1.5)-step.lift-bob);
+   bend=offset(between(from,to,.55),arm?-4:6,arm?1:-2);
+  }else{
+   from=point(side*(arm?20:14),arm?-56+(sit?6:0):-29+(sit?6:0));
+   to=arm?point(side*(sit?24:32+beat*.8),sit?-10:-12):point(side*(sit?24:18),-5-bob);
+   if(arm&&near&&m==='wave')to=point(42+4*Math.sin(t/230),-82+3*Math.cos(t/230));
+   bend=offset(between(from,to,.54),side*(arm?6:5),arm?3:-2);
+  }
+  window.UmtoMacaque.limb(limb,from,bend,to,travel&&arm);
  }
 };
 }

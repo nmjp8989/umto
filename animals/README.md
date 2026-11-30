@@ -123,3 +123,7 @@ The shared monkey is now a stylized Indian rhesus macaque: earthy golden-brown f
 ### Hen redesign
 
 The shared hen now has a rounded feathered breast, compact hen tail, layered wing, continuous neck/head, smaller red comb, wattle, expressive eyes and articulated beak. Two matching strokes are animated together for each leg; the left-facing studio walk/run advances the lifted foot in the correct direction. Peck and Cluck modes are available. Mission 020 retains its beak tip at (-46,-16), story-specific red palette and grain interactions; other source-image consumers retain the original viewBox and root placement.
+
+### Storybook monkey
+
+The Indian macaque is restyled to match the other Umto animals: rounded silhouette, warm golden-brown fur, soft dimensional highlights, friendly eyes, rounded ears, cream chest and natural muzzle. The same vector anatomy supports upright gestures and sitting, plus four-legged walk/run in the studio. Mission 022 retains its upright performance, crown coordinates and exact hand targets. Shading overlays keep existing per-monkey fur palette overrides working.

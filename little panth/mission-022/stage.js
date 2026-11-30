@@ -368,7 +368,7 @@
       const step = pose.walk == null || still ? 0 : Math.sin(pose.walk);
       const blinkTime = (ms + 720 + Math.abs(pose.x) * 3) % 4100;
       const blink = !still && blinkTime > 3910 ? Math.sin(Math.PI * (blinkTime - 3910) / 190) : 0;
-      transform(eyes, 'translate(0 -79.5) scale(1 ' + (1 - .94 * blink) + ') translate(0 79.5)');
+      transform(eyes, 'translate(0 -80.5) scale(1 ' + (1 - .94 * blink) + ') translate(0 80.5)');
       window.UmtoMacaque.tail(root,beat);
       window.UmtoMacaque.mouth(root,0);
       const local = target => point((target.x - pose.x) / (pose.face * pose.size), (target.y - pose.y) / pose.size);
@@ -379,13 +379,13 @@
         let from = point(direction * 14, -29);
         let to = point(direction * 18 + 7 * step * direction, -5 - 5.5 * Math.max(0, step * direction));
         if (isArm) {
-          from = point(direction * 19, -56);
+          from = point(direction * 20, -56);
           to = point(direction * (32 + 2 * beat), -12 - 4 * step * direction);
           if (front && pose.vine) to = local(pose.vine);
           if (front && pose.paw) to = local(pose.paw);
           if (front && pose.wave) to = between(to, point(42 + 5 * beat, -85 + 6 * beat), pose.wave);
         }
-        const bend = offset(between(from, to, .54), direction * (isArm ? 7 : 5), isArm ? 3 : -2);
+        const bend = offset(between(from, to, .54), direction * (isArm ? 6 : 5), isArm ? 3 : -2);
         window.UmtoMacaque.limb(limb,from,bend,to);
       }
     }
