@@ -440,7 +440,7 @@ window.UmtoAnimalCatalog = [
       "sway"
     ]
   },
-  { "id": "owl/character", "file": "owl/character.svg", "root": "owl", "name": "Owl", "category": "birds", "rig": "generic", "modes": ["idle", "fly", "talk"] },
+  { "id": "owl/character", "file": "owl/character.svg", "root": "owl", "name": "Owl", "category": "birds", "rig": "owl", "modes": ["idle", "fly", "glide", "talk"], "motionBounds": {"idle":[-79,-158,158,180],"talk":[-79,-158,158,180],"fly":[-220,-233,440,276],"glide":[-220,-233,440,276]} },
   { "id": "eagle/character", "file": "eagle/character.svg", "root": "eagle", "name": "Eagle", "category": "birds", "rig": "eagle", "modes": ["idle", "fly", "glide", "talk"], "motionBounds": {"fly": [-205,-290,405,415], "glide": [-205,-290,405,415]} },
   { "id": "peacock/character", "file": "peacock/character.svg", "root": "peacock", "name": "Peacock", "category": "birds", "rig": "peacock", "modes": ["idle", "display", "walk", "talk"], "motionBounds": {"idle":[-184,-215,308,232],"display":[-184,-215,308,232],"walk":[-176,-160,249,177],"talk":[-184,-215,308,232]} },
   { "id": "duck/character", "file": "duck/character.svg", "root": "duck", "name": "Duck", "category": "birds", "rig": "duck", "modes": ["idle", "walk", "swim", "fly", "talk"], "motionBounds": {"idle":[-102,-151,210,182],"walk":[-102,-151,210,182],"swim":[-102,-151,210,182],"fly":[-127,-191,235,222],"talk":[-102,-151,210,182]} },

@@ -75,3 +75,7 @@ The brown bear has a broad barrel, raised shoulder, rounded ears, broad integrat
 ### Motion smoothness
 
 Pig, horse, donkey, bear/deer, duck/swan and peacock use shared velocity-matched stance/swing curves and zero vertical lift velocity at touchdown. Their previews interpolate compatible SVG paths and transforms over a short mode transition; incompatible topology and visibility still switch discretely. The clock tolerates delayed frames without artificially slowing normal playback. These are in-place previews; travel-speed foot locking in world space is not implied.
+
+### Refined woodland portraits and owl
+
+Bear and chital stag artwork was rebuilt with shared trunk/limb colour coordinates, faded shoulder outlines, more organic contours, larger natural eyes and species-specific facial markings. Their existing velocity-matched locomotion stays intact, with softer blink transitions and redesigned jaws. The owl is a front-facing great horned owl with radial facial feathers, amber irises, ear tufts, barred breast/wing markings and detailed talons. Its own `owl/rig.js` supplies idle, fly, glide and talk, with ten articulated feather shapes on each wing. Explicit flight bounds include its full motion envelope. These are editable SVG profile/front illustrations, not a full 3D turnaround or independent new mission render.
