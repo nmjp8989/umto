@@ -12,6 +12,8 @@ const mouthProfiles=Object.freeze({
  mature:{w:60,up:3.2,low:5.4,bow:1.4,tint:.20,stroke:3.3,aperture:.91}
 });
 const legacyMouthReplacements=Object.freeze({fine:'classic',wide:'youth',smirk:'soft',gap:'youth'});
+// Shared jaw-drop weights so beard, moustache and socket shadow follow the same cue.
+const mouthOpenings=Object.freeze({closed:0,MBP:0,EE:.15,A:.8,E:.44,I:.18,O:.65,U:.2,FV:.1,L:.48,TH:.26,SH:.24,smile:.2,sad:0,laugh:1});
 function normalizeMouthStyle(style,category='',bodyType=''){
  if(Object.hasOwn(mouthStyles,style))return style;
  if(Object.hasOwn(legacyMouthReplacements,style))return legacyMouthReplacements[style];
@@ -25,8 +27,8 @@ const mouthCues=Object.freeze({
  closed:{closed:true,w:1,c:0,seam:3},
  MBP:{closed:true,w:.89,c:1,seam:.4,press:true},
  sad:{closed:true,w:.86,c:8,seam:-9},
- smile:{w:1.04,c:-10,top:4,low:30,round:.27,teeth:15},
- laugh:{w:1.06,c:-13,top:-2,low:54,round:.55,teeth:12,tongue:'low'},
+ smile:{w:1.04,c:-10,top:4,low:28,round:.32,teeth:15},
+ laugh:{w:1.06,c:-13,top:-2,low:50,round:.62,teeth:12,tongue:'low'},
  A:{w:.90,c:0,top:-14,low:53,round:.58,teeth:0,tongue:'low'},
  E:{w:.99,c:-3,top:-7,low:33,round:.30,teeth:12,tongue:'low'},
  I:{w:.93,c:-2,top:-4,low:20,round:.23,teeth:12,lowerTeeth:true},
@@ -91,10 +93,13 @@ function mouthSvg(key,style=state.mouthStyle){
  const id='mouth-cavity-'+(++mouthArtSerial);
  a+=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>`+mouthPath(d,p.cavity)+`<g clip-path="url(#${id})">`;
  a+=mouthPath(left+upper+mouthArch(w,c,Math.min(low,top+12),round,true)+'Z','#301c22','none',0,.6);
+ a+=mouthLine(`M${n(-w)} ${n(c)} Q${n(-w+8)} ${n(c+3)} ${n(-w+13)} ${n(c+9)}`,'#301c22',3,.5);
+ a+=mouthLine(`M${n(w)} ${n(c)} Q${n(w-8)} ${n(c+3)} ${n(w-13)} ${n(c+9)}`,'#301c22',3,.5);
  if(Number.isFinite(cue.teeth)){
-  const ty=cue.teeth*profile.aperture,tw=w*.96;
-  a+=mouthPath(`M${n(-tw)} ${n(top-10)} L${n(tw)} ${n(top-10)} L${n(tw*.91)} ${n(ty-5)} Q0 ${n(ty+5)} ${n(-tw*.91)} ${n(ty-5)}Z`,p.teeth);
-  a+=mouthLine(`M${n(-tw*.91)} ${n(ty-5)} Q0 ${n(ty+5)} ${n(tw*.91)} ${n(ty-5)}`,'#baab9b',1.4,.8);
+  const ty=cue.teeth*profile.aperture,tw=w*.86;
+  a+=mouthPath(`M${n(-tw)} ${n(top-8)} Q0 ${n(top-4)} ${n(tw)} ${n(top-8)} L${n(tw*.92)} ${n(ty-5)} Q0 ${n(ty+6)} ${n(-tw*.92)} ${n(ty-5)}Z`,p.teeth);
+  a+=mouthLine(`M${n(-tw*.92)} ${n(ty-5)} Q0 ${n(ty+6)} ${n(tw*.92)} ${n(ty-5)}`,'#baab9b',1.4,.8);
+  a+=mouthLine(`M0 ${n(ty-9)} L0 ${n(ty-1)}`,'#baab9b',1.2,.45);
  }
  if(cue.lowerTeeth){
   const tw=w*.68;
@@ -107,6 +112,7 @@ function mouthSvg(key,style=state.mouthStyle){
   if(mode==='raised')a+=mouthLine(`M0 ${n(y+5)} Q-2 ${n((y+low)/2)} 0 ${n(low-3)}`,'#925155',1.4,.55);
  }
  a+='</g>'+mouthPath(d,'none',p.edge,profile.stroke);
+ if(c<0)a+=mouthLine(`M${n(-w-7)} ${n(c-1)} Q${n(-w-2)} ${n(c+4)} ${n(-w+5)} ${n(c+6)}`,p.shade,2.4,.5)+mouthLine(`M${n(w+7)} ${n(c-1)} Q${n(w+2)} ${n(c+4)} ${n(w-5)} ${n(c+6)}`,p.shade,2.4,.5);
  if(cue.bite)a+=mouthLine(`M${n(-w*.59)} ${n(low+2)} Q0 ${n(low+l*.5)} ${n(w*.59)} ${n(low+2)}`,p.shade,2,.55);
  else a+=mouthLine(`M${n(-w*.38)} ${n(low+l*.60)} Q0 ${n(low+l*.84)} ${n(w*.38)} ${n(low+l*.60)}`,p.light,1.9,.46);
  return a;

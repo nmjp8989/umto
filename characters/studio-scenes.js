@@ -235,7 +235,7 @@ function animationPoster(key,index){
   const box=clone.getAttribute('viewBox').split(' ').map(Number),bg=clone.querySelector('#background');for(const [i,attr] of ['x','y','width','height'].entries())bg.setAttribute(attr,box[i]);bg.setAttribute('fill','#edf2ef');
   clone.querySelector('#torso').innerHTML=bodyRigSvg(isFloorPosture(key)?key:state.pose,'front',body||gesture);
   const covered=state.headwear&&state.headwear!=='none'&&state.headwear!=='headband';
-  const layers={face:cameraFaceOriginal,hairBack:covered?'':hairBack[state.hair],frontHair:covered?'':hairFront[state.hair],headwearBack:headwearBackSvg(state.headwear||'none'),headwearFront:headwearSvg(state.headwear||'none'),earLeft:ears[state.ears].L,earRight:ears[state.ears].R,eyebrowGroup:browSvg(p.brows),eyeGroup:animationEyesSvg(p),noseGroup:noseSvg(state.nose),beardGroup:jawBeardSvg(p.mouth),moustacheGroup:moustacheSvg(state.moustache),glassesGroup:glassesSvg(),mouthGroup:`<g transform="translate(627 ${756+state.position}) scale(${state.width/100} 1)">${mouthSvg(p.mouth)}</g>`};
+  const layers={face:cameraFaceOriginal,hairBack:covered?'':hairBack[state.hair],frontHair:covered?'':hairFront[state.hair],headwearBack:headwearBackSvg(state.headwear||'none'),headwearFront:headwearSvg(state.headwear||'none'),earLeft:ears[state.ears].L,earRight:ears[state.ears].R,eyebrowGroup:browSvg(p.brows),eyeGroup:animationEyesSvg(p),noseGroup:noseSvg(state.nose),beardGroup:jawBeardSvg(p.mouth),mouthGroup:mouthGroupMarkup(p.mouth),moustacheGroup:moustacheSvg(state.moustache,undefined,p.mouth),glassesGroup:glassesSvg()};
   for(const [id,art] of Object.entries(layers)){
    const layer=clone.querySelector('#'+id);layer.innerHTML=cameraMarkup(id,art);layer.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`);
   }
@@ -364,7 +364,7 @@ function rebuildSceneCast(){
 function paintSceneActorFace(node,p){
  const faceKey=[p.mouth,p.eyes,p.brows,p.gazeX,p.gazeY,p.wink].join(':');
  if(node.faceKey!==faceKey){
-  const parts={eyeGroup:animationEyesSvg(p),eyebrowGroup:browSvg(p.brows),mouthGroup:`<g transform="translate(627 ${756+state.position}) scale(${state.width/100} 1)">${mouthSvg(p.mouth)}</g>`,beardGroup:jawBeardSvg(p.mouth),moustacheGroup:moustacheSvg(state.moustache)};
+  const parts={eyeGroup:animationEyesSvg(p),eyebrowGroup:browSvg(p.brows),mouthGroup:mouthGroupMarkup(p.mouth),beardGroup:jawBeardSvg(p.mouth),moustacheGroup:moustacheSvg(state.moustache,undefined,p.mouth)};
   for(const [id,art] of Object.entries(parts)){node.layers[id].innerHTML=cameraMarkup(id,art);remapSceneRefs(node.layers[id],node.prefix);}node.faceKey=faceKey;
  }
  for(const id of reactionHeadIds)node.layers[id]?.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`);
