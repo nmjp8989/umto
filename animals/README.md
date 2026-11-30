@@ -343,3 +343,7 @@ Separate adult male mountain goat with tapering spiral horns, horn growth ridges
 ### Lamb
 
 Independent juvenile sheep with a scalloped ivory fleece silhouette, 45 layered body wool locks, a curly forehead and chest, hornless rounded face, soft drooping pink-lined ears, expressive horizontal pupils, a short woolly tail and small cloven hooves. Fleece stretches with the torso, while the continuous leg and neck geometry articulate underneath. Modes: idle, walk, trot, run, jump, graze, sleep, bleat and talk. Jumping includes crouch, takeoff, airborne tuck and landing. Sleep lowers the body and folds the legs. Bleating is visual only; story audio can control the mouth independently. Existing adult sheep and missions remain unchanged.
+
+### Ram
+
+Independent adult male sheep with a strong stocky silhouette, 66 layered body wool locks, dark taupe face and legs, two tapered spiral horns with individual growth ridges, horizontal pupils, short woolly tail and broad cloven hooves. Horns remain fixed to the skull while the articulated head and neck move. Modes: idle, walk, trot, run, charge, headbutt, graze, sleep, bleat and talk. Headbutting is a non-contact preview: preparatory brace, head lowering, forward thrust and recovery, with compensated hoof positions. Story scenes can supply another character and contact timing if needed. Sleep lowers the body to the ground and folds the legs. Bleating is visual only. The sheep and lamb remain independent, and existing missions are unchanged.
