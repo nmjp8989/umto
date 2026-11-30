@@ -223,3 +223,7 @@ New reusable coastal crab for The Young Crab and His Mother and related fables. 
 ### Golden freshwater fish
 
 Reusable carp-inspired freshwater fish for The Fisherman and the Little Fish and other fables. The golden coat carries 75 individually drawn scales attached to a continuously bending body contour. The tail and fins deform and articulate separately, with matching rays and highlights. The gill and mouth animate independently. A distinct frontal drawing blends into the foreshortened profile at the midpoint of the turn. Modes: idle, swim, dart, turn and talk. The Fish category is added to the studio; the neutral SVG contains all art and no existing mission is changed.
+
+### Bottlenose dolphin
+
+Reusable marine mammal for The Monkey and the Dolphin and related fables. The streamlined blue-grey coat, pale underside, rounded forehead, bottlenose beak, blowhole, dorsal fin, two pectoral flippers and horizontal paired flukes are distinct from the freshwater fish. Its body and tail share a continuously evaluated vertical bend; the dorsal fin follows that contour and the pectoral flippers articulate separately. The rig provides idle, swim, dart, glide, leap, dive and talk. Leap and dive animate the entire body pitch and vertical movement without embedding water or terrain. The dolphin is categorized as a mammal, not a fish. Neutral artwork is self-contained; no existing mission is modified.

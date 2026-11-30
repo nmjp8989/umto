@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-229 -135 356 195">
+<title>Bottlenose dolphin — Umto storybook character</title>
+<desc>Blue-grey bottlenose dolphin with a continuous streamlined body, pale underside, crescent dorsal fin, distinct pectoral flippers, horizontal tail flukes, expressive eyes and articulated mouth.</desc>
+<defs>
+ <linearGradient id="dolphin-skin" x1=".08" y1="0" x2=".42" y2="1">
+  <stop stop-color="#b9d4db"/><stop offset=".18" stop-color="#8eb5c2"/><stop offset=".46" stop-color="#779fb1"/><stop offset=".72" stop-color="#5f879e"/><stop offset="1" stop-color="#56738b"/>
+ </linearGradient>
+ <linearGradient id="dolphin-belly" x1=".1" y1="0" x2=".7" y2="1">
+  <stop stop-color="#f5efe3"/><stop offset=".49" stop-color="#e2e6e2"/><stop offset="1" stop-color="#b1c8ce"/>
+ </linearGradient>
+ <linearGradient id="dolphin-dorsal" x1=".1" y1="0" x2=".8" y2="1">
+  <stop stop-color="#a2c0c9"/><stop offset=".45" stop-color="#789eae"/><stop offset="1" stop-color="#57798d"/>
+ </linearGradient>
+ <linearGradient id="dolphin-far-fluke" x1=".1" y1=".05" x2=".85" y2="1">
+  <stop stop-color="#97b8c6"/><stop offset=".5" stop-color="#648b9f"/><stop offset="1" stop-color="#4c6c82"/>
+ </linearGradient>
+ <linearGradient id="dolphin-fluke" x1=".08" y1="0" x2=".88" y2="1">
+  <stop stop-color="#b4ccd1"/><stop offset=".34" stop-color="#84a9b9"/><stop offset=".72" stop-color="#658ba0"/><stop offset="1" stop-color="#4e738b"/>
+ </linearGradient>
+ <linearGradient id="dolphin-saddle" x1="0" y1="0" x2=".2" y2="1">
+  <stop stop-color="#688fa5"/><stop offset=".45" stop-color="#7da8b7"/><stop offset="1" stop-color="#9dc1c9"/>
+ </linearGradient>
+ <linearGradient id="dolphin-jaw" x1=".1" y1="0" x2=".75" y2="1">
+  <stop stop-color="#edf1e8"/><stop offset=".6" stop-color="#d6e1dd"/><stop offset="1" stop-color="#a2bac7"/>
+ </linearGradient>
+ <radialGradient id="dolphin-eye-color" cx=".32" cy=".22" r=".86">
+  <stop stop-color="#9eb8bc"/><stop offset=".45" stop-color="#597985"/><stop offset="1" stop-color="#344453"/>
+ </radialGradient>
+ <clipPath id="dolphin-body-clip"><path id="dolphin-clip-shape" d="M-156 -8 C-130 -12 -116 -33 -82 -49 C-49 -69 -9 -78 26 -73 C46 -73 60 -60 65 -43 Q69 -35 87 -34 Q107 -34 112 -28 Q115 -22 106 -19 L85 -16 Q74 -7 57 1 C28 17 -11 24 -43 15 C-81 6 -118 -2 -155 4 Q-160 0 -156 -8Z"/></clipPath>
+ </defs>
+<g id="dolphin" stroke-linecap="round" stroke-linejoin="round">
+ <g id="dolphin-tail">
+  <path id="dolphin-fluke-far" d="M-150 -7 C-168 -10 -181 -24 -211 -29 Q-218 -31 -215 -25 Q-205 -7 -184 1 Q-168 5 -153 2Z" fill="url(#dolphin-far-fluke)" stroke="#597b8e" stroke-width="2"/>
+  <path id="dolphin-fluke-far-light" d="M-159 -7 Q-189 -22 -208 -26" stroke="#bcd9dc" stroke-width="1.9" fill="none" opacity=".76"/>
+  <path id="dolphin-fluke-near" d="M-150 -7 C-168 -3 -190 8 -209 31 Q-214 38 -205 36 Q-177 32 -165 14 Q-158 8 -150 4Z" fill="url(#dolphin-fluke)" stroke="#597c90" stroke-width="2.15"/>
+  <path id="dolphin-fluke-light" d="M-157 -4 Q-184 8 -205 31" stroke="#d0e6e4" stroke-width="2.0" fill="none" opacity=".79"/>
+ </g>
+ <g id="dolphin-far-flipper" transform="rotate(0 17 -10)">
+  <path d="M10-14C4 1-15 23-27 43Q-31 52-21 48Q1 37 14 17Q24 2 23-11Z" fill="url(#dolphin-far-fluke)" stroke="#668697" stroke-width="1.8"/>
+  <path d="M15-8Q2 18-22 44" stroke="#b3cdd1" stroke-width="1.5" opacity=".7" fill="none"/>
+ </g>
+ <path id="dolphin-dorsal" d="M-66 -56 C-58 -74 -50 -103 -28 -119 Q-19 -125 -14 -121 Q-30 -100 -25 -86 Q-18 -76 0 -73 Q-35 -64 -66 -56Z" fill="url(#dolphin-dorsal)" stroke="#63869a" stroke-width="2.1"/>
+ <path id="dolphin-dorsal-light" d="M-60 -58 Q-50 -95 -29 -116" stroke="#c7dfe0" stroke-width="2.3" opacity=".8" fill="none"/>
+ <path id="dolphin-outline" d="M-156 -8 C-130 -12 -116 -33 -82 -49 C-49 -69 -9 -78 26 -73 C46 -73 60 -60 65 -43 Q69 -35 87 -34 Q107 -34 112 -28 Q115 -22 106 -19 L85 -16 Q74 -7 57 1 C28 17 -11 24 -43 15 C-81 6 -118 -2 -155 4 Q-160 0 -156 -8Z" stroke="#65899b" stroke-width="2.65" fill="none"/>
+ <path id="dolphin-body" d="M-156 -8 C-130 -12 -116 -33 -82 -49 C-49 -69 -9 -78 26 -73 C46 -73 60 -60 65 -43 Q69 -35 87 -34 Q107 -34 112 -28 Q115 -22 106 -19 L85 -16 Q74 -7 57 1 C28 17 -11 24 -43 15 C-81 6 -118 -2 -155 4 Q-160 0 -156 -8Z" fill="url(#dolphin-skin)"/>
+ <g clip-path="url(#dolphin-body-clip)">
+  <path id="dolphin-saddle" d="M-151 -8 C-114 -31 -74 -55 -35 -65 Q-3 -76 26 -72 Q53 -69 62 -49 Q45 -59 26 -53 Q-5 -39 -39 -40 Q-87 -39 -151 -8Z" fill="url(#dolphin-saddle)" opacity=".69"/>
+  <path id="dolphin-belly-path" d="M-151 1 C-116 -3 -78 -5 -46 0 C-14 8 17 9 38 -3 Q61 -14 83 -16 L106 -19 Q89 -11 85 -16 Q74 -7 57 1 C28 17 -11 24 -43 15 C-81 6 -118 -2 -155 4Z" fill="url(#dolphin-belly)"/>
+  <path id="dolphin-highlight" d="M-119 -20 C-85 -45 -45 -62 -6 -66 Q27 -69 42 -57" stroke="#e0edeb" stroke-width="3.9" fill="none" opacity=".83"/>
+  <path id="dolphin-side-light" d="M-109 -5 Q-63 -15 -29 -7 Q4 1 25 -9" stroke="#b8d1d5" stroke-width="2.9" fill="none" opacity=".65"/>
+  <path d="M25-67Q44-61 52-48" stroke="#d5e5e5" stroke-width="2.7" fill="none" opacity=".78"/>
+ </g>
+ <g id="dolphin-blowhole">
+  <path d="M9-71Q14-75 22-73Q26-71 22-69Q15-67 9-71Z" fill="#5d7f94" opacity=".95"/>
+  <path d="M11-70Q16-68 21-70" stroke="#c0d7dc" stroke-width="1" fill="none"/>
+ </g>
+ <path d="M55-42Q61-35 73-34" stroke="#d5e5e3" stroke-width="1.9" fill="none" opacity=".86"/>
+ <path d="M41-44Q46-48 53-43" fill="none" stroke="#6b8b9d" stroke-width="1.65"/>
+ <path d="M38-28Q45-20 55-23" stroke="#a9c2c8" stroke-width="1.7" opacity=".85" fill="none"/>
+ <g id="dolphin-eye">
+  <path d="M36-36Q43-46 54-36Q56-25 46-24Q38-24 36-36Z" fill="#d7e5df" stroke="#66879a" stroke-width="1.05"/>
+  <ellipse cx="46" cy="-35" rx="7.5" ry="8.4" fill="url(#dolphin-eye-color)"/>
+  <ellipse cx="47.8" cy="-35" rx="4.6" ry="6.3" fill="#324653"/>
+  <circle cx="44.5" cy="-38.7" r="2.2" fill="#fff9e8"/><circle cx="50.7" cy="-31.9" r=".85" fill="#b0d2d2"/>
+ </g>
+ <!-- Cetaceans have no external eyelids drawn as human lids; the eye remains
+      natural, with a subtle animated closing line for the storybook expression. -->
+ <path id="dolphin-eye-lid" d="M36-36Q45-29 54-36" fill="none" stroke="#607d90" stroke-width="2" opacity="0"/>
+ <path id="dolphin-mouth-cavity" d="M57-15Q70-10 82-21L108-23Q110-17 102-13L79-9Q64-4 57-15Z" fill="#566371" opacity="0"/>
+ <path id="dolphin-lower-jaw" d="M58-14Q69-11 82-20L106-24Q113-23 110-18Q105-14 86-13Q71 0 56-1Z" fill="url(#dolphin-jaw)" stroke="#819ca8" stroke-width="1.25"/>
+ <path d="M65-34Q77-35 91-34Q111-35 114-28Q117-23 108-21L84-20Q72-11 61-12Q56-13 56-17Q64-25 65-34Z" fill="url(#dolphin-skin)"/>
+ <path id="dolphin-smile" d="M58-17Q63-12 70-14Q78-16 84-20L108-22" stroke="#55778a" stroke-width="1.7" fill="none"/>
+ <path d="M81-29Q94-30 107-27" fill="none" stroke="#d2e5e2" stroke-width="2.0" opacity=".8"/>
+ <g id="dolphin-near-flipper" transform="rotate(0 8 -13)">
+  <path d="M3-22C-5-13-21 14-36 32Q-45 44-39 47Q-31 49-17 39Q5 26 16 6Q24-9 17-19Q11-25 3-22Z" fill="url(#dolphin-fluke)" stroke="#60859a" stroke-width="2"/>
+  <path d="M3-15Q-9 5-31 33" stroke="#d1e3df" stroke-width="2.1" opacity=".82" fill="none"/>
+  <path d="M10-11Q8 8-9 25" stroke="#6a95a5" stroke-width="1.3" opacity=".6" fill="none"/>
+ </g>
+</g>
+</svg>
