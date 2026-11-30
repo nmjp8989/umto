@@ -245,10 +245,14 @@ window.UmtoAnimalCatalog = [
     "category": "mammals",
     "rig": "sheep",
     "mission": 13,
+    "sourceVersion": "sheep-20261129-15",
+    "motionBounds": {"idle":[-92,-108,198,116],"walk":[-95,-110,201,120],"run":[-97,-111,208,124],"graze":[-92,-108,207,126],"talk":[-92,-108,198,116]},
     "modes": [
       "idle",
       "walk",
-      "run"
+      "run",
+      "graze",
+      "talk"
     ]
   },
   {

@@ -1,9 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
-  <title>sheep-leg — leg</title>
-  <defs></defs>
-  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
-  <g id="sheep-leg">
-      <path d="M-6-3Q-7 12-4 24L-4 32Q-1 37 6 32L7 25 8 1Z" fill="#a48873" stroke="#786254" stroke-width="2"/>
-      <path d="M-4 27q5 3 11-1l-1 6q-7 4-10 0Z" fill="#5f5060"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -15 36 51">
+  <title>Sheep — articulated cloven hoof leg</title>
+  <g id="sheep-leg" stroke-linecap="round" stroke-linejoin="round">
+    <path data-sheep-leg-skin="" d="M-8-9Q-10 5-6 15Q-5 19-5 26L-4 30Q1 33 6 30L7 24Q5 18 9 13Q12 3 8-9Z" fill="#aa8d7d" stroke="#806b60" stroke-width="1.7"/>
+    <path data-sheep-leg-light="" d="M-5 8Q-5 15-2 20L-2 26" fill="none" stroke="#cdb39c" stroke-width="1.6"/>
+    <path data-sheep-leg-wool="" d="M-9-10Q-14-4-9 3Q-12 8-5 11Q-1 15 3 10Q9 11 11 5Q14 0 8-9Z" fill="#e9dcc6" stroke="#b7a28b" stroke-width="1.4"/>
+    <g data-sheep-hoof="">
+      <path d="M-5 25Q0 27 6 25L8 29Q9 32 5 32H-4Q-7 32-7 30Z" fill="#50464a" stroke="#40373b" stroke-width="1.2"/>
+      <path d="M1 27L1 31" stroke="#2e292d" stroke-width="1.2"/>
+      <path d="M-4 28L-2 28M4 28L5 28" stroke="#897c80" stroke-width=".9"/>
     </g>
+  </g>
 </svg>

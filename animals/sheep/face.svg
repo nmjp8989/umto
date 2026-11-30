@@ -1,16 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
-  <title>sheep-face — face</title>
-  <defs></defs>
-  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
-  <g id="sheep-face" stroke="#837064" stroke-width="2">
-      <path d="M11-10q25-13 36-1Q41 2 18 3Z" fill="#9f8379"/>
-      <path d="M13-12Q1-19-10-6q-5 11 5 20 7 8 26 12 17 3 22-8 3-7-6-20-7-12-24-10Z" fill="#b89b87"/>
-      <path d="M40 9q10 12-4 17-12 3-19-4-5-7 2-9 12-6 21-4Z" fill="#c9aa91" stroke="none"/>
-      <path d="M19 9q1 6 5 7" fill="none" stroke="#705a60" stroke-linecap="round"/>
-      <circle cx="18" cy="1" r="2.5" fill="#433743" stroke="none"/>
-      <ellipse cx="36" cy="15" rx="2.5" ry="1.7" fill="#62505a" stroke="none"/>
-      <path d="M7-8q-16-10-28-1 3 13 17 15 10 1 14-6Z" fill="#ac8d80"/>
-      <path d="M-16-7Q-6-8 2-3" stroke="#caab9d" fill="none" stroke-linecap="round"/>
-      <path d="M1-11Q3-22 14-17q9-4 17 6 6 11-2 12-7 1-14-6-10 4-14-6Z" fill="#f7e8c6" stroke="#b1977a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-31 -32 88 66">
+  <title>Sheep — face and expressive ears</title>
+  <defs>
+    <linearGradient id="sheep-face-shade" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#c8a890"/><stop offset="1" stop-color="#9f7f70"/></linearGradient>
+  </defs>
+  <g id="sheep-face" stroke-linecap="round" stroke-linejoin="round">
+    <g data-sheep-ear-far="">
+      <path d="M13-11Q23-23 46-15Q49-10 38-2Q26 6 16 1Z" fill="#a68a80" stroke="#806c65" stroke-width="1.8"/>
+      <path d="M22-10Q31-16 41-13Q34-5 24-3Z" fill="#d4a6a0"/>
     </g>
+    <path d="M-11-12Q-5-22 10-20Q25-19 32-7Q39 3 43 8Q48 19 39 25Q28 32 14 25Q5 22-1 14Q-15 9-15-4Z" fill="url(#sheep-face-shade)" stroke="#806c62" stroke-width="2"/>
+    <path d="M13 13Q24 5 39 9Q46 13 44 20Q42 28 29 28Q16 27 13 19Z" fill="#d9baaa"/>
+    <path d="M32 12Q38 9 43 12Q44 16 37 17Q32 16 32 12Z" fill="#705860"/>
+    <path d="M37 17Q37 21 34 22" stroke="#735b62" stroke-width="1.3" fill="none"/>
+    <path data-sheep-mouth="" d="M24 22Q29 25 34 22" stroke="#735b62" stroke-width="1.6" fill="none"/>
+    <g data-sheep-eye="">
+      <ellipse cx="18" cy="0" rx="6.1" ry="5.2" fill="#f9ead7" stroke="#856c60" stroke-width="1"/>
+      <ellipse cx="19" cy=".2" rx="4.1" ry="3.6" fill="#885f43"/>
+      <path d="M15.8-.9Q19-2.4 22-.9L22 1.4Q18.5 2.6 15.8 1.4Z" fill="#362d2b"/>
+      <circle cx="17.2" cy="-1.6" r="1.3" fill="#fffaf0"/>
+    </g>
+    <path data-sheep-lid="" d="M12 0Q18 3 24 0" fill="none" stroke="#76605a" stroke-width="1.7" opacity="0"/>
+    <path d="M12-7Q18-10 24-6" stroke="#886e61" stroke-width="1.5" fill="none"/>
+    <g data-sheep-ear-near="">
+      <path d="M3-9Q-13-20-25-11Q-26-2-12 5Q-3 9 4 3Z" fill="#b59784" stroke="#806c62" stroke-width="1.8"/>
+      <path d="M-20-9Q-12-12-3-5Q-6 3-12 1Q-18-2-20-9Z" fill="#d9a9a2"/>
+      <path d="M-20-9Q-11-12-5-7" fill="none" stroke="#edd0b9" stroke-width="1.3"/>
+    </g>
+    <path d="M-8-15Q-12-24-4-28Q3-33 10-27Q17-32 24-25Q34-26 36-17Q39-9 31-7Q26-8 22-13Q17-7 10-12Q3-7-1-12Q-7-8-8-15Z" fill="#f3e8cf" stroke="#ae987f" stroke-width="1.8"/>
+    <path d="M-4-23Q2-28 8-23M15-23Q21-27 26-22M9-17Q13-20 17-17" fill="none" stroke="#fffaf0" stroke-width="2.1"/>
+  </g>
 </svg>

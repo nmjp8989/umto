@@ -314,14 +314,21 @@
         const dip = pose.activity === 'grazing'
           ? still ? .8 : .54 + .41 * Math.sin(ms / 675 + .9 * index)
           : 0;
-        const bob = fleeing ? -7 * Math.abs(Math.sin(cycle)) : 0;
+        const bob = fleeing ? 2.2 * Math.cos(cycle * 2) : 0;
         transform(root, 'translate(' + pose.x + ' ' + pose.y + ') scale(' + flock[index].size + ')');
         transform(body, 'translate(0 ' + bob + ')');
-        transform(head, 'translate(51 ' + mix(-65, -21, dip) + ') rotate(' + mix(fleeing ? -5 : 0, 33, dip) + ')');
-        [-41, 36, -30, 45].forEach((x, leg) => {
-          const stride = fleeing ? 31 * Math.sin(cycle + leg * 1.8) : 0;
-          transform(legs[leg], 'translate(' + x + ' -31) rotate(' + stride + ')');
-          opacity(legs[leg], leg < 2 ? .72 : 1);
+        transform(head, 'translate(51 ' + mix(-65, -50, dip) + ') rotate(' + mix(fleeing ? -5 : 0, 72, dip) + ')');
+        [-42, 35, -31, 46].forEach((x, leg) => {
+          const offset = [0.5, 0, 0, 0.5][leg];
+          const f = ((cycle / (2 * Math.PI) + offset) % 1 + 1) % 1;
+          const duty = .48, swing = f < duty ? 0 : (f-duty)/(1-duty);
+          const dx = fleeing ? (f < duty ? 13*(1-2*f/duty) : 13*(-Math.cos(Math.PI*swing))) : 0;
+          const lift = fleeing && f >= duty ? 10*Math.sin(Math.PI*swing)**2 : 0;
+          const dy = 31 - bob - lift - (leg < 2 ? 2 : 0);
+          const angle = -Math.atan2(dx,dy)*180/Math.PI;
+          const length = Math.hypot(dx,dy)/32;
+          transform(legs[leg], 'translate(' + x + ' -31) rotate(' + angle + ') scale(1 ' + length + ')');
+          opacity(legs[leg], leg < 2 ? .86 : 1);
         });
         root.dataset.activity = fleeing ? 'running' : pose.activity === 'running' ? 'alert' : pose.activity;
         root.dataset.location = pose.location;

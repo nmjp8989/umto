@@ -87,3 +87,7 @@ The owl now starts in Fly mode unless reduced motion is requested. Selecting a m
 ### Bat, honey bee and butterfly
 
 The bat has deforming scalloped wing membranes, finger-bone contours, thumb claws, fur and large ears, with idle, fly, glide, hang and talk. The honey bee has three body sections, six legs, two pairs of translucent veined wings and stylized flutter rather than a high-frequency strobe. The monarch-inspired butterfly has mirrored orange and black forewings and hindwings, pale border spots and independent wing pivots, with idle, fly, rest wings and talk. All three preserve their canonical SVG paths and share `small-flyers-rig.js`, change-only SVG attributes and versioned source URLs. The motion previews are stylized and in-place. No story artwork or narration is modified.
+
+### Sheep
+
+The three Mission 013 sources now contain a redrawn layered cream fleece, a tapered leg with a split hoof, and a friendly face with a natural sheep eye and expressive ears. The studio assembles independent editable limb and face instances; idle, walk, run, graze and talk are available. Walk uses a four-beat gait, run a diagonal trot, and hoof orientation is corrected in the studio. Mission 013 retains its original flock placement, timing and activity labels with smoother head and leg motion. The studio uses in-place animation, not world-space foot locking.

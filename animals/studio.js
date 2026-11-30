@@ -25,7 +25,7 @@ const cache=new Map(),thumbnails=new Map();
 let active=false,selected=catalog[0],category='all',model=null,mode='idle',playing=false,mirror=false,zoom=1,time=0,last=0,raf=0,serial=0,thumbStarted=false;
 let transition=null;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sourceURL=file=>{const url=new URL(file,base),version=catalog.find(e=>e.file===file)?.sourceVersion;if(version)url.searchParams.set('v',version);return url;};
+const sourceURL=file=>{const url=new URL(file,base),version=catalog.find(e=>e.file===file||(e.rig==='sheep'&&file.startsWith('sheep/')))?.sourceVersion;if(version)url.searchParams.set('v',version);return url;};
 async function source(file){
  if(!cache.has(file))cache.set(file,fetch(sourceURL(file),{cache:'no-cache'}).then(async response=>{
   if(!response.ok)throw Error('Unable to load '+file);
@@ -50,7 +50,8 @@ async function makeModel(entry){
  let root;
  if(entry.rig==='sheep'){
   for(const [file,id] of [['sheep/wool.svg','sheep-wool'],['sheep/leg.svg','sheep-leg'],['sheep/face.svg','sheep-face']]){const {doc:d}=await source(file);addDefs(defs,d);defs.append(document.importNode(d.getElementById(id),true));}
-  root=svgEl('g',{id:'sheep'});for(let i=0;i<4;i++)root.append(svgEl('use',{'data-leg':'',href:'#sheep-leg'}));root.append(svgEl('use',{href:'#sheep-wool'}),svgEl('use',{'data-head':'',href:'#sheep-face'}));
+  const copy=(id,attrs)=>{const node=[...defs.children].find(e=>e.id===id).cloneNode(true);node.removeAttribute('id');for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node;};
+  root=svgEl('g',{id:'sheep'});for(let i=0;i<4;i++)root.append(copy('sheep-leg',{'data-leg':''}));root.append(copy('sheep-wool',{'data-sheep-body':''}),copy('sheep-face',{'data-head':''}));
  }else{
   const found=doc.getElementById(entry.root);if(!found)throw Error('Missing rig root '+entry.root);
   root=document.importNode(found,true);
@@ -93,7 +94,7 @@ function details(){
  const mission=new URL('../little panth/mission-'+String(selected.mission).padStart(3,'0')+'/',base);
  d.append(el('a',{href:mission.href,target:'_blank',rel:'noopener',class:'animal-story'},'View character in its original story ↗'));
 }
-const labels={idle:'Idle',walk:'Walk',run:'Run',talk:'Talk',fly:'Fly',glide:'Glide',hang:'Hang',rest:'Rest wings',swim:'Swim',hop:'Hop',slither:'Slither',display:'Display fan',wave:'Wave',sway:'Sway'};
+const labels={idle:'Idle',walk:'Walk',run:'Run',talk:'Talk',fly:'Fly',glide:'Glide',graze:'Graze',hang:'Hang',rest:'Rest wings',swim:'Swim',hop:'Hop',slither:'Slither',display:'Display fan',wave:'Wave',sway:'Sway'};
 function motionButtons(){
  const box=$('animalMotions');box.replaceChildren();
  for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=!model||Boolean(model.error);b.onclick=()=>{transition=!reduced&&m!==mode?capturePose():null;mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();start();};box.append(b);}

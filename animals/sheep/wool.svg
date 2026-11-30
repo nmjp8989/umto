@@ -1,18 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
-  <title>sheep-wool — wool</title>
-  <defs><linearGradient id="wool-light" x2=".25" y2="1">
-      <stop stop-color="#fff9df"/>
-      <stop offset=".48" stop-color="#f3e6bf"/>
-      <stop offset="1" stop-color="#c8ad8b"/>
-    </linearGradient></defs>
-  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
-  <g id="sheep-wool">
-      <path d="M-64-50q-15-1-16-13 12 5 19-3" fill="#dfcaa4" stroke="#9e856d" stroke-width="2"/>
-      <path d="M-59-30c-16-1-22-21-13-30-2-11 8-21 20-19 5-12 20-16 32-10 8-9 24-9 34 1 12-5 28 0 32 12 14-2 24 10 20 21 9 10 0 27-12 28-8 10-22 11-34 6-9 7-26 6-34-1-11 5-30 3-45-8Z"
-        fill="url(#wool-light)" stroke="#a58b70" stroke-width="2.6" stroke-linejoin="round"/>
-      <path d="M-53-68q8-8 16-4m10 21q6-8 15-6m5-18q10-6 17 1m9 28q8-7 18-2m-83 6q10-6 20 1"
-        fill="none" stroke="#ddcaa5" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M-63-52q8 6 16 0m25 20q7 5 14 1m33 2q8 4 16-1"
-        fill="none" stroke="#fbefd3" stroke-width="2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-94 -114 182 111">
+  <title>Sheep — fleece and torso</title>
+  <defs>
+    <linearGradient id="sheep-coat" x1=".16" y1="0" x2=".62" y2="1"><stop stop-color="#fffdf4"/><stop offset=".48" stop-color="#f4ecd9"/><stop offset="1" stop-color="#cfbba5"/></linearGradient>
+    <linearGradient id="sheep-undercoat" x1="0" y1="0" x2=".3" y2="1"><stop stop-color="#e6d7bd"/><stop offset="1" stop-color="#bca58e"/></linearGradient>
+  </defs>
+  <g id="sheep-wool" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-65-55Q-85-55-83-72Q-75-77-62-65Z" fill="#e7d7be" stroke="#a38c79" stroke-width="2.1"/>
+    <path d="M-77-57C-82-64-77-75-67-78Q-66-88-54-91Q-48-100-34-96Q-24-104-13-99Q0-105 13-99Q25-102 34-93Q50-96 57-85Q70-85 74-73Q81-64 73-54Q79-41 67-34Q64-24 53-24Q46-15 34-20Q25-13 15-19Q3-12-8-18Q-20-14-28-21Q-41-15-50-23Q-62-23-65-33Q-80-38-77-57Z" fill="url(#sheep-coat)" stroke="#a99580" stroke-width="2.8"/>
+    <path d="M-73-48Q-68-32-55-31Q-45-19-33-26Q-23-19-10-24Q3-17 14-24Q26-18 36-26Q49-19 60-32Q70-36 72-47C64-36 53-42 48-40Q40-32 28-36Q17-28 6-35Q-7-28-20-37Q-34-30-42-39Q-57-33-73-48Z" fill="url(#sheep-undercoat)" opacity=".69"/>
+    <g fill="none" stroke="#c5b29a" stroke-width="1.6" opacity=".8">
+      <path d="M-65-66Q-60-77-49-71Q-44-65-49-60M-48-83Q-39-91-30-84Q-26-80-30-76M-23-89Q-12-95-5-88Q-3-84-7-81M3-84Q10-92 19-85Q23-81 19-77M29-84Q40-91 45-81Q46-77 42-74M50-70Q61-79 66-66"/>
+      <path d="M-63-49Q-56-58-47-51Q-44-46-49-43M-39-66Q-29-73-22-66Q-19-60-25-57M-16-74Q-7-81 1-74Q6-68-1-64M8-60Q15-70 25-64Q30-60 26-55M36-67Q45-75 52-65Q54-59 48-56M54-49Q63-55 68-47"/>
+      <path d="M-42-39Q-32-48-23-39Q-18-35-23-32M-15-49Q-5-57 4-49Q7-45 1-41M11-33Q21-41 30-34M36-43Q43-50 50-43"/>
     </g>
+    <g fill="none" stroke="#fffdf6" stroke-width="2.6" opacity=".9">
+      <path d="M-61-80Q-55-88-44-86M-26-94Q-17-98-10-93M5-96Q14-100 22-94M37-89Q47-90 53-82M-68-59Q-64-64-60-62M-38-73Q-33-77-28-74M-7-83Q-1-86 4-81M19-72Q25-77 30-73M-32-53Q-26-58-21-54M3-57Q10-61 14-57M30-49Q35-54 40-51"/>
+    </g>
+  </g>
 </svg>

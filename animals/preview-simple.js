@@ -20,7 +20,33 @@ rigs.sparrow=(p,r,m,t)=>{spin(p,'sparrow-head',Math.sin(t/640)*4-talk(m,t)*3,'-2
 rigs.lion=(p,r,m,t)=>{blink(p,'lion-eyes','lion-sleep',t,650);spin(p,'tail',Math.sin(t/480)*3,'113 -118');tx(p['lion-mouth'],'translate(0 54) scale(1 '+(talk(m,t)||.1)+')');};
 rigs.chicken=(p,r,m,t)=>{let w=s(m,t);spin(p,'chicken-wing',moving(m)?Math.sin(t/110)*12:Math.sin(t/440)*2,'-10 -4');tx(p['chicken-head'],'translate(-38 -24) rotate('+(moving(m)?Math.sin(t/150)*5:0)+')');const legs=p['chicken-legs']?.querySelectorAll('path')||[];legs.forEach((n,i)=>tx(n,'rotate('+(w*(i%2?1:-1))+' 0 25)'));};
 rigs.ox=(p,r,m,t)=>{tx(p['ox-tail'],'translate(262 128) rotate('+Math.sin(t/250)*8+')');spin(p,'ox-legs-back',s(m,t)*.5,'219 190');spin(p,'ox-legs-front',-s(m,t)*.5,'100 185');};
-rigs.sheep=(p,r,m,t)=>{const legs=[...r.querySelectorAll('[data-leg]')];[-41,36,-30,45].forEach((x,i)=>{tx(legs[i],'translate('+x+' -31) rotate('+(s(m,t)*(i%2?1:-1))+')');op(legs[i],i<2?.72:1);});tx(r.querySelector('[data-head]'),'translate(51 -65) rotate('+Math.sin(t/750)*3+')');};
+// The sheep's three canonical SVG parts remain shared with Mission 013.
+rigs.sheep=(p,r,m,t)=>{
+ const run=m==='run',travel=run||m==='walk',graze=m==='graze',phase=t/(run?580:1250),bob=travel?(run?2.5:.9)*Math.cos(phase*4*Math.PI):.22*Math.sin(t/650);
+ const wool=r.querySelector('[data-sheep-body]'),head=r.querySelector('[data-head]'),legs=[...r.querySelectorAll('[data-leg]')];
+ const round=x=>Math.round(x*100)/100,clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>x*x*(3-2*x);
+ const put=(el,key,v)=>{if(el)el.setAttribute(key,v);};
+ const breath=graze?.78+.22*Math.sin(t/720):0;
+ tx(wool,'translate(0 '+round(bob)+')');
+ tx(head,'translate(51 '+round(-65+bob+breath*15)+') rotate('+round(graze?breath*72:travel?Math.sin(phase*2*Math.PI)*2:Math.sin(t/750)*1.3)+')');
+ const xbase=[-42,35,-31,46],walkOffsets=[.5,.25,0,.75],runOffsets=[.5,0,0,.5];
+ legs.forEach((leg,i)=>{
+  const far=i<2,duty=run?.48:.66,f=((phase+(run?runOffsets[i]:walkOffsets[i]))%1+1)%1;
+  const step=travel?window.UmtoMotion.stride(f,duty,run?13:7,run?11:5):{x:0,lift:0};
+  const dx=step.x,gy=(far?-2:0)-step.lift,hip=-31+bob,dy=gy-hip,angle=-Math.atan2(dx,dy)*180/Math.PI,scale=Math.hypot(dx,dy)/32;
+  tx(leg,'translate('+xbase[i]+' '+round(hip)+') rotate('+round(angle)+') scale(1 '+round(scale)+')');
+  op(leg,far?.86:1);
+  // Counter-rotate the articulated hoof so its sole remains level.
+  const hoof=leg.querySelector('[data-sheep-hoof]');
+  if(hoof)tx(hoof,'translate(0 32) scale(1 '+round(1/scale)+') rotate('+round(-angle)+') translate(0 -32)');
+ });
+ const eye=head.querySelector('[data-sheep-eye]'),lid=head.querySelector('[data-sheep-lid]'),mouth=head.querySelector('[data-sheep-mouth]');
+ const b=smooth(clamp(Math.sin(Math.PI*clamp(((t+850)%4300-4100)/200))));
+ op(eye,1-b);op(lid,b);
+ const o=m==='talk'?.12+.88*Math.sin(t/135)**2:graze?.15*Math.sin(t/180)**2:0;
+ put(mouth,'d',o>.04?'M24 22 Q29 20 34 22 Q29 '+round(23+o*4)+' 24 22Z':'M24 22Q29 25 34 22');put(mouth,'fill',o>.04?'#735b62':'none');
+ const ear=2.3*Math.sin(t/550)+(graze?3:0);tx(head.querySelector('[data-sheep-ear-near]'),'rotate('+round(ear)+' 2 -6)');tx(head.querySelector('[data-sheep-ear-far]'),'rotate('+round(-ear*.65)+' 15 -8)');
+};
 rigs.sun=(p,r,m,t)=>{spin(p,'sun-rays',Math.sin(t/1400)*4,'0 0');blink(p,'sun-eyes','sun-lids',t);spin(p,'sun-mouth',talk(m,t)*4,'0 17');};
 rigs.wind=(p,r,m,t)=>{blink(p,'wind-eyes','wind-lids',t);spin(p,'wind-mouth',talk(m,t)*10,'88 15');};
 })();
