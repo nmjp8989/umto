@@ -43,3 +43,7 @@ The migration preserves existing visual variants; it does not merge different ri
 ## Animals & Birds Studio
 
 Open the main Umto Studio and select Animals & Birds, or use `?studio=animals`. The tab lists 37 character variants backed by 39 source SVGs (the sheep uses three). Search and category filters, zoom, mirrored original artwork, silent motion previews, current-pose SVG export and original source downloads are supported. The preview adapters preserve original story geometry but do not generate a new camera-angle drawing or audio; available motions are listed per rig. Scene-specific poses and original story animation code remain in their missions.
+
+### Pig
+
+`pig/character.svg` is the redrawn pig; `pig/rig.js` supplies its dedicated deterministic idle, walk, run and talking poses. Four continuous leg silhouettes use individual stance/swing cycles and level cloven hooves. The walk is a four-beat gait and the run preview is a faster diagonal trot. The head, eyelids, jaw, ears and curled tail are attached to the shared body movement. Preview movement is in place, not world-space travel. The `pig` root and existing catalog ID are unchanged.

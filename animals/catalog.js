@@ -451,7 +451,7 @@ window.UmtoAnimalCatalog = [
   { "id": "donkey/character", "file": "donkey/character.svg", "root": "donkey", "name": "Donkey", "category": "mammals", "rig": "generic", "modes": ["idle", "walk", "run", "talk"] },
   { "id": "bear/character", "file": "bear/character.svg", "root": "bear", "name": "Bear", "category": "mammals", "rig": "generic", "modes": ["idle", "walk", "run", "talk"] },
   { "id": "deer/character", "file": "deer/character.svg", "root": "deer", "name": "Deer", "category": "mammals", "rig": "generic", "modes": ["idle", "walk", "run", "talk"] },
-  { "id": "pig/character", "file": "pig/character.svg", "root": "pig", "name": "Pig", "category": "mammals", "rig": "generic", "modes": ["idle", "walk", "run", "talk"] },
+  { "id": "pig/character", "file": "pig/character.svg", "root": "pig", "name": "Pig", "category": "mammals", "rig": "pig", "modes": ["idle", "walk", "run", "talk"] },
   { "id": "bat/character", "file": "bat/character.svg", "root": "bat", "name": "Bat", "category": "mammals", "rig": "generic", "modes": ["idle", "fly", "talk"] },
   { "id": "bee/character", "file": "bee/character.svg", "root": "bee", "name": "Bee", "category": "insects", "rig": "generic", "modes": ["idle", "fly", "talk"] },
   { "id": "butterfly/character", "file": "butterfly/character.svg", "root": "butterfly", "name": "Butterfly", "category": "insects", "rig": "generic", "modes": ["idle", "fly", "talk"] }
