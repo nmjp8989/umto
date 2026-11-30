@@ -8,7 +8,7 @@ const spin=(p,id,a,pivot,pre='')=>tx(p[id],pre+' rotate('+a+' '+pivot+')');
 const blink=(p,a,b,t,shift=0)=>{const c=(t+shift)%4200>4050;op(p[a],!c);op(p[b],c);};
 rigs.static=()=>{};
 rigs.dog=(p,r,m,t)=>{
- const run=m==='run',travel=moving(m),sit=m==='sit',phase=t/(run?650:1300),o=talk(m,t),bob=travel?(run?2.4:1.1)*Math.cos(phase*4*Math.PI):.4*Math.sin(t/620);
+ const run=m==='run',travel=moving(m),sit=m==='sit',phase=t/(run?650:1300),o=m==='talk'?Math.pow(Math.max(0,.7*Math.sin(t/93)+.3*Math.sin(t/47)),1.2):m==='bark'?Math.pow(Math.max(0,Math.sin(t/170)),1.45):m==='pant'?.58+.09*Math.sin(t/145):0,bob=travel?(run?2.4:1.1)*Math.cos(phase*4*Math.PI):.4*Math.sin(t/620);
  const n=v=>+v.toFixed(3),xy=(x,y)=>n(x)+' '+n(y);
  tx(r,'translate(0 '+n(bob)+')');
  tx(p['dog-head'],'translate(42 -108) rotate('+n((o?Math.sin(t/300)*2:Math.sin(t/640)*1.3)+(sit?-4:0))+')');
@@ -27,7 +27,7 @@ rigs.dog=(p,r,m,t)=>{
   set('toes','M'+xy(fx+2,fy-1)+'q0-4 2-5M'+xy(fx+8,fy-1)+'q0-3 1-4');
   op(leg,sit&&rear?0:1);
  }
- op(p['dog-sit'],sit?1:0);op(p['dog-bread'],0);op(p['dog-open-mouth'],o);spin(p,'dog-jaw',26*o,'53 23');
+ op(p['dog-sit'],sit?1:0);op(p['dog-bread'],0);window.UmtoDogMouth.apply(p,o,m);
  const bt=(t+970)%4200,blink=bt>4020?Math.sin(Math.PI*(bt-4020)/180)**2:0;
  op(p['dog-eye'],1-blink);op(p['dog-eye-glint'],1-blink);op(p['dog-lid'],blink);
 };

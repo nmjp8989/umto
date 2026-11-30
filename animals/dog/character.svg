@@ -40,18 +40,24 @@
     <g id="dog-head" transform="translate(42 -108)">
       <path d="M-14-38C-32-58-53-44-48-24Q-45-6-31 5L-9-17Z" fill="url(#dog-ear-v2)" stroke="#946344" stroke-width="2.8"/>
       <!-- The lower cheek overlaps the neck without an outline across the joint. -->
-      <path d="M-29 20C-34 4-33-17-22-34C-10-52 16-58 36-48Q55-39 65-23Q82-25 96-15Q110-8 103 9Q99 23 84 29Q69 36 44 32Q21 40 3 35Q-19 36-29 20Z" fill="url(#dog-coat-head-v2)"/>
-      <path d="M-29 20C-34 4-33-17-22-34C-10-52 16-58 36-48Q55-39 65-23Q82-25 96-15Q110-8 103 9Q99 23 84 29Q69 36 44 32" fill="none" stroke="#986647" stroke-width="3.2"/>
+      <path d="M-29 20C-34 4-33-17-22-34C-10-52 16-58 36-48Q55-39 65-23Q82-25 96-15Q110-8 103 1Q102 7 96 9C80 19 61 21 48 17Q43 27 31 33Q15 38 3 35Q-19 36-29 20Z" fill="url(#dog-coat-head-v2)"/>
+      <path d="M-29 20C-34 4-33-17-22-34C-10-52 16-58 36-48Q55-39 65-23Q82-25 96-15Q110-8 103 1Q102 7 96 9" fill="none" stroke="#986647" stroke-width="3.2"/>
       <path d="M22-48Q34-35 42-26Q50-18 65-18L67-9Q44-12 34-25Q29-36 22-48Z" fill="#f7e4c1"/>
-      <path d="M41-12C56-18 73-17 91-12Q104-7 101 8Q96 24 79 30Q62 35 45 28Q30 22 36 5Z" fill="url(#dog-chest-v2)"/>
-      <path id="dog-ear" d="M-11-43Q-28-48-36-34C-43-16-37 7-26 23Q-18 36-8 29C7 15 3-4 12-22Q18-40-11-43Z" fill="url(#dog-ear-v2)" stroke="#946344" stroke-width="2.8"/>
+       <path id="dog-ear" d="M-11-43Q-28-48-36-34C-43-16-37 7-26 23Q-18 36-8 29C7 15 3-4 12-22Q18-40-11-43Z" fill="url(#dog-ear-v2)" stroke="#946344" stroke-width="2.8"/>
       <path d="M-26-34Q-35-14-24 13Q-19 25-14 23" fill="none" stroke="#d69e74" stroke-width="2.4"/>
       <path d="M-12-39Q1-40 6-29" fill="none" stroke="#e5ad7b" stroke-width="2"/>
-      <path id="dog-open-mouth" d="M50 20Q69 26 94 10Q92 32 73 35Q57 35 50 20Z" fill="#593e38" opacity="0"/>
-      <path id="dog-jaw" d="M47 22Q68 27 94 13Q91 32 73 35Q56 36 47 22Z" fill="#efdab5" stroke="#a77a58" stroke-width="1.8"/>
+      <!-- Upper lip stays attached to the muzzle; the cavity and lower jaw share their animated boundary. -->
+      <path id="dog-open-mouth" d="M48 17C61 21 80 19 96 9C80 19 61 21 48 17Z" fill="#493132" opacity="0"/>
+      <path id="dog-tongue" d="M59 20Q68 21 82 17Q85 20 81 22Q68 25 59 20Z" fill="#ce8384" stroke="#a25e65" stroke-width=".7" opacity="0"/>
+      <path id="dog-tongue-line" d="M68 20Q75 21 79 20" fill="none" stroke="#a96169" stroke-width="1" opacity="0"/>
+      <path id="dog-tooth" d="M87 13Q89 12 92 11L88 18Q87 18 87 13Z" fill="#f8e8d2" opacity="0"/>
+      <path id="dog-jaw" d="M48 17C61 21 80 19 96 9Q98 20 83 28Q65 35 47 30Q39 26 48 17Z" fill="url(#dog-chest-v2)"/>
+      <path id="dog-jaw-outline" d="M96 9Q98 20 83 28Q65 35 47 30Q39 26 48 17" fill="none" stroke="#a77a58" stroke-width="1.8"/>
+      <path d="M41-12C56-18 73-17 91-12Q104-7 103 1Q102 7 96 9C80 19 61 21 48 17Q38 16 36 5Z" fill="url(#dog-chest-v2)"/>
       <path d="M83-16Q93-19 103-12Q108-5 100 2Q93 7 84 0Q80-7 83-16Z" fill="#493735" stroke="#49352f" stroke-width="1.2"/>
       <path d="M87-13Q93-16 98-12" fill="none" stroke="#ad8d7b" stroke-width="2.2"/>
-      <path d="M95 3Q93 13 85 17Q70 25 53 20" fill="none" stroke="#946b56" stroke-width="1.9"/>
+      <path id="dog-lip" d="M48 17C61 21 80 19 96 9Q99 6 99 3" fill="none" stroke="#795343" stroke-width="2.1"/>
+      <path d="M44 15Q46 17 48 17" fill="none" stroke="#a77a58" stroke-width="1.2"/>
       <g fill="#b68c6f"><circle cx="70" cy="5" r="1.35"/><circle cx="77" cy="8" r="1.25"/><circle cx="67" cy="11" r="1.15"/></g>
       <g id="dog-eye">
         <path d="M30-19Q35-30 44-28Q54-26 57-18Q52-8 43-8Q34-9 30-19Z" fill="#f9ecd7" stroke="#a37251" stroke-width="1.2"/>

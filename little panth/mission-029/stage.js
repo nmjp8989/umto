@@ -342,8 +342,7 @@
       opacity(p['dog-eye'], !blink);
       opacity(p['dog-eye-glint'], !blink);
       opacity(p['dog-lid'], blink);
-      opacity(p['dog-open-mouth'], dog.bark);
-      transform(p['dog-jaw'], 'rotate(' + (23 * dog.bark) + ' 53 23)');
+      window.UmtoDogMouth.apply(p, dog.bark, 'bark');
       transform(p['dog-shadow'], translate(offset(dog, -10 * dog.facing, 3)));
       p.moti.dataset.pose = dog.front ? (dog.gait ? 'walking' : 'standing') : 'under-charpai';
     }

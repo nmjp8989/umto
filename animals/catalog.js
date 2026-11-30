@@ -1,7 +1,7 @@
 // Original source SVGs, including mission-specific variants; sheep assembles all three rig parts.
 window.UmtoAnimalCatalog = [
   { "id":"mouse/character", "file":"mouse/character.svg", "root":"mouse", "name":"Mouse", "category":"mammals", "rig":"mouse6", "mission":6, "sourceVersion":"shared-pets-20261129-17", "modes":["idle","walk","run","talk"], "motionBounds":{"idle":[-119,-127,235,141],"walk":[-124,-129,247,146],"run":[-126,-131,250,150],"talk":[-119,-127,235,141]} },
-  { "id":"dog/character", "file":"dog/character.svg", "root":"dog", "name":"Dog", "category":"mammals", "rig":"dog", "mission":17, "sourceVersion":"dog-portrait-20261129-19", "modes":["idle","walk","run","sit","talk"], "motionBounds":{"idle":[-180,-177,338,190],"walk":[-185,-180,351,195],"run":[-190,-184,365,203],"sit":[-185,-181,348,194],"talk":[-180,-177,338,190]} },
+  { "id":"dog/character", "file":"dog/character.svg", "root":"dog", "name":"Dog", "category":"mammals", "rig":"dog", "mission":17, "sourceVersion":"dog-mouth-20261129-21", "modes":["idle","walk","run","sit","talk","bark","pant"], "motionBounds":{"idle":[-180,-177,338,190],"walk":[-185,-180,351,195],"run":[-190,-184,365,203],"sit":[-185,-181,348,194],"talk":[-180,-177,338,190],"bark":[-180,-177,338,190],"pant":[-180,-177,338,190]} },
   {
     "id": "fox/character",
     "file": "fox/character.svg",

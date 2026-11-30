@@ -299,8 +299,7 @@
       opacity(p['dog-eye-glint'], blink ? 0 : 1);
       opacity(p['dog-lid'], blink ? 1 : 0);
       opacity(p['dog-bread'], Number(dog.holding));
-      opacity(p['dog-open-mouth'], dog.bark);
-      transform(p['dog-jaw'], 'rotate(' + (26 * dog.bark) + ' 53 23)');
+      window.UmtoDogMouth.apply(p, Math.max(dog.bark, dog.holding ? .18 : 0), 'bark');
       p['dog-shadow'].setAttribute('cx', dog.x - 14 * dog.facing);
       p['dog-shadow'].setAttribute('cy', dog.y + 4);
       p.sheru.dataset.holding = String(dog.holding);

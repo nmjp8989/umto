@@ -107,3 +107,7 @@ The canonical dog has a continuous shoulder/neck profile, overlapping unoutlined
 ### Elephant refinement
 
 Mission 025's shared Asian elephant now has a more natural barrel and shoulder, layered ears, a small tusk, refined eye, continuous head and trunk, broad feet and moving skin folds. The studio includes a raise-trunk loop and relaxed trunk pose. The story retains its original trunk endpoint, gripping coordinates and travel gait.
+
+### Dog mouth rig
+
+The shared dog uses a fixed upper muzzle with a matched deforming lower jaw and mouth cavity, a restrained canine tooth, and a tongue that appears as the jaw opens. The studio has Talk, Bark and Pant previews. Mission 017 and 029 call the same mouth geometry without changing mouth prop anchors or story cues.
