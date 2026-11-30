@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-148 -92 223 106">
+ <title>Barn swallow — Umto storybook character</title>
+ <desc>Streamlined barn swallow with glossy blue-black plumage, warm rust-red throat, ivory belly, narrow pointed wings, and distinctive deep forked tail with fine streamers.</desc>
+ <defs>
+ <linearGradient id="swallow-back" x1=".1" y1="0" x2=".78" y2="1"><stop stop-color="#91b1bd"/><stop offset=".24" stop-color="#587d94"/><stop offset=".54" stop-color="#344f68"/><stop offset=".81" stop-color="#263a50"/><stop offset="1" stop-color="#202f43"/></linearGradient>
+ <linearGradient id="swallow-wing" x1=".08" y1="0" x2=".8" y2="1"><stop stop-color="#749bad"/><stop offset=".36" stop-color="#42677e"/><stop offset=".78" stop-color="#2e465e"/><stop offset="1" stop-color="#213345"/></linearGradient>
+ <linearGradient id="swallow-primary" x1=".08" y1="0" x2=".8" y2="1"><stop stop-color="#7690a2"/><stop offset=".3" stop-color="#49657b"/><stop offset=".68" stop-color="#344d63"/><stop offset="1" stop-color="#233548"/></linearGradient>
+ <linearGradient id="swallow-far" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="#6c8b9b"/><stop offset=".5" stop-color="#496477"/><stop offset="1" stop-color="#2d4154"/></linearGradient>
+ <linearGradient id="swallow-belly" x1=".08" y1="0" x2=".76" y2="1"><stop stop-color="#fff4dc"/><stop offset=".5" stop-color="#f0e0c7"/><stop offset="1" stop-color="#cbbba6"/></linearGradient>
+ <radialGradient id="swallow-throat" cx=".33" cy=".2" r=".86"><stop stop-color="#e49b6d"/><stop offset=".42" stop-color="#bd6e49"/><stop offset="1" stop-color="#8d4839"/></radialGradient>
+ <linearGradient id="swallow-bill" x1=".1" y1="0" x2=".85" y2="1"><stop stop-color="#7e7d78"/><stop offset="1" stop-color="#3d4449"/></linearGradient>
+ <radialGradient id="swallow-iris" cx=".3" cy=".25" r=".85"><stop stop-color="#ad8663"/><stop offset=".45" stop-color="#6e5345"/><stop offset="1" stop-color="#352f30"/></radialGradient>
+ </defs>
+ <g id="swallow" stroke-linecap="round" stroke-linejoin="round">
+ <g id="swallow-tail" transform="rotate(-9 -37 -44)">
+ <path id="swallow-tail-skin" d="M-35-43C-57-45-85-47 -122 -48 Q-130 -49 -132 -45 L-87 -26 L-127 -10 Q-133 -8 -131 -15 C-100-35-67-43-38-56Z" fill="url(#swallow-back)" stroke="#344f63" stroke-width="1.5"/>
+ <path id="swallow-tail-far" d="M-38-49C-67-53-100-51 -132 -45 Q-136 -49 -125 -49 Q-87-50-39-39Z" fill="url(#swallow-far)" stroke="#344f63" stroke-width="1.0"/>
+ <path id="swallow-tail-near" d="M-37-43C-63-42-95-29 -131 -15 Q-135 -8 -127 -10 Q-93-17-66-26-35-33Z" fill="url(#swallow-back)" stroke="#344f63" stroke-width="1.15"/>
+ <path id="swallow-tail-line" d="M-44-45Q-88-46 -125 -46 M-44-39Q-84-27 -126 -12" fill="none" stroke="#9ab7c0" stroke-width="1.15" opacity=".68"/>
+ <path id="swallow-tail-patch" d="M-68-41Q-77-38-87-35L-79-31Q-69-33-64-36Z M-71-45Q-79-46-87-46L-84-42Q-76-41-71-42Z" fill="#e5dfce" opacity=".88"/>
+ </g>
+ <g id="swallow-feet-far" fill="none"><path id="swallow-foot-far-edge" d="M-5 -20 Q-9 -15.2 -5 -7 M-5 -7 Q-1.8 -4.6 3.8 -4.6 M-5 -7 Q-1 -3 1.4 -3 M-5 -7 Q-3.4 -4.6 -1.8 -3 M-5 -7 Q-9 -4.6 -10.6 -3.8" stroke="#786761" stroke-width="3.2"/><path id="swallow-foot-far-skin" d="M-5 -20 Q-9 -15.2 -5 -7 M-5 -7 Q-1.8 -4.6 3.8 -4.6 M-5 -7 Q-1 -3 1.4 -3 M-5 -7 Q-3.4 -4.6 -1.8 -3 M-5 -7 Q-9 -4.6 -10.6 -3.8" stroke="#a48e83" stroke-width="1.9"/></g>
+<g id="swallow-feet-near" fill="none"><path id="swallow-foot-near-edge" d="M13 -20 Q8 -14 13 -4 M13 -4 Q17 -1 24 -1 M13 -4 Q18 1 21 1 M13 -4 Q15 -1 17 1 M13 -4 Q8 -1 6 0" stroke="#786761" stroke-width="3.9"/><path id="swallow-foot-near-skin" d="M13 -20 Q8 -14 13 -4 M13 -4 Q17 -1 24 -1 M13 -4 Q18 1 21 1 M13 -4 Q15 -1 17 1 M13 -4 Q8 -1 6 0" stroke="#c2a89b" stroke-width="2.55"/></g>
+ <g id="swallow-far-flight" opacity="0">
+ <path id="swallow-far-feather-0" d="M-19.85 -46 C-33.62 -47.19 -44.39 -13.97 -52.03 -8.44 Q-55.39 -5.37 -50.18 -3.24 C-36.11 -4.5 -13.38 -29.8 -19.85 -46Z" fill="url(#swallow-far)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-far-shaft-0" d="M-24.27 -40.33 Q-36.21 -14.83 -47.74 -6.92" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-far-feather-1" d="M-27.04 -46.93 C-40.81 -48.12 -52.39 -19.67 -60.03 -14.14 Q-63.39 -11.07 -58.18 -8.94 C-44.11 -10.2 -20.57 -30.73 -27.04 -46.93Z" fill="url(#swallow-far)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-far-shaft-1" d="M-31.46 -41.26 Q-44.29 -20.51 -55.74 -12.62" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-far-feather-2" d="M-34.23 -47.86 C-48 -49.05 -60.39 -25.37 -68.03 -19.84 Q-71.39 -16.77 -66.18 -14.64 C-52.11 -15.9 -27.77 -31.66 -34.23 -47.86Z" fill="url(#swallow-far)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-far-shaft-2" d="M-38.65 -42.19 Q-52.36 -26.2 -63.74 -18.32" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-far-feather-3" d="M-41.43 -48.79 C-55.2 -49.98 -68.39 -31.07 -76.03 -25.54 Q-79.39 -22.47 -74.18 -20.34 C-60.11 -21.6 -34.96 -32.59 -41.43 -48.79Z" fill="url(#swallow-far)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-far-shaft-3" d="M-45.85 -43.12 Q-60.44 -31.88 -71.74 -24.02" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-far-feather-4" d="M-48.62 -49.72 C-62.39 -50.91 -76.39 -36.77 -84.03 -31.24 Q-87.39 -28.17 -82.18 -26.04 C-68.11 -27.3 -42.15 -33.52 -48.62 -49.72Z" fill="url(#swallow-far)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-far-shaft-4" d="M-53.04 -44.05 Q-68.52 -37.57 -79.74 -29.72" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-far-feather-5" d="M-55.81 -50.65 C-69.58 -51.84 -84.39 -42.47 -92.03 -36.94 Q-95.38 -33.87 -90.18 -31.74 C-76.11 -33 -49.34 -34.45 -55.81 -50.65Z" fill="url(#swallow-far)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-far-shaft-5" d="M-60.23 -44.98 Q-76.59 -43.25 -87.74 -35.42" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-far-feather-6" d="M-63 -51.58 C-76.77 -52.77 -92.39 -48.17 -100.03 -42.64 Q-103.38 -39.57 -98.18 -37.44 C-84.11 -38.7 -56.53 -35.38 -63 -51.58Z" fill="url(#swallow-far)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-far-shaft-6" d="M-67.42 -45.91 Q-84.67 -48.94 -95.74 -41.12" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-far-feather-7" d="M-70.19 -52.51 C-83.96 -53.7 -100.39 -53.87 -108.03 -48.34 Q-111.38 -45.27 -106.18 -43.14 C-92.11 -44.4 -63.73 -36.31 -70.19 -52.51Z" fill="url(#swallow-far)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-far-shaft-7" d="M-74.61 -46.84 Q-92.75 -54.62 -103.74 -46.82" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-far-feather-8" d="M-77.39 -53.44 C-91.16 -54.63 -108.39 -59.57 -116.03 -54.04 Q-119.38 -50.97 -114.18 -48.84 C-100.11 -50.1 -70.92 -37.24 -77.39 -53.44Z" fill="url(#swallow-far)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-far-shaft-8" d="M-81.81 -47.77 Q-100.82 -60.31 -111.74 -52.52" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+ <path id="swallow-far-cover" d="M0.76 -62.12 C-15.78 -69.11 -33.22 -68.76 -50.34 -66.88 Q-73.91 -69.26 -90.14 -74.73 Q-108.78 -68.56 -121.62 -65.16 C-105.99 -54.8 -77.06 -45.55 -51.8 -38.73 C-25.01 -32.22 -2.69 -35.95 0.76 -62.12Z" fill="url(#swallow-far)" stroke="#426277" stroke-width="1.7"/>
+ <path id="swallow-far-covert-0" d="M-4.59 -61.03 Q-15.3 -62.84 -17.12 -56.1 Q-16.03 -46.77 -6.08 -44.81 Q0.64 -50.95 -4.59 -61.03Z" fill="url(#swallow-far)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-far-covert-1" d="M-14.23 -61.46 Q-24.94 -63.27 -26.76 -56.54 Q-25.66 -47.21 -15.72 -45.25 Q-9 -51.38 -14.23 -61.46Z" fill="url(#swallow-far)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-far-covert-2" d="M-23.87 -61.9 Q-34.58 -63.71 -36.4 -56.97 Q-35.3 -47.64 -25.35 -45.68 Q-18.64 -51.82 -23.87 -61.9Z" fill="url(#swallow-far)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-far-covert-3" d="M-33.51 -62.33 Q-44.22 -64.14 -46.04 -57.4 Q-44.94 -48.08 -34.99 -46.11 Q-28.28 -52.25 -33.51 -62.33Z" fill="url(#swallow-far)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-far-covert-4" d="M-43.14 -62.77 Q-53.86 -64.57 -55.67 -57.84 Q-54.58 -48.51 -44.63 -46.55 Q-37.92 -52.68 -43.14 -62.77Z" fill="url(#swallow-far)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-far-covert-5" d="M-52.78 -63.2 Q-63.5 -65.01 -65.31 -58.27 Q-64.22 -48.94 -54.27 -46.98 Q-47.56 -53.12 -52.78 -63.2Z" fill="url(#swallow-far)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-far-covert-6" d="M-62.42 -63.63 Q-73.13 -65.44 -74.95 -58.71 Q-73.86 -49.38 -63.91 -47.41 Q-57.19 -53.55 -62.42 -63.63Z" fill="url(#swallow-far)" stroke="#587b8c" stroke-width=".85"/>
+ <path id="swallow-far-highlight" d="M-5.2 -60.11 Q-28.32 -68.16 -48.35 -64.89 Q-75.13 -67.42 -100.83 -68.58" stroke="#b7d5d8" stroke-width="2" fill="none" opacity=".65"/>
+ </g>
+ <g id="swallow-body">
+ <path d="M-63-46C-46-62-23-70 4-66Q29-66 43-53C59-38 47-18 28-12Q7-4-18-13C-39-21-55-32-63-46Z" fill="url(#swallow-belly)" stroke="#7a8c94" stroke-width="2.05"/>
+ <path d="M-63-46C-48-64-24-70 4-66Q24-66 36-57Q20-51 8-45Q-10-39-30-36Q-48-37-63-46Z" fill="url(#swallow-back)"/>
+ <path d="M-52-47Q-32-60-13-59Q4-61 17-57" fill="none" stroke="#acc8d0" stroke-width="2.4" opacity=".78"/>
+ <path d="M-39-31Q-23-15-3-12Q13-8 27-14" fill="none" stroke="#fff4d7" stroke-width="2.65" opacity=".85"/>
+ <path d="M-23-22l6 3m8 4 7 1m6 2 7-1m9-2 6-3" fill="none" stroke="#bba99b" stroke-width="1" opacity=".5"/>
+ <g id="swallow-folded-wing">
+ <path d="M18-49C5-68-17-65-34-55Q-57-46-93-28Q-95-23-88-23Q-61-25-39-24Q-12-21 8-30Q23-36 18-49Z" fill="url(#swallow-wing)" stroke="#426175" stroke-width="1.6"/>
+ <path d="M-36 -48.5Q-47 -52.5 -56 -41.5Q-82.7 -29.1 -85.7 -21.1Q-67.7 -18.1 -36 -48.5Z" fill="url(#swallow-primary)" stroke="#3c596d" stroke-width="1.05"/><path d="M-44 -43.5Q-65.7 -25.1 -81.7 -21.1" stroke="#89aab7" stroke-width=".95" fill="none" opacity=".62"/>
+<path d="M-29 -49Q-40 -53 -49 -42Q-76.6 -29.8 -79.6 -21.8Q-61.6 -18.8 -29 -49Z" fill="url(#swallow-primary)" stroke="#3c596d" stroke-width="1.05"/><path d="M-37 -44Q-59.6 -25.8 -75.6 -21.8" stroke="#89aab7" stroke-width=".95" fill="none" opacity=".62"/>
+<path d="M-22 -49.5Q-33 -53.5 -42 -42.5Q-70.5 -30.5 -73.5 -22.5Q-55.5 -19.5 -22 -49.5Z" fill="url(#swallow-primary)" stroke="#3c596d" stroke-width="1.05"/><path d="M-30 -44.5Q-53.5 -26.5 -69.5 -22.5" stroke="#89aab7" stroke-width=".95" fill="none" opacity=".62"/>
+<path d="M-15 -50Q-26 -54 -35 -43Q-64.4 -31.2 -67.4 -23.2Q-49.4 -20.2 -15 -50Z" fill="url(#swallow-primary)" stroke="#3c596d" stroke-width="1.05"/><path d="M-23 -45Q-47.4 -27.2 -63.4 -23.2" stroke="#89aab7" stroke-width=".95" fill="none" opacity=".62"/>
+<path d="M-8 -50.5Q-19 -54.5 -28 -43.5Q-58.3 -31.9 -61.3 -23.9Q-43.3 -20.9 -8 -50.5Z" fill="url(#swallow-primary)" stroke="#3c596d" stroke-width="1.05"/><path d="M-16 -45.5Q-41.3 -27.9 -57.3 -23.9" stroke="#89aab7" stroke-width=".95" fill="none" opacity=".62"/>
+<path d="M-1 -51Q-12 -55 -21 -44Q-52.2 -32.6 -55.2 -24.6Q-37.2 -21.6 -1 -51Z" fill="url(#swallow-primary)" stroke="#3c596d" stroke-width="1.05"/><path d="M-9 -46Q-35.2 -28.6 -51.2 -24.6" stroke="#89aab7" stroke-width=".95" fill="none" opacity=".62"/>
+<path d="M6 -51.5Q-5 -55.5 -14 -44.5Q-46.1 -33.3 -49.1 -25.3Q-31.1 -22.3 6 -51.5Z" fill="url(#swallow-primary)" stroke="#3c596d" stroke-width="1.05"/><path d="M-2 -46.5Q-29.1 -29.3 -45.1 -25.3" stroke="#89aab7" stroke-width=".95" fill="none" opacity=".62"/>
+<path d="M13 -52Q2 -56 -7 -45Q-40 -34 -43 -26Q-25 -23 13 -52Z" fill="url(#swallow-primary)" stroke="#3c596d" stroke-width="1.05"/><path d="M5 -47Q-23 -30 -39 -26" stroke="#89aab7" stroke-width=".95" fill="none" opacity=".62"/><path d="M3 -54Q12 -56 16 -49Q13 -41 2 -36Q-5 -43 3 -54Z" fill="url(#swallow-wing)" stroke="#4b6b80" stroke-width=".8"/><path d="M4 -52Q8 -54 12 -50" stroke="#a4c3cd" opacity=".65" stroke-width=".95" fill="none"/>
+<path d="M-6 -53.2Q3 -55.2 7 -48.2Q4 -40.2 -7 -35.2Q-14 -42.2 -6 -53.2Z" fill="url(#swallow-wing)" stroke="#4b6b80" stroke-width=".8"/><path d="M-5 -51.2Q-1 -53.2 3 -49.2" stroke="#a4c3cd" opacity=".65" stroke-width=".95" fill="none"/>
+<path d="M-15 -52.4Q-6 -54.4 -2 -47.4Q-5 -39.4 -16 -34.4Q-23 -41.4 -15 -52.4Z" fill="url(#swallow-wing)" stroke="#4b6b80" stroke-width=".8"/><path d="M-14 -50.4Q-10 -52.4 -6 -48.4" stroke="#a4c3cd" opacity=".65" stroke-width=".95" fill="none"/>
+<path d="M-24 -51.6Q-15 -53.6 -11 -46.6Q-14 -38.6 -25 -33.6Q-32 -40.6 -24 -51.6Z" fill="url(#swallow-wing)" stroke="#4b6b80" stroke-width=".8"/><path d="M-23 -49.6Q-19 -51.6 -15 -47.6" stroke="#a4c3cd" opacity=".65" stroke-width=".95" fill="none"/>
+<path d="M-33 -50.8Q-24 -52.8 -20 -45.8Q-23 -37.8 -34 -32.8Q-41 -39.8 -33 -50.8Z" fill="url(#swallow-wing)" stroke="#4b6b80" stroke-width=".8"/><path d="M-32 -48.8Q-28 -50.8 -24 -46.8" stroke="#a4c3cd" opacity=".65" stroke-width=".95" fill="none"/>
+<path d="M-42 -50Q-33 -52 -29 -45Q-32 -37 -43 -32Q-50 -39 -42 -50Z" fill="url(#swallow-wing)" stroke="#4b6b80" stroke-width=".8"/><path d="M-41 -48Q-37 -50 -33 -46" stroke="#a4c3cd" opacity=".65" stroke-width=".95" fill="none"/>
+ <path d="M10-48Q-8-62-30-52Q-45-47-56-40" fill="none" stroke="#b1cdd2" stroke-width="2.0" opacity=".72"/>
+ </g>
+ </g>
+ <g id="swallow-near-flight" opacity="0">
+ <path id="swallow-near-feather-0" d="M-23.73 -49.87 C-39.72 -57.51 -67.65 -22.52 -79.31 -19.33 Q-84.72 -17.17 -79.43 -12.26 C-61.98 -7.42 -23.29 -27.51 -23.73 -49.87Z" fill="url(#swallow-primary)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-near-shaft-0" d="M-31.6 -45.06 Q-57.44 -19.86 -74.85 -15.57" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-near-feather-1" d="M-31.94 -54.23 C-47.93 -61.88 -74.68 -32.97 -86.33 -29.79 Q-91.75 -27.62 -86.46 -22.72 C-69.01 -17.87 -31.5 -31.88 -31.94 -54.23Z" fill="url(#swallow-primary)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-near-shaft-1" d="M-39.81 -49.42 Q-64.57 -30.33 -81.87 -26.03" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-near-feather-2" d="M-40.15 -58.6 C-56.14 -66.24 -81.7 -43.42 -93.36 -40.24 Q-98.77 -38.07 -93.48 -33.17 C-76.03 -28.33 -39.71 -36.24 -40.15 -58.6Z" fill="url(#swallow-primary)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-near-shaft-2" d="M-48.02 -53.79 Q-71.69 -40.79 -88.9 -36.48" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-near-feather-3" d="M-48.36 -62.96 C-64.35 -70.6 -88.72 -53.87 -100.38 -50.69 Q-105.79 -48.53 -100.51 -43.62 C-83.06 -38.78 -47.92 -40.6 -48.36 -62.96Z" fill="url(#swallow-primary)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-near-shaft-3" d="M-56.23 -58.15 Q-78.81 -51.26 -95.92 -46.93" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-near-feather-4" d="M-56.57 -67.32 C-72.56 -74.97 -95.75 -64.33 -107.4 -61.14 Q-112.82 -58.98 -107.53 -54.07 C-90.08 -49.23 -56.13 -44.97 -56.57 -67.32Z" fill="url(#swallow-primary)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-near-shaft-4" d="M-64.44 -62.52 Q-85.94 -61.73 -102.95 -57.39" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-near-feather-5" d="M-64.78 -71.69 C-80.77 -79.33 -102.77 -74.78 -114.43 -71.6 Q-119.84 -69.43 -114.56 -64.53 C-97.11 -59.68 -64.34 -49.33 -64.78 -71.69Z" fill="url(#swallow-primary)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-near-shaft-5" d="M-72.65 -66.88 Q-93.06 -72.2 -109.97 -67.84" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-near-feather-6" d="M-72.99 -76.05 C-88.98 -83.7 -109.8 -85.23 -121.45 -82.05 Q-126.87 -79.88 -121.58 -74.98 C-104.13 -70.14 -72.55 -53.69 -72.99 -76.05Z" fill="url(#swallow-primary)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-near-shaft-6" d="M-80.86 -71.24 Q-100.18 -82.67 -117 -78.29" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-near-feather-7" d="M-81.2 -80.41 C-97.19 -88.06 -116.82 -95.69 -128.48 -92.5 Q-133.89 -90.34 -128.61 -85.43 C-111.15 -80.59 -80.76 -58.06 -81.2 -80.41Z" fill="url(#swallow-primary)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-near-shaft-7" d="M-89.07 -75.61 Q-107.31 -93.14 -124.02 -88.74" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+<path id="swallow-near-feather-8" d="M-89.41 -84.78 C-105.4 -92.42 -123.85 -106.14 -135.5 -102.95 Q-140.92 -100.79 -135.63 -95.88 C-118.18 -91.04 -88.97 -62.42 -89.41 -84.78Z" fill="url(#swallow-primary)" stroke="#3d566b" stroke-width="1.25"/><path id="swallow-near-shaft-8" d="M-97.28 -79.97 Q-114.43 -103.61 -131.04 -99.2" stroke="#b4c5c8" stroke-width=".95" opacity=".47" fill="none"/>
+ <path id="swallow-near-cover" d="M8.27 -59.9 C-8.41 -75.76 -29.49 -83.21 -50.89 -88.69 Q-78.09 -102.2 -95.09 -116.08 Q-120.25 -117.11 -137.2 -118.83 C-123.12 -99.34 -92.58 -75.16 -65.35 -55.57 C-36.15 -35.67 -7.68 -30.06 8.27 -59.9Z" fill="url(#swallow-wing)" stroke="#426277" stroke-width="1.7"/>
+ <path id="swallow-near-covert-0" d="M1.36 -61.01 Q-10.67 -68.02 -15.9 -60.76 Q-18.8 -49.07 -7.75 -42.22 Q3.08 -46.55 1.36 -61.01Z" fill="url(#swallow-wing)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-near-covert-1" d="M-10 -65.89 Q-22.04 -72.89 -27.27 -65.63 Q-30.16 -53.95 -19.11 -47.1 Q-8.29 -51.43 -10 -65.89Z" fill="url(#swallow-wing)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-near-covert-2" d="M-21.37 -70.76 Q-33.41 -77.77 -38.63 -70.51 Q-41.53 -58.82 -30.48 -51.97 Q-19.66 -56.3 -21.37 -70.76Z" fill="url(#swallow-wing)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-near-covert-3" d="M-32.74 -75.63 Q-44.78 -82.64 -50 -75.38 Q-52.9 -63.69 -41.85 -56.84 Q-31.02 -61.18 -32.74 -75.63Z" fill="url(#swallow-wing)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-near-covert-4" d="M-44.11 -80.51 Q-56.15 -87.51 -61.37 -80.25 Q-64.27 -68.57 -53.22 -61.72 Q-42.39 -66.05 -44.11 -80.51Z" fill="url(#swallow-wing)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-near-covert-5" d="M-55.48 -85.38 Q-67.52 -92.39 -72.74 -85.13 Q-75.64 -73.44 -64.59 -66.59 Q-53.76 -70.92 -55.48 -85.38Z" fill="url(#swallow-wing)" stroke="#587b8c" stroke-width=".85"/>
+<path id="swallow-near-covert-6" d="M-66.85 -90.25 Q-78.89 -97.26 -84.11 -90 Q-87.01 -78.31 -75.96 -71.47 Q-65.13 -75.8 -66.85 -90.25Z" fill="url(#swallow-wing)" stroke="#587b8c" stroke-width=".85"/>
+ <path id="swallow-near-highlight" d="M0.22 -60.19 Q-23.89 -80.28 -49.4 -85.41 Q-80.38 -100.54 -110.7 -113.54" stroke="#b7d5d8" stroke-width="2" fill="none" opacity=".65"/>
+ </g>
+ <g id="swallow-head" transform="translate(30 -58)">
+ <!-- Dark crown and a rust forehead / throat with a dark breast band. -->
+ <path d="M-18 5C-24-7-17-21-3-25Q16-31 29-19Q39-10 36 3Q34 17 20 25Q4 31-9 21Q-19 16-18 5Z" fill="url(#swallow-back)" stroke="#354f64" stroke-width="1.8"/>
+ <path d="M-14-11Q-6-23 9-23Q23-24 30-15" stroke="#a7c5cd" stroke-width="2.2" fill="none" opacity=".81"/>
+ <path d="M13-21Q24-24 31-15Q34-11 32-7Q22-9 16-12Z" fill="url(#swallow-throat)"/>
+ <path d="M-11 9Q-1 6 9 1Q19-4 30 0Q36 8 28 17Q21 25 9 27Q-5 26-11 17Z" fill="url(#swallow-throat)"/>
+ <path d="M-12 15Q-4 25 10 27Q23 26 29 17Q25 28 13 32Q-3 33-11 23Z" fill="#2e475e"/>
+ <path d="M-6 20Q3 26 13 25" fill="none" stroke="#e19a70" stroke-width="1.3" opacity=".76"/>
+ <path id="swallow-mouth-cavity" d="M31-4L43 0L31 4Z" fill="#604d43" opacity="0"/>
+ <path id="swallow-lower-bill" d="M31-2L44 0Q39 6 31 5Z" fill="#56595b" stroke="#414a50" stroke-width=".9"/>
+ <path d="M30-8Q38-7 45 0Q36 1 30-2Z" fill="url(#swallow-bill)" stroke="#414b51" stroke-width="1.05"/>
+ <path d="M33-6Q37-5 41-2" stroke="#a6ada9" stroke-width=".85" opacity=".8" fill="none"/>
+ <path d="M8-14Q16-18 24-14" fill="none" stroke="#385168" stroke-width="1.45"/>
+ <g id="swallow-eye">
+  <path d="M8-7Q15-17 25-9Q27 2 17 3Q8 3 8-7Z" fill="#b39f91" stroke="#43505b" stroke-width=".95"/>
+  <ellipse cx="18" cy="-7" rx="7.2" ry="7.5" fill="url(#swallow-iris)"/>
+  <ellipse cx="19.3" cy="-7" rx="4.8" ry="5.5" fill="#2d2d32"/>
+  <circle cx="16.4" cy="-10.5" r="2.05" fill="#fff5e4"/><circle cx="21.8" cy="-3.6" r=".75" fill="#c8b5a2"/>
+ </g>
+ <path id="swallow-lid" d="M8-7Q17 0 25-9" fill="none" stroke="#405365" stroke-width="1.85" opacity="0"/>
+ </g>
+ </g>
+</svg>

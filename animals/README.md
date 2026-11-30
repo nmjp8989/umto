@@ -203,3 +203,7 @@ New reusable sarus crane for The Wolf and the Crane and other fables. This speci
 ### Grey heron
 
 Reusable grey heron for The Heron and other fables. Its blue-grey body, layered wing feathers, pale S-shaped neck, dark crown stripe and swept-back crest, pointed golden bill, amber eye and articulated wading legs distinguish it from crane and stork. The continuous sampled neck surface blends three independent centerlines: a sigmoid standing neck, a forward/downward fishing strike, and the folded neck used during flight. The neck's dark streaks and highlights follow the deformation. Modes: idle, walk, fish, fly, glide and talk. Flight unfolds separately feathered wings while the legs trail. Fishing is a reach-and-strike gesture without embedded fish or terrain. Neutral artwork is standalone; no existing story is modified.
+
+### Barn swallow
+
+New reusable barn swallow for The Swallow and the Crow and related fables. The compact streamlined bird has glossy blue-black upperparts, a rust-red forehead and throat, dark breast band, cream belly, small bill, expressive dark eye, pointed wings and deeply forked tail with long streamers. Individually articulated primary feathers and coverts follow continuously recalculated wing geometry; the distal wing bends with its stroke. The forked tail spreads and adjusts with flight. Dedicated rig supplies idle, perch, hop, fly, glide, call and talk, with feet tucked in flight. The neutral SVG is standalone; no existing mission is modified.
