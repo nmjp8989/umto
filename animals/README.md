@@ -371,3 +371,7 @@ Independent adult female deer derived from the red deer family's deforming limb 
 ### Spotted fawn
 
 Independent juvenile red deer, with a smaller body, rounder face, larger eyes and ears, cream camouflage spots, pale rump and articulated legs. Spot marks are clipped to the deforming coat and move with it. Modes: idle, walk, trot, run, leap, alert, sniff, graze, sleep, call and talk. Faster juvenile gait and ear flicks, coordinated jaw and tongue, and grounded resting pose. Existing stag, doe and deer assets are unchanged.
+
+### Asiatic wild ass (onager)
+
+Independent wild equid inspired by the onager, with a pale sandy dun coat, cream belly and rump, dark dorsal stripe, shorter upright ears, narrow body, short mane and dark tail tuft. Uses articulated single-hoof limb geometry and independently deforming neck, ears, tail and jaw. Modes: idle, walk, trot, run, alert, kick, graze, bray and talk. The kick animates one hind leg while the other three retain ground contact. Existing mule and donkey assets remain unchanged.
