@@ -271,23 +271,23 @@ function applyCameraView(){
  }
 }
 // Lower jaw movement shares each hard-cut speech cue. Upper attachments stay put.
-function jawBeardSvg(viseme){
- const opening=mouthOpenings[viseme]||0;
+function jawBeardSvg(viseme,from=viseme,t=1){
+ const opening=mouthOpeningFor(viseme,from,t);
  const fixed=['none','light','heavy','sideburns','mutton'].includes(state.beard);
  const stretch=fixed?0:opening*.07;
  return `<g transform="translate(0 ${650+opening*4}) scale(1 ${1+stretch}) translate(0 -650)">${beardSvg(state.beard)}</g>`;
 }
 // Bearded faces read best when the lips sit in a shaded hollow of the beard,
 // so the mouth never looks pasted on top of flat hair.
-function mouthSocketSvg(){
+function mouthSocketSvg(key=state.mouth,from=key,t=1){
  if(state.beard==='none')return '';
- const o=mouthOpenings[state.mouth]||0,wid=(state.width||100)/100,base=state.beardColour||'#2b2727';
+ const o=mouthOpeningFor(key,from,t),wid=(state.width||100)/100,base=state.beardColour||'#2b2727';
  const cy=762+(state.position||0)+o*10,rx=(70+o*16)*wid,ry=26+o*26;
  return `<ellipse cx="627" cy="${cy}" rx="${rx}" ry="${ry}" fill="${mouthMix(base,'#150e0c',.45)}" opacity=".38"/>`+
   `<ellipse cx="627" cy="${cy+2}" rx="${rx*.72}" ry="${ry*.7}" fill="${mouthMix(base,'#150e0c',.6)}" opacity=".3"/>`;
 }
-function mouthGroupMarkup(key){
- return mouthSocketSvg()+`<g transform="translate(627 ${756+state.position}) scale(${state.width/100} 1)">${mouthSvg(key)}</g>`;
+function mouthGroupMarkup(key,from=key,t=1){
+ return mouthSocketSvg(key,from,t)+`<g transform="translate(627 ${756+state.position}) scale(${state.width/100} 1)">${mouthSvg(key,state.mouthStyle,from,t)}</g>`;
 }
 
 const reaction={playing:false,raf:0,started:0,key:'neutral',last:'',button:null};
@@ -343,7 +343,8 @@ function reactionTick(now){
  if(reaction.key==='walk'){p.y=-3*(1-Math.cos((now-reaction.started)/1000*Math.PI*4/1.2));p.mouth='smile';}
  const eyeKey=[p.eyes,Math.round((p.gazeX||0)/3),Math.round((p.gazeY||0)/3),p.wink].join(':');
  if(!reaction.last||typeof reaction.last!=='object')reaction.last={};
- if(reaction.last.mouth!==p.mouth){composeMouth(p.mouth);reaction.last.mouth=p.mouth;}
+ const step=Math.round((p.mouthMix??1)*12)/12,from=step===1?p.mouth:(p.mouthFrom||p.mouth),mouthKey=[p.mouth,from,step].join(':');
+ if(reaction.last.mouth!==mouthKey){composeMouth(p.mouth,from,step);reaction.last.mouth=mouthKey;}
  if(reaction.last.eye!==eyeKey){cameraProjectLayer('eyeGroup',animationEyesSvg(p));reaction.last.eye=eyeKey;}
  if(reaction.last.brow!==p.brows){cameraProjectLayer('eyebrowGroup',browSvg(p.brows));reaction.last.brow=p.brows;}
  const head=`translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) rotate(${p.angle.toFixed(3)} 627 ${bodyHeadPivot()})`;
@@ -409,12 +410,11 @@ function calculateTimeline(){
  return motion.cues;
 }
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
-// Hard-cut visemes: one SVG mouth at a time, with no opacity blending, scaling or interpolation.
-function composeMouth(viseme){
- const root=document.getElementById('mouthGroup');
- const original=mouthGroupMarkup(viseme);
- cameraProjectLayer('mouthGroup',original);
- cameraProjectLayer('beardGroup',jawBeardSvg(viseme));
+// Interpolate one lip shape and synchronize the attached facial hair.
+function composeMouth(viseme,from=viseme,t=1){
+ cameraProjectLayer('mouthGroup',mouthGroupMarkup(viseme,from,t));
+ cameraProjectLayer('beardGroup',jawBeardSvg(viseme,from,t));
+ cameraProjectLayer('moustacheGroup',moustacheSvg(state.moustache,undefined,viseme,from,t));
 }
 function seekSpeech(ms){
  const t=clamp(ms,0,motion.duration);
@@ -426,15 +426,17 @@ function showSpeechAt(ms){
  const cues=motion.cues;if(!cues.length)return;
  const t=clamp(ms,0,Math.max(0,motion.duration-0.01));
  let idx=cues.findIndex(c=>t<c.end);if(idx<0)idx=cues.length-1;
- const cur=cues[idx];
- if(motion.paintedCue!==cur.key){composeMouth(cur.key);motion.paintedCue=cur.key;}
+ const cur=cues[idx],prev=cues[idx-1]||cur,duration=Math.min(72,cur.duration*.34,prev.duration*.34);
+ const blend=prev.key===cur.key||!duration?1:Math.min(1,Math.max(0,(t-cur.start)/duration));
+ const step=blend>=1?1:Math.round(blend*12)/12,signature=[cur.key,step===1?cur.key:prev.key,step].join(':');
+ if(motion.paintedCue!==signature){composeMouth(cur.key,prev.key,step);motion.paintedCue=signature;}
  state.mouth=cur.key;
  const label=document.getElementById('activeReadout');label.textContent=mouthNames[cur.key]||({E:'EE / teeth',I:'EE / teeth',L:'EE / teeth',TH:'EE / teeth',SH:'U / pucker'}[cur.key])||cur.key;
  document.getElementById('timeReadout').textContent=`${(ms/1000).toFixed(2)} / ${(motion.duration/1000).toFixed(2)} s`;
  playhead.value=String(Math.round(ms/motion.duration*1000)||0);
  if(idx!==motion.prevActive){
   const btns=document.querySelectorAll('.cue');btns.forEach((b,i)=>b.dataset.active=String(i===idx));motion.prevActive=idx;
-  document.getElementById('status').innerHTML=`Playing <b>${mouthNames[cur.key]}</b> · ${motion.useAudio?'Audio-guided duration':'Manual cue sequence'} · direct viseme cuts`;
+  document.getElementById('status').innerHTML=`Playing <b>${mouthNames[cur.key]}</b> · ${motion.useAudio?'Audio-guided duration':'Manual cue sequence'} · blended visemes`;
  }
 }
 function motionTick(now){

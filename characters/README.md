@@ -71,3 +71,7 @@ Seven natural lip profiles share the local mouth anchor, complexion-aware lip co
 ### Motion smoothness
 
 `motion-engine.js` shares continuous Hermite stride curves, easing, immutable source path token caches and change-only SVG attributes. Walking preserves stance height and uses a slightly pre-bent, smooth knee solve to avoid snapping near full extension. Scene previews use the display frame clock and update face layers independently; speech repaints only when its cue changes. Preview walk entry is eased. Frame rate is a target, not guaranteed on all hardware.
+
+### Speech coarticulation
+
+The speech timeline and studio explanation/talking previews morph lip width, corner position, aperture, lip pressure and curvature during short cue-boundary intervals (at most 72 ms and no more than 34% of either neighboring cue). Teeth and tongue visibility are blended within the single clipped mouth cavity. Beard, moustache and beard socket use the same opening weight. Unchanged cues are cached. Audio clock, cue start/end timestamps, source SVGs and cue names remain unchanged. Other discrete expressions and existing mission-specific lip-sync renderers are not rewritten.

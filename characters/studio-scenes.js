@@ -111,6 +111,9 @@ function extendAnimationPose(key,t,w,p,armWeight){
  if(key==='dance')Object.assign(p,{mouth:'laugh',eyes:'happy',x:12*beat*w,angle:5*beat*w,y:-8*pulse*w,body:0,arms:{left:[-25+8*beat,-93+18*beat,10*beat],right:[-25-8*beat,-93-18*beat,-10*beat]},hands:{left:hand('open','palm'),right:hand('victory','palm')}});
  if(key==='breathe')Object.assign(p,{mouth:'closed',eyes:'sleepy',y:-4*Math.sin(t*1.75)*w,body:-3*Math.sin(t*1.75)*w,arms:{left:[-3,0,0],right:[-3,0,0]},hands:{left:hand('relaxed','palm'),right:hand('relaxed','palm')}});
  if(key==='sleepy')Object.assign(p,{mouth:t>1.4&&t<2.3?'O':'closed',eyes:t>1?'closed':'sleepy',brows:'sad',y:8*w,angle:5*w});
+ if(key==='explain')Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O'],t,6));
+ else if(key.startsWith('explain'))Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O','EE'],t,6));
+ else if(key==='countOne')Object.assign(p,UmtoMotion.speechPose(['closed','EE','A'],t,5));
  if(p.arms){
   let rest=restingBodyPose();
   if(key==='explainHeart'){
@@ -365,9 +368,10 @@ function paintSceneActorFace(node,p){
  const update=(id,key,art)=>{if(cache[id]===key)return;node.layers[id].innerHTML=cameraMarkup(id,art());remapSceneRefs(node.layers[id],node.prefix);cache[id]=key;};
  update('eyeGroup',eyesKey,()=>animationEyesSvg(p));
  update('eyebrowGroup',p.brows,()=>browSvg(p.brows));
- update('mouthGroup',p.mouth,()=>mouthGroupMarkup(p.mouth));
- update('beardGroup',p.mouth,()=>jawBeardSvg(p.mouth));
- update('moustacheGroup',p.mouth,()=>moustacheSvg(state.moustache,undefined,p.mouth));
+ const step=Math.round((p.mouthMix??1)*12)/12,from=step===1?p.mouth:(p.mouthFrom||p.mouth),mouthKey=[p.mouth,from,step].join(':');
+ update('mouthGroup',mouthKey,()=>mouthGroupMarkup(p.mouth,from,step));
+ update('beardGroup',mouthKey,()=>jawBeardSvg(p.mouth,from,step));
+ update('moustacheGroup',mouthKey,()=>moustacheSvg(state.moustache,undefined,p.mouth,from,step));
  for(const id of reactionHeadIds)node.layers[id]?.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`);
  poseChunniDrape(node.layers,p,p.postureOffset||0);
 }
@@ -380,7 +384,7 @@ function paintScene(seconds){
   const p=action==='talk'&&scene.alternate&&active
    ? reactionPose('explain',elapsed,turn,turn)
    : reactionPose(action==='talk'?(active?'explain':'smile'):action==='listen'?'nod':action,t);
-  if(action==='talk'&&active)p.mouth=['closed','EE','A','O','EE','MBP'][Math.floor(t*7)%6];
+  if(action==='talk'&&active)Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O','EE','MBP'],t,7));
   if(action==='walk'||action==='dance')poseWalking(t*(action==='dance'?.7:1),node.scope);
   if(action!=='walk')setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},node.scope);
   paintSceneActorFace(node,p);
