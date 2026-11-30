@@ -163,3 +163,7 @@ Mission 007's hare has a slender tawny body, agouti saddle, powerful haunches, l
 ### Indian golden jackal
 
 Mission 024's jackal is fully redrawn with a slender body, golden-grey grizzled saddle, pale neck ruff, tall triangular ears, narrow tapered muzzle, amber eye, dark-tipped tail and articulated tapered legs. Opaque torso and near-leg surfaces share the same coat gradient and are painted over their outlines, removing shoulder seams. The shared rig offers idle, walk, run, howl and talk. The story uses its original signed travel distance, expressions and exact near-paw drum target; the `near-paw` marker remains at the original contact center, and the limb deforms toward that point. Existing narrative, camera, and sound cues are unchanged.
+
+### Dromedary camel
+
+New reusable library character (not yet assigned to a mission). The single-humped camel features a sculpted golden-sand hump, continuous long curved neck, detailed fur, small rounded ears, long eyelashes, split upper lip, tufted tail and padded two-toed feet. The near legs share the torso's coordinate-space coat and behind-fill outlines. The dedicated rig supports idle, lateral walking gait, fast pace, kneeling and talking. Kneel lowers the torso toward the ground while the fore and hind legs fold through articulated contours; it does not squash the character. The neutral SVG contains all artwork and can be opened without the rig. The studio now omits the original-story link for library-only characters.
