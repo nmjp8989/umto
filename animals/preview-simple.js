@@ -41,7 +41,24 @@ rigs.stork=(p,r,m,t)=>{let w=s(m,t)*.8,hy=-293+Math.sin(t/539)*2.4;spin(p,'stork
 rigs.goose=(p,r,m,t)=>{let fly=m==='fly',choose=(k,v)=>r.querySelector('[data-'+k+'="'+v+'"]'),y=-119+Math.sin(t/520)*1.5;tx(choose('head','head'),'translate(86 '+y+')');for(const k of ['edge','fill'])path(choose('neck',k),'M37 -72C68 -69 55 '+(y+46)+' 78 '+(y+10));let flap=fly?23+Math.sin(t/154)*47:0;tx(choose('wing','far'),'rotate('+flap+' 22 -80)');tx(choose('wing','near'),'rotate('+flap+' 24 -76)');tx(choose('feet','legs'),'rotate('+(fly?-56:0)+' -7 -28)');tx(choose('jaw','jaw'),'rotate('+talk(m,t)*18+' 17 2)');let b=(t+1110)%4020>3860;op(choose('eye','eye'),!b);op(choose('glint','glint'),!b);op(choose('lid','lid'),b);};
 rigs.sparrow=(p,r,m,t)=>{spin(p,'sparrow-head',Math.sin(t/640)*4-talk(m,t)*3,'-24 -43');spin(p,'sparrow-beak',-talk(m,t)*29,'-47 -44');blink(p,'sparrow-eye','sparrow-lid',t,900);};
 rigs.lion=(p,r,m,t)=>{blink(p,'lion-eyes','lion-sleep',t,650);spin(p,'tail',Math.sin(t/480)*3,'113 -118');tx(p['lion-mouth'],'translate(0 54) scale(1 '+(talk(m,t)||.1)+')');};
-rigs.chicken=(p,r,m,t)=>{let w=s(m,t);spin(p,'chicken-wing',moving(m)?Math.sin(t/110)*12:Math.sin(t/440)*2,'-10 -4');tx(p['chicken-head'],'translate(-38 -24) rotate('+(moving(m)?Math.sin(t/150)*5:0)+')');const legs=p['chicken-legs']?.querySelectorAll('path')||[];legs.forEach((n,i)=>tx(n,'rotate('+(w*(i%2?1:-1))+' 0 25)'));};
+rigs.chicken=(p,r,m,t)=>{
+ const travel=moving(m),run=m==='run',peck=m==='peck',cluck=m==='cluck',phase=t/(run?510:1040);
+ const dip=peck?Math.pow(Math.max(0,Math.sin(t/255)),2):0,angle=-55*dip,bob=travel?-(run?3:1.2)*(1-Math.cos(phase*4*Math.PI))/2:0;
+ const lean='rotate('+angle+' 0 72)',rad=angle*Math.PI/180,rot=(x,y)=>({x:x*Math.cos(rad)-(y-72)*Math.sin(rad),y:72+x*Math.sin(rad)+(y-72)*Math.cos(rad)});
+ tx(r,'translate(0 '+bob+')');tx(p['chicken-shadow'],'translate(0 '+(-bob)+')');
+ tx(p['chicken-body'],lean);
+ tx(p['chicken-tail'],lean+' rotate('+Math.sin(t/450)*(travel?3:1)+' 38 0)');
+ tx(p['chicken-wing'],lean+' rotate('+(travel?Math.sin(phase*2*Math.PI)*(run?9:3):Math.sin(t/570)*1.5)+' -10 -4)');
+ tx(p['chicken-head'],lean+' translate(-38 -24) rotate('+(peck?0:travel?Math.sin(phase*2*Math.PI)*4:Math.sin(t/700)*1.2)+')');
+ const paths=p['chicken-legs'].querySelectorAll('path');
+ [[-8,-14,68],[16,12,72]].forEach(([hx,home,y],i)=>{
+  const step=travel?window.UmtoMotion.stride(phase+i*.5,run?.52:.66,run?17:10,run?13:7):{x:0,lift:0};
+  // Left-facing bird: the planted foot goes right and the lifted foot swings left.
+  window.UmtoHen.drawLeg(paths,i,rot(hx,28),home-step.x,y-step.lift-bob);
+ });
+ window.UmtoHen.blink(p,t);
+ spin(p,'chicken-lower-beak',cluck?Math.pow(Math.max(0,Math.sin(t/95)),2)*24:0,'-28 -15');
+};
 rigs.ox=(p,r,m,t)=>{tx(p['ox-tail'],'translate(262 128) rotate('+Math.sin(t/250)*8+')');spin(p,'ox-legs-back',s(m,t)*.5,'219 190');spin(p,'ox-legs-front',-s(m,t)*.5,'100 185');};
 // The sheep's three canonical SVG parts remain shared with Mission 013.
 rigs.sheep=(p,r,m,t)=>{

@@ -285,18 +285,24 @@
       this.camera = new window.UmtoCamera.DeliveryCamera(svg);
       this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       const defs = svg.querySelector('defs');
-      const gradient = document.importNode(henSource.querySelector('#chickenGrad'), true);
-      const colors = ['#f7ba7a', '#cd6c40', '#943e33'];
-      gradient.querySelectorAll('stop').forEach((stop, index) => stop.setAttribute('stop-color', colors[index]));
-      defs.append(gradient);
+      const redPalette = {
+        chickenGrad: ['#edb174','#cc7448','#9e4834'],
+        'hen-neck-fill': ['#f2c08a','#e49b64','#cc7448'],
+        'hen-wing-fill': ['#dc9861','#bf633c','#a84d34'],
+        'hen-tail-fill': ['#b97044','#9d4e33','#803e30']
+      };
+      for (const source of henSource.querySelector('defs').children) {
+        const gradient=document.importNode(source,true),colors=redPalette[gradient.id];
+        if(colors)gradient.querySelectorAll('stop').forEach((stop,index)=>stop.setAttribute('stop-color',colors[index]));
+        defs.append(gradient);
+      }
       const hen = document.importNode(henSource.querySelector('#asset-chicken'), true);
       hen.querySelector('#chicken-panic-fx').remove();
       const lean = make('g');
       lean.id = 'hen-lean';
       for (const part of ['tail', 'body', 'wing', 'head']) lean.append(hen.querySelector('#chicken-' + part));
       hen.append(lean);
-      lean.querySelector('#chicken-wing').setAttribute('fill', '#b65136');
-      lean.querySelector('#chicken-head path:nth-child(2)').setAttribute('fill', '#e79058');
+      // Red-hen colors are applied to the shared feather gradients above.
       svg.querySelector('#hen-animal').append(hen);
       this.parts = Object.fromEntries([...svg.querySelectorAll('[id]')].map(node => [node.id, node]));
       this.puppets = Object.fromEntries(Object.entries(cast).map(([id, spec]) => [
@@ -373,11 +379,9 @@
         const rake = index ? 0 : hen.scratch * Math.sin(ms / 62);
         const x = ankleX + gait * 13 + rake * 19;
         const y = ankleY - 9 * Math.max(0, gait) - 7 * Math.abs(rake);
-        const path = 'M' + hip.x + ' ' + hip.y + 'L' + x + ' ' + y +
-          'm0 0l-16 4m16-4 2 8m-2-8 12 6';
-        this.legs[index * 2].setAttribute('d', path);
-        this.legs[index * 2 + 1].setAttribute('d', path);
+        window.UmtoHen.drawLeg(this.legs,index,hip,x,y);
       }
+      window.UmtoHen.blink(p,ms,still);
       p['hen-animal'].dataset.pecking = String(hen.dip > .95);
     }
 
@@ -528,7 +532,7 @@
   async function prepare() {
     [studio, henSource] = await Promise.all([
       open(document.getElementById('red-hen-studio')),
-      fetch('../../animals/chicken/character.svg').then(response => {
+      fetch('../../animals/chicken/character.svg?v=hen-20261129-25').then(response => {
         if (!response.ok) throw Error('The Studio hen could not load');
         return response.text();
       }).then(svg => new DOMParser().parseFromString(svg, 'image/svg+xml'))

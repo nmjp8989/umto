@@ -119,3 +119,7 @@ Replaced the previous elephant with a round-bodied, child-friendly Asian elephan
 ### Indian rhesus macaque
 
 The shared monkey is now a stylized Indian rhesus macaque: earthy golden-brown fur, smaller ears, pinkish bare face, defined muzzle, narrow shoulders, longer tapered limbs and a naturally arcing non-grasping tail. The shared rig draws continuous limb contours in the studio and Mission 022. Existing cap crown, hand targets, root IDs and character colour overrides are retained. The standing and walking previews remain stylized upright poses to match the cap-seller story.
+
+### Hen redesign
+
+The shared hen now has a rounded feathered breast, compact hen tail, layered wing, continuous neck/head, smaller red comb, wattle, expressive eyes and articulated beak. Two matching strokes are animated together for each leg; the left-facing studio walk/run advances the lifted foot in the correct direction. Peck and Cluck modes are available. Mission 020 retains its beak tip at (-46,-16), story-specific red palette and grain interactions; other source-image consumers retain the original viewBox and root placement.

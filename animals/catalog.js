@@ -192,10 +192,14 @@ window.UmtoAnimalCatalog = [
     "category": "birds",
     "rig": "chicken",
     "mission": 20,
+    "sourceVersion": "hen-20261129-25",
+    "motionBounds": {"idle":[-105,-100,219,200],"walk":[-108,-100,225,201],"run":[-115,-103,235,207],"peck":[-167,-108,288,212],"cluck":[-105,-100,219,200]},
     "modes": [
       "idle",
       "walk",
-      "run"
+      "run",
+      "peck",
+      "cluck"
     ]
   },
   {
