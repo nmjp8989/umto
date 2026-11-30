@@ -247,3 +247,7 @@ Reusable bay-coated mule for Aesop's mule fables. Its broad horse-like barrel, l
 ### Brown rat
 
 Reusable brown-rat character, distinct from the shared mouse: sturdier barrel, longer wedge-shaped muzzle, smaller ears, warm grey-brown coat, pale underside, pink paws and a long tapering ringed tail. The tail is a continuous animated surface with matching highlights and rings; the body and leg shoulders deform together, with a shared coat gradient and ground-compensated paw placement. Modes: idle, walk, run, sniff, sit, nibble, groom, sleep and talk. Sitting and feeding raise the shoulders and front paws; sniffing animates the nose and whiskers. The existing mouse, hare and missions remain unchanged.
+
+### Indian wild boar
+
+Reusable wild boar for Aesop's wild-boar fables. A high muscular shoulder, sloping rump, grey-brown coat, 28 separately drawn crest bristles, layered fur detail, pointed ears, long snout, paired curved tusks, and short tufted tail distinguish it from the domestic pig. A common coat gradient and continuous neck and near-limb contours preserve the silhouette. The gait rig independently controls four cloven hooves, body weight and ear and tail motion. Modes: idle, walk, run, charge, root, grunt, sleep and talk. Rooting lowers the snout, charging sets a forward head position, and sleeping lowers the body with folded legs. The existing pig and missions remain unchanged.
