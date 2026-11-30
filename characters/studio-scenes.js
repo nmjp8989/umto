@@ -321,7 +321,7 @@ for(const [key,p] of Object.entries(sceneLocations)){
 function drawSceneBackground(){document.getElementById('sceneBackground').innerHTML=sceneBackgroundSvg(scene.location);for(const b of document.querySelectorAll('[data-scene-location]'))b.setAttribute('aria-pressed',String(b.dataset.sceneLocation===scene.location));}
 function sceneWithState(actor,fn){
  const before={...state},oldView=cameraView;
- try{Object.assign(state,actor.appearance,{framing:'full'});state.eyeStyle=normalizeEyeStyle(state.eyeStyle,'',state.bodyType);cameraView=actor.view;return fn();}
+ try{Object.assign(state,actor.appearance,{framing:'full'});state.eyeStyle=normalizeEyeStyle(state.eyeStyle,'',state.bodyType);state.mouthStyle=normalizeMouthStyle(state.mouthStyle,'',state.bodyType);cameraView=actor.view;return fn();}
  finally{Object.assign(state,before);cameraView=oldView;}
 }
 function scenePreset(id){return [...premadeCharacters,...archivedCharacterPresets,...readCharacterLibrary()].find(p=>p.id===id);}
@@ -424,6 +424,7 @@ function initializeScene(){
   scene.cast=saved.cast.filter(a=>a&&sceneActions[a.action]&&Object.hasOwn(cameraDirections,a.view)&&a.appearance&&typeof a.appearance==='object').map((a,i)=>{
    const fresh=newSceneActor(a.id,i);for(const [key,value] of Object.entries(a.appearance))if(Object.hasOwn(freshCharacterDefaults,key)&&typeof value===typeof freshCharacterDefaults[key])fresh.appearance[key]=value;
    fresh.appearance.eyeStyle=normalizeEyeStyle(fresh.appearance.eyeStyle,scenePreset(a.id)?.category,fresh.appearance.bodyType);
+   fresh.appearance.mouthStyle=normalizeMouthStyle(fresh.appearance.mouthStyle,scenePreset(a.id)?.category,fresh.appearance.bodyType);
    return {...fresh,action:a.action,view:a.view,position:Math.max(0,Math.min(100,Number(a.position)||50))};
   });
  }}catch{}

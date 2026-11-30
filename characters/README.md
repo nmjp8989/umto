@@ -8,7 +8,7 @@ The original Umto human artwork is now in editable SVG source files and componen
 | Head proportions | heads/profiles.js |
 | Hair (80 styles) | hairstyles/*.svg (front and back groups) |
 | Ears | ears/*.svg |
-| Mouth shapes / visemes | mouths/*.svg (base shapes); mouths/renderer.js (procedural mouth styles and rounded vowels) |
+| Mouth shapes / visemes | mouths/renderer.js (shared natural mouth styles and speech cues); mouths/*.svg (generated natural reference poses) |
 | Eyes / gaze | eyes/renderer.js (procedural) |
 | Eyebrows | eyebrows/*.svg |
 | Noses | noses/*.svg |
@@ -63,3 +63,7 @@ The `naturalChild`, `naturalYouth`, `naturalSoft`, `naturalStrong`, `naturalMatu
 ### Consolidated natural eye library
 
 Only seven refined eye styles are exposed in Customize → Eyes. All premade character presets now use these styles. The previous 17 eye designs and their rendering paths were removed; their old keys exist solely in `legacyEyeReplacements` to load older saves or story rigs with the closest natural eye shape. Children and elders receive age-appropriate replacements. Current saved looks and scene actors are normalized when loaded, and random generation uses the reduced library. Existing character IDs, costumes and hairstyles are unchanged.
+
+### Natural mouth library
+
+Seven natural lip profiles share the local mouth anchor, complexion-aware lip colours, continuous upper and lower contours, and clipped teeth/tongue details. All 15 existing cue keys have individual geometry and are selectable in the speech timeline. The four older alternative keys `fine`, `wide`, `smirk`, `gap` map to compatible natural styles on load. The runtime renderer is the primary source; the 15 `mouths/*.svg` files are neutral reference poses regenerated from it. Cue timing and hard-cut lip-sync playback remain unchanged.

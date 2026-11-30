@@ -336,6 +336,8 @@ const sikhPortraitEyeStyles={
 for(const preset of premadeCharacters){
  const c=preset.changes;
  c.eyeStyle=normalizeEyeStyle(sikhPortraitEyeStyles[preset.id]||c.eyeStyle,preset.category,c.bodyType);
+ // Assign age-appropriate natural profiles wherever no explicit mouth was chosen.
+ c.mouthStyle=normalizeMouthStyle(c.mouthStyle||(c.beard&&c.beard!=='none'?'classic':undefined),preset.category,c.bodyType);
 }
 const sikhStoryPresets=new Set(['adult-harpreet','adult-arjan','kid-sidak','kid-meher','elder-baldev','elder-bibi','elder-bibi-ji','elder-kaur']);
 const isSikhGalleryPreset=p=>p.category==='sikh'||sikhStoryPresets.has(p.id);
@@ -348,7 +350,7 @@ const libraryCategories={all:'All',world:'World',mine:'My Characters',kids:'Kids
 const libraryStorageKey='anitoons-library-v1';
 let libraryCategory='all',libraryMode='characters',selectedCharacterId='';
 function readCharacterLibrary(){
- try{const val=JSON.parse(localStorage.getItem(libraryStorageKey)||'[]');return Array.isArray(val)?val.filter(p=>p&&p.id&&p.changes).slice(0,40).map(p=>({...p,changes:{...p.changes,eyeStyle:normalizeEyeStyle(p.changes.eyeStyle,p.category,p.changes.bodyType)}})):[]}catch{return []}
+ try{const val=JSON.parse(localStorage.getItem(libraryStorageKey)||'[]');return Array.isArray(val)?val.filter(p=>p&&p.id&&p.changes).slice(0,40).map(p=>({...p,changes:{...p.changes,eyeStyle:normalizeEyeStyle(p.changes.eyeStyle,p.category,p.changes.bodyType),mouthStyle:normalizeMouthStyle(p.changes.mouthStyle,p.category,p.changes.bodyType)}})):[]}catch{return []}
 }
 function writeCharacterLibrary(list){
  try{localStorage.setItem(libraryStorageKey,JSON.stringify(list.slice(0,40)));return true}catch{return false}
@@ -359,6 +361,7 @@ function applyPremade(preset){
   if(Object.hasOwn(freshCharacterDefaults,k)&&typeof v===typeof freshCharacterDefaults[k])state[k]=v;
  }
  state.eyeStyle=normalizeEyeStyle(state.eyeStyle,preset.category,state.bodyType);
+ state.mouthStyle=normalizeMouthStyle(state.mouthStyle,preset.category,state.bodyType);
  if(!preset.saved)state.framing='full';
 }
 function switchStudioMode(mode){
@@ -493,7 +496,7 @@ function saveCurrentCharacter(){
 document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';switchStudioMode('characters');}};
 
 document.getElementById('saveCharacter').onclick=()=>{try{localStorage.setItem('anitoons-character-v21',JSON.stringify(state));saveCurrentCharacter()}catch{document.getElementById('saveStatus').textContent='Device storage unavailable — use Save rig JSON below'}};
-try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(k==='talkGestures'){state[k]=saved[k]}else if(['gazeX','gazeY','headSize'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','beardColour','moustacheColour','facialHairColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}
+try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(k==='talkGestures'){state[k]=saved[k]}else if(['gazeX','gazeY','headSize'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','beardColour','moustacheColour','facialHairColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}
 // Migrate existing separately selected facial hair without discarding the saved look.
 if(state.facialHair==='none'&&(state.beard!=='none'||state.moustache!=='none')){const match=Object.entries(facialHairLooks).find(([,v])=>v.beard===state.beard&&v.moustache===state.moustache);if(match)state.facialHair=match[0];else{facialHairLooks.savedCustom={label:'Saved custom look',beard:state.beard,moustache:state.moustache};catalogs.facialHair.savedCustom='Saved custom look';state.facialHair='savedCustom'}state.facialHairColour=state.beard!=='none'?state.beardColour:state.moustacheColour}
 document.getElementById('width').value=state.width;document.getElementById('position').value=state.position;

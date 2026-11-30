@@ -3,7 +3,7 @@
 const skin='#efa66a',ink='#161011',lip='#c8757c',lipBright='#ec9a9d',inner='#6d3039',tongue='#ef929a',white='#fffdfa';
 function line(d,w=7){return `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
 function shape(d,fill,w=7){return `<path d="${d}" fill="${fill}" stroke="${ink}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
-const mouthNames={closed:'Closed',MBP:'M / B / P',EE:'EE / teeth',A:'A · ah',O:'O · oh',U:'U / pucker',FV:'F / V',smile:'Smile',sad:'Sad',laugh:'Laugh'};
+const mouthNames={"closed":"Closed","MBP":"M / B / P","EE":"EE / teeth","A":"A · ah","E":"E · eh","I":"I · ih","O":"O · oh","U":"U / pucker","FV":"F / V","L":"L · tongue raised","TH":"TH · tongue forward","SH":"SH · rounded","smile":"Smile","sad":"Sad","laugh":"Laugh"};
 const eyeNames={open:'Open',half:'Half-lidded',blink:'Closed',wide:'Surprised',left:'Look left',right:'Look right',happy:'Happy'};
 const browNames={neutral:'Neutral',raised:'Raised',angry:'Angry',worried:'Worried',sad:'Sad',one:'One raised'};
 const noseNames={soft:'Soft',small:'Small',round:'Round'};
@@ -272,7 +272,7 @@ function applyCameraView(){
 }
 // Lower jaw movement shares each hard-cut speech cue. Upper attachments stay put.
 function jawBeardSvg(viseme){
- const opening={closed:0,MBP:0,EE:.15,A:.8,O:.65,U:.2,FV:.1,smile:.2,sad:0,laugh:1}[viseme]||0;
+ const opening={closed:0,MBP:0,EE:.15,A:.8,E:.44,I:.18,O:.65,U:.2,FV:.1,L:.48,TH:.26,SH:.24,smile:.2,sad:0,laugh:1}[viseme]||0;
  const fixed=['none','light','heavy','sideburns','mutton'].includes(state.beard);
  return `<g transform="translate(0 650) scale(1 ${1+(fixed?0:opening*.04)}) translate(0 -650)">${beardSvg(state.beard)}</g>`;
 }

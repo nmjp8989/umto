@@ -1,100 +1,116 @@
 'use strict';
-// Shared Umto character component. Preserve registration and rig IDs.
-const mouthStyles={soft:'Soft lips',classic:'Clean ink',petite:'Petite lips',fine:'Fine line',full:'Full lips',bow:'Cupid bow',wide:'Broad cartoon',smirk:'Slanted smile',gap:'Gap tooth'};
-const mouthProfiles={
- fine:{width:76,lip:0,colour:'#c8757c',slant:0},
- full:{width:78,lip:11,colour:'#d85d65',slant:0},
- bow:{width:69,lip:8,colour:'#d65465',slant:0,bow:true},
- wide:{width:96,lip:0,colour:'#c8757c',slant:0,teeth:true},
- smirk:{width:84,lip:0,colour:'#c8757c',slant:-.12,teeth:true},
- gap:{width:80,lip:0,colour:'#c8757c',slant:0,gap:true,teeth:true}
-};
-// Each appearance is a complete family, registered to the same mouth anchor.
-// Aperture, teeth and tongue are derived from the cue, never from a static icon.
-function styledMouthSvg(key,p){
- const w=p.width, L=p.lip, paint=p.colour;
- let art='';
- if(key==='closed'||key==='MBP'||key==='sad'){
-  const sad=key==='sad',pressed=key==='MBP';
-  const y=sad?9:0,curve=sad?-15:pressed?2:10;
-  if(L){
-   const top=p.bow?`C${-w*.6} ${y-7-L} -18 ${y-13-L} -9 ${y-7} Q0 ${y-1} 9 ${y-7} C18 ${y-13-L} ${w*.6} ${y-7-L} ${w} ${y}`:`Q0 ${y-L*2} ${w} ${y}`;
-   art+=shape(`M${-w} ${y} ${top} Q0 ${y+L*2+5} ${-w} ${y}Z`,paint,5);
-  }
-  art+=line(`M${-w} ${y} Q0 ${curve} ${w} ${y}`,pressed?6:5);
-  if(!pressed)art+=line(`M${-w-4} ${y-3} q-4 4 0 9 M${w+4} ${y-3} q4 4 0 9`,3);
- }else{
-  const round=key==='O'||key==='U',fv=key==='FV',ee=key==='EE',smile=key==='smile',laugh=key==='laugh';
-  const width=round?w*(key==='O'?.48:.34):ee?w*1.04:fv?w*.88:w;
-  const top=round?(key==='O'?-31:-19):laugh?-18:smile?-14:ee?-9:fv?-7:-16;
-  const topControl=round?top-22:top+(smile||laugh?22:ee?8:-3);
-  const bottom=round?(key==='O'?67:38):laugh?73:smile?42:ee?24:fv?25:67;
-  const d=round?`M0 ${top-11} C${width*.78} ${top-11} ${width} ${top+2} ${width} ${(top+bottom)/2} C${width} ${bottom-3} ${width*.5} ${bottom} 0 ${bottom} C${-width*.5} ${bottom} ${-width} ${bottom-3} ${-width} ${(top+bottom)/2} C${-width} ${top+2} ${-width*.78} ${top-11} 0 ${top-11}Z`:`M${-width} ${top} Q0 ${topControl} ${width} ${top} C${width*1.08} ${bottom*.45} ${width*.5} ${bottom} 0 ${bottom} C${-width*.5} ${bottom} ${-width*1.08} ${bottom*.45} ${-width} ${top}Z`;
-  if(L)art+=`<g transform="translate(0 4) scale(${1+L/Math.max(width,30)} ${1+L/85})">${shape(d,paint,5)}</g>`;
-  art+=shape(d,inner,5.5);
-  if(!round){
-   const t=width-5,lower=ee?13:fv?8:top+20;
-   const upper=top+2,mid=topControl+2;
-   if(p.gap){
-    // Open central gap remains dark at every speaking aperture.
-    art+=shape(`M${-t} ${upper} Q${-t*.5} ${mid} -5 ${upper+(mid-upper)*.5} L-5 ${lower+3} Q${-t*.5} ${lower+3} ${-t+8} ${lower}Z`,white,2);
-    art+=shape(`M5 ${upper+(mid-upper)*.5} Q${t*.5} ${mid} ${t} ${upper} L${t-8} ${lower} Q${t*.5} ${lower+3} 5 ${lower+3}Z`,white,2);
-   }else art+=shape(`M${-t} ${upper} Q0 ${mid} ${t} ${upper} L${t-8} ${lower} Q0 ${lower+9} ${-t+8} ${lower}Z`,white,2.2);
-   if(p.teeth)for(const ratio of [-.55,-.28,.28,.55]){
-    const x=t*ratio;
-    art+=line(`M${x} ${upper+(mid-upper)*(1-ratio*ratio)/2} L${x*.92} ${lower+3}`,1.7);
-   }
-  }
-  if(!ee&&!fv&&key!=='U'&&!smile){
-   const t=width*.43,y=bottom-13;
-   art+=shape(`M${-t} ${y} Q0 ${y-20} ${t} ${y} Q0 ${bottom+1} ${-t} ${y}Z`,tongue,1.8);
-  }
-  if(fv)art+=line(`M${-width*.72} 12 Q0 30 ${width*.72} 12`,4.5);
-  if(smile||laugh)art+=line(`M${-width-3} ${top} l-6 -5 M${width+3} ${top} l6 -5`,3.2);
- }
- return `<g transform="matrix(1 ${p.slant} 0 1 0 0)">${art}</g>`;
+// Natural portrait mouth family. Local anchor (0,0) and existing cue IDs
+// are shared by every character, expression and speech pose.
+const mouthStyles={soft:'Natural soft lips',classic:'Subtle natural lips',petite:'Petite natural lips',full:'Full soft lips',bow:'Defined cupid bow',youth:'Youthful expressive lips',mature:'Gentle mature lips'};
+const mouthProfiles=Object.freeze({
+ soft:{w:66,up:6,low:9,bow:2.5,tint:.31,stroke:3.6,aperture:1},
+ classic:{w:68,up:3.8,low:6,bow:1,tint:.16,stroke:3.8,aperture:.98},
+ petite:{w:55,up:5,low:7,bow:2.4,tint:.29,stroke:3.2,aperture:.93},
+ full:{w:69,up:8.5,low:12,bow:3,tint:.43,stroke:3.6,aperture:1},
+ bow:{w:63,up:7,low:9.5,bow:5,tint:.38,stroke:3.5,aperture:1},
+ youth:{w:64,up:4.5,low:7,bow:1.5,tint:.24,stroke:3.6,aperture:1.05},
+ mature:{w:60,up:3.2,low:5.4,bow:1.4,tint:.20,stroke:3.3,aperture:.91}
+});
+const legacyMouthReplacements=Object.freeze({fine:'classic',wide:'youth',smirk:'soft',gap:'youth'});
+function normalizeMouthStyle(style,category='',bodyType=''){
+ if(Object.hasOwn(mouthStyles,style))return style;
+ if(Object.hasOwn(legacyMouthReplacements,style))return legacyMouthReplacements[style];
+ if(category==='elders')return 'mature';
+ if(category==='kids'||bodyType==='child'||bodyType==='toddler')return 'youth';
+ return 'soft';
 }
-
-const roundedMouthProfiles={
- soft:{w:32,h:48,top:-9,bow:1,lip:4,c:'#c8757c'},
- classic:{w:42,h:29,top:-6,bow:0,lip:0,c:'#c8757c'},
- petite:{w:24,h:32,top:-7,bow:1,lip:3,c:'#c8757c'},
- fine:{w:29,h:43,top:-12,bow:-3,lip:0,c:'#c8757c'},
- full:{w:40,h:35,top:-10,bow:2,lip:7,c:'#d85d65'},
- bow:{w:32,h:42,top:-9,bow:8,lip:5,c:'#d65465'},
- wide:{w:50,h:32,top:-5,bow:-3,lip:0,c:'#c8757c',teeth:true},
- smirk:{w:40,h:35,top:-8,bow:2,lip:0,c:'#c8757c',slant:-.12},
- gap:{w:43,h:34,top:-8,bow:1,lip:0,c:'#c8757c',gap:true}
-};
-function roundedMouthSvg(key,style){
- const p=roundedMouthProfiles[style]||roundedMouthProfiles.soft;
- const puckered=key==='U',w=p.w*(puckered?.72:1),h=p.h*(puckered?.55:1),top=p.top+(puckered?3:0),b=p.bow;
- // Corners pull inward; the lower aperture broadens with the dropped jaw.
- const d=`M${-w} 3 C${-w*.95} ${top-3} ${-w*.45} ${top-7} -8 ${top+b} Q0 ${top+b+3} 8 ${top+b} C${w*.45} ${top-7} ${w*.95} ${top-3} ${w} 3 C${w*1.06} ${h*.5} ${w*.62} ${h} 0 ${h} C${-w*.62} ${h} ${-w*1.06} ${h*.5} ${-w} 3Z`;
- let art='';
- if(p.lip){
-  art+=`<path d="M${-w-2} 1 C${-w*.8} ${top-p.lip} -15 ${top-p.lip-4} -8 ${top+b-2} Q0 ${top+b+1} 8 ${top+b-2} C15 ${top-p.lip-4} ${w*.8} ${top-p.lip} ${w+2} 1 L${w-2} 3 Q0 ${top} ${-w+2} 3Z" fill="${p.c}"/>`;
-  art+=`<path d="M${-w*.82} ${h-6} Q0 ${h+5+p.lip*2} ${w*.82} ${h-6} Q0 ${h+1} ${-w*.82} ${h-6}Z" fill="${p.c}"/>`;
- }
- art+=shape(d,inner,4.7);
- if(!puckered&&(p.teeth||p.gap)){
-  const t=w*.65,ty=top+5;
-  if(p.gap)art+=shape(`M${-t} ${ty} Q${-t*.5} ${ty+3} -4 ${ty+3} L-4 ${ty+10} L${-t+3} ${ty+8}Z`,white,1.3)+shape(`M4 ${ty+3} Q${t*.5} ${ty+3} ${t} ${ty} L${t-3} ${ty+8} L4 ${ty+10}Z`,white,1.3);
-  else art+=shape(`M${-t} ${ty} Q0 ${ty+5} ${t} ${ty} L${t-4} ${ty+8} Q0 ${ty+12} ${-t+4} ${ty+8}Z`,white,1.3);
- }
- if(!puckered){const t=w*.43,y=h-8;art+=`<path d="M${-t} ${y} Q0 ${y-10} ${t} ${y} Q0 ${h-1} ${-t} ${y}Z" fill="${tongue}"/>`;}
- if(!p.lip)art+=`<path d="M${-w*.4} ${h+7} Q0 ${h+11} ${w*.4} ${h+7}" fill="none" stroke="#a76c53" stroke-width="2" opacity=".5" stroke-linecap="round"/>`;
- return `<g transform="matrix(1 ${p.slant||0} 0 1 0 0)">${art}</g>`;
+// Consistent corners, upper lip and jaw motion. Every phoneme retains its own
+// geometry; all teeth and tongue details remain inside the mouth cavity.
+const mouthCues=Object.freeze({
+ closed:{closed:true,w:1,c:0,seam:3},
+ MBP:{closed:true,w:.89,c:1,seam:.4,press:true},
+ sad:{closed:true,w:.86,c:8,seam:-9},
+ smile:{w:1.04,c:-10,top:4,low:30,round:.27,teeth:15},
+ laugh:{w:1.06,c:-13,top:-2,low:54,round:.55,teeth:12,tongue:'low'},
+ A:{w:.90,c:0,top:-14,low:53,round:.58,teeth:0,tongue:'low'},
+ E:{w:.99,c:-3,top:-7,low:33,round:.30,teeth:12,tongue:'low'},
+ I:{w:.93,c:-2,top:-4,low:20,round:.23,teeth:12,lowerTeeth:true},
+ EE:{w:1.03,c:-4,top:-5,low:21,round:.24,teeth:14,lowerTeeth:true},
+ O:{w:.47,c:13,top:-14,low:48,round:.96,tongue:'low'},
+ U:{w:.32,c:8,top:-9,low:28,round:1,pucker:1.25},
+ SH:{w:.48,c:5,top:-6,low:27,round:.76,teeth:9,pucker:1.14},
+ FV:{w:.86,c:0,top:-8,low:18,round:.29,teeth:15,bite:true},
+ L:{w:.89,c:-1,top:-10,low:37,round:.38,teeth:2,tongue:'raised'},
+ TH:{w:.83,c:-1,top:-7,low:24,round:.35,teeth:9,tongue:'forward'}
+});
+let mouthArtSerial=0;
+const mouthNum=n=>Number(n.toFixed(2));
+function mouthMix(a,b,t){
+ const hex=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#c58b65';
+ a=hex(a);b=hex(b);
+ return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
 }
-function mouthStyleTile(style){
- return `<svg viewBox="-125 -45 250 178" aria-hidden="true"><g transform="translate(0 -1) scale(.98)">${mouthSvg('closed',style)}</g><g transform="translate(-61 66) scale(.48)">${mouthSvg('smile',style)}</g><g transform="translate(61 66) scale(.48)">${mouthSvg('A',style)}</g><g fill="#68717d" font-family="sans-serif" font-size="12" text-anchor="middle"><text y="35">REST</text><text x="-61" y="122">SMILE</text><text x="61" y="122">TALK</text></g></svg>`;
+function mouthPaint(profile){
+ const complexion=state.skinColour||'#c58b65',t=profile.tint;
+ return {
+  upper:mouthMix(complexion,'#8e454b',t+.13),
+  lower:mouthMix(complexion,'#c97776',t+.08),
+  edge:mouthMix(complexion,'#482824',.78),
+  shade:mouthMix(complexion,'#9a5146',.55),
+  light:mouthMix(complexion,'#fff1db',.38),
+  cavity:'#49282d',tongue:'#c87579',tongueLight:'#e49b9b',teeth:'#fff8eb'
+ };
+}
+function mouthPath(d,fill,stroke='none',width=0,opacity=1){
+ return `<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function mouthLine(d,stroke,width,opacity=1){return mouthPath(d,'none',stroke,width,opacity);}
+function mouthArch(w,c,y,round,reverse=false){
+ const a=w*(.71+.27*round),b=w*(.40+.10*round),z=c+(y-c)*(.54+.18*round),n=mouthNum;
+ if(reverse)return `C${n(a)} ${n(z)} ${n(b)} ${n(y)} 0 ${n(y)} C${n(-b)} ${n(y)} ${n(-a)} ${n(z)} ${n(-w)} ${n(c)}`;
+ return `C${n(-a)} ${n(z)} ${n(-b)} ${n(y)} 0 ${n(y)} C${n(b)} ${n(y)} ${n(a)} ${n(z)} ${n(w)} ${n(c)}`;
+}
+function mouthUpper(w,c,y,bow,round=0){
+ const n=mouthNum,b=Math.min(bow,Math.abs(c-y)*.36),k=w*.15;
+ if(round>.65||b<.4)return mouthArch(w,c,y,round);
+ return `C${n(-w*.75)} ${n(c+(y-c)*.65)} ${n(-w*.45)} ${n(y-b)} ${n(-k)} ${n(y-b)} Q${n(-k*.40)} ${n(y-b)} 0 ${n(y)} Q${n(k*.40)} ${n(y-b)} ${n(k)} ${n(y-b)} C${n(w*.45)} ${n(y-b)} ${n(w*.75)} ${n(c+(y-c)*.65)} ${n(w)} ${n(c)}`;
 }
 function mouthSvg(key,style=state.mouthStyle){
- if(key==='O'||key==='U')return roundedMouthSvg(key,style);
- if(mouthProfiles[style])return styledMouthSvg(key,mouthProfiles[style]);
- let art=baseMouthSvg(key);
- if(style==='classic')art=art.replaceAll(lip,state.skinColour||skin);
- const scale=style==='petite'?'0.78 0.82':style==='classic'?'1.08 0.88':'1 1';
- return `<g transform="scale(${scale})">${art}</g>`;
+ const selected=normalizeMouthStyle(style,'',state.bodyType),profile=mouthProfiles[selected],cue=mouthCues[key]||mouthCues.closed;
+ const p=mouthPaint(profile),n=mouthNum,w=profile.w*cue.w,c=cue.c,round=cue.round||.24;
+ const pressure=cue.press?.58:1,pucker=cue.pucker||1,u=profile.up*pressure*pucker,l=profile.low*pressure*pucker;
+ const left=`M${n(-w)} ${n(c)} `;
+ if(cue.closed){
+  const seam=cue.seam,top=seam-u,bottom=seam+l,forward=mouthArch(w,c,seam,round),reverse=mouthArch(w,c,seam,round,true);
+  let a=mouthPath(left+mouthUpper(w,c,top,profile.bow*pressure)+reverse+'Z',p.upper);
+  a+=mouthPath(left+forward+mouthArch(w,c,bottom,round,true)+'Z',p.lower);
+  a+=mouthLine(left+forward,p.edge,profile.stroke*(cue.press?1.18:1));
+  if(!cue.press)a+=mouthLine(`M${n(-w*.40)} ${n(seam+l*.68)} Q0 ${n(seam+l*.91)} ${n(w*.40)} ${n(seam+l*.68)}`,p.light,1.9,.40);
+  if(selected==='mature'||key==='sad')a+=mouthLine(`M${n(-w*.45)} ${n(bottom+7)} Q0 ${n(bottom+11)} ${n(w*.45)} ${n(bottom+7)}`,p.shade,1.9,.36);
+  return a;
+ }
+ const top=cue.top*profile.aperture,low=cue.low*profile.aperture;
+ const upper=mouthArch(w,c,top,round),lower=mouthArch(w,c,low,round,true),d=left+upper+lower+'Z';
+ let a=mouthPath(left+mouthUpper(w,c,top-u,profile.bow,round)+mouthArch(w,c,top,round,true)+'Z',p.upper);
+ a+=mouthPath(left+mouthArch(w,c,low,round)+mouthArch(w,c,low+l,round,true)+'Z',p.lower);
+ const id='mouth-cavity-'+(++mouthArtSerial);
+ a+=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>`+mouthPath(d,p.cavity)+`<g clip-path="url(#${id})">`;
+ a+=mouthPath(left+upper+mouthArch(w,c,Math.min(low,top+12),round,true)+'Z','#301c22','none',0,.6);
+ if(Number.isFinite(cue.teeth)){
+  const ty=cue.teeth*profile.aperture,tw=w*.96;
+  a+=mouthPath(`M${n(-tw)} ${n(top-10)} L${n(tw)} ${n(top-10)} L${n(tw*.91)} ${n(ty-5)} Q0 ${n(ty+5)} ${n(-tw*.91)} ${n(ty-5)}Z`,p.teeth);
+  a+=mouthLine(`M${n(-tw*.91)} ${n(ty-5)} Q0 ${n(ty+5)} ${n(tw*.91)} ${n(ty-5)}`,'#baab9b',1.4,.8);
+ }
+ if(cue.lowerTeeth){
+  const tw=w*.68;
+  a+=mouthPath(`M${n(-tw)} ${n(low+6)} Q0 ${n(low-8)} ${n(tw)} ${n(low+6)} L${n(tw)} ${n(low+15)} H${n(-tw)}Z`,'#f5eadb');
+ }
+ if(cue.tongue){
+  const mode=cue.tongue,tw=w*(mode==='raised'?.30:mode==='forward'?.47:.60),y=mode==='raised'?top+7:mode==='forward'?Math.max(5,top+14):low-12;
+  a+=mouthPath(`M${n(-tw)} ${n(low+3)} C${n(-tw*1.16)} ${n(y+5)} ${n(-tw*.50)} ${n(y-3)} 0 ${n(y)} C${n(tw*.50)} ${n(y-3)} ${n(tw*1.16)} ${n(y+5)} ${n(tw)} ${n(low+3)} Q0 ${n(low+15)} ${n(-tw)} ${n(low+3)}Z`,p.tongue);
+  a+=mouthLine(`M${n(-tw*.40)} ${n(y+5)} Q0 ${n(y+1)} ${n(tw*.40)} ${n(y+5)}`,p.tongueLight,2,.65);
+  if(mode==='raised')a+=mouthLine(`M0 ${n(y+5)} Q-2 ${n((y+low)/2)} 0 ${n(low-3)}`,'#925155',1.4,.55);
+ }
+ a+='</g>'+mouthPath(d,'none',p.edge,profile.stroke);
+ if(cue.bite)a+=mouthLine(`M${n(-w*.59)} ${n(low+2)} Q0 ${n(low+l*.5)} ${n(w*.59)} ${n(low+2)}`,p.shade,2,.55);
+ else a+=mouthLine(`M${n(-w*.38)} ${n(low+l*.60)} Q0 ${n(low+l*.84)} ${n(w*.38)} ${n(low+l*.60)}`,p.light,1.9,.46);
+ return a;
 }
-function baseMouthSvg(key){return globalThis.UmtoArtwork.mouth[key]||'';}
+function mouthStyleTile(style){
+ return `<svg viewBox="-105 -39 210 155" aria-hidden="true"><g transform="translate(0 -1) scale(.92)">${mouthSvg('closed',style)}</g><g transform="translate(-52 59) scale(.56)">${mouthSvg('smile',style)}</g><g transform="translate(52 59) scale(.56)">${mouthSvg('A',style)}</g><g fill="#68717d" font-family="sans-serif" font-size="11" text-anchor="middle"><text y="29">REST</text><text x="-52" y="105">SMILE</text><text x="52" y="105">TALK</text></g></svg>`;
+}
