@@ -13,13 +13,21 @@ function limb(l,fx=l.foot,fy=l.ground,grip=0){
 }
 function curve(p){return p.slice(1).map((q,i)=>{const a=p[i-1]||p[i],b=p[i],c=p[i+2]||q;return' C'+xy(b.x+(q.x-a.x)*.14,b.y+(q.y-a.y)*.14)+' '+xy(q.x-(c.x-b.x)*.14,q.y-(c.y-b.y)*.14)+' '+xy(q.x,q.y);}).join('');}
 function tailShape(phase=0,unroll=0){
- const start=.39+.10*Math.sin(phase),turns=7.55-unroll*2.35,r0=48;
- const cx=-84-r0*Math.cos(start),cy=-43-r0*Math.sin(start);
- const at=t=>{const a=start+turns*t,r=mix(r0,6+unroll*14,t);return pt(cx+r*Math.cos(a)-unroll*18*t,cy+r*Math.sin(a)+unroll*7*t);};
- const edge=(t,u)=>{t=clamp(t);const q=at(t),a=at(Math.max(0,t-.006)),b=at(Math.min(1,t+.006)),dx=b.x-a.x,dy=b.y-a.y,h=Math.hypot(dx,dy)||1,w=11.8*(1-t)**1.22+1.25;return pt(q.x-dy/h*w*u,q.y+dx/h*w*u);};
- const A=[],B=[],L=[];for(let i=0;i<=64;i++){const t=i/64;A.push(edge(t,1));B.push(edge(t,-1));if(i<61)L.push(edge(t,.48));}
+ // Keep the wide base buried in the rump. Only the outer curl changes shape.
+ const start=.62+.075*Math.sin(phase),turns=7.3-unroll*2.0,r0=48,join=.19;
+ const cx=-101-r0*Math.cos(start),cy=-58-r0*Math.sin(start);
+ const at=t=>{
+  if(t<=join){
+   const u=clamp(t/join),v=1-u;
+   return pt(v*v*v*(-70)+3*v*v*u*(-83)+3*v*u*u*(-94)+u*u*u*(-101),v*v*v*(-66)+3*v*v*u*(-66)+3*v*u*u*(-67)+u*u*u*(-58));
+  }
+  const u=clamp((t-join)/(1-join)),a=start+turns*u,r=mix(r0,5.5+unroll*13,u);
+  return pt(cx+r*Math.cos(a)-unroll*12*u*u,cy+r*Math.sin(a)+unroll*5*u*u);
+ };
+ const edge=(t,u)=>{t=clamp(t);const q=at(t),a=at(Math.max(0,t-.006)),b=at(Math.min(1,t+.006)),dx=b.x-a.x,dy=b.y-a.y,h=Math.hypot(dx,dy)||1,w=15.2*(1-t)**1.15+1.2;return pt(q.x-dy/h*w*u,q.y+dx/h*w*u);};
+ const A=[],B=[],L=[];for(let i=0;i<=80;i++){const t=i/80;A.push(edge(t,1));B.push(edge(t,-1));if(i<77)L.push(edge(t,.48));}
  const s=q=>xy(q.x,q.y),br=B.reverse(),skin='M'+s(A[0])+curve(A)+' L'+s(br[0])+curve(br)+'Z';
- const bands=Array.from({length:13},(_,i)=>{const t=.024+i*.071,d=.028+(i%3)*.003;return'M'+s(edge(t,1.18))+' Q'+s(edge(t+.021,0))+' '+s(edge(t,-1.18))+' L'+s(edge(t+d,-1.18))+' Q'+s(edge(t+d+.021,0))+' '+s(edge(t+d,1.18))+'Z';}).join(' ');
+ const bands=Array.from({length:12},(_,i)=>{const t=.172+i*.066,d=.026+(i%3)*.004;return'M'+s(edge(t,1.18))+' Q'+s(edge(t+.018,0))+' '+s(edge(t,-1.18))+' L'+s(edge(t+d,-1.18))+' Q'+s(edge(t+d+.018,0))+' '+s(edge(t+d,1.18))+'Z';}).join(' ');
  return{skin,bands,light:'M'+s(L[0])+curve(L)};
 }
 const ease=v=>{const a=clamp(v);return a*a*(3-2*a);};
