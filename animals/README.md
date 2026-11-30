@@ -71,3 +71,7 @@ The frog has a dedicated crouch, launch, hop and landing cycle, continuous hind 
 ### Bear and deer
 
 The brown bear has a broad barrel, raised shoulder, rounded ears, broad integrated paws, shaded muzzle and small tail. The spotted deer has a slim barrel and long neck, cream belly and spots, large ears, branching antlers and small cloven hooves. Their source SVGs share `woodland-rig.js` for animation math while retaining species-specific proportions, limb geometry, gait speeds, facial movements and layer registration. Idle, walk (four-beat), run (faster diagonal trot), and talk use independent foot cycles with level stance heights. Motion envelopes retain the ears and antlers in the preview. The original IDs and paths remain unchanged; the preview is in-place profile art, not a full turnaround.
+
+### Motion smoothness
+
+Pig, horse, donkey, bear/deer, duck/swan and peacock use shared velocity-matched stance/swing curves and zero vertical lift velocity at touchdown. Their previews interpolate compatible SVG paths and transforms over a short mode transition; incompatible topology and visibility still switch discretely. The clock tolerates delayed frames without artificially slowing normal playback. These are in-place previews; travel-speed foot locking in world space is not implied.

@@ -1,0 +1,23 @@
+// Shared continuous motion curves and inexpensive SVG update helpers.
+(function(g){'use strict';
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
+const smooth=t=>{t=clamp(t);return t*t*(3-2*t);};
+function stride(phase,duty,amplitude,height){
+ const t=((phase%1)+1)%1,stance=t<duty;
+ if(stance)return {x:amplitude*(1-2*t/duty),lift:0,stance};
+ const u=(t-duty)/(1-duty),m=-2*amplitude*(1-duty)/duty;
+ return {x:-amplitude+m*u+(6*amplitude-3*m)*u*u+(-4*amplitude+2*m)*u*u*u,lift:height*Math.sin(Math.PI*u)**2,stance};
+}
+const attr=(el,k,v)=>{if(el){const s=String(v);if(el.getAttribute(k)!==s)el.setAttribute(k,s);}};
+const cache=new Map();
+function tokens(s){if(cache.has(s))return cache.get(s);const a=s.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g)||[];if(cache.size>=512)cache.delete(cache.keys().next().value);cache.set(s,a);return a;}
+const pattern=/[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g;
+function interpolateAttribute(a,b,t){
+ if(a===b||t>=1)return b;if(t<=0)return a;
+ const x=a.match(pattern)||[],y=b.match(pattern)||[];
+ if(!x.length||x.length!==y.length||a.replace(pattern,'#').replace(/[\s,]+/g,'')!==b.replace(pattern,'#').replace(/[\s,]+/g,''))return b;
+ let i=0;return b.replace(pattern,()=>String(Number(mix(+x[i],+y[i++],t).toFixed(4))));
+}
+function speechPose(sequence,time,hz){const i=Math.floor(Math.max(0,time)*hz),key=sequence[i%sequence.length],from=i?sequence[(i-1)%sequence.length]:key;return {mouth:key,mouthFrom:from,mouthMix:from===key?1:clamp((time-i/hz)/Math.min(.065,.34/hz))};}
+g.UmtoMotion=Object.freeze({clamp,mix,smooth,stride,attr,tokens,interpolateAttribute,speechPose});
+})(globalThis);

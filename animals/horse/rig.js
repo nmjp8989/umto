@@ -12,8 +12,8 @@ function footAt(l,mode,time){
  const run=mode==='run',cycle=run?660:1300,duty=run?.46:.66,stride=run?26:17,height=run?23:12;
  const phase=((time/cycle+(run?l.trot:l.phase))%1+1)%1;
  if(phase<duty)return {x:l.rest+stride*(1-2*phase/duty),y:l.ground,stance:true,lift:0};
- const u=(phase-duty)/(1-duty),smooth=u*u*(3-2*u),lift=height*Math.pow(Math.sin(Math.PI*u),1.5);
- return {x:l.rest+stride*(2*smooth-1),y:l.ground-lift,stance:false,lift};
+ const step=UmtoMotion.stride(phase,duty,stride,height),lift=step.lift;
+ return {x:l.rest+step.x,y:l.ground-lift,stance:false,lift};
 }
 function curve(points){
  let d='';
@@ -64,7 +64,7 @@ function pose(mode,time){
  return {bob,nod,open,blink:(time+1280)%4250>4100,ear:Math.sin(time/315)*(moving?2.1:.8),mane:Math.sin(time/(run?125:270))*(run?2.4:.9),tail:tailGeometry(Math.sin(time/(run?112:280))*(run?8:4),run),legs:limbs.map(l=>{const foot=footAt(l,mode,time);return {...l,foot,...legGeometry(l,foot,bob)};})};
 }
 function apply(parts,root,mode,time){
- const p=pose(mode,time),set=(id,k,v)=>{const e=parts[id];if(!e)throw Error('Horse rig missing '+id);e.setAttribute(k,String(v));};
+ const p=pose(mode,time),set=(id,k,v)=>{const e=parts[id];if(!e)throw Error('Horse rig missing '+id);UmtoMotion.attr(e,k,v);};
  for(const l of p.legs)for(const k of ['surface','edge','hoof','fold','sheen'])set(l.id+'-'+k,'d',l[k]);
  for(const k of ['surface','lines','glint'])set('horse-tail-'+k,'d',p.tail[k]);
  set('horse-tail','transform','translate(0 '+n(p.bob)+')');

@@ -10,8 +10,8 @@ function foot(l,m,t){
  if(m!=='walk'&&m!=='run')return {x:l.rest,y:l.ground,stance:true,lift:0};
  const run=m==='run',duty=run?.49:.68,stride=run?18:12,phase=((t/(run?740:1350)+(run?l.trot:l.phase))%1+1)%1;
  if(phase<duty)return {x:l.rest+stride*(1-2*phase/duty),y:l.ground,stance:true,lift:0};
- const u=(phase-duty)/(1-duty),lift=(run?16:9)*Math.pow(Math.sin(Math.PI*u),1.6);
- return {x:l.rest+stride*(2*u*u*(3-2*u)-1),y:l.ground-lift,stance:false,lift};
+ const step=UmtoMotion.stride(phase,duty,stride,run?16:9),lift=step.lift;
+ return {x:l.rest+step.x,y:l.ground-lift,stance:false,lift};
 }
 function curve(points){
  let d='';
@@ -36,7 +36,7 @@ function pose(mode,t){
  return {bob,nod:moving?Math.sin(phase)*2:Math.sin(t/570)*.75,ears:Math.sin(t/410)*(moving?4:2),tail:Math.sin(t/300)*(moving?8:4),blink:(t+1130)%4100>3940,open:mode==='talk'?Math.pow(Math.max(0,Math.sin(t/95)),.85):0,legs:limbs.map(l=>{const f=foot(l,mode,t);return {...l,foot:f,...geometry(l,f,bob)};})};
 }
 function apply(parts,root,mode,t){
- const q=pose(mode,t),set=(id,k,v)=>{const e=parts['donkey-'+id];if(!e)throw Error('Donkey missing '+id);e.setAttribute(k,String(v));};
+ const q=pose(mode,t),set=(id,k,v)=>{const e=parts['donkey-'+id];if(!e)throw Error('Donkey missing '+id);UmtoMotion.attr(e,k,v);};
  for(const l of q.legs)for(const k of ['surface','edge','hoof','fold'])set(l.id+'-'+k,'d',l[k]);
  set('trunk','transform','translate(0 '+n(q.bob)+')');set('head','transform','translate(0 '+n(q.bob)+') rotate('+n(q.nod)+' 51 -105)');
  set('ear-near','transform','rotate('+n(q.ears)+' 48 -130)');set('ear-far','transform','rotate('+n(-q.ears*.7)+' 66 -131)');

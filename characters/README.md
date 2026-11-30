@@ -67,3 +67,7 @@ Only seven refined eye styles are exposed in Customize → Eyes. All premade cha
 ### Natural mouth library
 
 Seven natural lip profiles share the local mouth anchor, complexion-aware lip colours, continuous upper and lower contours, and clipped teeth/tongue details. All 15 existing cue keys have individual geometry and are selectable in the speech timeline. The four older alternative keys `fine`, `wide`, `smirk`, `gap` map to compatible natural styles on load. The runtime renderer is the primary source; the 15 `mouths/*.svg` files are neutral reference poses regenerated from it. Cue timing and hard-cut lip-sync playback remain unchanged.
+
+### Motion smoothness
+
+`motion-engine.js` shares continuous Hermite stride curves, easing, immutable source path token caches and change-only SVG attributes. Walking preserves stance height and uses a slightly pre-bent, smooth knee solve to avoid snapping near full extension. Scene previews use the display frame clock and update face layers independently; speech repaints only when its cue changes. Preview walk entry is eased. Frame rate is a target, not guaranteed on all hardware.

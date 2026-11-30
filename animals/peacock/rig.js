@@ -17,7 +17,7 @@ function leg(side,mode,t,bob){
  const near=side==='near',x=near?19:3,ground=near?1:-3;
  let dx=0,lift=0,stance=true;
  if(mode==='walk'){const p=((t/930+(near?0:.5))%1+1)%1,duty=.64;stance=p<duty;
-  if(stance)dx=9.5*(1-2*p/duty);else{const u=(p-duty)/(1-duty);dx=9.5*(2*ease(u)-1);lift=7*Math.pow(Math.sin(u*Math.PI),1.7);}
+  const step=UmtoMotion.stride(p,duty,9.5,7);dx=step.x;lift=step.lift;
  }
  const fx=x+dx,fy=ground-lift,kx=x-5+dx*.4,ky=-18+bob*.5-lift*.3,top=-37+bob,ank=fy-5;
  return {side,x,ground,stance,fx,fy,
@@ -36,7 +36,7 @@ function pose(mode,t){
  }),legs:['far','near'].map(side=>leg(side,mode,t,bob))};
 }
 function apply(parts,root,mode,t){
- const p=pose(mode,t),set=(id,k,v)=>{const el=parts[id];if(!el)throw Error('Peacock rig missing '+id);el.setAttribute(k,String(v));};
+ const p=pose(mode,t),set=(id,k,v)=>{const el=parts[id];if(!el)throw Error('Peacock rig missing '+id);UmtoMotion.attr(el,k,v);};
  for(const f of p.feathers)set(f.id,'transform',f.transform);
  for(const l of p.legs)for(const k of ['skin','toes','scales','claw'])set('peacock-leg-'+l.side+'-'+k,'d',l[k]);
  set('peacock-body','transform','translate(0 '+n(p.bob)+')');

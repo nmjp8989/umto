@@ -9,8 +9,8 @@ function foot(c,l,mode,t){
  if(mode!=='walk'&&mode!=='run')return {x:l.rest,y:l.ground,lift:0,stance:true};
  const run=mode==='run',duty=run?.48:.66,phase=((t/(run?c.fast:c.cycle)+(run?l.trot:l.phase))%1+1)%1,stride=run?c.fastStride:c.stride;
  if(phase<duty)return {x:l.rest+stride*(1-2*phase/duty),y:l.ground,lift:0,stance:true};
- const u=(phase-duty)/(1-duty),lift=(run?c.fastLift:c.lift)*Math.pow(Math.sin(Math.PI*u),1.55);
- return {x:l.rest+stride*(2*ease(u)-1),y:l.ground-lift,lift,stance:false};
+ const step=UmtoMotion.stride(phase,duty,stride,run?c.fastLift:c.lift),lift=step.lift;
+ return {x:l.rest+step.x,y:l.ground-lift,lift,stance:false};
 }
 function curve(points){
  let d='';
@@ -39,7 +39,7 @@ function pose(species,mode,t){
  legs:c.legs.map((v,i)=>{const [x,y,rest,ground,phase,trot,rear,far]=v,l={id:names[i],x,y,rest,ground,phase,trot,rear:!!rear,far:!!far},f=foot(c,l,mode,t);return {...l,foot:f,...geometry(species,l,f,bob)};})};
 }
 function apply(species,parts,root,mode,t){
- const c=configs[species],p=pose(species,mode,t),set=(id,k,v)=>{const e=parts[species+'-'+id];if(!e)throw Error(species+' rig missing '+id);e.setAttribute(k,String(v));};
+ const c=configs[species],p=pose(species,mode,t),set=(id,k,v)=>{const e=parts[species+'-'+id];if(!e)throw Error(species+' rig missing '+id);UmtoMotion.attr(e,k,v);};
  for(const l of p.legs)for(const k of ['surface','edge','hoof','toes','fold'])set(l.id+'-'+k,'d',l[k]);
  set('trunk','transform','translate(0 '+n(p.bob)+')');set('head','transform','translate(0 '+n(p.bob)+') rotate('+n(p.nod)+' '+c.head.join(' ')+')');
  set('tail','transform','translate(0 '+n(p.bob)+') rotate('+n(p.tail)+' '+c.tail.join(' ')+')');set('ear-near','transform','rotate('+n(p.ear)+' '+c.ears[0].join(' ')+')');set('ear-far','transform','rotate('+n(-p.ear*.7)+' '+c.ears[1].join(' ')+')');

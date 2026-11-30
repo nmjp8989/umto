@@ -108,7 +108,7 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=cameraView){
  return {x:(movingX+(fixedX-movingX)*weight-377)/5,y:(movingY+(fixedY-movingY)*weight-210)/5};
 }
 function chunniPath(source,pose={},bodyOffset=0,view=cameraView){
- const tokens=source.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g)||[];
+ const tokens=UmtoMotion.tokens(source);
  const counts={M:2,L:2,C:6,Q:4,S:4,T:2};
  let command='',i=0;const out=[];
  while(i<tokens.length){
@@ -127,7 +127,7 @@ function poseChunniDrape(layers,pose,bodyOffset=0){
   const layer=layers[id];if(!layer)continue;
   const paths=layer.querySelectorAll('[data-chunni-source]');if(!paths.length)continue;
   layer.removeAttribute('transform');
-  for(const path of paths)path.setAttribute('d',chunniPath(path.dataset.chunniSource,pose,bodyOffset));
+  for(const path of paths)UmtoMotion.attr(path,'d',chunniPath(path.dataset.chunniSource,pose,bodyOffset));
  }
 }
 function cameraMarkup(id,original,view=cameraView){
@@ -293,7 +293,7 @@ function mouthGroupMarkup(key){
 const reaction={playing:false,raf:0,started:0,key:'neutral',last:'',button:null};
 const reactionHeadIds=[...cameraAnimatedLayerIds,'face'];
 function reactionPose(key,seconds,period=3.6,release=3){
- const t=seconds%period,active=Math.min(1,Math.max(0,(release-t)/.4)),rise=Math.min(1,t/.32),weight=active*rise;
+ const t=((seconds%period)+period)%period,active=UmtoMotion.smooth((release-t)/.4),rise=UmtoMotion.smooth(t/.32),weight=active*rise;
  const blink=t>2.82&&t<2.96;
  const pose={mouth:'closed',eyes:blink?'closed':'open',brows:'neutral',x:0,y:0,angle:0,body:0};
  if(key==='smile')Object.assign(pose,{mouth:'smile',eyes:blink?'closed':'happy',brows:'raised',angle:Math.sin(t*2.5)*1.4*weight,y:-3*Math.sin(t*2.5)*weight,body:Math.sin(t*2.5)*.6*weight});
@@ -309,16 +309,16 @@ function reactionPose(key,seconds,period=3.6,release=3){
   Object.assign(pose,{mouth,eyes:blink?'closed':eyes,brows,angle:({worried:-2,confused:5,calm:0,determined:0,proud:-2,shy:4})[key]*weight,y:({worried:3,confused:0,calm:0,determined:1,proud:-3,shy:5})[key]*weight});
  }
  if(['fear','delight','relief','skeptical','curious','embarrassed','disgust','astonished','pout'].includes(key)){
-  const [mouth,eyes,brows]=EXPRESSIONS[key],anticipate=Math.min(1,t/.22),settle=Math.exp(-Math.max(0,t-.35)*1.5),bounce=Math.sin(t*8)*settle;
+  const [mouth,eyes,brows]=EXPRESSIONS[key],anticipate=UmtoMotion.smooth(t/.22),settle=Math.exp(-Math.max(0,t-.35)*1.5),bounce=Math.sin(t*8)*settle;
   Object.assign(pose,{mouth,eyes:blink?'closed':eyes,brows});
-  if(key==='fear')Object.assign(pose,{mouth:t<.65?'O':t<1.8?'A':'MBP',x:3*Math.sin(t*19)*weight,y:-12*anticipate*settle,angle:-4*weight});
+  if(key==='fear')Object.assign(pose,{mouth:t<.65?'O':t<1.8?'A':'MBP',x:3*Math.sin(t*19)*weight,y:-12*anticipate*settle*weight,angle:-4*weight});
   if(key==='delight')Object.assign(pose,{mouth:t<.38?'O':t<2.35?'laugh':'smile',eyes:blink?'closed':t>.45?'happy':'surprised',y:-16*Math.abs(bounce)*weight,angle:4*Math.sin(t*5)*weight,body:-3*Math.abs(bounce)*weight});
   if(key==='relief')Object.assign(pose,{mouth:t<.75?'O':'smile',eyes:t<.3?'open':'closed',y:7*Math.sin(Math.min(1,t/1.8)*Math.PI)*weight,angle:2*weight});
   if(key==='skeptical')Object.assign(pose,{mouth:t<.45?'closed':'MBP',angle:-6*weight});
   if(key==='curious')Object.assign(pose,{mouth:t<.8?'O':'smile',angle:7*Math.sin(Math.min(1,t/.7)*Math.PI/2)*weight,y:-3*weight});
   if(key==='embarrassed')Object.assign(pose,{mouth:t<.6?'MBP':'smile',eyes:blink?'closed':'sleepy',angle:7*weight,y:10*weight});
   if(key==='disgust')Object.assign(pose,{mouth:t<.7?'O':'sad',angle:-7*weight,x:7*weight,y:-5*weight});
-  if(key==='astonished')Object.assign(pose,{mouth:t<1.25?'A':'O',eyes:blink?'closed':'surprised',y:-24*anticipate*settle,angle:-6*bounce*weight});
+  if(key==='astonished')Object.assign(pose,{mouth:t<1.25?'A':'O',eyes:blink?'closed':'surprised',y:-24*anticipate*settle*weight,angle:-6*bounce*weight});
   if(key==='pout')Object.assign(pose,{mouth:'U',angle:4*weight,y:5*Math.sin(t*2)*weight});
  }
  return extendAnimationPose(key,t,weight,pose,armGestureWeight(t,release));
@@ -341,13 +341,11 @@ function reactionTick(now){
   if(!torso.querySelector('[data-floor-posture="'+reaction.key+'"]'))torso.innerHTML=bodyRigSvg(reaction.key,cameraView,true);
  }
  if(reaction.key==='walk'){p.y=-3*(1-Math.cos((now-reaction.started)/1000*Math.PI*4/1.2));p.mouth='smile';}
- const faceKey=[p.mouth,p.eyes,p.brows,p.gazeX,p.gazeY,p.wink].join(':');
- if(reaction.last!==faceKey){
-  composeMouth(p.mouth);
-  cameraProjectLayer('eyeGroup',animationEyesSvg(p));
-  cameraProjectLayer('eyebrowGroup',browSvg(p.brows));
-  reaction.last=faceKey;
- }
+ const eyeKey=[p.eyes,Math.round((p.gazeX||0)/3),Math.round((p.gazeY||0)/3),p.wink].join(':');
+ if(!reaction.last||typeof reaction.last!=='object')reaction.last={};
+ if(reaction.last.mouth!==p.mouth){composeMouth(p.mouth);reaction.last.mouth=p.mouth;}
+ if(reaction.last.eye!==eyeKey){cameraProjectLayer('eyeGroup',animationEyesSvg(p));reaction.last.eye=eyeKey;}
+ if(reaction.last.brow!==p.brows){cameraProjectLayer('eyebrowGroup',browSvg(p.brows));reaction.last.brow=p.brows;}
  const head=`translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) rotate(${p.angle.toFixed(3)} 627 ${bodyHeadPivot()})`;
  for(const id of reactionHeadIds)document.getElementById(id).setAttribute('transform',head);
  document.getElementById('torso').setAttribute('transform',`translate(0 ${p.body.toFixed(3)})`);
@@ -422,14 +420,14 @@ function seekSpeech(ms){
  const t=clamp(ms,0,motion.duration);
  if(motion.useAudio&&speechAudio.src){try{speechAudio.currentTime=t/1000}catch{}}
  motion.startedAt=performance.now()-t/motion.speed;
- showSpeechAt(t);
+ motion.paintedCue='';showSpeechAt(t);
 }
 function showSpeechAt(ms){
  const cues=motion.cues;if(!cues.length)return;
  const t=clamp(ms,0,Math.max(0,motion.duration-0.01));
  let idx=cues.findIndex(c=>t<c.end);if(idx<0)idx=cues.length-1;
  const cur=cues[idx];
- composeMouth(cur.key);
+ if(motion.paintedCue!==cur.key){composeMouth(cur.key);motion.paintedCue=cur.key;}
  state.mouth=cur.key;
  const label=document.getElementById('activeReadout');label.textContent=mouthNames[cur.key]||({E:'EE / teeth',I:'EE / teeth',L:'EE / teeth',TH:'EE / teeth',SH:'U / pucker'}[cur.key])||cur.key;
  document.getElementById('timeReadout').textContent=`${(ms/1000).toFixed(2)} / ${(motion.duration/1000).toFixed(2)} s`;
@@ -453,6 +451,7 @@ function stopDemo(resetView=true){
  speechAudio.pause();poseTalkingArms();
  document.getElementById('demo').textContent='▶ Speech demo';document.getElementById('artDemo').textContent='▶ Smile · Sad · Laugh';
  document.getElementById('speechPlay').textContent='▶ Play speech';
+ motion.paintedCue='';
  if(resetView){motion.prevActive=-1;for(const b of document.querySelectorAll('.cue'))b.dataset.active='false';render()}
 }
 async function startSpeech(){

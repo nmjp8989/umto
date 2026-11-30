@@ -13,9 +13,7 @@ function footAt(leg,mode,ms){
  if(mode!=='walk'&&mode!=='run')return {x:leg.x+(leg.rear?-2:2),y:leg.ground,stance:true};
  const run=mode==='run',cycle=run?540:1040,duty=run?.54:.65,stride=run?19:11.5,lift=run?11:6.8;
  const phase=((ms/cycle+(run?leg.trot:leg.phase))%1+1)%1;
- let dx,dy=0;
- if(phase<duty){dx=stride*(1-2*phase/duty);}
- else{const u=(phase-duty)/(1-duty),ease=u*u*(3-2*u);dx=stride*(2*ease-1);dy=-lift*Math.pow(Math.sin(Math.PI*u),1.65);}
+ const step=UmtoMotion.stride(phase,duty,stride,lift),dx=step.x,dy=-step.lift;
  return {x:leg.x+(leg.rear?-2:2)+dx,y:leg.ground+dy,stance:phase<duty};
 }
 function legGeometry(leg,foot,bob){
@@ -45,7 +43,7 @@ function pose(mode,ms){
 }
 function apply(p,root,mode,ms){
  const q=pose(mode,ms);
- const set=(id,k,v)=>{const e=p[id];if(!e)throw Error('Pig rig missing '+id);e.setAttribute(k,String(v));};
+ const set=(id,k,v)=>{const e=p[id];if(!e)throw Error('Pig rig missing '+id);UmtoMotion.attr(e,k,v);};
  for(const leg of q.legs){
   for(const k of ['surface','edge','hoof','split','fold'])set(leg.id+'-'+k,'d',leg[k]);
  }

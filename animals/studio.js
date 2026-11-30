@@ -23,6 +23,7 @@ const thumbMount=el('div',{class:'animal-thumb-mount','aria-hidden':'true'});doc
 const thumbRoot=thumbMount.attachShadow({mode:'open'});thumbRoot.innerHTML='<style>svg{width:260px;height:220px;display:block}</style>';
 const cache=new Map(),thumbnails=new Map();
 let active=false,selected=catalog[0],category='all',model=null,mode='idle',playing=false,mirror=false,zoom=1,time=0,last=0,raf=0,serial=0,thumbStarted=false;
+let transition=null;
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sourceURL=file=>new URL(file,base);
 async function source(file){
@@ -75,11 +76,12 @@ function viewFor(object,scale=1,flipped=false){
  const b=object.box||boxFor(object);object.frame.setAttribute('transform',flipped?'translate('+(2*b.cx)+' 0) scale(-1 1)':'');
  object.drawing.setAttribute('viewBox',[b.cx-b.width/2/scale,b.cy-b.height/2/scale,b.width/scale,b.height/scale].join(' '));
 }
+function capturePose(){const a=[];if(!model)return a;for(const el of [model.root,...model.root.querySelectorAll('[d],[transform]')])for(const key of ['d','transform']){const v=el.getAttribute(key);if(v!==null)a.push([el,key,v]);}return a;}
 function frame(){
  if(!active||!model||model.error)return;
- try{rigs[selected.rig](model.parts,model.root,mode,time+200);}catch(e){model.error=e;playing=false;$('animalStatus').textContent='This rig could not animate. Source artwork remains available.';console.warn(e);syncPlay();}
+ try{rigs[selected.rig](model.parts,model.root,mode,time+200);if(transition){const weight=UmtoMotion.smooth(time/200);for(const [el,k,from] of transition){const to=el.getAttribute(k);if(to!==null)UmtoMotion.attr(el,k,UmtoMotion.interpolateAttribute(from,to,weight));}if(weight>=1)transition=null;}}catch(e){model.error=e;playing=false;$('animalStatus').textContent='This rig could not animate. Source artwork remains available.';console.warn(e);syncPlay();}
 }
-function tick(now){raf=0;if(!active||!playing||document.hidden)return;time+=last?Math.min(60,now-last)*Number($('animalSpeed').value):0;last=now;frame();if(playing)raf=requestAnimationFrame(tick);}
+function tick(now){raf=0;if(!active||!playing||document.hidden)return;time+=last?Math.min(250,Math.max(0,now-last))*Number($('animalSpeed').value):0;last=now;frame();if(playing)raf=requestAnimationFrame(tick);}
 function stop(){playing=false;last=0;if(raf)cancelAnimationFrame(raf);raf=0;syncPlay();}
 function start(){if(!active||!model||model.error||selected.rig==='static')return;playing=true;last=0;syncPlay();if(!raf)raf=requestAnimationFrame(tick);}
 function syncPlay(){$('animalPlay').textContent=playing?'Pause':'Play';$('animalPlay').disabled=!model||Boolean(model.error)||selected.rig==='static';}
@@ -94,10 +96,10 @@ function details(){
 const labels={idle:'Idle',walk:'Walk',run:'Run',talk:'Talk',fly:'Fly',glide:'Glide',swim:'Swim',hop:'Hop',slither:'Slither',display:'Display fan',wave:'Wave',sway:'Sway'};
 function motionButtons(){
  const box=$('animalMotions');box.replaceChildren();
- for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=Boolean(model?.error);b.onclick=()=>{mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();if(!reduced)start();};box.append(b);}
+ for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=Boolean(model?.error);b.onclick=()=>{transition=!reduced&&model&&m!==mode?capturePose():null;mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();if(!reduced)start();};box.append(b);}
 }
 async function select(entry){
- selected=entry;const token=++serial;stop();model=null;mode='idle';time=0;mirror=false;zoom=1;$('animalZoom').value='100';$('animalOriginal').setAttribute('aria-pressed','true');$('animalMirror').setAttribute('aria-pressed','false');$('animalName').textContent=entry.name;$('animalStatus').textContent='Loading original SVG…';$('animalRigBadge').textContent=entry.rig==='static'?'STATIC SVG':'SVG RIG';$('animalSave').disabled=true;details();motionButtons();renderSelection();
+ selected=entry;const token=++serial;stop();model=null;transition=null;mode='idle';time=0;mirror=false;zoom=1;$('animalZoom').value='100';$('animalOriginal').setAttribute('aria-pressed','true');$('animalMirror').setAttribute('aria-pressed','false');$('animalName').textContent=entry.name;$('animalStatus').textContent='Loading original SVG…';$('animalRigBadge').textContent=entry.rig==='static'?'STATIC SVG':'SVG RIG';$('animalSave').disabled=true;details();motionButtons();renderSelection();
  for(const n of [...host.querySelectorAll('svg')])n.remove();
  try{const object=await makeModel(entry);if(token!==serial||!active)return;model=object;host.append(model.drawing);boxFor(model);viewFor(model);$('animalSave').disabled=false;
  $('animalStatus').textContent=model.error?'Source loaded; this rig preview needs further work.':entry.rig==='static'?'Static source artwork. No separate motion rig is available.':'Original vector character · '+entry.modes.length+' preview '+(entry.modes.length===1?'mode':'modes');
@@ -124,7 +126,7 @@ async function loadThumbs(){
 }
 $('animalSearch').addEventListener('input',renderGrid);
 $('animalPlay').onclick=()=>playing?stop():start();
-$('animalReset').onclick=()=>{time=0;last=0;frame();};
+$('animalReset').onclick=()=>{transition=null;time=0;last=0;frame();};
 $('animalZoom').oninput=()=>{zoom=Number($('animalZoom').value)/100;if(model)viewFor(model,zoom,mirror);};
 function flip(value){mirror=value;$('animalOriginal').setAttribute('aria-pressed',String(!value));$('animalMirror').setAttribute('aria-pressed',String(value));if(model)viewFor(model,zoom,mirror);}
 $('animalOriginal').onclick=()=>flip(false);$('animalMirror').onclick=()=>flip(true);

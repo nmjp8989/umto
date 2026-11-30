@@ -12,8 +12,7 @@ function foot(c,side,mode,t,bob){
  if(mode==='walk'){
   const phase=((t/c.cycle+(near?0:.5))%1+1)%1,duty=.64;
   stance=phase<duty;
-  if(stance)dx=c.step*(1-2*phase/duty);
-  else{const u=(phase-duty)/(1-duty);dx=c.step*(2*smooth(u)-1);lift=c.lift*Math.pow(Math.sin(Math.PI*u),1.6);}
+  const step=UmtoMotion.stride(phase,duty,c.step,c.lift);dx=step.x;lift=step.lift;
  }
  const fx=x+dx,fy=ground-lift,ank=fy-6,kx=x-3+dx*.45,ky=(c.footY+bob+ank)*.5;
  const skin='M'+xy(x-4,c.footY+bob)+' Q'+xy(kx-4,ky-5)+' '+xy(fx-3,ank)+' L'+xy(fx+4,ank)+' Q'+xy(kx+3,ky-4)+' '+xy(x+4,c.footY+bob)+' Z';
@@ -45,7 +44,7 @@ function pose(species,mode,t){
 }
 function apply(species,parts,root,mode,t){
  const c=configs[species],p=pose(species,mode,t);
- const set=(id,k,v)=>{const el=parts[species+'-'+id];if(!el)throw Error('Missing '+species+' '+id);el.setAttribute(k,String(v));};
+ const set=(id,k,v)=>{const el=parts[species+'-'+id];if(!el)throw Error('Missing '+species+' '+id);UmtoMotion.attr(el,k,v);};
  for(const l of p.legs)for(const k of ['skin','web','ridges'])set('leg-'+l.side+'-'+k,'d',l[k]);
  set('feet','display',p.swim?'none':'inline');
  set('feet','transform',p.fly?'translate(-15 -36) rotate(-22 0 -20)':'');
