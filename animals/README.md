@@ -139,3 +139,7 @@ Inspired by the peacock's careful contours and coordinated gradients, the macaqu
 ### Lion
 
 Mission 006's male lion has a layered 33-lock mane, warm golden coat, three-quarter feline face, amber eyes, whisker pads, rounded paws and a tufted tail. Torso and near limbs share a user-space gradient; outlines behind opaque surfaces remove internal seams. The dedicated rig supplies idle, four-beat walk, faster diagonal trot, sleep, talk and roar. The original lion, face, tail, paw IDs and placement are retained. The story's approaching lion now walks, and its lifted paw deforms from the shoulder. The existing mouse support track remains in its original resting-paw region.
+
+### Lion resting pose
+
+Sleep now uses a dedicated recumbent pose: chest and belly lowered toward the ground, folded hind legs, forward resting forepaws, a lowered tilted head, closed eyes and a settled tail. Subtle breathing moves the torso rather than floating the whole character. The resting near paw remains within the original Mission 006 mouse support region. Morning and Scamper use the same resting pose, and leaving Sleep restores the standing torso and regular leg geometry.

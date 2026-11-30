@@ -40,7 +40,7 @@ body.reviewing #review-panel{display:block;background:#fffcf4;padding:18px;borde
 <script defer src="../mission-004/reading.js"></script>
 <script defer src="../mission-005/sound.js"></script>
 <script defer src="../../characters/motion-engine.js?v=lion-mane-20261129-29"></script>
-<script defer src="../../animals/lion/rig.js?v=lion-mane-20261129-29"></script>
+<script defer src="../../animals/lion/rig.js?v=lion-ground-sleep-20261129-30"></script>
 </head>
 <body>
 <div class="shell">
@@ -392,7 +392,8 @@ window.addEventListener('DOMContentLoaded', async () => {
   // Deform the shoulder instead of rotating a detached foreleg.
   const lionWalking=id==='trap'&&!still&&ms>250&&ms<first;
   const lionStepWeight=lionWalking?part(250,550)*(1-part(Math.max(550,first-300),first)):0;
-  window.UmtoLion.gait(p,lionWalking?'walk':'idle',ms,0,lionStepWeight,pawAngle);
+  if(!awake)window.UmtoLion.rest(p,ms,still);
+  else window.UmtoLion.gait(p,lionWalking?'walk':'idle',ms,0,lionStepWeight,pawAngle);
   p.net.setAttribute('opacity',String(clamp(net)));
   p.net.setAttribute('transform','translate(0 '+netY+')');
   p['cut-ropes'].setAttribute('opacity',id==='chew'&&ms>first?String(part(first,second)):0);

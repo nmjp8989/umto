@@ -53,8 +53,8 @@ window.UmtoAnimalCatalog = [
     "category": "mammals",
     "rig": "lion",
     "mission": 6,
-    "sourceVersion": "lion-mane-20261129-29",
-    "motionBounds": {"idle":[-253,-291,520,338],"walk":[-265,-297,545,345],"run":[-280,-303,570,354],"sleep":[-253,-291,520,338],"roar":[-255,-305,530,357],"talk":[-253,-291,520,338]},
+    "sourceVersion": "lion-ground-sleep-20261129-30",
+    "motionBounds": {"idle":[-253,-291,520,338],"walk":[-265,-297,545,345],"run":[-280,-303,570,354],"sleep":[-254,-259,520,302],"roar":[-255,-305,530,357],"talk":[-253,-291,520,338]},
     "modes": [
       "idle",
       "walk",

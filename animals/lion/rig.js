@@ -35,7 +35,57 @@ function mouth(parts,amount,roar=false){
  set(parts,'lion-tongue','opacity',smooth((a-.22)/.5));
  set(parts,'lion-fangs','opacity',roar?smooth((a-.3)/.4):.2*smooth((a-.6)/.4));
 }
+// Sternal recumbency: chest and belly rest near the floor, hind legs fold beneath
+// the rump, and the forepaws extend forward. Keep the original near-paw
+// footprint at y=28 for the mouse's resting-paw support track.
+const restingLegs={
+ "hind-far": {
+  "surface": "M91 -67C115 -77 139 -63 142 -42Q145 -26 130 -14Q122 -9 118 -5Q135 -9 150 -2Q164 5 159 15Q156 20 145 20L105 20Q89 20 86 12Q83 4 95 -1C72 -12 69 -35 77 -51Q81 -61 91 -67Z",
+  "fold": "M114-46Q133-33 117-17",
+  "toes": "M126 18Q122 12 125 10M138 18Q134 12 137 10M150 18Q146 12 149 10",
+  "highlight": "M110 3Q132-4 149 5"
+ },
+ "front-far": {
+  "surface": "M-77-65C-63-63-48-47-54-29Q-60-9-91-6L-140-4Q-160-4-169 5Q-176 11-170 18Q-166 22-153 22L-104 22Q-83 22-74 13Q-62 5-48-2Q-28-14-40-43Q-47-63-65-70Z",
+  "fold": "M-70-29Q-64-20-76-15",
+  "toes": "M-160 21Q-164 15-161 12M-148 21Q-151 15-148 12M-136 21Q-139 15-136 12",
+  "highlight": "M-164 8Q-151 2-135 6"
+ },
+ "hind-near": {
+  "surface": "M68-79C94-94 126-79 138-55C150-31 127-9 110-5Q124-7 135 3Q146 14 136 23Q130 28 116 28L64 28Q48 27 47 18Q46 9 62 6L76 1Q49-5 43-27C37-47 49-67 68-79Z",
+  "fold": "M82-59C106-63 124-49 122-32Q120-18 104-11M68 2Q83 8 99 3",
+  "toes": "M70 26Q67 20 70 17M83 26Q80 20 83 17M96 26Q93 20 96 17",
+  "highlight": "M58 16Q73 9 91 12"
+ },
+ "front-near": {
+  "surface": "M-117-65C-97-76-75-62-62-46C-46-25-54-11-74-3Q-79 0-83 4Q-70 10-75 19Q-78 28-91 28L-130 28Q-143 28-143 19Q-143 7-133 1Q-121-6-108-8Q-96-10-90-20Q-84-33-98-42Q-116-49-117-65Z",
+  "fold": "M-77-29Q-65-20-81-10",
+  "toes": "M-131 26Q-135 20-131 17M-119 26Q-123 20-119 17M-106 26Q-110 20-106 17",
+  "highlight": "M-135 12Q-121 4-106 9"
+ }
+};
+function rest(parts,t,still=false){
+ const breath=still?0:Math.sin(t/960)*.95;
+ const lowered='translate(0 '+n(59+breath)+')';
+ set(parts,'lion-body','transform',lowered);
+ set(parts,'lion-torso-outline','transform',lowered);
+ for(const l of legs){
+  const q=restingLegs[l.id],prefix='lion-'+l.id;
+  for(const k of ['surface','fold','highlight','toes'])set(parts,prefix+'-'+k,'d',q[k]);
+  if(l.near)set(parts,prefix+'-outline','d',q.surface);
+ }
+ // The lower mane rests just above the ground. The head is tilted toward the
+ // forepaws, while the tail settles low beside the body.
+ set(parts,'lion-face','transform','translate(-102 '+n(-113+breath*.24)+') rotate(-11 0 22)');
+ set(parts,'tail','transform','translate(0 59) rotate('+n(-12+(still?0:.7*Math.sin(t/1250)))+' 113 -118)');
+ set(parts,'lion-eyes','opacity',0);
+ set(parts,'lion-sleep','opacity',1);
+ mouth(parts,0);
+}
 function gait(parts,mode,t,bob=0,weight=1,pawAngle=0){
+ // Always restore the standing torso after a resting pose.
+ set(parts,'lion-body','transform','translate(0 0)');
+ set(parts,'lion-torso-outline','transform','translate(0 0)');
  const moving=mode==='walk'||mode==='run',run=mode==='run',phase=t/(run?620:1450);
  for(const l of legs){
   let fx=l.rest,fy=l.ground-bob;
@@ -53,17 +103,22 @@ function gait(parts,mode,t,bob=0,weight=1,pawAngle=0){
 }
 function apply(parts,root,mode,t){
  const run=mode==='run',walk=mode==='walk',moving=walk||run,roar=mode==='roar',sleep=mode==='sleep',phase=t/(run?620:1450)*2*Math.PI;
- const bob=moving?-(run?2.7:1.1)*(1-Math.cos(phase*2))/2:sleep?.7*Math.sin(t/920):.35*Math.sin(t/650);
+ if(sleep){
+  set(parts,'lion','transform','translate(0 0)');
+  rest(parts,t);
+  return;
+ }
+ const bob=moving?-(run?2.7:1.1)*(1-Math.cos(phase*2))/2:.35*Math.sin(t/650);
  const growl=roar?Math.pow(Math.max(0,Math.sin(t/850)),.75):0;
  set(parts,'lion','transform','translate(0 '+n(bob)+')');
  gait(parts,mode,t,bob);
- set(parts,'lion-face','transform','translate(-89 '+n(-143+(sleep?8:0)-growl*4)+') rotate('+n(moving?Math.sin(phase)*1.3:growl*5+Math.sin(t/720)*.7)+' 0 22)');
+ set(parts,'lion-face','transform','translate(-89 '+n(-143-growl*4)+') rotate('+n(moving?Math.sin(phase)*1.3:growl*5+Math.sin(t/720)*.7)+' 0 22)');
  set(parts,'tail','transform','rotate('+n(Math.sin(t/(run?175:390))*(moving?6:3))+' 113 -118)');
- const blink=sleep||(t+670)%4500>4320;
+ const blink=(t+670)%4500>4320;
  set(parts,'lion-eyes','opacity',blink?0:1);set(parts,'lion-sleep','opacity',blink?1:0);
  const speech=mode==='talk'?Math.pow(Math.max(0,.72*Math.sin(t/95)+.28*Math.sin(t/47)),1.15):0;
  mouth(parts,roar?growl:speech,roar);
 }
-g.UmtoLion=Object.freeze({apply,mouth,gait});
+g.UmtoLion=Object.freeze({apply,mouth,gait,rest});
 if(g.UmtoAnimalRigs)g.UmtoAnimalRigs.lion=apply;
 })(globalThis);
