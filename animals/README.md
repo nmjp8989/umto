@@ -279,3 +279,7 @@ Reusable skylark for the lark fables, including The Lark and Her Young Ones. War
 ### Ring-necked pheasant
 
 Reusable male common pheasant with copper-gold scalloped plumage, layered barred wing feathers, iridescent green-blue head and neck, white collar, red facial patch, expressive amber eye and long tapering barred tail. The neck and head articulate separately, the ten tail feathers fan and steer, and the feet include separately animated toes, claws and spurs. Modes: idle, walk, run, strut, peck, fly, glide, burst flight and talk/call. A dedicated short flight cycle models a rapid takeoff, climb, controlled descent and landing. Neutral SVG is self-contained; existing birds and missions remain unchanged.
+
+### Partridge (grey francolin)
+
+Reusable Indian grey francolin-inspired partridge (teetar), with a rounded buff-brown body, finely barred plumage, russet facial patch, pale throat and dark throat necklace, chestnut short tail, detailed toes and pink-grey legs. The wing feather bars move with their respective shapes during flight, and the neck articulates for ground pecking, calling and resting. Modes: idle, walk, run, peck, forage, sleep, fly, glide, burst flight, call and talk. The dedicated flush cycle depicts rapid takeoff, short climb, descent and landing. Neutral SVG is self-contained; the existing pheasant and other birds are unchanged.
