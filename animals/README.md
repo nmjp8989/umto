@@ -395,3 +395,7 @@ Independent broad-bodied grey rhinoceros with high shoulders, continuous skin fo
 ### Giraffe
 
 Independent giraffe with golden coat and brown polygonal patches, two ossicones, large expressive eyes, short upright mane, long articulated legs, cloven hooves and tufted tail. The neck is a continuously regenerated curved surface and its patch shapes follow the bend; leg patches follow their moving limbs. Modes: idle, walk, run, browse, drink, alert and talk. Drinking widens the front-leg stance and lowers the head toward ground level; browsing includes a short articulated tongue. Existing characters and missions are unchanged.
+
+### Plains zebra
+
+Independent zebra with curved black-and-white torso stripes, a dark muzzle, erect mane, expressive eyes and tufted tail. Clipped neck and leg stripe bands regenerate with the moving surfaces. Nine modes: idle, walk, trot, run, graze, alert, kick, call and talk. Existing equids and missions are unchanged.
