@@ -17,13 +17,21 @@ const EFFECTS=[
 {id:'wind',name:'Wind',description:'Moving gusts, swaying tree canopy and reeds.',intensity:.48,speed:1,direction:1},
 {id:'water',name:'Flowing water',description:'Curving currents, traveling foam, reflections and bank eddies.',intensity:.58,speed:1,direction:-1},
 {id:'leaves',name:'Falling leaves',description:'Fluttering, tumbling autumn leaves.',intensity:.55,speed:1,direction:1},
-{id:'clouds',name:'Clouds',description:'Slow, layered drift and weather-responsive shading.',intensity:.55,speed:1,direction:1},
+{id:'clouds',name:'Clouds',description:'Eleven distinct cloud designs, five cloud families, mixed skies and natural depth-aware drift.',intensity:.55,speed:1,direction:1},
 {id:'lightning',name:'Lightning',description:'Branching cloud-to-ground strikes, localized cloud light and a lingering afterglow.',intensity:.65,speed:1,direction:0}
 ];
-function defaults(){return {version:VERSION,backdrop:'landscape',effects:Object.fromEntries(EFFECTS.map(e=>[e.id,{enabled:false,intensity:e.intensity,speed:e.speed,direction:e.direction}]))};}
+const CLOUD_STYLES=Object.freeze([
+ {id:'mixed',name:'Mixed sky',description:'A natural mix of high wisps, scattered puffs and broad clouds.'},
+ {id:'cumulus',name:'Fluffy cumulus',description:'Rounded, billowing clouds with bright tops and soft shaded bases.'},
+ {id:'cirrus',name:'Wispy cirrus',description:'Thin feather-like trails, high in the sky.'},
+ {id:'altocumulus',name:'Scattered altocumulus',description:'Small clustered cloudlets and rippling cloud banks.'},
+ {id:'stratus',name:'Layered stratus',description:'Long, low, gently shaded overcast sheets.'},
+ {id:'storm',name:'Storm clouds',description:'Dark, towering thunderheads and dense rain clouds.'}
+].map(x=>Object.freeze(x)));
+function defaults(){return {version:VERSION,backdrop:'landscape',effects:Object.fromEntries(EFFECTS.map(e=>[e.id,{enabled:false,intensity:e.intensity,speed:e.speed,direction:e.direction,...(e.id==='clouds'?{style:'mixed'}:{})}]))};}
 function normalize(input={}){
  const c=defaults();c.backdrop=input.backdrop==='transparent'?'transparent':'landscape';
- for(const e of EFFECTS){const v=input.effects?.[e.id];if(!v)continue;const x=c.effects[e.id];x.enabled=Boolean(v.enabled);x.intensity=clamp(finite(v.intensity,e.intensity),0,1);x.speed=clamp(finite(v.speed,e.speed),.25,2.5);x.direction=e.id==='lightning'?0:(finite(v.direction,e.direction)<0?-1:finite(v.direction,e.direction)>0?1:0);if(!['rain','snow','leaves','lightning'].includes(e.id)&&x.direction===0)x.direction=e.direction;}
+ for(const e of EFFECTS){const v=input.effects?.[e.id];if(!v)continue;const x=c.effects[e.id];x.enabled=Boolean(v.enabled);x.intensity=clamp(finite(v.intensity,e.intensity),0,1);x.speed=clamp(finite(v.speed,e.speed),.25,2.5);x.direction=e.id==='lightning'?0:(finite(v.direction,e.direction)<0?-1:finite(v.direction,e.direction)>0?1:0);if(!['rain','snow','leaves','lightning'].includes(e.id)&&x.direction===0)x.direction=e.direction;if(e.id==='clouds')x.style=CLOUD_STYLES.some(s=>s.id===v.style)?v.style:'mixed';}
  return c;
 }
 const PRESETS=[
@@ -34,9 +42,11 @@ const PRESETS=[
 {id:'snowstorm',name:'Snowstorm',effects:{snow:.94,wind:.72,clouds:.85}},
 {id:'autumn',name:'Autumn breeze',effects:{leaves:.8,wind:.55,clouds:.3}},
 {id:'clouds',name:'Cloud drift',effects:{clouds:.88}},
-{id:'storm',name:'Distant storm',effects:{rain:.84,wind:.76,clouds:.9,lightning:.75,water:.69}}
+{id:'highclouds',name:'High wispy clouds',cloudStyle:'cirrus',effects:{clouds:.72}},
+{id:'overcast',name:'Overcast sky',cloudStyle:'stratus',effects:{clouds:.86}},
+{id:'storm',name:'Distant storm',cloudStyle:'storm',effects:{rain:.84,wind:.76,clouds:.9,lightning:.75,water:.69}}
 ];
-function preset(id){const c=defaults(),p=PRESETS.find(p=>p.id===id)||PRESETS[0];for(const [k,intensity] of Object.entries(p.effects)){c.effects[k].enabled=true;c.effects[k].intensity=intensity;}if(p.id==='snowstorm')c.effects.snow.direction=1;return c;}
+function preset(id){const c=defaults(),p=PRESETS.find(p=>p.id===id)||PRESETS[0];for(const [k,intensity] of Object.entries(p.effects)){c.effects[k].enabled=true;c.effects[k].intensity=intensity;}if(p.id==='snowstorm'){c.effects.snow.direction=1;c.effects.clouds.style='stratus';}if(p.cloudStyle)c.effects.clouds.style=p.cloudStyle;return c;}
 const RIVER='M1280 393C1104 397 1008 429 904 473C788 522 645 538 508 591C372 644 267 700 162 800H1280V612C1120 588 1030 567 1015 541C980 505 1104 456 1280 420Z';
 // River coordinates sampled along the curved banks; perspective increases toward foreground.
 const RIVER_SECTIONS=[[390,1260,1289],[421,1084,1280],[450,956,1192],[480,883,1120],[510,810,1049],[540,702,1015],[570,568,1064],[600,489,1205],[640,392,1288],[680,318,1295],[720,254,1300],[760,204,1310],[800,162,1320],[855,110,1340]];
@@ -46,7 +56,81 @@ function riverPoint(s,lane){
  return {x:left+(right-left)*lane,y,k:.16+.84*s};
 }
 function streamPath(lane){return Array.from({length:45},(_,i)=>{const p=riverPoint(i/44,lane);return (i?'L':'M')+num(p.x)+' '+num(p.y);}).join(' ');}
-const CLOUD='M-142 21C-162 12-153-10-133-17Q-123-49-86-47Q-66-76-28-65Q3-100 40-78Q73-82 92-51Q128-51 137-23Q168-13 161 10Q157 32 116 34L-109 35Q-133 34-142 21Z';
+// Individually drawn silhouettes and interior tonal shapes; no raster
+// textures or repeating outline. Every shape uses a common local coordinate
+// system, with its approximate base at y=25 and its center at x=0.
+const CLOUD_ART=[
+ {id:'cumulus-wide',family:'cumulus',
+ d:'M-162 20C-177 5-161-17-139-20C-143-43-120-61-92-54C-77-84-34-91-10-65C15-102 70-91 86-55C110-68 147-48 145-24C172-20 187 5 166 24C149 40 111 38 94 31C70 45 27 46 0 34C-31 46-77 42-98 32C-125 40-151 37-162 20Z',
+ shade:'M-177 14C-139 22-134-1-111-4C-97 23-51 20-35 4C-18 28 23 29 48 8C73 24 111 18 124 3C147 18 170 13 185 1L190 64H-190Z',
+ light:'M-143-24C-124-37-102-35-91-21C-85-62-37-83-12-50C9-79 51-83 73-57C83-39 79-28 68-17C42-28 15-21-3-2C-25-30-59-30-79-12C-102-21-123-16-143-24Z'},
+ {id:'cumulus-tower',family:'cumulus',
+ d:'M-132 24C-151 13-146-12-122-23C-125-50-100-66-77-59C-85-94-59-122-27-118C-10-146 39-140 56-112C74-101 77-81 69-68C100-77 127-55 125-29C152-24 165 0 151 20C138 38 107 39 83 31C52 48 16 43-5 35C-35 46-74 39-89 32C-106 37-123 33-132 24Z',
+ shade:'M-152 15C-122 20-116-1-100-3C-82 23-46 16-30 4C-11 26 21 24 40 1C63 19 99 15 108-5C126 15 149 8 165-3L170 64H-160Z',
+ light:'M-76-62C-81-91-61-112-37-104C-17-131 22-133 44-111C57-96 58-83 44-70C18-86-7-67-10-47C-31-63-57-51-76-62Z'},
+ {id:'cumulus-round',family:'cumulus',
+ d:'M-119 19C-137 7-130-17-107-23C-113-52-84-71-56-56C-47-96 5-112 31-77C59-88 89-65 88-40C112-39 124-21 120-7C145-1 149 20 131 32C115 43 90 37 71 31C44 46 10 45-7 34C-29 44-64 41-78 30C-97 35-110 28-119 19Z',
+ shade:'M-134 11C-104 22-86 5-81-7C-66 20-33 18-18 1C0 25 34 21 53 6C71 21 100 14 112 3L151 19V59H-140Z',
+ light:'M-100-27C-88-48-69-51-55-32C-42-77-2-88 21-64C40-42 14-25-4-17C-30-32-46-21-60-14C-73-30-86-23-100-27Z'},
+ {id:'cirrus-feather',family:'cirrus',
+ d:'M-202 9C-164-10-135-5-103-17C-65-31-29-35 3-27C40-21 73-32 105-36C148-40 187-30 212-14C169-29 134-25 99-17C54-4 23 2-12-7C-60-16-84 6-132 12C-156 16-180 15-202 9ZM-135 26C-95 14-62 20-29 10C1 2 28 2 51 9C14 7-14 26-48 28C-81 32-107 29-135 26ZM59-1C93-13 127-9 168-1C126-4 98 5 59-1Z',
+ shade:'M-215 10C-137 4-104-19-37-9C38 5 99-29 215-15L222 39H-220Z',
+ light:'M-187 6C-106-22-72-32-10-22C56-12 112-46 195-18C117-27 77-8 25-7C-27-14-80-19-119 1C-149 8-177 10-187 6Z'},
+ {id:'cirrus-fork',family:'cirrus',
+ d:'M-189 18C-158 3-129 1-103-7C-60-20-30-38 8-32C39-28 65-12 89-17C124-25 153-45 195-36C151-32 137-11 108-5C71 5 48-10 17-11C-31-19-55 4-99 10C-133 17-162 14-189 18ZM-96 30C-56 12-16 3 25 12C46 18 81 18 116 8C84 28 49 30 17 24C-24 14-60 28-96 30ZM-21-30C9-45 38-49 73-41C45-41 22-29 4-26Z',
+ shade:'M-198 14C-121 5-73-16-9-16C42-16 63 0 102-9L211-40V55H-200Z',
+ light:'M-174 11C-127-5-84-17-51-28C-19-43 12-36 34-21C-19-32-51-11-87-5C-124 4-148 8-174 11Z'},
+ {id:'alto-scallops',family:'altocumulus',
+ d:'M-175 17C-184 1-162-18-139-11C-132-37-91-41-75-19C-63-36-31-37-19-19C-6-42 30-43 44-21C60-39 89-33 99-16C124-27 152-11 148 8C168 9 178 24 164 34C139 43 115 35 101 31C76 45 45 36 34 29C9 43-19 36-35 29C-62 40-88 38-99 26C-132 41-160 34-175 17ZM-88-49C-87-62-66-72-48-64C-32-77-5-73 4-60C21-64 42-50 38-39C18-30 0-38-16-40C-40-30-72-32-88-49Z',
+ shade:'M-185 12Q-145 25-125 9Q-105 26-80 5Q-50 27-27 8Q4 26 28 5Q59 25 86 5Q110 25 144 10L183 13V54H-185Z',
+ light:'M-152-11Q-131-34-107-17Q-84-38-66-12Q-45-32-26-14Q-4-38 18-17Q35-34 55-14Q78-35 93-9Q111-26 133-6Q76-16 44-1Q2-15-30-2Q-73-16-106-1Z'},
+ {id:'alto-islands',family:'altocumulus',
+ d:'M-162 5C-180-6-161-27-140-23C-127-51-93-48-81-23C-54-25-48-4-69 8C-91 23-143 21-162 5ZM-55-29C-63-43-40-59-24-53C-12-73 23-70 34-48C57-51 69-29 49-18C21-6-39-8-55-29ZM26 27C10 9 32-8 51-3C66-30 101-27 111-5C137-12 162 6 152 25C137 43 45 47 26 27ZM-49 28C-61 16-43 4-27 9C-16-7 6-4 13 12C28 22 13 36-4 37C-25 40-40 36-49 28Z',
+ shade:'M-180 1Q-120 7-65-4L-47-17Q-3-14 56-28L74 5Q111 15 163 10L175 55H-180Z',
+ light:'M-158-12Q-141-37-120-22Q-97-43-81-19Q-127-24-158-12ZM-48-37Q-21-62-5-45Q17-62 39-39Q8-47-48-37ZM33 8Q52-14 72-3Q92-20 112 5Q78-2 33 8Z'},
+ {id:'stratus-sheet',family:'stratus',
+ d:'M-217 6C-205-13-171-21-145-14C-114-30-73-30-49-20C-12-42 39-41 64-23C98-35 142-25 154-13C179-19 212-7 218 9C213 27 186 30 158 27C120 37 91 28 70 29C36 39-8 33-38 28C-82 34-110 29-136 27C-172 31-208 24-217 6Z',
+ shade:'M-225 8C-168 17-118 7-75 14C-22 23 29 8 78 14C129 22 184 10 225 6V49H-225Z',
+ light:'M-198-3C-150-21-106-19-57-11C-8-31 30-33 67-13C110-25 163-13 196-2C140-10 96 2 62 1C17-15-16-5-58 0C-111-5-154-7-198-3Z'},
+ {id:'stratus-layered',family:'stratus',
+ d:'M-210-6C-192-25-152-29-119-23C-71-47-23-39 7-31C40-46 89-37 117-22C149-27 194-19 210-4C201 14 159 14 123 12C80 23 29 13-6 15C-51 24-100 15-133 11C-169 16-202 11-210-6ZM-171 26C-126 13-90 21-56 22C-24 15 24 20 52 24C89 19 131 22 162 30C136 44 76 43 45 37C9 44-28 39-63 35C-101 41-146 37-171 26Z',
+ shade:'M-220-3Q-159 11-104 1Q-32 14 24 3Q84 13 133 0Q176 7 215-2V50H-220Z',
+ light:'M-198-12Q-154-30-118-18Q-52-41 5-21Q51-39 115-13Q166-22 198-7Q149-14 114-5Q61-21 5-9Q-49-22-120-7Q-168-14-198-12Z'},
+ {id:'storm-anvil',family:'storm',
+ d:'M-201-57C-188-76-152-83-112-81C-83-100-41-101-18-91C9-123 53-124 79-106C111-112 136-99 145-79C169-80 199-70 210-57C183-37 142-34 107-36C107-13 127 0 150 10C161 28 127 45 99 38C68 56 22 49-6 40C-38 49-74 42-100 34C-142 42-170 22-157 2C-130-10-113-24-110-38C-149-38-183-43-201-57Z',
+ shade:'M-169-4C-140 18-112 6-88-7C-60 31-30 23-9 4C17 28 42 24 69 4C99 27 130 14 157 8L170 64H-180Z',
+ light:'M-181-58C-146-78-106-68-82-63C-55-91-13-88 3-69C19-102 58-109 81-86C98-81 115-79 130-69C165-75 184-64 197-58C144-47 108-61 68-50C25-66 6-49-28-48C-87-64-125-49-181-58Z'},
+ {id:'storm-heavy',family:'storm',
+ d:'M-194 26C-207 8-187-16-161-18C-166-47-135-71-103-60C-105-92-64-110-38-87C-16-123 30-126 52-92C82-110 124-87 127-56C154-62 185-40 179-16C211-3 218 24 192 37C169 49 133 44 111 36C75 53 32 51 6 42C-33 55-81 48-103 36C-138 47-180 43-194 26Z',
+ shade:'M-209 13Q-170 29-140 5Q-108 30-76 8Q-42 34-9 9Q26 37 61 6Q96 27 128 0Q163 29 207 10V64H-210Z',
+ light:'M-157-28Q-134-57-106-36Q-104-81-65-83Q-40-80-28-54Q-7-99 29-99Q51-96 63-73Q103-93 126-61Q130-41 112-27Q81-44 55-28Q18-58-13-34Q-44-55-77-25Q-117-43-157-28Z'}
+];
+const CLOUD_FAMILIES=Object.freeze({
+ mixed:['cirrus-feather','alto-islands','cumulus-round','stratus-layered','cirrus-fork','cumulus-tower','alto-scallops','cumulus-wide','stratus-sheet'],
+ cumulus:['cumulus-wide','cumulus-round','cumulus-tower'],
+ cirrus:['cirrus-feather','cirrus-fork'],
+ altocumulus:['alto-islands','alto-scallops'],
+ stratus:['stratus-sheet','stratus-layered'],
+ storm:['storm-heavy','storm-anvil']
+});
+const CLOUD_MIXED_DEPTHS=[
+ ['cirrus-feather','alto-islands','cirrus-fork','alto-scallops','stratus-layered'],
+ ['cumulus-round','alto-scallops','cumulus-wide','stratus-sheet','alto-islands'],
+ ['cumulus-wide','cumulus-tower','stratus-layered','cumulus-round','alto-scallops']
+];
+// Palette changes continuously with rain, snow and lightning instead of
+// jumping between flat solid fills. Warm highlights, cool blue-gray bases.
+const CLOUD_PALETTES={
+ cumulus:{day:['#fffef8','#f0f3f3','#aebfcd'],wet:['#c0ccd3','#93a5b5','#637d91'],shade:'#849caf'},
+ cirrus:{day:['#fbfdff','#e1edf4','#bacfda'],wet:['#c5d2db','#a5b9c9','#8097a9'],shade:'#a8bdcb'},
+ altocumulus:{day:['#fbfcf9','#e0e8eb','#b1c3d0'],wet:['#bac8d2','#99acba','#738a9c'],shade:'#91a7b6'},
+ stratus:{day:['#edf1f1','#cbd8df','#9eafbf'],wet:['#aebec9','#879dae','#637e90'],shade:'#7c97a9'},
+ storm:{day:['#9faebb','#75889c','#4f6278'],wet:['#8193a8','#5f7289','#405268'],shade:'#43586e'}
+};
+function cloudColor(a,b,t){
+ const x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16),c=k=>Math.round(((x>>k)&255)*(1-t)+((y>>k)&255)*t).toString(16).padStart(2,'0');
+ return '#'+c(16)+c(8)+c(0);
+}
 const leafPaths=['M0-17Q14-12 14 1Q11 13 0 18Q-13 11-14-1Q-13-10 0-17Z','M0-17Q6-12 7-7L13-10Q15-1 9 5L12 9Q5 17 0 19Q-7 15-12 7L-8 4Q-15-3-11-10L-5-7Z','M0-16Q10-9 12 2Q9 13 0 17Q-10 11-12 0Q-10-9 0-16Z'];
 // Seeded irregular fracture paths: each strike has its own leader, forks and fine channels.
 const LIGHTNING_PERIOD=12;
@@ -103,19 +187,56 @@ function create(svg,initial=defaults()){
  node('circle',{cx:1028,cy:151,r:82,fill:'none',stroke:'#f4e8c5','stroke-width':2,opacity:.33},bg);
  const dim=node('rect',{width:W,height:H,fill:'#586b80',opacity:0},bg);
  const cloudGroup=node('g',{'data-environment-effect':'clouds'},frame),clouds=[];
+ const cloudPalettes=new Map(),cloudArt=new Map();
+ for(const [family,palette] of Object.entries(CLOUD_PALETTES)){
+  const id=prefix+'cloud-'+family,base=node('linearGradient',{id:id+'-body',x1:'12%',y1:'0%',x2:'44%',y2:'100%'},defs);
+  const stops=['0%','48%','100%'].map((offset,i)=>node('stop',{offset,'stop-color':palette.day[i]},base));
+  const shade=node('linearGradient',{id:id+'-shade',x1:'0%',y1:'0%',x2:'0%',y2:'100%'},defs);
+  node('stop',{offset:'0%','stop-color':palette.shade,'stop-opacity':0},shade);
+  node('stop',{offset:'50%','stop-color':palette.shade,'stop-opacity':.28},shade);
+  const shadeStop=node('stop',{offset:'100%','stop-color':palette.shade,'stop-opacity':.59},shade);
+  const light=node('linearGradient',{id:id+'-light',x1:'22%',y1:'0%',x2:'48%',y2:'100%'},defs);
+  const lightStop=node('stop',{offset:'0%','stop-color':family==='storm'?'#d6e0ed':'#ffffff','stop-opacity':.72},light);
+  node('stop',{offset:'100%','stop-color':'#ffffff','stop-opacity':0},light);
+  cloudPalettes.set(family,{palette,stops,shadeStop,lightStop,body:'url(#'+id+'-body)',shade:'url(#'+id+'-shade)',light:'url(#'+id+'-light)'});
+ }
+ for(const art of CLOUD_ART){
+  const id=prefix+'cloud-art-'+art.id,p=cloudPalettes.get(art.family),shape=node('g',{id,'data-cloud-design':art.id},defs);
+  const clip=node('clipPath',{id:id+'-clip'},defs);node('path',{d:art.d},clip);
+  node('path',{d:art.d,fill:p.body},shape);
+  const interior=node('g',{'clip-path':'url(#'+id+'-clip)'},shape);
+  node('path',{d:art.shade,fill:p.shade},interior);
+  node('path',{d:art.light,fill:p.light},interior);
+  cloudArt.set(art.id,{id,family:art.family});
+ }
  const cr=rnd(411);
- for(let i=0;i<7;i++){const q=node('g',{},cloudGroup),shadow=node('path',{d:CLOUD,transform:'translate(5 9)',fill:'#9fb8be',opacity:.22},q),body=node('path',{d:CLOUD,fill:'#f4f1e1',stroke:'#d0d9d0','stroke-width':1.2},q),shine=node('path',{d:'M-127-11Q-114-39-86-35Q-62-63-30-53Q2-83 35-67Q72-70 88-41Q118-40 134-16',fill:'none',stroke:'#fffaf0','stroke-width':5,opacity:.53,'stroke-linecap':'round'},q);
- clouds.push({q,body,shadow,shine,x:i*242+cr()*115,y:90+cr()*138,scale:.53+cr()*.66,velocity:12+cr()*15,alpha:.5+cr()*.43});}
+ // Three distinct altitude bands, deliberately staggered horizontally.
+ // Scale and drift vary within each band; wrap happens beyond the frame.
+ const lanes=[{y:62,scale:.44,spread:.15,velocity:7.2},{y:131,scale:.68,spread:.19,velocity:12},{y:205,scale:.92,spread:.19,velocity:19}];
+ const slots=[115,725,420,1055,1450];
+ for(let depth=0;depth<lanes.length;depth++)for(let i=0;i<slots.length;i++){
+  const l=lanes[depth],q=node('g',{'data-cloud-depth':depth},cloudGroup),art=node('use',{},q);
+  clouds.push({q,art,depth,index:i,design:null,x:slots[i]+[0,104,-87][depth]+(cr()-.5)*62,y:l.y+(cr()-.5)*26,scale:l.scale+cr()*l.spread,velocity:l.velocity*(.81+cr()*.38),alpha:[.65,.88,.97][depth]*(.88+cr()*.12),phase:cr()*Math.PI*2});
+ }
  const stormClouds=node('g',{'data-environment-lightning-cloudbank':'true'},frame);
- const stormCloudFill=grad('lightning-cloud',[['0%','#718697'],['52%','#8c9ca9'],['100%','#5f7489']]);
+ // Varied thunderhead silhouettes in the strike bank, independent from
+ // the optional drifting cloud layer. Keep the leader origins under cloud.
  const cloudBank=[
-  [720,100,1.0],[856,77,1.24],[1002,100,1.14],[1125,126,.88]
+  [680,103,.94,'storm-heavy'],[847,92,1.15,'storm-anvil'],[1035,106,1.04,'storm-heavy'],[1188,125,.83,'storm-anvil']
  ];
- const cloudBodies=[];
- for(const [x,y,s] of cloudBank){
-  const c=node('g',{transform:'translate('+x+' '+y+') scale('+s+')'},stormClouds);
-  node('path',{d:CLOUD,fill:'#52677c',opacity:.21,transform:'translate(7 13)'},c);
-  cloudBodies.push(node('path',{d:CLOUD,fill:stormCloudFill,stroke:'#879ba8','stroke-width':.8},c));
+ for(const [x,y,s,design] of cloudBank){
+  const q=node('g',{transform:'translate('+x+' '+y+') scale('+s+')'},stormClouds);
+  node('use',{href:'#'+cloudArt.get(design).id},q);
+ }
+ let previousCloudWeather=-1;
+ function shadeClouds(storm){
+  if(Math.abs(storm-previousCloudWeather)<.003)return;previousCloudWeather=storm;
+  const blend=clamp(storm/0.8,0,1);
+  for(const [family,p] of cloudPalettes){
+   p.stops.forEach((n,i)=>put(n,'stop-color',cloudColor(p.palette.day[i],p.palette.wet[i],blend)));
+   put(p.shadeStop,'stop-opacity',.48+.24*blend);
+   put(p.lightStop,'stop-opacity',(family==='storm'?.36:.72)*(1-.48*blend));
+  }
  }
  const lightningGroup=node('g',{'data-environment-effect':'lightning',opacity:0},frame);
  const halo=(id,color)=>{const r=node('radialGradient',{id:prefix+id},defs);
@@ -229,9 +350,26 @@ function create(svg,initial=defaults()){
   show(bg,land);show(terrain,land);show(landFront,land);show(waterBase,land||visible('water'));
   put(dim,'opacity',storm*.75);put(dim,'fill',snowI>rainI?'#c9dce5':'#586b80');
   show(cloudGroup,visible('clouds'));
-  if(visible('clouds')){const t=clock('clouds'),d=c.clouds.direction;clouds.forEach((v,i)=>{const on=i<Math.ceil(2+cloudI*5);show(v.q,on);if(!on)return;
-   const x=mod(v.x+d*t*v.velocity,W+410)-205;transform(v.q,x,v.y+Math.sin(t*.08+i)*3,' scale('+num(v.scale)+')');
-   put(v.q,'opacity',v.alpha*(.48+cloudI*.52));put(v.body,'fill',storm>.52?'#a2b1bb':storm>.19?'#c8d3d3':'#f4f1e1');put(v.shadow,'opacity',.22+storm*.24);put(v.shine,'opacity',.53-storm*.38);});}
+  shadeClouds(storm);
+  if(visible('clouds')){
+   const t=clock('clouds'),d=c.clouds.direction,style=c.clouds.style,density=1.45+3.55*cloudI;
+   clouds.forEach(v=>{
+    const opacity=clamp(density-v.index,0,1);show(v.q,opacity>0);if(opacity<=0)return;
+    const pool=style==='mixed'?CLOUD_MIXED_DEPTHS[v.depth]:CLOUD_FAMILIES[style];
+    const design=pool[(v.index+(style==='mixed'?0:v.depth))%pool.length],art=cloudArt.get(design);
+    if(v.design!==design){v.design=design;put(v.art,'href','#'+art.id);put(v.q,'data-cloud-type',art.family);}
+    // Distant wisps remain high; stratus stretches along the horizon.
+    // Storm clouds are broader and heavier than the fair-weather shapes.
+    const family=art.family,high=family==='cirrus',low=family==='stratus',heavy=family==='storm';
+    const sx=v.scale*(high?1.18:low?1.26:heavy?1.12:1);
+    const sy=v.scale*(high?.68:low?.72:heavy?1.02:1);
+    const y=high?43+v.depth*28+(v.y-lanes[v.depth].y)*.6:low?111+v.depth*35:heavy?v.y+9:v.y;
+    const x=mod(v.x+320+d*t*v.velocity*(high?.72:low?.83:1),W+640)-320;
+    const breath=1+.013*Math.sin(t*.12+v.phase);
+    transform(v.q,x,y+Math.sin(t*.065+v.phase)*(high?1.7:3.2),' scale('+num(sx*breath)+' '+num(sy/breath)+')');
+    put(v.q,'opacity',opacity*v.alpha*(.78+.22*cloudI)*(high?.82:1));
+   });
+  }
   // A single fast onset and continuous decay, not a strobe. No full-screen flashes.
   show(stormClouds,land&&visible('lightning'));
   put(stormClouds,'opacity',lightI*(.68+.32*storm));
@@ -309,5 +447,5 @@ function create(svg,initial=defaults()){
  paint(0,config);
  return Object.freeze({root,paint,getConfig:()=>normalize(config),getTime:()=>elapsed,destroy:()=>root.remove()});
 }
-g.UmtoEnvironment=Object.freeze({version:VERSION,width:W,height:H,effects:Object.freeze(EFFECTS.map(x=>Object.freeze({...x}))),presets:Object.freeze(PRESETS.map(x=>Object.freeze({...x,effects:Object.freeze({...x.effects})}))),defaults,normalize,preset,create,lightningPeriod:LIGHTNING_PERIOD});
+g.UmtoEnvironment=Object.freeze({version:VERSION,width:W,height:H,effects:Object.freeze(EFFECTS.map(x=>Object.freeze({...x}))),presets:Object.freeze(PRESETS.map(x=>Object.freeze({...x,effects:Object.freeze({...x.effects})}))),defaults,normalize,preset,create,lightningPeriod:LIGHTNING_PERIOD,cloudStyles:CLOUD_STYLES});
 })(globalThis);

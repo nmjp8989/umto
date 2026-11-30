@@ -9,7 +9,7 @@ A separate Studio tab at the root Umto Studio page: ?studio=environment.
 - Wind: flowing gust marks, tree-crown sway and rooted grass/reed motion.
 - Flowing water: curved downstream/upstream current lanes, animated depth ribbons and reflections, perspective-scaled ripples, foam trails, rotating bank eddies and rainfall impact rings. The river gradient and clip use separate IDs. Leftward flows downstream toward the foreground.
 - Falling leaves: seeded drift, flutter, rotation and edge fading.
-- Clouds: layered drifting cloud silhouettes with storm-responsive shading.
+- Clouds: eleven individually drawn, editable SVG cloud designs across five families (cumulus, cirrus, altocumulus, stratus and storm). Mixed sky combines families at three altitudes; cloud type is selectable in Clouds settings. Fifteen drift groups use varied size, opacity, altitude, velocity and subtle evolving silhouettes. Weather smoothly changes gradient shading. High wispy clouds and Overcast sky presets are included; Distant storm uses dark thunderheads. Transparent mode retains only the enabled drifting clouds (the dedicated lightning cloud bank remains landscape-only). `effects.clouds.style` is normalized to `mixed` for older settings.
 - Lightning: deterministic irregular cloud-to-ground leaders, tapered forks, fine secondary branches, layered blue-white glow, localized cloud illumination and a smooth afterglow. Each 12-second source-time strike has a different shape. A dedicated Preview lightning strike control seeks to the next strike (or its still frame when paused). No rapid or full-screen flashes. The illustrated storm cloud bank is landscape-only.
 
 Each effect can be enabled separately or combined. Individual intensity, speed

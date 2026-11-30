@@ -74,3 +74,7 @@
 .env-audio-export label{font:11px system-ui;color:#586675;display:flex;align-items:center;gap:6px}
 .env-audio-export select{font:600 11px system-ui;border:1px solid #dce2e7;border-radius:8px;padding:6px 8px;background:white;color:#344453}
 @media(max-width:365px){.env-audio-tracks{grid-template-columns:1fr}}
+
+/* Cloud type is shown only while the Clouds layer is selected. */
+#envCloudStyleRow[hidden]{display:none!important}
+#envCloudStyleRow select{max-width:68%;min-width:0}
