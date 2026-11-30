@@ -363,3 +363,7 @@ Independent juvenile bovine with a tawny and cream coat, modest developing shoul
 ### Stag (red deer-inspired)
 
 Separate adult male deer with branching tapered antlers, chestnut coat, darker textured neck ruff, pale rump and underside, elongated narrow face, expressive amber-brown eye, independently articulated ears, slender legs and cloven hooves. The antlers use continuous hand-drawn branch silhouettes attached to the skull. Deforming torso and neck maintain the shoulder connection through head movement. Modes: idle, walk, trot, run, leap, alert, graze, sleep, bellow and talk. Leaping uses a preparatory crouch, airborne reach, landing and recovery; sleep lowers the torso and folds the legs. Bellowing is animation-only, with independently controllable jaw opening for story narration. Existing deer and missions remain unchanged.
+
+### Red deer hind (doe)
+
+Independent adult female deer derived from the red deer family's deforming limb system, with a smaller silhouette, antler-free head, enlarged ears, dark expressive eyes, lighter tawny coat and smooth neck. Articulated gait, leaps, alert ears, grazing, grounded sleep, call and speech. Existing deer and stag assets remain unchanged.
