@@ -299,3 +299,7 @@ Reusable mosquito with a slender dark-grey body, pale abdominal rings and lyre-l
 ### Gnat (non-biting midge-inspired)
 
 Reusable gnat for Aesop's gnat fables. A small slender olive-grey segmented abdomen, rounded thorax, feathery antennae, six fine articulated legs, a single pair of translucent narrow veined wings and two halteres distinguish the gnat from the mosquito and housefly. Short mouthparts replace the mosquito's long proboscis. Modes: idle, walk, fly, hover, dart, land, groom and talk. Individual darting flight uses an irregular smooth weaving path; the landing cycle extends the legs before touchdown. The stylized wingbeats are display-friendly rather than physically exact. Neutral SVG is self-contained; existing insects and missions remain unchanged.
+
+### Flea
+
+Reusable wingless flea, inspired by the laterally compressed form of a cat flea. Reddish-brown overlapping abdominal plates, fine backward-facing bristles and comb-like head and thorax markings distinguish it from the other insects. Six articulated legs include prominent tapered hind femora and spined tibiae. A dedicated jump cycle includes a grounded preparatory crouch, extension at takeoff, a curved airborne trajectory, tucked limbs and a cushioned landing. Modes: idle, walk, run, jump, groom, feed and talk. The expressive eye and feeding animation are stylized for stories; no host or injury is depicted. Neutral SVG is self-contained. Existing insects and missions remain unchanged.
