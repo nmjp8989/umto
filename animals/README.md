@@ -199,3 +199,7 @@ New reusable domestic rooster for The Cock and the Jewel and related fables. Its
 ### Indian sarus crane
 
 New reusable sarus crane for The Wolf and the Crane and other fables. This species is distinct from the stork: silver-grey layered wing plumage, bare red head and upper neck, pale crown, long pale bill and tall pink legs. Both wings have separate primary, secondary and covert feathers. A sampled, tapered neck contour is shared by the red upper neck and grey lower neck to keep the connection continuous through foraging and flight. Dedicated rig supports idle, long-stride walk, forage, fly, glide, call and talk, with a forward-extended neck and trailing legs in flight. The source SVG is complete in its neutral pose; no existing mission is changed.
+
+### Grey heron
+
+Reusable grey heron for The Heron and other fables. Its blue-grey body, layered wing feathers, pale S-shaped neck, dark crown stripe and swept-back crest, pointed golden bill, amber eye and articulated wading legs distinguish it from crane and stork. The continuous sampled neck surface blends three independent centerlines: a sigmoid standing neck, a forward/downward fishing strike, and the folded neck used during flight. The neck's dark streaks and highlights follow the deformation. Modes: idle, walk, fish, fly, glide and talk. Flight unfolds separately feathered wings while the legs trail. Fishing is a reach-and-strike gesture without embedded fish or terrain. Neutral artwork is standalone; no existing story is modified.
