@@ -387,3 +387,7 @@ Independent juvenile horse with a smaller rounded body, long slender legs, cream
 ### Hippopotamus
 
 Independent grey-violet hippopotamus with a rounded barrel, broad pink-grey muzzle, high-set eyes and nostrils, small animated ears, short tail and four rounded toenails per foot. Continuous limb geometry supports grounded gait and a low sleeping pose. The jaw, teeth, tongue and mouth cavity animate together for a large yawn, grunt and speech. Modes: idle, walk, run, wade (slow stepping, without a water layer), graze, sleep, yawn, grunt and talk. Existing animals and missions remain unchanged.
+
+### Rhinoceros (white rhino-inspired)
+
+Independent broad-bodied grey rhinoceros with high shoulders, continuous skin folds, two tapered horns, broad grazing lips, small expressive eyes and independently moving ears. Three rounded toenails on each articulated foot. Separate threat, pawing and charging modes lower the head and change the gait; grazing, grounded sleep, snort and speech are also available. No existing animals or missions are modified.
