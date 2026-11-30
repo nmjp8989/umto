@@ -1,0 +1,52 @@
+/* Environment mode: integrated into the existing light Umto Studio. */
+.environment-screen .portrait > :not(#environmentPreview){display:none!important}
+.environment-screen .customizer > :not(.studio-switch):not(#environmentLibrary){display:none!important}
+.environment-screen .appbar>div{visibility:hidden}
+.environment-screen .workspace{grid-template-columns:minmax(0,1.25fr) minmax(345px,.85fr)}
+.environment-screen .portrait{align-self:start;position:sticky;top:18px;width:100%}
+#environmentPreview{background:#fff;border:1px solid #e4e7e9;border-radius:22px;padding:16px;min-width:0}
+#environmentPreview[hidden],#environmentLibrary[hidden],#envDirectionRow[hidden],#envFile[hidden]{display:none!important}
+.env-preview-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.env-kicker{font:650 10px system-ui;letter-spacing:1.5px;color:#75808a}
+.env-preview-heading h2{font:650 22px system-ui;letter-spacing:-.55px;margin:4px 0 0}
+.env-badge{font:700 9px system-ui;letter-spacing:.6px;color:#426951;background:#e6efe5;border-radius:20px;padding:7px 9px;white-space:nowrap}
+.env-stage{aspect-ratio:16/10;border:1px solid #dfe5e4;border-radius:16px;overflow:hidden;background:#e0e9e4}
+.env-stage.transparent{background-color:#f8f9f6;background-image:linear-gradient(45deg,#e4e8e5 25%,transparent 25%),linear-gradient(-45deg,#e4e8e5 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e4e8e5 75%),linear-gradient(-45deg,transparent 75%,#e4e8e5 75%);background-size:24px 24px;background-position:0 0,0 12px,12px -12px,-12px 0}
+.env-stage svg{display:block;width:100%;height:100%}
+.env-transport,.env-backgrounds,.env-export{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0 0}
+#environmentPreview button,#environmentLibrary button,.env-transport select,.env-direction select{font:600 12px system-ui;border:1px solid #dce2e7;border-radius:10px;padding:9px 12px;background:#fff;color:#344453;cursor:pointer}
+#environmentPreview button:focus-visible,#environmentLibrary button:focus-visible,#environmentLibrary input:focus-visible{outline:2px solid #2476de;outline-offset:2px}
+#environmentPreview .env-primary{background:#2476de;border-color:#2476de;color:white}
+#environmentPreview button[aria-pressed=true],#environmentLibrary .env-presets button[aria-pressed=true]{background:#eaf2ff;color:#245d9f;border-color:#91b7e5}
+.env-transport label{display:flex;align-items:center;gap:6px;font:11px system-ui;color:#586675}
+.env-time{margin-left:auto;font:600 11px system-ui;font-variant-numeric:tabular-nums;color:#73808a}
+.env-note{font:12px/1.5 system-ui;color:#64717e;margin:10px 0 0}
+.env-section-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:18px 0 9px}
+.env-section-heading h3{font:650 14px system-ui;color:#33414b;margin:0}
+.env-section-heading>span{font:11px system-ui;color:#7b8790;text-align:right}
+.env-presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#environmentLibrary .env-presets button{font-size:11px;line-height:1.3;text-align:left;min-height:38px;padding:9px 10px}
+.env-effects{display:grid;gap:7px}
+.env-layer{display:flex;align-items:center;gap:7px;min-width:0;border:1px solid #e1e6e8;background:#f8f9f7;border-radius:12px;padding:5px 9px 5px 5px}
+.env-layer:has(.env-layer-select[aria-pressed=true]){background:#eff5fc;border-color:#8bb5e5}
+#environmentLibrary .env-layer-select{display:flex;align-items:center;flex:1;min-width:0;gap:9px;border:0;background:transparent;padding:5px;text-align:left}
+.env-effect-icon{display:grid;place-items:center;width:49px;min-width:49px;height:40px;background:#e8eeeb;border-radius:8px}
+.env-effect-icon svg{width:44px;height:34px;display:block}
+.env-layer-copy{display:grid;gap:3px;min-width:0}.env-layer-copy strong{font:650 12px system-ui;color:#2f3b43}
+.env-layer-copy small{font:10px/1.3 system-ui;color:#687681}
+.env-toggle{position:relative;display:flex;align-items:center;width:33px;height:20px;min-width:33px;cursor:pointer}
+.env-toggle input{appearance:none;margin:0;width:33px;height:20px;border:1px solid #bfc8cd;background:#d3dbdd;border-radius:20px;cursor:pointer;transition:background .15s}
+.env-toggle input:checked{background:#3d87cc;border-color:#3d87cc}
+.env-toggle span{position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0002;pointer-events:none;transition:transform .15s}
+.env-toggle input:checked+span{transform:translateX(13px)}
+.env-settings{padding:11px 13px 13px;border:1px solid #e1e6e9;border-radius:14px;background:#fbfcfb;margin-top:15px}
+.env-settings .env-section-heading{margin:0 0 5px}
+#environmentLibrary .env-settings .env-section-heading button{font-size:10px;padding:7px 8px}
+.env-slider{display:block;margin-top:15px;font:600 11px system-ui;color:#556371}
+.env-slider>span{display:flex;align-items:center;justify-content:space-between}.env-slider output{font-variant-numeric:tabular-nums;color:#2c67a2}
+.env-slider input{display:block;accent-color:#2476de;width:100%;margin:8px 0 0;height:18px}
+.env-direction{display:flex;align-items:center;justify-content:space-between;margin:13px 0 0;font:600 11px system-ui;color:#556371}
+.env-direction select{font-size:11px;padding:6px 9px}
+#environmentLibrary .env-reset{margin-top:12px;font-size:11px}
+@media(max-width:700px){.environment-screen .workspace{padding:0}.environment-screen .portrait{position:static;background:#f4f4f2;padding:9px}.environment-screen #environmentPreview{padding:12px;border-radius:14px}.env-preview-heading h2{font-size:19px}.env-time{margin-left:0}.env-transport,.env-backgrounds,.env-export{gap:6px}#environmentPreview button{font-size:11px;padding:8px 9px}.env-layer-copy small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.env-toggle input,.env-toggle span{transition:none}}
