@@ -473,7 +473,27 @@ const methods={
         transform(limb.querySelector('[data-paw], [data-foot]'), translate(to));
       }
     }
-};rigs.monkey=(p,r,m,t)=>methods.paintMonkey({root:r,head:r.querySelector('[data-head]'),limbs:[...r.querySelectorAll('[data-arm],[data-leg]')],tail:[...r.querySelectorAll('[data-tail],[data-tail-light]')],eyes:r.querySelector('[data-eyes]')},{x:0,y:0,visible:1,face:1,size:1,bow:0,walk:moving(m)?t*(m==='run'?.014:.007):null,wave:m==='wave'?1:0},t,false);
+};rigs.monkey=(p,r,m,t)=>{
+  const locomotion=moving(m),run=m==='run',cycle=t/(run?470:920),phase=cycle*Math.PI*2,beat=Math.sin(t/360),bob=locomotion?-(run?3:1.3)*(1-Math.cos(phase*2))/2:0;
+  tx(r,'translate(0 '+round(bob)+')');op(r,1);
+  const head=r.querySelector('[data-head]'),eyes=r.querySelector('[data-eyes]'),mouth=r.querySelector('[data-monkey-mouth]');
+  tx(head,'rotate('+round(locomotion?Math.sin(phase)*2:beat*1.1)+' 0 -62)');
+  const blinkTime=(t+720)%4100,blink=blinkTime>3910?Math.sin(Math.PI*(blinkTime-3910)/190):0;
+  tx(eyes,'translate(0 -78) scale(1 '+round(1-.94*blink)+') translate(0 78)');
+  if(mouth){const o=opening(m,t);path(mouth,o>.03?'M-8-61 Q0-64 9-61 Q1 '+round(-61+5*o)+' -8-61Z':'M-8-61Q0-56 10-62');mouth.setAttribute('fill',o>.03?'#634438':'none');}
+  const tailCurve='M20-24C42-13 78-18 '+xy(84+beat*3,-43)+' C'+xy(91+beat*3,-64)+' '+xy(76+beat*4,-78)+' '+xy(64+beat*4,-70)+' Q'+xy(54+beat*4,-65)+' '+xy(60+beat*4,-56);
+  r.querySelectorAll('[data-tail],[data-tail-light]').forEach(n=>path(n,tailCurve));
+  for(const limb of r.querySelectorAll('[data-arm],[data-leg]')){
+    const near=(limb.dataset.arm??limb.dataset.leg)==='near',side=near?1:-1,arm=limb.hasAttribute('data-arm'),f=((cycle+(near?0:.5))%1+1)%1,stance=run?.47:.62;
+    const swing=f<stance?0:(f-stance)/(1-stance),stride=locomotion?(f<stance?mix(1,-1,ease(f/stance)):mix(-1,1,ease(swing))):0,lift=locomotion&&f>=stance?(run?12:7)*Math.sin(Math.PI*swing)**2:0;
+    let from=point(side*(arm?20:15),arm?-50:-20),to=arm?point(side*(32+beat*1.1)-stride*(run?7:4),-15+stride*5):point(side*19+stride*(run?10:7),-6-lift-bob);
+    if(arm&&near&&m==='wave')to=point(42+5*Math.sin(t/190),-85+3*Math.cos(t/190));
+    const bend=offset(between(from,to,.55),side*(arm?8:4),arm?4:-3);
+    const d='M'+coords(from)+' Q'+coords(bend)+' '+coords(to);
+    limb.querySelectorAll(':scope > path').forEach(n=>path(n,d));
+    tx(limb.querySelector('[data-paw],[data-foot]'),translate(to));
+  }
+};
 }
 {const methods={
     paintMouse(art, pose, ms, opening, still) {

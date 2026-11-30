@@ -366,8 +366,10 @@
       transform(head, 'rotate(' + pose.bow + ' ' + headPivot.x + ' ' + headPivot.y + ')');
       const beat = still ? 0 : Math.sin(ms / 265 + pose.x * .039);
       const step = pose.walk == null || still ? 0 : Math.sin(pose.walk);
-      transform(eyes, 'translate(0 ' + (Math.max(0, pose.bow) / 30) + ') scale(1 1)');
-      const tailPath = 'M20-24C40-19 55-30 58-51Q61-73 ' + (42 + 5 * beat) + ' -65Q33-59 39-52';
+      const blinkTime = (ms + 720 + Math.abs(pose.x) * 3) % 4100;
+      const blink = !still && blinkTime > 3910 ? Math.sin(Math.PI * (blinkTime - 3910) / 190) : 0;
+      transform(eyes, 'translate(0 ' + (-78 + Math.max(0, pose.bow) / 30) + ') scale(1 ' + (1 - .94 * blink) + ') translate(0 78)');
+      const tailPath = 'M20-24C42-13 78-18 ' + (84 + 3 * beat) + ' -43C' + (91 + 3 * beat) + ' -64 ' + (76 + 4 * beat) + ' -78 ' + (64 + 4 * beat) + ' -70Q' + (54 + 4 * beat) + ' -65 ' + (60 + 4 * beat) + ' -56';
       for (const path of tail) path.setAttribute('d', tailPath);
       const local = target => point((target.x - pose.x) / (pose.face * pose.size), (target.y - pose.y) / pose.size);
       for (const limb of limbs) {

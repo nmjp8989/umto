@@ -1,27 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
-  <title>dove — mission-010</title>
-  <defs><linearGradient id="dove-feather" x2=".27" y2="1"><stop stop-color="#fff7e5"/><stop offset=".63" stop-color="#e6ddd9"/><stop offset="1" stop-color="#cdc4c8"/></linearGradient></defs>
-  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="575 76 320 218">
+  <title>Dove — mission-010</title>
+  <defs>
+    <linearGradient id="dove-feather" x1="0" y1="0" x2=".32" y2="1"><stop stop-color="#fffdf7"/><stop offset=".52" stop-color="#f4f1eb"/><stop offset="1" stop-color="#d7d6da"/></linearGradient>
+    <linearGradient id="dove-flight" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#c5c4cf"/></linearGradient>
+    <linearGradient id="dove-neck" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fffdf8"/><stop offset=".7" stop-color="#f0ece7"/><stop offset="1" stop-color="#e1dfe1"/></linearGradient>
+  </defs>
   <g id="dove" transform="translate(736 268)" stroke-linecap="round" stroke-linejoin="round" data-speaking="false">
-    <g id="dove-feet" fill="none" stroke="#a77e71" stroke-width="4.2">
-      <path d="M-14-24-17 0m39-22-2 21m-36 0-13 3m13-3 10 3m24-2-8 4m9-5 13 2"/>
+    <g id="dove-feet" fill="none" stroke="#b88485" stroke-width="3.5">
+      <path d="M13-23Q19-14 19-5L16-1M-16-25Q-13-16-15-5L-18-1" stroke="#a67578" stroke-width="4.5"/>
+      <path d="M19-5Q10-3 5-1M19-5Q23-4 29-1M19-5Q17-3 15-1M-15-5Q-24-3-30-1M-15-5Q-8-4-4-1M-15-5L-18-1"/>
+      <path d="M-27-2l-3 1m24-1 2 1m11-1-2 1m22-1 2 1" stroke="#895f64" stroke-width="1.4"/>
     </g>
-    <path d="M43-52q45-4 81 1-10 24-32 32L35-27Z" fill="url(#dove-feather)" stroke="#a89a9f" stroke-width="3.4"/>
-    <path d="m69-39 40-7m-36 16 27-5" fill="none" stroke="#b7aaae" stroke-width="2.4"/>
-    <path d="M-49-68q16-12 41-5 38-4 71 23 8 17-12 31-30 21-76 9-29-8-34-29-2-18 10-29Z" fill="url(#dove-feather)" stroke="#a99ba0" stroke-width="4.1"/>
+    <g id="dove-wing-far" opacity="0">
+      <path d="M-13-54C7-84 43-94 81-83Q100-77 109-63Q103-59 94-61Q108-51 101-47Q95-44 86-49Q95-38 89-35Q81-32 71-40Q76-28 68-28Q54-30 36-43Q12-30-4-40Z" fill="url(#dove-flight)" stroke="#a9a6b2" stroke-width="2.5"/>
+      <path d="M19-67Q57-83 95-65M29-60Q57-65 86-49M34-55Q55-53 71-40" fill="none" stroke="#bcbac3" stroke-width="1.8"/>
+    </g>
+    <g id="dove-tail">
+      <path d="M38-47Q83-50 120-43Q126-39 120-34L100-21Q88-17 47-27Z" fill="url(#dove-flight)" stroke="#a6a3ae" stroke-width="2.7"/>
+      <path d="M61-39L114-39M64-32L103-29M74-27L94-23" fill="none" stroke="#b8b6c1" stroke-width="1.6"/>
+    </g>
+    <path d="M-51-77C-32-84-11-75 8-73C34-72 53-57 65-40Q74-26 52-15C28-3-10-6-38-18C-60-28-67-47-59-64Q-57-72-51-77Z" fill="url(#dove-feather)" stroke="#a8a5ae" stroke-width="3"/>
+    <path d="M-52-45Q-40-20-7-15Q16-9 38-18" fill="none" stroke="#fffdf6" stroke-width="5" opacity=".65"/>
     <g id="dove-wing">
-      <path d="M-18-62q28-12 76 7 18 8 33 27-40 19-74 11-30-7-44-21-6-12 9-24Z" fill="url(#dove-feather)" stroke="#a699a3" stroke-width="3.6"/>
-      <path d="M-12-52q28-11 73 8m-65 9q22-6 52 8m-44-3q10 3 15 7" fill="none" stroke="#c1b4ba" stroke-width="2.6"/>
-      <path d="M-14-55q22-7 41-6" fill="none" stroke="#fff3df" stroke-width="3.9"/>
+      <path d="M-15-65C7-77 31-69 51-58Q77-44 93-27Q98-20 90-19Q85-19 75-24Q81-17 73-15Q62-15 51-22Q55-14 47-13Q33-14 19-23C-3-25-23-37-25-49Q-27-59-15-65Z" fill="url(#dove-flight)" stroke="#9e9ba7" stroke-width="2.8"/>
+      <path d="M-15-57C1-69 23-64 43-54Q53-49 57-44C33-45 24-39 12-35Q-8-37-17-47Z" fill="#f8f7f3" stroke="#c4c1ca" stroke-width="1.5"/>
+      <path d="M0-57Q10-46 24-44M12-60Q23-49 36-46M26-58Q37-51 48-47M22-36Q54-39 75-24M19-29Q40-29 51-22M49-43Q73-34 90-23" fill="none" stroke="#b4b0bc" stroke-width="1.6"/>
+      <path d="M-15-60Q2-69 19-65" fill="none" stroke="#fffdf9" stroke-width="3"/>
     </g>
     <g id="dove-head">
-      <path d="M-72-72q-5-27 15-39 26-16 46 2 18 14 11 35-6 13-25 21-38 12-47-19Z" fill="url(#dove-feather)" stroke="#aa9da4" stroke-width="3.9"/>
-      <path d="M-57-103q13-9 28-6m-34 28q8-6 15-4" fill="none" stroke="#fff6e3" stroke-width="4"/>
-      <path d="M-20-67q12-11 17-19" fill="none" stroke="#b5a7b7" stroke-width="5" opacity=".75"/>
-      <path id="dove-lower-beak" d="M-69-77-87-75l17 9 5-5Z" fill="#bd8c68" stroke="#9e725d" stroke-width="1.9"/>
-      <path d="m-67-84-22 10 19 2Z" fill="#d2a177" stroke="#9e725d" stroke-width="1.9"/>
-      <g id="dove-eye"><ellipse cx="-50" cy="-88" rx="7.6" ry="8.7" fill="#bc998b"/><circle cx="-50" cy="-88" r="5.5" fill="#56494a"/><circle cx="-51.4" cy="-90" r="1.8" fill="#fff4de"/></g>
-      <path id="dove-lid" d="M-56-88q5 5 12 0" fill="none" stroke="#857377" stroke-width="2.3" opacity="0"/>
+      <path d="M-68-77C-77-88-73-103-62-112C-49-123-28-122-16-111Q-3-101-7-87Q-10-76 2-64Q-18-57-34-49Q-58-51-64-66Z" fill="url(#dove-neck)"/>
+      <path d="M-64-66Q-68-73-68-77C-77-88-73-103-62-112C-49-123-28-122-16-111Q-3-101-7-87Q-10-76 2-64" fill="none" stroke="#a8a5ae" stroke-width="3"/>
+      <path d="M-63-107Q-49-118-33-114" fill="none" stroke="#fffefa" stroke-width="3.3"/>
+      <path d="M-16-84Q-22-72-34-68" fill="none" stroke="#b6b8c4" stroke-width="3.8" opacity=".62"/>
+      <path id="dove-lower-beak" d="M-69-76L-88-74Q-83-69-70-67L-65-72Z" fill="#ba9180" stroke="#96776e" stroke-width="1.6"/>
+      <path d="M-68-84Q-77-82-90-75L-69-75Q-65-78-68-84Z" fill="#d1a79a" stroke="#96776e" stroke-width="1.7"/>
+      <ellipse cx="-73" cy="-79.5" rx="1.2" ry=".8" fill="#8e746c"/>
+      <g id="dove-eye"><ellipse cx="-48" cy="-92" rx="8.2" ry="8.8" fill="#dfc3b8"/><circle cx="-48.7" cy="-92" r="6.5" fill="#644d48"/><circle cx="-49.2" cy="-92" r="4.5" fill="#302a2a"/><circle cx="-51.1" cy="-94.5" r="2.1" fill="#fffdf7"/><circle cx="-46.8" cy="-89.6" r=".8" fill="#d9c7ba"/></g>
+      <path id="dove-lid" d="M-56-92Q-49-87-40-92" fill="none" stroke="#8f8286" stroke-width="2.4" opacity="0"/>
     </g>
   </g>
 </svg>

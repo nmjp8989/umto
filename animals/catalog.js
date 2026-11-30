@@ -153,11 +153,14 @@ window.UmtoAnimalCatalog = [
     "category": "mammals",
     "rig": "monkey",
     "mission": 22,
+    "sourceVersion": "dove-monkey-20261129-14",
+    "motionBounds": {"idle":[-57,-122,157,132],"walk":[-60,-122,161,135],"run":[-62,-124,164,138],"wave":[-57,-124,157,134],"talk":[-57,-122,157,132]},
     "modes": [
       "idle",
       "walk",
       "run",
-      "wave"
+      "wave",
+      "talk"
     ],
     "palette": "monkey"
   },
@@ -296,9 +299,12 @@ window.UmtoAnimalCatalog = [
     "category": "birds",
     "rig": "dove",
     "mission": 10,
+    "sourceVersion": "dove-monkey-20261129-14",
+    "motionBounds": {"idle":[-101,-130,232,141],"fly":[-118,-186,250,220],"glide":[-103,-176,235,196],"talk":[-101,-130,232,141]},
     "modes": [
       "idle",
       "fly",
+      "glide",
       "talk"
     ]
   },

@@ -229,9 +229,17 @@
       p['dove-shadow'].setAttribute('cx', x);
       p['dove-shadow'].setAttribute('cy', shore.dove.y + 2);
       opacity(p['dove-shadow'], between(y, shore.dove.y - 40, shore.dove.y));
-      opacity(p['dove-feet'], state.fly ? .22 : 1);
-      const wing = (state.wings ?? 0) * (-78 + (still ? 0 : Math.sin(ms / 74) * 48));
+      const spread = Math.max(0, Math.min(1, state.wings ?? 0));
+      const flap = still ? 0 : Math.sin(ms / 115);
+      opacity(p['dove-feet'], 1 - spread * .62);
+      transform(p['dove-feet'], 'rotate(' + (-48 * spread) + ' 0 -22)');
+      const wing = spread * (-70 + flap * 52);
       transform(p['dove-wing'], 'rotate(' + wing + ' -12 -51)');
+      if(p['dove-wing-far']) {
+        opacity(p['dove-wing-far'], spread * .92);
+        transform(p['dove-wing-far'], 'rotate(' + (spread * (-76 - flap * 42)) + ' -13 -54)');
+      }
+      if(p['dove-tail']) transform(p['dove-tail'], 'rotate(' + (spread * flap * 5) + ' 40 -36)');
       transform(p['dove-head'], 'rotate(' + (-state.peck * 13 + (state.fly ? 7 : 0)) + ' -12 -69)');
       transform(p['dove-lower-beak'], 'rotate(' + (speaking ? -opening * 23 : 0) + ' -69 -75)');
       const blink = !still && (ms + 1225) % 4310 > 4160;
