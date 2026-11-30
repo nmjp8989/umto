@@ -1,15 +1,14 @@
 /* Umto Environment Audio — local procedural nature ambience and Thunder-Synth integration. */
 (function(g){
 'use strict';
-const RATE=24000,LOOP=16,CROSS=.65,THUNDER=3.1,CRACKLE=1.04,PERIOD=12;
+const RATE=24000,LOOP=16,CROSS=.65,THUNDER=4.3,PERIOD=12;
 const tracks=Object.freeze([
  Object.freeze({id:'rain',label:'Rain',detail:'Soft patter and heavier rain',volume:.80}),
  Object.freeze({id:'water',label:'River',detail:'Flowing water and bubbling currents',volume:.78}),
  Object.freeze({id:'wind',label:'Wind',detail:'Low gusts and airy movement',volume:.70}),
  Object.freeze({id:'leaves',label:'Leaves',detail:'Gentle rustling',volume:.58}),
  Object.freeze({id:'snow',label:'Winter air',detail:'Soft, muffled winter ambience',volume:.48}),
- Object.freeze({id:'crackle',effect:'lightning',label:'Lightning crackle',detail:'Violent pressure crack, tearing arcs and sizzling decay',volume:.72}),
- Object.freeze({id:'lightning',label:'Thunder',detail:'Thunder-Synth thunderclaps and rolling thunder',volume:.65})
+ Object.freeze({id:'lightning',label:'Thunder',detail:'Natural thunderclap with a continuous rolling decay',volume:.65})
 ]);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const number=(x,d)=>Number.isFinite(Number(x))?Number(x):d;
@@ -26,20 +25,19 @@ function normalize(input={}){
 const level=(config,id)=>{const v=config?.effects?.[id];return v?.enabled?clamp(number(v.intensity,0)):0;};
 function volume(config,mix,id){
  const v=mix.tracks[id];if(!v?.enabled)return 0;
- const i=level(config,id==='crackle'?'lightning':id);
- return i===0?0:v.volume*(.15+.85*Math.sqrt(i))*({rain:.58,water:.64,wind:.54,leaves:.46,snow:.34,crackle:.84,lightning:.93}[id]||.5);
+ const i=level(config,id);
+ return i===0?0:v.volume*(.15+.85*Math.sqrt(i))*({rain:.58,water:.64,wind:.54,leaves:.46,snow:.34,lightning:.93}[id]||.5);
 }
 const cache=new Map();
-let thunderReady=0,crackleReady=0,thunderLoad=null;
-const isStrikeTrack=id=>id==='lightning'||id==='crackle';
-function thunderStatus(){return {state:!g.UmtoThunderSynth?'unavailable':thunderReady===4&&crackleReady===4?'ready':thunderLoad?'generating':'local',variants:thunderReady,crackleVariants:crackleReady,total:4};}
+let thunderReady=0,thunderLoad=null;
+function thunderStatus(){return {state:!g.UmtoThunderSynth?'unavailable':thunderReady===4?'ready':thunderLoad?'generating':'local',variants:thunderReady,total:4};}
 async function prepareThunder(){
  if(!g.UmtoThunderSynth)throw Error('Thunder-Synth failed to load; refresh Umto.');
- if(thunderReady===4&&crackleReady===4)return thunderStatus();
+ if(thunderReady===4)return thunderStatus();
  if(thunderLoad)return thunderLoad;
  thunderLoad=(async()=>{try{
   // Yield between renders to keep the studio responsive on mobile.
-  for(let i=0;i<4;i++){if(!cache.has('thunder-'+i)||!cache.has('crackle-'+i)){await new Promise(resolve=>setTimeout(resolve,0));thunder(i);crackle(i);}}
+  for(let i=0;i<4;i++){if(!cache.has('thunder-'+i)){await new Promise(resolve=>setTimeout(resolve,0));thunder(i);}}
  }finally{thunderLoad=null;}return thunderStatus();})();
  return thunderLoad;
 }
@@ -100,39 +98,42 @@ function ambient(id){
  });
  cache.set(id,result);return result;
 }
-// Use the upstream statistical thunder models. Resample mono 22.05 kHz
-// to the existing stereo 24 kHz mixer without changing pitch or timing.
-function synthesizedStrike(variant,type){
- variant=((Math.floor(variant)%4)+4)%4;const key=type+'-'+variant;if(cache.has(key))return cache.get(key);
+// Original Thunder-Synth clap and roll, with a gentle tail blend.
+// Each strike has the same sound profile; only the deterministic seeds vary.
+// There is no synthetic electrical accent and no second playback event.
+function thunder(variant){
+ variant=((Math.floor(variant)%4)+4)%4;const key='thunder-'+variant;if(cache.has(key))return cache.get(key);
  const synth=g.UmtoThunderSynth;if(!synth)throw Error('Thunder-Synth module unavailable');
- const kind=type==='crackle'?'crackle':variant%2===0?'clap':'roll',seeds=type==='crackle'?[801,4037,6203,18091]:[42,713,1567,9103],a=synth.render(kind,seeds[variant]),ratio=synth.sampleRate/RATE,n=Math.floor(a.length/ratio),mono=new Float32Array(n);
- for(let i=0;i<n;i++){const x=i*ratio,k=Math.floor(x),f=x-k;mono[i]=a[k]+(a[Math.min(k+1,a.length-1)]-a[k])*f;}
- const pair=[mono,mono.slice()];cache.set(key,pair);if(type==='crackle')crackleReady++;else thunderReady++;return pair;
+ const clap=synth.render('clap',[42,1567,4081,11239][variant]),roll=synth.render('roll',[713,9103,2831,6337][variant]);
+ const ratio=synth.sampleRate/RATE,rollStart=Math.round(.92*RATE),n=Math.max(Math.ceil(clap.length/ratio),rollStart+Math.ceil(roll.length/ratio)),mono=new Float32Array(n);
+ const sample=(a,x)=>{if(x<0||x>=a.length)return 0;const k=Math.floor(x);return a[k]+(a[Math.min(k+1,a.length-1)]-a[k])*(x-k);};
+ let peak=0;
+ for(let i=0;i<n;i++){
+  const t=i/RATE,tailTime=(i-rollStart)/RATE;
+  // Let the original clap ring out while the roll quietly fills its decay.
+  // The roll never becomes a second loud bang.
+  const tailGain=.32*fade(tailTime,0,.52)*(1-.42*fade(tailTime,1.25,2.85));
+  const v=sample(clap,i*ratio)+sample(roll,(i-rollStart)*ratio)*tailGain;
+  mono[i]=v;peak=Math.max(peak,Math.abs(v));
+ }
+ const gain=Math.min(1,.94/Math.max(1e-9,peak));if(gain<1)for(let i=0;i<n;i++)mono[i]*=gain;
+ const pair=[mono,mono.slice()];cache.set(key,pair);thunderReady++;return pair;
 }
-const thunder=variant=>synthesizedStrike(variant,'thunder');
-const crackle=variant=>synthesizedStrike(variant,'crackle');
 function cue(hit,config){
  const speed=clamp(number(config?.effects?.lightning?.speed,1),.25,2.5),r=random(917+hit*6719);
  // Delay is scene seconds, giving the visible lightning a natural lead over the sound.
  return {hit,time:hit*PERIOD/speed+.44+r()*.62,variant:hit%4};
 }
-function crackleCue(hit,config){
- const speed=clamp(number(config?.effects?.lightning?.speed,1),.25,2.5);
- // Phase .055 is inside the bolt's rapid visual onset.
- return {hit,time:(hit*PERIOD+.055)/speed,variant:hit%4};
-}
-function strikeCues(from,to,config,type){
+function cues(from,to,config){
  if(!level(config,'lightning')||to<from)return [];
  const s=clamp(number(config?.effects?.lightning?.speed,1),.25,2.5);
  const first=Math.max(0,Math.floor((from-1.1)*s/PERIOD)),last=Math.max(first,Math.ceil(to*s/PERIOD));
  const found=[];
- for(let h=first;h<=last;h++){const c=(type==='crackle'?crackleCue:cue)(h,config);if(c.time>from&&c.time<=to)found.push(c);}
+ for(let h=first;h<=last;h++){const c=cue(h,config);if(c.time>from&&c.time<=to)found.push(c);}
  return found;
 }
-const cues=(from,to,config)=>strikeCues(from,to,config,'thunder');
-const crackleCues=(from,to,config)=>strikeCues(from,to,config,'crackle');
 function create(){
- let ctx=null,master=null,compressor=null,loops=new Map(),buffers=new Map(),shots=new Map(),lastTime=null,lastSpeed=null,live=false;
+ let ctx=null,master=null,compressor=null,loops=new Map(),buffers=new Map(),shots=new Set(),lastTime=null,lastSpeed=null,live=false;
  function makeBuffer(key,data){
   if(buffers.has(key))return buffers.get(key);
   const b=ctx.createBuffer(2,data[0].length,RATE);b.copyToChannel(data[0],0);b.copyToChannel(data[1],1);buffers.set(key,b);return b;
@@ -149,7 +150,7 @@ function create(){
   const src=ctx.createBufferSource(),amp=ctx.createGain();amp.gain.value=0;src.buffer=makeBuffer(id,ambient(id));src.loop=true;src.connect(amp);amp.connect(master);src.start();
   const v={src,amp,value:0};loops.set(id,v);return v;
  }
- function stopShots(id=null){for(const [src,meta] of shots){if(id&&meta.id!==id)continue;try{src.stop()}catch{}shots.delete(src);}}
+ function stopShots(){for(const shot of shots){try{shot.stop()}catch{}}shots.clear();}
  function setSilent(){
   live=false;lastTime=null;lastSpeed=null;if(!ctx)return;
   stopShots();gain(master.gain,0,.035);for(const v of loops.values()){v.value=0;gain(v.amp.gain,0,.035);}
@@ -161,23 +162,13 @@ function create(){
   await prepareThunder();
   return true;
  }
- function shot(id,variant,amplitude,delay=0,rate=1,offset=0){
-  if(!ctx||ctx.state!=='running'||amplitude<=0)return;
-  const type=id==='crackle'?'crackle':'thunder',data=(type==='crackle'?crackle:thunder)(variant);if(offset>=data[0].length/RATE)return;
-  const src=ctx.createBufferSource(),amp=ctx.createGain();src.buffer=makeBuffer(type+'-'+variant,data);src.playbackRate.value=clamp(rate,.5,2);
-  amp.gain.value=amplitude;src.connect(amp);amp.connect(master);shots.set(src,{id,amp,value:amplitude});
+ function shot(variant,amplitude,delay=0,rate=1,offset=0){
+  if(!ctx||ctx.state!=='running'||amplitude<=0||offset>=THUNDER)return;
+  const data=thunder(variant);if(offset>=data[0].length/RATE)return;
+  const src=ctx.createBufferSource(),amp=ctx.createGain();src.buffer=makeBuffer('thunder-'+variant,data);src.playbackRate.value=clamp(rate,.5,2);
+  amp.gain.value=amplitude;src.connect(amp);amp.connect(master);shots.add(src);
   src.onended=()=>{shots.delete(src);try{src.disconnect();amp.disconnect()}catch{}};
   src.start(ctx.currentTime+Math.max(0,delay),Math.max(0,offset));
- }
- function adjustShots(config,mix){
-  for(const [src,meta] of shots){const v=volume(config,mix,meta.id);
-   if(v<=0||mix.master<=0){try{src.stop()}catch{}shots.delete(src);}
-   else if(Math.abs(meta.value-v)>.001){meta.value=v;gain(meta.amp.gain,v,.045);}
-  }
- }
- function adjust(config,input){
-  if(!ctx||ctx.state!=='running'||!shots.size)return;const mix=normalize(input);
-  adjustShots(config,mix);if(Math.abs(masterTarget-mix.master*.85)>.001){masterTarget=mix.master*.85;gain(master.gain,masterTarget,.045);}
  }
  // Call with scene time on each frame; a large jump/seek never triggers skipped strikes.
  function update(config,input,time,playing=true,rate=1){
@@ -187,53 +178,40 @@ function create(){
   if(!live){live=true;gain(master.gain,mix.master*.85,.022);}
   else if(Math.abs(masterTarget-mix.master*.85)>.001)gain(master.gain,mix.master*.85,.09);
   masterTarget=mix.master*.85;
-  for(const t of tracks){if(isStrikeTrack(t.id))continue;const target=volume(config,mix,t.id),v=target>0?ensureLoop(t.id):loops.get(t.id);if(v&&Math.abs(v.value-target)>.001){v.value=target;gain(v.amp.gain,target,.14);}}
-  if(!level(config,'lightning')||mix.master<=0||lastSpeed!==null&&Math.abs(lastSpeed-speed)>.0001||was&&(now<prev||now-prev>.5*Math.max(1,rate)))stopShots();
-  adjustShots(config,mix);
-  if(was&&prev!==null&&lastSpeed===speed&&now>=prev&&now-prev<=.5*Math.max(1,rate)&&mix.master>0){
-   for(const [id,events] of [['crackle',crackleCues],['lightning',cues]]){
-    const v=volume(config,mix,id);if(v<=0)continue;
-    for(const c of events(prev,now,config)){
-     // Never trim a brief pressure-crack transient for normal frame lateness.
-     // Large seeks are already rejected by the surrounding discontinuity guard.
-     const lateness=Math.max(0,now-c.time),offset=id==='crackle'&&lateness<=.15*Math.max(1,rate)?0:lateness;
-     shot(id,c.variant,v,0,rate,offset);
-    }
-   }
+  for(const t of tracks){if(t.id==='lightning')continue;const target=volume(config,mix,t.id),v=target>0?ensureLoop(t.id):loops.get(t.id);if(v&&Math.abs(v.value-target)>.001){v.value=target;gain(v.amp.gain,target,.14);}}
+  const thunderVolume=volume(config,mix,'lightning');
+  if(thunderVolume<=0||mix.master<=0||lastSpeed!==null&&Math.abs(lastSpeed-speed)>.0001||was&&(now<prev||now-prev>.5*Math.max(1,rate)))stopShots();
+  if(was&&prev!==null&&lastSpeed===speed&&now>=prev&&now-prev<=.5*Math.max(1,rate)&&thunderVolume>0&&mix.master>0){
+   for(const c of cues(prev,now,config)){const late=Math.max(0,now-c.time);shot(c.variant,thunderVolume,0,rate,late<=.15*Math.max(1,rate)?0:late);}
   }
   lastTime=now;lastSpeed=speed;
  }
  let masterTarget=-1;
  function preview(config,input,hit,rate=1){
-  if(!ctx||ctx.state!=='running')return;const mix=normalize(input),v=volume(config,mix,'lightning'),cv=volume(config,mix,'crackle');
-  if((v<=0&&cv<=0)||mix.master<=0)return;
-  stopShots();gain(master.gain,mix.master*.85,.012);masterTarget=mix.master*.85;
-  const c=cue(hit,config),speed=clamp(number(config?.effects?.lightning?.speed,1),.25,2.5),r=clamp(rate,.5,2),delay=.055;
-  // The paused preview is already showing the bolt. Start a short accent
-  // once the gain ramp settles, then keep the natural thunder delay.
-  if(cv>0)shot('crackle',c.variant,cv,delay,r);
-  if(v>0)shot('lightning',c.variant,v,delay+Math.max(.12,c.time-hit*PERIOD/speed-.055/speed)/r,r);
+  if(!ctx||ctx.state!=='running')return;const mix=normalize(input),v=volume(config,mix,'lightning');
+  if(v<=0||mix.master<=0)return;
+  stopShots();gain(master.gain,mix.master*.85,.04);masterTarget=mix.master*.85;
+  const c=cue(hit,config),speed=clamp(number(config?.effects?.lightning?.speed,1),.25,2.5),delay=Math.max(.12,c.time-hit*PERIOD/speed-.12/speed)/clamp(rate,.5,2);
+  shot(c.variant,v,delay,rate);
  }
  function destroy(){setSilent();for(const v of loops.values())try{v.src.stop();v.src.disconnect();v.amp.disconnect()}catch{}loops.clear();buffers.clear();if(ctx){const c=ctx;ctx=null;void c.close().catch(()=>{});}}
- return Object.freeze({unlock,update,adjust,pause:setSilent,preview,destroy,status:()=>({available:Boolean(g.AudioContext||g.webkitAudioContext),unlocked:ctx?.state==='running',playing:live,activeSources:loops.size,thunderSources:shots.size,thunder:thunderStatus()})});
+ return Object.freeze({unlock,update,pause:setSilent,preview,destroy,status:()=>({available:Boolean(g.AudioContext||g.webkitAudioContext),unlocked:ctx?.state==='running',playing:live,activeSources:loops.size,thunderSources:shots.size,thunder:thunderStatus()})});
 }
 // Mix the same original stereo sources directly to a PCM WAV for scene editing.
 function renderWav(config,input,options={}){
  const mix=normalize(input),duration=clamp(number(options.duration,30),1,60),start=Math.max(0,number(options.start,0)),n=Math.round(duration*RATE),pair=sourcePair(duration);
- for(const t of tracks){if(isStrikeTrack(t.id))continue;const v=volume(config,mix,t.id);if(v<=0)continue;const src=ambient(t.id),offset=Math.floor(start*RATE)%src[0].length;
+ for(const t of tracks){if(t.id==='lightning')continue;const v=volume(config,mix,t.id);if(v<=0)continue;const src=ambient(t.id),offset=Math.floor(start*RATE)%src[0].length;
   for(let ch=0;ch<2;ch++){const out=pair[ch],s=src[ch];for(let i=0;i<n;i++)out[i]+=s[(i+offset)%s.length]*v;}
  }
- for(const [id,events,sourceFn,maxLength] of [['crackle',crackleCues,crackle,CRACKLE],['lightning',cues,thunder,THUNDER]]){
-  const v=volume(config,mix,id);if(v<=0)continue;
-  for(const c of events(Math.max(-.001,start-maxLength),start+duration,config)){
-   const source=sourceFn(c.variant),dest=Math.round((c.time-start)*RATE),from=Math.max(0,-dest),to=Math.min(source[0].length,n-dest);
-   for(let ch=0;ch<2;ch++){const out=pair[ch],s=source[ch];for(let i=from;i<to;i++)out[i+dest]+=s[i]*v;}
-  }
+ const tv=volume(config,mix,'lightning');
+ if(tv>0)for(const c of cues(Math.max(-.001,start-THUNDER),start+duration,config)){
+  const source=thunder(c.variant),dest=Math.round((c.time-start)*RATE),from=Math.max(0,-dest),to=Math.min(source[0].length,n-dest);
+  for(let ch=0;ch<2;ch++){const out=pair[ch],s=source[ch];for(let i=from;i<to;i++)out[i+dest]+=s[i]*tv;}
  }
  const wav=new ArrayBuffer(44+n*4),dv=new DataView(wav),txt=(p,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(p+i,s.charCodeAt(i));};
  txt(0,'RIFF');dv.setUint32(4,wav.byteLength-8,true);txt(8,'WAVE');txt(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,2,true);dv.setUint32(24,RATE,true);dv.setUint32(28,RATE*4,true);dv.setUint16(32,4,true);dv.setUint16(34,16,true);txt(36,'data');dv.setUint32(40,n*4,true);
- for(let i=0;i<n;i++){const edge=Math.min(fade(i/RATE,0,.008),1-fade(i/RATE,duration-.10,duration));for(let ch=0;ch<2;ch++){const x=Math.tanh(pair[ch][i]*mix.master*.85)*edge;dv.setInt16(44+i*4+ch*2,Math.round(clamp(x,-1,1)*32767),true);}}
+ for(let i=0;i<n;i++){const edge=Math.min(fade(i/RATE,0,.05),1-fade(i/RATE,duration-.10,duration));for(let ch=0;ch<2;ch++){const x=Math.tanh(pair[ch][i]*mix.master*.85)*edge;dv.setInt16(44+i*4+ch*2,Math.round(clamp(x,-1,1)*32767),true);}}
  return wav;
 }
-g.UmtoEnvironmentAudio=Object.freeze({version:1,tracks,defaults,normalize,create,renderWav,cues,thunderCue:cue,crackleCues,crackleCue,prepareThunder,thunderStatus,sampleRate:RATE});
+g.UmtoEnvironmentAudio=Object.freeze({version:1,tracks,defaults,normalize,create,renderWav,cues,thunderCue:cue,prepareThunder,thunderStatus,sampleRate:RATE});
 })(globalThis);
