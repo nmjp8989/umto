@@ -135,3 +135,7 @@ Arm roots are now embedded in the torso, including the transformed shoulder duri
 ### Continuous macaque illustration
 
 Inspired by the peacock's careful contours and coordinated gradients, the macaque uses one opaque compound surface for the torso and near limbs. Its outline is drawn underneath that surface; the shoulder mask has been removed. The far limbs use darker fur for depth, and the near limbs use the identical user-space coat gradient. The four-legged gait has a dedicated horizontal torso, while upright gestures retain their story anchors. The face, tapered tail and coat details were redrawn. The three cap-seller monkeys retain distinct gradient palettes, crown and palm coordinates.
+
+### Lion
+
+Mission 006's male lion has a layered 33-lock mane, warm golden coat, three-quarter feline face, amber eyes, whisker pads, rounded paws and a tufted tail. Torso and near limbs share a user-space gradient; outlines behind opaque surfaces remove internal seams. The dedicated rig supplies idle, four-beat walk, faster diagonal trot, sleep, talk and roar. The original lion, face, tail, paw IDs and placement are retained. The story's approaching lion now walks, and its lifted paw deforms from the shoulder. The existing mouse support track remains in its original resting-paw region.

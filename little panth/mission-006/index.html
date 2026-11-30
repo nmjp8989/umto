@@ -39,6 +39,8 @@ body.reviewing #review-panel{display:block;background:#fffcf4;padding:18px;borde
 </style>
 <script defer src="../mission-004/reading.js"></script>
 <script defer src="../mission-005/sound.js"></script>
+<script defer src="../../characters/motion-engine.js?v=lion-mane-20261129-29"></script>
+<script defer src="../../animals/lion/rig.js?v=lion-mane-20261129-29"></script>
 </head>
 <body>
 <div class="shell">
@@ -384,10 +386,13 @@ window.addEventListener('DOMContentLoaded', async () => {
   const speaking=line&&isDuring(ms,line)&&line.speaker;
   const wordProgress=speaking?readingAt(line.reading,ms-line.start).word:-1;
   const rhythm=still ? 0.25 :(Math.abs(Math.sin(t*14))*0.75+0.2);
-  p['lion-mouth'].setAttribute('transform','translate(0 54) scale(1 '+(speaking==='lion'&&wordProgress>=0?rhythm:.1)+')');
+  window.UmtoLion.mouth(p,speaking==='lion'&&wordProgress>=0?rhythm:0,id==='caught'||id==='trap');
   p['mouse-mouth'].setAttribute('d',speaking==='mouse'&&wordProgress>=0?'M61-28q8 15 16-3':'M61-28q8 6 16-3');
   const pawAngle=id==='caught'? -17:id==='mercy'? -34*part(250,second+400):id==='friends'?(still?-5:-5-3*Math.sin(t*1.7)):0;
-  p['lion-paw'].setAttribute('transform','rotate('+pawAngle+' -104 -70)');
+  // Deform the shoulder instead of rotating a detached foreleg.
+  const lionWalking=id==='trap'&&!still&&ms>250&&ms<first;
+  const lionStepWeight=lionWalking?part(250,550)*(1-part(Math.max(550,first-300),first)):0;
+  window.UmtoLion.gait(p,lionWalking?'walk':'idle',ms,0,lionStepWeight,pawAngle);
   p.net.setAttribute('opacity',String(clamp(net)));
   p.net.setAttribute('transform','translate(0 '+netY+')');
   p['cut-ropes'].setAttribute('opacity',id==='chew'&&ms>first?String(part(first,second)):0);
