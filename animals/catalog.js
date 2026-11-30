@@ -112,10 +112,13 @@ window.UmtoAnimalCatalog = [
     "category": "mammals",
     "rig": "hare",
     "mission": 7,
+    "sourceVersion": "hare-bound-20261129-34",
+    "motionBounds": {"idle":[-120,-245,272,259],"walk":[-125,-248,282,263],"run":[-144,-249,309,269],"sleep":[-147,-190,308,208],"talk":[-120,-245,272,259]},
     "modes": [
       "idle",
       "walk",
       "run",
+      "sleep",
       "talk"
     ]
   },

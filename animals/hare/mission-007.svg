@@ -1,44 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-260 -260 520 520">
-  <title>hare — mission-007</title>
-  <defs><linearGradient id="hare-fur" x2=".9" y2="1"><stop stop-color="#d6a179"/><stop offset=".7" stop-color="#ba805f"/><stop offset="1" stop-color="#976245"/></linearGradient>
-<linearGradient id="hares-ear" x2=".45" y2="1"><stop stop-color="#de9c93"/><stop offset="1" stop-color="#bf796d"/></linearGradient></defs>
-  <style>svg &gt; g {opacity:1!important;visibility:visible!important}</style>
-  <g id="hare" stroke-linejoin="round" stroke-linecap="round" data-speaking="false">
-    <path id="hare-tail" d="M-87-52q-25-4-24-21 3-8 10-8 1-5 8-6 12-1 16 10 12 2 7 13-4 12-17 12Z" fill="#fff1ce" stroke="#906b54" stroke-width="4"/>
-    <path id="hare-rear-far" d="M-57-49q-12 19-10 33 8 8 28 6 7-5 0-11l-9-2 16-20Z" fill="#a56e52" stroke="#815744" stroke-width="4"/>
-    <path id="hare-fore-far" d="M34-74q19 12 11 40l1 18q11 0 20 3 5 5-5 8-23 2-37-4l-1-28Z" fill="#ab7558" stroke="#815744" stroke-width="4"/>
-    <g id="hare-body">
-      <path d="M-72-98q18-19 53-14 42 9 62 41 12 19-7 42-20 18-64 14-47-5-61-42-6-21 17-41Z" fill="url(#hare-fur)" stroke="#79543f" stroke-width="5.5"/>
-      <path d="M21-79q26 3 26 20-16 35-58 39-24 2-40-16 40 10 56-19 10-15 16-24Z" fill="#f4d9ae" opacity=".92"/>
-      <path d="M-66-86q14-12 39-12m-44 27q8-8 26-9" fill="none" stroke="#e5b183" stroke-width="3" opacity=".72"/>
-    </g>
-    <path id="hare-rear-near" d="M-48-55q-20 6-25 24-4 14 9 20 11 4 28 1l26 3q15 0 16-8 0-7-11-9l-20-4q9-11 3-21-10-10-26-6Z" fill="url(#hare-fur)" stroke="#79543f" stroke-width="4.8"/>
-    <path id="hare-fore-near" d="M30-66q10 2 16 14l-1 31 16 6q7 3 6 8-3 8-19 7-19-2-24-15l1-31Z" fill="url(#hare-fur)" stroke="#79543f" stroke-width="4.5"/>
-    <g id="hare-head" transform="translate(39 -98)">
-      <g id="hare-ear-far">
-        <path d="M16-30q-28-45-21-91 3-11 10-12 13-2 30 24 20 39 10 76Z" fill="#a86e54" stroke="#79543f" stroke-width="4.7"/>
-        <path d="M21-42q-15-34-14-67 2-13 8-10 20 26 23 73Z" fill="#cd8c82"/>
-      </g>
-      <g id="hare-ear-near">
-        <path d="M-4-30q-25-39-21-85 1-21 12-24 13-4 30 20 25 36 15 83Z" fill="url(#hare-fur)" stroke="#79543f" stroke-width="5.3"/>
-        <path d="M1-43q-14-28-15-69-1-20 8-17 9 3 18 19 17 30 12 63Z" fill="url(#hares-ear)"/>
-      </g>
-      <path d="M-21 10q-9-25 11-47 14-14 39-13 31 2 47 29 10 12 30 16 12 5 7 16-8 16-30 20-29 28-68 16-29-6-36-37Z" fill="url(#hare-fur)" stroke="#79543f" stroke-width="5.3"/>
-      <path d="M38 12q34-15 58-10 21 8 10 19-9 9-24 10-31 22-56 11-19-12 12-30Z" fill="#f7e0b9"/>
-      <g id="hare-eye">
-        <ellipse cx="56" cy="-16" rx="20" ry="22" fill="#fff4d5" stroke="#8c6349" stroke-width="3.7"/>
-        <ellipse cx="62" cy="-15" rx="8.3" ry="12" fill="#3d372f"/><circle cx="65" cy="-20" r="3" fill="#fffaf0"/>
-      </g>
-      <path id="hare-lid" d="M38-14q16 16 33 0" fill="none" stroke="#6f4d3d" stroke-width="4" opacity="0"/>
-      <path id="hare-brow" d="M41-43q9-7 21-1" fill="none" stroke="#8b5d43" stroke-width="4.1"/>
-      <g id="hare-mouth">
-        <path d="M69 19q15 10 31-1-5 14-22 12Z" fill="#693e3d" opacity=".83"/>
-        <path d="M72 30q12 3 20-2" fill="none" stroke="#d09a80" stroke-width="2.3"/>
-      </g>
-      <path d="M66 17q14 8 30-1" fill="none" stroke="#7e5150" stroke-width="2.8"/>
-      <path d="M95-5q9-1 17 5-1 9-9 11-9-4-8-16Z" fill="#815456" stroke="#77494e" stroke-width="2.6"/>
-      <path d="M88 8l22-3m-25 8 24 2" fill="none" stroke="#a07862" stroke-width="1.5"/>
-      <path d="M-15-15q9-21 30-26" fill="none" stroke="#eac49a" stroke-width="3" opacity=".78"/>
-    </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-125 -245 274 264">
+ <title>Indian hare — Umto storybook character</title>
+ <desc>Long-eared Indian hare with dark ear tips, agouti fur, a lean rib cage, muscular haunches, elongated hind feet and a fine tapered muzzle.</desc>
+ <defs>
+ <linearGradient id="hare-coat-v5" gradientUnits="userSpaceOnUse" x1="-38" y1="-130" x2="33" y2="1"><stop stop-color="#dcb07b"/><stop offset=".32" stop-color="#c79967"/><stop offset=".69" stop-color="#a7754e"/><stop offset="1" stop-color="#ba9067"/></linearGradient>
+ <linearGradient id="hare-far-v5" gradientUnits="userSpaceOnUse" x1="-10" y1="-95" x2="20" y2="0"><stop stop-color="#b28b61"/><stop offset="1" stop-color="#916441"/></linearGradient>
+ <linearGradient id="hare-saddle-v5" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#91704f"/><stop offset=".55" stop-color="#b48b60"/><stop offset="1" stop-color="#c49a69" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="hare-head-v5" x1=".14" y1="0" x2=".78" y2="1"><stop stop-color="#e1b788"/><stop offset=".42" stop-color="#c99b70"/><stop offset="1" stop-color="#aa7955"/></linearGradient>
+ <linearGradient id="hare-ear-v5" x1=".15" y1="0" x2=".66" y2="1"><stop stop-color="#bc8d80"/><stop offset=".54" stop-color="#dba99a"/><stop offset="1" stop-color="#c58e79"/></linearGradient>
+ <radialGradient id="hare-belly-v5" cx=".36" cy=".22" r=".88"><stop stop-color="#fbefd5"/><stop offset=".68" stop-color="#f0dbb4"/><stop offset="1" stop-color="#d9b88d"/></radialGradient>
+ <radialGradient id="hare-eye-v5" cx=".34" cy=".23" r=".9"><stop stop-color="#d0a06c"/><stop offset=".5" stop-color="#9f7048"/><stop offset="1" stop-color="#61472e"/></radialGradient>
+ <linearGradient id="hare-nose-v5" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#b38a82"/><stop offset=".55" stop-color="#8d6962"/><stop offset="1" stop-color="#71534d"/></linearGradient>
+ </defs>
+ <g id="hare" stroke-linejoin="round" stroke-linecap="round" data-speaking="false">
+ <g id="hare-tail">
+  <path d="M-84-57C-100-57-114-68-108-79Q-103-86-95-83Q-88-86-79-76Q-72-67-84-57Z" fill="url(#hare-belly-v5)" stroke="#9b7556" stroke-width="2.1"/>
+  <path d="M-108-79Q-102-87-95-83Q-88-86-79-76Q-91-72-108-79Z" fill="#8b6b50"/>
+  <path d="M-104-72Q-97-66-88-65" fill="none" stroke="#fff0d4" stroke-width="2" opacity=".8"/>
+ </g>
+ <g id="hare-rear-far">
+  <path id="hare-rear-far-skin" d="M-23.48 -88.03 C-21.89 -84.35 -14.27 -71.04 -12.5 -62.64 C-10.72 -54.25 -6.6 -36.27 -11.24 -30.16 C-15.88 -24.05 -41.51 -22.88 -44.51 -20.53 C-47.52 -18.19 -33.8 -14.95 -31.98 -14 C-21.45 -15 -10.56 -13 -10.56 -8 Q-10.56 -5 -13.8 -5 L-38.91 -5 Q-41.34 -5 -41.34 -9 Q-41.34 -13 -42.02 -14 C-43.68 -15.95 -55.41 -23.43 -53.49 -27.47 C-51.56 -31.5 -29.92 -39.25 -28.76 -41.84 C-27.6 -44.43 -40.9 -41.57 -45.5 -45.36 C-50.11 -49.14 -58.34 -64.69 -60.52 -67.97 Q-42 -88 -23.48 -88.03Z" fill="url(#hare-far-v5)" stroke="#926749" stroke-width="2.1"/>
+  <path id="hare-rear-far-crease" d="M-27.37 -36 Q-20 -32.76 -13.47 -37" stroke="#8a6244" stroke-width="1.65" fill="none" opacity=".45"/>
+  <path id="hare-rear-far-light" d="M-35.67 -12 Q-26.76 -14 -15.81 -10" stroke="#e6c393" stroke-width="1.85" fill="none" opacity=".63"/>
+  <path id="hare-rear-far-toes" d="M-13.8 -5.4 Q-12.91 -7.03 -14.61 -8.89 M-17.85 -5.4 Q-16.96 -7.03 -18.66 -8.89" stroke="#856143" stroke-width="1.35" fill="none"/>
+ </g>
+<g id="hare-fore-far">
+  <path id="hare-fore-far-skin" d="M34.77 -67.34 C33.59 -64.66 26.88 -53.24 26.65 -48.87 C26.41 -44.51 31.57 -41.2 33.14 -37.22 C34.71 -33.24 36.18 -24.92 37.45 -21.41 C38.72 -17.9 41.24 -14.22 41.89 -13 C44.7 -15 51.96 -13 51.96 -8 Q51.96 -5 48.72 -5 L30.09 -5 Q27.66 -5 27.66 -9 Q27.66 -13 34.11 -13 C33.6 -13.81 31.89 -15.72 30.55 -18.59 C29.21 -21.46 27.64 -28.64 24.86 -32.78 C22.08 -36.92 12.75 -41.34 11.35 -47.13 C9.96 -52.91 14.67 -68.96 15.23 -72.66 Q25 -80 34.77 -67.34Z" fill="url(#hare-far-v5)" stroke="#926749" stroke-width="2.1"/>
+  <path id="hare-fore-far-crease" d="M25.71 -35 Q29 -31.76 31.91 -36" stroke="#8a6244" stroke-width="1.65" fill="none" opacity=".45"/>
+  <path id="hare-fore-far-light" d="M33.33 -12 Q42.24 -14 48.46 -10" stroke="#e6c393" stroke-width="1.85" fill="none" opacity=".63"/>
+  <path id="hare-fore-far-toes" d="M48.72 -5.4 Q49.61 -7.03 47.91 -8.89 M44.67 -5.4 Q45.56 -7.03 43.86 -8.89" stroke="#856143" stroke-width="1.35" fill="none"/>
+ </g>
+ <g fill="none" stroke="#906749" stroke-width="3.5">
+  <path id="hare-torso-outline" d="M-92-76C-97-94-80-111-57-112C-37-113-18-102-2-96Q18-97 33-102C50-106 61-92 58-75C55-54 43-35 23-30Q0-20-29-29C-54-27-78-37-86-55Q-92-66-92-76Z"/>
+  <path id="hare-rear-near-outline" d="M-34.14 -91.38 C-32.61 -87.66 -25.24 -74.28 -23.63 -65.67 C-22.01 -57.06 -18.8 -39.17 -23 -32 C-27.2 -24.83 -49.98 -19.58 -52.57 -16.24 C-55.15 -12.91 -42.51 -10.05 -40.8 -9 C-29.44 -10 -16 -8 -16 -3 Q-16 0 -20 0 L-51 0 Q-54 0 -54 -4 Q-54 -8 -53.2 -9 C-54.97 -10.85 -66.33 -16.97 -65.43 -21.76 C-64.54 -26.54 -47.15 -38.73 -47 -42 C-46.85 -45.27 -59.61 -40.76 -64.37 -44.33 C-69.14 -47.9 -77.62 -63.38 -79.86 -66.62 Q-57 -89 -34.14 -91.38Z"/>
+<path id="hare-fore-near-outline" d="M48.06 -66.71 C46.81 -64.13 39.84 -53.96 39.45 -48.95 C39.07 -43.93 44.25 -36.85 45.4 -32.13 C46.55 -27.41 46.45 -19.89 47.38 -16.39 C48.31 -12.9 51.16 -9.22 51.8 -8 C55.04 -10 64 -8 64 -3 Q64 0 60 0 L37 0 Q34 0 34 -4 Q34 -8 42.2 -8 C41.68 -8.81 39.72 -10.72 38.62 -13.61 C37.52 -16.49 37.22 -23.02 34.6 -27.87 C31.98 -32.72 22.09 -40.47 20.55 -47.05 C19 -53.64 23.45 -69.49 23.94 -73.29 Q36 -80 48.06 -66.71Z"/>
+ </g>
+ <g id="hare-body">
+  <path d="M-92-76C-97-94-80-111-57-112C-37-113-18-102-2-96Q18-97 33-102C50-106 61-92 58-75C55-54 43-35 23-30Q0-20-29-29C-54-27-78-37-86-55Q-92-66-92-76Z" fill="url(#hare-coat-v5)"/>
+  <path d="M-91-77C-96-95-78-111-57-112Q-38-113-20-104Q-5-95 7-98Q32-108 46-98Q30-92 14-85L5-87L0-81L-15-85L-20-82Q-61-102-91-77Z" fill="url(#hare-saddle-v5)"/>
+  <path d="M-55-44Q-33-36-10-41Q11-44 29-68Q43-83 52-78Q52-50 26-33Q1-22-29-30Q-46-29-55-44Z" fill="url(#hare-belly-v5)" opacity=".93"/>
+  <path d="M-78-94Q-64-105-48-104M-40-103Q-26-101-15-95M-8-93Q3-91 14-95" stroke="#ebc28f" stroke-width="3.1" fill="none" opacity=".76"/>
+  <path d="M-81-80l7-5m-7 12 9-5m2-10 9-3m1 7 9-2m-4 9 10-2m3-9 8 1m5 5 9 3m2-9 8 4m8 6 8-1m-60 16 8-3m4 8 8-1m7 4 8-1" stroke="#f1ca96" stroke-width="1.3" fill="none" opacity=".65"/>
+  <path d="M-66-65Q-56-83-36-76Q-25-71-27-56M34-79Q24-68 26-53" fill="none" stroke="#996b48" stroke-width="2.1" opacity=".48"/>
+ </g>
+ <g id="hare-rear-near">
+  <path id="hare-rear-near-skin" d="M-34.14 -91.38 C-32.61 -87.66 -25.24 -74.28 -23.63 -65.67 C-22.01 -57.06 -18.8 -39.17 -23 -32 C-27.2 -24.83 -49.98 -19.58 -52.57 -16.24 C-55.15 -12.91 -42.51 -10.05 -40.8 -9 C-29.44 -10 -16 -8 -16 -3 Q-16 0 -20 0 L-51 0 Q-54 0 -54 -4 Q-54 -8 -53.2 -9 C-54.97 -10.85 -66.33 -16.97 -65.43 -21.76 C-64.54 -26.54 -47.15 -38.73 -47 -42 C-46.85 -45.27 -59.61 -40.76 -64.37 -44.33 C-69.14 -47.9 -77.62 -63.38 -79.86 -66.62 Q-57 -89 -34.14 -91.38Z" fill="url(#hare-coat-v5)" />
+  <path id="hare-rear-near-crease" d="M-44.1 -37 Q-35 -33 -26.94 -38" stroke="#8a6244" stroke-width="1.65" fill="none" opacity=".45"/>
+  <path id="hare-rear-near-light" d="M-47 -7 Q-36 -9 -22.48 -5" stroke="#e6c393" stroke-width="1.85" fill="none" opacity=".63"/>
+  <path id="hare-rear-near-toes" d="M-20 -0.4 Q-18.9 -2.5 -21 -4.8 M-25 -0.4 Q-23.9 -2.5 -26 -4.8" stroke="#856143" stroke-width="1.35" fill="none"/>
+ </g>
+<g id="hare-fore-near">
+  <path id="hare-fore-near-skin" d="M48.06 -66.71 C46.81 -64.13 39.84 -53.96 39.45 -48.95 C39.07 -43.93 44.25 -36.85 45.4 -32.13 C46.55 -27.41 46.45 -19.89 47.38 -16.39 C48.31 -12.9 51.16 -9.22 51.8 -8 C55.04 -10 64 -8 64 -3 Q64 0 60 0 L37 0 Q34 0 34 -4 Q34 -8 42.2 -8 C41.68 -8.81 39.72 -10.72 38.62 -13.61 C37.52 -16.49 37.22 -23.02 34.6 -27.87 C31.98 -32.72 22.09 -40.47 20.55 -47.05 C19 -53.64 23.45 -69.49 23.94 -73.29 Q36 -80 48.06 -66.71Z" fill="url(#hare-coat-v5)" />
+  <path id="hare-fore-near-crease" d="M35.94 -30 Q40 -26 43.6 -31" stroke="#8a6244" stroke-width="1.65" fill="none" opacity=".45"/>
+  <path id="hare-fore-near-light" d="M41 -7 Q52 -9 59.68 -5" stroke="#e6c393" stroke-width="1.85" fill="none" opacity=".63"/>
+  <path id="hare-fore-near-toes" d="M60 -0.4 Q61.1 -2.5 59 -4.8 M55 -0.4 Q56.1 -2.5 54 -4.8" stroke="#856143" stroke-width="1.35" fill="none"/>
+ </g>
+ <g id="hare-head" transform="translate(39 -98)">
+  <g id="hare-ear-far">
+   <path d="M15-32C0-51-7-83-3-110Q-1-130 8-132C19-131 31-110 35-87Q41-58 36-34Z" fill="#ad805b" stroke="#8b6347" stroke-width="2.8"/>
+   <path d="M18-45Q3-70 5-108Q6-121 10-122C20-113 29-89 30-72Q33-53 30-44Z" fill="url(#hare-ear-v5)"/>
+   <path d="M-3-110Q-1-130 8-132Q16-131 22-118Q9-113-3-110Z" fill="#594c44"/>
+   <path d="M8-115Q18-98 20-85" fill="none" stroke="#e6bcb0" stroke-width="1.6" opacity=".7"/>
   </g>
+  <g id="hare-ear-near">
+   <path d="M-4-31C-25-46-35-84-30-112Q-27-137-17-140C-4-143 9-118 16-96Q29-58 18-35Z" fill="url(#hare-head-v5)" stroke="#8b6347" stroke-width="3.2"/>
+   <path d="M-2-43C-18-61-25-91-21-113Q-20-126-16-130C-5-128 4-107 9-87Q17-60 10-45Z" fill="url(#hare-ear-v5)"/>
+   <path d="M-30-112Q-27-137-17-140Q-7-141 1-126Q-7-117-30-112Z" fill="#554941"/>
+   <path d="M-24-112Q-27-93-20-75M-15-130Q-6-116-2-103M-14-119Q-4-105 0-87" stroke="#f1d1b8" stroke-width="1.8" opacity=".78" fill="none"/>
+   <path d="M-19-76Q-14-60-6-50" stroke="#a87665" stroke-width="1.4" fill="none"/>
+  </g>
+  <path d="M-20-7C-25-25-16-42 1-48C23-57 44-44 54-29Q61-16 72-11L90-3Q102 4 94 15Q86 25 67 28Q52 41 30 39Q5 41-9 27Q-24 13-20-7Z" fill="url(#hare-head-v5)" stroke="#906749" stroke-width="3"/>
+  <path d="M-16-15Q-12-33 3-42Q16-49 29-42" stroke="#edc697" stroke-width="3.3" fill="none" opacity=".87"/>
+  <path d="M-10 19Q-1 29 12 29Q24 36 42 33Q56 31 65 24Q84 23 94 13Q87 3 74 5Q61 6 54 16Q37 23 27 12Q8 8-10 19Z" fill="url(#hare-belly-v5)"/>
+  <path d="M25-34Q37-41 50-34" id="hare-brow" stroke="#8d6446" stroke-width="2.6" fill="none"/>
+  <g id="hare-eye">
+   <path d="M23-20Q34-34 48-30Q60-26 60-13Q52 1 37-2Q26-5 23-20Z" fill="#f9e8c9" stroke="#896044" stroke-width="1.9"/>
+   <ellipse cx="44" cy="-16" rx="12.6" ry="13.6" fill="url(#hare-eye-v5)"/>
+   <ellipse cx="47" cy="-16" rx="8.7" ry="10.8" fill="#3c332b"/>
+   <circle cx="42" cy="-22" r="3.4" fill="#fff9e9"/><circle cx="51" cy="-10.5" r="1.5" fill="#d4a477"/>
+  </g>
+  <path id="hare-lid" d="M23-20Q42-7 60-17" stroke="#805c43" stroke-width="2.8" fill="none" opacity="0"/>
+  <path d="M20-5Q29 2 36 0M47-4Q53-7 57-13" fill="none" stroke="#aa805c" stroke-width="1.4" opacity=".65"/>
+  <g id="hare-mouth">
+   <path id="hare-mouth-cavity" d="M66 18Q80 22 90 14Q87 27 76 27Q69 25 66 18Z" fill="#715049" opacity="0"/>
+   <path id="hare-jaw" d="M61 22Q76 25 90 14Q91 26 77 30Q66 32 59 26Z" fill="url(#hare-belly-v5)" stroke="#be996f" stroke-width="1.1"/>
+   <path id="hare-tooth" d="M81 19L87 17L86 23L82 24Z" fill="#fff5dd" opacity="0"/>
+  </g>
+  <path d="M59 9Q70 0 83 3Q98 4 94 14Q91 22 80 22Q72 25 65 21Q55 17 59 9Z" fill="url(#hare-belly-v5)"/>
+  <path d="M86-4Q94-5 99 1Q99 7 92 10Q85 7 83 1Z" fill="url(#hare-nose-v5)" stroke="#805c50" stroke-width="1.15"/>
+  <path d="M87-1Q91-2 95 0" stroke="#dab0a1" stroke-width="1.25" fill="none"/>
+  <path d="M92 10L90 15Q79 23 66 18" stroke="#88624f" stroke-width="1.8" fill="none"/>
+  <g fill="#a68365"><circle cx="72" cy="11" r="1.3"/><circle cx="77" cy="14" r="1.1"/><circle cx="69" cy="16" r="1"/></g>
+  <path d="M72 11Q56 7 47 3M71 15Q53 14 43 15M73 19Q57 23 49 27" stroke="#fff0d6" stroke-width="1.25" opacity=".9" fill="none"/>
+  <path d="M-13 3q4 8 10 10m-4-4 5 5m0-45 9-5m4-3 8-1" stroke="#e6bb8a" stroke-width="1.55" fill="none" opacity=".69"/>
+ </g>
+ </g>
 </svg>

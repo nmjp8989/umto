@@ -177,10 +177,9 @@
       const still = this.reduced.matches;
       const running = name === 'hare' && ['start', 'wake', 'finish'].includes(this.scene.id);
       const phase = pose.stride * Math.PI * 2;
-      const hop = Math.pow(Math.sin((pose.stride % 1) * Math.PI), 1.35) * 40;
-      const lift = still || pose.stride === 0 ? 0 : running ? hop : (1 - Math.cos(phase * 2)) * 2.6;
-      const tilt = running && pose.stride && !still ? Math.sin(phase) * 8 : 0;
-      const scaleY = pose.scale * (1 - pose.sleep * 0.31);
+      const lift = still || pose.stride === 0 ? 0 : name === 'hare' ? (running ? window.UmtoHare.flight(pose.stride)*pose.scale*1.5 : 0) : (1 - Math.cos(phase * 2)) * 2.6;
+      const tilt = running && pose.stride && !still && lift>0 ? Math.sin(phase) * Math.min(3,lift*.15) : 0;
+      const scaleY = pose.scale * (name==='hare'?1:1-pose.sleep*.31);
       p[name].setAttribute('opacity', pose.visible ? '1' : '0');
       p[name].setAttribute('transform', 'translate(' + pose.x + ' ' + (pose.y - lift) + ') rotate(' + tilt + ') scale(' + (pose.scale * pose.face) + ' ' + scaleY + ')');
       const shadow = p[name + '-shadow'];
@@ -190,14 +189,8 @@
 
       const stride = still || pose.sleep > 0.35 ? 0 : Math.sin(phase) * (running ? 37 : 14);
       if (name === 'hare') {
-        p['hare-fore-near'].setAttribute('transform', 'rotate(' + stride + ' 27 -61)');
-        p['hare-fore-far'].setAttribute('transform', 'rotate(' + (-stride * 0.72) + ' 33 -68)');
-        p['hare-rear-near'].setAttribute('transform', 'rotate(' + (-stride * 0.82) + ' -46 -45)');
-        p['hare-rear-far'].setAttribute('transform', 'rotate(' + (stride * 0.47) + ' -52 -43)');
-        p['hare-head'].setAttribute('transform', 'translate(' + (39 + pose.sleep * 21) + ' ' + (-98 + pose.sleep * 32) + ') rotate(' + (pose.sleep * 13 - tilt * 0.3) + ')');
-        const ear = -59 * pose.sleep + (running && pose.stride ? -23 + stride * 0.32 : 0);
-        p['hare-ear-near'].setAttribute('transform', 'rotate(' + ear + ' 6 -38)');
-        p['hare-ear-far'].setAttribute('transform', 'rotate(' + (ear * 0.85 - 9) + ' 26 -38)');
+        const mode=pose.stride&&!still?(running?'run':'walk'):'idle';
+        window.UmtoHare.pose(p,mode,ms,{cycle:pose.stride,sleep:pose.sleep,still});
       } else {
         p['tortoise-front-near'].setAttribute('transform', 'rotate(' + stride + ' 43 -28)');
         p['tortoise-front-far'].setAttribute('transform', 'rotate(' + (-stride * 0.72) + ' 54 -28)');
@@ -219,7 +212,8 @@
         openness = 0.23 + Math.sin(between(ms - line.start, start, end) * Math.PI) * (wide ? .95 : .73);
       }
       const pivot = name === 'hare' ? 20 : -2;
-      p[name + '-mouth'].setAttribute('transform', 'translate(0 ' + pivot * (1 - openness) + ') scale(1 ' + openness + ')');
+      if(name==='hare')window.UmtoHare.mouth(p,speaking?openness:0);
+      else p[name + '-mouth'].setAttribute('transform', 'translate(0 ' + pivot * (1 - openness) + ') scale(1 ' + openness + ')');
       p[name].dataset.speaking = String(speaking);
     }
 

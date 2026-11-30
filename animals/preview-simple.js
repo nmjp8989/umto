@@ -31,7 +31,7 @@ rigs.dog=(p,r,m,t)=>{
  const bt=(t+970)%4200,blink=bt>4020?Math.sin(Math.PI*(bt-4020)/180)**2:0;
  op(p['dog-eye'],1-blink);op(p['dog-eye-glint'],1-blink);op(p['dog-lid'],blink);
 };
-rigs.hare=(p,r,m,t)=>{let w=s(m,t),o=talk(m,t)||.08;spin(p,'hare-fore-near',w,'27 -61');spin(p,'hare-fore-far',-w*.72,'33 -68');spin(p,'hare-rear-near',-w*.82,'-46 -45');spin(p,'hare-rear-far',w*.47,'-52 -43');tx(p['hare-head'],'translate(39 -98)');spin(p,'hare-ear-near',w*.4,'6 -38');spin(p,'hare-ear-far',w*.34-9,'26 -38');blink(p,'hare-eye','hare-lid',t,1560);tx(p['hare-mouth'],'translate(0 '+20*(1-o)+') scale(1 '+o+')');};
+// Hare is registered by animals/hare/rig.js.
 rigs.tortoise=(p,r,m,t)=>{let w=s(m,t)*.55,o=talk(m,t)||.08;spin(p,'tortoise-front-near',w,'43 -28');spin(p,'tortoise-front-far',-w*.72,'54 -28');spin(p,'tortoise-rear-near',-w*.86,'-49 -28');spin(p,'tortoise-rear-far',w*.61,'-55 -28');tx(p['tortoise-head'],'translate('+(72+w*.23)+' -47) rotate('+w*.22+')');blink(p,'tortoise-eye','tortoise-lid',t,780);tx(p['tortoise-mouth'],'translate(0 '+(-2*(1-o))+') scale(1 '+o+')');};
 // Wolf is registered by animals/wolf/rig.js.
 rigs.crow=(p,r,m,t)=>{let fly=m==='fly',f=Math.sin(t*.023);spin(p,'wing-near',fly?-64+f*90:Math.sin(t/300)*2,'-7 -91');op(p['wing-far'],fly?.9:0);spin(p,'wing-far',-14-f*47,'-13 -80');spin(p,'tail',fly?f*12:0,'-53 -64');spin(p,'crow-legs',fly?26:0,'0 -35');op(p['carried-stone'],0);spin(p,'lower-beak',talk(m,t)*27,'49 13');blink(p,'crow-eye','eyelid',t,1200);};
