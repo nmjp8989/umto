@@ -96,7 +96,7 @@ function details(){
   d.append(el('a',{href:mission.href,target:'_blank',rel:'noopener',class:'animal-story'},'View character in its original story ↗'));
  }else d.append(el('p',{},'Reusable library character · not yet assigned to a story.'));
 }
-const labels={idle:'Idle',walk:'Walk',run:'Run',stalk:'Stalk',talk:'Talk',roar:'Roar',howl:'Howl',sleep:'Sleep',curl:'Curl into ball',defend:'Raise quills',dig:'Dig',peck:'Peck',crow:'Crow',flap:'Flap wings',forage:'Forage',fish:'Fish',call:'Call',sing:'Sing',cluck:'Cluck',bark:'Bark',pant:'Pant',fly:'Fly',glide:'Glide',swoop:'Swoop',perch:'Perch',graze:'Graze','trunk-lift':'Raise trunk',sit:'Sit',kneel:'Kneel',hang:'Hang',rest:'Rest wings',swim:'Swim',hop:'Hop',slither:'Slither',display:'Display fan',wave:'Wave',pinch:'Pinch',sway:'Sway'};
+const labels={idle:'Idle',walk:'Walk',run:'Run',stalk:'Stalk',talk:'Talk',roar:'Roar',howl:'Howl',sleep:'Sleep',curl:'Curl into ball',defend:'Raise quills',dig:'Dig',peck:'Peck',crow:'Crow',flap:'Flap wings',forage:'Forage',fish:'Fish',call:'Call',sing:'Sing',cluck:'Cluck',bark:'Bark',pant:'Pant',fly:'Fly',glide:'Glide',swoop:'Swoop',perch:'Perch',graze:'Graze','trunk-lift':'Raise trunk',sit:'Sit',kneel:'Kneel',hang:'Hang',rest:'Rest wings',swim:'Swim',dart:'Dart',turn:'Turn',hop:'Hop',slither:'Slither',display:'Display fan',wave:'Wave',pinch:'Pinch',sway:'Sway'};
 function motionButtons(){
  const box=$('animalMotions');box.replaceChildren();
  for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=!model||Boolean(model.error);b.onclick=()=>{transition=!reduced&&m!==mode?capturePose():null;mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();start();};box.append(b);}
@@ -110,7 +110,7 @@ async function select(entry){
  }catch(e){if(token===serial){$('animalStatus').textContent=e.message;syncPlay();}}
 }
 function renderSelection(){for(const b of $('animalGrid').querySelectorAll('[data-animal]'))b.setAttribute('aria-pressed',String(b.dataset.animal===selected.id));}
-const filters=[['all','All'],['mammals','Mammals'],['birds','Birds'],['reptiles','Reptiles'],['amphibians','Amphibians'],['insects','Insects'],['crustaceans','Crustaceans'],['nature','Nature']];
+const filters=[['all','All'],['mammals','Mammals'],['birds','Birds'],['reptiles','Reptiles'],['amphibians','Amphibians'],['insects','Insects'],['crustaceans','Crustaceans'],['fish','Fish'],['nature','Nature']];
 for(const [id,label] of filters){const b=el('button',{type:'button','data-filter':id,'aria-pressed':String(id==='all')},label);b.onclick=()=>{category=id;for(const item of $('animalFilters').children)item.setAttribute('aria-pressed',String(item.dataset.filter===id));renderGrid();};$('animalFilters').append(b);}
 function renderGrid(){
  const q=$('animalSearch').value.trim().toLowerCase(),filtered=catalog.filter(e=>(category==='all'||category===e.category)&&(!q||(e.name+' '+e.file+' '+e.category).toLowerCase().includes(q)));

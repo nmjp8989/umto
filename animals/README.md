@@ -219,3 +219,7 @@ New reusable hawk based on the Indian shikra for The Hawk and the Nightingale an
 ### Crab
 
 New reusable coastal crab for The Young Crab and His Mother and related fables. A warm orange-red sculpted carapace, short expressive stalk eyes, eight separately articulated walking legs, and two independently hinged chelipeds distinguish the character. The sideways gait alternates leg groups and preserves a staggered ground plane. The claw arms deform from shoulder to wrist while each movable pincer opens independently. Modes: idle, walk, run, pinch, wave and talk. The studio includes a new Crustaceans category. Neutral SVG is self-contained and no existing mission is changed.
+
+### Golden freshwater fish
+
+Reusable carp-inspired freshwater fish for The Fisherman and the Little Fish and other fables. The golden coat carries 75 individually drawn scales attached to a continuously bending body contour. The tail and fins deform and articulate separately, with matching rays and highlights. The gill and mouth animate independently. A distinct frontal drawing blends into the foreshortened profile at the midpoint of the turn. Modes: idle, swim, dart, turn and talk. The Fish category is added to the studio; the neutral SVG contains all art and no existing mission is changed.
