@@ -431,3 +431,7 @@ Independent tan vulture with pale feather ruff, bare grey head and hooked beak. 
 ### Indian rose-ringed parakeet (parrot)
 
 Independent green parrot with male-style rose and dark neck ring, curved crimson beak, teal-tipped long tail, gripping toes, and two deforming wing fans with nine separate flight feathers per side. Eleven modes: idle, walk, hop, fly, glide, land, feed, preen, sleep, call and talk. Call and talk animate the beak, not audio. Existing character assets and missions remain unchanged.
+
+### Eurasian magpie
+
+Independent black-and-white magpie with a white shoulder patch, pale belly, black head, pointed bill, iridescent blue-green wings and six graduated long tail feathers. Both flight wings have separately generated feather shapes and white patches that follow their deformation. Twelve modes: idle, walk, hop, fly, glide, land, peck, preen, tail-flick, sleep, call and talk. Audio not included. Other character assets and missions remain unchanged.
