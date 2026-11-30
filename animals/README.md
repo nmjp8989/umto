@@ -411,3 +411,7 @@ Independent leaf-green chameleon with crested head, textured skin, two independe
 ### House gecko
 
 Independent sandy-grey gecko with a rounded head, large slit-pupil eyes, mottled coat and five padded digits on each articulated foot. A fixed, widened tail root is buried in the rump with an interrupted body outline to prevent an attachment seam; tail bands move with the flexible tail. Ten modes: idle, walk, crawl, run, climb, alert, tail-wag, lick, sleep and talk. Climb rotates the character upright and animates gripping steps without a wall layer. No other character assets are modified.
+
+### Spider (storybook orb-weaver)
+
+Independent brown spider with two body segments, patterned abdomen, eight eyes (two large expressive eyes and six smaller eyes), eight continuously articulated legs, pedipalps and spinnerets. Alternating four-leg support gait, vertical climbing, hanging from silk and a silk-handling spin pose. Spin produces a strand, not a complete web. Ten modes: idle, walk, crawl, run, climb, spin, hang, alert, sleep and talk. Adds the Arachnids category to the library; existing character assets remain unchanged.
