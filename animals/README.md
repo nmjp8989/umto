@@ -59,3 +59,7 @@ Open the main Umto Studio and select Animals & Birds, or use `?studio=animals`. 
 ### Peacock
 
 `peacock/character.svg` depicts an Indian peacock with a layered 39-feather train, individual concentric eyespots, a blue iridescent neck, facial markings and a fan-shaped crest. `peacock/rig.js` supplies dedicated idle/display/walk/talk poses. Idle and talk hold the train fanned; Display fan opens, shimmers and closes it in a loop. Walk folds the train and uses alternating stance/swing phases. Each feather remains attached to the same tail socket. Motion bounds include the full train. The stylized display view is not an independent front/side turnaround. The original source path and catalog ID remain unchanged.
+
+### Duck and swan
+
+`duck/character.svg` is a mallard with green head, white neck band, chestnut breast, blue speculum and webbed feet. `swan/character.svg` is a white mute swan with a curved neck, layered ivory feathers and orange/black bill. Both use their species-specific registrations in `waterfowl-rig.js`: alternating webbed-foot stance/swing, swimming (feet hidden under the implied waterline), flight with eight separately drawn primary feathers on each wing, and idle/talking facial movements. The studio uses motion-specific preview bounds. Swimming is an in-place pose without water scenery, not world-space locomotion. Both preserve their source paths and catalog IDs.
