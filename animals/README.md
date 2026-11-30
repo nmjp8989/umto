@@ -303,3 +303,7 @@ Reusable gnat for Aesop's gnat fables. A small slender olive-grey segmented abdo
 ### Flea
 
 Reusable wingless flea, inspired by the laterally compressed form of a cat flea. Reddish-brown overlapping abdominal plates, fine backward-facing bristles and comb-like head and thorax markings distinguish it from the other insects. Six articulated legs include prominent tapered hind femora and spined tibiae. A dedicated jump cycle includes a grounded preparatory crouch, extension at takeoff, a curved airborne trajectory, tucked limbs and a cushioned landing. Modes: idle, walk, run, jump, groom, feed and talk. The expressive eye and feeding animation are stylized for stories; no host or injury is depicted. Neutral SVG is self-contained. Existing insects and missions remain unchanged.
+
+### Moth (tasar silk moth-inspired)
+
+Reusable Indian tasar silk moth-inspired character with warm copper-amber wings, four ringed translucent-looking eyespots, detailed veins and wing-scale flecks, soft furry thorax and segmented abdomen, two plumose antennae and six articulated legs. The four wings have independent projected wingbeat surfaces, with their patterns attached to the artwork. Rest mode folds the wings into a tent-like posture; landing transitions from flight to that resting pose. Modes: idle, walk, fly, hover, land, rest, groom and talk. Eye and mouth expressions and wingbeat frequency are stylized for storytelling. Neutral SVG is self-contained, and the existing butterfly and other insects are unchanged.
