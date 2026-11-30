@@ -147,3 +147,7 @@ Sleep now uses a dedicated recumbent pose: chest and belly lowered toward the gr
 ### Grey wolf
 
 Mission 013's wolf is redrawn with a charcoal saddle, layered grey coat and cream neck ruff, upright pointed ears, long tapered muzzle, amber eye and bushy dark-tipped tail. The torso and near legs use the same coordinate-space coat gradient and a behind-fill outline to remove internal seams. A dedicated rig supplies four-beat walk, faster diagonal trot, talking, blinking and a silent raised-head howl. The story retains its original root ID, placement, facing and timing; the moving wolf now uses the shared deforming limbs instead of rigid rotations. All artwork remains editable SVG.
+
+### Dedicated monkey front view
+
+The default monkey artwork is now a separately drawn, symmetric front-facing macaque with balanced almond eyes, centered nose and muzzle, round ears, a warmer layered coat, narrower forearms and distinct knees and feet. Both arms and legs share the same opaque user-space coat surface; outer strokes are painted behind the fills, without alpha-faded shoulder joints. Idle, Sit, Wave and Talk use the front rig, while Walk/Run use the existing profile gait. Mission 022 continues to clone only the original profile, preserving cap crown/paw contacts and story palettes. A static front draft was rendered and inspected locally; runtime and deployment checks are separate.

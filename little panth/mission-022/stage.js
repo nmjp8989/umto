@@ -279,7 +279,10 @@
       const template = this.parts['cap-monkey-template'];
       this.monkeys = colors.map(color => {
         const root = this.parts[color + '-monkey'];
-        root.append(...template.cloneNode(true).children);
+        // Keep the story's original three-quarter art and prop anchors. The library's
+        // new independent front view is used for studio portraits and gestures only.
+        const profile=template.querySelector('[data-monkey-profile]')||template;
+        root.append(...profile.cloneNode(true).children);
         // Keep each story monkey's coat palette while sharing exactly the same geometry.
         const defs=svg.querySelector('defs'),palette={
           blue:{'macaque-coat':['#d5ac7d','#b68b61','#98734e','#76553e'],'macaque-head-paint':['#dfb78b','#ac835c','#8c664b']},

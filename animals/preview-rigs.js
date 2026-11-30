@@ -503,7 +503,12 @@ const methods={
       }
     }
 };rigs.monkey=(p,r,m,t)=>{
- const travel=moving(m),run=m==='run',sit=m==='sit',cycle=t/(run?570:1100),phase=cycle*Math.PI*2,beat=Math.sin(t/440),bob=travel?-(run?1.9:.8)*(1-Math.cos(phase*2))/2:.25*Math.sin(t/730);
+ const travel=moving(m);
+ if(!travel){
+  tx(r,'translate(0 0)');op(r,1);window.UmtoMacaque.frontPose(r,m,t);return;
+ }
+ window.UmtoMacaque.view(r,false);
+ const run=m==='run',sit=false,cycle=t/(run?570:1100),phase=cycle*Math.PI*2,beat=Math.sin(t/440),bob=travel?-(run?1.9:.8)*(1-Math.cos(phase*2))/2:.25*Math.sin(t/730);
  tx(r,'translate(0 '+round(bob)+')');op(r,1);
  const head=r.querySelector('[data-head]'),eyes=r.querySelector('[data-eyes]');
  tx(head,(travel?'translate(36 13) scale(.90) ':sit?'translate(0 5) ':'')+'rotate('+round(travel?Math.sin(phase)*1.4:beat*.85)+' 0 -62)');

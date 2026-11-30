@@ -138,8 +138,8 @@ window.UmtoAnimalCatalog = [
     "category": "mammals",
     "rig": "monkey",
     "mission": 22,
-    "sourceVersion": "monkey-continuous-20261129-28",
-    "motionBounds": {"idle":[-108,-118,177,132],"walk":[-128,-105,218,120],"run":[-130,-108,225,125],"sit":[-108,-118,177,134],"wave":[-108,-118,180,132],"talk":[-108,-118,177,132]},
+    "sourceVersion": "monkey-front-20261129-32",
+    "motionBounds": {"idle":[-94,-120,151,130],"walk":[-128,-105,218,120],"run":[-130,-108,225,125],"sit":[-94,-120,155,130],"wave":[-94,-120,166,130],"talk":[-94,-120,151,130]},
     "modes": [
       "idle",
       "walk",

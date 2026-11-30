@@ -45,5 +45,53 @@ function mouth(root,opening){
  el.setAttribute('fill',a>.04?'#764743':'none');
  root.querySelector('[data-monkey-lower-lip]').setAttribute('d','M11 '+n(-60+4*a)+' Q21 '+n(-57+5*a)+' 27 '+n(-61+4*a));
 }
-g.UmtoMacaque=Object.freeze({limb,finish,tail,mouth});
+
+// The upright front is independently illustrated; the profile remains the
+// original story/locomotion rig. No scaling or mirroring of a side-view face.
+const frontRest={"torso":"M-17-65C-28-62-31-51-26-39Q-27-29-22-23Q-13-17 0-19Q13-17 22-23Q27-29 26-39C31-51 28-62 17-65Q0-71-17-65Z","left-leg":"M-16-36C-28-35-31-25-26-16Q-24-11-24-5Q-18-1-11-5Q-10-12-10-19Q-5-29-16-36Z","right-leg":"M 16 -36 C 28 -35 31 -25 26 -16 Q 24 -11 24 -5 Q 18 -1 11 -5 Q 10 -12 10 -19 Q 5 -29 16 -36 Z","left-arm":"M-13-62C-24-62-30-51-30-40C-31-28-33-18-32-10Q-36-7-42-10C-45-24-42-39-38-49Q-31-65-21-66Z","right-arm":"M 13 -62 C 24 -62 30 -51 30 -40 C 31 -28 33 -18 32 -10 Q 36 -7 42 -10 C 45 -24 42 -39 38 -49 Q 31 -65 21 -66 Z"};
+const frontWave="M 13 -62 C 24 -60 29 -41 39 -32 C 48 -25 55 -38 58 -58 Q 60 -63 56 -66 C 49 -67 50 -47 43 -44 Q 33 -65 21 -66 Z";
+const frontSit={
+ torso:'M-17-60C-28-57-31-47-26-35Q-27-23-22-19Q-13-12 0-13Q13-12 22-19Q27-23 26-35C31-47 28-57 17-60Q0-66-17-60Z',
+ 'left-leg':'M-16-32C-32-33-40-23-35-12Q-31-7-27-5Q-18-1-12-5Q-10-11-12-18Q-6-28-16-32Z',
+ 'right-leg':'M16-32C32-33 40-23 35-12Q31-7 27-5Q18-1 12-5Q10-11 12-18Q6-28 16-32Z',
+ 'left-arm':'M-13-57C-24-57-29-47-30-37C-31-26-33-18-30-10Q-34-7-40-10C-43-24-41-38-37-46Q-30-60-21-61Z',
+ 'right-arm':'M13-57C24-57 29-47 30-37C31-26 33-18 30-10Q34-7 40-10C43-24 41-38 37-46Q30-60 21-61Z'
+};
+function blendPath(a,b,w){
+ const number=/-?\d+(?:\.\d+)?/g,values=(b.match(number)||[]).map(Number);let i=0;
+ if((a.match(number)||[]).length!==values.length)return w<.5?a:b;
+ return a.replace(number,v=>n(+v+(values[i++]-+v)*w));
+}
+function view(root,front){
+ const a=root.querySelector('[data-monkey-front]'),b=root.querySelector('[data-monkey-profile]');
+ if(!a||!b)return;
+ a.setAttribute('display',front?'inline':'none');b.setAttribute('display',front?'none':'inline');
+}
+function frontPose(root,mode,t){
+ view(root,true);
+ const front=root.querySelector('[data-monkey-front]'),find=s=>front.querySelector(s);
+ const set=(s,k,v)=>find(s).setAttribute(k,String(v)),sit=mode==='sit',wave=mode==='wave';
+ const ease=x=>{const v=Math.max(0,Math.min(1,x));return v*v*(3-2*v);};
+ const w=wave?ease(t/650):0,bob=.30*Math.sin(t/700),blinkTime=(t+720)%4100,blink=blinkTime>3910?Math.sin(Math.PI*(blinkTime-3910)/190)**2:0;
+ for(const [key,rest] of Object.entries(frontRest)){
+  const d=sit?frontSit[key]:key==='right-arm'&&wave?blendPath(rest,frontWave,w):rest;
+  set('[data-front-ink="'+key+'"]','d',d);set('[data-front-skin="'+key+'"]','d',d);
+ }
+ const wristX=37+20*w,wristY=-10-52*w;
+ set('[data-front-hand="right"]','transform',sit?'translate(35 -10)':'translate('+n(wristX)+' '+n(wristY)+') rotate('+n(w*(-165+Math.sin(t/160)*13))+')');
+ set('[data-front-hand="left"]','transform',sit?'translate(-35 -10)':'translate(-37 -10)');
+ set('[data-front-arm-light]','opacity',n(1-w));
+ for(const side of ['left','right'])set('[data-front-foot="'+side+'"]','transform','translate('+((side==='left'?-1:1)*(sit?23:18))+' -4) scale(.86 1)');
+ set('[data-front-head]','transform','translate(0 '+n((sit?5:0)+bob)+') rotate('+n(Math.sin(t/1050)*.48)+' 0 -63)');
+ set('[data-front-chest]','transform',sit?'translate(0 5)':'translate(0 '+n(bob)+')');
+ set('[data-front-thigh]','transform',sit?'translate(0 4) scale(1.16 1)':'');
+ set('[data-front-eyes]','transform','translate(0 -81.7) scale(1 '+n(1-.94*blink)+') translate(0 81.7)');
+ set('[data-front-lids]','opacity',n(blink**3));
+ set('[data-front-tail]','transform','translate(0 '+(sit?4:0)+') rotate('+n(Math.sin(t/860)*1.8)+' -16 -25)');
+ const o=mode==='talk'?Math.pow(Math.max(0,.7*Math.sin(t/96)+.3*Math.sin(t/45)),1.15):0;
+ set('[data-front-mouth]','d',o>.035?'M-12-64Q0-62 12-64Q0 '+n(-58+6*o)+' -12-64Z':'M-12-64Q0-59 12-64');
+ set('[data-front-mouth]','fill',o>.035?'#784a42':'none');
+ set('[data-front-lip]','d','M-6 '+n(-59+4*o)+' Q0 '+n(-57+5*o)+' 6 '+n(-59+4*o));
+}
+g.UmtoMacaque=Object.freeze({limb,finish,tail,mouth,view,frontPose});
 })(globalThis);
