@@ -259,3 +259,7 @@ Reusable lynx with a compact tawny spotted coat, long legs, broad furry paws, sh
 ### Common raven
 
 Reusable common raven, distinct from the existing crow: heavier curved bill, blue-black sheen, shaggy throat hackles, broad individually drawn wing feathers and a graduated nine-feather wedge tail. The two flight wings deform separately; the tail fans and the feet articulate for perching, walking and flight. Modes: idle, perch, walk, hop, fly, glide, peck, call and talk. The beak opens independently with coordinated throat movement. Neutral SVG is self-contained, and the existing crow and missions remain unchanged.
+
+### Western jackdaw
+
+Reusable jackdaw for the jackdaw fables, distinct from both crow and raven. Its compact body, silver-grey nape, dark cap and face, pale ivory-blue iris, short bill, compact graduated tail and layered blue-grey feathers form a separate character. The wings deform independently, the tail fans, and the four toes and claws on each foot articulate during perching, walking, hopping and flight. Modes: idle, perch, walk, hop, fly, glide, peck, call and talk. Neutral SVG is self-contained; no existing character or mission is changed.
