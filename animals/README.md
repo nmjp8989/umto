@@ -79,3 +79,7 @@ Pig, horse, donkey, bear/deer, duck/swan and peacock use shared velocity-matched
 ### Refined woodland portraits and owl
 
 Bear and chital stag artwork was rebuilt with shared trunk/limb colour coordinates, faded shoulder outlines, more organic contours, larger natural eyes and species-specific facial markings. Their existing velocity-matched locomotion stays intact, with softer blink transitions and redesigned jaws. The owl is a front-facing great horned owl with radial facial feathers, amber irises, ear tufts, barred breast/wing markings and detailed talons. Its own `owl/rig.js` supplies idle, fly, glide and talk, with ten articulated feather shapes on each wing. Explicit flight bounds include its full motion envelope. These are editable SVG profile/front illustrations, not a full 3D turnaround or independent new mission render.
+
+### Owl preview correction
+
+The owl now starts in Fly mode unless reduced motion is requested. Selecting a motion explicitly always starts playback, even with automatic playback disabled by the system preference. Source versioning prevents the previous SVG from being reused with a newer rig. Flight and folded surfaces are switched explicitly, the beak opens vertically, and the motion envelope is expanded for the deeper wingbeat. Preview errors show the actual exception rather than a generic message.

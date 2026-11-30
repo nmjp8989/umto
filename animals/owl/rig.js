@@ -4,7 +4,7 @@
 const n=v=>Number(v.toFixed(2)),xy=(x,y)=>n(x)+' '+n(y);
 function wing(side,t,glide){
  const s=side==='left'?-1:1,phase=t/1050*Math.PI*2;
- const a=glide?-.14:-.12-.91*Math.sin(phase),lag=glide?0:Math.sin(phase-.55);
+ const a=glide?-.14:-.12-1.03*Math.sin(phase),lag=glide?0:Math.sin(phase-.55);
  const c=Math.cos(a),si=Math.sin(a),p=(u,v)=>{
   const bend=Math.max(0,u-65)/100,y=v+lag*bend*bend*16;
   return xy(s*(37+c*u-si*y),-76+si*u+c*y);
@@ -33,12 +33,13 @@ function apply(parts,root,mode,t){
  set('tuft-left','transform','rotate('+n(p.tuft)+' -27 -125)');
  set('tuft-right','transform','rotate('+n(-p.tuft)+' 27 -125)');
  set('eyes','opacity',n(1-p.blink));set('lids','opacity',n(p.blink));
- set('lower-beak','transform','rotate('+n(p.beak)+' 0 -91)');
+ set('lower-beak','transform','translate(0 '+n(p.beak*.28)+')');
  set('tail','transform','rotate('+n(p.tail)+' 0 -28)');
  set('feet','transform',p.flying?'translate(0 -25) scale(1 .7)':'translate(0 0) scale(1 1)');
+ set('folded-wings','display',p.flying?'none':'inline');
  set('folded-wings','opacity',p.flying?0:1);
  for(const side of ['left','right']){
-  const q=p[side];set(side+'-flight','opacity',p.flying?1:0);
+  const q=p[side];set(side+'-flight','display',p.flying?'inline':'none');set(side+'-flight','opacity',p.flying?1:0);
   for(let i=0;i<q.feathers.length;i++)for(const [k,key] of [['d','feather'],['line','shaft'],['band','band']])set(side+'-'+key+'-'+i,'d',q.feathers[i][k]);
   set(side+'-cover','d',q.cover);set(side+'-detail','d',q.detail);
  }
