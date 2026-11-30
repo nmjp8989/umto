@@ -359,3 +359,7 @@ Independent adult male cattle character with reddish-brown coat, exaggerated mus
 ### Calf (Indian zebu-inspired)
 
 Independent juvenile bovine with a tawny and cream coat, modest developing shoulder hump, rounded head, large floppy ears, small horn buds, wide pink-brown muzzle, slender articulated legs, cloven hooves and a shorter tufted tail. Neck and dewlap deform with the head, and overlapping shared-coat shapes conceal near-limb seams. Modes: idle, walk, trot, run, jump, graze, sleep, moo and talk. The jump has preparatory crouch, airborne tuck and recovery; sleeping folds the legs and lowers the body. Mooing is visual only. Neutral SVG is self-contained; adult cattle and missions remain unchanged.
+
+### Stag (red deer-inspired)
+
+Separate adult male deer with branching tapered antlers, chestnut coat, darker textured neck ruff, pale rump and underside, elongated narrow face, expressive amber-brown eye, independently articulated ears, slender legs and cloven hooves. The antlers use continuous hand-drawn branch silhouettes attached to the skull. Deforming torso and neck maintain the shoulder connection through head movement. Modes: idle, walk, trot, run, leap, alert, graze, sleep, bellow and talk. Leaping uses a preparatory crouch, airborne reach, landing and recovery; sleep lowers the torso and folds the legs. Bellowing is animation-only, with independently controllable jaw opening for story narration. Existing deer and missions remain unchanged.
