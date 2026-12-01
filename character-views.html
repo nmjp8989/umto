@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Character views · Umto</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#252b29;font:16px system-ui,sans-serif}main{max-width:1400px;margin:auto;padding:24px clamp(16px,4vw,60px) 60px}nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #c9c9bd;padding-bottom:16px}nav strong{font-size:23px}a{color:#305945}h1{font:600 clamp(30px,5vw,54px) Georgia,serif;margin:30px 0 18px}label{display:inline-flex;gap:7px;align-items:center;margin:0 16px 8px 0}select{border:1px solid #b9c1b8;border-radius:8px;background:white;padding:8px;color:inherit;font:inherit}h2{font:600 24px Georgia,serif;margin:26px 0 10px}.strip{display:grid;grid-template-columns:repeat(5,minmax(132px,1fr));gap:8px;overflow:auto;padding-bottom:8px}figure{margin:0;background:#fff;border:1px solid #dadbd0;border-radius:12px;overflow:hidden}img{display:block;width:100%;aspect-ratio:3/5;object-fit:contain;background:#eef0e9}figcaption{text-align:center;padding:8px;font-size:13px}iframe{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+</style></head><body><main><nav><strong>Umto</strong><a href="./">Open character studio</a></nav>
+<h1>Character views</h1>
+<label>Character <select id="cast" disabled><option value="">Featured cast</option></select></label>
+<label>Framing <select id="crop"><option value="full">Full costume</option><option value="head">Face close-up</option></select></label>
+<p id="status" role="status">Loading studio artwork…</p><div id="rows"></div></main>
+<script>
+const cast=document.querySelector('#cast'),crop=document.querySelector('#crop'),rows=document.querySelector('#rows'),statusText=document.querySelector('#status');
+const views=[['profileLeft','Left profile'],['left','Left ¾'],['front','Front'],['right','Right ¾'],['profileRight','Right profile']];
+const featured=['kid-meher','adult-harpreet','adult-fatima','kid-amir'];
+let revision=0,urls=[],api;
+async function paint(){
+ const current=++revision;
+ rows.replaceChildren();
+ urls.forEach(url=>URL.revokeObjectURL(url));urls=[];
+ const people=cast.value?api.people.filter(p=>p.id===cast.value):featured.map(id=>api.people.find(p=>p.id===id)).filter(Boolean);
+ statusText.textContent='Drawing character views…';
+ try{
+  for(const person of people){
+   const section=document.createElement('section'),heading=document.createElement('h2'),strip=document.createElement('div');
+   heading.textContent=person.name;strip.className='strip';section.append(heading,strip);rows.append(section);
+   for(const [view,label] of views){
+    await new Promise(resolve=>setTimeout(resolve,0));
+    if(current!==revision)return;
+    const source=api.draw(person.id,view,crop.value);
+    const url=URL.createObjectURL(new Blob([source],{type:'image/svg+xml'}));urls.push(url);
+    const figure=document.createElement('figure'),image=new Image(),caption=document.createElement('figcaption');
+    image.alt=person.name+' · '+label;image.src=url;caption.textContent=label;figure.append(image,caption);strip.append(figure);
+    await image.decode();
+    if(current!==revision)return;
+   }
+  }
+  statusText.textContent=people.length+' character'+(people.length===1?'':'s')+' · 5 views each';
+ }catch(error){if(current===revision)statusText.textContent='Could not draw these views. Reload to try again.';console.error(error)}
+}
+const frame=document.createElement('iframe');
+frame.title='Studio renderer';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
+frame.onload=()=>{
+ try{
+  api=frame.contentWindow.eval(`({
+   people:premadeCharacters.map(({id,name})=>({id,name})),
+   draw(id,view,framing){
+    applyPremade(premadeCharacters.find(p=>p.id===id));state.framing=framing;cameraView=view;applyColours(true);
+    const art=svg.cloneNode(true);art.querySelector('#background')?.remove();art.removeAttribute('style');
+    art.setAttribute('viewBox',framing==='head'?'125 0 1004 1220':'-50 -90 1354 2440');
+    return new XMLSerializer().serializeToString(art);
+   }
+  })`);
+  for(const p of api.people)cast.add(new Option(p.name,p.id));
+  cast.disabled=false;cast.onchange=crop.onchange=paint;paint();
+ }catch(error){statusText.textContent='Could not load the studio. Reload to try again.';console.error(error)}
+};
+frame.src='index.html?characterViews=1';document.body.append(frame);
+</script></body></html>
