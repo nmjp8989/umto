@@ -329,3 +329,21 @@ function formalAchkanCuffSvg(fore,cloth){
  }
  return a;
 }
+
+// Left-facing construction. The chest and front closures sit ahead of the
+// shoulder socket. Keep hems at the same height as the trouser occlusion.
+function leftProfileBodiceSvg(){
+ const t=garmentTemplate(),hem=t.hem,front=420-t.flare,back=800+t.flare;
+ const neck='M552 825 Q602 858 681 829 L678 963 Q686 993 720 1014 L656 1082 L514 1036 Q553 989 552 948Z';
+ const outline=`M544 989 Q584 1027 668 997 Q747 994 776 1050 C809 1144 775 1248 770 1301 Q769 1371 ${back} ${hem} Q626 ${hem+25} ${front} ${hem} Q452 1336 444 1250 Q407 1184 425 1122 Q452 1039 544 989Z`;
+ let art=rigFill(neck,'url(#skinFill)')+rigFill(outline)+rigDetail('M544 989 Q584 1027 668 997',4);
+ if(t.buttons){
+  art+=rigDetail(`M541 1000 Q421 1120 445 1217 L${front+20} ${hem-16}`,3);
+  for(let i=0;i<4;i++)art+=`<circle cx="${[479,453,445,439][i]}" cy="${1075+i*77}" r="5" fill="${bodyShade(rigCloth(),.50)}"/>`;
+ }
+ if(t.neck==='collar')art+=rigFill('M538 982 Q583 1016 661 982 L639 1026 L549 1060 L519 1011Z',bodyShade(rigCloth(),.12))+rigDetail('M519 1011 L549 1060 L639 1026',4);
+ if(t.neck==='hood')art+=rigFill('M541 998 Q610 1007 681 958 Q754 928 788 988 Q805 1025 762 1078 Q691 1073 654 1027 Q594 1039 541 1011Z',bodyShade(rigCloth(),.12))+rigDetail('M541 1008 Q649 1044 724 986 M520 1029 L494 1134',5);
+ if(t.pouch)art+=rigDetail('M448 1298 L493 1290 Q503 1335 531 1363 L522 1398 L423 1401',4);
+ if(t.belt)art+=rigDetail('M442 1340 Q598 1361 775 1343',11);
+ return art+rigDetail(`M${front+4} ${hem-18} Q627 ${hem+7} ${back-3} ${hem-18}`,3);
+}

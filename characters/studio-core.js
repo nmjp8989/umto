@@ -257,11 +257,39 @@ function profileHoodSvg(id,key,colour){
  if(key==='keffiyeh')art+=`<path d="M470 420 Q640 372 812 420" fill="none" stroke="#211d1d" stroke-width="16" stroke-linecap="round"/>`;
  return art;
 }
+function profileBraidSvg(front){
+ if(front)return '<path d="M425 661 C390 570 403 414 460 346 C542 251 711 255 770 366 Q809 425 790 507 Q751 483 720 440 C678 510 620 519 587 571 Q562 608 558 632 Q532 598 511 626 Q494 650 510 689 Q467 710 425 661Z" fill="url(#hairFill)" stroke="#241f21" stroke-width="6"/><path d="M430 579 Q421 426 547 347 M492 482 Q535 403 620 356 M727 358 Q768 403 777 458" fill="none" stroke="#fff" opacity=".14" stroke-width="5" stroke-linecap="round"/>';
+ const locks=Array.from({length:8},(_,i)=>{
+  const x=454-i*5,y=646+i*45,w=53-i*3;
+  return `<path d="M${x} ${y} q${w} -3 ${w} 28 q0 27 -${w} 54 q-${w} -15 -${w} -44 q5 -28 ${w} -38Z" fill="url(#hairFill)" stroke="#16141a" stroke-width="4"/><path d="M${x-w+6} ${y+28} q${w} 9 ${w+8} 38" fill="none" stroke="#ffffff" opacity=".13" stroke-width="3"/>`;
+ }).join('');
+ return locks+'<path d="M397 1029 Q406 1053 389 1082 Q422 1079 434 1030Z" fill="url(#hairFill)"/><path d="M397 1030 L433 1033" stroke="#a87845" stroke-width="10"/>';
+}
+function profileDumallaSvg(){
+ const col=state.headwearColour,fold=bodyShade(col,.30);
+ return `<g stroke-linejoin="round"><path d="M416 649 C367 591 366 491 403 385 C437 281 496 188 584 168 C674 145 742 200 785 297 C825 385 831 472 794 521 Q755 507 733 496 Q620 512 553 583 Q476 593 448 664Z" fill="${col}" stroke="#25232a" stroke-width="7"/><path d="M399 559 Q495 474 779 407 M391 509 Q511 411 772 359 M399 449 Q514 367 750 312 M416 382 Q527 311 722 270 M446 312 Q554 260 692 231 M406 607 Q521 506 792 454" fill="none" stroke="${fold}" stroke-width="6" stroke-linecap="round"/></g>`;
+}
 function profileLayer(id,original,turn){
  const reflect=art=>turn>0?art:`<g transform="translate(1254 0) scale(-1 1)">${art}</g>`;
  const place=(x,scale,source,art)=>reflect(`<g transform="translate(${x} 0) scale(${scale} 1) translate(${-source} 0)">${art}</g>`);
  const eye=art=>`<g clip-path="url(#anitoonsEyeLeft)">${art}</g>`;
  const clipped=art=>reflect(`<g clip-path="url(#anitoonsProfileFace)">${art}</g>`);
+ if(turn<0){
+  if((id==='frontHair'||id==='hairBack')&&['sideBraid','indianSideBraid'].includes(state.hair))return reflect(profileBraidSvg(id==='frontHair'));
+  if(id==='headwearFront'&&state.headwear==='dumalla')return reflect(profileDumallaSvg());
+  if(id==='headwearBack'&&['hijab','wrappedHijab'].includes(state.headwear))return '';
+  if(id==='headwearFront'&&['hijab','wrappedHijab'].includes(state.headwear)){
+   const cloth=state.headwearColour;
+   return reflect(`<path d="M424 537 C405 376 499 272 627 273 Q759 270 797 436 Q803 465 788 505 Q754 447 707 451 C631 458 587 547 590 660 Q591 762 657 820 Q707 865 767 840 Q759 888 729 916 Q715 950 764 996 L829 1061 Q759 1123 642 1110 Q533 1090 441 1043 Q492 955 464 851 Q429 713 424 537Z" fill="${cloth}" stroke="#382e35" stroke-width="6" stroke-linejoin="round"/><path d="M483 769 Q517 929 724 971 M481 882 Q564 1012 762 1030 M485 984 Q577 1059 692 1078" fill="none" stroke="${bodyShade(cloth,.25)}" stroke-width="6" stroke-linecap="round"/>`);
+  }
+  if(id==='face'){
+   const nose={small:[803,806,681],round:[826,846,683],straight:[829,834,680],broad:[822,845,689],upturned:[821,841,673],flat:[798,809,685],nostrils:[814,826,685]}[state.nose]||[820,835,682];
+   const contour=PROFILE_FACE_D.replace('820 657 Q835 671 819 682',`${nose[0]} 657 Q${nose[1]} 671 ${nose[0]-1} ${nose[2]}`);
+   const earScale=state.ears==='small'?.76:1;
+   const ear=state.ears==='pointed'?'<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6"/>':profileEarSvg();
+   return reflect(`<path d="${contour}" fill="url(#skinFill)" stroke="#44332e" stroke-width="6"/><g transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${ear}</g>`);
+  }
+ }
  switch(id){
  case 'face':
   return reflect((PROFILE_HOOD_KEYS.includes(state.headwear)?`<path d="${PROFILE_HOOD_OPENING}" fill="url(#skinFill)" stroke="none"/>`:'')+profileNeckSvg()+`<path d="${PROFILE_FACE_D}" fill="url(#skinFill)" stroke="#44332e" stroke-width="6" stroke-linejoin="round"/>`+profileEarSvg());

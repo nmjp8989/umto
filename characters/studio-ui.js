@@ -26,6 +26,7 @@ function selectCameraView(view){
  const animatedArms=document.getElementById('headshotArms');if(animatedArms)animatedArms.remove();
  for(const b of cameraRow.querySelectorAll('[data-camera-view]'))b.setAttribute('aria-pressed',String(b.dataset.cameraView===view));
  render();
+ if(document.querySelector('.animating-screen')&&typeof drawAnimationPosters==='function')drawAnimationPosters();
  try{localStorage.setItem('anitoons-camera-view',view)}catch{}
 }
 cameraRow.querySelectorAll('[data-camera-view]').forEach(b=>b.onclick=()=>selectCameraView(b.dataset.cameraView));
