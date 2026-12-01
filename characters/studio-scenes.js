@@ -416,7 +416,7 @@ function drawSceneCastControls(){
   const options=all.map(p=>[p.id,p.name+(p.country?' · '+p.country:'')]);
   if(!options.some(([id])=>id===actor.id)&&archivedCharacterPresets.some(p=>p.id===actor.id))options.push([actor.id,scenePreset(actor.id).name+' · existing scene']);
   select('Character','id',options).className='scene-character';
-  select('Action','action',Object.entries(sceneActions));select('Facing','view',[['right','Right ¾'],['front','Front'],['left','Left ¾']]);select('Body size','bodyType',Object.entries(catalogs.bodyType));
+  select('Action','action',Object.entries(sceneActions));select('Facing','view',[['profileRight','Right profile'],['right','Right ¾'],['front','Front'],['left','Left ¾'],['profileLeft','Left profile']]);select('Body size','bodyType',Object.entries(catalogs.bodyType));
   const label=document.createElement('label');label.textContent='Move left / right';label.className='scene-character';const slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=100;slider.value=actor.position;slider.setAttribute('aria-label',`Position for character ${i+1}`);slider.style.width='100%';slider.oninput=()=>{actor.position=+slider.value;layoutSceneActors();persistScene();};label.append(slider);grid.append(label);
   if(actor.id==='current'){const refresh=document.createElement('button');refresh.type='button';refresh.textContent='Use latest customizations';refresh.onclick=()=>{pauseScene();actor.appearance=JSON.parse(JSON.stringify(state));rebuildSceneCast();persistScene();};grid.append(refresh);}
   card.append(grid);root.append(card);

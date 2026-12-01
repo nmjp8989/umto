@@ -18,7 +18,7 @@ document.getElementById('previewMount').append(document.getElementById('stage'))
 
 const cameraRow=document.createElement('div');
 cameraRow.className='camera-row';
-cameraRow.innerHTML='<span class="camera-label">CAMERA VIEW</span><div class="camera-options" role="group" aria-label="Camera view"><button type="button" data-camera-view="left" aria-pressed="false">◀ Left ¾</button><button type="button" data-camera-view="front" aria-pressed="true">Front</button><button type="button" data-camera-view="right" aria-pressed="false">Right ¾ ▶</button></div>';
+cameraRow.innerHTML='<span class="camera-label">CAMERA VIEW</span><div class="camera-options" role="group" aria-label="Camera view"><button type="button" data-camera-view="profileLeft" aria-pressed="false">Left profile</button><button type="button" data-camera-view="left" aria-pressed="false">◀ Left ¾</button><button type="button" data-camera-view="front" aria-pressed="true">Front</button><button type="button" data-camera-view="right" aria-pressed="false">Right ¾ ▶</button><button type="button" data-camera-view="profileRight" aria-pressed="false">Right profile</button></div>';
 document.getElementById('previewMount').after(cameraRow);
 function selectCameraView(view){
  if(!Object.hasOwn(cameraDirections,view))return;
