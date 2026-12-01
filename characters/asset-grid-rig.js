@@ -32,13 +32,17 @@
   const node=createSceneActor(actor,++serial);
   node.svg.setAttribute('overflow','hidden');
   node.svg.setAttribute('aria-label',groups[part][0]+' · '+key);
-  return {actor,node,part,key};
+  const floorDrop=sceneWithState(actor,()=>floorPostureOffset(action));
+  return {actor,node,part,key,floorDrop};
  }
  function paint(card,action,t){
   if(action==='stand'&&!['handPose','handSurface'].includes(card.part))return;
   const {node,actor,part,key}=card;
   sceneWithState(actor,()=>{
    const p=reactionPose(action==='talk'?'explain':action,t);
+   if(action==='walk'){
+    p.y=-3*(1-Math.cos(t*Math.PI*4/1.2));p.mouth='smile';
+   }
    if(action==='talk')Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O','U','MBP'],t,7));
    if(part==='mouth'){p.mouth=key;p.mouthFrom=key;p.mouthMix=1}
    if(part==='brows')p.brows=key;
