@@ -154,7 +154,7 @@ function glassesSvg(key=state.glasses,frame=state.glassesColour,lens=state.lensC
  * every feature at the centre. All attached layers use the same projection.
  * It remains an illustration of a turn, not reconstructed hidden 3D geometry.
  */
-const cameraDirections={left:-1,front:0,right:1};
+const cameraDirections={profileLeft:-1,left:-1,front:0,right:1,profileRight:1};
 let cameraView='front';
 const cameraAnimatedLayerIds=['hairBack','headwearBack','earLeft','earRight','eyebrowGroup','eyeGroup','noseGroup','beardGroup','moustacheGroup','mouthGroup','glassesGroup','frontHair','headwearFront'];
 const cameraFace=document.getElementById('face');
@@ -233,9 +233,27 @@ function projectTorsoMarkup(original,turn){
   return `<g transform="matrix(${scale} 0 ${-.12*turn} 1 ${shift} 0)"><g clip-path="url(#anitoonsCameraStrip${i})">${original}</g></g>`;
  }).join('');
 }
+// Draw the visible contour in right-facing coordinates, then reflect for left.
+function profileLayer(id,original,turn){
+ const reflect=art=>turn>0?art:`<g transform="translate(1254 0) scale(-1 1)">${art}</g>`;
+ const place=(x,scale,source,art)=>reflect(`<g transform="translate(${x} 0) scale(${scale} 1) translate(${-source} 0)">${art}</g>`);
+ const eye=art=>`<g clip-path="url(#anitoonsEyeLeft)">${art}</g>`;
+ switch(id){
+ case 'face':
+  return reflect('<path d="M445 579 C421 449 479 334 613 327 C734 321 788 416 781 518 Q776 566 787 601 Q795 635 820 657 Q835 671 819 682 Q808 690 787 692 Q779 705 786 723 Q800 735 790 748 Q783 755 788 765 Q796 774 783 786 Q775 792 775 810 Q774 846 735 855 Q677 866 617 837 C530 808 473 743 445 579Z" fill="url(#skinFill)" stroke="#44332e" stroke-width="6" stroke-linejoin="round"/><path d="M562 638 C545 608 507 616 509 655 Q512 694 547 704 M526 652 Q543 639 548 663" fill="none" stroke="#976c57" stroke-width="6" stroke-linecap="round"/>');
+ case 'earLeft': case 'earRight': case 'noseGroup': return '';
+ case 'eyeGroup': case 'eyebrowGroup': return place(747,.58,548,eye(original));
+ case 'glassesGroup': return place(750,.65,548,eye(original))+reflect('<path d="M706 600 L548 639" fill="none" stroke="'+(state.glassesColour||'#443b38')+'" stroke-width="8" stroke-linecap="round"/>');
+ case 'mouthGroup': return place(765,.38,627,original);
+ case 'moustacheGroup': return place(750,.42,627,original);
+ case 'beardGroup': return place(670,.62,627,original);
+ default: return place(614,.83,627,original);
+ }
+}
 function projectCameraMarkup(id,original,view=cameraView){
  if(view==='front'||!original)return original;
  const turn=cameraDirections[view];
+ if(view==='profileLeft'||view==='profileRight')return profileLayer(id,original,turn);
  if(id==='torso')return projectTorsoMarkup(original,turn);
  if((id==='earRight'&&turn>0)||(id==='earLeft'&&turn<0))return '';
  // Keep each eye and brow as one shape on the curved surface: a moderate
