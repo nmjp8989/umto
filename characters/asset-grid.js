@@ -1,5 +1,12 @@
 'use strict';
 (()=>{
+ // Keep the iframe and its adapter on the public grid's renderer revision.
+ const revision=new URL(document.currentScript.src).searchParams.get('v');
+ function source(path){
+  const url=new URL(path,document.baseURI);
+  if(revision)url.searchParams.set('v',revision);
+  return url.href;
+ }
  const byId=id=>document.getElementById(id);
  const action=byId('action'),person=byId('person'),group=byId('group'),crop=byId('crop'),filter=byId('filter');
  const time=byId('time'),play=byId('play'),clock=byId('clock'),grid=byId('grid'),status=byId('status');
@@ -89,7 +96,7 @@
  }
  const frame=document.createElement('iframe');frame.title='Studio renderer';frame.tabIndex=-1;frame.setAttribute('aria-hidden','true');
  frame.onload=()=>{
-  const script=frame.contentDocument.createElement('script');script.src='characters/asset-grid-rig.js';
+  const script=frame.contentDocument.createElement('script');script.src=source('characters/asset-grid-rig.js');
   script.onload=()=>{
    rig=frame.contentWindow.assetGridRig;
    if(!rig){status.textContent='The studio renderer could not start.';return}
@@ -105,5 +112,5 @@
   script.onerror=()=>{status.textContent='The asset grid could not load.'};
   frame.contentDocument.head.append(script);
  };
- frame.src='index.html?assetGrid=1';document.body.append(frame);
+ frame.src=source('index.html?assetGrid=1');document.body.append(frame);
 })();
