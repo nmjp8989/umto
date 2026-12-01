@@ -17,12 +17,16 @@
  function stop(){playing=false;cancelAnimationFrame(raf);play.textContent='Play'}
  function bounds(card){
   const {node,floorDrop}=card,head=node.layers.face.getBBox();
-  const center=head.x+head.width/2,top=head.y+floorDrop;
-  const face=crop.value==='face';
-  // Use a stable crop for each character and posture. Head motion must stay
-  // visible without making the camera chase each nod or walking frame.
-  const height=face?head.height*1.94:2350-(top-head.height*.58);
-  const width=height*.75,y=top-head.height*(face?.55:.58);
+  // Fit the actual crown, bun, brim and back of the head at the selected size.
+  // Long strands extend into the torso. A face close-up stays anchored on the face.
+  const boxes=[head,...['frontHair','hairBack','headwearFront','headwearBack'].map(id=>node.layers[id].getBBox()).filter(b=>b.width&&b.height)];
+  const left=Math.min(...boxes.map(b=>b.x)),right=Math.max(...boxes.map(b=>b.x+b.width));
+  const top=Math.min(...boxes.map(b=>b.y))+floorDrop;
+  const face=crop.value==='face',margin=head.height*.1;
+  const y=top-(face?margin:head.height*.25);
+  const bottom=face?head.y+floorDrop+head.height*1.35:2350;
+  const height=Math.max(bottom-y,(right-left+2*margin)/.75);
+  const center=(left+right)/2,width=height*.75;
   node.svg.setAttribute('viewBox',[center-width/2,y,width,height].join(' '));
  }
  function paint(card){rig.paint(card,action.value,Number(time.value))}

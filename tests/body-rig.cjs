@@ -56,6 +56,36 @@ const result=await p.evaluate(async()=>{
  }
  Object.assign(state,originalLook);
  sample.remove();
+ // Check visible joints in the assembled left profile, including the garment clip.
+ const beforeProfile={...state},previousView=cameraView;
+ try{
+  cameraView='profileLeft';
+  Object.assign(state,{framing:'full',pose:'relaxed',armPose:'rest',bodyType:'child',bottom:'churidar'});
+  for(const shirt of ['kurti','formalAchkan','maxiDress']){
+   state.shirt=shirt;render();
+   const clip=document.querySelector('#torso [data-leg-occlusion]');
+   for(let frame=0;frame<12;frame++){
+    poseWalking(frame/10);
+    for(const knee of document.querySelectorAll('#torso [data-rig-knee]')){
+     const joint=new DOMPoint(0,0).matrixTransform(knee.getScreenCTM());
+     const point=joint.matrixTransform(knee.closest('[clip-path]').getScreenCTM().inverse());
+     if(!clip.isPointInFill(point))throw Error('Clipped profile knee '+shirt+' at '+frame);
+    }
+   }
+  }
+  for(const key of ['talk','explain','explainLeft','explainRight','explainAlternate','point','wave']){
+   for(const time of [.72,1.35,2.02]){
+    const pose=reactionPose(key,time);
+    setBodyArmPose(pose.arms,pose.hands||{});
+    for(const arm of document.querySelectorAll('#torso [data-rig-arm]')){
+     const wrist=arm.querySelector('[data-rig-wrist]');
+     const x=new DOMPoint(0,0).matrixTransform(wrist.getScreenCTM()).x;
+     const socket=new DOMPoint(0,48).matrixTransform(arm.getScreenCTM()).x;
+     if(x>socket+.03)throw Error('Profile wrist behind shoulder during '+key+' at '+time);
+    }
+   }
+  }
+ }finally{Object.assign(state,beforeProfile);cameraView=previousView;render();}
  const chunni=await checkChunniDrape();
  for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}
  if(premadeCharacters.filter(p=>p.id.startsWith('india-')).length!==8)throw Error('Indian presets missing');

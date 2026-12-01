@@ -112,6 +112,11 @@ function bottomProfile(){const p=BOTTOMS[state.bottom]||BOTTOMS.straight;return 
 // Hide the covered leg area using the actual curved hem, with an underlap.
 // Clip in torso coordinates: legs have a separate length transform.
 function garmentLegClipPath(seconds=0,view=cameraView){
+ if(view==='profileLeft'){
+  // The dress or skirt is painted over the legs. Keep the advancing knee
+  // outside its hem visible, with an underlap from the waist to the floor.
+  return 'M-1000 1360 H2254 V4000 H-1000Z';
+ }
  const t=garmentTemplate(),b=bottomProfile(),skirt=b.skirt&&b.hem>t.hem;
  const hem=skirt?b.hem:t.hem,half=skirt?200+b.flare:218+t.flare;
  const turn=cameraDirections[view]||0,phase=seconds*Math.PI*2/1.2;

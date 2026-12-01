@@ -111,11 +111,34 @@ function extendAnimationPose(key,t,w,p,armWeight){
  if(key==='dance')Object.assign(p,{mouth:'laugh',eyes:'happy',x:12*beat*w,angle:5*beat*w,y:-8*pulse*w,body:0,arms:{left:[-25+8*beat,-93+18*beat,10*beat],right:[-25-8*beat,-93-18*beat,-10*beat]},hands:{left:hand('open','palm'),right:hand('victory','palm')}});
  if(key==='breathe')Object.assign(p,{mouth:'closed',eyes:'sleepy',y:-4*Math.sin(t*1.75)*w,body:-3*Math.sin(t*1.75)*w,arms:{left:[-3,0,0],right:[-3,0,0]},hands:{left:hand('relaxed','palm'),right:hand('relaxed','palm')}});
  if(key==='sleepy')Object.assign(p,{mouth:t>1.4&&t<2.3?'O':'closed',eyes:t>1?'closed':'sleepy',brows:'sad',y:8*w,angle:5*w});
- if(key==='explain')Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O'],t,6));
+ if(key==='talk')Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O','U','MBP'],t,7));
+ else if(key==='explain')Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O'],t,6));
  else if(key.startsWith('explain'))Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O','EE'],t,6));
  else if(key==='countOne')Object.assign(p,UmtoMotion.speechPose(['closed','EE','A'],t,5));
+ if(cameraView.startsWith('profile')){
+  const direction=cameraDirections[cameraView];
+  const near=direction<0?'right':'left',far=direction<0?'left':'right';
+  if(key==='nod'){
+   // A deliberate dip of the chin, then a smaller answering nod.
+   const pulse=(center,width)=>Math.exp(-((t-center)**2)/(2*width*width));
+   const dip=(pulse(.72,.21)+.66*pulse(1.54,.23))*w;
+   p.angle=direction*10.5*dip;p.y=2*dip;p.gazeY=34*dip;
+  }
+  if(key==='shake'){
+   // Yaw around the neck; the near eye travels slightly across the cheek.
+   const swing=Math.sin((t-.08)*5.5)*Math.exp(-Math.max(0,t-.7)*.74)*w;
+   p.yaw=swing;p.x=direction*4*swing;p.angle=direction*.85*swing;
+   p.gazeX=direction*54*swing;p.mouth='closed';p.brows='neutral';
+  }
+  if(key==='talk'||key==='explain'){
+   const talking=key==='talk',beat=Math.sin(t*3.4);
+   p.arms={[near]:[-32+7*beat,-69-11*beat,-9+5*beat],
+           [far]:talking?[-5,-9,1]:[-17-4*beat,-36+6*beat,6]};
+   p.hands={[near]:hand('palmUp','up'),[far]:hand(talking?'relaxed':'open',talking?'edge':'palm')};
+  }
+ }
  if(p.arms){
-  let rest=restingBodyPose();
+  let rest=restingBodyPose('front');
   if(key==='explainHeart'){
    // Keep the supporting hand slightly away from the torso during entry
    // and release too, rather than returning to a hidden far-side pose.
@@ -124,6 +147,7 @@ function extendAnimationPose(key,t,w,p,armWeight){
    rest={[chest]:[-7,-3,0],[offering]:[-16,-8,-3]};
   }
   for(const side of ['left','right']) p.arms[side]=blendGestureArm(rest[side],p.arms[side],armWeight);
+  p.arms=gestureArmsForView(p.arms);
   if(armWeight<.12)p.hands=null;
  }
  return p;
@@ -158,9 +182,19 @@ function walkingStep(seconds,side,weight=1){
 function poseWalkingGarment(seconds,root=document,weight=1){
  const groups=root.querySelectorAll('#torso [data-moving-garment]');
  const phase=seconds*Math.PI*2/1.2;
+ const profile=cameraView==='profileLeft';
+ const kneeReach=profile?Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
  const sway=12*Math.sin(phase)*weight,flutter=5*Math.sin(phase*2)*weight;
  for(const group of groups){const hem=+group.dataset.clothHem||garmentTemplate().hem;
  const progress=y=>Math.max(0,Math.min(1,(y-1400)/Math.max(120,hem-1400)));
+ // Let the leading edge drape over the advancing knee; keep the shoulder
+ // and the back edge registered. Use the same map on fabric seams and trim.
+ const clothX=(x,y)=>{
+  const q=progress(y),swing=sway*q+(x-627)*.035*q*weight*(1-Math.cos(phase*2));
+  const front=Math.max(0,Math.min(1,(690-x)/280));
+  const drape=profile?UmtoMotion.smooth((y-1450)/270)*front*kneeReach*1.88:0;
+  return x+swing-drape;
+ };
  const counts={M:2,L:2,H:1,V:1,C:6,Q:4,S:4,T:2,Z:0};
  for(const path of group.querySelectorAll('path')){
   if(!path.dataset.restPath)path.dataset.restPath=path.getAttribute('d');
@@ -170,13 +204,13 @@ function poseWalkingGarment(seconds,root=document,weight=1){
    const token=tokens[j];if(/^[a-zA-Z]$/.test(token)){cmd=token;i=0;continue;}
    const index=i++%(counts[cmd]||1);
    if(cmd==='V'){y=+token;tokens[j]=String(y+flutter*progress(y));}
-   else if(cmd==='H'){x=+token;tokens[j]=String(x+sway*progress(y));}
-   else if(index%2===0){x=+token;y=Number(tokens[j+1]);const q=progress(y);tokens[j]=String(x+sway*q+(x-627)*.035*q*weight*(1-Math.cos(phase*2)));}
+   else if(cmd==='H'){x=+token;tokens[j]=String(clothX(x,y));}
+   else if(index%2===0){x=+token;y=Number(tokens[j+1]);tokens[j]=String(clothX(x,y));}
    else tokens[j]=String(+token+flutter*progress(+token));
   }
   path.setAttribute('d',tokens.join(' '));
  }
- for(const el of group.querySelectorAll('circle,ellipse')){if(!el.dataset.restCx){el.dataset.restCx=el.getAttribute('cx');el.dataset.restCy=el.getAttribute('cy');}const x=+el.dataset.restCx,y=+el.dataset.restCy,q=progress(y);el.setAttribute('cx',x+sway*q+(x-627)*.035*q*weight*(1-Math.cos(phase*2)));el.setAttribute('cy',y+flutter*q);}
+ for(const el of group.querySelectorAll('circle,ellipse')){if(!el.dataset.restCx){el.dataset.restCx=el.getAttribute('cx');el.dataset.restCy=el.getAttribute('cy');}const x=+el.dataset.restCx,y=+el.dataset.restCy,q=progress(y);el.setAttribute('cx',clothX(x,y));el.setAttribute('cy',y+flutter*q);}
  }
 }
 function poseWalking(seconds,root=document,weight=1){
@@ -241,7 +275,7 @@ function animationPoster(key,index){
   const covered=state.headwear&&state.headwear!=='none'&&state.headwear!=='headband';
   const layers={face:cameraFaceOriginal,hairBack:covered?'':hairBack[state.hair],frontHair:covered?'':hairFront[state.hair],headwearBack:headwearBackSvg(state.headwear||'none'),headwearFront:headwearSvg(state.headwear||'none'),earLeft:ears[state.ears].L,earRight:ears[state.ears].R,eyebrowGroup:browSvg(p.brows),eyeGroup:animationEyesSvg(p),noseGroup:noseSvg(state.nose),beardGroup:jawBeardSvg(p.mouth),mouthGroup:mouthGroupMarkup(p.mouth),moustacheGroup:moustacheSvg(state.moustache,undefined,p.mouth),glassesGroup:glassesSvg()};
   for(const [id,art] of Object.entries(layers)){
-   const layer=clone.querySelector('#'+id);layer.innerHTML=cameraMarkup(id,art);layer.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`);
+   const layer=clone.querySelector('#'+id);layer.innerHTML=cameraMarkup(id,art);layer.setAttribute('transform',reactionHeadTransform(p,id));
   }
   poseChunniDrape({headwearBack:clone.querySelector('#headwearBack'),headwearFront:clone.querySelector('#headwearFront')},p,p.postureOffset||0);
   if(key==='walk'||key==='dance')poseWalking(key==='walk'?.26:.65,clone);
@@ -375,7 +409,7 @@ function paintSceneActorFace(node,p){
  update('mouthGroup',mouthKey,()=>mouthGroupMarkup(p.mouth,from,step));
  update('beardGroup',mouthKey,()=>jawBeardSvg(p.mouth,from,step));
  update('moustacheGroup',mouthKey,()=>moustacheSvg(state.moustache,undefined,p.mouth,from,step));
- for(const id of reactionHeadIds)node.layers[id]?.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`);
+ for(const id of reactionHeadIds)node.layers[id]?.setAttribute('transform',reactionHeadTransform(p,id));
  poseChunniDrape(node.layers,p,p.postureOffset||0);
 }
 function paintScene(seconds){
@@ -385,8 +419,8 @@ function paintScene(seconds){
   const node=scene.nodes[i];if(!node)return;
   const t=seconds+i*.23,action=actor.action,active=action!=='talk'||!scene.alternate||speaker===i;
   const p=action==='talk'&&scene.alternate&&active
-   ? reactionPose('explain',elapsed,turn,turn)
-   : reactionPose(action==='talk'?(active?'explain':'smile'):action==='listen'?'nod':action,t);
+   ? reactionPose(actor.view.startsWith('profile')?'talk':'explain',elapsed,turn,turn)
+   : reactionPose(action==='talk'?(active?(actor.view.startsWith('profile')?'talk':'explain'):'smile'):action==='listen'?'nod':action,t);
   if(action==='talk'&&active)Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O','EE','MBP'],t,7));
   if(action==='walk'||action==='dance')poseWalking(t*(action==='dance'?.7:1),node.scope);
   if(action!=='walk')setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},node.scope);

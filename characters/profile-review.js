@@ -33,7 +33,7 @@
  const choices={head:catalogs.head,bodyType:catalogs.bodyType,hair:catalogs.hair,headwear:catalogs.headwear,eyes:eyeStyles,brows:catalogs.brows,ears:catalogs.ears,nose:catalogs.nose,mouth:mouthStyles,glasses:catalogs.glasses,beard:beardNames,moustache:moustacheNames,shirt:topNames,dress:dressNames,bottom:catalogs.bottom,handPose:catalogs.handPose,handSurface:catalogs.handSurface};
  for(const [key] of Object.entries(choices))part.add(new Option(featureNames[key]||{beard:'Beard',moustache:'Moustache',handPose:'Hand pose',handSurface:'Hand view'}[key],key));
  for(const p of premadeCharacters)person.add(new Option(p.name,p.id));
- for(const [id,label] of headshotAnimations)action.add(new Option(label,id));
+ for(const [id,label] of [['talk','Talking'],...headshotAnimations])action.add(new Option(label,id));
  person.value='kid-meher';part.value='hair';
  const field=()=>({eyes:'eyeStyle',mouth:'mouthStyle',dress:'shirt'})[part.value]||part.value;
  function styles(){

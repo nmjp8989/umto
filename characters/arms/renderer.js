@@ -68,7 +68,7 @@ function rigArmSvg(side,view=cameraView){
 }
 
 function poseRigArm(arm,angles,spec,turn){
- const side=+arm.dataset.rigArm,view=spec.view||'palm',roll=angles[2]+(spec.roll||0);
+ const roll=angles[2]+(spec.roll||0);
  arm.querySelector('[data-rig-shoulder]').setAttribute('transform',`rotate(${angles[0]} 0 48)`);
  const elbow=`rotate(${angles[1]})`;
  arm.querySelector('[data-rig-elbow]').setAttribute('transform',elbow);
@@ -79,10 +79,13 @@ function poseRigArm(arm,angles,spec,turn){
   sleeve.setAttribute('d',longSleevePath(angles[1]));
  }
  arm.querySelector('[data-rig-wrist]').setAttribute('transform',`rotate(${roll})`);
+ // Preview cards can pin either property without changing the animated joints.
+ const pose=arm.dataset.previewHandPose||spec.pose,view=arm.dataset.previewHandView||spec.view||'palm';
+ const side=+arm.dataset.rigArm;
  const hand=arm.querySelector('[data-action-hand]'),depth=turn?(side===turn?.86:.96):1;
- const signature=[spec.pose,view,roll,depth].join(':');
+ const signature=[pose,view,roll,depth].join(':');
  if(hand.dataset.signature===signature)return;
- const shape=handSurface(spec.pose==='palm'?'relaxed':spec.pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'));
+ const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'));
  hand.dataset.signature=signature;hand.dataset.actionHand=shape.key;hand.dataset.handSurface=view;
  hand.setAttribute('transform',`scale(${shape.width} 1)`);
  hand.querySelector('[data-arm-skin]').setAttribute('d',shape.d);
@@ -97,12 +100,26 @@ function setBodyArmPose(poses,hands={},root=document){
   poseRigArm(arm,angles,typeof selected==='string'?{pose:selected,view:'palm'}:selected,turn);
  }
 }
-function restingBodyPose(){
+// Front-view gestures are authored in each arm's mirrored joint space.
+// In profile both elbows reach toward the face; the far arm has less reach.
+function gestureArmsForView(poses,view=cameraView){
+ if(view!=='profileLeft'&&view!=='profileRight')return poses;
+ const facing=cameraDirections[view];
+ function project(angles,side){
+  const [shoulder,elbow,wrist]=angles;
+  const sign=-facing*side,far=side===facing;
+  const upper=Math.min(150,Math.abs(shoulder))*(far?.84:1);
+  const bend=Math.min(172-upper,Math.abs(elbow));
+  return [sign*upper,sign*bend,-sign*wrist];
+ }
+ return {left:project(poses.left,-1),right:project(poses.right,1)};
+}
+function restingBodyPose(view=cameraView){
  const poses={left:[-3,0,0],right:[-3,0,0]};
  if(state.pose==='hip')poses.right=[-18,95,15];
  const p={rest:[-3,0,0],explain:[-33,-89,-8],present:[-36,-77,-10],point:[-51,-42,3],wave:[-45,-99,10]};
  if(state.armPose!=='rest')poses[state.gestureSide===1?'right':'left']=p[state.armPose]||p.rest;
- return poses;
+ return gestureArmsForView(poses,view);
 }
 function armGestureWeight(time,end){
  const ease=value=>{
@@ -118,8 +135,10 @@ function blendGestureArm(rest,goal,weight){
 }
 function poseTalkingArms(ms=0,duration=0){
  if(svg.dataset.animationFrame==='bust'){setBodyArmPose({left:[-3,0,0],right:[-3,0,0]});return;}
- const p=restingBodyPose();
- const which=state.gestureSide===1?'right':'left';
+ const p=restingBodyPose('front');
+ const profile=cameraView.startsWith('profile');
+ const near=cameraView==='profileLeft'?'right':'left';
+ const which=profile&&state.armPose==='rest'&&state.handPose==='auto'?near:state.gestureSide===1?'right':'left';
  let lift=0;
  if(duration>0&&state.talkGestures&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   lift=armGestureWeight(ms/1000,duration/1000);
@@ -127,7 +146,8 @@ function poseTalkingArms(ms=0,duration=0){
   p[which]=blendGestureArm(p[which],gesture,lift);
  }
  const hands=state.handPose!=='auto'?{[which]:{pose:state.handPose,view:state.handSurface==='auto'?'palm':state.handSurface}}:state.armPose==='point'?{[which]:{pose:'point',view:'palm'}}:state.armPose==='wave'?{[which]:{pose:'wave',view:'palm'}}:(lift>.13||['explain','present'].includes(state.armPose))?{[which]:{pose:'palmUp',view:'up'}}:{};
- setBodyArmPose(p,hands);
+ if(state.handSurface!=='auto'){hands[which]={pose:hands[which]?.pose||'relaxed',view:state.handSurface};}
+ setBodyArmPose(gestureArmsForView(p),hands);
 }
 function armRigSnapshot(){return {version:4,proportions:bodyShapeProfile(),coordinateSpace:'nested local joint coordinates',body:BODY_RIG,garment:garmentDesign(),pose:restingBodyPose()};}
 

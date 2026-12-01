@@ -27,9 +27,17 @@
    }
    if(part==='beard')look.moustache='none';
    if(part==='moustache')look.beard='none';
-   if(part==='handPose'||part==='handSurface'){look.gestureSide=1;look.armPose='present';}
+   if(part==='handPose'||part==='handSurface'){
+    look.gestureSide=1;look.handPose=part==='handPose'?key:'auto';look.handSurface=part==='handSurface'?key:'auto';
+    look.armPose=action==='stand'&&key!=='auto'?'present':'rest';
+   }
   }
   const node=createSceneActor(actor,++serial);
+  if((part==='handPose'||part==='handSurface')&&key!=='auto'){
+   const arm=node.scope.querySelector('#torso [data-rig-arm="1"]');
+   if(part==='handPose')arm.dataset.previewHandPose=key;
+   else arm.dataset.previewHandView=key;
+  }
   node.svg.setAttribute('overflow','hidden');
   node.svg.setAttribute('aria-label',groups[part][0]+' · '+key);
   const floorDrop=sceneWithState(actor,()=>floorPostureOffset(action));
@@ -39,7 +47,7 @@
   if(action==='stand'&&!['handPose','handSurface'].includes(card.part))return;
   const {node,actor,part,key}=card;
   sceneWithState(actor,()=>{
-   const p=reactionPose(action==='talk'?'explain':action,t);
+   const p=reactionPose(action,t);
    if(action==='walk'){
     p.y=-3*(1-Math.cos(t*Math.PI*4/1.2));p.mouth='smile';
    }
@@ -48,14 +56,6 @@
    if(part==='brows')p.brows=key;
    if(action==='walk'||action==='dance')poseWalking(action==='walk'?t:t*.7,node.scope);
    if(action!=='walk')setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},node.scope);
-   // Preserve the chosen hand even when an action specifies a different gesture.
-   if(part==='handPose'||part==='handSurface'){
-    const arm=node.scope.querySelector('#torso [data-rig-arm="1"]');
-    if(arm){
-     const angles=(p.arms||restingBodyPose()).right||[-18,-30,0];
-     poseRigArm(arm,angles,{pose:state.handPose==='auto'?'relaxed':state.handPose,view:state.handSurface==='auto'?'edge':state.handSurface},-1);
-    }
-   }
    if(action!=='stand'){
     paintSceneActorFace(node,p);
     node.layers.torso.setAttribute('transform','translate(0 '+p.body+')');

@@ -99,8 +99,9 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=cameraView){
  const hx=627+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
  const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift();
  const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot();
- const movingX=627+(hx-627)*cos-(hy-pivot)*sin+(pose.x||0);
- const movingY=pivot+(hx-627)*sin+(hy-pivot)*cos+(pose.y||0);
+ const dx=(hx-627)*(1-.075*(pose.yaw||0));
+ const movingX=627+dx*cos-(hy-pivot)*sin+(pose.x||0);
+ const movingY=pivot+dx*sin+(hy-pivot)*cos+(pose.y||0);
  const bodyScale=(state.framing==='full'?.94:1)*(view==='profileLeft'?.64:1);
  const fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale;
  const fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
@@ -131,14 +132,17 @@ function poseChunniDrape(layers,pose,bodyOffset=0){
  }
 }
 function cameraMarkup(id,original,view=cameraView){
- if(view==='profileLeft'&&id==='headwearBack'&&original.includes('data-chunni-back')){
-  original=`<g transform="translate(377 210) scale(5)" data-chunni-back="">${coveringShape('M20 52 C22 27 48 16 72 22 C105 29 115 63 110 101 Q103 136 102.8 179.2 Q79 166 59 170 Q30 180 6.4 169.6 Q21 139 25 114 Q30 76 20 52Z',bodyShade(state.headwearColour,.12),1.2)}</g>`;
- }
- if(view==='profileLeft'&&id==='headwearFront'&&original.includes('data-chunni-head')){
-  const cloth=state.headwearColour;
-  const panel='M6.4 169.6 Q22 150 30 136 C43 124 45 108 45 89 C45 65 35 50 18 49 Q13 49 11 53 C8 34 29 15 55 12 C90 6 110 28 113 63 Q114 102 102 141 L102.8 179.2 Q89 171 76 165 C57 151 42 148 28 159 Q17 170 6.4 169.6Z';
-  const edge='M11 51 Q25 41 38 61 Q54 85 45 115 C39 137 22 154 6.4 169.6';
-  original=`<g transform="translate(377 210) scale(5)" data-chunni-head="">${coveringShape(panel,cloth,1.4)}${coveringLines(edge,chunniTrim,1.8)}${coveringLines('M92 45 Q107 74 94 121 Q88 149 99 170',bodyShade(cloth,.24),1.4)}</g>`;
+ if(view==='profileLeft'){
+  let art=null;
+  if(id==='headwearFront'||id==='headwearBack'){
+   if(state.headwear==='chunni')return projectedChunniSvg(leftChunniLayer(id),view);
+   art=profileHeadwearLayer(id,state.headwear);
+  }
+  if(id==='frontHair'||id==='hairBack'){
+   if(state.headwear&&state.headwear!=='none'&&state.headwear!=='headband')return '';
+   art=profileHairArt(state.hair,id);
+  }
+  if(art!==null)return art?fittedHeadSvg(id,adjustedFeatureSvg(id,'<g transform="translate(1254 0) scale(-1 1)">'+art+'</g>',view)):'';
  }
  if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(original,view);
  return fittedHeadSvg(id,adjustedFeatureSvg(id,projectCameraMarkup(id,original,view),view));
@@ -384,6 +388,12 @@ function mouthGroupMarkup(key,from=key,t=1){
 
 const reaction={playing:false,raf:0,started:0,key:'neutral',last:'',button:null};
 const reactionHeadIds=[...cameraAnimatedLayerIds,'face'];
+function reactionHeadTransform(p,id){
+ let transform=`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`;
+ if(!p.yaw)return transform;
+ const facing=cameraDirections[cameraView],depth=(id==='eyeGroup'||id==='eyebrowGroup')?9:id==='glassesGroup'?5:0;
+ return transform+` translate(627 0) scale(${1-.075*p.yaw} 1) translate(${-627+facing*depth*p.yaw} 0)`;
+}
 function reactionPose(key,seconds,period=3.6,release=3){
  const t=((seconds%period)+period)%period,active=UmtoMotion.smooth((release-t)/.4),rise=UmtoMotion.smooth(t/.32),weight=active*rise;
  const blink=t>2.82&&t<2.96;
@@ -445,8 +455,7 @@ function reactionTick(now){
  if(reaction.last.mouth!==mouthKey){composeMouth(p.mouth,from,step);reaction.last.mouth=mouthKey;}
  if(reaction.last.eye!==eyeKey){cameraProjectLayer('eyeGroup',animationEyesSvg(p));reaction.last.eye=eyeKey;}
  if(reaction.last.brow!==p.brows){cameraProjectLayer('eyebrowGroup',browSvg(p.brows));reaction.last.brow=p.brows;}
- const head=`translate(${p.x.toFixed(3)} ${p.y.toFixed(3)}) rotate(${p.angle.toFixed(3)} 627 ${bodyHeadPivot()})`;
- for(const id of reactionHeadIds)document.getElementById(id).setAttribute('transform',head);
+ for(const id of reactionHeadIds)document.getElementById(id).setAttribute('transform',reactionHeadTransform(p,id));
  document.getElementById('torso').setAttribute('transform',`translate(0 ${p.body.toFixed(3)})`);
  poseChunniDrape({headwearBack:document.getElementById('headwearBack'),headwearFront:document.getElementById('headwearFront')},p,p.body+(p.postureOffset||0));
  poseHeadshotArms(p,(now-reaction.started)/1000);
