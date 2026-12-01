@@ -63,6 +63,28 @@ function silhouetteInk(id,edge){
 const FLOOR_POSTURES=Object.freeze({sit:510,kneel:355});
 function isFloorPosture(key){return Object.hasOwn(FLOOR_POSTURES,key);}
 function floorPostureOffset(key){return (FLOOR_POSTURES[key]||0)*bodyHeight();}
+// The near knee projects forward in profile. A seated foot tucks back under
+// the shin, while a kneeling foot extends behind the pelvis.
+function leftFloorLeg(seated,near,colour,b){
+ const x=near?0:31,y=near?0:-18,shade=near?colour:bodyShade(colour,.14);
+ const trouser=seated?'M583 1430 Q675 1418 703 1515 Q726 1593 680 1643 Q644 1672 531 1694 L379 1743 Q249 1767 198 1721 Q176 1690 206 1642 Q256 1568 349 1537 Q455 1495 583 1430Z':'M573 1422 Q668 1416 699 1496 Q703 1566 615 1638 L812 1669 Q848 1678 838 1720 Q830 1754 781 1753 L454 1752 Q358 1750 348 1691 C338 1610 432 1534 573 1422Z';
+ const thigh=seated?'M579 1426 Q676 1422 693 1505 Q702 1552 646 1604 L406 1668 L322 1555Z':'M572 1422 Q661 1416 699 1496 Q704 1558 611 1641 L470 1613 L449 1534Z';
+ const seam=seated?'M254 1664 Q334 1630 436 1632 Q514 1635 585 1604':'M378 1676 Q409 1646 484 1651 Q620 1683 753 1698';
+ const footX=seated?385:791;
+ const shoe=`<g data-rig-foot transform="translate(${footX} 1697) scale(${(seated?-1:1)*.79*b.foot} .51)">${sideShoeSvg(garmentDesign().jutti)}</g>`;
+ return `<g data-rig-leg="${near?1:-1}" transform="translate(${x} ${y}) translate(627 0) scale(${b.hip} 1) translate(-627 0)">${seated?'':shoe}${rigFill(trouser,shade)}${bodyBottomProfile().length?rigFill(thigh,state.trouserColour):''}${rigDetail(seam,4)}${seated?shoe:''}</g>`;
+}
+function profileArmSvg(side,view){
+ const art=rigArmSvg(side,view);
+ if(!view.startsWith('profile'))return art;
+ const turn=cameraDirections[view];
+ const socket=bodyCameraX(bodyShapeX(627+side*BODY_RIG.shoulderX,BODY_RIG.shoulderY),turn);
+ const target=bodyCameraX(627,turn)+(view==='profileLeft'?64:0)+side*18;
+ return `<g transform="translate(${target-socket} 0)">${art}</g>`;
+}
+function useSideBodice(view){
+ return view==='profileLeft'&&['hoodie','kurti','button','dress','tee','crew'].includes(state.shirt);
+}
 function floorRigSvg(pose,view){
  const turn=cameraDirections[view]||0,near=turn?-turn:-1,far=-near;
  const drop=FLOOR_POSTURES[pose],ground=2239.36-drop,p=bodyBottomProfile(),b=bodyShapeProfile();
@@ -70,6 +92,7 @@ function floorRigSvg(pose,view){
  const fitX=x=>bodyCameraX(627+x*b.hip,turn);
  const lowerScale=seated?1:1.15,lowerShift=ground-1759.36*lowerScale;
  const leg=(side)=>{
+  if(view==='profileLeft')return leftFloorLeg(seated,side===near,colour,b);
   const cx=fitX(0),scale=(fitX(side*100)-cx)/100;
   const art=seated
    ? rigFill('M-12 1435 Q115 1408 202 1480 Q300 1518 319 1600 Q344 1668 287 1701 Q208 1744 69 1730 L-74 1703 Q-103 1672 -66 1647 Q9 1617 106 1612 Q69 1558 -12 1530Z',colour)
@@ -80,12 +103,12 @@ function floorRigSvg(pose,view){
   const shoe='<g data-rig-foot transform="translate('+shoeX+' '+shoeY+') scale('+((seated?.66:.48)*b.foot)+' '+shoeScale+')">'+(garmentDesign().jutti?juttiSvg(0):sneakerSvg(0))+'</g>';
   return '<g data-rig-leg="'+side+'" transform="translate('+cx+' 0) scale('+scale+' 1)">'+(seated?art+shorts+folds+shoe:shoe+art+shorts+folds)+'</g>';
  };
- const longest=Math.max(garmentTemplate().hem,bottomProfile().skirt?bottomProfile().hem:0,1451);
+ const longest=Math.max(view==='profileLeft'&&state.headwear==='chunni'?1960:0,garmentTemplate().hem,bottomProfile().skirt?bottomProfile().hem:0,1451);
  const hemScale=Math.min(1,(ground-1470)/(longest-1450));
  const mapY=y=>y<=1450?y:1450+(y-1450)*hemScale;
  const filter='<defs>'+silhouetteInk('sharedBodyInk','<feMorphology in="SourceAlpha" operator="dilate" radius="3.7"/><feGaussianBlur stdDeviation="1.5"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="3" intercept="-1"/></feComponentTransfer>')+silhouetteInk('armInk','<feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="16" intercept="-.7"/></feComponentTransfer>')+'</defs>';
  const skirt=bottomProfile().skirt?bodySurfaceSvg(bottomSkirtSvg(),turn,mapY):'';
- return filter+'<g data-body-rig="1" data-floor-posture="'+pose+'" data-garment="'+(Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew')+'" transform="translate(37.62 0) scale(.94 1)"><ellipse cx="627" cy="2239.36" rx="'+(seated?330:245)+'" ry="24" fill="#102b42" opacity=".14"/><g data-body-shape="'+state.bodyType+'" transform="translate(0 2239.36) scale(1 '+bodyHeight(true)+') translate(0 '+(-2239.36+drop)+')"><g filter="url(#sharedBodyInk)"><g data-lower-body transform="translate(0 '+lowerShift+') scale(1 '+lowerScale+')">'+leg(far)+leg(near)+'</g>'+skirt+'<g data-moving-garment>'+bodySurfaceSvg(garmentBodiceSvg()+shoulderChunniSvg(),turn,mapY)+'</g>'+rigArmSvg(far,view)+rigArmSvg(near,view)+'</g></g></g>';
+ return filter+'<g data-body-rig="1" data-floor-posture="'+pose+'" data-garment="'+(Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew')+'" transform="translate(37.62 0) scale(.94 1)"><ellipse cx="627" cy="2239.36" rx="'+(seated?330:245)+'" ry="24" fill="#102b42" opacity=".14"/><g data-body-shape="'+state.bodyType+'" transform="translate(0 2239.36) scale(1 '+bodyHeight(true)+') translate(0 '+(-2239.36+drop)+')"><g filter="url(#sharedBodyInk)"><g data-lower-body transform="translate(0 '+lowerShift+') scale(1 '+lowerScale+')">'+leg(far)+leg(near)+'</g>'+skirt+(view==='profileLeft'?profileArmSvg(far,view):'')+'<g data-moving-garment>'+bodySurfaceSvg((useSideBodice(view)?leftProfileBodiceSvg():garmentBodiceSvg())+shoulderChunniSvg(),turn,mapY)+'</g>'+(view==='profileLeft'?profileArmSvg(near,view):rigArmSvg(far,view)+rigArmSvg(near,view))+'</g></g></g>';
 }
 function bodyRigSvg(pose=state.pose,view=cameraView,full=state.framing==='full'){
  if(full&&isFloorPosture(pose)){
@@ -97,16 +120,9 @@ function bodyRigSvg(pose=state.pose,view=cameraView,full=state.framing==='full')
  const sx=(full?.94:1)*(profile?.64:1),shift=627*(1-sx);
  // In profile the two shoulder sockets overlap in depth. Keep each arm's
  // animation joints inside this placement so gestures rotate at the shoulder.
- const sideCut=view==='profileLeft'&&['hoodie','kurti','button','dress','tee','crew'].includes(state.shirt);
+ const sideCut=useSideBodice(view);
  const bodice=sideCut?leftProfileBodiceSvg():garmentBodiceSvg();
- const arm=side=>{
-  const art=rigArmSvg(side,view);
-  if(!profile)return art;
-  const socket=bodyCameraX(bodyShapeX(627+side*BODY_RIG.shoulderX,BODY_RIG.shoulderY),turn);
-  const offset=view==='profileLeft'?64:0;
-  const target=bodyCameraX(627,turn)+offset+side*18;
-  return `<g transform="translate(${target-socket} 0)">${art}</g>`;
- };
+ const arm=side=>profileArmSvg(side,view);
  // This bridge stays INSIDE the thighs. The old oversized, independently
  // projected pelvis protruded past them and made a diagonal notch under every shirt.
  const hip=bodyBottomProfile().hip,centre=bodyCameraX(627,turn);

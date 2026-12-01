@@ -43,7 +43,7 @@ const result=await p.evaluate(async()=>{
  }
  sample.remove();
  const chunni=await checkChunniDrape();
- for(const hair of Object.keys(indianLongHair))for(const view of ['front','left','right']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}
+ for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}
  if(premadeCharacters.filter(p=>p.id.startsWith('india-')).length!==8)throw Error('Indian presets missing');
  feature='hair';for(const section of ['girls','boys','all']){hairSection=section;drawDesigns();if(!document.querySelector('[data-hair-section="'+section+'"][aria-pressed="true"]'))throw Error('Hair filter broken');}
  // The same filled skin path must contain the wrist, the hand and a point

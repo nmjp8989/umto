@@ -9,9 +9,14 @@
  let rig,playing=false,raf=0,start=0,lastPaint=0,buildFrame=0,observer,count=0;
  function stop(){playing=false;cancelAnimationFrame(raf);play.textContent='Play'}
  function bounds(card){
-  const face=crop.value==='face',node=card.node;
-  const head=node.layers.face.getBBox();
-  node.svg.setAttribute('viewBox',face?[170,head.y-220,920,1050].join(' '):'20 -190 1214 2530');
+  const {node,floorDrop}=card,head=node.layers.face.getBBox();
+  const center=head.x+head.width/2,top=head.y+floorDrop;
+  const face=crop.value==='face';
+  // Use a stable crop for each character and posture. Head motion must stay
+  // visible without making the camera chase each nod or walking frame.
+  const height=face?head.height*1.94:2350-(top-head.height*.58);
+  const width=height*.75,y=top-head.height*(face?.55:.58);
+  node.svg.setAttribute('viewBox',[center-width/2,y,width,height].join(' '));
  }
  function paint(card){rig.paint(card,action.value,Number(time.value))}
  function paintAll(){clock.textContent=Number(time.value).toFixed(2)+' s';for(const card of live.values())paint(card)}

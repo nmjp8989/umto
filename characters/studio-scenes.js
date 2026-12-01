@@ -45,7 +45,7 @@ function extendAnimationPose(key,t,w,p,armWeight){
  if(key==='shy')p.gazeY=60*w;
  if(key==='confused')p.gazeX=35*w;
  if(key==='worried')p.gazeY=25*w;
- if(isFloorPosture(key)){const offset=floorPostureOffset(key);return Object.assign(p,{mouth:'closed',eyes:t>2.82&&t<2.96?'closed':'open',brows:'neutral',y:offset+1.5*Math.sin(t*Math.PI*2/3.6),angle:.7*Math.sin(t*Math.PI*2/3.6),postureOffset:offset,arms:{left:[-16+1.5*beat,38,-18],right:[-16-1.5*beat,38,-18]},hands:{left:{pose:'relaxed',view:'back'},right:{pose:'relaxed',view:'back'}}});}
+ if(isFloorPosture(key)){const offset=floorPostureOffset(key);return Object.assign(p,{mouth:'closed',eyes:t>2.82&&t<2.96?'closed':'open',brows:'neutral',y:offset+1.5*Math.sin(t*Math.PI*2/3.6),angle:.7*Math.sin(t*Math.PI*2/3.6),postureOffset:offset,arms:cameraView==='profileLeft'?{left:[-21,-54,-7],right:[21,54,7]}:{left:[-16+1.5*beat,38,-18],right:[-16-1.5*beat,38,-18]},hands:{left:{pose:'relaxed',view:'back'},right:{pose:'relaxed',view:'back'}}});}
  if(key==='skeptical')p.gazeX=-65*w;
  if(key==='curious')p.gazeX=65*Math.sin(t*2.1)*w;
  if(key==='embarrassed')p.gazeY=85*w;
