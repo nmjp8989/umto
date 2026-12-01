@@ -41,6 +41,20 @@ const result=await p.evaluate(async()=>{
   const shape=shapes[0],box=shape.getBBox();
   if(box.x<5||box.x+box.width>107||box.y+box.height>94||!shape.isPointInFill(new DOMPoint(52,31)))throw Error('Head covering left the skull on '+covering);
  }
+ // The floor rig must tuck the near thigh inside even the shortest shirt.
+ const originalLook={shirt:state.shirt,bottom:state.bottom,bodyType:state.bodyType};
+ state.bottom='jeans';
+ for(const shirt of ['crew','camisole'])for(const bodyType of ['child','rounded','tall'])for(const pose of ['sit','kneel']){
+  Object.assign(state,{shirt,bodyType});
+  sample.innerHTML=floorRigSvg(pose,'profileLeft');
+  const garment=sample.querySelector('[data-moving-garment]');
+  const waist=new DOMPoint(610,1385).matrixTransform(garment.getScreenCTM());
+  const atWaist=path=>path.isPointInFill(waist.matrixTransform(path.getScreenCTM().inverse()));
+  const cloth=[...garment.querySelectorAll('path')].some(atWaist);
+  const thigh=[...sample.querySelectorAll('[data-rig-leg="1"] > path')].some(atWaist);
+  if(!cloth||!thigh)throw Error('Open waist on left profile: '+[shirt,bodyType,pose].join(' '));
+ }
+ Object.assign(state,originalLook);
  sample.remove();
  const chunni=await checkChunniDrape();
  for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}

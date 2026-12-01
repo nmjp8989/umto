@@ -35,9 +35,9 @@ const BODY_RIG=Object.freeze({shoulderX:270,shoulderY:1028,upperArm:230,forearm:
 function bodyCameraX(x,turn){
  const u=x-627;return turn?627+turn*52+.84*u-turn*.20*(Math.sqrt(u*u+6400)-80):x;
 }
-function bodySurfaceSvg(art,turn,mapY=y=>y){
+function bodySurfaceSvg(art,turn,mapY=y=>y,shiftX=()=>0){
  const counts={M:2,L:2,H:1,V:1,C:6,Q:4,S:4,T:2,Z:0};
- const project=(x,y)=>bodyCameraX(bodyShapeX(x,y),turn);
+ const project=(x,y)=>bodyCameraX(bodyShapeX(x,y),turn)+shiftX(x,y);
  return art.replace(/ d="([^"]+)"/g,(_,path)=>{
   const tokens=path.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g)||[];let cmd='',i=0,x=627,y=1000,out=[];
   while(i<tokens.length){
@@ -65,10 +65,19 @@ function isFloorPosture(key){return Object.hasOwn(FLOOR_POSTURES,key);}
 function floorPostureOffset(key){return (FLOOR_POSTURES[key]||0)*bodyHeight();}
 // The near knee projects forward in profile. A seated foot tucks back under
 // the shin, while a kneeling foot extends behind the pelvis.
-function leftFloorLeg(seated,near,colour,b){
+function leftFloorLeg(seated,near,colour,b,waistY){
  const x=near?0:31,y=near?0:-18,shade=near?colour:bodyShade(colour,.14);
- const trouser=seated?'M583 1430 Q675 1418 703 1515 Q726 1593 680 1643 Q644 1672 531 1694 L379 1743 Q249 1767 198 1721 Q176 1690 206 1642 Q256 1568 349 1537 Q455 1495 583 1430Z':'M573 1422 Q668 1416 699 1496 Q703 1566 615 1638 L812 1669 Q848 1678 838 1720 Q830 1754 781 1753 L454 1752 Q358 1750 348 1691 C338 1610 432 1534 573 1422Z';
- const thigh=seated?'M579 1426 Q676 1422 693 1505 Q702 1552 646 1604 L406 1668 L322 1555Z':'M572 1422 Q661 1416 699 1496 Q704 1558 611 1641 L470 1613 L449 1534Z';
+ // Start the thigh inside the garment, in the folded leg's coordinate system.
+ // The hip follows the torso while the drawn knee and shoe stay on the floor.
+ const hip=seated
+  ? `M541 ${waistY} Q661 ${waistY-8} 692 ${waistY+41} Q707 ${waistY+78} 703 1515`
+  : `M555 ${waistY} Q648 ${waistY-8} 686 ${waistY+26} Q712 ${waistY+79} 699 1496`;
+ const innerHip=seated?`Q475 1490 541 ${waistY}Z`:`Q524 1408 555 ${waistY}Z`;
+ const outline=seated
+  ? 'Q726 1593 680 1643 Q644 1672 531 1694 L379 1743 Q249 1767 198 1721 Q176 1690 206 1642 Q256 1568 349 1537'
+  : 'Q703 1566 615 1638 L812 1669 Q848 1678 838 1720 Q830 1754 781 1753 L454 1752 Q358 1750 348 1691 C338 1610 432 1534 485 1464';
+ const shortsEdge=seated?'Q702 1552 646 1604 L406 1668 L322 1555':'Q704 1558 611 1641 L470 1613 L449 1534';
+ const trouser=`${hip} ${outline} ${innerHip}`,thigh=`${hip} ${shortsEdge} ${innerHip}`;
  const seam=seated?'M254 1664 Q334 1630 436 1632 Q514 1635 585 1604':'M378 1676 Q409 1646 484 1651 Q620 1683 753 1698';
  const footX=seated?385:791;
  const shoe=`<g data-rig-foot transform="translate(${footX} 1697) scale(${(seated?-1:1)*.79*b.foot} .51)">${sideShoeSvg(garmentDesign().jutti)}</g>`;
@@ -92,7 +101,7 @@ function floorRigSvg(pose,view){
  const fitX=x=>bodyCameraX(627+x*b.hip,turn);
  const lowerScale=seated?1:1.15,lowerShift=ground-1759.36*lowerScale;
  const leg=(side)=>{
-  if(view==='profileLeft')return leftFloorLeg(seated,side===near,colour,b);
+  if(view==='profileLeft')return leftFloorLeg(seated,side===near,colour,b,(1360-lowerShift)/lowerScale);
   const cx=fitX(0),scale=(fitX(side*100)-cx)/100;
   const art=seated
    ? rigFill('M-12 1435 Q115 1408 202 1480 Q300 1518 319 1600 Q344 1668 287 1701 Q208 1744 69 1730 L-74 1703 Q-103 1672 -66 1647 Q9 1617 106 1612 Q69 1558 -12 1530Z',colour)
@@ -104,11 +113,23 @@ function floorRigSvg(pose,view){
   return '<g data-rig-leg="'+side+'" transform="translate('+cx+' 0) scale('+scale+' 1)">'+(seated?art+shorts+folds+shoe:shoe+art+shorts+folds)+'</g>';
  };
  const longest=Math.max(view==='profileLeft'&&state.headwear==='chunni'?1960:0,garmentTemplate().hem,bottomProfile().skirt?bottomProfile().hem:0,1451);
- const hemScale=Math.min(1,(ground-1470)/(longest-1450));
+ const profile=view==='profileLeft';
+ const clearance=profile?(seated?70:85):20;
+ const hemScale=Math.min(1,(ground-1450-clearance)/(longest-1450));
  const mapY=y=>y<=1450?y:1450+(y-1450)*hemScale;
+ // Drape the lower fabric forward over the bent knee. Neck, shoulder seams
+ // and short shirt hems retain their existing position.
+ const lapShift=(x,y)=>{
+  if(!profile||y<=1450)return 0;
+  const u=Math.min(1,(y-1450)/Math.max(340,longest-1450));
+  // The front edge follows the knee. Keep the back edge over the seat.
+  const front=Math.max(0,Math.min(1,(830-x)/420));
+  const shift=seated?32-252*front:22-142*front;
+  return shift*u*u*(3-2*u);
+ };
  const filter='<defs>'+silhouetteInk('sharedBodyInk','<feMorphology in="SourceAlpha" operator="dilate" radius="3.7"/><feGaussianBlur stdDeviation="1.5"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="3" intercept="-1"/></feComponentTransfer>')+silhouetteInk('armInk','<feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="16" intercept="-.7"/></feComponentTransfer>')+'</defs>';
- const skirt=bottomProfile().skirt?bodySurfaceSvg(bottomSkirtSvg(),turn,mapY):'';
- return filter+'<g data-body-rig="1" data-floor-posture="'+pose+'" data-garment="'+(Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew')+'" transform="translate(37.62 0) scale(.94 1)"><ellipse cx="627" cy="2239.36" rx="'+(seated?330:245)+'" ry="24" fill="#102b42" opacity=".14"/><g data-body-shape="'+state.bodyType+'" transform="translate(0 2239.36) scale(1 '+bodyHeight(true)+') translate(0 '+(-2239.36+drop)+')"><g filter="url(#sharedBodyInk)"><g data-lower-body transform="translate(0 '+lowerShift+') scale(1 '+lowerScale+')">'+leg(far)+leg(near)+'</g>'+skirt+(view==='profileLeft'?profileArmSvg(far,view):'')+'<g data-moving-garment>'+bodySurfaceSvg((useSideBodice(view)?leftProfileBodiceSvg():garmentBodiceSvg())+shoulderChunniSvg(),turn,mapY)+'</g>'+(view==='profileLeft'?profileArmSvg(near,view):rigArmSvg(far,view)+rigArmSvg(near,view))+'</g></g></g>';
+ const skirt=bottomProfile().skirt?bodySurfaceSvg(bottomSkirtSvg(),turn,mapY,lapShift):'';
+ return filter+'<g data-body-rig="1" data-floor-posture="'+pose+'" data-garment="'+(Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew')+'" transform="translate(37.62 0) scale(.94 1)"><ellipse cx="627" cy="2239.36" rx="'+(seated?330:245)+'" ry="24" fill="#102b42" opacity=".14"/><g data-body-shape="'+state.bodyType+'" transform="translate(0 2239.36) scale(1 '+bodyHeight(true)+') translate(0 '+(-2239.36+drop)+')"><g filter="url(#sharedBodyInk)"><g data-lower-body transform="translate(0 '+lowerShift+') scale(1 '+lowerScale+')">'+leg(far)+leg(near)+'</g>'+skirt+(view==='profileLeft'?profileArmSvg(far,view):'')+'<g data-moving-garment>'+bodySurfaceSvg((useSideBodice(view)?leftProfileBodiceSvg():garmentBodiceSvg())+shoulderChunniSvg(),turn,mapY,lapShift)+'</g>'+(view==='profileLeft'?profileArmSvg(near,view):rigArmSvg(far,view)+rigArmSvg(near,view))+'</g></g></g>';
 }
 function bodyRigSvg(pose=state.pose,view=cameraView,full=state.framing==='full'){
  if(full&&isFloorPosture(pose)){
