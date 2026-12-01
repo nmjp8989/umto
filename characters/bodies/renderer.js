@@ -97,23 +97,26 @@ function bodyRigSvg(pose=state.pose,view=cameraView,full=state.framing==='full')
  const sx=(full?.94:1)*(profile?.64:1),shift=627*(1-sx);
  // In profile the two shoulder sockets overlap in depth. Keep each arm's
  // animation joints inside this placement so gestures rotate at the shoulder.
+ const sideCut=view==='profileLeft'&&['hoodie','kurti','button','dress','tee','crew'].includes(state.shirt);
+ const bodice=sideCut?leftProfileBodiceSvg():garmentBodiceSvg();
  const arm=side=>{
   const art=rigArmSvg(side,view);
   if(!profile)return art;
   const socket=bodyCameraX(bodyShapeX(627+side*BODY_RIG.shoulderX,BODY_RIG.shoulderY),turn);
-  const target=bodyCameraX(627,turn)+side*18;
+  const offset=view==='profileLeft'?64:0;
+  const target=bodyCameraX(627,turn)+offset+side*18;
   return `<g transform="translate(${target-socket} 0)">${art}</g>`;
  };
  // This bridge stays INSIDE the thighs. The old oversized, independently
  // projected pelvis protruded past them and made a diagonal notch under every shirt.
  const hip=bodyBottomProfile().hip,centre=bodyCameraX(627,turn);
- const px=x=>bodyCameraX(627+x,turn);
+ const px=x=>bodyCameraX(627+x*(sideCut?.74:1),turn);
  const pelvis=`M${px(-hip)} 1380 H${px(hip)} L${px(hip-8)} 1470 Q${px(hip-12)} 1530 ${px(hip*.65)} 1570 Q${px(hip*.32)} 1570 ${px(0)} 1620 Q${px(-hip*.32)} 1570 ${px(-hip*.65)} 1570 Q${px(-hip+12)} 1530 ${px(-hip+8)} 1470Z`;
  // Follow the curved garment edge and keep a generous hidden underlap.
  const lower='translate(0 1450) scale(1 .92) translate(0 -1450)';
  const filter='<defs>'+silhouetteInk('sharedBodyInk','<feMorphology in="SourceAlpha" operator="dilate" radius="3.7"/><feGaussianBlur stdDeviation="1.5"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="3" intercept="-1"/></feComponentTransfer>')+
   silhouetteInk('armInk','<feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="16" intercept="-.7"/></feComponentTransfer>')+'</defs>';
- return filter+`<g data-body-rig="1" data-garment="${Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew'}" transform="matrix(${sx} 0 0 1 ${shift} 0)">`+(full?'<ellipse cx="627" cy="2239.36" rx="300" ry="24" fill="#102b42" opacity=".14"/>':'')+`<g data-body-shape="${state.bodyType||'classic'}" transform="translate(0 2239.36) scale(1 ${bodyHeight(full)}) translate(0 -2239.36)"><g filter="url(#sharedBodyInk)">`+(full?`<defs><clipPath id="garmentLegClip"><path data-leg-occlusion d="${garmentLegClipPath(0,view)}"/></clipPath></defs><g clip-path="url(#garmentLegClip)"><g data-lower-body transform="${lower}">${rigLegSvg(far,pose,view)+rigLegSvg(near,pose,view)}</g>`:'')+(full?`<g data-rig-pelvis transform="${lower}">`+(rigFill(pelvis,state.trouserColour)+rigDetail(`M${centre} 1450 V1515`,3))+'</g></g>':'')+(full&&bottomProfile().skirt?`<g data-moving-garment data-cloth-hem="${bottomProfile().hem}">${bodySurfaceSvg(bottomSkirtSvg(),turn)}</g>`:'')+arm(far)+`<g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(garmentBodiceSvg()+shoulderChunniSvg(),turn)}</g>`+arm(near)+(garmentTemplate().sleeve===0?`<g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(sleevelessStrapsSvg(),turn)}</g>`:'')+'</g></g></g>';
+ return filter+`<g data-body-rig="1" data-garment="${Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew'}" transform="matrix(${sx} 0 0 1 ${shift} 0)">`+(full?'<ellipse cx="627" cy="2239.36" rx="300" ry="24" fill="#102b42" opacity=".14"/>':'')+`<g data-body-shape="${state.bodyType||'classic'}" transform="translate(0 2239.36) scale(1 ${bodyHeight(full)}) translate(0 -2239.36)"><g filter="url(#sharedBodyInk)">`+(full?`<defs><clipPath id="garmentLegClip"><path data-leg-occlusion d="${garmentLegClipPath(0,view)}"/></clipPath></defs><g clip-path="url(#garmentLegClip)"><g data-lower-body transform="${lower}">${rigLegSvg(far,pose,view)+rigLegSvg(near,pose,view)}</g>`:'')+(full?`<g data-rig-pelvis transform="${lower}">`+(rigFill(pelvis,state.trouserColour)+rigDetail(`M${centre} 1450 V1515`,3))+'</g></g>':'')+(full&&bottomProfile().skirt?`<g data-moving-garment data-cloth-hem="${bottomProfile().hem}">${bodySurfaceSvg(bottomSkirtSvg(),turn)}</g>`:'')+arm(far)+`<g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(bodice+shoulderChunniSvg(),turn)}</g>`+arm(near)+(garmentTemplate().sleeve===0?`<g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(sleevelessStrapsSvg(),turn)}</g>`:'')+'</g></g></g>';
 }
 function torsoSvg(){return bodyRigSvg(state.pose,'front',false);}
 function standingBodyCompositeSvg(pose=state.pose,view=cameraView){return bodyRigSvg(pose,view,true);}

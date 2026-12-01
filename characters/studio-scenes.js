@@ -188,8 +188,11 @@ function poseWalking(seconds,root=document,weight=1){
   const side=+leg.dataset.rigLeg,g=walkingStep(seconds,side,weight);
   const ankle=bodyAnkleX(),restKnee=standingKneeX(profile,ankle);
   const front=!turn,stepDepth=g.forward/105;
-  const knee={x:restKnee+(front?8*stepDepth:turn*side*.72*g.kneeForward),y:g.kneeDown};
-  const foot={x:ankle+(front?0:turn*side*.72*g.forward),y:g.down};
+  // Recover the screen-space stride lost in the profile torso and hip scales.
+  const legScale=Number(leg.dataset.legScale)||1;
+  const reach=cameraView==='profileLeft'?1/(.94*.64*legScale):.72;
+  const knee={x:restKnee+(front?8*stepDepth:turn*side*reach*g.kneeForward),y:g.kneeDown};
+  const foot={x:ankle+(front?0:turn*side*reach*g.forward),y:g.down};
   leg.querySelector('[data-leg-surface]').setAttribute('d',legOutline(profile,knee,foot));
   if(profile.length)leg.querySelector('[data-shorts]').setAttribute('d',shortsOutline(profile,knee));
   const segment=(dx,dy,length,ox,oy)=>{const d=Math.hypot(dx,dy);return [dy/d,-dx/d,dx/length,dy/length,ox,oy];};
@@ -209,7 +212,7 @@ function poseWalking(seconds,root=document,weight=1){
  for(const arm of root.querySelectorAll('#torso [data-rig-arm]')){
   const side=+arm.dataset.rigArm,g=walkingStep(seconds,side,weight),swing=-g.forward/105;
   const angles=[-4-(turn?turn*side*11:7)*swing,-9-(turn?turn*side*6:20)*((swing+Math.hypot(swing,.025))*.5),turn?0:3*swing];
-  poseRigArm(arm,angles,{pose:'relaxed',view:turn&&turn===side?'edge':'back'},turn);
+  poseRigArm(arm,angles,{pose:'relaxed',view:cameraView==='profileLeft'||turn&&turn===side?'edge':'back'},turn);
  }
 }
 
@@ -229,12 +232,12 @@ function animationPoster(key,index){
  const oldFrame=state.framing,oldView=cameraView;
  try{
   const body=isFloorPosture(key)||['walk','dance','bow'].includes(key),gesture=key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key);
-  state.framing=body||gesture?'full':'head';cameraView='front';
+  state.framing=body||gesture?'full':'head';cameraView=oldView==='profileLeft'?oldView:'front';
   const clone=svg.cloneNode(true),p=reactionPose(key,key==='sleepy'?1.8:key==='wink'?1:1.3);
   clone.removeAttribute('id');clone.removeAttribute('data-reaction');clone.setAttribute('aria-hidden','true');clone.setAttribute('overflow','hidden');
   clone.setAttribute('viewBox',body?'-200 -200 1654 2600':gesture?'-150 80 1554 1730':'100 80 1054 1120');
   const box=clone.getAttribute('viewBox').split(' ').map(Number),bg=clone.querySelector('#background');for(const [i,attr] of ['x','y','width','height'].entries())bg.setAttribute(attr,box[i]);bg.setAttribute('fill','#edf2ef');
-  clone.querySelector('#torso').innerHTML=bodyRigSvg(isFloorPosture(key)?key:state.pose,'front',body||gesture);
+  clone.querySelector('#torso').innerHTML=bodyRigSvg(isFloorPosture(key)?key:state.pose,cameraView,body||gesture);
   const covered=state.headwear&&state.headwear!=='none'&&state.headwear!=='headband';
   const layers={face:cameraFaceOriginal,hairBack:covered?'':hairBack[state.hair],frontHair:covered?'':hairFront[state.hair],headwearBack:headwearBackSvg(state.headwear||'none'),headwearFront:headwearSvg(state.headwear||'none'),earLeft:ears[state.ears].L,earRight:ears[state.ears].R,eyebrowGroup:browSvg(p.brows),eyeGroup:animationEyesSvg(p),noseGroup:noseSvg(state.nose),beardGroup:jawBeardSvg(p.mouth),mouthGroup:mouthGroupMarkup(p.mouth),moustacheGroup:moustacheSvg(state.moustache,undefined,p.mouth),glassesGroup:glassesSvg()};
   for(const [id,art] of Object.entries(layers)){

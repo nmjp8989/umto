@@ -125,23 +125,23 @@
 <script src="scenes/catalog.js"></script>
 <script src="characters/motion-engine.js?v=smooth-20261129-9"></script>
 <script src="characters/artwork.js?v=natural-mouth-20261129-8"></script>
-<script src="characters/eyes/renderer.js?v=natural-eyes-20261129-7"></script>
+<script src="characters/eyes/renderer.js?v=left-profile-review-2"></script>
 <script src="characters/mouths/renderer.js?v=profile-face-20261130-1"></script>
 <script src="characters/heads/profiles.js"></script>
-<script src="characters/bodies/renderer.js?v=human-profile-1"></script>
-<script src="characters/clothing/renderer.js?v=achkan-20261129-6"></script>
+<script src="characters/bodies/renderer.js?v=left-profile-review-2"></script>
+<script src="characters/clothing/renderer.js?v=left-profile-review-2"></script>
 <script src="characters/arms/renderer.js?v=achkan-20261129-6"></script>
-<script src="characters/legs/renderer.js?v=achkan-20261129-6"></script>
+<script src="characters/legs/renderer.js?v=left-profile-review-2"></script>
 <script src="characters/hands/renderer.js"></script>
 <script src="characters/eyebrows/renderer.js"></script>
 <script src="characters/noses/renderer.js"></script>
 <script src="characters/headwear/renderer.js"></script>
 <script src="characters/beards/renderer.js?v=profile-face-20261130-1"></script>
 <script src="characters/moustaches/renderer.js?v=profile-face-20261130-1"></script>
-<script src="characters/shoes/renderer.js"></script>
-<script src="characters/studio-core.js?v=profile-face-20261130-1"></script>
-<script src="characters/studio-ui.js?v=human-profile-1"></script>
-<script src="characters/studio-scenes.js?v=human-profile-1"></script>
+<script src="characters/shoes/renderer.js?v=left-profile-review-2"></script>
+<script src="characters/studio-core.js?v=left-profile-review-2"></script>
+<script src="characters/studio-ui.js?v=left-profile-review-2"></script>
+<script src="characters/studio-scenes.js?v=left-profile-review-2"></script>
 <script src="props/attachments.js"></script><script src="props/catalog.js"></script><script src="props/scene-props.js?v=93"></script><script src="missions/character-bridge.js?v=106-chunni"></script><script src="little panth/fox-character.js"></script>
 <script src="animals/catalog.js?v=quail-common-speckled-20261130-105"></script>
 <script src="animals/monkey/rig.js?v=monkey-front-20261129-32"></script>
@@ -238,4 +238,8 @@
 <script src="environment/thunder-synth.js?v=integrated-crackling-thunder-20261130-116"></script>
 <script src="environment/audio.js?v=integrated-crackling-thunder-20261130-116"></script>
 <script src="environment/studio.js?v=diverse-cloud-library-20261130-117"></script>
-</body></html>
+<script>
+if(new URLSearchParams(location.search).get('review')==='left'){
+ const reviewScript=document.createElement('script');reviewScript.src='characters/profile-review.js?v=2';document.body.append(reviewScript);
+}
+</script></body></html>
