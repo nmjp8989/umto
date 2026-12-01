@@ -83,6 +83,41 @@ function mouthCueBlend(from,to,t,aperture=1){
  return out;
 }
 function mouthOpeningFor(viseme,from=viseme,t=1){const k=Math.max(0,Math.min(1,t)),w=k*k*(3-2*k),a=mouthOpenings[from]||0,b=mouthOpenings[viseme]||0;return a+(b-a)*w;}
+// Profile projection reads the current speech cue from this record; every
+// generate-then-project pass (render, composeMouth, scenes, previews) sets it
+// in mouthGroupMarkup before the camera projection runs.
+const liveMouthCue={key:'closed',from:'closed',t:1};
+// Right-facing profile mouth anchored to the silhouette lip bump (corner
+// x742, seam y746). Clipped to the face by the caller so nothing protrudes.
+function profileMouthSvg(key=liveMouthCue.key,from=liveMouthCue.from,t=liveMouthCue.t){
+ const profile=mouthProfiles[normalizeMouthStyle(state.mouthStyle,'',state.bodyType)];
+ const cue=mouthCueBlend(from,key,t,profile.aperture),p=mouthPaint(profile),n=mouthNum;
+ const o=mouthOpeningFor(key,from,t),dy=cue.closed?0:o*58,px=state.position||0,wid=(state.width||100)/100;
+ const round=cue.round||.24,corner=round>.6?760:742,front=round>.6?788:794,seam=746+px+(cue.closed&&key==='sad'?4:0);
+ let a=`<g transform="translate(${corner} 0) scale(${wid} 1) translate(${-corner} 0)">`;
+ if(cue.closed||dy<3){
+  const dip=key==='sad'?8:key==='smile'?-6:0;
+  a+=mouthPath(`M${corner} ${seam} Q${(corner+front)/2} ${seam-9} ${front-2} ${seam-5+dip} L${front} ${seam-12+dip} Q${(corner+front)/2} ${seam-19} ${corner+16} ${seam-12}Z`,p.upper);
+  a+=mouthPath(`M${corner} ${seam} Q${(corner+front)/2} ${seam+6} ${front-2} ${seam+2+dip} L${front} ${seam+10+dip} Q${(corner+front)/2} ${seam+18} ${corner+8} ${seam+12}Z`,p.lower);
+  a+=mouthLine(`M${corner} ${seam} Q${(corner+front)/2} ${seam+4} ${front} ${seam-2+dip}`,p.edge,profile.stroke);
+  if(key==='smile')a+=mouthPath(`M${corner+6} ${seam-2} Q${(corner+front)/2} ${seam+2} ${front-2} ${seam-4} L${front-2} ${seam+2} Q${(corner+front)/2} ${seam+7} ${corner+6} ${seam+4}Z`,p.teeth);
+  return a+'</g>';
+ }
+ const top=seam-8,low=seam+dy;
+ a+=mouthPath(`M${corner} ${top+4} Q${(corner+front)/2} ${top-6} ${front} ${top} L${front+2} ${top-8} Q${(corner+front)/2} ${top-16} ${corner+14} ${top-8}Z`,p.upper);
+ const cav=`M${corner+4} ${top+2} Q${(corner+front)/2} ${top-3} ${front-1} ${top+1} L${front-1} ${low} Q${(corner+front)/2} ${low+7} ${corner+6} ${low+2}Z`;
+ const id='profile-mouth-'+(++mouthArtSerial);
+ a+=`<defs><clipPath id="${id}"><path d="${cav}"/></clipPath></defs>`+mouthPath(cav,p.cavity)+`<g clip-path="url(#${id})">`;
+ if(Number.isFinite(cue.teeth)&&(cue.teethAlpha??1)>.005){
+  const th=Math.min(11,Math.max(5,dy*.4));
+  a+=`<g opacity="${n(cue.teethAlpha??1)}">`+mouthPath(`M${corner+4} ${top+1} Q${(corner+front)/2} ${top-3} ${front-1} ${top+1} L${front-1} ${top+th} Q${(corner+front)/2} ${top+th+4} ${corner+4} ${top+th}Z`,p.teeth)+'</g>';
+ }
+ if(cue.tongue&&(cue.tongueAlpha??1)>.005)a+=`<g opacity="${n(cue.tongueAlpha??1)}">`+mouthPath(`M${corner+8} ${low-4} Q${(corner+front)/2} ${low-10} ${front-3} ${low-3} L${front-3} ${low+2} Q${(corner+front)/2} ${low+8} ${corner+8} ${low+3}Z`,p.tongue)+'</g>';
+ a+='</g>';
+ a+=`<g transform="translate(0 ${n(dy*.9)})">`+mouthPath(`M${corner+2} ${seam+2} Q${(corner+front)/2} ${seam+8} ${front-2} ${seam+3} L${front} ${seam+11} Q${(corner+front)/2} ${seam+19} ${corner+8} ${seam+13}Z`,p.lower)+'</g>';
+ a+=mouthPath(cav,'none',p.edge,profile.stroke);
+ return a+'</g>';
+}
 function mouthSvg(key,style=state.mouthStyle,from=key,t=1){
  const selected=normalizeMouthStyle(style,'',state.bodyType),profile=mouthProfiles[selected],cue=mouthCueBlend(from,key,t,profile.aperture);
  const p=mouthPaint(profile),n=mouthNum,w=profile.w*cue.w,c=cue.c,round=cue.round||.24;

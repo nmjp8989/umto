@@ -208,10 +208,13 @@ function applyFraming(){
 
 function poseTile(key){return `<svg viewBox="220 800 820 1600" aria-hidden="true">${standingBodyCompositeSvg(key,'front')}</svg>`;}
 
+// Right-facing profile silhouette; left profile mirrors it. Shared clip keeps
+// lips and moustache inside the face contour in both profile directions.
+const PROFILE_FACE_D='M445 579 C421 449 479 334 613 327 C734 321 788 416 781 518 Q776 566 787 601 Q795 635 820 657 Q835 671 819 682 Q808 690 787 692 Q779 705 786 723 Q800 735 790 748 Q783 755 788 765 Q796 774 783 786 Q775 792 775 810 Q774 846 735 855 Q677 866 617 837 C530 808 473 743 445 579Z';
 const cameraCuts=[-2500,327,387,447,507,567,627,687,747,807,867,927,3754];
 const cameraClipDefs=document.createElementNS('http://www.w3.org/2000/svg','g');
 cameraClipDefs.innerHTML=cameraCuts.slice(0,-1).map((x,i)=>`<clipPath id="anitoonsCameraStrip${i}" clipPathUnits="userSpaceOnUse"><rect x="${x-1.5}" y="-2500" width="${cameraCuts[i+1]-x+3}" height="6200"/></clipPath>`).join('');
-cameraClipDefs.innerHTML+='<clipPath id="anitoonsEyeLeft" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="627" height="1254"/></clipPath><clipPath id="anitoonsEyeRight" clipPathUnits="userSpaceOnUse"><rect x="627" y="0" width="627" height="1254"/></clipPath>';
+cameraClipDefs.innerHTML+='<clipPath id="anitoonsEyeLeft" clipPathUnits="userSpaceOnUse"><rect x="0" y="0" width="627" height="1254"/></clipPath><clipPath id="anitoonsEyeRight" clipPathUnits="userSpaceOnUse"><rect x="627" y="0" width="627" height="1254"/></clipPath><clipPath id="anitoonsProfileFace" clipPathUnits="userSpaceOnUse"><path d="'+PROFILE_FACE_D+'"/></clipPath>';
 svg.querySelector('defs').append(cameraClipDefs);
 function cameraX(x,turn){
  const u=x-627;
@@ -234,20 +237,45 @@ function projectTorsoMarkup(original,turn){
  }).join('');
 }
 // Draw the visible contour in right-facing coordinates, then reflect for left.
+function profileEarSvg(){
+ return '<path d="M560 612 C528 596 505 620 508 656 Q511 696 546 706 Q560 709 562 694 C550 688 543 676 545 660 Q547 640 560 636Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6" stroke-linejoin="round"/><path d="M526 652 Q543 639 548 663" fill="none" stroke="#976c57" stroke-width="6" stroke-linecap="round"/>';
+}
+// Fill-only jaw/neck mass so scarf openings never show background under the
+// chin; tapers into the torso neck below y920.
+function profileNeckSvg(){
+ return '<path d="M600 828 Q650 862 706 856 L760 846 Q766 870 748 888 Q712 902 674 904 L604 904 Q596 872 600 828Z" fill="url(#skinFill)" stroke="none"/>';
+}
+// Hood-style coverings keep a face opening ahead of the nose and a rim that
+// meets the neck fill; turbans and caps keep the shared strip projection.
+const PROFILE_HOOD_OPENING='M562 620 Q570 480 660 470 Q760 476 786 560 Q792 610 802 640 Q840 664 838 692 Q806 706 794 724 Q792 764 786 792 Q778 824 762 852 Q700 888 640 872 Q580 840 566 760 Q558 690 562 620Z';
+const PROFILE_HOOD_KEYS=['hijab','wrappedHijab','keffiyeh'];
+function profileHoodSvg(id,key,colour){
+ const c=colour||state.headwearColour||'#2b2727';
+ const outer='M432 560 C420 420 496 296 640 292 C784 296 852 420 848 560 Q854 700 840 800 Q822 884 762 904 L560 904 Q478 862 450 762 Q436 662 432 560Z';
+ if(id==='headwearBack')return `<path d="${outer}" fill="${c}" stroke="#211d1d" stroke-width="5" stroke-linejoin="round"/>`;
+ let art=`<path d="${outer} ${PROFILE_HOOD_OPENING}" fill="${c}" fill-rule="evenodd" stroke="#211d1d" stroke-width="5" stroke-linejoin="round"/>`;
+ if(key==='keffiyeh')art+=`<path d="M470 420 Q640 372 812 420" fill="none" stroke="#211d1d" stroke-width="16" stroke-linecap="round"/>`;
+ return art;
+}
 function profileLayer(id,original,turn){
  const reflect=art=>turn>0?art:`<g transform="translate(1254 0) scale(-1 1)">${art}</g>`;
  const place=(x,scale,source,art)=>reflect(`<g transform="translate(${x} 0) scale(${scale} 1) translate(${-source} 0)">${art}</g>`);
  const eye=art=>`<g clip-path="url(#anitoonsEyeLeft)">${art}</g>`;
+ const clipped=art=>reflect(`<g clip-path="url(#anitoonsProfileFace)">${art}</g>`);
  switch(id){
  case 'face':
-  return reflect('<path d="M445 579 C421 449 479 334 613 327 C734 321 788 416 781 518 Q776 566 787 601 Q795 635 820 657 Q835 671 819 682 Q808 690 787 692 Q779 705 786 723 Q800 735 790 748 Q783 755 788 765 Q796 774 783 786 Q775 792 775 810 Q774 846 735 855 Q677 866 617 837 C530 808 473 743 445 579Z" fill="url(#skinFill)" stroke="#44332e" stroke-width="6" stroke-linejoin="round"/><path d="M562 638 C545 608 507 616 509 655 Q512 694 547 704 M526 652 Q543 639 548 663" fill="none" stroke="#976c57" stroke-width="6" stroke-linecap="round"/>');
+  return reflect((PROFILE_HOOD_KEYS.includes(state.headwear)?`<path d="${PROFILE_HOOD_OPENING}" fill="url(#skinFill)" stroke="none"/>`:'')+profileNeckSvg()+`<path d="${PROFILE_FACE_D}" fill="url(#skinFill)" stroke="#44332e" stroke-width="6" stroke-linejoin="round"/>`+profileEarSvg());
  case 'earLeft': case 'earRight': case 'noseGroup': return '';
- case 'eyeGroup': case 'eyebrowGroup': return place(747,.58,548,eye(original));
+ case 'eyeGroup': return place(747,.58,548,eye(original));
+ case 'eyebrowGroup': return place(747,.58,548,`<g transform="translate(0 78)">${eye(original)}</g>`);
  case 'glassesGroup': return place(750,.65,548,eye(original))+reflect('<path d="M706 600 L548 639" fill="none" stroke="'+(state.glassesColour||'#443b38')+'" stroke-width="8" stroke-linecap="round"/>');
- case 'mouthGroup': return place(765,.38,627,original);
- case 'moustacheGroup': return place(750,.42,627,original);
- case 'beardGroup': return place(670,.62,627,original);
- default: return place(614,.83,627,original);
+ case 'mouthGroup': return clipped(profileMouthSvg());
+ case 'moustacheGroup': return clipped(profileMoustacheSvg(state.moustache,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t));
+ case 'beardGroup': return reflect(profileBeardSvg(state.beard,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t));
+ default:
+  if((id==='headwearBack'||id==='headwearFront')&&PROFILE_HOOD_KEYS.includes(state.headwear))return reflect(profileHoodSvg(id,state.headwear,state.headwearColour));
+  if(id==='frontHair')return place(614,.83,627,`<g transform="translate(0 -45)">${original}</g>`);
+  return place(614,.83,627,original);
  }
 }
 function projectCameraMarkup(id,original,view=cameraView){
@@ -305,6 +333,7 @@ function mouthSocketSvg(key=state.mouth,from=key,t=1){
   `<ellipse cx="627" cy="${cy+2}" rx="${rx*.72}" ry="${ry*.7}" fill="${mouthMix(base,'#150e0c',.6)}" opacity=".3"/>`;
 }
 function mouthGroupMarkup(key,from=key,t=1){
+ liveMouthCue.key=key;liveMouthCue.from=from;liveMouthCue.t=t;
  return mouthSocketSvg(key,from,t)+`<g transform="translate(627 ${756+state.position}) scale(${state.width/100} 1)">${mouthSvg(key,state.mouthStyle,from,t)}</g>`;
 }
 
