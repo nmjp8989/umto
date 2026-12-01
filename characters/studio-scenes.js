@@ -132,8 +132,8 @@ function extendAnimationPose(key,t,w,p,armWeight){
   }
   if(key==='talk'||key==='explain'){
    const talking=key==='talk',beat=Math.sin(t*3.4);
-   p.arms={[near]:[-32+7*beat,-69-11*beat,-9+5*beat],
-           [far]:talking?[-5,-9,1]:[-17-4*beat,-36+6*beat,6]};
+   p.arms={[near]:[-41+7*beat,-63-11*beat,-9+5*beat],
+           [far]:talking?[-5,-9,1]:[-27-4*beat,-44+6*beat,6]};
    p.hands={[near]:hand('palmUp','up'),[far]:hand(talking?'relaxed':'open',talking?'edge':'palm')};
   }
  }
