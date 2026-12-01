@@ -396,9 +396,15 @@ function reactionPose(key,seconds,period=3.6,release=3){
  if(key==='sad')Object.assign(pose,{mouth:'sad',eyes:blink?'closed':'sleepy',brows:'sad',angle:-2.5*weight,y:(5+2*Math.sin(t*2.3))*weight,body:2*Math.sin(t*2.3)*weight});
  if(key==='surprise')Object.assign(pose,{mouth:t<1.7?'O':'U',eyes:blink?'closed':'surprised',brows:'raised',y:-6*weight,angle:Math.sin(t*3)*.7*weight,body:-2*weight});
  if(key==='angry')Object.assign(pose,{mouth:t<1.8?'MBP':'closed',eyes:blink?'closed':'open',brows:'angry',x:Math.sin(t*17)*2*weight,y:2*weight,angle:Math.sin(t*7)*.65*weight,body:Math.sin(t*3)*.6*weight});
- if(['worried','confused','calm','determined','proud','shy'].includes(key)){
+ if(key==='calm'){
+  const settle=UmtoMotion.smooth(t/1.1)*active;
+  pose.eyes=weight>.78?'closed':weight>.12?'sleepy':'open';
+  pose.y=7*settle;
+  pose.angle=1.8*settle;
+ }
+ if(['worried','confused','determined','proud','shy'].includes(key)){
   const [mouth,eyes,brows]=EXPRESSIONS[key];
-  Object.assign(pose,{mouth,eyes:blink?'closed':eyes,brows,angle:({worried:-2,confused:5,calm:0,determined:0,proud:-2,shy:4})[key]*weight,y:({worried:3,confused:0,calm:0,determined:1,proud:-3,shy:5})[key]*weight});
+  Object.assign(pose,{mouth,eyes:blink?'closed':eyes,brows,angle:({worried:-2,confused:5,determined:0,proud:-2,shy:4})[key]*weight,y:({worried:3,confused:0,determined:1,proud:-3,shy:5})[key]*weight});
  }
  if(['fear','delight','relief','skeptical','curious','embarrassed','disgust','astonished','pout'].includes(key)){
   const [mouth,eyes,brows]=EXPRESSIONS[key],anticipate=UmtoMotion.smooth(t/.22),settle=Math.exp(-Math.max(0,t-.35)*1.5),bounce=Math.sin(t*8)*settle;
