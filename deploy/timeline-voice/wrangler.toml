@@ -1,0 +1,6 @@
+name = "umto-timeline-voice"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+
+[vars]
+UMTO_ALLOWED_ORIGINS = "https://nmjp8989.github.io"

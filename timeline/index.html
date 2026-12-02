@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline Studio · Umto</title>
-<link rel="stylesheet" href="studio.css?v=4">
+<link rel="stylesheet" href="studio.css?v=5">
 <script defer src="../scenes/catalog.js"></script>
 <script defer src="../missions/delivery-camera.js"></script>
 <script defer src="../missions/native-character-player.js"></script>
-<script type="module" src="studio.js?v=4"></script>
+<script type="module" src="studio.js?v=5"></script>
 </head>
 <body>
 <header class="masthead">
@@ -73,10 +73,23 @@
      <div><button id="position-start" type="button">Set start</button><button id="position-end" type="button">Set end</button></div>
     </div>
     <div id="dialogue-fields" hidden>
-     <label>Dialogue <textarea id="dialogue-text" maxlength="1000" rows="3" placeholder="Type a line to preview silent lip-sync"></textarea></label>
+     <label>Dialogue <textarea id="dialogue-text" maxlength="1000" rows="3" placeholder="Type what the character should say"></textarea></label>
+     <label>Voice <select id="voice-provider">
+      <option value="auto">Auto · Gemini</option>
+      <option value="gemini-pa">Gemini · Punjabi</option>
+      <option value="gemini-en">Gemini · English</option>
+      <option value="mimo-en">MiMo · English</option>
+     </select></label>
+     <button id="generate-voice" class="primary" type="button">Generate voice</button>
+     <details id="voice-connection">
+      <summary>Voice service connection</summary>
+      <label>Voice service URL <input id="voice-endpoint" type="url" placeholder="http://localhost:8787/voice"></label>
+      <label>Studio access token <input id="voice-token" type="password" autocomplete="off"></label>
+      <small>Use the studio access token from your voice server.</small>
+     </details>
      <label>Attach voice recording <input id="dialogue-audio" type="file" accept="audio/*"></label>
      <button id="remove-audio" type="button" hidden>Remove recording</button>
-     <small>Voice lip-sync follows the recording. Text-only preview is silent.</small>
+     <small>Generated speech and recordings drive lip-sync.</small>
     </div>
     <div id="camera-fields">
      <label>Movement <select id="movement"></select></label>

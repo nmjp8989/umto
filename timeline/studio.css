@@ -210,3 +210,5 @@ dialog .section-bar { padding-inline: 16px; }
 textarea { resize: vertical; font: inherit; color: inherit; background: var(--surface); border: 1px solid #495149; border-radius: 7px; padding: 6px 8px; }
 #dialogue-fields small { display: block; margin: 6px 0 10px; }
 .clip.dialogue { background: #7b4b25; }
+#generate-voice { margin-bottom: 8px; }
+#voice-connection { margin-bottom: 10px; }

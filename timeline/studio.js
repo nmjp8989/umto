@@ -1001,38 +1001,114 @@ el('dialogue-text').onchange = () => {
   if (selectedClip()?.text !== text) editDialogue(clip => ({ ...clip, text }));
 };
 el('remove-audio').onclick = () => editDialogue(({ audio, cues, ...clip }) => clip);
+function captureLine() {
+  return { project, scene: sceneId, lane: selection?.lane, clip: selectedClip() };
+}
+async function attachVoice(file, target) {
+  if (file.size > maxVoiceBytes) throw Error('Use an audio file under 900 KB.');
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  let binary = '';
+  for (let at = 0; at < bytes.length; at += 8192) binary += String.fromCharCode(...bytes.subarray(at, at + 8192));
+  const audio = btoa(binary);
+  const buffer = await voice.decode(audio);
+  if (project !== target.project || sceneId !== target.scene) return false;
+  const current = trackFor(target.lane)?.find(item => item.id === target.clip.id && item.kind === 'dialogue');
+  if (!current || current.text !== target.clip.text || current.audio !== target.clip.audio) return false;
+  if (totalVoiceSize() - (current.audio?.length ?? 0) + audio.length > maxProjectVoiceChars) {
+    throw Error('This project has reached its recording limit.');
+  }
+  const length = Math.max(minimumClip, Math.ceil(buffer.duration * fps));
+  if (length + current.start > maximumFrames) throw Error('This recording extends past the 120-second scene limit.');
+  const cues = voiceCues(buffer, fps);
+  change(() => {
+    setClip(target.lane, { ...current, audio, cues, length });
+    currentScene().frames = Math.max(currentScene().frames, current.start + length);
+  });
+  return true;
+}
 el('dialogue-audio').onchange = async event => {
   const file = event.target.files[0];
   event.target.value = '';
-  const clip = selectedClip();
-  if (!file || clip?.kind !== 'dialogue') return;
-  const { lane } = selection;
-  const originalProject = project;
-  const originalScene = sceneId;
-  try {
-    if (file.size > maxVoiceBytes) throw Error('Use an audio file under 900 KB.');
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    let binary = '';
-    for (let at = 0; at < bytes.length; at += 8192) binary += String.fromCharCode(...bytes.subarray(at, at + 8192));
-    const audio = btoa(binary);
-    const buffer = await voice.decode(audio);
-    if (project !== originalProject || sceneId !== originalScene) return;
-    const current = trackFor(lane)?.find(item => item.id === clip.id && item.kind === 'dialogue');
-    if (!current) return;
-    if (totalVoiceSize() - (current.audio?.length ?? 0) + audio.length > maxProjectVoiceChars) {
-      throw Error('This project has reached its recording limit.');
-    }
-    const length = Math.max(minimumClip, Math.ceil(buffer.duration * fps));
-    if (length + current.start > maximumFrames) throw Error('This recording extends past the 120-second scene limit.');
-    const cues = voiceCues(buffer, fps);
-    change(() => {
-      setClip(lane, { ...current, audio, cues, length });
-      currentScene().frames = Math.max(currentScene().frames, current.start + length);
-    });
-  } catch (error) {
+  const target = captureLine();
+  if (!file || target.clip?.kind !== 'dialogue') return;
+  try { await attachVoice(file, target); }
+  catch (error) {
     say(error instanceof DOMException ? 'This recording could not be decoded. Try a WAV or MP3.' : error.message);
   }
 };
+
+const defaultVoiceEndpoint = 'http://localhost:8787/voice';
+const connection = el('voice-connection');
+const endpointField = el('voice-endpoint');
+const tokenField = el('voice-token');
+const generate = el('generate-voice');
+let voiceToken = '';
+try { endpointField.value = localStorage.getItem('umto-voice-endpoint') ?? defaultVoiceEndpoint; }
+catch { endpointField.value = defaultVoiceEndpoint; }
+
+function voiceEndpoint() {
+  const url = new URL(endpointField.value.trim() || defaultVoiceEndpoint);
+  const local = url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  if ((!local && url.protocol !== 'https:') || url.username || url.password || url.search || url.hash) {
+    throw Error('Use an HTTPS voice service URL or the local voice server.');
+  }
+  try { localStorage.setItem('umto-voice-endpoint', url.href); } catch { /* Storage is optional. */ }
+  return url;
+}
+tokenField.onchange = () => {
+  voiceToken = tokenField.value.trim();
+};
+generate.onclick = async () => {
+  const target = captureLine();
+  if (target.clip?.kind !== 'dialogue') return;
+  const text = target.clip.text?.trim() ?? '';
+  if (!text || text.length > 500) {
+    say('Enter a line of dialogue of up to 500 characters.');
+    el('dialogue-text').focus();
+    return;
+  }
+  voiceToken = tokenField.value.trim() || voiceToken;
+  if (!voiceToken) {
+    connection.open = true;
+    say('Enter the studio access token from your voice service.');
+    tokenField.focus();
+    return;
+  }
+  const selected = el('voice-provider').value;
+  const [provider, language] = selected === 'auto' ?
+    ['gemini', /[\p{Script=Gurmukhi}]/u.test(text) ? 'pa' : 'en'] : selected.split('-');
+  generate.disabled = true;
+  generate.textContent = 'Generating…';
+  say('Generating ' + (language === 'pa' ? 'Punjabi' : 'English') + ' dialogue…');
+  try {
+    const response = await fetch(voiceEndpoint(), {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + voiceToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ provider, language, text }),
+      redirect: 'error',
+      signal: AbortSignal.timeout(65_000)
+    });
+    if (!response.ok) {
+      const info = await response.json().catch(() => ({}));
+      throw Error(info.error || 'The voice service could not generate this line.');
+    }
+    if (!/^audio\//i.test(response.headers.get('Content-Type') ?? '')) throw Error('The voice service did not return audio.');
+    const attached = await attachVoice(await response.blob(), target);
+    say(attached ? 'Voice added. Play the clip to hear it with lip-sync.' : 'The line changed during generation. Generate it again when ready.');
+  } catch (error) {
+    if (error instanceof TypeError) connection.open = true;
+    say(error instanceof TypeError ? 'Could not reach the voice service. Check its URL and whether it is running.' : error.message);
+  } finally {
+    generate.disabled = false;
+    generate.textContent = 'Generate voice';
+  }
+};
+el('dialogue-text').addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || !(event.ctrlKey || event.metaKey)) return;
+  event.preventDefault();
+  el('dialogue-text').blur();
+  if (!generate.disabled) generate.click();
+});
 
 const projectMenu = document.querySelector('.project-menu');
 function closeProjectMenu() {
