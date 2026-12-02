@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline Studio · Umto</title>
+<link rel="stylesheet" href="studio.css">
+<script defer src="../scenes/catalog.js"></script>
+<script defer src="../missions/delivery-camera.js"></script>
+<script defer src="../missions/native-character-player.js"></script>
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header class="masthead"><a class="brand" href="../">Umto</a><span>Timeline Studio</span>
+ <div class="files"><button id="open" type="button">Open project</button><input id="file" type="file" accept=".json,application/json" hidden><button id="save" type="button">Save project</button></div>
+</header>
+<main>
+ <div class="workspace">
+  <section class="viewer" aria-label="Scene preview">
+   <div class="section-bar"><h1>Village courtyard</h1><span id="shot">Wide shot</span></div>
+   <div class="stage"><svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Meher in a village courtyard"><g id="set"></g><g id="actor"></g></svg>
+    <p id="loading" role="status">Loading the character rig…</p>
+   </div>
+   <div class="transport">
+    <button id="rewind" type="button" aria-label="Rewind to start">⏮</button>
+    <button id="play" type="button" class="primary">Play</button>
+    <label class="loop"><input id="loop" type="checkbox"> Loop</label>
+    <output id="time" aria-label="Timecode">00:00:00</output>
+    <label class="duration">Length <input id="duration" type="number" min="1" max="120" step="0.5" value="10"> s</label>
+   </div>
+  </section>
+  <aside class="inspector" aria-label="Clip inspector">
+   <h2>Clip inspector</h2>
+   <p id="empty">Select a clip to edit it.</p>
+   <form id="clip-form" hidden>
+    <label>Clip <select id="action"></select></label>
+    <label id="facing-field">View <select id="facing"><option value="front">Front</option><option value="left">Left ¾</option><option value="right">Right ¾</option><option value="profileLeft">Left profile</option><option value="profileRight">Right profile</option></select></label>
+    <div class="timing"><label>Start (s) <input id="start" type="number" min="0" step="0.0416666667"></label><label>Length (s) <input id="length" type="number" min="0.25" step="0.0416666667"></label></div>
+    <button type="button" id="remove">Delete clip</button>
+   </form>
+   <p id="status" role="status"></p>
+  </aside>
+ </div>
+ <section class="timeline" aria-labelledby="timeline-title">
+  <div class="section-bar"><h2 id="timeline-title">Timeline</h2><div class="add"><button id="add-actor" type="button">+ Character clip</button><button id="add-camera" type="button">+ Camera shot</button></div></div>
+  <div class="timeline-scroll">
+   <div class="lanes">
+    <div class="lane-label"><label for="seek">Playhead</label></div>
+    <div class="ruler"><input id="seek" type="range" min="0" max="240" step="1" value="0"><div id="ticks" aria-hidden="true"></div></div>
+    <div class="lane-label">Meher <small>Character</small></div><div id="motion-track" class="lane" aria-label="Meher clips"></div>
+    <div class="lane-label">Camera <small>Shots</small></div><div id="camera-track" class="lane" aria-label="Camera shots"></div>
+   </div>
+  </div>
+ </section>
+</main>
+<iframe id="rig" title="Umto character renderer" aria-hidden="true" tabindex="-1"></iframe>
+</body>
+</html>
