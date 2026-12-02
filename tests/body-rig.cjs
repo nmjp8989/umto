@@ -196,6 +196,30 @@ const result=await p.evaluate(async()=>{
    }
   }
  }
+ // A resting far wrist can overlap the trousers in projection during Explain Right.
+ // Keep the arm behind the whole lower body while the near hand remains visible.
+ for(const view of ['left','right','profileLeft','profileRight']){
+  const far=cameraDirections[artworkView(view)];
+  for(const action of ['explainRight','walk','bow','sit','kneel','mathaTek']){
+   if(!view.startsWith('profile')&&action==='mathaTek')continue;
+   const card=assetGridRig.build('kid-oliver','animation',action,action,view);
+   const {torso}=card.node.layers;
+   const lower=torso.querySelector('[data-lower-body]');
+   const farLayer=torso.querySelector('[data-far-arm-layer]');
+   const farArm=farLayer?.querySelector('[data-rig-arm]');
+   const upper=torso.querySelector('[data-upper-body]');
+   const nearArm=upper?.querySelector('[data-rig-arm]');
+   for(const time of [0,1.12,2.1,3.1,6.85]){
+    assetGridRig.paint(card,action,time);
+    if(!farArm||Number(farArm.dataset.rigArm)!==far||Number(nearArm?.dataset.rigArm)!==-far||
+       !(farArm.compareDocumentPosition(lower)&Node.DOCUMENT_POSITION_FOLLOWING)||
+       !(lower.compareDocumentPosition(nearArm)&Node.DOCUMENT_POSITION_FOLLOWING)){
+     throw Error('Arm depth order changed in '+view+' '+action+' at '+time);
+    }
+    if(farLayer.getAttribute('transform')!==upper.getAttribute('transform'))throw Error('Far shoulder lost torso motion in '+action+' '+time);
+   }
+  }
+ }
  const chunni=await checkChunniDrape();
  for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}
  if(premadeCharacters.filter(p=>p.id.startsWith('india-')).length!==8)throw Error('Indian presets missing');

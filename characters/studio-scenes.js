@@ -189,7 +189,6 @@ function supportMathaHands(torso,p){
    {pose:weight>.28?'open':'relaxed',view:'edge'},-1,false);
  }
 }
-const waistGroups=new WeakMap();
 const bowGarments=new WeakMap();
 function drapeBowGarment(group,pitch,width,height){
  let fabric=bowGarments.get(group);
@@ -241,28 +240,22 @@ function poseBowLegClip(torso,pitch){
 }
 function poseProfileWaist(torso,pose){
  const {waistLean=0,waistPitch=0,matha}=pose;
- let group=waistGroups.get(torso);
+ const group=torso.querySelector('[data-upper-body]');
+ if(!group)return;
+ const farArm=torso.querySelector('[data-far-arm-layer]');
  const width=bodyViewScale(),height=bodyHeight();
  if(matha)paintMathaLegs(torso,matha);
- else if(group||waistPitch)poseBowLegClip(torso,waistPitch);
+ else if(group.hasAttribute('transform')||waistPitch)poseBowLegClip(torso,waistPitch);
  if(!waistLean&&!waistPitch&&!matha?.fold){
-  if(group){
+  if(group.hasAttribute('transform')){
    drapeBowGarment(group,0,width,height);
-   for(const arm of group.querySelectorAll('[data-matha-socket]')){
+   for(const arm of torso.querySelectorAll('[data-matha-socket]')){
     arm.setAttribute('transform',arm.dataset.mathaSocket);
     delete arm.dataset.mathaSocket;
    }
-   group.replaceWith(...group.children);waistGroups.delete(torso);
+   group.removeAttribute('transform');farArm?.removeAttribute('transform');
   }
   return;
- }
- if(!group||!torso.contains(group)){
-  const arm=torso.querySelector('[data-rig-arm]');
-  if(!arm)return;
-  const socket=arm.parentElement,layers=[...socket.parentElement.children];
-  group=document.createElementNS(torso.namespaceURI,'g');
-  socket.before(group);group.append(...layers.slice(layers.indexOf(socket)));
-  waistGroups.set(torso,group);
  }
  // The upper body follows the hip, while the shoes and the ground shadow stay planted.
  const slope=waistLean*height/width;
@@ -271,6 +264,7 @@ function poseProfileWaist(torso,pose){
   : `matrix(1 0 ${slope} 1 ${-1450*slope} 0)`;
  const placement=matha?`translate(${matha.shift/width} ${matha.drop/height}) `:'';
  group.setAttribute('transform',placement+motion);
+ farArm?.setAttribute('transform',placement+motion);
  drapeBowGarment(group,waistPitch,width,height);
  if(matha)supportMathaHands(torso,pose);
 }
