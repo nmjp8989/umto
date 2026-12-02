@@ -6,7 +6,7 @@ const BODY_PROFILES={
  broad:{label:'Broad',shoulder:1.19,waist:1.12,hip:1.10,arm:1.18,leg:1.10,height:1.02,head:1.02,foot:1.04,profileDepth:.96},
  rounded:{label:'Rounded',shoulder:1.10,waist:1.38,hip:1.30,arm:1.17,leg:1.23,height:.94,head:1.03,foot:1.03,profileDepth:1.04},
  short:{label:'Short',shoulder:1.02,waist:1.04,hip:1.04,arm:1.04,leg:1.02,height:.82,head:1.02,foot:.97,profileDepth:.94},
- tall:{label:'Tall',shoulder:.94,waist:.91,hip:.92,arm:.91,leg:.91,height:1.14,head:.97,foot:1,profileDepth:.87},
+ tall:{label:'Tall',shoulder:.99,waist:1.04,hip:1.03,arm:.98,leg:1,height:1.14,head:.97,foot:1,profileDepth:.94},
  child:{label:'Child',shoulder:.78,waist:.82,hip:.81,arm:.76,leg:.83,height:.70,head:1.07,foot:.83,profileDepth:.91},
  toddler:{label:'Toddler',shoulder:.78,waist:.97,hip:.97,arm:.78,leg:.94,height:.50,head:.96,foot:.75,profileDepth:.99}
 };

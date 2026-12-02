@@ -35,17 +35,21 @@
   const bottom=face?Math.max(...corners(head).map(p=>p.y))+head.height*.35:2350;
   const height=Math.max(bottom-y,(right-left+2*margin)/.75);
   const center=(left+right)/2,cx=card.actor.view==='profileRight'?1254-center:center;
-  // Full-body cards share a standing-height frame. Close-ups follow the head
-  // down to the floor while keeping the same magnification.
+  // Close-ups follow floor poses without changing the magnification.
   return {cx,y:y+(face?floorDrop:0),height};
  }
  function fitPair(pair){
   const previews=Object.values(pair);
   if(!previews.length)return;
-  const frames=previews.map(previewFrame),height=Math.max(...frames.map(frame=>frame.height)),width=height*.75;
+  // Give the body comparison a single scale with room for the tallest build
+  // and headwear. All feet align at the same height within their panels.
+  const actualSize=crop.value==='full'&&previews[0].part==='bodyType';
+  const frames=previews.map(previewFrame);
+  const height=actualSize?2600:Math.max(...frames.map(frame=>frame.height)),width=height*.75;
   for(const [i,{cx,y,height:naturalHeight}] of frames.entries()){
    const offset=(height-naturalHeight)*(crop.value==='full'?1:.5);
-   previews[i].node.svg.setAttribute('viewBox',[cx-width/2,y-offset,width,height].join(' '));
+   const top=actualSize?2350-height:y-offset;
+   previews[i].node.svg.setAttribute('viewBox',[cx-width/2,top,width,height].join(' '));
   }
  }
  function paint(card){
