@@ -1,6 +1,6 @@
-import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, cameraLabels, cameraMoves, viewLabels,
+import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=4';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=6';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
 
 const el = id => document.getElementById(id);
@@ -41,6 +41,14 @@ let stageDrag;
 let actions = { ...motionLabels };
 let actionDurations = {};
 const voice = dialogueAudio(fps);
+let libraryTab = 'scenes';
+let libraryPage = 0;
+let libraryKey;
+let libraryPreviews = [];
+let libraryAnimation = 0;
+const libraryTabs = ['scenes', 'characters', 'actions', 'expressions'];
+const previewMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const libraryActor = () => currentScene().actors.find(actor => actor.id === selection?.lane);
 
 
 const currentScene = () => project.scenes.find(scene => scene.id === sceneId);
@@ -89,7 +97,7 @@ function paintActor(character, sample) {
   const { actor, node, origin, restTorso } = character;
   node.svg.setAttribute('x', sample.x - origin);
   node.svg.setAttribute('y', sample.y - character.groundOffset);
-  const key = [sample.motion, sample.seconds, sample.line?.id, sample.line?.audio ? sample.line.cues : sample.line?.text, sample.speechFrame].join(':');
+  const key = [sample.motion, sample.seconds, sample.line?.id, sample.line?.audio ? sample.line.cues : sample.line?.text, sample.speechFrame, sample.expression?.kind, sample.expressionSeconds].join(':');
   if (character.poseKey === key) return;
   character.poseKey = key;
   if (['walk', 'dance'].includes(node.lastMotion) && node.lastMotion !== sample.motion) node.layers.torso.innerHTML = restTorso;
@@ -104,6 +112,13 @@ function paintActor(character, sample) {
     } else {
       if (sample.motion === 'dance') api.dance(sample.seconds, node.scope);
       if (!pose.matha?.fold) api.readyArms(pose.arms || api.restArms(), pose.hands || {}, node.scope);
+    }
+    if (sample.expression) {
+      const face = api.reaction(sample.expression.kind, sample.expressionSeconds);
+      for (const property of ['eyes', 'brows', 'gazeX', 'gazeY', 'wink', 'mouth', 'mouthFrom', 'mouthMix']) {
+        pose[property] = face[property];
+      }
+      for (const property of ['x', 'y', 'angle']) pose[property] += (face[property] ?? 0) * .55;
     }
     if (sample.line) Object.assign(pose, lipPose(sample.line, sample.speechFrame));
     api.face(node, pose);
@@ -148,6 +163,8 @@ function draw() {
   }
   for (const [character, sample] of cast) {
     character.node.svg.dataset.motion = sample.motion;
+    character.node.svg.dataset.expression = sample.expression?.kind ?? '';
+    character.node.svg.dataset.selected = String(selection?.lane === sample.id && !frameRequest);
     paintActor(character, sample);
   }
 }
@@ -399,20 +416,21 @@ function inspect(rebuild = true) {
     return;
   }
   if (!clip) return;
-  el('action-label').textContent = isCamera ? 'Shot' : 'Action';
+  el('action-label').textContent = isCamera ? 'Shot' : clip.channel === 'expression' ? 'Expression' : 'Action';
   const dialogue = clip.kind === 'dialogue';
   el('camera-fields').hidden = !isCamera;
-  el('motion-path').hidden = isCamera || dialogue;
+  el('motion-path').hidden = isCamera || dialogue || clip.channel === 'expression';
   el('dialogue-fields').hidden = !dialogue;
   if (dialogue && rebuild) {
     el('dialogue-text').value = clip.text ?? '';
     el('remove-audio').hidden = !clip.audio;
   }
-  el('facing-field').hidden = isCamera;
+  el('facing-field').hidden = isCamera || clip.channel === 'expression';
   el('start').value = seconds(clip.start);
   el('length').value = seconds(clip.length);
   if (!rebuild) return;
-  options(el('action'), Object.entries(isCamera ? cameraLabels : actions), clip.kind);
+  options(el('action'), Object.entries(isCamera ? cameraLabels : actions)
+    .filter(([key]) => clip.channel !== 'expression' || expressionKeys.has(key)), clip.kind);
   if (!isCamera) {
     options(el('facing'), Object.entries(viewLabels).filter(([key]) => clip.kind !== 'mathaTek' ||
       key.startsWith('profile')), clip.view);
@@ -451,6 +469,7 @@ function selectClip(lane, id) {
     }
   }
   inspect();
+  syncLibrary();
   draw();
 }
 function positionClip(element, lane, clip) {
@@ -459,6 +478,7 @@ function positionClip(element, lane, clip) {
   element.style.width = 100 * clip.length / frames + '%';
   const name = (lane === cameraLane ? cameraLabels : actions)[clip.kind];
   element.classList.toggle('dialogue', clip.kind === 'dialogue');
+  element.classList.toggle('expression', clip.channel === 'expression');
   element.title = name + ' · ' + seconds(clip.start) + '–' + seconds(clip.start + clip.length) + ' s';
   const body = element.querySelector('.clip-body');
   body.textContent = name;
@@ -573,6 +593,7 @@ function addRow(lane, label) {
     const bounds = track.getBoundingClientRect();
     seek((event.clientX - bounds.left) / bounds.width * currentScene().frames);
   };
+  if (lane !== cameraLane) track.dataset.actorLane = lane;
   track.append(...trackFor(lane).map(clip => buildClip(lane, clip)));
   layoutClips(lane, track);
   el('lanes').append(label, track);
@@ -593,14 +614,19 @@ function actorRow(actor, index) {
   const title = button((index + 1) + '. ' + name, () => {
     stop();
     selectClip(actor.id, null);
+    revealActorLibrary();
   });
   title.className = 'track-name quiet';
   title.dataset.actor = actor.id;
   title.title = 'Edit ' + name;
-  const add = button('+ Action', () => chooseClip(actor.id));
+  const add = button('+ Action', () => {
+    stop();
+    selectClip(actor.id, null);
+    openLibrary('actions', true);
+  });
   add.className = 'add-action';
   add.setAttribute('aria-label', 'Add action for ' + name + ' on track ' + (index + 1));
-  label.append(title, add);
+  label.append(title, add, deleteLayerButton(name, () => removeActor(actor)));
   addRow(actor.id, label);
 }
 el('actor-x').oninput = () => {
@@ -619,8 +645,7 @@ el('actor-facing').onchange = () => {
   const actor = selectedActor();
   if (actor) change(() => { actor.view = el('actor-facing').value; }, draw);
 };
-el('remove-actor').onclick = () => {
-  const actor = selectedActor();
+function removeActor(actor) {
   if (!actor) return;
   change(() => {
     const scene = currentScene();
@@ -628,11 +653,19 @@ el('remove-actor').onclick = () => {
     scene.camera = scene.camera.map(clip => ({ ...clip,
       target: clip.target === actor.id ? '' : clip.target,
       partner: clip.partner === actor.id ? '' : clip.partner }));
-    selection = null;
+    if (selection?.lane === actor.id) selection = null;
     for (const key of actors.keys()) if (key.startsWith(actor.id + ':')) actors.delete(key);
   });
   el('add-actor').focus();
-};
+}
+el('remove-actor').onclick = () => removeActor(selectedActor());
+function deleteLayerButton(name, remove) {
+  const control = button('×', remove);
+  control.className = 'quiet danger layer-delete';
+  control.setAttribute('aria-label', 'Delete ' + name + ' layer');
+  control.title = 'Delete ' + name + ' layer (Undo to restore)';
+  return control;
+}
 el('clear-selection').onclick = () => selectClip(null, null);
 
 function renderTimeline() {
@@ -641,7 +674,18 @@ function renderTimeline() {
   while (lanes.children.length > 2) lanes.lastElementChild.remove();
   tracks.clear();
   scene.actors.forEach(actorRow);
-  addRow(cameraLane, laneLabel('Camera'));
+  if (!scene.cameraHidden) {
+    const label = laneLabel('Camera');
+    label.append(deleteLayerButton('camera', () => {
+      change(() => {
+        scene.camera = [];
+        scene.cameraHidden = true;
+        if (selection?.lane === cameraLane) selection = null;
+      });
+      el('add-camera').focus();
+    }));
+    addRow(cameraLane, label);
+  }
   const step = scene.frames <= fps * 12 ? fps : scene.frames <= fps * 36 ? 3 * fps : 10 * fps;
   const marks = [];
   for (let frame = 0; frame < scene.frames - step * .45; frame += step) marks.push(frame);
@@ -683,25 +727,6 @@ const featuredCharacters = [
   'kid-meher', 'adult-harpreet', 'kid-oliver', 'adult-fatima',
   'kid-amir', 'adult-priya', 'kid-sofia', 'adult-omar'
 ];
-const choiceNotes = {
-  walk: 'Move across the set', wave: 'Greet someone', explain: 'Gesture while explaining', smile: 'Change expression',
-  wide: 'Show the whole set', 'two-shot': 'Frame two characters',
-  medium: 'Show gestures and expressions', 'close-up': 'Focus on a reaction'
-};
-choiceNotes.dialogue = 'Use text or attach a recorded line';
-const pageSize = 8;
-let pickerLane;
-let characterPage = 0;
-
-function openPicker(title, search = false) {
-  stop();
-  cancelDrag();
-  el('picker-title').textContent = title;
-  el('search-field').hidden = !search;
-  el('picker-options').replaceChildren();
-  el('picker-feedback').hidden = true;
-  picker.showModal();
-}
 function portraitFor(preset) {
   if (!portraits.has(preset)) {
     const { node } = api.create(preset, 'front', ++actorSerial);
@@ -736,104 +761,33 @@ function framePortrait(svg) {
   svg.setAttribute('viewBox', [(face.left + face.right - width) / 2, top - margin, width, height].join(' '));
   svg.dataset.framed = 'true';
 }
-function showCharacters(focusResult = false) {
-  const query = el('character-search').value.trim().toLowerCase();
-  const entries = [...people].filter(([, name]) => name.toLowerCase().includes(query))
-    .sort(([a, nameA], [b, nameB]) => {
-      const rank = id => featuredCharacters.includes(id) ? featuredCharacters.indexOf(id) : featuredCharacters.length;
-      return query ? nameA.localeCompare(nameB) : rank(a) - rank(b) || nameA.localeCompare(nameB);
-    });
-  const start = characterPage * pageSize;
-  const root = el('picker-options');
-  root.replaceChildren(...entries.slice(start, start + pageSize).map(([preset, name]) => {
-    const choice = button('', () => {
-      picker.close();
-      addActor(preset);
-    });
-    const label = document.createElement('span');
-    label.textContent = name;
-    choice.className = 'choice character-choice';
-    choice.append(portraitFor(preset), label);
-    return choice;
-  }));
-  for (const svg of root.querySelectorAll('.character-choice > svg')) framePortrait(svg);
-  const feedback = el('picker-feedback');
-  feedback.hidden = false;
-  feedback.replaceChildren(entries.length ? (start + 1) + '–' +
-    Math.min(start + pageSize, entries.length) + ' of ' + entries.length : 'No characters match your search.');
-  for (const [delta, label] of [[-1, 'Previous'], [1, 'Next']]) {
-    if ((delta < 0 && start === 0) || (delta > 0 && start + pageSize >= entries.length)) continue;
-    feedback.append(button(label, () => {
-      characterPage += delta;
-      showCharacters(true);
-    }));
-  }
-  if (focusResult) root.firstElementChild?.focus();
-}
-el('character-search').oninput = () => {
-  if (pickerLane !== undefined) return showActions();
-  characterPage = 0;
-  showCharacters();
-};
-el('add-actor').onclick = () => {
-  characterPage = 0;
-  pickerLane = undefined;
-  el('search-label').textContent = 'Search characters';
-  el('character-search').placeholder = 'Try Meher or Oliver';
-  el('character-search').value = '';
-  openPicker('Add a character', true);
-  el('character-search').focus();
-  showCharacters();
-};
+el('add-actor').onclick = () => openLibrary('characters', true);
 el('picker-close').onclick = () => picker.close();
 
-function showActions() {
-  const lane = pickerLane;
-  const root = el('picker-options');
-  const query = el('character-search').value.trim().toLowerCase();
-  const list = Object.entries(lane === cameraLane ? cameraLabels : actions);
-  if (lane !== cameraLane) list.sort(([a, left], [b, right]) => {
-    if (a === 'dialogue' || b === 'dialogue') return a === 'dialogue' ? -1 : 1;
-    return left.localeCompare(right);
-  });
-  root.replaceChildren(...list.filter(([, label]) => label.toLowerCase().includes(query)).map(([key, label]) => {
-    const choice = button(label, () => {
+el('add-camera').onclick = () => {
+  stop();
+  cancelDrag();
+  el('picker-title').textContent = 'Add a camera shot';
+  const choices = el('picker-options');
+  choices.replaceChildren(...Object.entries(cameraLabels).map(([kind, label]) => {
+    const control = button(label, () => {
       picker.close();
-      addClip(lane, key);
+      addClip(cameraLane, kind);
     });
-    choice.className = 'choice';
-    if (choiceNotes[key]) {
-      const note = document.createElement('small');
-      note.textContent = choiceNotes[key];
-      choice.append(note);
-    }
-    return choice;
+    control.className = 'choice';
+    return control;
   }));
-  const status = el('picker-feedback');
-  status.hidden = root.children.length !== 0;
-  status.textContent = 'No actions match your search.';
-}
-function chooseClip(lane) {
-  if (!api && lane !== cameraLane) return;
-  const isCamera = lane === cameraLane;
-  const actor = currentScene().actors.find(actor => actor.id === lane);
-  pickerLane = lane;
-  el('search-label').textContent = 'Search actions';
-  el('character-search').placeholder = 'Try dance, nod, or dialogue';
-  el('character-search').value = '';
-  openPicker(isCamera ? 'Add a camera shot' : 'Add an action for ' + actorName(actor), !isCamera);
-  showActions();
-  if (isCamera) el('picker-options').firstElementChild.focus();
-  else el('character-search').focus();
-}
+  picker.showModal();
+  choices.firstElementChild.focus();
+};
 
-function addClip(lane, kind, original) {
+function addClip(lane, kind, original, placement = {}) {
   const scene = currentScene();
   const track = trackFor(lane);
-  const at = original ? original.start + original.length : currentFrame;
+  const at = placement.frame ?? (original ? original.start + original.length : currentFrame);
   // Search after the original/playhead, then extend at the end of the scene if needed.
   const required = original?.length ?? minimumClip;
-  const gap = kind === 'dialogue' ? { start: Math.min(at, maximumFrames - required), end: maximumFrames } :
+  const gap = kind === 'dialogue' || placement.channel || placement.frame !== undefined ? { start: Math.min(at, maximumFrames - required), end: maximumFrames } :
     openSpace(track, at, scene.frames, required);
   const space = gap ?? openSpace(track, scene.frames, maximumFrames, required);
   if (!space) {
@@ -849,16 +803,17 @@ function addClip(lane, kind, original) {
   const base = original ?? (lane === cameraLane ? makeCamera(kind, 0, length) :
     { kind, view: kind === 'mathaTek' ? 'profileLeft' : scene.actors.find(actor => actor.id === lane).view,
       ...(kind === 'dialogue' ? { text: '' } : {}) });
-  const clip = { ...base, id: newId(), start: space.start, length };
+  const clip = { ...base, id: newId(), start: space.start, length,
+    ...(placement.channel === 'expression' ? { channel: 'expression' } : {}) };
   change(() => {
     replaceTrack(lane, [...track, clip]);
+    if (lane === cameraLane) delete scene.cameraHidden;
     scene.frames = Math.max(scene.frames, clip.start + clip.length);
     selection = { lane, id: clip.id };
     currentFrame = clip.start;
   });
   tracks.get(lane).querySelector('[data-id="' + clip.id + '"] .clip-body').focus();
 }
-el('add-camera').onclick = () => chooseClip(cameraLane);
 el('duplicate').onclick = () => {
   const clip = selectedClip();
   if (clip) addClip(selection.lane, clip.kind, clip);
@@ -920,7 +875,7 @@ function clearPlacement() {
 function editPosition(edge) {
   const clip = selectedClip();
   const actor = currentScene().actors.find(item => item.id === selection?.lane);
-  if (!clip || !actor || clip.kind === 'dialogue') return;
+  if (!clip || !actor || clip.kind === 'dialogue' || clip.channel === 'expression') return;
   stop();
   if (placementEdit?.edge === edge) {
     clearPlacement();
@@ -947,7 +902,10 @@ stage.addEventListener('pointerdown', event => {
   stop();
   const start = placementEdit?.point ?? actorPosition(actor, currentFrame);
   const editing = placementEdit;
-  if (!editing) selectClip(actor.id, null);
+  if (!editing) {
+    selectClip(actor.id, null);
+    revealActorLibrary();
+  }
   const transform = stage.getScreenCTM().inverse();
   const pointer = new DOMPoint(event.clientX, event.clientY).matrixTransform(transform);
   stageDrag = { actor: actor.id, point: start, start, pointer, transform, editing,
@@ -1156,6 +1114,228 @@ el('file').onchange = async event => {
     say(error instanceof SyntaxError ? 'This file is not valid JSON.' : error.message);
   }
 };
+
+function openLibrary(tab, focusSearch = false) {
+  if (tab !== libraryTab) {
+    libraryTab = tab;
+    libraryPage = 0;
+    el('library-search').value = '';
+    libraryKey = undefined;
+  }
+  syncLibrary();
+  if (focusSearch && tab !== 'scenes') el('library-search').focus();
+}
+function revealActorLibrary() {
+  if (libraryTab !== 'actions' && libraryTab !== 'expressions') openLibrary('actions');
+}
+function syncLibrary() {
+  const actor = libraryActor();
+  for (const key of ['actions', 'expressions']) el('tab-' + key).hidden = !actor;
+  if (!actor && ['actions', 'expressions'].includes(libraryTab)) {
+    libraryTab = 'scenes';
+    libraryPage = 0;
+    el('library-search').value = '';
+  }
+  for (const key of libraryTabs) {
+    const tab = el('tab-' + key);
+    tab.setAttribute('aria-selected', String(key === libraryTab));
+    tab.tabIndex = key === libraryTab ? 0 : -1;
+  }
+  const sceneTab = libraryTab === 'scenes';
+  el('library-scenes').hidden = !sceneTab;
+  el('library-assets').hidden = sceneTab;
+  el('library-assets').setAttribute('aria-labelledby', 'tab-' + libraryTab);
+  el('library-search').placeholder = 'Search ' + libraryTab;
+  const search = el('library-search').value.trim().toLowerCase();
+  const key = [libraryTab, actor?.id, actor?.preset, actor?.view, search, libraryPage, Boolean(api)].join(':');
+  if (key === libraryKey) return;
+  libraryKey = key;
+  cancelAnimationFrame(libraryAnimation);
+  libraryPreviews = [];
+  if (!sceneTab) renderLibrary(actor, search);
+}
+
+function renderLibrary(actor, search) {
+  const grid = el('library-grid');
+  const nav = el('library-pages');
+  grid.replaceChildren();
+  nav.replaceChildren();
+  if (!api) {
+    const empty = document.createElement('p');
+    empty.className = 'library-empty';
+    empty.textContent = 'Loading the library…';
+    grid.append(empty);
+    return;
+  }
+  const characters = libraryTab === 'characters';
+  const expression = libraryTab === 'expressions';
+  const choices = (characters ? [...people] : Object.entries(actions).filter(([kind]) =>
+    expressionKeys.has(kind) === expression)).filter(([, label]) => label.toLowerCase().includes(search));
+  choices.sort(([a, left], [b, right]) => {
+    const rank = id => {
+      const featured = (characters ? featuredCharacters : expression ?
+        ['smile', 'sad', 'surprise', 'laugh', 'think', 'angry'] :
+        ['walk', 'wave', 'mathaTek', 'dance', 'explain', 'dialogue']).indexOf(id);
+      return featured === -1 ? 100 : featured;
+    };
+    return (search ? 0 : rank(a) - rank(b)) || left.localeCompare(right);
+  });
+  const size = 6;
+  libraryPage = Math.min(libraryPage, Math.max(0, Math.ceil(choices.length / size) - 1));
+  const start = libraryPage * size;
+  for (const [kind, label] of choices.slice(start, start + size)) {
+    const card = button('', event => {
+      if (event.detail && card.dataset.dragged) {
+        delete card.dataset.dragged;
+        return;
+      }
+      if (characters) addActor(kind);
+      else addClip(actor.id, kind, undefined, { frame: currentFrame, channel: expression ? 'expression' : undefined });
+    });
+    card.className = 'library-card';
+    card.title = characters ? 'Add ' + label : 'Add ' + label + ' at the playhead, or drag it to the timeline';
+    const caption = document.createElement('span');
+    caption.textContent = label;
+    if (characters) {
+      card.append(portraitFor(kind), caption);
+      grid.append(card);
+      framePortrait(card.firstElementChild);
+      continue;
+    }
+    const view = kind === 'mathaTek' ? 'profileLeft' : actor.view;
+    const motion = kind === 'dialogue' ? 'talk' : kind;
+    const instance = api.create(actor.preset, view, ++actorSerial, motion);
+    instance.origin = 0;
+    instance.groundOffset = 0;
+    instance.restTorso = instance.node.layers.torso.innerHTML;
+    const svg = instance.node.svg;
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('overflow', 'hidden');
+    svg.setAttribute('viewBox', '-200 -320 1654 2650');
+    card.append(svg, caption);
+    grid.append(card);
+    if (expression) framePortrait(svg);
+    libraryPreviews.push({
+      instance, svg, duration: actionDurations[kind] ?? 3.6,
+      sample: { x: 0, y: 0, motion: expression ? 'neutral' : motion, seconds: 0, speechFrame: 0,
+        ...(expression ? { expression: { kind }, expressionSeconds: 0 } : {}) }
+    });
+    bindLibraryDrag(card, kind, expression);
+  }
+  if (!choices.length) {
+    const empty = document.createElement('p');
+    empty.className = 'library-empty';
+    empty.textContent = 'No matches.';
+    grid.append(empty);
+    return;
+  }
+  const page = Math.floor(start / size);
+  const count = Math.ceil(choices.length / size);
+  const step = (label, delta, disabled) => {
+    const control = button(label, () => {
+      libraryPage += delta;
+      syncLibrary();
+      grid.firstElementChild?.focus();
+    });
+    control.disabled = disabled;
+    return control;
+  };
+  if (count > 1) nav.append(step('Prev', -1, page === 0), (page + 1) + ' / ' + count,
+    step('Next', 1, page === count - 1));
+  paintLibrary(0);
+  if (libraryPreviews.length && !previewMotion.matches) {
+    const started = performance.now();
+    let previous = -1;
+    const animate = now => {
+      const frame = Math.floor((now - started) / 100);
+      if (frame !== previous && !document.hidden) {
+        previous = frame;
+        paintLibrary(frame / 10);
+      }
+      libraryAnimation = requestAnimationFrame(animate);
+    };
+    libraryAnimation = requestAnimationFrame(animate);
+  }
+}
+function paintLibrary(seconds) {
+  const grid = el('library-grid').getBoundingClientRect();
+  for (const { instance, svg, sample, duration } of libraryPreviews) {
+    const bounds = svg.getBoundingClientRect();
+    if (bounds.bottom < Math.max(0, grid.top) || bounds.top > Math.min(innerHeight, grid.bottom)) continue;
+    const time = seconds % duration;
+    if (sample.expression) sample.expressionSeconds = time;
+    else sample.seconds = time;
+    paintActor(instance, sample);
+  }
+}
+
+for (const tab of libraryTabs) el('tab-' + tab).onclick = () => openLibrary(tab);
+el('library-search').oninput = () => {
+  libraryPage = 0;
+  syncLibrary();
+};
+document.querySelector('.library-tabs').addEventListener('keydown', event => {
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+  const visible = libraryTabs.filter(key => !el('tab-' + key).hidden);
+  const index = visible.indexOf(libraryTab);
+  const delta = event.key === 'ArrowRight' ? 1 : -1;
+  const next = event.key === 'Home' ? visible[0] : event.key === 'End' ? visible.at(-1) :
+    visible[(index + visible.length + delta) % visible.length];
+  event.preventDefault();
+  openLibrary(next);
+  el('tab-' + next).focus();
+});
+previewMotion.addEventListener('change', () => {
+  libraryKey = undefined;
+  syncLibrary();
+});
+
+function bindLibraryDrag(card, kind, expression) {
+  card.classList.add('draggable-card');
+  card.onpointerdown = event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    delete card.dataset.dragged;
+    const { pointerId, clientX: startX, clientY: startY } = event;
+    card.setPointerCapture(pointerId);
+    let ghost;
+    let target;
+    function move(next) {
+      if (next.pointerId !== pointerId) return;
+      if (!ghost) {
+        if (Math.hypot(next.clientX - startX, next.clientY - startY) < 7) return;
+        ghost = document.createElement('span');
+        ghost.className = 'library-ghost';
+        ghost.textContent = actions[kind];
+        ghost.setAttribute('aria-hidden', 'true');
+        document.body.append(ghost);
+        card.dataset.dragged = 'true';
+      }
+      ghost.style.left = next.clientX + 12 + 'px';
+      ghost.style.top = next.clientY + 12 + 'px';
+      const hit = document.elementFromPoint(next.clientX, next.clientY)?.closest('[data-actor-lane]');
+      if (hit !== target) {
+        target?.classList.remove('library-drop');
+        target = hit;
+        target?.classList.add('library-drop');
+      }
+    }
+    function finish(next) {
+      if (next.pointerId !== pointerId) return;
+      card.onpointermove = card.onpointerup = card.onpointercancel = card.onlostpointercapture = null;
+      target?.classList.remove('library-drop');
+      ghost?.remove();
+      if (!ghost || next.type !== 'pointerup') return;
+      const destination = document.elementFromPoint(next.clientX, next.clientY)?.closest('[data-actor-lane]');
+      if (!destination) return;
+      const { left, width } = destination.getBoundingClientRect();
+      const frame = clamp(Math.round((next.clientX - left) / width * currentScene().frames),
+        0, currentScene().frames - 1);
+      addClip(destination.dataset.actorLane, kind, undefined, { frame, channel: expression ? 'expression' : undefined });
+    }
+    card.onpointermove = move;
+    card.onpointerup = card.onpointercancel = card.onlostpointercapture = finish;
+  };
+}
 
 options(el('scene-set'), Object.entries(sets).map(([id, set]) => [id, set.label]));
 options(el('movement'), Object.entries(cameraMoves));

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline Studio · Umto</title>
-<link rel="stylesheet" href="studio.css?v=5">
+<link rel="stylesheet" href="studio.css?v=6">
 <script defer src="../scenes/catalog.js"></script>
 <script defer src="../missions/delivery-camera.js"></script>
 <script defer src="../missions/native-character-player.js"></script>
-<script type="module" src="studio.js?v=5"></script>
+<script type="module" src="studio.js?v=6"></script>
 </head>
 <body>
 <header class="masthead">
@@ -28,10 +28,24 @@
  </div>
 </header>
 <main class="workspace">
- <nav class="scenes panel" aria-labelledby="scenes-heading">
-  <div class="section-bar"><h2 id="scenes-heading">Scenes</h2><button id="add-scene" type="button" class="quiet" aria-label="Add scene" title="Add scene">+ <span>New</span></button></div>
-  <div id="scene-list" class="scene-list"></div>
- </nav>
+ <section class="scenes panel" aria-label="Studio library">
+  <div class="library-tabs" role="tablist" aria-label="Library">
+   <button id="tab-scenes" type="button" role="tab" aria-selected="true" aria-controls="library-scenes">Scenes</button>
+   <button id="tab-characters" type="button" role="tab" aria-selected="false" aria-controls="library-assets" tabindex="-1">Characters</button>
+   <button id="tab-actions" type="button" role="tab" aria-selected="false" aria-controls="library-assets" tabindex="-1" hidden>Actions</button>
+   <button id="tab-expressions" type="button" role="tab" aria-selected="false" aria-controls="library-assets" tabindex="-1" hidden>Expressions</button>
+  </div>
+  <div id="library-scenes" class="library-panel" role="tabpanel" aria-labelledby="tab-scenes">
+   <div class="library-header"><button id="add-scene" type="button" class="quiet">+ Scene</button></div>
+   <div id="scene-list" class="scene-list"></div>
+  </div>
+  <div id="library-assets" class="library-panel" role="tabpanel" aria-labelledby="tab-characters" hidden>
+   <div class="library-header"><label for="library-search" class="visually-hidden">Search library</label>
+     <input id="library-search" type="search" autocomplete="off"></div>
+   <div id="library-grid" class="library-grid"></div>
+   <div id="library-pages" class="library-pages"></div>
+  </div>
+ </section>
  <section class="viewer panel" aria-label="Scene preview">
   <div class="section-bar"><h1 id="preview-name">Scene preview</h1><span id="shot" class="shot">Wide shot</span></div>
   <div class="stage">
@@ -138,9 +152,7 @@
 </main>
 <dialog id="picker" aria-labelledby="picker-title">
  <div class="section-bar"><h2 id="picker-title"></h2><button id="picker-close" type="button" class="quiet" aria-label="Close picker">×</button></div>
- <label id="search-field"><span id="search-label">Search characters</span><input type="search" id="character-search" autocomplete="off"></label>
  <div id="picker-options" class="picker-options"></div>
- <p id="picker-feedback" role="status" hidden></p>
 </dialog>
 <iframe id="rig" title="Umto character renderer" aria-hidden="true" tabindex="-1"></iframe>
 </body>

@@ -121,3 +121,26 @@ test('recording cues close the mouth in silence and retain the recorded timing',
   assert.equal(lipPose({ audio: 'encoded recording', cues, length: 4 }, 3).mouth, 'closed');
   assert.equal(lipPose({ text: 'ਮਾਂ', length: 8 }, 0).mouth, 'MBP');
 });
+
+test('expression clips play independently of actions and dialogue', () => {
+  const project = sampleProject();
+  const actor = project.scenes[0].actors[0];
+  actor.clips.splice(1, 0,
+    { id: 'smile', kind: 'smile', channel: 'expression', view: 'front', start: 30, length: 24 },
+    { id: 'line', kind: 'dialogue', view: 'front', start: 35, length: 24, text: 'Hi' });
+  const sample = evaluateActor(actor, 42);
+  assert.equal(sample.motion, 'walk');
+  assert.equal(sample.expression.kind, 'smile');
+  assert.equal(sample.line.text, 'Hi');
+  assert.equal(evaluateActor(actor, 54).expression, undefined);
+  assert.deepEqual(load(project), project);
+});
+
+test('a deleted camera layer persists through project serialization', () => {
+  const project = sampleProject();
+  const scene = project.scenes[0];
+  scene.camera = [];
+  scene.cameraHidden = true;
+  assert.deepEqual(load(project), project);
+  assert.equal(evaluateCamera(scene, 120, camera).kind, 'wide');
+});

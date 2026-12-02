@@ -5,6 +5,11 @@ export const maximumFrames = 120 * fps;
 export const maxScenes = 24;
 export const maxActors = 12;
 export const motionLabels = { walk: 'Walk', wave: 'Wave', explain: 'Explain', smile: 'Smile', dialogue: 'Dialogue & lip-sync' };
+export const expressionKeys = new Set([
+  'worried', 'confused', 'calm', 'determined', 'proud', 'shy', 'fear', 'delight', 'relief',
+  'skeptical', 'curious', 'embarrassed', 'disgust', 'astonished', 'pout', 'smile', 'sad',
+  'laugh', 'eyeRoll', 'wink', 'surprise', 'angry', 'think', 'blink', 'sleepy'
+]);
 export const cameraLabels = {
   wide: 'Wide shot', 'two-shot': 'Two-shot', medium: 'Medium shot', 'close-up': 'Close-up'
 };
@@ -58,7 +63,7 @@ export function actorPosition(actor, frame, beforeClip) {
   let path;
   for (const clip of actor.clips) {
     if (clip.id === beforeClip || clip.start > frame) break;
-    if (!clip.from && !clip.to && clip.kind !== 'walk') continue;
+    if (clip.channel === 'expression' || (!clip.from && !clip.to && clip.kind !== 'walk')) continue;
     const from = clip.from ?? (path ? positionOnPath(path, clip.start) : initial);
     const direction = ['left', 'profileLeft'].includes(clip.view) ? -1 : 1;
     const to = clip.to ?? (clip.kind === 'walk' ? stagePoint(from.x + direction * clip.length * 4.2, from.y) : from);
@@ -68,11 +73,13 @@ export function actorPosition(actor, frame, beforeClip) {
 }
 export function evaluateActor(actor, frame) {
   const playing = actor.clips.filter(clip => frame >= clip.start && frame < clip.start + clip.length);
-  const motion = playing.findLast(clip => clip.kind !== 'dialogue');
+  const motion = playing.findLast(clip => clip.kind !== 'dialogue' && clip.channel !== 'expression');
+  const expression = playing.findLast(clip => clip.channel === 'expression');
   const line = playing.findLast(clip => clip.kind === 'dialogue');
   return { id: actor.id, preset: actor.preset, motion: motion?.kind ?? (line ? 'talk' : 'neutral'),
     view: motion?.view ?? line?.view ?? actor.view,
     seconds: motion ? (frame - motion.start) / fps : line ? (frame - line.start) / fps : 0,
+    expression, expressionSeconds: expression ? (frame - expression.start) / fps : 0,
     line, speechFrame: line ? frame - line.start : 0, ...actorPosition(actor, frame) };
 }
 export function evaluateCamera(scene, frame, camera) {
@@ -162,15 +169,19 @@ export function parseProject(text, { presets, sets, animations = motionLabels } 
     if (!Array.isArray(track) || track.length > (isCamera ? frames / minimumClip : 480)) invalid();
     const clips = sorted(track.map(item => {
       const { id, kind, view, start, length } = item ?? {};
-      if (!identifier(id) || ids.has(id) || !Object.hasOwn(labels, kind) ||
+      if (!identifier(id) || ids.has(id) || (!Object.hasOwn(labels, kind) && (isCamera || !expressionKeys.has(kind))) ||
           !integer(start, 0, frames - minimumClip) || !integer(length, minimumClip, frames - start)) invalid();
       ids.add(id);
       if (!isCamera) {
         if (!Object.hasOwn(viewLabels, view)) invalid();
         const clip = { id, kind, view, start, length };
+        if (item.channel !== undefined) {
+          if (item.channel !== 'expression' || !expressionKeys.has(kind)) invalid();
+          clip.channel = item.channel;
+        }
         for (const key of ['from', 'to']) {
           if (item[key] === undefined) continue;
-          if (kind === 'dialogue' || !validPoint(item[key])) invalid();
+          if (kind === 'dialogue' || clip.channel || !validPoint(item[key])) invalid();
           clip[key] = { x: item[key].x, y: item[key].y };
         }
         if (kind === 'dialogue') {
@@ -214,7 +225,9 @@ export function parseProject(text, { presets, sets, animations = motionLabels } 
       ids.add(id);
       return { id, preset, x, ...(y === undefined ? {} : { y }), view, clips: readTrack(actor.clips, frames, clipIds) };
     });
-    return { id, name, set, frames, actors, camera: readTrack(scene.camera, frames, clipIds, ids) };
+    const camera = readTrack(scene.camera, frames, clipIds, ids);
+    if (scene.cameraHidden !== undefined && (scene.cameraHidden !== true || camera.length)) invalid();
+    return { id, name, set, frames, actors, camera, ...(scene.cameraHidden ? { cameraHidden: true } : {}) };
   });
   return { version: 2, scenes };
 }
