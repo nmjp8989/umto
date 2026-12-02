@@ -25,3 +25,24 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{ou
 .preview-pair section+section{border-left:1px solid #d5dcd2}
 .preview-header{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 8px;min-height:40px;font-size:.8rem;font-weight:650}
 .art{font-size:.8rem;text-align:center;color:#496055}
+
+.review-toolbar{position:sticky;top:0;z-index:2;background:#f6f4ef;border-bottom:1px solid #bbc8bc}
+.review-toolbar .controls{position:static;border:0;padding-bottom:8px}
+.body-jump{justify-content:flex-start;gap:5px;padding-bottom:9px}
+.body-jump a{border:1px solid #d4ddd4;border-radius:999px;padding:4px 9px;background:white;text-decoration:none;font-size:.77rem}
+.body-jump a:hover{border-color:#346749;background:#e8efe8}
+.body-section{margin-top:30px;border-top:1px solid #b6c5b9;padding-top:4px}
+.body-section h2{font-size:29px;margin:12px 0 10px}
+.body-section h3{font-size:.9rem;margin:20px 0 8px}
+.body-section h4{font-size:.9rem;margin:0;padding:9px 10px}
+.empty{color:#496055}
+.body-section .cards{grid-template-columns:repeat(auto-fill,minmax(min(400px,100%),1fr))}
+.body-section .preview-pair{grid-template-columns:repeat(3,minmax(0,1fr))}
+.body-section .preview-header{border-top:1px solid #d5dcd2;padding-inline:6px}
+.body-section .art{background:linear-gradient(#eceee8,#e6ebe5)}
+.body-section .unsupported{background:#f2f3ef;padding:5px}
+@media(max-width:640px){
+ .review-toolbar{position:static}
+ .body-section .preview-header{font-size:.75rem;padding-inline:4px}
+ .body-section .preview-header button{padding:4px 5px;font-size:.7rem}
+}

@@ -11,7 +11,7 @@
   handPose:['Hands',catalogs.handPose],handSurface:['Hand views',catalogs.handSurface]
  };
  let serial=1000;
- function build(person,part,key,action,view='profileLeft'){
+ function build(person,part,key,action,view='profileLeft',bodyType){
   const actor=newSceneActor(person,0),look=actor.appearance;
   actor.view=view;actor.action=action;
   if(part==='shoe'){
@@ -32,6 +32,7 @@
     look.armPose=action==='stand'&&key!=='auto'?'present':'rest';
    }
   }
+  if(bodyType)look.bodyType=bodyType;
   const node=createSceneActor(actor,++serial);
   if((part==='handPose'||part==='handSurface')&&key!=='auto'){
    const arm=node.scope.querySelector('#torso [data-rig-arm="1"]');
@@ -39,7 +40,8 @@
    else arm.dataset.previewHandView=key;
   }
   node.svg.setAttribute('overflow','hidden');
-  node.svg.setAttribute('aria-label',(part==='animation'?'Animation':groups[part][0])+' · '+key+' · '+(view==='front'?'Front':'Side'));
+  const angle={front:'Front',left:'Left ¾',right:'Right ¾',profileLeft:'Left profile',profileRight:'Right profile'};
+  node.svg.setAttribute('aria-label',(part==='animation'?'Animation':groups[part][0])+' · '+key+' · '+angle[view]);
   const {headFrames,floorDrop}=sceneWithState(actor,()=>{
    // Use the extremes of the bow so close-ups stay framed throughout the loop.
    const headFrames=[new DOMMatrix()];
@@ -82,6 +84,7 @@
  const animations=[...new Set([...lead,...gallery.keys()])].map(key=>[key,gallery.get(key)]);
  window.assetGridRig={
   people:premadeCharacters.map(({id,name})=>[id,name]),
+  bodyTypes:Object.entries(BODY_PROFILES).map(([key,{label}])=>[key,label]),
   groups:Object.entries(groups).map(([part,[label,options]])=>({part,label,options:Object.entries(options).map(([key,value])=>[key,typeof value==='string'?value:value.label||key])})),
   actions,animations,duration:animationDuration,
   isProfileOnly:action=>action==='mathaTek',

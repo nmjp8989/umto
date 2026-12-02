@@ -9,13 +9,31 @@
  const byId=id=>document.getElementById(id);
  const gallery=document.body.dataset.review==='animations';
  const action=byId('action'),person=byId('person'),group=byId('group'),crop=byId('crop'),filter=byId('filter'),facing=byId('facing');
+ const jump=byId('body-jump'),animation=byId('animation');
  const time=byId('time'),play=byId('play'),clock=byId('clock'),grid=byId('grid'),status=byId('status');
  const storageKey=gallery?'umto-profile-animation-flags':'umto-profile-grid-flags';
  const live=new Map(),pending=new Set();
  function forEachPreview(update){for(const pair of live.values())for(const preview of Object.values(pair))update(preview);}
- function flagKey(part,key,angle){return (angle==='front'?'front/':'')+part+'/'+key;}
+ function angles(){
+  const right=facing.value==='profileRight';
+  return [['front','front','Front'],[right?'right':'left','three-quarter','¾'],[facing.value,'side','Side']];
+ }
+ function flagKey(body,part,key,angle){
+  return [body,part,key,angle].join('/');
+ }
  let flags=new Set();
- function readFlags(){try{flags=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch{}}
+ function readFlags(){
+  try{
+   const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
+   // The earlier sheet used the Classic Meher preset and shared both side directions.
+   flags=new Set(saved.filter(key=>typeof key==='string').map(key=>{
+    const parts=key.split('/');
+    if(parts.length===4)return key;
+    const [part,asset]=parts.slice(-2);
+    return flagKey(part==='bodyType'?asset:'classic',part,asset,parts[0]==='front'?'front':'side');
+   }));
+  }catch{}
+ }
  readFlags();
  let rig,playing=false,raf=0,elapsed=0,start=0,lastPaint=0,buildFrame=0,observer,count=0;
  function duration(id){return rig.duration(id)}
@@ -38,18 +56,18 @@
   // Close-ups follow floor poses without changing the magnification.
   return {cx,y:y+(face?floorDrop:0),height};
  }
- function fitPair(pair){
-  const previews=Object.values(pair);
+ function fitCard(card){
+  const previews=Object.values(card);
   if(!previews.length)return;
-  // Give the body comparison a single scale with room for the tallest build
-  // and headwear. All feet align at the same height within their panels.
-  const actualSize=crop.value==='full'&&previews[0].part==='bodyType';
+  // Full-body panels use the same scale and ground line across all body shapes.
+  if(crop.value==='full'){
+   for(const preview of previews)preview.node.svg.setAttribute('viewBox','-348 -250 1950 2600');
+   return;
+  }
   const frames=previews.map(previewFrame);
-  const height=actualSize?2600:Math.max(...frames.map(frame=>frame.height)),width=height*.75;
+  const height=Math.max(...frames.map(frame=>frame.height)),width=height*.75;
   for(const [i,{cx,y,height:naturalHeight}] of frames.entries()){
-   const offset=(height-naturalHeight)*(crop.value==='full'?1:.5);
-   const top=actualSize?2350-height:y-offset;
-   previews[i].node.svg.setAttribute('viewBox',[cx-width/2,top,width,height].join(' '));
+   previews[i].node.svg.setAttribute('viewBox',[cx-width/2,y-(height-naturalHeight)/2,width,height].join(' '));
   }
  }
  function paint(card){
@@ -90,87 +108,111 @@
   const element=pending.values().next().value;
   if(!element)return;
   pending.delete(element);
-  const {part,key}=element.dataset,actionId=gallery?key:action.value;
-  const pair={};
-  for(const [angle,view] of [['front','front'],['side',facing.value]]){
+  const {body,part,key}=element.dataset,actionId=gallery?key:action.value;
+  const previews={};
+  for(const [view,angle] of angles()){
    const art=element.querySelector('[data-preview="'+angle+'"]');
-   if(view==='front'&&rig.isProfileOnly(actionId)){
-    art.textContent='Side view only';
-    continue;
-   }
+   if(angle!=='side'&&rig.isProfileOnly(actionId))continue;
    try{
-    const preview=rig.build(person.value,part,key,actionId,view);
+    const preview=rig.build(person.value,part,key,actionId,view,body);
     art.replaceChildren(preview.node.svg);
-    pair[angle]=preview;
+    previews[angle]=preview;
    }catch(error){
-    art.textContent='Preview unavailable';console.error({part,key,view},error);
+    art.textContent='Preview unavailable';console.error({body,part,key,view},error);
    }
   }
-  fitPair(pair);
-  Object.values(pair).forEach(paint);
-  live.set(element,pair);
+  fitCard(previews);
+  Object.values(previews).forEach(paint);
+  live.set(element,previews);
   if(pending.size)buildFrame=requestAnimationFrame(loadNext);
  }
  function updateStatus(){
   const noun=gallery?'animation':'asset';
-  status.textContent=count+' '+noun+(count===1?'':'s')+' · '+flags.size+' '+(flags.size===1?'view':'views')+' marked for repair';
-  if(!count&&filter.value==='flags')status.textContent+=' · Choose '+(gallery?'All animations':'All cards')+' to see the full sheet.';
+  const bodyCount=rig.bodyTypes.length;
+  status.textContent=count+' '+noun+(count===1?' comparison':' comparisons')+' · '+bodyCount+' body shapes · '+flags.size+' '+(flags.size===1?'view':'views')+' marked';
+  if(!count&&filter.value==='flags')status.textContent+=' · No marks match the current filters.';
  }
- function makeCard(part,key,label){
-  const element=document.createElement('article'),previews=document.createElement('div'),foot=document.createElement('footer');
-  previews.className='preview-pair';Object.assign(element.dataset,{part,key});
-  const title=document.createElement('strong');title.textContent=label;foot.append(title);
-  if(!gallery){const name=document.createElement('small');name.textContent=key;foot.append(name)}
-  for(const [angle,heading] of [['front','Front'],['side','Side']]){
+ function updateMark(button){
+  const marked=flags.has(button.dataset.flag);
+  button.textContent=marked?'Marked':'Mark';
+  button.setAttribute('aria-pressed',String(marked));
+ }
+ grid.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-flag]');
+  if(!button)return;
+  readFlags();
+  const id=button.dataset.flag;
+  if(flags.has(id))flags.delete(id);
+  else flags.add(id);
+  try{localStorage.setItem(storageKey,JSON.stringify([...flags]))}catch{}
+  if(filter.value==='flags')draw();
+  else{updateMark(button);updateStatus()}
+ });
+ function makeCard(body,bodyLabel,part,key,label,views){
+  const element=document.createElement('article');
+  Object.assign(element.dataset,{body,part,key});
+  const title=document.createElement('h4');
+  title.textContent=label;
+  if(!gallery)title.title=key;
+  element.append(title);
+  const panels=document.createElement('div');
+  panels.className='preview-pair';element.append(panels);
+  for(const [view,angle,heading] of views){
    const panel=document.createElement('section'),header=document.createElement('div'),art=document.createElement('div');
    header.className='preview-header';art.className='art';art.dataset.preview=angle;
    header.append(heading);
    if(angle==='side'||!rig.isProfileOnly(gallery?key:action.value)){
-    const button=document.createElement('button'),id=flagKey(part,key,angle);
-    button.type='button';
-    function markText(){
-     const marked=flags.has(id);
-     button.textContent=marked?'Marked':'Mark';
-     button.setAttribute('aria-pressed',String(marked));
-     button.setAttribute('aria-label','Mark '+label+' '+angle+' view for repair');
-    }
-    markText();button.onclick=()=>{
-     readFlags();
-     if(flags.has(id))flags.delete(id);else flags.add(id);
-     try{localStorage.setItem(storageKey,JSON.stringify([...flags]))}catch{}
-     if(filter.value==='flags'){draw();return}
-     markText();updateStatus();
-    };
-    header.append(button);
+    const button=document.createElement('button');
+    const direction={front:'front',left:'left ¾',right:'right ¾',side:'side'};
+    button.type='button';button.dataset.flag=flagKey(body,part,key,angle==='side'?angle:view);
+    button.setAttribute('aria-label','Mark '+bodyLabel+' · '+label+' · '+direction[angle==='side'?angle:view]+' for repair');
+    updateMark(button);header.append(button);
+   }else{
+    art.classList.add('unsupported');art.textContent='Side view only';
    }
-   panel.append(header,art);previews.append(panel);
+   panel.append(header,art);panels.append(panel);
   }
-  element.append(previews,foot);return element;
+  return element;
  }
  function draw(){
-  cancelAnimationFrame(buildFrame);buildFrame=0;observer?.disconnect();pending.clear();live.clear();grid.replaceChildren();count=0;
+  cancelAnimationFrame(buildFrame);buildFrame=0;observer?.disconnect();pending.clear();live.clear();count=0;
   observer=new IntersectionObserver(entries=>{
-   for(const e of entries){
-    const el=e.target;
-    if(!el.isConnected)continue;
-    if(e.isIntersecting){if(!live.has(el))pending.add(el)}
-    else{pending.delete(el);live.delete(el);el.querySelectorAll('.art').forEach(art=>art.replaceChildren())}
+   for(const {target,isIntersecting} of entries){
+    if(!target.isConnected)continue;
+    if(isIntersecting){if(!live.has(target))pending.add(target)}
+    else{
+     pending.delete(target);live.delete(target);
+     target.querySelectorAll('.art:not(.unsupported)').forEach(art=>art.replaceChildren());
+    }
    }
    if(!buildFrame&&pending.size)buildFrame=requestAnimationFrame(loadNext);
   },{rootMargin:'48px'});
-  const sections=gallery?[{part:'animation',options:rig.animations}]:rig.groups;
-  for(const section of sections){
-   if(group?.value&&group.value!==section.part)continue;
-   const cards=document.createElement('div');cards.className='cards';
-   for(const [key,label] of section.options){
-    if(filter.value==='flags'&&!['front','side'].some(angle=>flags.has(flagKey(section.part,key,angle))))continue;
-    const el=makeCard(section.part,key,label);cards.append(el);observer.observe(el);count++;
+  const definitions=gallery?[{part:'animation',options:rig.animations}]:rig.groups;
+  const views=angles(),sheet=document.createDocumentFragment();
+  for(const [body,bodyLabel] of rig.bodyTypes){
+   const section=document.createElement('section'),heading=document.createElement('h2');
+   section.className='body-section';section.id='body-'+body;
+   heading.textContent=bodyLabel;section.append(heading);
+   for(const {part,label,options} of definitions){
+    if(group?.value&&group.value!==part)continue;
+    const cards=document.createElement('div');cards.className='cards';
+    for(const [key,name] of options){
+     if(part==='bodyType'&&key!==body)continue;
+     if(animation?.value&&key!==animation.value)continue;
+     if(filter.value==='flags'&&!views.some(([view,angle])=>flags.has(flagKey(body,part,key,angle==='side'?angle:view))))continue;
+     const card=makeCard(body,bodyLabel,part,key,name,views);
+     cards.append(card);observer.observe(card);count++;
+    }
+    if(!cards.childElementCount)continue;
+    if(label){const category=document.createElement('h3');category.textContent=label;section.append(category)}
+    section.append(cards);
    }
-   if(cards.childElementCount){
-    if(section.label){const heading=document.createElement('h2');heading.textContent=section.label;grid.append(heading)}
-    grid.append(cards);
+   if(section.childElementCount===1){
+    const empty=document.createElement('p');empty.className='empty';empty.textContent='No matching cards.';section.append(empty);
    }
+   sheet.append(section);
   }
+  grid.replaceChildren(sheet);
   updateStatus();
  }
  function changeAction(){
@@ -184,25 +226,26 @@
    rig=frame.contentWindow.assetGridRig;
    if(!rig){status.textContent='The studio renderer could not start.';return}
    for(const [id,name] of rig.people)person.add(new Option(name,id));
-   person.value='kid-meher';person.disabled=false;person.onchange=filter.onchange=draw;
-   crop.onchange=()=>{for(const pair of live.values())fitPair(pair)};
-   facing.onchange=()=>{
-    for(const pair of live.values()){
-     if(!pair.side)continue;
-     rig.setFacing(pair.side,facing.value);
-     fitPair(pair);
-    }
-   };
+   person.value='kid-meher';person.disabled=false;person.onchange=filter.onchange=facing.onchange=draw;
+   crop.onchange=()=>{for(const pair of live.values())fitCard(pair)};
+   for(const [key,label] of rig.bodyTypes){
+    const link=document.createElement('a');link.href='#body-'+key;link.textContent=label;jump.append(link);
+   }
+   // Keep jump targets clear of the controls even when they wrap.
+   const toolbar=byId('review-toolbar');
+   new ResizeObserver(()=>document.documentElement.style.scrollPaddingTop=toolbar.offsetHeight+12+'px').observe(toolbar);
    if(gallery){
-    play.disabled=false;
-    draw();syncPlay();
+    for(const [id,name] of rig.animations)animation.add(new Option(name,id));
+    animation.disabled=play.disabled=false;
+    animation.onchange=draw;draw();syncPlay();
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)run();
    }else{
-    for(const [id,name] of rig.actions)action.add(new Option(name,id));
+    for(const [id,name] of new Map([...rig.actions,...rig.animations]))action.add(new Option(name,id));
     for(const s of rig.groups)group.add(new Option(s.label,s.part));
     action.value='stand';action.disabled=group.disabled=false;
     action.onchange=changeAction;group.onchange=draw;changeAction();
    }
+   if(location.hash.startsWith('#body-'))byId(location.hash.slice(1))?.scrollIntoView();
   };
   script.onerror=()=>{status.textContent='The review sheet could not load.'};
   frame.contentDocument.head.append(script);

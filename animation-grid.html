@@ -1,22 +1,23 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Animation review · Umto</title>
-<link rel="stylesheet" href="characters/review-grid.css?v=review-views-7">
+<title>Animation master review · Umto</title>
+<link rel="stylesheet" href="characters/review-grid.css?v=master-review-1">
 </head><body data-review="animations"><main>
-<nav><strong>Umto</strong><a href="asset-grid.html">Asset grid</a><a href="character-views.html">Character views</a><a href="./?review=left">Single character</a></nav>
-<h1>Animation review</h1>
-<div class="view-controls">
- <label id="profile-direction">Side direction<select id="facing"><option value="profileLeft">Left profile</option><option value="profileRight">Right profile (mirrored)</option></select></label>
-</div>
-
+<nav><strong>Umto</strong><a href="asset-grid.html">Asset master review</a><a href="character-views.html">Character views</a><a href="./?review=left">Single character</a></nav>
+<h1>Animation master review</h1>
+<div id="review-toolbar" class="review-toolbar">
 <div class="controls">
+ <label>View direction<select id="facing"><option value="profileLeft">Face left</option><option value="profileRight">Face right</option></select></label>
+<label>Animation<select id="animation" disabled><option value="">All animations</option></select></label>
 <label>Character<select id="person" disabled></select></label>
 <label>Framing<select id="crop"><option value="full">Full body</option><option value="face">Face close-up</option></select></label>
 <label>Show<select id="filter"><option value="all">All animations</option><option value="flags">Marked for repair</option></select></label>
 <button id="play" type="button" disabled>Play all</button>
 </div>
+<nav id="body-jump" class="body-jump" aria-label="Jump to body shape"></nav>
+</div>
 <p id="status" role="status">Loading character animations…</p>
 <div id="grid"></div></main>
-<script src="characters/asset-grid.js?v=body-shapes-10"></script>
+<script src="characters/asset-grid.js?v=master-review-1"></script>
 </body></html>
