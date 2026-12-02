@@ -39,7 +39,7 @@
    else arm.dataset.previewHandView=key;
   }
   node.svg.setAttribute('overflow','hidden');
-  node.svg.setAttribute('aria-label',(part==='animation'?'Animation':groups[part][0])+' · '+key);
+  node.svg.setAttribute('aria-label',(part==='animation'?'Animation':groups[part][0])+' · '+key+' · '+(view==='front'?'Front':'Side'));
   const {headFrames,floorDrop}=sceneWithState(actor,()=>{
    // Use the extremes of the bow so close-ups stay framed throughout the loop.
    const headFrames=[new DOMMatrix()];
@@ -84,6 +84,7 @@
   people:premadeCharacters.map(({id,name})=>[id,name]),
   groups:Object.entries(groups).map(([part,[label,options]])=>({part,label,options:Object.entries(options).map(([key,value])=>[key,typeof value==='string'?value:value.label||key])})),
   actions,animations,duration:animationDuration,
+  isProfileOnly:action=>action==='mathaTek',
   build,paint,
   setFacing(card,view){
    card.actor.view=view;

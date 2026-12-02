@@ -1,8 +1,11 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Left profile asset grid · Umto</title>
-<link rel="stylesheet" href="characters/review-grid.css?v=profile-gallery-1"></head><body><main><nav><strong>Umto</strong><a href="animation-grid.html">Animation review</a><a href="character-views.html">Character views</a><a href="./?review=left">Single character</a></nav>
-<h1>Left profile asset grid</h1>
+<title>Asset review · Umto</title>
+<link rel="stylesheet" href="characters/review-grid.css?v=review-views-7"></head><body><main><nav><strong>Umto</strong><a href="animation-grid.html">Animation review</a><a href="character-views.html">Character views</a><a href="./?review=left">Single character</a></nav>
+<h1>Asset review</h1>
+<div class="view-controls">
+ <label id="profile-direction">Side direction<select id="facing"><option value="profileLeft">Left profile</option><option value="profileRight">Right profile (mirrored)</option></select></label>
+</div>
 <div class="controls">
 <label>Animation<select id="action" disabled></select></label><button id="play" disabled>Play</button>
 <label><span>Time · <output id="clock">0.00 s</output></span><input id="time" type="range" min="0" max="3.6" step=".02" value="0" disabled></label>
@@ -10,4 +13,4 @@
 <label>Framing<select id="crop"><option value="full">Full body</option><option value="face">Face close-up</option></select></label>
 <label>Show<select id="filter"><option value="all">All cards</option><option value="flags">Marked for repair</option></select></label>
 </div><p id="status" role="status">Loading character assets…</p><div id="grid"></div></main>
-<script src="characters/asset-grid.js?v=profile-matha-tek-6"></script></body></html>
+<script src="characters/asset-grid.js?v=review-views-7"></script></body></html>
