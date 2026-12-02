@@ -353,7 +353,9 @@ function sideGarmentCut(t,key){
  const loose=coat||['happi','dashiki','huipil','kaftan','abaya','yukata','utilityVest'].includes(key);
  const waist=key==='hanbok'?1164:key==='anarkali'?1226:1342;
  const flared=dress&&!['qipao','shiftDress','aoDai','kurtaDress','sweaterDress'].includes(key);
- const front=431-t.flare*(flared?.82:.53),back=777+t.flare*(flared?1.14:.76);
+ const front=431-t.flare*(flared?.82:.53);
+ // Fitted side hems settle around the hip. Long skirts and coats keep their drape.
+ const back=t.hem<1535?754+Math.min(12,t.flare*.45):777+t.flare*(flared?1.14:.76);
  const chest=loose?414:434,backWaist=loose?785:754;
  const waistFront=loose?422:451,underarm=t.sleeve===0?'Q709 1032 701 1098 Q703 1140 756 1170':'Q731 997 758 1023 Q793 1050 785 1117 Q778 1148 775 1170';
  const necks={round:'Q502 1022 493 1047 Q553 1061 660 993',v:'Q503 1024 465 1120 Q537 1075 660 993',scoop:'Q491 1056 486 1084 Q554 1103 660 993',high:'Q571 1009 660 993',hood:'Q512 1032 488 1059 Q582 1068 660 993',collar:'Q524 1020 502 1043 Q560 1050 660 993',henley:'Q501 1034 498 1052 Q560 1059 660 993',lapel:'Q497 1053 453 1167 Q541 1088 660 993',wrap:'Q501 1045 474 1110 Q533 1062 660 993'};
@@ -361,7 +363,7 @@ function sideGarmentCut(t,key){
  const neckline=straps?'Q524 1060 490 1122 Q562 1142 616 1092 L654 997 L669 997 L642 1107 Q663 1122 687 1101':necks[t.neck]||necks.round;
  const leading=straps?`M542 990 ${neckline} L701 1032 Q714 1074 706 1118 Q713 1156 756 1170`:`M542 990 ${neckline} Q680 999 701 1005 ${underarm}`;
  const skirtDrop=h-waist,roundHem=Math.min(34,skirtDrop*.3);
- const edge=`C775 1226 ${backWaist} ${waist-48} ${backWaist} ${waist} C${backWaist} ${waist+skirtDrop*.42} ${back+12} ${h-roundHem} ${back} ${h} Q622 ${h+26} ${front} ${h} C${front-9} ${h-roundHem} ${waistFront} ${waist+skirtDrop*.37} ${waistFront} ${waist} C${waistFront} ${waist-43} ${chest} 1275 ${chest} 1222 C${chest-23} 1193 ${chest-12} 1139 ${chest+5} 1100 Q478 1031 542 990Z`;
+ const edge=`C775 1226 ${backWaist} ${waist-48} ${backWaist} ${waist} C${backWaist} ${waist+skirtDrop*.42} ${back+(h<1535?0:12)} ${h-roundHem} ${back} ${h} Q622 ${h+26} ${front} ${h} C${front-9} ${h-roundHem} ${waistFront} ${waist+skirtDrop*.37} ${waistFront} ${waist} C${waistFront} ${waist-43} ${chest} 1275 ${chest} 1222 C${chest-23} 1193 ${chest-12} 1139 ${chest+5} 1100 Q478 1031 542 990Z`;
  return {outline:leading+' '+edge,neckline,h,front,back,waist,waistFront,backWaist,flared,loose};
 }
 function sideClothLine(d,colour,width,opacity=1){
