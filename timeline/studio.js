@@ -1,6 +1,7 @@
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, cameraLabels, cameraMoves, viewLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject } from './project.js?v=2';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=4';
+import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
 
 const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
@@ -35,6 +36,12 @@ let people = new Map([['kid-meher', 'Meher']]);
 let mountedSet;
 let actorSerial = 0;
 let drag;
+let placementEdit;
+let stageDrag;
+let actions = { ...motionLabels };
+let actionDurations = {};
+const voice = dialogueAudio(fps);
+
 
 const currentScene = () => project.scenes.find(scene => scene.id === sceneId);
 const trackFor = lane => lane === cameraLane ? currentScene().camera :
@@ -60,16 +67,17 @@ const button = (label, onClick) => {
 };
 
 function actorFor(sample) {
-  const key = sample.id + ':' + sample.view;
+  const floor = api.floor(sample.motion) ? sample.motion : 'neutral';
+  const key = sample.id + ':' + sample.view + ':' + floor;
   const cached = actors.get(key);
   if (cached?.preset === sample.preset) return cached;
-  const character = api.create(sample.preset, sample.view, ++actorSerial);
+  const character = api.create(sample.preset, sample.view, ++actorSerial, floor);
   const { svg, layers } = character.node;
   const scale = .139;
   svg.setAttribute('viewBox', '-200 -320 1654 2650');
   svg.setAttribute('width', 1654 * scale);
   svg.setAttribute('height', 2650 * scale);
-  svg.setAttribute('y', 626 - (2239.36 + 320) * scale);
+  character.groundOffset = (2239.36 + 320) * scale;
   svg.dataset.actor = sample.id;
   character.origin = 827 * scale;
   character.restTorso = layers.torso.innerHTML;
@@ -80,10 +88,11 @@ function actorFor(sample) {
 function paintActor(character, sample) {
   const { actor, node, origin, restTorso } = character;
   node.svg.setAttribute('x', sample.x - origin);
-  const key = sample.motion + ':' + sample.seconds;
+  node.svg.setAttribute('y', sample.y - character.groundOffset);
+  const key = [sample.motion, sample.seconds, sample.line?.id, sample.line?.audio ? sample.line.cues : sample.line?.text, sample.speechFrame].join(':');
   if (character.poseKey === key) return;
   character.poseKey = key;
-  if (node.lastMotion === 'walk' && sample.motion !== 'walk') node.layers.torso.innerHTML = restTorso;
+  if (['walk', 'dance'].includes(node.lastMotion) && node.lastMotion !== sample.motion) node.layers.torso.innerHTML = restTorso;
   node.lastMotion = sample.motion;
   actor.action = sample.motion;
   api.withActor(actor, () => {
@@ -93,8 +102,10 @@ function paintActor(character, sample) {
       pose.y = -3 * (1 - Math.cos(sample.seconds * Math.PI * 4 / 1.2));
       pose.mouth = 'smile';
     } else {
-      api.readyArms(pose.arms || api.restArms(), pose.hands || {}, node.scope);
+      if (sample.motion === 'dance') api.dance(sample.seconds, node.scope);
+      if (!pose.matha?.fold) api.readyArms(pose.arms || api.restArms(), pose.hands || {}, node.scope);
     }
+    if (sample.line) Object.assign(pose, lipPose(sample.line, sample.speechFrame));
     api.face(node, pose);
     node.layers.torso.setAttribute('transform', 'translate(0 ' + pose.body + ')');
   });
@@ -114,12 +125,22 @@ function draw() {
     backdrop.setAttribute('height', '800');
     mountedSet = scene.set;
   }
-  const shot = evaluateCamera(scene, currentFrame, camera);
+  const shot = placementEdit ? { kind: 'wide', move: 'cut', box: camera.framing('wide') } :
+    stageDrag?.shot ?? evaluateCamera(scene, currentFrame, camera);
+  const hint = el('placement-hint');
+  hint.hidden = !placementEdit;
+  if (placementEdit) hint.textContent = 'Drag the character to set the ' + (placementEdit.edge === 'from' ? 'start' : 'end') + ' position.';
   stage.setAttribute('viewBox', shot.box.map(value => value.toFixed(3)).join(' '));
   stage.dataset.shot = shot.kind;
-  el('shot').textContent = cameraLabels[shot.kind] + (shot.move === 'cut' ? '' : ' · ' + cameraMoves[shot.move]);
+  el('shot').textContent = (placementEdit ? 'Stage placement' : cameraLabels[shot.kind]) + (shot.move === 'cut' ? '' : ' · ' + cameraMoves[shot.move]);
   if (!api) return;
-  const samples = scene.actors.map(actor => evaluateActor(actor, currentFrame));
+  const samples = scene.actors.map(actor => {
+    const sample = evaluateActor(actor, currentFrame);
+    if (placementEdit?.actor === actor.id) Object.assign(sample, placementEdit.point);
+    if (stageDrag?.actor === actor.id) Object.assign(sample, stageDrag.point);
+    return sample;
+  }).sort((a, b) => a.y - b.y);
+  if (frameRequest) voice.sync(samples, sceneId, () => currentFrame);
   const cast = samples.map(sample => [actorFor(sample), sample]);
   const nodes = cast.map(([character]) => character.node.svg);
   if (nodes.length !== actorLayer.children.length || nodes.some((node, i) => node !== actorLayer.children[i])) {
@@ -138,6 +159,7 @@ function seek(frame) {
 function stop() {
   cancelAnimationFrame(frameRequest);
   frameRequest = 0;
+  voice.clear();
   play.textContent = 'Play';
   play.setAttribute('aria-pressed', 'false');
 }
@@ -147,6 +169,7 @@ function showScene(id, frame = 0) {
     return;
   }
   sceneId = id;
+  placementEdit = null;
   selection = null;
   currentFrame = frame;
   actors.clear();
@@ -172,6 +195,10 @@ play.onclick = () => {
     autosave();
     return;
   }
+  clearPlacement();
+  if (project.scenes.some(scene => scene.actors.some(actor => actor.clips.some(clip => clip.audio)))) {
+    voice.resume().catch(() => say('Audio playback is unavailable in this browser.'));
+  }
   const mode = el('playback').value;
   const length = mode === 'project' ? projectFrames(project) : currentScene().frames;
   const start = mode === 'project' ? sceneOffset(project, sceneId) + currentFrame : currentFrame;
@@ -180,8 +207,8 @@ play.onclick = () => {
   play.setAttribute('aria-pressed', 'true');
   frameRequest = requestAnimationFrame(tick);
 };
-el('rewind').onclick = () => { stop(); seek(0); };
-scrubber.oninput = () => { stop(); seek(Number(scrubber.value)); };
+el('rewind').onclick = () => { stop(); clearPlacement(); seek(0); };
+scrubber.oninput = () => { stop(); clearPlacement(); seek(Number(scrubber.value)); };
 
 function autosave() {
   try {
@@ -192,7 +219,7 @@ function autosave() {
   }
 }
 function validation() {
-  return { sets: new Set(Object.keys(sets)), presets: new Set(people.keys()) };
+  return { sets: new Set(Object.keys(sets)), presets: new Set(people.keys()), animations: actions };
 }
 function restoreAutosave() {
   try {
@@ -223,6 +250,7 @@ function commit(before) {
 }
 function change(apply, refresh = render) {
   stop();
+  clearPlacement();
   cancelDrag();
   const before = snapshot();
   apply();
@@ -230,6 +258,7 @@ function change(apply, refresh = render) {
   refresh();
 }
 function restore(from, to) {
+  clearPlacement();
   cancelDrag();
   if (!from.length) return;
   stop();
@@ -362,7 +391,7 @@ function inspect(rebuild = true) {
   el('actor-settings').hidden = !actor;
   el('clear-selection').hidden = !selection;
   el('properties-title').textContent = clip ?
-    (isCamera ? cameraLabels[clip.kind] : motionLabels[clip.kind]) :
+    (isCamera ? cameraLabels[clip.kind] : actions[clip.kind]) :
     actor ? actorName(actor) : 'Scene settings';
   if (actor) {
     el('actor-facing').value = actor.view;
@@ -371,14 +400,22 @@ function inspect(rebuild = true) {
   }
   if (!clip) return;
   el('action-label').textContent = isCamera ? 'Shot' : 'Action';
+  const dialogue = clip.kind === 'dialogue';
   el('camera-fields').hidden = !isCamera;
+  el('motion-path').hidden = isCamera || dialogue;
+  el('dialogue-fields').hidden = !dialogue;
+  if (dialogue && rebuild) {
+    el('dialogue-text').value = clip.text ?? '';
+    el('remove-audio').hidden = !clip.audio;
+  }
   el('facing-field').hidden = isCamera;
   el('start').value = seconds(clip.start);
   el('length').value = seconds(clip.length);
   if (!rebuild) return;
-  options(el('action'), Object.entries(isCamera ? cameraLabels : motionLabels), clip.kind);
+  options(el('action'), Object.entries(isCamera ? cameraLabels : actions), clip.kind);
   if (!isCamera) {
-    el('facing').value = clip.view;
+    options(el('facing'), Object.entries(viewLabels).filter(([key]) => clip.kind !== 'mathaTek' ||
+      key.startsWith('profile')), clip.view);
     return;
   }
   el('movement').value = clip.move;
@@ -398,6 +435,7 @@ function inspect(rebuild = true) {
 }
 function selectClip(lane, id) {
   if (selection?.lane !== lane || selection?.id !== id) {
+    clearPlacement();
     el('camera-advanced').open = false;
     el('clip-timing').open = false;
   }
@@ -413,12 +451,14 @@ function selectClip(lane, id) {
     }
   }
   inspect();
+  draw();
 }
 function positionClip(element, lane, clip) {
   const frames = currentScene().frames;
   element.style.left = 100 * clip.start / frames + '%';
   element.style.width = 100 * clip.length / frames + '%';
-  const name = (lane === cameraLane ? cameraLabels : motionLabels)[clip.kind];
+  const name = (lane === cameraLane ? cameraLabels : actions)[clip.kind];
+  element.classList.toggle('dialogue', clip.kind === 'dialogue');
   element.title = name + ' · ' + seconds(clip.start) + '–' + seconds(clip.start + clip.length) + ' s';
   const body = element.querySelector('.clip-body');
   body.textContent = name;
@@ -428,6 +468,7 @@ function positionClip(element, lane, clip) {
 }
 function refreshClip(element, lane, clip, rebuild = false) {
   positionClip(element, lane, clip);
+  layoutClips(lane, tracks.get(lane));
   inspect(rebuild);
   draw();
 }
@@ -463,7 +504,7 @@ function beginDrag(event, lane, clipId, item) {
   control.onpointermove = move => {
     if (move.pointerId !== pointerId || (candidate === original && Math.abs(move.clientX - clientX) < 3)) return;
     const delta = Math.round((move.clientX - clientX) * frames / width);
-    candidate = fitClip(initialTrack, clipId, mode, (mode === 'end' ? original.length : original.start) + delta, frames);
+    candidate = fitClip(initialTrack, clipId, mode, (mode === 'end' ? original.length : original.start) + delta, frames, lane !== cameraLane);
     setClip(lane, candidate);
     refreshClip(item, lane, candidate);
   };
@@ -502,7 +543,7 @@ function buildClip(lane, clip) {
     const mode = event.target.dataset.edit;
     const delta = (event.shiftKey ? fps : 1) * (event.key === 'ArrowLeft' ? -1 : 1);
     const value = (mode === 'end' ? current.length : current.start) + delta;
-    const updated = fitClip(trackFor(lane), clip.id, mode, value, currentScene().frames);
+    const updated = fitClip(trackFor(lane), clip.id, mode, value, currentScene().frames, lane !== cameraLane);
     if (updated.start !== current.start || updated.length !== current.length) {
       change(() => setClip(lane, updated), () => refreshClip(item, lane, updated));
     }
@@ -510,6 +551,17 @@ function buildClip(lane, clip) {
   return item;
 }
 
+function layoutClips(lane, track) {
+  const ends = [];
+  const elements = new Map([...track.children].map(node => [node.dataset.id, node]));
+  for (const clip of trackFor(lane)) {
+    const free = ends.findIndex(end => end <= clip.start);
+    const row = free === -1 ? ends.length : free;
+    ends[row] = clip.start + clip.length;
+    elements.get(clip.id).style.top = 6 + row * 40 + 'px';
+  }
+  track.style.minHeight = Math.max(49, 9 + ends.length * 40) + 'px';
+}
 function addRow(lane, label) {
   const track = document.createElement('div');
   track.className = 'lane';
@@ -522,6 +574,7 @@ function addRow(lane, label) {
     seek((event.clientX - bounds.left) / bounds.width * currentScene().frames);
   };
   track.append(...trackFor(lane).map(clip => buildClip(lane, clip)));
+  layoutClips(lane, track);
   el('lanes').append(label, track);
   tracks.set(lane, track);
 }
@@ -635,7 +688,9 @@ const choiceNotes = {
   wide: 'Show the whole set', 'two-shot': 'Frame two characters',
   medium: 'Show gestures and expressions', 'close-up': 'Focus on a reaction'
 };
+choiceNotes.dialogue = 'Use text or attach a recorded line';
 const pageSize = 8;
+let pickerLane;
 let characterPage = 0;
 
 function openPicker(title, search = false) {
@@ -716,11 +771,15 @@ function showCharacters(focusResult = false) {
   if (focusResult) root.firstElementChild?.focus();
 }
 el('character-search').oninput = () => {
+  if (pickerLane !== undefined) return showActions();
   characterPage = 0;
   showCharacters();
 };
 el('add-actor').onclick = () => {
   characterPage = 0;
+  pickerLane = undefined;
+  el('search-label').textContent = 'Search characters';
+  el('character-search').placeholder = 'Try Meher or Oliver';
   el('character-search').value = '';
   openPicker('Add a character', true);
   el('character-search').focus();
@@ -728,23 +787,44 @@ el('add-actor').onclick = () => {
 };
 el('picker-close').onclick = () => picker.close();
 
-function chooseClip(lane) {
-  const isCamera = lane === cameraLane;
-  const actor = currentScene().actors.find(actor => actor.id === lane);
-  openPicker(isCamera ? 'Add a camera shot' : 'Add an action for ' + actorName(actor));
+function showActions() {
+  const lane = pickerLane;
   const root = el('picker-options');
-  for (const [key, label] of Object.entries(isCamera ? cameraLabels : motionLabels)) {
+  const query = el('character-search').value.trim().toLowerCase();
+  const list = Object.entries(lane === cameraLane ? cameraLabels : actions);
+  if (lane !== cameraLane) list.sort(([a, left], [b, right]) => {
+    if (a === 'dialogue' || b === 'dialogue') return a === 'dialogue' ? -1 : 1;
+    return left.localeCompare(right);
+  });
+  root.replaceChildren(...list.filter(([, label]) => label.toLowerCase().includes(query)).map(([key, label]) => {
     const choice = button(label, () => {
       picker.close();
       addClip(lane, key);
     });
     choice.className = 'choice';
-    const note = document.createElement('small');
-    note.textContent = choiceNotes[key];
-    choice.append(note);
-    root.append(choice);
-  }
-  root.firstElementChild.focus();
+    if (choiceNotes[key]) {
+      const note = document.createElement('small');
+      note.textContent = choiceNotes[key];
+      choice.append(note);
+    }
+    return choice;
+  }));
+  const status = el('picker-feedback');
+  status.hidden = root.children.length !== 0;
+  status.textContent = 'No actions match your search.';
+}
+function chooseClip(lane) {
+  if (!api && lane !== cameraLane) return;
+  const isCamera = lane === cameraLane;
+  const actor = currentScene().actors.find(actor => actor.id === lane);
+  pickerLane = lane;
+  el('search-label').textContent = 'Search actions';
+  el('character-search').placeholder = 'Try dance, nod, or dialogue';
+  el('character-search').value = '';
+  openPicker(isCamera ? 'Add a camera shot' : 'Add an action for ' + actorName(actor), !isCamera);
+  showActions();
+  if (isCamera) el('picker-options').firstElementChild.focus();
+  else el('character-search').focus();
 }
 
 function addClip(lane, kind, original) {
@@ -753,15 +833,22 @@ function addClip(lane, kind, original) {
   const at = original ? original.start + original.length : currentFrame;
   // Search after the original/playhead, then extend at the end of the scene if needed.
   const required = original?.length ?? minimumClip;
-  const gap = openSpace(track, at, scene.frames, required);
+  const gap = kind === 'dialogue' ? { start: Math.min(at, maximumFrames - required), end: maximumFrames } :
+    openSpace(track, at, scene.frames, required);
   const space = gap ?? openSpace(track, scene.frames, maximumFrames, required);
   if (!space) {
     say('This track has no room for the clip within the 120-second scene limit.');
     return;
   }
-  const length = original?.length ?? Math.min(2 * fps, space.end - space.start);
+  if (track.length >= 480 || (original?.audio && totalVoiceSize() + original.audio.length > maxProjectVoiceChars)) {
+    say('There is no room for another copy on this track.');
+    return;
+  }
+  const duration = kind === 'walk' ? 2 : actionDurations[kind] ?? 2;
+  const length = original?.length ?? Math.min(Math.round(duration * fps), space.end - space.start);
   const base = original ?? (lane === cameraLane ? makeCamera(kind, 0, length) :
-    { kind, view: scene.actors.find(actor => actor.id === lane).view });
+    { kind, view: kind === 'mathaTek' ? 'profileLeft' : scene.actors.find(actor => actor.id === lane).view,
+      ...(kind === 'dialogue' ? { text: '' } : {}) });
   const clip = { ...base, id: newId(), start: space.start, length };
   change(() => {
     replaceTrack(lane, [...track, clip]);
@@ -801,11 +888,22 @@ for (const [id, field] of Object.entries(fields)) {
       const value = input.valueAsNumber;
       if (Number.isFinite(value)) {
         next = field === 'start' || field === 'length'
-          ? fitClip(trackFor(lane), clip.id, field === 'start' ? 'move' : 'end', Math.round(value * fps), currentScene().frames)
+          ? fitClip(trackFor(lane), clip.id, field === 'start' ? 'move' : 'end', Math.round(value * fps), currentScene().frames, lane !== cameraLane)
           : { ...clip, [field]: clamp(value, Number(input.min), Number(input.max)) };
       }
     } else {
       next = { ...clip, [field]: input.type === 'checkbox' ? input.checked : input.value };
+      if (field === 'kind' && next.kind === 'mathaTek' && !next.view.startsWith('profile')) next.view = 'profileLeft';
+      if (field === 'kind' && clip.kind === 'dialogue') {
+        delete next.audio;
+        delete next.cues;
+        delete next.text;
+      }
+      if (field === 'kind' && next.kind === 'dialogue') {
+        delete next.from;
+        delete next.to;
+        next.text = '';
+      }
       if (field === 'target' && next.target === next.partner) next.partner = '';
     }
     if (next && (next[field] !== clip[field] || next.length !== clip.length)) {
@@ -814,6 +912,127 @@ for (const [id, field] of Object.entries(fields)) {
     } else inspect();
   };
 }
+
+function clearPlacement() {
+  placementEdit = null;
+  for (const key of ['start', 'end']) el('position-' + key).setAttribute('aria-pressed', 'false');
+}
+function editPosition(edge) {
+  const clip = selectedClip();
+  const actor = currentScene().actors.find(item => item.id === selection?.lane);
+  if (!clip || !actor || clip.kind === 'dialogue') return;
+  stop();
+  if (placementEdit?.edge === edge) {
+    clearPlacement();
+    draw();
+    return;
+  }
+  const from = clip.from ?? actorPosition(actor, clip.start, clip.id);
+  const target = edge === 'from' ? from : clip.to ?? actorPosition({
+    ...actor, clips: actor.clips.slice(0, actor.clips.indexOf(clip) + 1)
+  }, clip.start + clip.length);
+  placementEdit = { actor: actor.id, clip: clip.id, edge, point: target };
+  el('position-start').setAttribute('aria-pressed', String(edge === 'from'));
+  el('position-end').setAttribute('aria-pressed', String(edge === 'to'));
+  seek(edge === 'from' ? clip.start : clip.start + clip.length - 1);
+}
+el('position-start').onclick = () => editPosition('from');
+el('position-end').onclick = () => editPosition('to');
+
+stage.addEventListener('pointerdown', event => {
+  const root = event.target.closest('svg[data-actor]');
+  if (!root || event.button !== 0 || stageDrag) return;
+  const actor = currentScene().actors.find(item => item.id === root.dataset.actor);
+  if (placementEdit && placementEdit.actor !== actor.id) return;
+  stop();
+  const start = placementEdit?.point ?? actorPosition(actor, currentFrame);
+  const editing = placementEdit;
+  if (!editing) selectClip(actor.id, null);
+  const transform = stage.getScreenCTM().inverse();
+  const pointer = new DOMPoint(event.clientX, event.clientY).matrixTransform(transform);
+  stageDrag = { actor: actor.id, point: start, start, pointer, transform, editing,
+    shot: evaluateCamera(currentScene(), currentFrame, camera), id: event.pointerId };
+  stage.setPointerCapture(event.pointerId);
+});
+stage.addEventListener('pointermove', event => {
+  if (stageDrag?.id !== event.pointerId) return;
+  const { start, pointer, transform } = stageDrag;
+  const next = new DOMPoint(event.clientX, event.clientY).matrixTransform(transform);
+  stageDrag.point = stagePoint(Math.round(start.x + next.x - pointer.x), Math.round(start.y + next.y - pointer.y));
+  draw();
+});
+function finishStageDrag(event) {
+  if (stageDrag?.id !== event.pointerId) return;
+  const { actor: id, point, start, editing } = stageDrag;
+  stageDrag = null;
+  if (event.type !== 'pointerup' || (point.x === start.x && point.y === start.y)) {
+    draw();
+    return;
+  }
+  const actor = currentScene().actors.find(item => item.id === id);
+  if (editing) {
+    const clip = actor.clips.find(item => item.id === editing.clip);
+    const before = snapshot();
+    const updated = { ...clip, [editing.edge]: point };
+    setClip(id, updated);
+    placementEdit.point = point;
+    commit(before);
+    draw();
+  } else {
+    const position = stagePoint(actor.x + point.x - start.x, (actor.y ?? groundY) + point.y - start.y);
+    change(() => Object.assign(actor, position), () => { inspect(); draw(); });
+  }
+}
+stage.addEventListener('pointerup', finishStageDrag);
+stage.addEventListener('pointercancel', finishStageDrag);
+stage.addEventListener('lostpointercapture', finishStageDrag);
+
+function editDialogue(update, lane = selection?.lane, id = selectedClip()?.id) {
+  const clip = trackFor(lane)?.find(item => item.id === id && item.kind === 'dialogue');
+  if (!clip) return;
+  change(() => setClip(lane, update(clip)), () => { inspect(); draw(); });
+}
+function totalVoiceSize() {
+  return project.scenes.reduce((total, scene) => total + scene.actors.reduce((size, actor) =>
+    size + actor.clips.reduce((sum, clip) => sum + (clip.audio?.length ?? 0), 0), 0), 0);
+}
+el('dialogue-text').onchange = () => {
+  const text = el('dialogue-text').value;
+  if (selectedClip()?.text !== text) editDialogue(clip => ({ ...clip, text }));
+};
+el('remove-audio').onclick = () => editDialogue(({ audio, cues, ...clip }) => clip);
+el('dialogue-audio').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  const clip = selectedClip();
+  if (!file || clip?.kind !== 'dialogue') return;
+  const { lane } = selection;
+  const originalProject = project;
+  const originalScene = sceneId;
+  try {
+    if (file.size > maxVoiceBytes) throw Error('Use an audio file under 900 KB.');
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    let binary = '';
+    for (let at = 0; at < bytes.length; at += 8192) binary += String.fromCharCode(...bytes.subarray(at, at + 8192));
+    const audio = btoa(binary);
+    const buffer = await voice.decode(audio);
+    if (project !== originalProject || sceneId !== originalScene) return;
+    const current = trackFor(lane)?.find(item => item.id === clip.id && item.kind === 'dialogue');
+    if (!current) return;
+    if (totalVoiceSize() - (current.audio?.length ?? 0) + audio.length > maxProjectVoiceChars) {
+      throw Error('This project has reached its recording limit.');
+    }
+    const length = Math.max(minimumClip, Math.ceil(buffer.duration * fps));
+    if (length + current.start > maximumFrames) throw Error('This recording extends past the 120-second scene limit.');
+    const cues = voiceCues(buffer, fps);
+    change(() => {
+      setClip(lane, { ...current, audio, cues, length });
+      currentScene().frames = Math.max(currentScene().frames, current.start + length);
+    });
+  } catch (error) {
+    say(error instanceof DOMException ? 'This recording could not be decoded. Try a WAV or MP3.' : error.message);
+  }
+};
 
 const projectMenu = document.querySelector('.project-menu');
 function closeProjectMenu() {
@@ -868,9 +1087,21 @@ options(el('facing'), Object.entries(viewLabels));
 options(el('actor-facing'), Object.entries(viewLabels));
 el('open').disabled = true;
 render();
-rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=2', import.meta.url).href;
+rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=4', import.meta.url).href;
 try {
-  api = await window.UmtoNativeCharacterPlayer.open(rig);
+  await window.UmtoNativeCharacterPlayer.open(rig);
+  const doc = rig.contentDocument;
+  const script = doc.createElement('script');
+  script.src = new URL('./rig.js?v=4', import.meta.url).href;
+  await new Promise((resolve, reject) => {
+    script.onload = resolve;
+    script.onerror = reject;
+    doc.head.append(script);
+  });
+  api = rig.contentWindow.UmtoTimelineRig;
+  const catalogue = api.animations();
+  actions = { ...Object.fromEntries(catalogue.map(({ key, label }) => [key, label])), ...motionLabels };
+  actionDurations = Object.fromEntries(catalogue.map(({ key, seconds }) => [key, seconds]));
   people = new Map(api.characters().map(({ id, name }) => [id, name]));
 
   restoreAutosave();

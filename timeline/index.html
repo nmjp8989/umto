@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline Studio · Umto</title>
-<link rel="stylesheet" href="studio.css?v=3">
+<link rel="stylesheet" href="studio.css?v=4">
 <script defer src="../scenes/catalog.js"></script>
 <script defer src="../missions/delivery-camera.js"></script>
 <script defer src="../missions/native-character-player.js"></script>
-<script type="module" src="studio.js?v=3"></script>
+<script type="module" src="studio.js?v=4"></script>
 </head>
 <body>
 <header class="masthead">
@@ -38,6 +38,7 @@
    <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated scene preview"><g id="set"></g><g id="actor"></g></svg>
    <p id="loading" role="status">Loading characters…</p>
   </div>
+  <p id="placement-hint" class="placement-hint" hidden></p>
   <div class="transport">
    <div class="transport-start">
     <button id="rewind" type="button" class="quiet" aria-label="Rewind to scene start" title="Rewind to scene start"></button>
@@ -67,6 +68,16 @@
    <form id="clip-form" hidden>
     <label><span id="action-label">Action</span><select id="action"></select></label>
     <label id="facing-field">Facing <select id="facing"></select></label>
+    <div id="motion-path" class="motion-path">
+     <span>Stage position</span>
+     <div><button id="position-start" type="button">Set start</button><button id="position-end" type="button">Set end</button></div>
+    </div>
+    <div id="dialogue-fields" hidden>
+     <label>Dialogue <textarea id="dialogue-text" maxlength="1000" rows="3" placeholder="Type a line to preview silent lip-sync"></textarea></label>
+     <label>Attach voice recording <input id="dialogue-audio" type="file" accept="audio/*"></label>
+     <button id="remove-audio" type="button" hidden>Remove recording</button>
+     <small>Voice lip-sync follows the recording. Text-only preview is silent.</small>
+    </div>
     <div id="camera-fields">
      <label>Movement <select id="movement"></select></label>
      <label id="zoom-field">Zoom amount (%) <input id="zoom" type="number" min="5" max="75" step="1"></label>
@@ -114,7 +125,7 @@
 </main>
 <dialog id="picker" aria-labelledby="picker-title">
  <div class="section-bar"><h2 id="picker-title"></h2><button id="picker-close" type="button" class="quiet" aria-label="Close picker">×</button></div>
- <label id="search-field">Search characters <input type="search" id="character-search" autocomplete="off" placeholder="Try Meher or Oliver"></label>
+ <label id="search-field"><span id="search-label">Search characters</span><input type="search" id="character-search" autocomplete="off"></label>
  <div id="picker-options" class="picker-options"></div>
  <p id="picker-feedback" role="status" hidden></p>
 </dialog>

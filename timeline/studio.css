@@ -200,3 +200,13 @@ dialog .section-bar { padding-inline: 16px; }
 }
 #picker-feedback { display: flex; align-items: center; gap: 8px; }
 #picker-feedback button:first-of-type { margin-left: auto; }
+.stage #actor > svg { cursor: grab; touch-action: none; }
+.stage #actor > svg:active { cursor: grabbing; }
+.placement-hint { margin: 0; padding: 7px 12px; background: #352d21; color: var(--accent); }
+.motion-path { display: grid; gap: 6px; margin-bottom: 12px; }
+.motion-path span, #dialogue-fields small { color: var(--muted); font-size: 12px; }
+.motion-path div { display: flex; gap: 6px; flex-wrap: wrap; }
+.motion-path button[aria-pressed=true] { border-color: var(--accent); color: var(--accent); }
+textarea { resize: vertical; font: inherit; color: inherit; background: var(--surface); border: 1px solid #495149; border-radius: 7px; padding: 6px 8px; }
+#dialogue-fields small { display: block; margin: 6px 0 10px; }
+.clip.dialogue { background: #7b4b25; }

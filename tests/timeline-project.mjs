@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import '../missions/delivery-camera.js';
+import { lipPose, voiceCues } from '../timeline/dialogue.js';
 import { evaluateActor, evaluateCamera, fitClip, makeActor, makeCamera, makeScene,
   openSpace, parseProject, sampleProject, sceneAt } from '../timeline/project.js';
 
@@ -67,7 +68,7 @@ test('a two-shot includes both selected actors and permits manual framing', () =
   assert.equal(evaluateCamera(scene, 23, camera).box[2], 400);
 });
 
-test('duplicates need a complete gap and invalid overlap or missing subjects fail import', () => {
+test('action clips can overlap while camera clips still require a gap', () => {
   const project = sampleProject();
   const scene = project.scenes[0];
   const clips = scene.actors[0].clips;
@@ -75,8 +76,48 @@ test('duplicates need a complete gap and invalid overlap or missing subjects fai
   assert.deepEqual(openSpace(clips, 96, scene.frames, 24), { start: 96, end: 120 });
   assert.equal(fitClip(clips, 'walk', 'end', 200, scene.frames).length, 96);
   clips[1].start = 90;
+  assert.deepEqual(load(project), project);
+  assert.equal(evaluateActor(scene.actors[0], 92).motion, 'wave');
+  assert.equal(fitClip(clips, 'wave', 'move', 30, scene.frames, true).start, 30);
+  scene.camera.push(makeCamera('wide', 130, 30, 'overlap'));
   assert.throws(() => load(project), /valid Umto Timeline/);
-  clips[1].start = 120;
+  scene.camera.pop();
   scene.camera[0].target = 'deleted';
   assert.throws(() => load(project), /valid Umto Timeline/);
+});
+
+test('stage motion interpolates absolute positions and holds the endpoint', () => {
+  const actor = makeActor('kid-meher', 300, 'meher');
+  actor.clips = [{ id: 'move', kind: 'walk', view: 'right', start: 24, length: 48,
+    from: { x: 330, y: 610 }, to: { x: 810, y: 580 } }];
+  assert.equal(evaluateActor(actor, 23).x, 300);
+  assert.equal(evaluateActor(actor, 24).x, 330);
+  assert.equal(Math.round(evaluateActor(actor, 48).x), 575);
+  assert.deepEqual([evaluateActor(actor, 71).x, evaluateActor(actor, 71).y], [810, 580]);
+  assert.equal(evaluateActor(actor, 80).x, 810);
+});
+
+test('a dialogue clip can drive the mouth while a different action plays', () => {
+  const project = sampleProject();
+  const actor = project.scenes[0].actors[0];
+  const line = { id: 'speech', kind: 'dialogue', view: 'right', start: 40, length: 40, text: 'Hello' };
+  actor.clips.splice(1, 0, line);
+  const sample = evaluateActor(actor, 45);
+  assert.equal(sample.motion, 'walk');
+  assert.deepEqual(sample.line, line);
+  assert.equal(sample.speechFrame, 5);
+  assert.deepEqual(load(project), project);
+});
+
+test('recording cues close the mouth in silence and retain the recorded timing', () => {
+  const pcm = new Float32Array(40);
+  pcm.fill(.1, 10, 20);
+  pcm.fill(.9, 20, 30);
+  const cues = voiceCues({
+    duration: 1, sampleRate: 40, getChannelData: () => pcm
+  }, 4);
+  assert.equal(cues, '_oa_');
+  assert.equal(lipPose({ audio: 'encoded recording', cues, length: 4 }, 2).mouth, 'A');
+  assert.equal(lipPose({ audio: 'encoded recording', cues, length: 4 }, 3).mouth, 'closed');
+  assert.equal(lipPose({ text: 'ਮਾਂ', length: 8 }, 0).mouth, 'MBP');
 });

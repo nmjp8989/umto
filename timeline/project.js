@@ -1,9 +1,10 @@
+import { maxVoiceBytes, maxProjectVoiceChars } from './dialogue.js';
 export const fps = 24;
 export const minimumClip = 6;
 export const maximumFrames = 120 * fps;
 export const maxScenes = 24;
 export const maxActors = 12;
-export const motionLabels = { walk: 'Walk', wave: 'Wave', explain: 'Explain', smile: 'Smile' };
+export const motionLabels = { walk: 'Walk', wave: 'Wave', explain: 'Explain', smile: 'Smile', dialogue: 'Dialogue & lip-sync' };
 export const cameraLabels = {
   wide: 'Wide shot', 'two-shot': 'Two-shot', medium: 'Medium shot', 'close-up': 'Close-up'
 };
@@ -16,6 +17,11 @@ const cameraDefaults = {
 };
 export const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
 const mix = (a, b, t) => a + (b - a) * t;
+export const groundY = 626;
+export const stageBounds = { left: 85, right: 1195, top: 365, bottom: 690 };
+export const stagePoint = (x, y) => ({
+  x: clamp(x, stageBounds.left, stageBounds.right), y: clamp(y, stageBounds.top, stageBounds.bottom)
+});
 export const newId = () => crypto.randomUUID();
 
 export function makeScene(name, id = newId()) {
@@ -43,16 +49,31 @@ export const sorted = clips => [...clips].sort((a, b) => a.start - b.start);
 export function activeClip(track, frame) {
   return track.find(clip => frame >= clip.start && frame < clip.start + clip.length);
 }
-export function evaluateActor(actor, frame) {
-  const motion = activeClip(actor.clips, frame);
-  const x = actor.clips.reduce((position, clip) => {
-    if (clip.kind !== 'walk') return position;
+function positionOnPath(path, frame) {
+  const t = clamp((frame - path.start) / path.length, 0, 1);
+  return { x: mix(path.from.x, path.to.x, t), y: mix(path.from.y, path.to.y, t) };
+}
+export function actorPosition(actor, frame, beforeClip) {
+  const initial = { x: actor.x, y: actor.y ?? groundY };
+  let path;
+  for (const clip of actor.clips) {
+    if (clip.id === beforeClip || clip.start > frame) break;
+    if (!clip.from && !clip.to && clip.kind !== 'walk') continue;
+    const from = clip.from ?? (path ? positionOnPath(path, clip.start) : initial);
     const direction = ['left', 'profileLeft'].includes(clip.view) ? -1 : 1;
-    const progress = clamp(frame - clip.start, 0, clip.length);
-    return clamp(position + progress * 4.2 * direction, 85, 1195);
-  }, actor.x);
-  return { id: actor.id, preset: actor.preset, motion: motion?.kind ?? 'neutral',
-    view: motion?.view ?? actor.view, seconds: motion ? (frame - motion.start) / fps : 0, x };
+    const to = clip.to ?? (clip.kind === 'walk' ? stagePoint(from.x + direction * clip.length * 4.2, from.y) : from);
+    path = { start: clip.start, length: clip.to ? clip.length - 1 : clip.length, from, to };
+  }
+  return path ? positionOnPath(path, frame) : initial;
+}
+export function evaluateActor(actor, frame) {
+  const playing = actor.clips.filter(clip => frame >= clip.start && frame < clip.start + clip.length);
+  const motion = playing.findLast(clip => clip.kind !== 'dialogue');
+  const line = playing.findLast(clip => clip.kind === 'dialogue');
+  return { id: actor.id, preset: actor.preset, motion: motion?.kind ?? (line ? 'talk' : 'neutral'),
+    view: motion?.view ?? line?.view ?? actor.view,
+    seconds: motion ? (frame - motion.start) / fps : line ? (frame - line.start) / fps : 0,
+    line, speechFrame: line ? frame - line.start : 0, ...actorPosition(actor, frame) };
 }
 export function evaluateCamera(scene, frame, camera) {
   const clip = activeClip(scene.camera, frame);
@@ -63,11 +84,12 @@ export function evaluateCamera(scene, frame, camera) {
   const alternatives = scene.actors.filter(actor => actor !== subject);
   const partner = kind === 'two-shot' ?
     alternatives.find(actor => actor.id === clip.partner) ?? alternatives[0] : undefined;
-  const firstX = subject ? evaluateActor(subject, focusFrame).x : 640;
-  const secondX = partner && evaluateActor(partner, focusFrame).x;
+  const first = subject ? actorPosition(subject, focusFrame) : { x: 640, y: groundY };
+  const second = partner && actorPosition(partner, focusFrame);
+  const averageY = second ? (first.y + second.y) / 2 : first.y;
   const focus = clip.placement === 'manual' ? { x: clip.x, y: clip.y } :
-    { x: partner ? (firstX + secondX) / 2 : firstX, y: kind === 'close-up' ? 417 : 487 };
-  const spread = clip.placement === 'auto' && partner ? Math.abs(firstX - secondX) + 170 : 0;
+    { x: second ? (first.x + second.x) / 2 : first.x, y: averageY + (kind === 'close-up' ? -209 : -139) };
+  const spread = clip.placement === 'auto' && partner ? Math.abs(first.x - second.x) + 170 : 0;
   const normal = Math.max(camera.widths[kind], spread);
   const zoomed = Math.max(180, spread, normal * (1 - clip.zoom / 100));
   const t = clamp((frame - clip.start) / Math.max(1, clip.length - 1), 0, 1);
@@ -92,12 +114,12 @@ export function sceneOffset(project, id) {
   return project.scenes.slice(0, project.scenes.findIndex(scene => scene.id === id))
     .reduce((sum, scene) => sum + scene.frames, 0);
 }
-export function fitClip(track, id, mode, value, frames) {
+export function fitClip(track, id, mode, value, frames, overlap = false) {
   const clip = track.find(item => item.id === id);
   const before = track.filter(item => item.start < clip.start);
   const after = track.filter(item => item.start > clip.start);
-  const low = Math.max(0, ...before.map(item => item.start + item.length));
-  const high = Math.min(frames, ...after.map(item => item.start));
+  const low = overlap ? 0 : Math.max(0, ...before.map(item => item.start + item.length));
+  const high = overlap ? frames : Math.min(frames, ...after.map(item => item.start));
   const end = clip.start + clip.length;
   if (mode === 'move') return { ...clip, start: clamp(value, low, high - clip.length) };
   if (mode === 'end') return { ...clip, length: clamp(value, minimumClip, high - clip.start) };
@@ -123,7 +145,7 @@ function migrate(project) {
     ({ ...cameraDefaults, ...clip, follow: true })) : null;
   return base;
 }
-export function parseProject(text, { presets, sets } = {}) {
+export function parseProject(text, { presets, sets, animations = motionLabels } = {}) {
   const input = migrate(JSON.parse(text));
   const invalid = () => { throw Error('This is not a valid Umto Timeline project.'); };
   const number = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
@@ -131,10 +153,13 @@ export function parseProject(text, { presets, sets } = {}) {
   const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(value);
   if (input?.version !== 2 || !Array.isArray(input.scenes) || !integer(input.scenes.length, 1, maxScenes)) invalid();
 
+  let voiceChars = 0;
+  const validPoint = point => point && number(point.x, stageBounds.left, stageBounds.right) &&
+    number(point.y, stageBounds.top, stageBounds.bottom);
   function readTrack(track, frames, ids, actors) {
     const isCamera = Boolean(actors);
-    const labels = isCamera ? cameraLabels : motionLabels;
-    if (!Array.isArray(track) || track.length > frames / minimumClip) invalid();
+    const labels = isCamera ? cameraLabels : animations;
+    if (!Array.isArray(track) || track.length > (isCamera ? frames / minimumClip : 480)) invalid();
     const clips = sorted(track.map(item => {
       const { id, kind, view, start, length } = item ?? {};
       if (!identifier(id) || ids.has(id) || !Object.hasOwn(labels, kind) ||
@@ -142,7 +167,25 @@ export function parseProject(text, { presets, sets } = {}) {
       ids.add(id);
       if (!isCamera) {
         if (!Object.hasOwn(viewLabels, view)) invalid();
-        return { id, kind, view, start, length };
+        const clip = { id, kind, view, start, length };
+        for (const key of ['from', 'to']) {
+          if (item[key] === undefined) continue;
+          if (kind === 'dialogue' || !validPoint(item[key])) invalid();
+          clip[key] = { x: item[key].x, y: item[key].y };
+        }
+        if (kind === 'dialogue') {
+          if (item.text !== undefined && (typeof item.text !== 'string' || item.text.length > 1000)) invalid();
+          clip.text = item.text ?? '';
+          if (item.audio !== undefined) {
+            voiceChars += item.audio?.length ?? 0;
+            if (typeof item.audio !== 'string' || item.audio.length > Math.ceil(maxVoiceBytes / 3) * 4 ||
+                !/^[A-Za-z0-9+/]+={0,2}$/.test(item.audio) || voiceChars > maxProjectVoiceChars ||
+                typeof item.cues !== 'string' || !/^[_maeoufl]{1,2880}$/.test(item.cues)) invalid();
+            clip.audio = item.audio;
+            clip.cues = item.cues;
+          }
+        }
+        return clip;
       }
       const { move, follow, target, partner, placement, x, y, zoom } = item;
       if (!Object.hasOwn(cameraMoves, move) || typeof follow !== 'boolean' ||
@@ -151,7 +194,7 @@ export function parseProject(text, { presets, sets } = {}) {
           !number(zoom, 5, 75)) invalid();
       return { id, kind, start, length, move, follow, target, partner, placement, x, y, zoom };
     }));
-    if (clips.some((clip, i) => i > 0 && clip.start < clips[i - 1].start + clips[i - 1].length)) invalid();
+    if (isCamera && clips.some((clip, i) => i > 0 && clip.start < clips[i - 1].start + clips[i - 1].length)) invalid();
     return clips;
   }
 
@@ -165,11 +208,11 @@ export function parseProject(text, { presets, sets } = {}) {
     const ids = new Set();
     const clipIds = new Set();
     const actors = scene.actors.map(actor => {
-      const { id, preset, x, view } = actor ?? {};
+      const { id, preset, x, view, y } = actor ?? {};
       if (!identifier(id) || ids.has(id) || !identifier(preset) || (presets && !presets.has(preset)) ||
-          !number(x, 85, 1195) || !Object.hasOwn(viewLabels, view)) invalid();
+          !number(x, 85, 1195) || (y !== undefined && !number(y, stageBounds.top, stageBounds.bottom)) || !Object.hasOwn(viewLabels, view)) invalid();
       ids.add(id);
-      return { id, preset, x, view, clips: readTrack(actor.clips, frames, clipIds) };
+      return { id, preset, x, ...(y === undefined ? {} : { y }), view, clips: readTrack(actor.clips, frames, clipIds) };
     });
     return { id, name, set, frames, actors, camera: readTrack(scene.camera, frames, clipIds, ids) };
   });
