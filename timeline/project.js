@@ -1,46 +1,101 @@
-// Timeline edits and evaluation share an integer frame clock.
 export const fps = 24;
 export const minimumClip = 6;
 export const maximumFrames = 120 * fps;
+export const maxScenes = 24;
+export const maxActors = 12;
 export const motionLabels = { walk: 'Walk', wave: 'Wave', explain: 'Explain', smile: 'Smile' };
-export const cameraLabels = { wide: 'Wide shot', medium: 'Medium shot', 'close-up': 'Close-up' };
-export const viewLabels = ['front', 'left', 'right', 'profileLeft', 'profileRight'];
+export const cameraLabels = {
+  wide: 'Wide shot', 'two-shot': 'Two-shot', medium: 'Medium shot', 'close-up': 'Close-up'
+};
+export const cameraMoves = { cut: 'Hold', 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out' };
+export const viewLabels = {
+  front: 'Front', left: 'Left ¾', right: 'Right ¾', profileLeft: 'Left profile', profileRight: 'Right profile'
+};
+const cameraDefaults = {
+  move: 'cut', follow: false, target: '', partner: '', placement: 'auto', x: 640, y: 460, zoom: 30
+};
+export const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+const mix = (a, b, t) => a + (b - a) * t;
+export const newId = () => crypto.randomUUID();
 
+export function makeScene(name, id = newId()) {
+  return { id, name, set: 'village-courtyard', frames: 240, actors: [], camera: [] };
+}
+export function makeActor(preset, x, id = newId()) {
+  return { id, preset, x, view: 'front', clips: [] };
+}
+export function makeCamera(kind, start, length, id = newId()) {
+  return { id, kind, start, length, ...cameraDefaults };
+}
 export function sampleProject() {
-  return {
-    version: 1,
-    frames: 240,
-    motion: [
+  const scene = makeScene('Village courtyard', 'courtyard');
+  scene.actors = [{
+    ...makeActor('kid-meher', 365, 'meher'),
+    clips: [
       { id: 'walk', kind: 'walk', view: 'right', start: 24, length: 72 },
       { id: 'wave', kind: 'wave', view: 'front', start: 120, length: 86 }
-    ],
-    camera: [{ id: 'medium', kind: 'medium', start: 120, length: 120 }]
-  };
+    ]
+  }];
+  scene.camera = [{ ...makeCamera('medium', 120, 120, 'medium'), follow: true }];
+  return { version: 2, scenes: [scene] };
 }
-
-const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+export const sorted = clips => [...clips].sort((a, b) => a.start - b.start);
 export function activeClip(track, frame) {
   return track.find(clip => frame >= clip.start && frame < clip.start + clip.length);
 }
-export function evaluateFrame(project, frame) {
-  const motion = activeClip(project.motion, frame);
-  const camera = activeClip(project.camera, frame);
-  // Accumulate only the time actually spent walking. Gaps and gestures hold position.
-  const walked = project.motion.reduce((total, clip) =>
-    total + (clip.kind === 'walk' ? clamp(frame - clip.start, 0, clip.length) : 0), 0);
-  return {
-    motion: motion?.kind ?? 'neutral',
-    view: motion?.view ?? 'front',
-    seconds: motion ? (frame - motion.start) / fps : 0,
-    x: 365 + Math.min(walked * 4.2, 550),
-    shot: camera?.kind ?? 'wide'
-  };
+export function evaluateActor(actor, frame) {
+  const motion = activeClip(actor.clips, frame);
+  const x = actor.clips.reduce((position, clip) => {
+    if (clip.kind !== 'walk') return position;
+    const direction = ['left', 'profileLeft'].includes(clip.view) ? -1 : 1;
+    const progress = clamp(frame - clip.start, 0, clip.length);
+    return clamp(position + progress * 4.2 * direction, 85, 1195);
+  }, actor.x);
+  return { id: actor.id, preset: actor.preset, motion: motion?.kind ?? 'neutral',
+    view: motion?.view ?? actor.view, seconds: motion ? (frame - motion.start) / fps : 0, x };
 }
-
+export function evaluateCamera(scene, frame, camera) {
+  const clip = activeClip(scene.camera, frame);
+  if (!clip) return { kind: 'wide', move: 'cut', box: camera.framing('wide') };
+  const { kind, move } = clip;
+  const focusFrame = clip.follow ? frame : clip.start;
+  const subject = scene.actors.find(actor => actor.id === clip.target) ?? scene.actors[0];
+  const alternatives = scene.actors.filter(actor => actor !== subject);
+  const partner = kind === 'two-shot' ?
+    alternatives.find(actor => actor.id === clip.partner) ?? alternatives[0] : undefined;
+  const firstX = subject ? evaluateActor(subject, focusFrame).x : 640;
+  const secondX = partner && evaluateActor(partner, focusFrame).x;
+  const focus = clip.placement === 'manual' ? { x: clip.x, y: clip.y } :
+    { x: partner ? (firstX + secondX) / 2 : firstX, y: kind === 'close-up' ? 417 : 487 };
+  const spread = clip.placement === 'auto' && partner ? Math.abs(firstX - secondX) + 170 : 0;
+  const normal = Math.max(camera.widths[kind], spread);
+  const zoomed = Math.max(180, spread, normal * (1 - clip.zoom / 100));
+  const t = clamp((frame - clip.start) / Math.max(1, clip.length - 1), 0, 1);
+  const eased = t * t * (3 - 2 * t);
+  const width = move === 'zoom-in' ? mix(normal, zoomed, eased) :
+    move === 'zoom-out' ? mix(zoomed, normal, eased) : normal;
+  return { kind, move, box: camera.framing(kind, focus, { width }) };
+}
+export function projectFrames(project) {
+  return project.scenes.reduce((frames, scene) => frames + scene.frames, 0);
+}
+export function sceneAt(project, frame) {
+  let offset = 0;
+  for (const scene of project.scenes) {
+    if (frame < offset + scene.frames) return { scene, frame: Math.max(0, frame - offset) };
+    offset += scene.frames;
+  }
+  const scene = project.scenes.at(-1);
+  return { scene, frame: scene.frames - 1 };
+}
+export function sceneOffset(project, id) {
+  return project.scenes.slice(0, project.scenes.findIndex(scene => scene.id === id))
+    .reduce((sum, scene) => sum + scene.frames, 0);
+}
 export function fitClip(track, id, mode, value, frames) {
   const clip = track.find(item => item.id === id);
-  const before = track.filter(item => item.start < clip.start && item.id !== id);
-  const after = track.filter(item => item.start > clip.start && item.id !== id);
+  const before = track.filter(item => item.start < clip.start);
+  const after = track.filter(item => item.start > clip.start);
   const low = Math.max(0, ...before.map(item => item.start + item.length));
   const high = Math.min(frames, ...after.map(item => item.start));
   const end = clip.start + clip.length;
@@ -49,35 +104,74 @@ export function fitClip(track, id, mode, value, frames) {
   const start = clamp(value, low, end - minimumClip);
   return { ...clip, start, length: end - start };
 }
-
-export function openSpace(track, at, frames) {
-  const ordered = [...track].sort((a, b) => a.start - b.start);
+export function openSpace(track, at, frames, length = minimumClip) {
   let start = at;
-  for (const clip of ordered) {
-    if (clip.start - start >= minimumClip) return { start, end: clip.start };
+  for (const clip of sorted(track)) {
+    if (clip.start - start >= length) return { start, end: clip.start };
     start = Math.max(start, clip.start + clip.length);
   }
-  return frames - start >= minimumClip ? { start, end: frames } : null;
+  return frames - start >= length ? { start, end: frames } : null;
 }
 
-export function parseProject(text) {
-  const input = JSON.parse(text);
+function migrate(project) {
+  if (project?.version !== 1) return project;
+  const base = sampleProject();
+  const scene = base.scenes[0];
+  scene.frames = project.frames;
+  scene.actors[0].clips = project.motion;
+  scene.camera = Array.isArray(project.camera) ? project.camera.map(clip =>
+    ({ ...cameraDefaults, ...clip, follow: true })) : null;
+  return base;
+}
+export function parseProject(text, { presets, sets } = {}) {
+  const input = migrate(JSON.parse(text));
   const invalid = () => { throw Error('This is not a valid Umto Timeline project.'); };
-  const { version, frames } = input ?? {};
-  if (version !== 1 || !Number.isInteger(frames) || frames < fps || frames > maximumFrames) invalid();
-  const ids = new Set();
-  const read = (key, labels) => {
-    if (!Array.isArray(input[key]) || input[key].length > frames / minimumClip) invalid();
-    const track = input[key].map(clip => {
-      const { id, kind, view, start, length } = clip ?? {};
-      if (typeof id !== 'string' || !id || ids.has(id) || !Object.hasOwn(labels, kind) ||
-        !Number.isInteger(start) || !Number.isInteger(length) || start < 0 || length < minimumClip ||
-        start + length > frames || (key === 'motion' && !viewLabels.includes(view))) invalid();
+  const number = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
+  const integer = (value, min, max) => Number.isInteger(value) && number(value, min, max);
+  const identifier = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,100}$/.test(value);
+  if (input?.version !== 2 || !Array.isArray(input.scenes) || !integer(input.scenes.length, 1, maxScenes)) invalid();
+
+  function readTrack(track, frames, ids, actors) {
+    const isCamera = Boolean(actors);
+    const labels = isCamera ? cameraLabels : motionLabels;
+    if (!Array.isArray(track) || track.length > frames / minimumClip) invalid();
+    const clips = sorted(track.map(item => {
+      const { id, kind, view, start, length } = item ?? {};
+      if (!identifier(id) || ids.has(id) || !Object.hasOwn(labels, kind) ||
+          !integer(start, 0, frames - minimumClip) || !integer(length, minimumClip, frames - start)) invalid();
       ids.add(id);
-      return key === 'motion' ? { id, kind, view, start, length } : { id, kind, start, length };
-    }).sort((a, b) => a.start - b.start);
-    if (track.some((clip, index) => index && clip.start < track[index - 1].start + track[index - 1].length)) invalid();
-    return track;
-  };
-  return { version, frames, motion: read('motion', motionLabels), camera: read('camera', cameraLabels) };
+      if (!isCamera) {
+        if (!Object.hasOwn(viewLabels, view)) invalid();
+        return { id, kind, view, start, length };
+      }
+      const { move, follow, target, partner, placement, x, y, zoom } = item;
+      if (!Object.hasOwn(cameraMoves, move) || typeof follow !== 'boolean' ||
+          (target !== '' && !actors.has(target)) || (partner !== '' && (!actors.has(partner) || target === partner)) ||
+          !['auto', 'manual'].includes(placement) || !number(x, 0, 1280) || !number(y, 0, 720) ||
+          !number(zoom, 5, 75)) invalid();
+      return { id, kind, start, length, move, follow, target, partner, placement, x, y, zoom };
+    }));
+    if (clips.some((clip, i) => i > 0 && clip.start < clips[i - 1].start + clips[i - 1].length)) invalid();
+    return clips;
+  }
+
+  const sceneIds = new Set();
+  const scenes = input.scenes.map(scene => {
+    const { id, name, set, frames } = scene ?? {};
+    if (!identifier(id) || sceneIds.has(id) || typeof name !== 'string' || !name.trim() ||
+        name.length > 80 || !identifier(set) || (sets && !sets.has(set)) ||
+        !integer(frames, fps, maximumFrames) || !Array.isArray(scene.actors) || scene.actors.length > maxActors) invalid();
+    sceneIds.add(id);
+    const ids = new Set();
+    const clipIds = new Set();
+    const actors = scene.actors.map(actor => {
+      const { id, preset, x, view } = actor ?? {};
+      if (!identifier(id) || ids.has(id) || !identifier(preset) || (presets && !presets.has(preset)) ||
+          !number(x, 85, 1195) || !Object.hasOwn(viewLabels, view)) invalid();
+      ids.add(id);
+      return { id, preset, x, view, clips: readTrack(actor.clips, frames, clipIds) };
+    });
+    return { id, name, set, frames, actors, camera: readTrack(scene.camera, frames, clipIds, ids) };
+  });
+  return { version: 2, scenes };
 }

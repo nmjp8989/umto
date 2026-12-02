@@ -5,6 +5,7 @@
  if(mode==='delivery'){const script=document.createElement('script');script.src='missions/delivery-bridge.js?v=106-chunni';document.body.append(script);return;}
  if(mode==='native'){
   window.UmtoStudioRig=Object.freeze({
+   characters:()=>[...characterBasePresets,...premadeCharacters].map(({id,name})=>({id,name})),
    create(preset,view,index){
     if(!scenePreset(preset))throw Error('Unknown Studio character '+preset);
     const actor=newSceneActor(preset,index);
