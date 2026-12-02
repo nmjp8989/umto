@@ -34,7 +34,7 @@ function shortsOutline(p,knee){
 }
 function standingKneeX(profile,ankle){return profile.hip*.52+(ankle-profile.hip*.52)*.57;}
 function rigLegSvg(side,pose,view){
- const p=bodyBottomProfile(),ankle=bodyAnkleX(pose),turn=cameraDirections[view]||0;
+ const p=bodyBottomProfile(view),ankle=bodyAnkleX(pose),turn=cameraDirections[view]||0;
  const knee={x:standingKneeX(p,ankle),y:380},foot={x:ankle,y:740};
  const bare=!!p.length||p.skirt,profile=view==='profileLeft',far=profile&&side===turn;
  const fabric=far?bodyShade(state.trouserColour,.13):state.trouserColour;

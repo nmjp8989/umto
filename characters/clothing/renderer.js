@@ -113,11 +113,20 @@ function bottomProfile(){const p=BOTTOMS[state.bottom]||BOTTOMS.straight;return 
 // Clip in torso coordinates: legs have a separate length transform.
 function garmentLegClipPath(seconds=0,view=artworkView()){
  if(view==='profileLeft'){
-  // The dress or skirt is painted over the legs. Keep the advancing knee
-  // outside its hem visible, with an underlap from the waist to the floor.
-  const t=garmentTemplate(),flutter=5*Math.sin(seconds*Math.PI*4/1.2);
-  const seam=t.hem<1535?t.hem-10+flutter:1360;
-  return `M-1000 ${seam} H2254 V4000 H-1000Z`;
+  const t=garmentTemplate(),cut=sideGarmentCut(t,state.shirt),short=t.hem<1535;
+  const phase=seconds*Math.PI*2/1.2,project=bodySurfaceProjection(view);
+  const y=(short?t.hem-20:1390)+5*Math.sin(phase*2);
+  const sway=short?12*Math.sin(phase):0;
+  const front=project(short?cut.front:cut.waistFront,y)+sway+15;
+  const back=project(short?cut.back:cut.backWaist,y)+sway-21;
+  // The waist opening starts inside the garment and rounds into the hip.
+  // Free the knees below it so stepping does not shear the leg silhouette.
+  return `M${front+20} ${y} Q${(front+back)/2} ${y+12} ${back-20} ${y}
+   C${back-1} ${y-1} ${back} ${y+29} ${back+5} ${y+53}
+   C${back+10} ${y+91} ${back+55} ${y+176} ${back+152} ${y+286}
+   L2254 4000 H-1000 L${front-184} ${y+286}
+   C${front-59} ${y+176} ${front-6} ${y+91} ${front-3} ${y+53}
+   C${front} ${y+29} ${front+1} ${y-1} ${front+20} ${y}Z`;
  }
  const t=garmentTemplate(),b=bottomProfile(),skirt=b.skirt&&b.hem>t.hem;
  const hem=skirt?b.hem:t.hem,half=skirt?200+b.flare:218+t.flare;
@@ -351,8 +360,9 @@ function sideGarmentCut(t,key){
  const straps=key==='camisole'||key==='sundress';
  const neckline=straps?'Q524 1060 490 1122 Q562 1142 616 1092 L654 997 L669 997 L642 1107 Q663 1122 687 1101':necks[t.neck]||necks.round;
  const leading=straps?`M542 990 ${neckline} L701 1032 Q714 1074 706 1118 Q713 1156 756 1170`:`M542 990 ${neckline} Q680 999 701 1005 ${underarm}`;
- const edge=`C775 1226 ${backWaist} ${waist-48} ${backWaist} ${waist} Q${backWaist+1} ${Math.round((h+waist)/2)} ${back} ${h} Q622 ${h+26} ${front} ${h} Q${waistFront} ${Math.round((h+waist)/2)} ${waistFront} ${waist} C${waistFront+2} ${waist-43} ${chest} 1275 ${chest} 1222 C${chest-23} 1193 ${chest-12} 1139 ${chest+5} 1100 Q478 1031 542 990Z`;
- return {outline:leading+' '+edge,neckline,h,front,back,waist,waistFront,flared,loose};
+ const skirtDrop=h-waist,roundHem=Math.min(34,skirtDrop*.3);
+ const edge=`C775 1226 ${backWaist} ${waist-48} ${backWaist} ${waist} C${backWaist} ${waist+skirtDrop*.42} ${back+12} ${h-roundHem} ${back} ${h} Q622 ${h+26} ${front} ${h} C${front-9} ${h-roundHem} ${waistFront} ${waist+skirtDrop*.37} ${waistFront} ${waist} C${waistFront} ${waist-43} ${chest} 1275 ${chest} 1222 C${chest-23} 1193 ${chest-12} 1139 ${chest+5} 1100 Q478 1031 542 990Z`;
+ return {outline:leading+' '+edge,neckline,h,front,back,waist,waistFront,backWaist,flared,loose};
 }
 function sideClothLine(d,colour,width,opacity=1){
  return `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;

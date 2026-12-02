@@ -40,10 +40,11 @@ function bodyShapeX(x,y){
  for(let i=1;i<anchors.length;i++)if(y<=anchors[i][0]){const [a,wa]=anchors[i-1],[b,wb]=anchors[i];width=wa+(wb-wa)*Math.max(0,Math.min(1,(y-a)/(b-a)));break;}
  return 627+(x-627)*width;
 }
-function bodyBottomProfile(){
+function bodyBottomProfile(view=artworkView()){
  const p=bottomProfile(),b=bodyShapeProfile(),top=garmentTemplate();
  // Short tops and trousers meet at one hip width, then taper gradually to the knee.
- const hemHip=top.hem<1535?bodyShapeX(627+218+top.flare,top.hem)-627:0;
+ // Profile hips follow the side cut and must not inherit the front hem width.
+ const hemHip=!useSideBodice(view)&&top.hem<1535?bodyShapeX(627+218+top.flare,top.hem)-627:0;
  return {...p,hip:Math.max(p.hip*b.hip,hemHip),knee:p.knee*b.leg,cuff:p.cuff*b.leg};
 }
 function bodyAnkleX(pose=state.pose){return (100+(pose==='wide'?70:pose==='straight'?-15:12))*bodyShapeProfile().hip;}
@@ -54,17 +55,20 @@ const BODY_RIG=Object.freeze({shoulderX:270,shoulderY:1028,upperArm:230,forearm:
 function bodyCameraX(x,turn){
  const u=x-627;return turn?627+turn*52+.84*u-turn*.20*(Math.sqrt(u*u+6400)-80):x;
 }
-function bodySurfaceSvg(art,view,mapY=y=>y,shiftX=()=>0){
- const counts={M:2,L:2,H:1,V:1,C:6,Q:4,S:4,T:2,Z:0};
+function bodySurfaceProjection(view){
  const turn=cameraDirections[view]||0,profile=useSideBodice(view),build=bodyShapeProfile();
  const torsoDepth=(y,start,peak,end)=>UmtoMotion.smooth(y<=peak?(y-start)/(peak-start):(end-y)/(end-peak));
- const project=(x,y)=>{
+ return (x,y)=>{
   const front=profile?UmtoMotion.clamp((690-x)/245):0;
-  // Keep the curve broad across the waist so nearby path handles stay rounded.
-  const belly=(build.profileBelly??0)*UmtoMotion.smooth(torsoDepth(y,1120,1342,1610));
+  // Round the belly above the waistband and let the cloth return inward at the hem.
+  const belly=(build.profileBelly??0)*UmtoMotion.smooth(torsoDepth(y,1110,1305,1515));
   const chest=build.profileChest?build.profileChest*torsoDepth(y,1020,1155,1320):0;
-  return bodyCameraX(bodyShapeX(x,y),turn)+shiftX(x,y)-front*(belly+chest);
+  return bodyCameraX(bodyShapeX(x,y),turn)-front*(belly+chest);
  };
+}
+function bodySurfaceSvg(art,view,mapY=y=>y,shiftX=()=>0){
+ const counts={M:2,L:2,H:1,V:1,C:6,Q:4,S:4,T:2,Z:0};
+ const surfaceX=bodySurfaceProjection(view),project=(x,y)=>surfaceX(x,y)+shiftX(x,y);
  return art.replace(/ d="([^"]+)"/g,(_,path)=>{
   const tokens=path.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g)||[];let cmd='',i=0,x=627,y=1000,out=[];
   while(i<tokens.length){
@@ -186,7 +190,7 @@ function bodyRigSvg(pose=state.pose,view=artworkView(),full=state.framing==='ful
  const arm=side=>profileArmSvg(side,view);
  // This bridge stays INSIDE the thighs. The old oversized, independently
  // projected pelvis protruded past them and made a diagonal notch under every shirt.
- const hip=bodyBottomProfile().hip,centre=bodyCameraX(627,turn);
+ const hip=bodyBottomProfile(view).hip,centre=bodyCameraX(627,turn);
  const px=x=>bodyCameraX(627+x*(sideCut?.74:1),turn);
  const pelvis=`M${px(-hip)} 1380 H${px(hip)} L${px(hip-8)} 1470 Q${px(hip-12)} 1530 ${px(hip*.65)} 1570 Q${px(hip*.32)} 1570 ${px(0)} 1620 Q${px(-hip*.32)} 1570 ${px(-hip*.65)} 1570 Q${px(-hip+12)} 1530 ${px(-hip+8)} 1470Z`;
  // Follow the curved garment edge and keep a generous hidden underlap.

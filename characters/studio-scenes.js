@@ -444,6 +444,10 @@ function extendAnimationPose(key,t,w,p,armWeight){
  if(cameraView.startsWith('profile')){
   const direction=cameraDirections[artworkView()];
   const near=direction<0?'right':'left',far=direction<0?'left':'right';
+  if(['point','thumbsUp','stop','okay','pinch','countOne'].includes(key)&&near==='right'){
+   p.arms={right:p.arms.left,left:p.arms.right};
+   p.hands={right:p.hands.left};
+  }
   profileActingPose(key,t,w,p);
   if(key==='talk'||key==='explain'){
    const talking=key==='talk',beat=Math.sin(t*3.4);
@@ -507,7 +511,7 @@ function poseWalkingGarment(seconds,root=document,weight=1){
  const clothX=(x,y)=>{
   const q=progress(y),swing=sway*q+(x-627)*.035*q*weight*(1-Math.cos(phase*2));
   const front=Math.max(0,Math.min(1,(690-x)/280));
-  const drape=profile?UmtoMotion.smooth((y-1450)/270)*front*kneeReach*1.88:0;
+  const drape=profile?UmtoMotion.smooth((y-1450)/270)*front*kneeReach*.78:0;
   return x+swing-drape;
  };
  const counts={M:2,L:2,H:1,V:1,C:6,Q:4,S:4,T:2,Z:0};
