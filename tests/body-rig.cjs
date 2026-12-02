@@ -116,12 +116,18 @@ const result=await p.evaluate(async()=>{
    const feet=()=>[...preview.querySelectorAll('[data-rig-foot]')].map(foot=>
     new DOMPoint(0,110).matrixTransform(foot.getCTM()).matrixTransform(preview.getCTM().inverse()));
    const start=feet();
+   const clip=preview.querySelector('[data-leg-occlusion]'),standingClip=clip?.getAttribute('d');
    assetGridRig.paint(card,action,1.3);
    const m=layers.face.transform.baseVal.consolidate().matrix;
    if(action==='bow'){
     if(Math.atan2(m.b,m.a)>-Math.PI/5)throw Error('Profile bow too shallow');
-   }else if(Math.hypot(m.a,m.b)>=.90)throw Error('Profile floor pose lost its smaller head');
+    if(clip.isPointInFill(new DOMPoint(690,1400))||!clip.isPointInFill(new DOMPoint(627,1700)))throw Error('Bow exposed the trouser corner or clipped the lower leg');
+   }else if(Math.abs(Math.hypot(m.a,m.b)-1)>.001)throw Error('Profile floor pose changed the head size');
    if(feet().some((foot,i)=>Math.hypot(foot.x-start[i].x,foot.y-start[i].y)>.002))throw Error('Feet moved during '+action);
+   if(action==='bow'){
+    assetGridRig.paint(card,action,3);
+    if(clip.getAttribute('d')!==standingClip)throw Error('Bow did not restore the standing trouser contour');
+   }
   }finally{preview.remove();}
  }
  // Both cameras must paint identical fitted parts and joints at the same time.

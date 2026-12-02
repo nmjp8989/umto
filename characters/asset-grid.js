@@ -18,8 +18,10 @@
  let rig,playing=false,raf=0,elapsed=0,start=0,lastPaint=0,buildFrame=0,observer,count=0;
  function duration(id){return id==='walk'?1.2:3.6}
  function bounds(card){
-  const {node,headFrames}=card,head=node.layers.face.getBBox();
-  const boxes=[head,...['frontHair','hairBack','headwearFront','headwearBack'].map(id=>node.layers[id].getBBox()).filter(b=>b.width&&b.height)];
+  const {node,headFrames,floorDrop}=card;
+  const boxes=card.headBoxes||=['face','frontHair','hairBack','headwearFront','headwearBack']
+   .map(id=>node.layers[id].getBBox()).filter(b=>b.width&&b.height);
+  const [head]=boxes;
   const corners=box=>headFrames.flatMap(matrix=>[
    [box.x,box.y],[box.x+box.width,box.y],[box.x,box.y+box.height],[box.x+box.width,box.y+box.height]
   ].map(([x,y])=>new DOMPoint(x,y).matrixTransform(matrix)));
@@ -31,7 +33,9 @@
   const bottom=face?Math.max(...corners(head).map(p=>p.y))+head.height*.35:2350;
   const height=Math.max(bottom-y,(right-left+2*margin)/.75),width=height*.75;
   const center=(left+right)/2,cx=card.actor.view==='profileRight'?1254-center:center;
-  node.svg.setAttribute('viewBox',[cx-width/2,y,width,height].join(' '));
+  // Full-body cards share a standing-height frame. Close-ups follow the head
+  // down to the floor while keeping the same magnification.
+  node.svg.setAttribute('viewBox',[cx-width/2,y+(face?floorDrop:0),width,height].join(' '));
  }
  function paint(card){
   const id=card.actor.action;

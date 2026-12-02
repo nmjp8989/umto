@@ -40,16 +40,17 @@
   }
   node.svg.setAttribute('overflow','hidden');
   node.svg.setAttribute('aria-label',(part==='animation'?'Animation':groups[part][0])+' · '+key);
-  const headFrames=sceneWithState(actor,()=>{
+  const {headFrames,floorDrop}=sceneWithState(actor,()=>{
    // Use the extremes of the bow so close-ups stay framed throughout the loop.
-   const times=action==='bow'?[0,1.12]:[0];
-   return times.map(t=>{
+   const headFrames=[new DOMMatrix()];
+   if(action==='bow'){
     const group=document.createElementNS(node.svg.namespaceURI,'g');
-    group.setAttribute('transform',reactionHeadTransform(reactionPose(action,t),'face'));
-    return group.transform.baseVal.consolidate().matrix;
-   });
+    group.setAttribute('transform',reactionHeadTransform(reactionPose(action,1.12),'face'));
+    headFrames.push(group.transform.baseVal.consolidate().matrix);
+   }
+   return {headFrames,floorDrop:floorPostureOffset(action)};
   });
-  return {actor,node,part,key,headFrames};
+  return {actor,node,part,key,headFrames,floorDrop};
  }
  function paint(card,action,t){
   if(action==='stand'&&!['handPose','handSurface'].includes(card.part))return;

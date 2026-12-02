@@ -105,9 +105,8 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const hx=627+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
  const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift();
  const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot();
- const headScale=pose.headScale||1;
- const dx=(hx-627)*headScale*Math.cos((pose.yaw||0)*Math.PI/180);
- const dy=(hy-pivot)*headScale;
+ const dx=(hx-627)*Math.cos((pose.yaw||0)*Math.PI/180);
+ const dy=hy-pivot;
  const movingX=627+dx*cos-dy*sin+(pose.x||0);
  const movingY=pivot+dx*sin+dy*cos+(pose.y||0);
  const bodyScale=(state.framing==='full'?.94:1)*(view==='profileLeft'?.64:1);
@@ -399,7 +398,6 @@ const reaction={playing:false,raf:0,started:0,key:'neutral',last:'',button:null}
 const reactionHeadIds=[...cameraAnimatedLayerIds,'face'];
 function reactionHeadTransform(p,id){
  let transform=`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`;
- if(p.headScale)transform+=` translate(627 ${bodyHeadPivot()}) scale(${p.headScale}) translate(-627 ${-bodyHeadPivot()})`;
  if(!p.yaw)return transform;
  const radians=p.yaw*Math.PI/180;
  const depth={eyeGroup:48,eyebrowGroup:48,glassesGroup:50}[id]||0;

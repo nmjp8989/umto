@@ -50,17 +50,19 @@ function drapeBowGarment(group,pitch,width,height){
  if(!fabric){
   if(!pitch)return;
   const garment=group.querySelector('[data-moving-garment]');
-  if(!garment||Number(garment.dataset.clothHem)<1510)return;
+  if(!garment)return;
   const paths=[...garment.querySelectorAll('path')].map(path=>[path,path.getAttribute('d')]);
   const marks=[...garment.querySelectorAll('circle,ellipse')].map(mark=>[mark,mark.getAttribute('cx'),mark.getAttribute('cy')]);
-  fabric={paths,marks,pitch:0};bowGarments.set(group,fabric);
+  fabric={paths,marks,hem:Number(garment.dataset.clothHem),pitch:0};bowGarments.set(group,fabric);
  }
  if(pitch===fabric.pitch)return;
  fabric.pitch=pitch;
- // The shoulders follow the bow. The tail hangs over the standing legs.
+ // Blend the shoulder turn into the standing waist. A short hem also
+ // needs this transition or the square top of the trousers is exposed.
  const waist=profileWaistY();
+ const releaseY=Math.min(1490,fabric.hem-8);
  const point=(x,y)=>{
-  const weight=UmtoMotion.smooth((1610-y)/295);
+  const weight=UmtoMotion.smooth((releaseY-y)/(releaseY-1240));
   const rotated=bowPoint(627+(x-627)*width,waist+(y-1450)*height,pitch*(weight-1));
   return {x:627+(rotated.x-627)/width,y:1450+(rotated.y-waist)/height};
  };
@@ -70,9 +72,30 @@ function drapeBowGarment(group,pitch,width,height){
   mark.setAttribute('cx',position.x);mark.setAttribute('cy',position.y);
  }
 }
+function poseBowLegClip(torso,pitch){
+ const clip=torso.querySelector('[data-leg-occlusion]');
+ if(!clip)return;
+ if(!pitch){
+  if(clip.dataset.bowRestClip){
+   clip.setAttribute('d',clip.dataset.bowRestClip);
+   delete clip.dataset.bowRestClip;
+  }
+  return;
+ }
+ clip.dataset.bowRestClip||=clip.getAttribute('d');
+ const hem=garmentTemplate().hem;
+ const shortHem=hem<1535,top=shortHem?hem-10:1360;
+ const bend=Math.abs(pitch)/32;
+ const back=x=>UmtoMotion.mix(880,x,bend);
+ // The rear edge of the trousers follows the waist while the leg stays planted.
+ clip.setAttribute('d',`M-1000 ${top} H${back(shortHem?672:605)}
+  C${back(shortHem?681:636)} ${top+26} ${back(699)} 1526 ${back(740)} 1588
+  L880 1690 V4000 H-1000Z`);
+}
 function poseProfileWaist(torso,{waistLean=0,waistPitch=0}){
  let group=waistGroups.get(torso);
  const width=(state.framing==='full'?.94:1)*.64,height=bodyHeight();
+ if(group||waistPitch)poseBowLegClip(torso,waistPitch);
  if(!waistLean&&!waistPitch){
   if(group){
    drapeBowGarment(group,0,width,height);
@@ -178,10 +201,6 @@ function profileActingPose(key,t,w,p){
  if(blink&&!p.wink)p.eyes='closed';
  if(p.waistLean)p.x+=p.waistLean*(bodyHeadPivot()-profileWaistY());
 }
-function floorHeadScale(key){
- if(artworkView()!=='profileLeft'||!isFloorPosture(key))return 1;
- return key==='sit'?.82:.86;
-}
 function extendAnimationPose(key,t,w,p,armWeight){
  Object.assign(p,{gazeX:state.gazeX||0,gazeY:state.gazeY||0,wink:false,arms:null,hands:null});
  const beat=Math.sin(t*3.4),pulse=(1-Math.cos(t*4))/2;
@@ -194,7 +213,7 @@ function extendAnimationPose(key,t,w,p,armWeight){
    ? {left:[-21,-54,-7],right:[21,54,7]}
    : {left:[-16+1.5*beat,38,-18],right:[-16-1.5*beat,38,-18]};
   const hand={pose:'relaxed',view:'back'};
-  return Object.assign(p,{y:offset+1.5*breath,angle:.7*breath,postureOffset:offset,headScale:floorHeadScale(key),arms,hands:{left:hand,right:hand}});
+  return Object.assign(p,{y:offset+1.5*breath,angle:.7*breath,postureOffset:offset,arms,hands:{left:hand,right:hand}});
  }
  if(key==='skeptical')p.gazeX=-65*w;
  if(key==='curious')p.gazeX=65*Math.sin(t*2.1)*w;
