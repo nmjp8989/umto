@@ -210,11 +210,11 @@ function bodyRigSvg(pose=state.pose,view=artworkView(),full=state.framing==='ful
   silhouetteInk('armInk','<feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="16" intercept="-.7"/></feComponentTransfer>')+'</defs>';
  // In a turned view, the far arm sits behind both the bodice and lower body.
  const farArm=turn?`<g data-far-arm-layer>${arm(far)}</g>`:'';
- const fit=full&&sideCut?profileWaistFit():null;
+ const fit=full?garmentWaistFit(view):null;
  const lowerBody=full?`<defs><clipPath id="garmentLegClip"><path data-leg-occlusion d="${garmentLegClipPath(0,view,1,fit)}"/></clipPath></defs>
   <g clip-path="url(#garmentLegClip)">
    <g data-lower-body transform="${lower}">${rigLegSvg(far,pose,view)+rigLegSvg(near,pose,view)}</g>
-   ${fit?`<g data-rig-pelvis><path data-profile-waist fill="${state.trouserColour}" d="${profileWaistBridge(fit)}"/></g>`
+   ${fit?`<g data-rig-pelvis><path data-fitted-waist ${sideCut?'data-profile-waist':''} fill="${state.trouserColour}" d="${garmentWaistBridge(fit)}"/></g>`
      :`<g data-rig-pelvis transform="${lower}">${rigFill(pelvis,state.trouserColour)+rigDetail(`M${centre} 1450 V1515`,3)}</g>`}
   </g>`:'';
  const skirt=full&&bottomProfile().skirt?`<g data-moving-garment data-cloth-hem="${bottomProfile().hem}">${bodySurfaceSvg(bottomSkirtSvg(),view)}</g>`:'';
@@ -223,7 +223,7 @@ function bodyRigSvg(pose=state.pose,view=artworkView(),full=state.framing==='ful
   ${full?'<ellipse cx="627" cy="2239.36" rx="300" ry="24" fill="#102b42" opacity=".14"/>':''}
   <g data-body-shape="${state.bodyType||'classic'}" transform="translate(0 2239.36) scale(1 ${bodyHeight(full)}) translate(0 -2239.36)">
    <g filter="url(#sharedBodyInk)">${farArm+lowerBody+skirt}
-    <g data-upper-body>${turn?'':arm(far)}<g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(bodice+shoulderChunniSvg(),view)}</g>${arm(near)+straps}</g>
+    <g data-upper-body><g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(bodice+shoulderChunniSvg(),view)}</g>${(turn?'':arm(far))+arm(near)+straps}</g>
    </g>
   </g>
  </g>`;

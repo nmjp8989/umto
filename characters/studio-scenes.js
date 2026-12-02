@@ -529,10 +529,10 @@ function poseWalkingGarment(seconds,root=document,weight=1){
 }
 function poseWalking(seconds,root=document,weight=1){
  poseWalkingGarment(seconds,root,weight);
- const view=artworkView(),waist=root.querySelector('#torso [data-profile-waist]');
- const reach=waist?bodyHeight()*Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
- const fit=waist?profileWaistFit(seconds,weight,reach):null;
- if(fit)waist.setAttribute('d',profileWaistBridge(fit));
+ const view=artworkView(),waist=root.querySelector('#torso [data-fitted-waist]');
+ const reach=waist&&useSideBodice(view)?bodyHeight()*Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
+ const fit=waist?garmentWaistFit(view,seconds,weight,reach):null;
+ if(fit)waist.setAttribute('d',garmentWaistBridge(fit));
  const occlusion=root.querySelector('#torso [data-leg-occlusion]');
  if(occlusion)occlusion.setAttribute('d',garmentLegClipPath(seconds,view,weight,fit));
  const turn=cameraDirections[artworkView()]||0,profile=bodyBottomProfile();
