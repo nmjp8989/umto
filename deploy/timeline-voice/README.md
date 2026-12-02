@@ -6,10 +6,14 @@ The existing GitHub Actions voice jobs keep their configuration. Their secrets a
 
 ## Hosted service
 
-1. Deploy this directory as a Cloudflare Worker using `wrangler deploy`.
-2. Set `UMTO_VOICE_TOKEN` (a long random token), `GEMINI_API_KEY` and `MIMO_API_KEY` with `wrangler secret put NAME` or the Worker dashboard. You can configure either provider independently.
-3. In Timeline Studio, add a **Dialogue & lip-sync** action. Open **Voice service connection** and enter the Worker HTTPS URL with `/voice` and your studio token.
-4. Type a line, select a voice provider and click **Generate voice**. **Auto · Gemini** selects Punjabi for Gurmukhi text and otherwise selects English. Select Punjabi explicitly for transliterated Punjabi. Ctrl/Command + Enter also generates the current line.
+Use the **Deploy Timeline Studio voice** workflow on the repository's Actions tab. It reuses the Gemini and MiMo keys already configured in GitHub Actions and deploys the service with the keys in Cloudflare Worker secrets.
+
+1. In GitHub Actions settings, add `CLOUDFLARE_ACCOUNT_ID` as a repository variable or secret. Add a `CLOUDFLARE_API_TOKEN` secret with Workers edit access to that account. Cloudflare must have a workers.dev subdomain configured.
+2. Add a separate long random `UMTO_VOICE_TOKEN` as a repository secret. This is what the studio uses to authorize voice generation. Keep a copy in your password manager.
+3. Run the workflow from `main`. It checks authorization and generates a short sample with each configured provider before showing the `/voice` URL in its run summary.
+4. In Timeline Studio, add a **Dialogue & lip-sync** action, then enter the service URL and studio token under **Voice service connection**. Type a line, select a voice, and click **Generate voice**. Auto detects Punjabi from Gurmukhi text. Select Punjabi explicitly for transliterated Punjabi.
+
+The workflow runs only on manual dispatch. For a manual deployment instead, run `wrangler deploy` from this directory and configure `UMTO_VOICE_TOKEN`, `GEMINI_API_KEY`, and `MIMO_API_KEY` as Worker secrets.
 
 The provider sees the dialogue text you submit for generation. The service does not log or retain it. Use one short line per clip. The request allows up to 500 characters and the returned audio must fit the existing 900 KB clip limit.
 

@@ -1,0 +1,68 @@
+name: Deploy Timeline Studio voice
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: timeline-voice-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: deploy/timeline-voice
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test voice service
+        run: node --test ../../tests/timeline-voice.mjs
+      - name: Deploy authenticated voice service
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID }}
+          UMTO_VOICE_TOKEN: ${{ secrets.UMTO_VOICE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY || secrets.GEMINI_API_KEY2 || secrets.GEMINI_API_KEY3 }}
+          MIMO_API_KEY: ${{ secrets.MIMO_API_KEY }}
+        run: |
+          set -euo pipefail
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID UMTO_VOICE_TOKEN; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Configure $name before running this workflow."
+              exit 1
+            fi
+          done
+          if [[ -z "${GEMINI_API_KEY}" && -z "${MIMO_API_KEY}" ]]; then
+            echo "::error::Configure at least one existing voice provider key."
+            exit 1
+          fi
+          if [[ "${#UMTO_VOICE_TOKEN}" -lt 24 ]]; then
+            echo "::error::Use a long random UMTO_VOICE_TOKEN of at least 24 characters."
+            exit 1
+          fi
+          private_dir=$(mktemp -d)
+          trap 'rm -rf "$private_dir"' EXIT
+          umask 077
+          node --input-type=module - "$private_dir/secrets.json" <<'JS'
+          import { writeFileSync } from 'node:fs';
+          const names = ['UMTO_VOICE_TOKEN', 'GEMINI_API_KEY', 'MIMO_API_KEY'];
+          writeFileSync(process.argv[2], JSON.stringify(Object.fromEntries(
+            names.filter(name => process.env[name]).map(name => [name, process.env[name]])
+          )), { mode: 0o600 });
+          JS
+          env -u GEMINI_API_KEY -u MIMO_API_KEY -u UMTO_VOICE_TOKEN \
+            npx --yes wrangler@4 deploy --secrets-file "$private_dir/secrets.json" | tee "$private_dir/deploy.log"
+          endpoint=$(grep -Eo 'https://umto-timeline-voice\.[a-z0-9-]+\.workers\.dev' "$private_dir/deploy.log" | sed -n '1p' || true)
+          if [[ -z "$endpoint" ]]; then
+            echo "::error::Cloudflare did not report a workers.dev URL. Enable the worker's workers.dev route."
+            exit 1
+          fi
+          node verify-deployment.mjs "$endpoint/voice"
+          printf '### Timeline Studio voice\n\nVoice service URL: %s/voice\n\nVerified authorization, CORS, and audio generation for configured providers.\n' "$endpoint" >> "$GITHUB_STEP_SUMMARY"
