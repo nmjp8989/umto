@@ -549,7 +549,9 @@ function sideDupattaSvg(t){
 }
 function leftProfileBodiceSvg(){
  const key=state.shirt,t=garmentTemplate(),cut=sideGarmentCut(t,key),c=rigCloth(),{h,front,back}=cut;
- const neck='M552 825 Q607 850 681 829 L678 960 Q680 989 712 1010 L677 1104 L464 1169 Q464 1102 511 1031 Q554 992 552 953Z';
+ const neck=bodyShapeProfile().profileHeadDrop
+  ?'M552 825 Q607 850 681 829 C676 865 668 913 674 946 C680 975 693 994 712 1010 L677 1104 L464 1169 Q464 1102 511 1031 C539 1003 554 981 555 951 C556 904 552 858 552 825Z'
+  :'M552 825 Q607 850 681 829 L678 960 Q680 989 712 1010 L677 1104 L464 1169 Q464 1102 511 1031 Q554 992 552 953Z';
  const base=t.layeredVest?t.sleeveColour:c;
  const outline=cut.outline;
  let art=rigFill(neck,'url(#skinFill)')+rigFill(outline,base);

@@ -17,8 +17,9 @@ const BODY_PROFILES={
 const CHARACTER_BASES={
  male:{label:'Male',example:'adult-sam',profile:{...BODY_PROFILES.classic,shoulder:1.06,hip:.96}},
  xlMale:{label:'XL Male',example:'adult-marcus',profile:{...BODY_PROFILES.fullBelly,shoulder:1.21,arm:1.22,profileWaist:1.19,profileBelly:47,profileChest:14}},
+ tallStout:{label:'Tall & Stout',example:'adult-jun',profile:{shoulder:1.27,chest:1.30,waist:1.18,hip:1.14,arm:1.25,leg:1.13,height:1.17,head:.98,foot:1.04,profileDepth:1.02,profileWaist:1.14,profileChest:29,profileBelly:22}},
  boy:{label:'Boy',example:'kid-amir',profile:{...BODY_PROFILES.child,shoulder:.84}},
- baby:{label:'Baby',example:'toddler-milo',profile:{shoulder:.64,chest:.73,waist:.85,hip:.82,arm:.67,leg:.86,height:.48,head:.72,foot:.60,profileDepth:.91,profileBelly:30,profileHeadForward:44}},
+ baby:{label:'Baby',example:'toddler-milo',profile:{shoulder:.64,chest:.73,waist:.85,hip:.82,arm:.67,leg:.86,height:.48,head:.72,foot:.60,profileDepth:.91,profileBelly:30,profileHeadForward:44,profileHeadDrop:38}},
  female:{label:'Female',example:'adult-priya',profile:{...BODY_PROFILES.classic,shoulder:.91,waist:.86,hip:1.08,arm:.88,leg:.94,height:.95}},
  xlFemale:{label:'XL Female',example:'adult-carmen',profile:{...BODY_PROFILES.rounded,shoulder:1.02,chest:1.18,waist:1.45,hip:1.40,profileWaist:1.18,profileBelly:33,profileChest:19}},
  girl:{label:'Girl',example:'kid-meher',profile:{...BODY_PROFILES.child,hip:.86,arm:.73,height:.68}}
@@ -32,8 +33,11 @@ function bodyViewScale(view=artworkView(),full=state.framing==='full'){
  return (full?.94:1)*(profile?bodyShapeProfile().profileDepth:1);
 }
 function bodyHeight(full=state.framing==='full'){return full?bodyShapeProfile().height:1;}
-function bodyHeadShift(){return (2239.36-890)*(1-bodyHeight());}
-function bodyHeadPivot(){return 900+bodyHeadShift();}
+function bodyHeadShift(view=artworkView()){
+ const drop=useSideBodice(artworkView(view))?(bodyShapeProfile().profileHeadDrop??0):0;
+ return (2239.36-890)*(1-bodyHeight())+drop;
+}
+function bodyHeadPivot(view=artworkView()){return 900+bodyHeadShift(view);}
 function bodyHeadOffsetX(view=artworkView()){
  return useSideBodice(artworkView(view))?-(bodyShapeProfile().profileHeadForward??0):0;
 }

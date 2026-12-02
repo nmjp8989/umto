@@ -103,8 +103,8 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const size=Math.max(75,Math.min(103,state.headSize??100))/100;
  const fit=(state.framing==='full'?.94:1)*bodyShapeProfile().head;
  const hx=627+bodyHeadOffsetX(view)+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
- const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift();
- const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot();
+ const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift(view);
+ const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot(view);
  const dx=(hx-627)*Math.cos((pose.yaw||0)*Math.PI/180);
  const dy=hy-pivot;
  const movingX=627+dx*cos-dy*sin+(pose.x||0);
