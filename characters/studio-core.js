@@ -88,6 +88,11 @@ function adjustedFeatureSvg(id,art,view){
 state.bodyType='classic';catalogs.bodyType=Object.fromEntries(Object.entries(BODY_PROFILES).map(([k,p])=>[k,p.label]));
 catalogs.head=Object.fromEntries(Object.entries(headPresets).map(([k,p])=>[k,p.label]));
 function profileWaistY(){return 2239.36+(1450-2239.36)*bodyHeight();}
+function bowPoint(x,y,angle){
+ const radians=angle*Math.PI/180,cos=Math.cos(radians),sin=Math.sin(radians);
+ const waist=profileWaistY(),dx=x-627,dy=y-waist;
+ return {x:627+dx*cos-dy*sin,y:waist+dx*sin+dy*cos};
+}
 // The crown follows the fitted head; below the jaw the same cloth settles onto
 // the torso projection. Its two gold edges end at the shoulder drape's anchors.
 // Pinning these ends also lets a nod flex the neck folds without lifting the
@@ -100,27 +105,33 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const hx=627+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
  const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift();
  const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot();
- const dx=(hx-627)*Math.cos((pose.yaw||0)*Math.PI/180);
- const movingX=627+dx*cos-(hy-pivot)*sin+(pose.x||0);
- const movingY=pivot+dx*sin+(hy-pivot)*cos+(pose.y||0);
+ const headScale=pose.headScale||1;
+ const dx=(hx-627)*headScale*Math.cos((pose.yaw||0)*Math.PI/180);
+ const dy=(hy-pivot)*headScale;
+ const movingX=627+dx*cos-dy*sin+(pose.x||0);
+ const movingY=pivot+dx*sin+dy*cos+(pose.y||0);
  const bodyScale=(state.framing==='full'?.94:1)*(view==='profileLeft'?.64:1);
- const fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
- const fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale+
+ let fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
+ let fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale+
   (pose.waistLean||0)*(fixedY-profileWaistY());
+ if(pose.waistPitch)({x:fixedX,y:fixedY}=bowPoint(fixedX,fixedY,pose.waistPitch));
  const t=Math.max(0,Math.min(1,(sourceY-830)/205)),weight=t*t*(3-2*t);
  return {x:(movingX+(fixedX-movingX)*weight-377)/5,y:(movingY+(fixedY-movingY)*weight-210)/5};
 }
-function chunniPath(source,pose={},bodyOffset=0,view=artworkView()){
+function mapRigPath(source,point){
  const tokens=UmtoMotion.tokens(source);
  const counts={M:2,L:2,C:6,Q:4,S:4,T:2};
  let command='',i=0;const out=[];
  while(i<tokens.length){
   if(/^[a-zA-Z]$/.test(tokens[i])){command=tokens[i++];if(command==='Z'){out.push('Z');continue;}}
-  const count=counts[command];if(!count)throw Error('Unsupported chunni path command: '+command);
+  const count=counts[command];if(!count)throw Error('Unsupported rig path command: '+command);
   out.push(command);
-  for(let end=i+count;i<end;i+=2){const p=chunniPoint(Number(tokens[i]),Number(tokens[i+1]),pose,bodyOffset,view);out.push(p.x.toFixed(4),p.y.toFixed(4));}
+  for(let end=i+count;i<end;i+=2){const p=point(Number(tokens[i]),Number(tokens[i+1]));out.push(p.x.toFixed(4),p.y.toFixed(4));}
  }
  return out.join(' ');
+}
+function chunniPath(source,pose={},bodyOffset=0,view=artworkView()){
+ return mapRigPath(source,(x,y)=>chunniPoint(x,y,pose,bodyOffset,view));
 }
 function projectedChunniSvg(original,view){
  return original.replace(/ d="([^"]+)"/g,(_,source)=>` data-chunni-source="${source}" d="${chunniPath(source,{},0,view)}"`);
@@ -388,6 +399,7 @@ const reaction={playing:false,raf:0,started:0,key:'neutral',last:'',button:null}
 const reactionHeadIds=[...cameraAnimatedLayerIds,'face'];
 function reactionHeadTransform(p,id){
  let transform=`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`;
+ if(p.headScale)transform+=` translate(627 ${bodyHeadPivot()}) scale(${p.headScale}) translate(-627 ${-bodyHeadPivot()})`;
  if(!p.yaw)return transform;
  const radians=p.yaw*Math.PI/180;
  const depth={eyeGroup:48,eyebrowGroup:48,glassesGroup:50}[id]||0;
@@ -458,7 +470,7 @@ function reactionTick(now){
  for(const id of reactionHeadIds)document.getElementById(id).setAttribute('transform',reactionHeadTransform(p,id));
  document.getElementById('torso').setAttribute('transform',`translate(0 ${p.body.toFixed(3)})`);
  poseChunniDrape({headwearBack:document.getElementById('headwearBack'),headwearFront:document.getElementById('headwearFront')},p,p.body+(p.postureOffset||0));
- poseProfileWaist(document.getElementById('torso'),p.waistLean);
+ poseProfileWaist(document.getElementById('torso'),p);
  poseHeadshotArms(p,(now-reaction.started)/1000);
  reaction.raf=requestAnimationFrame(reactionTick);
 }

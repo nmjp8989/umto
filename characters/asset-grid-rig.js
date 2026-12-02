@@ -40,8 +40,16 @@
   }
   node.svg.setAttribute('overflow','hidden');
   node.svg.setAttribute('aria-label',(part==='animation'?'Animation':groups[part][0])+' · '+key);
-  const floorDrop=sceneWithState(actor,()=>floorPostureOffset(action));
-  return {actor,node,part,key,floorDrop};
+  const headFrames=sceneWithState(actor,()=>{
+   // Use the extremes of the bow so close-ups stay framed throughout the loop.
+   const times=action==='bow'?[0,1.12]:[0];
+   return times.map(t=>{
+    const group=document.createElementNS(node.svg.namespaceURI,'g');
+    group.setAttribute('transform',reactionHeadTransform(reactionPose(action,t),'face'));
+    return group.transform.baseVal.consolidate().matrix;
+   });
+  });
+  return {actor,node,part,key,headFrames};
  }
  function paint(card,action,t){
   if(action==='stand'&&!['handPose','handSurface'].includes(card.part))return;

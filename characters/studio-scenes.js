@@ -44,10 +44,40 @@ function heldBeat(t,start,peak,release,end){
  return UmtoMotion.smooth((t-start)/(peak-start))*(1-UmtoMotion.smooth((t-release)/(end-release)));
 }
 const waistGroups=new WeakMap();
-function poseProfileWaist(torso,lean){
+const bowGarments=new WeakMap();
+function drapeBowGarment(group,pitch,width,height){
+ let fabric=bowGarments.get(group);
+ if(!fabric){
+  if(!pitch)return;
+  const garment=group.querySelector('[data-moving-garment]');
+  if(!garment||Number(garment.dataset.clothHem)<1510)return;
+  const paths=[...garment.querySelectorAll('path')].map(path=>[path,path.getAttribute('d')]);
+  const marks=[...garment.querySelectorAll('circle,ellipse')].map(mark=>[mark,mark.getAttribute('cx'),mark.getAttribute('cy')]);
+  fabric={paths,marks,pitch:0};bowGarments.set(group,fabric);
+ }
+ if(pitch===fabric.pitch)return;
+ fabric.pitch=pitch;
+ // The shoulders follow the bow. The tail hangs over the standing legs.
+ const waist=profileWaistY();
+ const point=(x,y)=>{
+  const weight=UmtoMotion.smooth((1610-y)/295);
+  const rotated=bowPoint(627+(x-627)*width,waist+(y-1450)*height,pitch*(weight-1));
+  return {x:627+(rotated.x-627)/width,y:1450+(rotated.y-waist)/height};
+ };
+ for(const [path,d] of fabric.paths)path.setAttribute('d',pitch?mapRigPath(d,point):d);
+ for(const [mark,cx,cy] of fabric.marks){
+  const position=pitch?point(+cx,+cy):{x:cx,y:cy};
+  mark.setAttribute('cx',position.x);mark.setAttribute('cy',position.y);
+ }
+}
+function poseProfileWaist(torso,{waistLean=0,waistPitch=0}){
  let group=waistGroups.get(torso);
- if(!lean){
-  if(group){group.replaceWith(...group.children);waistGroups.delete(torso);}
+ const width=(state.framing==='full'?.94:1)*.64,height=bodyHeight();
+ if(!waistLean&&!waistPitch){
+  if(group){
+   drapeBowGarment(group,0,width,height);
+   group.replaceWith(...group.children);waistGroups.delete(torso);
+  }
   return;
  }
  if(!group||!torso.contains(group)){
@@ -59,9 +89,12 @@ function poseProfileWaist(torso,lean){
   waistGroups.set(torso,group);
  }
  // The upper body follows the hip, while the shoes and the ground shadow stay planted.
- const width=(state.framing==='full'?.94:1)*.64;
- const slope=lean*bodyHeight()/width;
- group.setAttribute('transform',`matrix(1 0 ${slope} 1 ${-1450*slope} 0)`);
+ const slope=waistLean*height/width;
+ const motion=waistPitch
+  ? `translate(627 1450) scale(${1/width} ${1/height}) rotate(${waistPitch}) scale(${width} ${height}) translate(-627 -1450)`
+  : `matrix(1 0 ${slope} 1 ${-1450*slope} 0)`;
+ group.setAttribute('transform',motion);
+ drapeBowGarment(group,waistPitch,width,height);
 }
 function profileActingPose(key,t,w,p){
  const blink=t>2.82&&t<2.96;
@@ -129,8 +162,10 @@ function profileActingPose(key,t,w,p){
   hands(hand('relaxed','edge'),hand('open','back'));p.waistLean=.075*reach;p.angle=-2*reach;p.gazeY=14*reach;p.eyes='open';p.mouth='closed';break;
  }
  case 'bow':{
-  const incline=beat(.18,1.02,1.58,2.71);
-  p.waistLean=.215*incline;p.angle=-8*incline;p.y=4*incline;p.eyes='open';p.gazeY=48*incline;
+  const incline=beat(.18,1.12,1.71,2.86);
+  p.waistPitch=-32*incline;p.angle=-38*incline;p.eyes='open';p.gazeY=48*incline;
+  const pivot=bodyHeadPivot(),neck=bowPoint(627,pivot,p.waistPitch);
+  p.x=neck.x-627;p.y=neck.y-pivot;
   arms([-4,-12,0],[-6,-25,3]);hands(restHand,hand('relaxed','back'));break;
  }
  case 'victory':
@@ -143,13 +178,24 @@ function profileActingPose(key,t,w,p){
  if(blink&&!p.wink)p.eyes='closed';
  if(p.waistLean)p.x+=p.waistLean*(bodyHeadPivot()-profileWaistY());
 }
+function floorHeadScale(key){
+ if(artworkView()!=='profileLeft'||!isFloorPosture(key))return 1;
+ return key==='sit'?.82:.86;
+}
 function extendAnimationPose(key,t,w,p,armWeight){
  Object.assign(p,{gazeX:state.gazeX||0,gazeY:state.gazeY||0,wink:false,arms:null,hands:null});
  const beat=Math.sin(t*3.4),pulse=(1-Math.cos(t*4))/2;
  if(key==='shy')p.gazeY=60*w;
  if(key==='confused')p.gazeX=35*w;
  if(key==='worried')p.gazeY=25*w;
- if(isFloorPosture(key)){const offset=floorPostureOffset(key);return Object.assign(p,{mouth:'closed',eyes:t>2.82&&t<2.96?'closed':'open',brows:'neutral',y:offset+1.5*Math.sin(t*Math.PI*2/3.6),angle:.7*Math.sin(t*Math.PI*2/3.6),postureOffset:offset,arms:artworkView()==='profileLeft'?{left:[-21,-54,-7],right:[21,54,7]}:{left:[-16+1.5*beat,38,-18],right:[-16-1.5*beat,38,-18]},hands:{left:{pose:'relaxed',view:'back'},right:{pose:'relaxed',view:'back'}}});}
+ if(isFloorPosture(key)){
+  const offset=floorPostureOffset(key),breath=Math.sin(t*Math.PI*2/3.6);
+  const arms=artworkView()==='profileLeft'
+   ? {left:[-21,-54,-7],right:[21,54,7]}
+   : {left:[-16+1.5*beat,38,-18],right:[-16-1.5*beat,38,-18]};
+  const hand={pose:'relaxed',view:'back'};
+  return Object.assign(p,{y:offset+1.5*breath,angle:.7*breath,postureOffset:offset,headScale:floorHeadScale(key),arms,hands:{left:hand,right:hand}});
+ }
  if(key==='skeptical')p.gazeX=-65*w;
  if(key==='curious')p.gazeX=65*Math.sin(t*2.1)*w;
  if(key==='embarrassed')p.gazeY=85*w;
@@ -381,7 +427,7 @@ function animationPoster(key,index){
    const layer=clone.querySelector('#'+id);layer.innerHTML=cameraMarkup(id,art);layer.setAttribute('transform',reactionHeadTransform(p,id));
   }
   poseChunniDrape({headwearBack:clone.querySelector('#headwearBack'),headwearFront:clone.querySelector('#headwearFront')},p,p.postureOffset||0);
-  poseProfileWaist(clone.querySelector('#torso'),p.waistLean);
+  poseProfileWaist(clone.querySelector('#torso'),p);
   if(key==='walk')poseWalking(.26,clone);
   if(key==='dance')poseDanceSteps(1.3,clone);
   if(key!=='walk')setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},clone);
@@ -505,7 +551,7 @@ function rebuildSceneCast(){
  scene.nodes=scene.cast.map(createSceneActor);document.getElementById('sceneActors').replaceChildren(...scene.nodes.map(n=>n.svg));layoutSceneActors();paintScene(scene.elapsed);
 }
 function paintSceneActorFace(node,p){
- poseProfileWaist(node.layers.torso,p.waistLean);
+ poseProfileWaist(node.layers.torso,p);
  const eyesKey=[p.eyes,Math.round((p.gazeX||0)/3),Math.round((p.gazeY||0)/3),p.wink].join(':');
  const cache=node.faceParts||(node.faceParts={});
  const update=(id,key,art)=>{if(cache[id]===key)return;node.layers[id].innerHTML=cameraMarkup(id,art());remapSceneRefs(node.layers[id],node.prefix);cache[id]=key;};

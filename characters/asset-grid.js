@@ -18,13 +18,17 @@
  let rig,playing=false,raf=0,elapsed=0,start=0,lastPaint=0,buildFrame=0,observer,count=0;
  function duration(id){return id==='walk'?1.2:3.6}
  function bounds(card){
-  const {node,floorDrop}=card,head=node.layers.face.getBBox();
+  const {node,headFrames}=card,head=node.layers.face.getBBox();
   const boxes=[head,...['frontHair','hairBack','headwearFront','headwearBack'].map(id=>node.layers[id].getBBox()).filter(b=>b.width&&b.height)];
-  const left=Math.min(...boxes.map(b=>b.x)),right=Math.max(...boxes.map(b=>b.x+b.width));
-  const top=Math.min(...boxes.map(b=>b.y))+floorDrop;
+  const corners=box=>headFrames.flatMap(matrix=>[
+   [box.x,box.y],[box.x+box.width,box.y],[box.x,box.y+box.height],[box.x+box.width,box.y+box.height]
+  ].map(([x,y])=>new DOMPoint(x,y).matrixTransform(matrix)));
+  const points=boxes.flatMap(corners);
+  const left=Math.min(...points.map(p=>p.x)),right=Math.max(...points.map(p=>p.x));
+  const top=Math.min(...points.map(p=>p.y));
   const face=crop.value==='face',margin=head.height*.1;
   const y=top-(face?margin:head.height*.25);
-  const bottom=face?head.y+floorDrop+head.height*1.35:2350;
+  const bottom=face?Math.max(...corners(head).map(p=>p.y))+head.height*.35:2350;
   const height=Math.max(bottom-y,(right-left+2*margin)/.75),width=height*.75;
   const center=(left+right)/2,cx=card.actor.view==='profileRight'?1254-center:center;
   node.svg.setAttribute('viewBox',[cx-width/2,y,width,height].join(' '));

@@ -106,6 +106,24 @@ const result=await p.evaluate(async()=>{
   };
   if(palmGap(.54)<60||palmGap(.82)>24||palmGap(1.09)<60)throw Error('Profile clap lost contact or separation');
  }finally{clap.node.svg.remove();}
+ // Folded poses share a neck anchor. The bow rotates the body around the waist
+ // while leaving both feet in their standing positions.
+ for(const action of ['sit','kneel','bow']){
+  const card=assetGridRig.build('kid-meher','animation',action,action);
+  const {svg:preview,layers}=card.node;
+  document.body.append(preview);
+  try{
+   const feet=()=>[...preview.querySelectorAll('[data-rig-foot]')].map(foot=>
+    new DOMPoint(0,110).matrixTransform(foot.getCTM()).matrixTransform(preview.getCTM().inverse()));
+   const start=feet();
+   assetGridRig.paint(card,action,1.3);
+   const m=layers.face.transform.baseVal.consolidate().matrix;
+   if(action==='bow'){
+    if(Math.atan2(m.b,m.a)>-Math.PI/5)throw Error('Profile bow too shallow');
+   }else if(Math.hypot(m.a,m.b)>=.90)throw Error('Profile floor pose lost its smaller head');
+   if(feet().some((foot,i)=>Math.hypot(foot.x-start[i].x,foot.y-start[i].y)>.002))throw Error('Feet moved during '+action);
+  }finally{preview.remove();}
+ }
  // Both cameras must paint identical fitted parts and joints at the same time.
  // The right actor carries one reflection outside those animated layers.
  function comparableLayer(layer,prefix){
@@ -121,7 +139,8 @@ const result=await p.evaluate(async()=>{
   ['kid-meher','hair','indianWaves','talk'],['adult-harpreet','headwear','patialaDastaar','shake'],
   ['adult-omar','beard','sikhTapered','nod'],['kid-meher','dress','hanbok','walk'],
   ['adult-harpreet','shirt','formalAchkan','explainHeart'],['kid-meher','headwear','chunni','kneel'],
-  ['kid-meher','headwear','chunni','bow'],['adult-harpreet','animation','clap','clap']
+  ['kid-meher','headwear','chunni','bow'],['adult-harpreet','animation','clap','clap'],
+  ['adult-harpreet','shirt','formalAchkan','bow'],['kid-meher','animation','sit','sit']
  ]){
   const left=assetGridRig.build(person,part,key,action,'profileLeft');
   const right=assetGridRig.build(person,part,key,action,'profileRight');
