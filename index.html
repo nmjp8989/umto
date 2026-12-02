@@ -62,7 +62,7 @@
 .preset-card[aria-pressed=true]{border-color:#367be9;box-shadow:0 0 0 2px #367be944}
 .preset-card:hover{border-color:#367be9}
 .preset-card:focus-visible,.studio-switch button:focus-visible,.library-tabs button:focus-visible{outline:3px solid #367be9;outline-offset:2px}
-.preset-art{aspect-ratio:.9;background:#e5eef7}.preset-art svg{display:block;width:100%;height:100%}
+.preset-art{aspect-ratio:.9;background:#e5eef7}.preset-art.base-art{aspect-ratio:.66;background:#eeeef8}.preset-art svg{display:block;width:100%;height:100%}
 .preset-name{display:block;font-weight:600;font-size:10px;padding:6px 3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .preset-delete{position:absolute;right:5px;top:5px;background:#fffffff0;border:1px solid #dce0e4;border-radius:6px;padding:2px 7px}
 .preset-empty{grid-column:1/-1;text-align:center;padding:26px 10px;color:#687482;font-size:12px;line-height:1.6}
@@ -130,7 +130,7 @@
 <script src="characters/mouths/renderer.js?v=profile-acting-2"></script>
 <script src="characters/heads/profiles.js"></script>
 <script src="characters/heads/profile-hair.js?v=profile-gallery-1"></script>
-<script src="characters/bodies/renderer.js?v=body-shapes-10"></script>
+<script src="characters/bodies/renderer.js?v=character-bases-1"></script>
 <script src="characters/clothing/renderer.js?v=profile-gallery-1"></script>
 <script src="characters/arms/renderer.js?v=body-proportions-8"></script>
 <script src="characters/legs/renderer.js?v=profile-acting-2"></script>
@@ -142,9 +142,9 @@
 <script src="characters/beards/renderer.js?v=profile-gallery-1"></script>
 <script src="characters/moustaches/renderer.js?v=profile-gallery-1"></script>
 <script src="characters/shoes/renderer.js?v=left-profile-review-2"></script>
-<script src="characters/studio-core.js?v=body-proportions-8"></script>
-<script src="characters/studio-ui.js?v=profile-gallery-1"></script>
-<script src="characters/studio-scenes.js?v=master-review-1"></script>
+<script src="characters/studio-core.js?v=character-bases-1"></script>
+<script src="characters/studio-ui.js?v=character-bases-1"></script>
+<script src="characters/studio-scenes.js?v=character-bases-1"></script>
 <script src="props/attachments.js"></script><script src="props/catalog.js"></script><script src="props/scene-props.js?v=93"></script><script src="missions/character-bridge.js?v=profile-gallery-1"></script><script src="little panth/fox-character.js"></script>
 <script src="animals/catalog.js?v=quail-common-speckled-20261130-105"></script>
 <script src="animals/monkey/rig.js?v=monkey-front-20261129-32"></script>
@@ -243,6 +243,6 @@
 <script src="environment/studio.js?v=diverse-cloud-library-20261130-117"></script>
 <script>
 if(new URLSearchParams(location.search).get('review')==='left'){
- const reviewScript=document.createElement('script');reviewScript.src='characters/profile-review.js?v=master-review-1';document.body.append(reviewScript);
+ const reviewScript=document.createElement('script');reviewScript.src='characters/profile-review.js?v=character-bases-1';document.body.append(reviewScript);
 }
 </script></body></html>

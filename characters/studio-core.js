@@ -85,7 +85,7 @@ function adjustedFeatureSvg(id,art,view){
 }
 // Shared proportions: preserve the face and deform the garment surface around
 // its neck, shoulders, waist and hips. Height is anchored at the standing sole.
-state.bodyType='classic';catalogs.bodyType=Object.fromEntries(Object.entries(BODY_PROFILES).map(([k,p])=>[k,p.label]));
+state.bodyType='male';catalogs.bodyType=Object.fromEntries(Object.entries(CHARACTER_BASES).map(([k,p])=>[k,p.label]));
 catalogs.head=Object.fromEntries(Object.entries(headPresets).map(([k,p])=>[k,p.label]));
 function profileWaistY(){return 2239.36+(1450-2239.36)*bodyHeight();}
 function bowPoint(x,y,angle){

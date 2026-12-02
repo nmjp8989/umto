@@ -11,6 +11,7 @@
  const action=byId('action'),person=byId('person'),group=byId('group'),crop=byId('crop'),filter=byId('filter'),facing=byId('facing');
  const jump=byId('body-jump'),animation=byId('animation');
  const time=byId('time'),play=byId('play'),clock=byId('clock'),grid=byId('grid'),status=byId('status');
+ const previousBases={classic:'male',slim:'female',broad:'xlMale',rounded:'xlFemale',fullBelly:'xlMale',muscular:'male',short:'female',tall:'male',child:'girl',toddler:'baby'};
  const storageKey=gallery?'umto-profile-animation-flags':'umto-profile-grid-flags';
  const live=new Map(),pending=new Set();
  function forEachPreview(update){for(const pair of live.values())for(const preview of Object.values(pair))update(preview);}
@@ -25,12 +26,15 @@
  function readFlags(){
   try{
    const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
-   // The earlier sheet used the Classic Meher preset and shared both side directions.
+   // Carry existing review marks forward to the closest base.
    flags=new Set(saved.filter(key=>typeof key==='string').map(key=>{
     const parts=key.split('/');
-    if(parts.length===4)return key;
-    const [part,asset]=parts.slice(-2);
-    return flagKey(part==='bodyType'?asset:'classic',part,asset,parts[0]==='front'?'front':'side');
+    if(parts.length===4){
+     const [body,part,asset,view]=parts;
+     return flagKey(previousBases[body]||body,part,part==='bodyType'?(previousBases[asset]||asset):asset,view);
+    }
+    const [part,asset]=parts.slice(-2),body=part==='bodyType'?(previousBases[asset]||asset):'girl';
+    return flagKey(body,part,part==='bodyType'?body:asset,parts[0]==='front'?'front':'side');
    }));
   }catch{}
  }
@@ -129,7 +133,7 @@
  function updateStatus(){
   const noun=gallery?'animation':'asset';
   const bodyCount=rig.bodyTypes.length;
-  status.textContent=count+' '+noun+(count===1?' comparison':' comparisons')+' · '+bodyCount+' body shapes · '+flags.size+' '+(flags.size===1?'view':'views')+' marked';
+  status.textContent=count+' '+noun+(count===1?' comparison':' comparisons')+' · '+bodyCount+' character bases · '+flags.size+' '+(flags.size===1?'view':'views')+' marked';
   if(!count&&filter.value==='flags')status.textContent+=' · No marks match the current filters.';
  }
  function updateMark(button){
@@ -225,8 +229,9 @@
   script.onload=()=>{
    rig=frame.contentWindow.assetGridRig;
    if(!rig){status.textContent='The studio renderer could not start.';return}
+   person.add(new Option('Base examples',''));
    for(const [id,name] of rig.people)person.add(new Option(name,id));
-   person.value='kid-meher';person.disabled=false;person.onchange=filter.onchange=facing.onchange=draw;
+   person.value='';person.disabled=false;person.onchange=filter.onchange=facing.onchange=draw;
    crop.onchange=()=>{for(const pair of live.values())fitCard(pair)};
    for(const [key,label] of rig.bodyTypes){
     const link=document.createElement('a');link.href='#body-'+key;link.textContent=label;jump.append(link);

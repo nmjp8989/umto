@@ -13,7 +13,18 @@ const BODY_PROFILES={
  toddler:{label:'Toddler',shoulder:.78,waist:.97,hip:.97,arm:.78,leg:.94,height:.50,head:.96,foot:.75,profileDepth:.99}
 };
 
-function bodyShapeProfile(){return BODY_PROFILES[state.bodyType]||BODY_PROFILES.classic;}
+// Original IDs are retained for characters and scenes saved before bases were introduced.
+const CHARACTER_BASES={
+ male:{label:'Male',example:'adult-sam',profile:{...BODY_PROFILES.classic,shoulder:1.06,hip:.96}},
+ xlMale:{label:'XL Male',example:'adult-marcus',profile:{...BODY_PROFILES.fullBelly,shoulder:1.21,arm:1.22}},
+ boy:{label:'Boy',example:'kid-amir',profile:{...BODY_PROFILES.child,shoulder:.84}},
+ baby:{label:'Baby',example:'toddler-milo',profile:{...BODY_PROFILES.toddler,head:.93}},
+ female:{label:'Female',example:'adult-priya',profile:{...BODY_PROFILES.classic,shoulder:.91,waist:.86,hip:1.08,arm:.88,leg:.94,height:.95}},
+ xlFemale:{label:'XL Female',example:'adult-carmen',profile:{...BODY_PROFILES.rounded,shoulder:1.02,chest:1.18,waist:1.45,hip:1.40,profileBelly:78}},
+ girl:{label:'Girl',example:'kid-meher',profile:{...BODY_PROFILES.child,hip:.86,arm:.73,height:.68}}
+};
+
+function bodyShapeProfile(){return CHARACTER_BASES[state.bodyType]?.profile||BODY_PROFILES[state.bodyType]||CHARACTER_BASES.male.profile;}
 // The profile has its own chest-to-back depth. Shoulder, waist, hip and
 // leg proportions still come from the same body shape used in front view.
 function bodyViewScale(view=artworkView(),full=state.framing==='full'){

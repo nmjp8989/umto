@@ -75,7 +75,7 @@ for(const axis of ['W','H']){
  input.oninput=()=>{state[feature+axis]=+input.value;render();syncFeatureControls()};
 }
 
-const featureNames={head:'Head',bodyType:'Body size',mouth:'Mouth',eyes:'Eyes',glasses:'Glasses',brows:'Eyebrows',nose:'Nose',ears:'Ears',hair:'Hair',facialHair:'Beard & moustache',headwear:'Headwear',skin:'Skin',shirt:'Tops',bottom:'Bottoms',dress:'Dresses',background:'Backdrop'};
+const featureNames={head:'Head',bodyType:'Character base',mouth:'Mouth',eyes:'Eyes',glasses:'Glasses',brows:'Eyebrows',nose:'Nose',ears:'Ears',hair:'Hair',facialHair:'Beard & moustache',headwear:'Headwear',skin:'Skin',shirt:'Tops',bottom:'Bottoms',dress:'Dresses',background:'Backdrop'};
 const icons={pose:'M12 1 A3 3 0 1 0 12 7 A3 3 0 1 0 12 1 M8 9 H16 L20 17 M8 9 L4 17 M9 10 V18 L7 25 M15 10 V18 L17 25 M9 18 H15',head:'M12 2 C2 2 2 9 3 15 Q4 23 12 25 Q20 23 21 15 C22 9 22 2 12 2Z',glasses:'M1 12 A5 5 0 1 0 11 12 A5 5 0 1 0 1 12 M13 12 A5 5 0 1 0 23 12 A5 5 0 1 0 13 12 M11 12 Q12 10 13 12',facialHair:'M3 8 Q5 13 8 12 L9 16 Q12 19 15 16 L16 12 Q19 13 21 8 L21 17 Q12 29 3 17Z M7 10 Q10 7 12 10 Q14 7 17 10',beard:'M3 8 Q5 13 8 12 L9 16 Q12 19 15 16 L16 12 Q19 13 21 8 L21 17 Q12 29 3 17Z',moustache:'M12 10 Q8 5 5 10 Q2 13 1 8 Q0 16 7 15 Q10 15 12 12 Q14 15 17 15 Q24 16 23 8 Q22 13 19 10 Q16 5 12 10Z',headwear:'M3 15 Q1 7 7 4 Q12 0 18 5 Q24 9 21 16 L18 19 Q12 13 6 19Z M4 12 Q12 5 20 8 M6 15 Q13 9 22 12',mouth:'M3 10 Q12 3 21 10 Q12 21 3 10Z M3 10 Q12 13 21 10',eyes:'M2 12 Q12 -1 22 12 Q12 25 2 12Z M16 12 A4 4 0 1 0 8 12 A4 4 0 1 0 16 12',brows:'M3 12 Q12 3 21 10 L21 13 Q12 7 3 15Z',nose:'M9 3 Q10 12 6 16 Q12 23 18 16 Q14 12 15 3',ears:'M17 19 Q8 27 5 14 Q3 2 13 2 Q23 4 17 13 Q12 12 12 17',hair:'M3 22 L3 10 Q1 0 11 3 Q21 -2 22 12 L20 22 L17 11 Q10 13 7 7Z',skin:'M12 2 C0 2 0 22 12 22 C24 22 24 2 12 2Z',bottom:'M5 3 H19 L21 24 H13 L12 10 L11 24 H3Z',dress:'M8 3 Q12 7 16 3 L18 10 L16 11 L22 24 H2 L8 11 L6 10Z',shirt:'M7 3 L2 6 L4 12 L7 11 L7 22 L17 22 L17 11 L20 12 L22 6 L17 3 Q12 8 7 3Z',background:'M2 3 H22 V22 H2Z M2 20 L9 12 L14 17 L18 10 L22 16'};
 function checkpoint(){history.push(JSON.stringify(state));if(history.length>40)history.shift()}
 const EXPRESSIONS={neutral:['closed','open','neutral'],smile:['smile','happy','raised'],sad:['sad','open','sad'],laugh:['laugh','happy','raised'],surprise:['O','surprised','raised'],angry:['MBP','open','angry'],worried:['sad','open','worried'],confused:['U','open','oneRaised'],calm:['closed','closed','neutral'],determined:['MBP','sleepy','angry'],proud:['smile','open','oneRaised'],shy:['smile','sleepy','sad'],fear:['A','surprised','worried'],delight:['laugh','open','raised'],relief:['smile','closed','neutral'],skeptical:['closed','sleepy','oneRaised'],curious:['O','open','oneRaised'],embarrassed:['MBP','sleepy','sad'],disgust:['sad','sleepy','angry'],astonished:['O','surprised','worried'],pout:['U','sleepy','sad']};
@@ -347,9 +347,15 @@ const retiredGalleryPresets=new Set(['elder-bibi','sikh-grandmother','sikh-dadi'
 // Archived looks are addressable by old story IDs only, not new character pickers.
 const archivedCharacterPresets=premadeCharacters.filter(p=>retiredGalleryPresets.has(p.id));
 for(let i=premadeCharacters.length-1;i>=0;i--)if(retiredGalleryPresets.has(premadeCharacters[i].id))premadeCharacters.splice(i,1);
-const libraryCategories={all:'All',world:'World',mine:'My Characters',kids:'Kids',adults:'Adults',elders:'Elders',custom:'Custom'};
+const characterBasePresets=Object.entries(CHARACTER_BASES).map(([bodyType,{label,example}])=>{
+ const preset=premadeCharacters.find(p=>p.id===example);
+ const changes={...preset.changes,bodyType};
+ if(bodyType==='baby')changes.eyeStyle='naturalToddler';
+ return {id:'base-'+bodyType,name:label,category:preset.category,changes,base:true};
+});
+const libraryCategories={bases:'Character bases',all:'All',world:'World',mine:'My Characters',kids:'Kids',adults:'Adults',elders:'Elders',custom:'Custom'};
 const libraryStorageKey='anitoons-library-v1';
-let libraryCategory='all',libraryMode='characters',selectedCharacterId='';
+let libraryCategory='bases',libraryMode='characters',selectedCharacterId='';
 function readCharacterLibrary(){
  try{const val=JSON.parse(localStorage.getItem(libraryStorageKey)||'[]');return Array.isArray(val)?val.filter(p=>p&&p.id&&p.changes).slice(0,40).map(p=>({...p,changes:{...p.changes,eyeStyle:normalizeEyeStyle(p.changes.eyeStyle,p.category,p.changes.bodyType),mouthStyle:normalizeMouthStyle(p.changes.mouthStyle,p.category,p.changes.bodyType)}})):[]}catch{return []}
 }
@@ -397,9 +403,9 @@ function chooseLibraryCharacter(preset){
 function libraryThumbnail(preset,i){
  const snapshot=JSON.parse(JSON.stringify(state)),previousView=cameraView;
  try{
-  applyPremade(preset);state.framing='head';cameraView='front';applyColours(true);
+  applyPremade(preset);state.framing=preset.base?'full':'head';cameraView='front';applyColours(true);
   const clone=svg.cloneNode(true);clone.removeAttribute('id');
-  clone.setAttribute('viewBox','130 15 994 1240');clone.setAttribute('role','img');
+  clone.setAttribute('viewBox',preset.base?'-150 -200 1554 2570':'130 15 994 1240');clone.setAttribute('role','img');
   clone.setAttribute('aria-label',preset.name+' portrait');
   const ids=new Map();
   for(const el of clone.querySelectorAll('[id]')){const id=el.id;ids.set(id,'preset-'+i+'-'+id);el.id=ids.get(id);}
@@ -432,6 +438,7 @@ function drawLibrary(){
  document.getElementById('characterGalleryTitle').textContent=sikh?'Sikh Characters':'Characters';
  document.getElementById('characterGalleryDescription').textContent=sikh?'Explore the dedicated Sikh character collection, including Little Panth favourites. Choose a character to customize and animate.':'Choose a starting character, then customize every detail.';
  const items=sikh?galleryPresets.filter(isSikhGalleryPreset):
+  libraryCategory==='bases'?characterBasePresets:
   libraryCategory==='all'?[...general,...mine]:
   libraryCategory==='world'?general.filter(p=>p.country):libraryCategory==='mine'?mine:libraryCategory==='custom'?[current]:
   general.filter(p=>p.category===libraryCategory);
@@ -441,7 +448,7 @@ function drawLibrary(){
   const wrap=document.createElement('div');wrap.className='preset-wrap';
   const card=document.createElement('button');card.type='button';card.className='preset-card';card.title='Use '+preset.name;
   card.dataset.characterId=preset.id;card.setAttribute('aria-pressed',String(selectedCharacterId===preset.id));
-  const art=document.createElement('div');art.className='preset-art';
+  const art=document.createElement('div');art.className=preset.base?'preset-art base-art':'preset-art';
   // Placeholder first; generate only visible actual SVG portraits to keep the
   // larger character library responsive on phones and low-power devices.
   art.setAttribute('aria-label',preset.name+' portrait');
@@ -497,7 +504,7 @@ function saveCurrentCharacter(){
 document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';switchStudioMode('characters');}};
 
 document.getElementById('saveCharacter').onclick=()=>{try{localStorage.setItem('anitoons-character-v21',JSON.stringify(state));saveCurrentCharacter()}catch{document.getElementById('saveStatus').textContent='Device storage unavailable — use Save rig JSON below'}};
-try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(k==='talkGestures'){state[k]=saved[k]}else if(['gazeX','gazeY','headSize'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','beardColour','moustacheColour','facialHairColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}
+try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(k==='talkGestures'){state[k]=saved[k]}else if(['gazeX','gazeY','headSize'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','beardColour','moustacheColour','facialHairColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}
 // Migrate existing separately selected facial hair without discarding the saved look.
 if(state.facialHair==='none'&&(state.beard!=='none'||state.moustache!=='none')){const match=Object.entries(facialHairLooks).find(([,v])=>v.beard===state.beard&&v.moustache===state.moustache);if(match)state.facialHair=match[0];else{facialHairLooks.savedCustom={label:'Saved custom look',beard:state.beard,moustache:state.moustache};catalogs.facialHair.savedCustom='Saved custom look';state.facialHair='savedCustom'}state.facialHairColour=state.beard!=='none'?state.beardColour:state.moustacheColour}
 document.getElementById('width').value=state.width;document.getElementById('position').value=state.position;

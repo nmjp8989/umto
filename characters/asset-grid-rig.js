@@ -4,7 +4,7 @@
  const groups={
   headwear:['Headwear',headwearNames],hair:['Hair',catalogs.hair],shirt:['Tops',topNames],
   dress:['Dresses',dressNames],bottom:['Bottoms',catalogs.bottom],shoe:['Footwear',{sneaker:'Sneakers',jutti:'Jutti'}],
-  head:['Head shape',headPresets],bodyType:['Body shape',BODY_PROFILES],
+  head:['Head shape',headPresets],bodyType:['Character base',CHARACTER_BASES],
   eyeStyle:['Eyes',eyeStyles],brows:['Brows',catalogs.brows],nose:['Noses',catalogs.nose],ears:['Ears',catalogs.ears],
   mouthStyle:['Lips',mouthStyles],mouth:['Mouth poses',mouthNames],glasses:['Glasses',catalogs.glasses],
   beard:['Beards',beardNames],moustache:['Moustaches',moustacheNames],facialHair:['Beard and moustache sets',facialHairLooks],
@@ -12,7 +12,7 @@
  };
  let serial=1000;
  function build(person,part,key,action,view='profileLeft',bodyType){
-  const actor=newSceneActor(person,0),look=actor.appearance;
+  const actor=newSceneActor(person||(bodyType?'base-'+bodyType:'kid-meher'),0),look=actor.appearance;
   actor.view=view;actor.action=action;
   if(part==='shoe'){
    look.shirt=key==='jutti'?'formalAchkan':'crew';
@@ -84,7 +84,7 @@
  const animations=[...new Set([...lead,...gallery.keys()])].map(key=>[key,gallery.get(key)]);
  window.assetGridRig={
   people:premadeCharacters.map(({id,name})=>[id,name]),
-  bodyTypes:Object.entries(BODY_PROFILES).map(([key,{label}])=>[key,label]),
+  bodyTypes:Object.entries(CHARACTER_BASES).map(([key,{label}])=>[key,label]),
   groups:Object.entries(groups).map(([part,[label,options]])=>({part,label,options:Object.entries(options).map(([key,value])=>[key,typeof value==='string'?value:value.label||key])})),
   actions,animations,duration:animationDuration,
   isProfileOnly:action=>action==='mathaTek',
