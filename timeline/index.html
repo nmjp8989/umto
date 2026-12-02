@@ -4,93 +4,120 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline Studio · Umto</title>
-<link rel="stylesheet" href="studio.css?v=2">
+<link rel="stylesheet" href="studio.css?v=3">
 <script defer src="../scenes/catalog.js"></script>
 <script defer src="../missions/delivery-camera.js"></script>
 <script defer src="../missions/native-character-player.js"></script>
-<script type="module" src="studio.js?v=2"></script>
+<script type="module" src="studio.js?v=3"></script>
 </head>
 <body>
 <header class="masthead">
- <a class="brand" href="../">Umto</a><span>Timeline Studio</span>
- <div class="files">
-  <button id="undo" type="button" title="Ctrl or Command + Z">Undo</button>
-  <button id="redo" type="button" title="Ctrl or Command + Shift + Z">Redo</button>
-  <button id="open" type="button">Open project</button><input id="file" type="file" accept=".json,application/json" hidden>
-  <button id="save" type="button">Save project</button>
+ <a class="brand" href="../">umto<span>.</span></a>
+ <span class="studio-title">Timeline Studio</span>
+ <div class="project-controls">
+  <output id="autosave" aria-live="polite"></output>
+  <div class="history">
+   <button id="undo" type="button" title="Undo · Ctrl/⌘ Z" aria-label="Undo">↶</button>
+   <button id="redo" type="button" title="Redo · Ctrl/⌘ Shift Z" aria-label="Redo">↷</button>
+  </div>
+  <details class="project-menu">
+   <summary>Project <span aria-hidden="true">⌄</span></summary>
+   <div class="menu"><button id="open" type="button">Open project…</button><button id="save" type="button">Download project</button></div>
+  </details>
+  <input id="file" type="file" accept=".json,application/json" hidden>
  </div>
 </header>
-<main>
- <section class="scenes" aria-labelledby="scenes-heading">
-  <div class="section-bar"><h2 id="scenes-heading">Scenes</h2><output id="autosave" aria-live="polite"></output><button id="add-scene" type="button">+ Scene</button></div>
-  <div id="scene-list" class="scene-list" aria-label="Scene order"></div>
-  <div class="scene-settings">
-   <label>Scene name <input id="scene-name" type="text" maxlength="80"></label>
-   <label>Set <select id="scene-set"></select></label>
-   <label>Length (s) <input id="duration" type="number" min="1" max="120" step="any"></label>
-   <button id="remove-scene" type="button">Delete scene</button>
+<main class="workspace">
+ <nav class="scenes panel" aria-labelledby="scenes-heading">
+  <div class="section-bar"><h2 id="scenes-heading">Scenes</h2><button id="add-scene" type="button" class="quiet" aria-label="Add scene" title="Add scene">+ <span>New</span></button></div>
+  <div id="scene-list" class="scene-list"></div>
+ </nav>
+ <section class="viewer panel" aria-label="Scene preview">
+  <div class="section-bar"><h1 id="preview-name">Scene preview</h1><span id="shot" class="shot">Wide shot</span></div>
+  <div class="stage">
+   <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated scene preview"><g id="set"></g><g id="actor"></g></svg>
+   <p id="loading" role="status">Loading characters…</p>
   </div>
- </section>
- <div class="workspace">
-  <section class="viewer" aria-label="Scene preview">
-   <div class="section-bar"><h1 id="preview-name">Scene preview</h1><span id="shot">Wide shot</span></div>
-   <div class="stage">
-    <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated scene preview"><g id="set"></g><g id="actor"></g></svg>
-    <p id="loading" role="status">Loading the character rig…</p>
-   </div>
-   <div class="transport">
-    <button id="rewind" type="button" aria-label="Rewind to scene start">⏮</button>
-    <button id="play" type="button" class="primary" disabled>Play</button>
-    <label>Playback <select id="playback"><option value="project">Entire project</option><option value="scene">Current scene</option></select></label>
-    <label class="loop"><input id="loop" type="checkbox"> Loop</label>
+  <div class="transport">
+   <div class="transport-start">
+    <button id="rewind" type="button" class="quiet" aria-label="Rewind to scene start" title="Rewind to scene start"></button>
+    <button id="play" type="button" class="primary" title="Play or pause · Space" disabled>Play</button>
     <output id="time" aria-label="Scene timecode">00:00:00</output>
    </div>
-  </section>
-  <aside class="inspector" aria-label="Clip inspector">
-   <h2>Clip inspector</h2>
-   <p id="empty">Select a clip to edit it.</p>
+   <div class="transport-end">
+    <select id="playback" aria-label="Playback range"><option value="project">Entire project</option><option value="scene">This scene</option></select>
+    <label class="loop"><input id="loop" type="checkbox"> Loop</label>
+   </div>
+  </div>
+ </section>
+ <aside class="inspector panel" aria-label="Properties">
+  <div class="section-bar"><h2 id="properties-title">Scene settings</h2><button id="clear-selection" class="quiet" type="button" hidden>Done</button></div>
+  <div class="properties">
+   <div id="scene-settings">
+    <label>Name <input id="scene-name" type="text" maxlength="80"></label>
+    <label>Location <select id="scene-set"></select></label>
+    <label>Duration (seconds) <input id="duration" type="number" min="1" max="120" step="any"></label>
+    <button id="remove-scene" class="danger" type="button">Delete scene</button>
+   </div>
+   <div id="actor-settings" hidden>
+    <label>Facing at rest <select id="actor-facing"></select></label>
+    <label>Starting position <input id="actor-x" type="range" min="85" max="1195" step="1"></label>
+    <button id="remove-actor" class="danger" type="button">Remove character</button>
+   </div>
    <form id="clip-form" hidden>
-    <label><span id="action-label">Animation</span><select id="action"></select></label>
-    <label id="facing-field">View <select id="facing"></select></label>
+    <label><span id="action-label">Action</span><select id="action"></select></label>
+    <label id="facing-field">Facing <select id="facing"></select></label>
     <div id="camera-fields">
      <label>Movement <select id="movement"></select></label>
-     <label>Placement <select id="placement"><option value="auto">Frame subjects</option><option value="manual">Manual center</option></select></label>
-     <div id="subjects">
-      <label>Subject <select id="target"></select></label>
-      <label id="partner-field">Second subject <select id="partner"></select></label>
-      <label class="tracking"><input id="follow" type="checkbox"> Track subjects throughout clip</label>
-     </div>
-     <div id="coordinates" class="timing">
-      <label>Center X <input id="camera-x" type="number" min="0" max="1280" step="any"></label>
-      <label>Center Y <input id="camera-y" type="number" min="0" max="720" step="any"></label>
-     </div>
      <label id="zoom-field">Zoom amount (%) <input id="zoom" type="number" min="5" max="75" step="1"></label>
+     <label class="check-field" id="follow-field"><input id="follow" type="checkbox"> Follow characters</label>
+     <details id="camera-advanced">
+      <summary>Framing controls</summary>
+      <label>Placement <select id="placement"><option value="auto">Frame characters</option><option value="manual">Manual center</option></select></label>
+      <div id="subjects">
+       <label>Subject <select id="target"></select></label>
+       <label id="partner-field">Second subject <select id="partner"></select></label>
+      </div>
+      <div id="coordinates" class="timing">
+       <label>Center X <input id="camera-x" type="number" min="0" max="1280" step="any"></label>
+       <label>Center Y <input id="camera-y" type="number" min="0" max="720" step="any"></label>
+      </div>
+     </details>
     </div>
-    <div class="timing">
-     <label>Start (s) <input id="start" type="number" min="0" step="any"></label>
-     <label>Length (s) <input id="length" type="number" min="0.25" step="any"></label>
-    </div>
-    <div class="clip-actions"><button type="button" id="duplicate">Duplicate clip</button><button type="button" id="remove">Delete clip</button></div>
+    <details id="clip-timing">
+     <summary>Clip timing</summary>
+     <div class="timing">
+      <label>Start (s) <input id="start" type="number" min="0" step="any"></label>
+      <label>Length (s) <input id="length" type="number" min="0.25" step="any"></label>
+     </div>
+    </details>
+    <div class="clip-actions"><button type="button" id="duplicate">Duplicate</button><button type="button" class="danger" id="remove">Delete clip</button></div>
    </form>
-   <p id="status" role="status"></p>
-  </aside>
- </div>
- <section class="timeline" aria-labelledby="timeline-title">
+   <p id="status" role="status" hidden></p>
+  </div>
+ </aside>
+ <section class="timeline panel" aria-labelledby="timeline-title">
   <div class="section-bar">
-   <h2 id="timeline-title">Timeline</h2>
+   <div class="timeline-title"><h2 id="timeline-title">Timeline</h2><span id="timeline-length"></span></div>
    <div class="add">
-    <label class="visually-hidden" for="character-picker">Character picker</label><select id="character-picker" disabled><option>Loading characters…</option></select>
-    <button id="add-actor" type="button" disabled>+ Actor track</button><button id="add-camera" type="button">+ Camera shot</button>
+    <button id="add-actor" type="button" class="primary" disabled>+ Character</button>
+    <button id="add-camera" type="button">+ Camera shot</button>
    </div>
   </div>
   <div class="timeline-scroll">
    <div class="lanes" id="lanes">
-    <div class="lane-label"><label for="seek">Playhead</label></div>
+    <div class="lane-label ruler-label"><label for="seek">Playhead</label></div>
     <div class="ruler"><input id="seek" type="range" min="0" max="239" step="1" value="0"><div id="ticks" aria-hidden="true"></div></div>
    </div>
   </div>
  </section>
 </main>
+<dialog id="picker" aria-labelledby="picker-title">
+ <div class="section-bar"><h2 id="picker-title"></h2><button id="picker-close" type="button" class="quiet" aria-label="Close picker">×</button></div>
+ <label id="search-field">Search characters <input type="search" id="character-search" autocomplete="off" placeholder="Try Meher or Oliver"></label>
+ <div id="picker-options" class="picker-options"></div>
+ <p id="picker-feedback" role="status" hidden></p>
+</dialog>
 <iframe id="rig" title="Umto character renderer" aria-hidden="true" tabindex="-1"></iframe>
 </body>
 </html>

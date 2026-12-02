@@ -14,16 +14,20 @@ const actorLayer = el('actor');
 const rig = el('rig');
 const tracks = new Map();
 const actors = new Map();
+const sceneThumbnails = new Map();
+const portraits = new Map();
+const picker = el('picker');
 const past = [];
 const future = [];
 const seconds = frames => Number((frames / fps).toFixed(4));
+const displayLength = frames => Number((frames / fps).toFixed(1)) + ' s';
 const timecode = frames => [Math.floor(frames / (60 * fps)), Math.floor(frames / fps) % 60, frames % fps]
   .map(part => String(part).padStart(2, '0')).join(':');
 
 let project = sampleProject();
 let sceneId = project.scenes[0].id;
 let currentFrame = 0;
-let selection = { lane: 'meher', id: 'walk' };
+let selection = null;
 let frameRequest = 0;
 let playback;
 let api;
@@ -36,7 +40,11 @@ const currentScene = () => project.scenes.find(scene => scene.id === sceneId);
 const trackFor = lane => lane === cameraLane ? currentScene().camera :
   currentScene().actors.find(actor => actor.id === lane)?.clips;
 const selectedClip = () => selection && trackFor(selection.lane)?.find(clip => clip.id === selection.id);
-const say = text => { el('status').textContent = text; };
+const selectedActor = () => selection?.id === null && currentScene().actors.find(actor => actor.id === selection.lane);
+const say = text => {
+  el('status').hidden = !text;
+  el('status').textContent = text;
+};
 const saveStatus = text => { el('autosave').textContent = text; };
 const actorName = actor => people.get(actor.preset) ?? 'Character';
 const options = (select, pairs, value) => {
@@ -180,7 +188,7 @@ function autosave() {
     localStorage.setItem(storageKey, JSON.stringify({ project, sceneId }));
     saveStatus('Saved on this device');
   } catch {
-    saveStatus('Autosave unavailable. Use Save project.');
+    saveStatus('Autosave unavailable. Download your project from the Project menu.');
   }
 }
 function validation() {
@@ -236,8 +244,13 @@ function restore(from, to) {
 el('undo').onclick = () => restore(past, future);
 el('redo').onclick = () => restore(future, past);
 document.addEventListener('keydown', event => {
-  if (event.target.matches('input,textarea,select,[contenteditable=true]') ||
-      !(event.metaKey || event.ctrlKey) || event.altKey) return;
+  if (picker.open || event.target.matches('input,textarea,select,[contenteditable=true]')) return;
+  if (event.code === 'Space' && !event.target.closest('button,summary,a') && !play.disabled) {
+    event.preventDefault();
+    if (!event.repeat) play.click();
+    return;
+  }
+  if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
   const key = event.key.toLowerCase();
   if (key !== 'z' && key !== 'y') return;
   event.preventDefault();
@@ -247,17 +260,34 @@ document.addEventListener('keydown', event => {
 
 function renderScenes() {
   const scene = currentScene();
-  el('scene-list').replaceChildren(...project.scenes.map((item, index) => {
-    const control = button((index + 1) + '. ' + item.name, () => {
-      if (item.id === sceneId) return;
+  el('scene-list').replaceChildren(...project.scenes.map(item => {
+    const control = button('', () => {
       stop();
       cancelDrag();
       say('');
+      if (item.id === sceneId) {
+        selectClip(null, null);
+        return;
+      }
       showScene(item.id);
       autosave();
       el('scene-list').querySelector('[aria-current=true]').focus();
     });
+    control.className = 'scene-card';
     control.setAttribute('aria-current', String(item.id === sceneId));
+    const image = new Image();
+    image.alt = '';
+    image.loading = item.id === sceneId ? 'eager' : 'lazy';
+    if (!sceneThumbnails.has(item.set)) {
+      sceneThumbnails.set(item.set, 'data:image/svg+xml,' + encodeURIComponent(sets[item.set].svg));
+    }
+    image.src = sceneThumbnails.get(item.set);
+    const name = document.createElement('span');
+    name.className = 'scene-name';
+    name.textContent = item.name;
+    const length = document.createElement('small');
+    length.textContent = displayLength(item.frames);
+    control.append(image, name, length);
     return control;
   }));
   el('scene-name').value = scene.name;
@@ -298,7 +328,10 @@ el('scene-name').onchange = () => {
 };
 el('scene-set').onchange = () => {
   const set = el('scene-set').value;
-  change(() => { currentScene().set = set; }, draw);
+  change(() => { currentScene().set = set; }, () => {
+    renderScenes();
+    draw();
+  });
 };
 el('duration').onchange = () => {
   const scene = currentScene();
@@ -322,11 +355,22 @@ function setClip(lane, clip) {
 }
 function inspect(rebuild = true) {
   const clip = selectedClip();
+  const actor = selectedActor();
+  const isCamera = selection?.lane === cameraLane;
   el('clip-form').hidden = !clip;
-  el('empty').hidden = Boolean(clip);
+  el('scene-settings').hidden = Boolean(clip || actor);
+  el('actor-settings').hidden = !actor;
+  el('clear-selection').hidden = !selection;
+  el('properties-title').textContent = clip ?
+    (isCamera ? cameraLabels[clip.kind] : motionLabels[clip.kind]) :
+    actor ? actorName(actor) : 'Scene settings';
+  if (actor) {
+    el('actor-facing').value = actor.view;
+    el('actor-x').value = actor.x;
+    return;
+  }
   if (!clip) return;
-  const isCamera = selection.lane === cameraLane;
-  el('action-label').textContent = isCamera ? 'Shot preset' : 'Animation';
+  el('action-label').textContent = isCamera ? 'Shot' : 'Action';
   el('camera-fields').hidden = !isCamera;
   el('facing-field').hidden = isCamera;
   el('start').value = seconds(clip.start);
@@ -341,6 +385,7 @@ function inspect(rebuild = true) {
   el('placement').value = clip.placement;
   el('coordinates').hidden = clip.placement !== 'manual';
   el('subjects').hidden = clip.placement === 'manual';
+  el('follow-field').hidden = clip.placement === 'manual';
   el('partner-field').hidden = clip.kind !== 'two-shot';
   el('zoom-field').hidden = clip.move === 'cut';
   el('follow').checked = clip.follow;
@@ -352,7 +397,14 @@ function inspect(rebuild = true) {
   options(el('partner'), [['', 'Next actor'], ...peopleInScene.filter(([id]) => id !== clip.target)], clip.partner);
 }
 function selectClip(lane, id) {
-  selection = { lane, id };
+  if (selection?.lane !== lane || selection?.id !== id) {
+    el('camera-advanced').open = false;
+    el('clip-timing').open = false;
+  }
+  selection = lane === null ? null : { lane, id };
+  for (const name of document.querySelectorAll('.track-name')) {
+    name.setAttribute('aria-pressed', String(name.dataset.actor === lane && id === null));
+  }
   for (const [key, track] of tracks) {
     for (const child of track.children) {
       const active = key === lane && child.dataset.id === id;
@@ -400,6 +452,7 @@ function beginDrag(event, lane, clipId, item) {
     drag = null;
     control.onpointermove = control.onpointerup = control.onpointercancel = control.onlostpointercapture = null;
     if (control.hasPointerCapture(pointerId)) control.releasePointerCapture(pointerId);
+    if (candidate !== original) item.dataset.dragged = 'true';
     if (accept && (candidate.start !== original.start || candidate.length !== original.length)) commit(before);
     if (!accept) {
       replaceTrack(lane, initialTrack);
@@ -428,8 +481,18 @@ function buildClip(lane, clip) {
     item.append(control);
   }
   positionClip(item, lane, clip);
-  item.onclick = () => selectClip(lane, clip.id);
-  item.onpointerdown = event => beginDrag(event, lane, clip.id, item);
+  item.onclick = event => {
+    stop();
+    selectClip(lane, clip.id);
+    const current = selectedClip();
+    if ((!item.dataset.dragged || event.detail === 0) && event.target.dataset.edit === 'move' &&
+        (currentFrame < current.start || currentFrame >= current.start + current.length)) seek(current.start);
+    delete item.dataset.dragged;
+  };
+  item.onpointerdown = event => {
+    delete item.dataset.dragged;
+    beginDrag(event, lane, clip.id, item);
+  };
   item.onkeydown = event => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
@@ -450,7 +513,14 @@ function buildClip(lane, clip) {
 function addRow(lane, label) {
   const track = document.createElement('div');
   track.className = 'lane';
-  track.setAttribute('aria-label', label.querySelector('strong').textContent + ' clips');
+  track.setAttribute('aria-label', label.firstElementChild.textContent + ' clips');
+  track.onclick = event => {
+    if (event.target !== track) return;
+    stop();
+    selectClip(null, null);
+    const bounds = track.getBoundingClientRect();
+    seek((event.clientX - bounds.left) / bounds.width * currentScene().frames);
+  };
   track.append(...trackFor(lane).map(clip => buildClip(lane, clip)));
   el('lanes').append(label, track);
   tracks.set(lane, track);
@@ -465,45 +535,53 @@ function laneLabel(name) {
 }
 function actorRow(actor, index) {
   const name = actorName(actor);
-  const title = (index + 1) + '. ' + name;
-  const label = laneLabel(title);
-  const controls = document.createElement('div');
-  controls.className = 'actor-controls';
-  const position = document.createElement('input');
-  Object.assign(position, { type: 'number', min: 85, max: 1195, step: 'any', value: actor.x });
-  position.setAttribute('aria-label', title + ' starting X');
-  position.onchange = () => {
-    const x = position.valueAsNumber;
-    position.value = Number.isFinite(x) ? clamp(x, 85, 1195) : actor.x;
-    if (position.valueAsNumber !== actor.x) change(() => { actor.x = position.valueAsNumber; }, draw);
-  };
-  const facing = document.createElement('select');
-  facing.setAttribute('aria-label', title + ' idle view');
-  options(facing, Object.entries(viewLabels), actor.view);
-  facing.onchange = () => change(() => { actor.view = facing.value; }, draw);
-  for (const [name, control] of [['Start X', position], ['Idle view', facing]]) {
-    const field = document.createElement('label');
-    field.append(name, control);
-    controls.append(field);
-  }
-  const actions = document.createElement('div');
-  actions.className = 'lane-buttons';
-  const add = button('+ Clip', () => addClip(actor.id));
-  add.setAttribute('aria-label', 'Add clip to ' + title);
-  const remove = button('Delete track', () => change(() => {
+  const label = document.createElement('div');
+  label.className = 'lane-label';
+  const title = button((index + 1) + '. ' + name, () => {
+    stop();
+    selectClip(actor.id, null);
+  });
+  title.className = 'track-name quiet';
+  title.dataset.actor = actor.id;
+  title.title = 'Edit ' + name;
+  const add = button('+ Action', () => chooseClip(actor.id));
+  add.className = 'add-action';
+  add.setAttribute('aria-label', 'Add action for ' + name + ' on track ' + (index + 1));
+  label.append(title, add);
+  addRow(actor.id, label);
+}
+el('actor-x').oninput = () => {
+  const actor = selectedActor();
+  if (!actor) return;
+  const original = actor.x;
+  actor.x = el('actor-x').valueAsNumber;
+  try { draw(); } finally { actor.x = original; }
+};
+el('actor-x').onchange = () => {
+  const actor = selectedActor();
+  const value = el('actor-x').valueAsNumber;
+  if (actor && actor.x !== value) change(() => { actor.x = value; }, draw);
+};
+el('actor-facing').onchange = () => {
+  const actor = selectedActor();
+  if (actor) change(() => { actor.view = el('actor-facing').value; }, draw);
+};
+el('remove-actor').onclick = () => {
+  const actor = selectedActor();
+  if (!actor) return;
+  change(() => {
     const scene = currentScene();
     scene.actors = scene.actors.filter(item => item.id !== actor.id);
     scene.camera = scene.camera.map(clip => ({ ...clip,
       target: clip.target === actor.id ? '' : clip.target,
       partner: clip.partner === actor.id ? '' : clip.partner }));
-    if (selection?.lane === actor.id) selection = null;
+    selection = null;
     for (const key of actors.keys()) if (key.startsWith(actor.id + ':')) actors.delete(key);
-  }));
-  remove.setAttribute('aria-label', 'Delete track for ' + title);
-  actions.append(add, remove);
-  label.append(controls, actions);
-  addRow(actor.id, label);
-}
+  });
+  el('add-actor').focus();
+};
+el('clear-selection').onclick = () => selectClip(null, null);
+
 function renderTimeline() {
   const scene = currentScene();
   const lanes = el('lanes');
@@ -523,10 +601,9 @@ function renderTimeline() {
   }));
   for (const track of tracks.values()) track.style.setProperty('--tick-grid', 100 * step / scene.frames + '%');
   scrubber.max = scene.frames - 1;
-  el('character-picker').disabled = !api;
+  el('timeline-length').textContent = displayLength(scene.frames);
   el('add-actor').disabled = !api || scene.actors.length >= maxActors;
-  if (selectedClip()) selectClip(selection.lane, selection.id);
-  else inspect();
+  selectClip(selection?.lane ?? null, selection?.id ?? null);
 }
 function render() {
   historyButtons();
@@ -535,18 +612,142 @@ function render() {
   draw();
 }
 
-el('add-actor').onclick = () => {
-  const preset = el('character-picker').value;
+function addActor(preset) {
   if (!people.has(preset) || currentScene().actors.length >= maxActors) return;
   change(() => {
     const scene = currentScene();
     const starts = [830, 385, 615, 1025, 185, 725, 495, 1120, 285, 930, 550, 660];
     const x = starts.find(position => scene.actors.every(actor => Math.abs(actor.x - position) >= 70)) ??
       starts[scene.actors.length];
-    scene.actors.push(makeActor(preset, x));
+    const actor = makeActor(preset, x);
+    scene.actors.push(actor);
+    selection = { lane: actor.id, id: null };
   });
+  document.querySelector('.track-name[aria-pressed=true]').focus();
+}
+
+const featuredCharacters = [
+  'kid-meher', 'adult-harpreet', 'kid-oliver', 'adult-fatima',
+  'kid-amir', 'adult-priya', 'kid-sofia', 'adult-omar'
+];
+const choiceNotes = {
+  walk: 'Move across the set', wave: 'Greet someone', explain: 'Gesture while explaining', smile: 'Change expression',
+  wide: 'Show the whole set', 'two-shot': 'Frame two characters',
+  medium: 'Show gestures and expressions', 'close-up': 'Focus on a reaction'
 };
-function addClip(lane, original) {
+const pageSize = 8;
+let characterPage = 0;
+
+function openPicker(title, search = false) {
+  stop();
+  cancelDrag();
+  el('picker-title').textContent = title;
+  el('search-field').hidden = !search;
+  el('picker-options').replaceChildren();
+  el('picker-feedback').hidden = true;
+  picker.showModal();
+}
+function portraitFor(preset) {
+  if (!portraits.has(preset)) {
+    const { node } = api.create(preset, 'front', ++actorSerial);
+    node.svg.setAttribute('viewBox', '0 0 1254 2240');
+    node.svg.setAttribute('overflow', 'hidden');
+    node.svg.setAttribute('aria-hidden', 'true');
+    portraits.set(preset, node.svg);
+  }
+  return portraits.get(preset);
+}
+function framePortrait(svg) {
+  if (svg.dataset.framed) return;
+  const toSvg = svg.getScreenCTM().inverse();
+  function bounds(id) {
+    const layer = svg.querySelector('[data-scene-layer="' + id + '"]');
+    if (!layer?.hasChildNodes()) return null;
+    const box = layer.getBBox();
+    if (!box.height) return null;
+    const toScreen = layer.getScreenCTM();
+    const top = new DOMPoint(box.x, box.y).matrixTransform(toScreen).matrixTransform(toSvg);
+    const bottom = new DOMPoint(box.x + box.width, box.y + box.height)
+      .matrixTransform(toScreen).matrixTransform(toSvg);
+    return { left: top.x, right: bottom.x, top: top.y, bottom: bottom.y };
+  }
+  const face = bounds('face');
+  if (!face) return;
+  const details = ['frontHair', 'hairBack', 'headwearBack', 'headwearFront'].map(bounds).filter(Boolean);
+  const top = Math.min(face.top, ...details.map(part => part.top));
+  const margin = (face.bottom - face.top) * .16;
+  const height = face.bottom - top + 3 * margin;
+  const width = Math.max(height * 1.26, face.right - face.left + 5 * margin);
+  svg.setAttribute('viewBox', [(face.left + face.right - width) / 2, top - margin, width, height].join(' '));
+  svg.dataset.framed = 'true';
+}
+function showCharacters(focusResult = false) {
+  const query = el('character-search').value.trim().toLowerCase();
+  const entries = [...people].filter(([, name]) => name.toLowerCase().includes(query))
+    .sort(([a, nameA], [b, nameB]) => {
+      const rank = id => featuredCharacters.includes(id) ? featuredCharacters.indexOf(id) : featuredCharacters.length;
+      return query ? nameA.localeCompare(nameB) : rank(a) - rank(b) || nameA.localeCompare(nameB);
+    });
+  const start = characterPage * pageSize;
+  const root = el('picker-options');
+  root.replaceChildren(...entries.slice(start, start + pageSize).map(([preset, name]) => {
+    const choice = button('', () => {
+      picker.close();
+      addActor(preset);
+    });
+    const label = document.createElement('span');
+    label.textContent = name;
+    choice.className = 'choice character-choice';
+    choice.append(portraitFor(preset), label);
+    return choice;
+  }));
+  for (const svg of root.querySelectorAll('.character-choice > svg')) framePortrait(svg);
+  const feedback = el('picker-feedback');
+  feedback.hidden = false;
+  feedback.replaceChildren(entries.length ? (start + 1) + '–' +
+    Math.min(start + pageSize, entries.length) + ' of ' + entries.length : 'No characters match your search.');
+  for (const [delta, label] of [[-1, 'Previous'], [1, 'Next']]) {
+    if ((delta < 0 && start === 0) || (delta > 0 && start + pageSize >= entries.length)) continue;
+    feedback.append(button(label, () => {
+      characterPage += delta;
+      showCharacters(true);
+    }));
+  }
+  if (focusResult) root.firstElementChild?.focus();
+}
+el('character-search').oninput = () => {
+  characterPage = 0;
+  showCharacters();
+};
+el('add-actor').onclick = () => {
+  characterPage = 0;
+  el('character-search').value = '';
+  openPicker('Add a character', true);
+  el('character-search').focus();
+  showCharacters();
+};
+el('picker-close').onclick = () => picker.close();
+
+function chooseClip(lane) {
+  const isCamera = lane === cameraLane;
+  const actor = currentScene().actors.find(actor => actor.id === lane);
+  openPicker(isCamera ? 'Add a camera shot' : 'Add an action for ' + actorName(actor));
+  const root = el('picker-options');
+  for (const [key, label] of Object.entries(isCamera ? cameraLabels : motionLabels)) {
+    const choice = button(label, () => {
+      picker.close();
+      addClip(lane, key);
+    });
+    choice.className = 'choice';
+    const note = document.createElement('small');
+    note.textContent = choiceNotes[key];
+    choice.append(note);
+    root.append(choice);
+  }
+  root.firstElementChild.focus();
+}
+
+function addClip(lane, kind, original) {
   const scene = currentScene();
   const track = trackFor(lane);
   const at = original ? original.start + original.length : currentFrame;
@@ -559,8 +760,8 @@ function addClip(lane, original) {
     return;
   }
   const length = original?.length ?? Math.min(2 * fps, space.end - space.start);
-  const base = original ?? (lane === cameraLane ? makeCamera('medium', 0, length) :
-    { kind: 'wave', view: scene.actors.find(actor => actor.id === lane).view });
+  const base = original ?? (lane === cameraLane ? makeCamera(kind, 0, length) :
+    { kind, view: scene.actors.find(actor => actor.id === lane).view });
   const clip = { ...base, id: newId(), start: space.start, length };
   change(() => {
     replaceTrack(lane, [...track, clip]);
@@ -570,9 +771,10 @@ function addClip(lane, original) {
   });
   tracks.get(lane).querySelector('[data-id="' + clip.id + '"] .clip-body').focus();
 }
-el('add-camera').onclick = () => addClip(cameraLane);
+el('add-camera').onclick = () => chooseClip(cameraLane);
 el('duplicate').onclick = () => {
-  if (selectedClip()) addClip(selection.lane, selectedClip());
+  const clip = selectedClip();
+  if (clip) addClip(selection.lane, clip.kind, clip);
 };
 el('remove').onclick = () => {
   const clip = selectedClip();
@@ -613,7 +815,22 @@ for (const [id, field] of Object.entries(fields)) {
   };
 }
 
+const projectMenu = document.querySelector('.project-menu');
+function closeProjectMenu() {
+  projectMenu.open = false;
+}
+document.addEventListener('click', event => {
+  if (!projectMenu.contains(event.target)) closeProjectMenu();
+});
+projectMenu.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeProjectMenu();
+    projectMenu.querySelector('summary').focus();
+  }
+});
+
 el('save').onclick = () => {
+  closeProjectMenu();
   const url = URL.createObjectURL(new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
@@ -622,7 +839,10 @@ el('save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   saveStatus('Project file downloaded');
 };
-el('open').onclick = () => el('file').click();
+el('open').onclick = () => {
+  closeProjectMenu();
+  el('file').click();
+};
 el('file').onchange = async event => {
   const file = event.target.files[0];
   event.target.value = '';
@@ -645,14 +865,14 @@ el('file').onchange = async event => {
 options(el('scene-set'), Object.entries(sets).map(([id, set]) => [id, set.label]));
 options(el('movement'), Object.entries(cameraMoves));
 options(el('facing'), Object.entries(viewLabels));
+options(el('actor-facing'), Object.entries(viewLabels));
 el('open').disabled = true;
 render();
 rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=2', import.meta.url).href;
 try {
   api = await window.UmtoNativeCharacterPlayer.open(rig);
   people = new Map(api.characters().map(({ id, name }) => [id, name]));
-  const names = [...people].sort((a, b) => a[1].localeCompare(b[1]));
-  options(el('character-picker'), names, 'adult-harpreet');
+
   restoreAutosave();
   render();
   el('open').disabled = false;
