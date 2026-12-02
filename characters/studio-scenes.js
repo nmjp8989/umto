@@ -84,13 +84,14 @@ function poseBowLegClip(torso,pitch){
  }
  clip.dataset.bowRestClip||=clip.getAttribute('d');
  const hem=garmentTemplate().hem;
- const shortHem=hem<1535,top=shortHem?hem-10:1360;
- const bend=Math.abs(pitch)/32;
- const back=x=>UmtoMotion.mix(880,x,bend);
- // The rear edge of the trousers follows the waist while the leg stays planted.
- clip.setAttribute('d',`M-1000 ${top} H${back(shortHem?672:605)}
-  C${back(shortHem?681:636)} ${top+26} ${back(699)} 1526 ${back(740)} 1588
-  L880 1690 V4000 H-1000Z`);
+ const shortHem=hem<1535,top=shortHem?hem-14:1408;
+ const tuck=shortHem?13*UmtoMotion.smooth(Math.abs(pitch)/32):48;
+ // Keep the flat part under the top. Use a continuous curve over the
+ // exposed rear hip, with enough overlap below the hem to cover the joint.
+ clip.setAttribute('d',`M-1000 ${top} H565
+  C605 ${top} ${651-tuck} ${top-4} ${669-tuck} ${top+15}
+  C${691-tuck} ${top+38} ${699-tuck*.70} ${top+87} ${719-tuck*.40} ${top+128}
+  C${739-tuck*.10} ${top+169} 781 1632 880 1690 V4000 H-1000Z`);
 }
 function poseProfileWaist(torso,{waistLean=0,waistPitch=0}){
  let group=waistGroups.get(torso);

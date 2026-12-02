@@ -121,7 +121,10 @@ const result=await p.evaluate(async()=>{
    const m=layers.face.transform.baseVal.consolidate().matrix;
    if(action==='bow'){
     if(Math.atan2(m.b,m.a)>-Math.PI/5)throw Error('Profile bow too shallow');
-    if(clip.isPointInFill(new DOMPoint(690,1400))||!clip.isPointInFill(new DOMPoint(627,1700)))throw Error('Bow exposed the trouser corner or clipped the lower leg');
+    for(const time of [.22,.45,.80,1.3,2.2,2.7]){
+     assetGridRig.paint(card,action,time);
+     if(clip.isPointInFill(new DOMPoint(690,1440))||!clip.isPointInFill(new DOMPoint(610,1490))||!clip.isPointInFill(new DOMPoint(627,1700)))throw Error('Bow exposed the rear trouser edge or clipped the leg at '+time);
+    }
    }else if(Math.abs(Math.hypot(m.a,m.b)-1)>.001)throw Error('Profile floor pose changed the head size');
    if(feet().some((foot,i)=>Math.hypot(foot.x-start[i].x,foot.y-start[i].y)>.002))throw Error('Feet moved during '+action);
    if(action==='bow'){
