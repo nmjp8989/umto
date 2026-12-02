@@ -7,6 +7,7 @@ const GARMENT_TEMPLATES={
 };
 const WARDROBE={
  crew:{label:'Classic sweater',template:'long',neck:'round'},
+ playsuit:{label:'Soft playsuit',template:'long',neck:'round',hem:1515,flare:-14,outfitDefaults:{bottom:'joggers'},suggestedColour:'#79b9aa'},
  tee:{label:'Everyday T-shirt',template:'short',neck:'round'},
  vneck:{label:'V-neck knit',template:'long',neck:'v'},
  polo:{label:'Polo shirt',template:'short',neck:'collar',buttons:true},
@@ -221,6 +222,11 @@ function garmentBodiceSvg(){
  const waist=t.template==='tunic'||t.template==='dress'?192:t.template==='jacket'?212:204;
  const side=(sign,reverse=false)=>{
   const x=width=>627+sign*width,waistY=1210+(hem-1210)*.39;
+  if(state.shirt==='playsuit'){
+   // Curved ribs and a soft seat make a continuous shape down to the legs.
+   if(reverse)return `C${x(228)} 1460 ${x(235)} 1395 ${x(230)} 1333 C${x(226)} 1276 ${x(211)} 1227 ${x(201)} 1194`;
+   return `C${x(211)} 1227 ${x(226)} 1276 ${x(230)} 1333 C${x(235)} 1395 ${x(228)} 1460 ${x(half)} ${hem}`;
+  }
   if(reverse)return `C${x(half)} ${hem-50} ${x(waist)} ${waistY+64} ${x(waist)} ${waistY} C${x(waist)} ${waistY-36} ${x(195)} 1236 ${x(201)} 1194`;
   return `C${x(195)} 1236 ${x(waist)} ${waistY-36} ${x(waist)} ${waistY} C${x(waist)} ${waistY+64} ${x(half)} ${hem-50} ${x(half)} ${hem}`;
  };
@@ -295,6 +301,10 @@ function garmentBodiceSvg(){
   a+=rigDetail(`M425 ${end-25} L466 ${end-30} M775 ${end-186} L814 ${end-186}`,3);
  }
  if(d.bow)a+=rigFill('M616 1060 L574 1038 V1088 L616 1076 H638 L680 1088 V1038 L638 1060Z','#161011');
+ if(state.shirt==='playsuit'){
+  return a+rigDetail(`M426 1194 ${left} M${627+half} ${hem} ${right}`)+
+   rigDetail('M627 1054 Q616 1205 627 1448',3);
+ }
  if(t.hem<1500)a+=rigFill(`M${627-half} ${hem-18} Q627 ${hem-3} ${627+half} ${hem-18} L${627+half} ${hem} Q627 ${hem+20} ${627-half} ${hem}Z`,bodyShade(rigCloth(),.09));
  return a+rigDetail(`M426 1194 ${left} Q627 ${hem+28} ${627+half} ${hem} ${right}`,4)+rigDetail(`M${627-half+5} ${hem-15} Q627 ${hem+11} ${627+half-5} ${hem-15}`,3);
 }
@@ -398,11 +408,12 @@ function sideGarmentCut(t,key){
  const loose=coat||['happi','dashiki','huipil','kaftan','abaya','yukata','utilityVest'].includes(key);
  const waist=key==='hanbok'?1164:key==='anarkali'?1226:1342;
  const flared=dress&&!['qipao','shiftDress','aoDai','kurtaDress','sweaterDress'].includes(key);
- const front=431-t.flare*(flared?.82:.53);
+ const playsuit=key==='playsuit';
+ const front=playsuit?418:431-t.flare*(flared?.82:.53);
  // Fitted side hems settle around the hip. Long skirts and coats keep their drape.
  const back=t.hem<1535?754+Math.min(12,t.flare*.45):777+t.flare*(flared?1.14:.76);
  const chest=loose?414:434,backWaist=loose?785:754;
- const waistFront=loose?422:451,underarm=t.sleeve===0?'Q709 1032 701 1098 Q703 1140 756 1170':'Q731 997 758 1023 Q793 1050 785 1117 Q778 1148 775 1170';
+ const waistFront=playsuit?398:loose?422:451,underarm=t.sleeve===0?'Q709 1032 701 1098 Q703 1140 756 1170':'Q731 997 758 1023 Q793 1050 785 1117 Q778 1148 775 1170';
  const necks={round:'Q502 1022 493 1047 Q553 1061 660 993',v:'Q503 1024 465 1120 Q537 1075 660 993',scoop:'Q491 1056 486 1084 Q554 1103 660 993',high:'Q571 1009 660 993',hood:'Q512 1032 488 1059 Q582 1068 660 993',collar:'Q524 1020 502 1043 Q560 1050 660 993',henley:'Q501 1034 498 1052 Q560 1059 660 993',lapel:'Q497 1053 453 1167 Q541 1088 660 993',wrap:'Q501 1045 474 1110 Q533 1062 660 993'};
  const straps=key==='camisole'||key==='sundress';
  const neckline=straps?'Q524 1060 490 1122 Q562 1142 616 1092 L654 997 L669 997 L642 1107 Q663 1122 687 1101':necks[t.neck]||necks.round;
@@ -559,7 +570,9 @@ function leftProfileBodiceSvg(){
  if(t.layeredVest)art+=rigFill('M482 1001 L526 986 Q610 1018 676 972 L733 1011 Q684 1074 699 1140 Q718 1177 772 1188 L788 1473 Q653 1505 496 1492 L472 1446 L441 1491 L419 1482 L412 1138Z',c)+rigDetail('M471 1446 L496 1492 Q653 1505 788 1473',5);
  art+=sidePrint(t,cut)+sideGarmentTrim(t,cut);
  art+=sideGarmentDetails(t.layeredVest?{...t,buttons:true,pocket:true}:t,cut,key);
- art+=sideClothLine(`M${front-5} ${h-14} Q621 ${h+10} ${back+5} ${h-14}`,bodyShade(base,.27),3.4)+'</g>';
+ art+=key==='playsuit'?rigDetail('M476 1047 Q426 1179 417 1408',3)
+  :sideClothLine(`M${front-5} ${h-14} Q621 ${h+10} ${back+5} ${h-14}`,bodyShade(base,.27),3.4);
+ art+='</g>';
  art+=rigDetail(`M542 990 ${cut.neckline}`,4)+sideNeckwear(t,key);
  if(t.dupatta&&state.headwear!=='chunni')art+=sideDupattaSvg(t);
  return art;
