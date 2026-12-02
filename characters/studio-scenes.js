@@ -227,6 +227,7 @@ function poseBowLegClip(torso,pitch){
   }
   return;
  }
+ if(torso.querySelector('[data-profile-waist]'))return;
  clip.dataset.bowRestClip||=clip.getAttribute('d');
  const hem=garmentTemplate().hem;
  const shortHem=hem<1535,top=shortHem?hem-14:1408;
@@ -528,8 +529,12 @@ function poseWalkingGarment(seconds,root=document,weight=1){
 }
 function poseWalking(seconds,root=document,weight=1){
  poseWalkingGarment(seconds,root,weight);
+ const view=artworkView(),waist=root.querySelector('#torso [data-profile-waist]');
+ const reach=waist?bodyHeight()*Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
+ const fit=waist?profileWaistFit(seconds,weight,reach):null;
+ if(fit)waist.setAttribute('d',profileWaistBridge(fit));
  const occlusion=root.querySelector('#torso [data-leg-occlusion]');
- if(occlusion)occlusion.setAttribute('d',garmentLegClipPath(seconds));
+ if(occlusion)occlusion.setAttribute('d',garmentLegClipPath(seconds,view,weight,fit));
  const turn=cameraDirections[artworkView()]||0,profile=bodyBottomProfile();
  for(const leg of root.querySelectorAll('#torso [data-rig-leg]')){
   const side=+leg.dataset.rigLeg,g=walkingStep(seconds,side,weight);

@@ -210,10 +210,12 @@ function bodyRigSvg(pose=state.pose,view=artworkView(),full=state.framing==='ful
   silhouetteInk('armInk','<feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="16" intercept="-.7"/></feComponentTransfer>')+'</defs>';
  // In a turned view, the far arm sits behind both the bodice and lower body.
  const farArm=turn?`<g data-far-arm-layer>${arm(far)}</g>`:'';
- const lowerBody=full?`<defs><clipPath id="garmentLegClip"><path data-leg-occlusion d="${garmentLegClipPath(0,view)}"/></clipPath></defs>
+ const fit=full&&sideCut?profileWaistFit():null;
+ const lowerBody=full?`<defs><clipPath id="garmentLegClip"><path data-leg-occlusion d="${garmentLegClipPath(0,view,1,fit)}"/></clipPath></defs>
   <g clip-path="url(#garmentLegClip)">
    <g data-lower-body transform="${lower}">${rigLegSvg(far,pose,view)+rigLegSvg(near,pose,view)}</g>
-   <g data-rig-pelvis transform="${lower}">${rigFill(pelvis,state.trouserColour)+rigDetail(`M${centre} 1450 V1515`,3)}</g>
+   ${fit?`<g data-rig-pelvis><path data-profile-waist fill="${state.trouserColour}" d="${profileWaistBridge(fit)}"/></g>`
+     :`<g data-rig-pelvis transform="${lower}">${rigFill(pelvis,state.trouserColour)+rigDetail(`M${centre} 1450 V1515`,3)}</g>`}
   </g>`:'';
  const skirt=full&&bottomProfile().skirt?`<g data-moving-garment data-cloth-hem="${bottomProfile().hem}">${bodySurfaceSvg(bottomSkirtSvg(),view)}</g>`:'';
  const straps=!sideCut&&garmentTemplate().sleeve===0?`<g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(sleevelessStrapsSvg(),view)}</g>`:'';

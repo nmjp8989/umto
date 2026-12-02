@@ -109,9 +109,41 @@ const BOTTOMS={
 };
 
 function bottomProfile(){const p=BOTTOMS[state.bottom]||BOTTOMS.straight;return garmentDesign().template==='dress'&&p.skirt?BOTTOMS.leggings:p;}
+// Share the shirt's hem landmarks between the trouser waist and its clip.
+function profileWaistFit(seconds=0,weight=1,kneeReach=0){
+ const t=garmentTemplate();
+ if(t.hem>=1535||bottomProfile().skirt)return null;
+ const {front,back,h}=sideGarmentCut(t,state.shirt),project=bodySurfaceProjection('profileLeft');
+ const phase=seconds*Math.PI*2/1.2,sway=12*Math.sin(phase)*weight;
+ const progress=UmtoMotion.clamp((h-1400)/Math.max(120,h-1400));
+ const swing=x=>x+progress*(sway+(x-627)*.035*weight*(1-Math.cos(phase*2)))
+  -UmtoMotion.smooth((h-1450)/270)*UmtoMotion.clamp((690-x)/280)*kneeReach*.78;
+ const y=h+5*Math.sin(phase*2)*weight*progress;
+ const a=swing(project(front,h))+4,b=swing(project(back,h))-4;
+ return {a,b,y};
+}
+function profileWaistBridge(fit){
+ const {a,b,y}=fit,center=(a+b)/2;
+ // Continue the cloth edge into the hip and bury the tapered end in the thighs.
+ return `M${a+12} ${y-24} Q${center} ${y-10} ${b-12} ${y-24}
+  C${b-3} ${y-12} ${b} ${y+24} ${b+2} ${y+61}
+  C${b+6} ${y+109} ${b-10} ${y+140} ${b-37} ${y+179}
+  Q${center} ${y+208} ${a+51} ${y+169}
+  C${a+18} ${y+137} ${a+7} ${y+86} ${a+5} ${y+59}
+  C${a+3} ${y+25} ${a-1} ${y-12} ${a+12} ${y-24}Z`;
+}
 // Hide the covered leg area using the actual curved hem, with an underlap.
 // Clip in torso coordinates: legs have a separate length transform.
-function garmentLegClipPath(seconds=0,view=artworkView()){
+function garmentLegClipPath(seconds=0,view=artworkView(),weight=1,fit=useSideBodice(view)?profileWaistFit(seconds,weight):null){
+ if(fit){
+  const {a,b,y}=fit,center=(a+b)/2;
+  return `M${a+8} ${y-26} Q${center} ${y-14} ${b-8} ${y-26}
+   C${b} ${y-12} ${b+1} ${y+36} ${b+5} ${y+78}
+   C${b+9} ${y+146} ${b+57} ${y+203} ${b+146} ${y+277}
+   L2254 4000 H-1000 L${a-174} ${y+277}
+   C${a-55} ${y+203} ${a+4} ${y+146} ${a+3} ${y+78}
+   C${a+2} ${y+26} ${a-1} ${y-12} ${a+8} ${y-26}Z`;
+ }
  if(view==='profileLeft'){
   const t=garmentTemplate(),cut=sideGarmentCut(t,state.shirt),short=t.hem<1535;
   const phase=seconds*Math.PI*2/1.2,project=bodySurfaceProjection(view);
