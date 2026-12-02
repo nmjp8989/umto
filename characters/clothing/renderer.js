@@ -224,8 +224,8 @@ function garmentBodiceSvg(){
   const x=width=>627+sign*width,waistY=1210+(hem-1210)*.39;
   if(state.shirt==='playsuit'){
    // Curved ribs and a soft seat make a continuous shape down to the legs.
-   if(reverse)return `C${x(228)} 1460 ${x(235)} 1395 ${x(230)} 1333 C${x(226)} 1276 ${x(211)} 1227 ${x(201)} 1194`;
-   return `C${x(211)} 1227 ${x(226)} 1276 ${x(230)} 1333 C${x(235)} 1395 ${x(228)} 1460 ${x(half)} ${hem}`;
+   if(reverse)return `C${x(218)} 1460 ${x(231)} 1391 ${x(231)} 1333 C${x(231)} 1275 ${x(212)} 1227 ${x(201)} 1194`;
+   return `C${x(212)} 1227 ${x(231)} 1275 ${x(231)} 1333 C${x(231)} 1391 ${x(218)} 1460 ${x(half)} ${hem}`;
   }
   if(reverse)return `C${x(half)} ${hem-50} ${x(waist)} ${waistY+64} ${x(waist)} ${waistY} C${x(waist)} ${waistY-36} ${x(195)} 1236 ${x(201)} 1194`;
   return `C${x(195)} 1236 ${x(waist)} ${waistY-36} ${x(waist)} ${waistY} C${x(waist)} ${waistY+64} ${x(half)} ${hem-50} ${x(half)} ${hem}`;
@@ -409,17 +409,19 @@ function sideGarmentCut(t,key){
  const waist=key==='hanbok'?1164:key==='anarkali'?1226:1342;
  const flared=dress&&!['qipao','shiftDress','aoDai','kurtaDress','sweaterDress'].includes(key);
  const playsuit=key==='playsuit';
- const front=playsuit?418:431-t.flare*(flared?.82:.53);
+ const front=playsuit?424:431-t.flare*(flared?.82:.53);
  // Fitted side hems settle around the hip. Long skirts and coats keep their drape.
  const back=t.hem<1535?754+Math.min(12,t.flare*.45):777+t.flare*(flared?1.14:.76);
  const chest=loose?414:434,backWaist=loose?785:754;
- const waistFront=playsuit?398:loose?422:451,underarm=t.sleeve===0?'Q709 1032 701 1098 Q703 1140 756 1170':'Q731 997 758 1023 Q793 1050 785 1117 Q778 1148 775 1170';
+ const waistFront=playsuit?409:loose?422:451,underarm=t.sleeve===0?'Q709 1032 701 1098 Q703 1140 756 1170':'Q731 997 758 1023 Q793 1050 785 1117 Q778 1148 775 1170';
  const necks={round:'Q502 1022 493 1047 Q553 1061 660 993',v:'Q503 1024 465 1120 Q537 1075 660 993',scoop:'Q491 1056 486 1084 Q554 1103 660 993',high:'Q571 1009 660 993',hood:'Q512 1032 488 1059 Q582 1068 660 993',collar:'Q524 1020 502 1043 Q560 1050 660 993',henley:'Q501 1034 498 1052 Q560 1059 660 993',lapel:'Q497 1053 453 1167 Q541 1088 660 993',wrap:'Q501 1045 474 1110 Q533 1062 660 993'};
  const straps=key==='camisole'||key==='sundress';
  const neckline=straps?'Q524 1060 490 1122 Q562 1142 616 1092 L654 997 L669 997 L642 1107 Q663 1122 687 1101':necks[t.neck]||necks.round;
  const leading=straps?`M542 990 ${neckline} L701 1032 Q714 1074 706 1118 Q713 1156 756 1170`:`M542 990 ${neckline} Q680 999 701 1005 ${underarm}`;
  const skirtDrop=h-waist,roundHem=Math.min(34,skirtDrop*.3);
- const edge=`C775 1226 ${backWaist} ${waist-48} ${backWaist} ${waist} C${backWaist} ${waist+skirtDrop*.42} ${back+(h<1535?0:12)} ${h-roundHem} ${back} ${h} Q622 ${h+26} ${front} ${h} C${front-9} ${h-roundHem} ${waistFront} ${waist+skirtDrop*.37} ${waistFront} ${waist} C${waistFront} ${waist-43} ${chest} 1275 ${chest} 1222 C${chest-23} 1193 ${chest-12} 1139 ${chest+5} 1100 Q478 1031 542 990Z`;
+ const edge=playsuit?
+  `C775 1220 771 1280 773 1342 C775 1422 766 1480 ${back} ${h} Q622 ${h+18} ${front} ${h} C407 1474 408 1407 409 1342 C410 1277 423 1223 435 1188 Q456 1065 542 990Z`:
+  `C775 1226 ${backWaist} ${waist-48} ${backWaist} ${waist} C${backWaist} ${waist+skirtDrop*.42} ${back+(h<1535?0:12)} ${h-roundHem} ${back} ${h} Q622 ${h+26} ${front} ${h} C${front-9} ${h-roundHem} ${waistFront} ${waist+skirtDrop*.37} ${waistFront} ${waist} C${waistFront} ${waist-43} ${chest} 1275 ${chest} 1222 C${chest-23} 1193 ${chest-12} 1139 ${chest+5} 1100 Q478 1031 542 990Z`;
  return {outline:leading+' '+edge,neckline,h,front,back,waist,waistFront,backWaist,flared,loose};
 }
 function sideClothLine(d,colour,width,opacity=1){

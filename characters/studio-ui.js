@@ -350,6 +350,8 @@ for(let i=premadeCharacters.length-1;i>=0;i--)if(retiredGalleryPresets.has(prema
 const characterBasePresets=Object.entries(CHARACTER_BASES).map(([bodyType,{label,example}])=>{
  const preset=premadeCharacters.find(p=>p.id===example);
  const changes={...preset.changes,bodyType};
+ if(bodyType==='tallStout')Object.assign(changes,{head:'balanced',headSize:100});
+ if(bodyType==='tallStoutFemale')Object.assign(changes,{head:'oval',headSize:99,shirt:'cardigan',shirtColour:'#86619a'});
  if(bodyType==='baby')Object.assign(changes,{
   head:'soft',headSize:94,eyeStyle:'naturalToddler',shirt:'playsuit',bottom:'joggers',
   shirtColour:'#79b9aa',trouserColour:'#79b9aa',shoeColour:'#f3ecdc',backgroundColour:'#eaf4ef'

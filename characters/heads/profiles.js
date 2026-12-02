@@ -16,7 +16,7 @@ function fittedHeadSvg(id,art,preset=state.head,size=state.headSize,view=artwork
  // while leaving the close-up/headshot artwork and feature registration intact.
  const bodyFit=(state.framing==='full'?.94:1)*bodyShapeProfile().head;
  const w=p.w*s*bodyFit,h=p.h*s*bodyFit;
- const x=bodyHeadOffsetX(view),y=bodyHeadShift(view);
+ const x=bodyHeadOffsetX(view,w),y=bodyHeadShift(view);
  if(w===1&&h===1&&y===0&&x===0)return art;
  return `<g data-head-fit="${preset}" transform="translate(${x} ${y}) translate(627 890) scale(${w} ${h}) translate(-627 -890)">${art}</g>`;
 }

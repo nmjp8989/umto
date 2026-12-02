@@ -17,12 +17,21 @@ const BODY_PROFILES={
 const CHARACTER_BASES={
  male:{label:'Male',example:'adult-sam',profile:{...BODY_PROFILES.classic,shoulder:1.06,hip:.96}},
  xlMale:{label:'XL Male',example:'adult-marcus',profile:{...BODY_PROFILES.fullBelly,shoulder:1.21,arm:1.22,profileWaist:1.19,profileBelly:47,profileChest:14}},
- tallStout:{label:'Tall & Stout',example:'adult-jun',profile:{shoulder:1.27,chest:1.30,waist:1.18,hip:1.14,arm:1.25,leg:1.13,height:1.17,head:.98,foot:1.04,profileDepth:1.02,profileWaist:1.14,profileChest:29,profileBelly:22}},
+ tallStout:{label:'Tall & Stout Male',example:'adult-jun',profile:{
+  shoulder:1.26,chest:1.32,waist:1.28,hip:1.20,arm:1.20,leg:1.16,height:1.15,
+  head:1,headDrop:25,foot:1.04,matchThreeQuarterNeck:true,
+  profileDepth:1.01,profileWaist:1.19,profileChest:23,profileBelly:34,profileHeadForward:11
+ }},
+ tallStoutFemale:{label:'Tall & Stout Female',example:'adult-carmen',profile:{
+  shoulder:1.09,chest:1.22,waist:1.19,hip:1.31,arm:1.09,leg:1.16,height:1.13,
+  head:.99,headDrop:23,foot:.99,matchThreeQuarterNeck:true,
+  profileDepth:1.01,profileWaist:1.16,profileChest:27,profileBelly:27,profileHeadForward:12
+ }},
  boy:{label:'Boy',example:'kid-amir',profile:{...BODY_PROFILES.child,shoulder:.84}},
  baby:{label:'Baby',example:'toddler-milo',profile:{
   shoulder:.54,chest:.64,waist:.79,hip:.85,arm:.70,leg:.85,
-  height:.41,head:.69,foot:.52,headDrop:23,
-  profileDepth:.91,profileWaist:.81,profileBelly:40,profileHeadForward:32,profileHeadDrop:12
+  height:.41,head:.69,foot:.52,headDrop:23,matchThreeQuarterNeck:true,
+  profileDepth:.91,profileWaist:.84,profileBelly:21,profileHeadForward:32,profileHeadDrop:12
  }},
  female:{label:'Female',example:'adult-priya',profile:{...BODY_PROFILES.classic,shoulder:.91,waist:.86,hip:1.08,arm:.88,leg:.94,height:.95}},
  xlFemale:{label:'XL Female',example:'adult-carmen',profile:{...BODY_PROFILES.rounded,shoulder:1.02,chest:1.18,waist:1.45,hip:1.40,profileWaist:1.18,profileBelly:33,profileChest:19}},
@@ -43,8 +52,13 @@ function bodyHeadShift(view=artworkView()){
  return (2239.36-890)*(1-bodyHeight())+(build.headDrop??0)+profileDrop;
 }
 function bodyHeadPivot(view=artworkView()){return 900+bodyHeadShift(view);}
-function bodyHeadOffsetX(view=artworkView()){
- return useSideBodice(artworkView(view))?-(bodyShapeProfile().profileHeadForward??0):0;
+function bodyHeadOffsetX(view=artworkView(),headWidth=1){
+ const canonical=artworkView(view),build=bodyShapeProfile();
+ if(useSideBodice(canonical))return -(build.profileHeadForward??0);
+ if(!build.matchThreeQuarterNeck||canonical==='front')return 0;
+ const turn=cameraDirections[canonical]||0;
+ // Keep the turned facial centre over the neck after both layers are scaled.
+ return (bodyCameraX(627,turn)-627)*bodyViewScale(canonical)-(cameraX(627,turn)-627)*headWidth;
 }
 function bodyShapeX(x,y,profile=false){
  const p=bodyShapeProfile(),anchors=[[830,1],[960,1],[1000,p.shoulder],[1210,p.chest??p.shoulder],[1400,profile?(p.profileWaist??p.waist):p.waist],[1550,p.hip],[2454,p.hip]];

@@ -102,7 +102,7 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const preset=headPresets[state.head]||headPresets.balanced;
  const size=Math.max(75,Math.min(103,state.headSize??100))/100;
  const fit=(state.framing==='full'?.94:1)*bodyShapeProfile().head;
- const hx=627+bodyHeadOffsetX(view)+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
+ const hx=627+bodyHeadOffsetX(view,preset.w*size*fit)+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
  const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift(view);
  const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot(view);
  const dx=(hx-627)*Math.cos((pose.yaw||0)*Math.PI/180);
@@ -112,7 +112,7 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const bodyScale=bodyViewScale(view);
  let fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
  let fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale+
-  bodyHeadOffsetX(view)*UmtoMotion.smooth((1030-sourceY)/140)+
+  (useSideBodice(view)?bodyHeadOffsetX(view)*UmtoMotion.smooth((1030-sourceY)/140):0)+
   (pose.waistLean||0)*(fixedY-profileWaistY());
  if(pose.waistPitch){
   const drop=pose.matha?.drop||0;
