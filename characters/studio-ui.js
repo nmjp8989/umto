@@ -350,7 +350,7 @@ for(let i=premadeCharacters.length-1;i>=0;i--)if(retiredGalleryPresets.has(prema
 const characterBasePresets=Object.entries(CHARACTER_BASES).map(([bodyType,{label,example}])=>{
  const preset=premadeCharacters.find(p=>p.id===example);
  const changes={...preset.changes,bodyType};
- if(bodyType==='baby')changes.eyeStyle='naturalToddler';
+ if(bodyType==='baby')Object.assign(changes,{head:'soft',headSize:94,eyeStyle:'naturalToddler',shirt:'crew',bottom:'joggers'});
  return {id:'base-'+bodyType,name:label,category:preset.category,changes,base:true};
 });
 const libraryCategories={bases:'Character bases',all:'All',world:'World',mine:'My Characters',kids:'Kids',adults:'Adults',elders:'Elders',custom:'Custom'};

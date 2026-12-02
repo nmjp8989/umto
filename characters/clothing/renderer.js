@@ -127,13 +127,14 @@ function garmentWaistFit(view=artworkView(),seconds=0,weight=1,kneeReach=0){
 function garmentWaistBridge(fit){
  const {a,b,y,center}=fit;
  if(!fit.profile){
-  return `M${a+12} ${y-24} Q${center} ${y-10} ${b-12} ${y-24}
-   C${b} ${y-10} ${b+2} ${y+22} ${b} ${y+56}
+  const top=Math.min(y-24,1430);
+  return `M${a+12} ${top} Q${center} ${top+12} ${b-12} ${top}
+   C${b} ${top+14} ${b+2} ${y+22} ${b} ${y+56}
    C${b-2} ${y+99} ${b-25} ${y+146} ${b-52} ${y+166}
    C${center+65} ${y+191} ${center+34} ${y+204} ${center} ${y+204}
    C${center-34} ${y+204} ${center-65} ${y+191} ${a+52} ${y+166}
    C${a+25} ${y+146} ${a+2} ${y+99} ${a} ${y+56}
-   C${a-2} ${y+22} ${a} ${y-10} ${a+12} ${y-24}Z`;
+   C${a-2} ${y+22} ${a} ${top+14} ${a+12} ${top}Z`;
  }
  const middle=(a+b)/2;
  // Continue the cloth edge into the hip and bury the tapered end in the thighs.
