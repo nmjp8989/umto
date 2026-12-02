@@ -87,6 +87,7 @@ function adjustedFeatureSvg(id,art,view){
 // its neck, shoulders, waist and hips. Height is anchored at the standing sole.
 state.bodyType='classic';catalogs.bodyType=Object.fromEntries(Object.entries(BODY_PROFILES).map(([k,p])=>[k,p.label]));
 catalogs.head=Object.fromEntries(Object.entries(headPresets).map(([k,p])=>[k,p.label]));
+function profileWaistY(){return 2239.36+(1450-2239.36)*bodyHeight();}
 // The crown follows the fitted head; below the jaw the same cloth settles onto
 // the torso projection. Its two gold edges end at the shoulder drape's anchors.
 // Pinning these ends also lets a nod flex the neck folds without lifting the
@@ -99,12 +100,13 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const hx=627+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
  const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift();
  const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot();
- const dx=(hx-627)*(1-.075*(pose.yaw||0));
+ const dx=(hx-627)*Math.cos((pose.yaw||0)*Math.PI/180);
  const movingX=627+dx*cos-(hy-pivot)*sin+(pose.x||0);
  const movingY=pivot+dx*sin+(hy-pivot)*cos+(pose.y||0);
  const bodyScale=(state.framing==='full'?.94:1)*(view==='profileLeft'?.64:1);
- const fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale;
  const fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
+ const fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale+
+  (pose.waistLean||0)*(fixedY-profileWaistY());
  const t=Math.max(0,Math.min(1,(sourceY-830)/205)),weight=t*t*(3-2*t);
  return {x:(movingX+(fixedX-movingX)*weight-377)/5,y:(movingY+(fixedY-movingY)*weight-210)/5};
 }
@@ -387,24 +389,26 @@ const reactionHeadIds=[...cameraAnimatedLayerIds,'face'];
 function reactionHeadTransform(p,id){
  let transform=`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`;
  if(!p.yaw)return transform;
- const facing=cameraDirections[artworkView()],depth=(id==='eyeGroup'||id==='eyebrowGroup')?9:id==='glassesGroup'?5:0;
- return transform+` translate(627 0) scale(${1-.075*p.yaw} 1) translate(${-627+facing*depth*p.yaw} 0)`;
+ const radians=p.yaw*Math.PI/180;
+ const depth={eyeGroup:48,eyebrowGroup:48,glassesGroup:50}[id]||0;
+ return transform+` translate(${627+Math.sin(radians)*depth} 0) scale(${Math.cos(radians)} 1) translate(-627 0)`;
 }
 function reactionPose(key,seconds,period=3.6,release=3){
  const t=((seconds%period)+period)%period,active=UmtoMotion.smooth((release-t)/.4),rise=UmtoMotion.smooth(t/.32),weight=active*rise;
  const blink=t>2.82&&t<2.96;
  const pose={mouth:'closed',eyes:blink?'closed':'open',brows:'neutral',x:0,y:0,angle:0,body:0};
- if(key==='smile')Object.assign(pose,{mouth:'smile',eyes:blink?'closed':'happy',brows:'raised',angle:Math.sin(t*2.5)*1.4*weight,y:-3*Math.sin(t*2.5)*weight,body:Math.sin(t*2.5)*.6*weight});
+ if(key==='smile')Object.assign(pose,{mouth:'smile',mouthFrom:'closed',mouthMix:UmtoMotion.smooth(t/.58)*active,eyes:blink?'closed':'happy',brows:'neutral',angle:-1.5*weight});
  if(key==='laugh'){
-  const beat=Math.sin(t*15),burst=t<2.6;
-  Object.assign(pose,{mouth:burst&&beat>-.35?'laugh':'smile',eyes:burst&&beat>.25?'closed':'happy',brows:'raised',y:burst?-Math.abs(beat)*9*weight:0,angle:Math.sin(t*5)*1.7*weight,body:burst?-Math.abs(beat)*3*weight:0});
+  const burst=(center,width)=>Math.exp(-(((t-center)/width)**2));
+  const laugh=burst(.70,.20)+.87*burst(1.19,.22)+.64*burst(1.81,.29);
+  Object.assign(pose,{mouth:'laugh',mouthFrom:'smile',mouthMix:Math.min(1,laugh),eyes:blink?'closed':'happy',brows:'raised',y:-8*laugh,angle:2.6*laugh,body:-3*laugh});
  }
  if(key==='sad')Object.assign(pose,{mouth:'sad',eyes:blink?'closed':'sleepy',brows:'sad',angle:-2.5*weight,y:(5+2*Math.sin(t*2.3))*weight,body:2*Math.sin(t*2.3)*weight});
  if(key==='surprise')Object.assign(pose,{mouth:t<1.7?'O':'U',eyes:blink?'closed':'surprised',brows:'raised',y:-6*weight,angle:Math.sin(t*3)*.7*weight,body:-2*weight});
  if(key==='angry')Object.assign(pose,{mouth:t<1.8?'MBP':'closed',eyes:blink?'closed':'open',brows:'angry',x:Math.sin(t*17)*2*weight,y:2*weight,angle:Math.sin(t*7)*.65*weight,body:Math.sin(t*3)*.6*weight});
  if(key==='calm'){
   const settle=UmtoMotion.smooth(t/1.1)*active;
-  pose.eyes=weight>.78?'closed':weight>.12?'sleepy':'open';
+  pose.eyes=blink?'closed':'open';
   pose.y=7*settle;
   pose.angle=1.8*settle;
  }
@@ -454,6 +458,7 @@ function reactionTick(now){
  for(const id of reactionHeadIds)document.getElementById(id).setAttribute('transform',reactionHeadTransform(p,id));
  document.getElementById('torso').setAttribute('transform',`translate(0 ${p.body.toFixed(3)})`);
  poseChunniDrape({headwearBack:document.getElementById('headwearBack'),headwearFront:document.getElementById('headwearFront')},p,p.body+(p.postureOffset||0));
+ poseProfileWaist(document.getElementById('torso'),p.waistLean);
  poseHeadshotArms(p,(now-reaction.started)/1000);
  reaction.raf=requestAnimationFrame(reactionTick);
 }

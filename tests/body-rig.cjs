@@ -87,6 +87,25 @@ const result=await p.evaluate(async()=>{
    }
   }
  }finally{Object.assign(state,beforeProfile);cameraView=previousView;render();}
+ // These performances must retain a visible iris between blinks.
+ for(const key of ['nod','shake','listen','smile','laugh','calm','delight','bow','stretch']){
+  const card=assetGridRig.build('kid-meher','animation',key,key);
+  for(const t of [.17,.64,1.48,2.36]){
+   assetGridRig.paint(card,key,t);
+   if(!card.node.layers.eyeGroup.querySelector('circle'))throw Error('Missing profile iris: '+key+' at '+t);
+  }
+ }
+ const clap=assetGridRig.build('kid-meher','animation','clap','clap');
+ document.body.append(clap.node.svg);
+ try{
+  const palmGap=t=>{
+   assetGridRig.paint(clap,'clap',t);
+   const [a,b]=[...clap.node.svg.querySelectorAll('[data-rig-wrist]')].map(joint=>
+    new DOMPoint(0,51).matrixTransform(joint.getCTM()).matrixTransform(clap.node.svg.getCTM().inverse()));
+   return Math.hypot(a.x-b.x,a.y-b.y);
+  };
+  if(palmGap(.54)<60||palmGap(.82)>24||palmGap(1.09)<60)throw Error('Profile clap lost contact or separation');
+ }finally{clap.node.svg.remove();}
  // Both cameras must paint identical fitted parts and joints at the same time.
  // The right actor carries one reflection outside those animated layers.
  function comparableLayer(layer,prefix){
@@ -101,7 +120,8 @@ const result=await p.evaluate(async()=>{
  for(const [person,part,key,action] of [
   ['kid-meher','hair','indianWaves','talk'],['adult-harpreet','headwear','patialaDastaar','shake'],
   ['adult-omar','beard','sikhTapered','nod'],['kid-meher','dress','hanbok','walk'],
-  ['adult-harpreet','shirt','formalAchkan','explainHeart'],['kid-meher','headwear','chunni','kneel']
+  ['adult-harpreet','shirt','formalAchkan','explainHeart'],['kid-meher','headwear','chunni','kneel'],
+  ['kid-meher','headwear','chunni','bow'],['adult-harpreet','animation','clap','clap']
  ]){
   const left=assetGridRig.build(person,part,key,action,'profileLeft');
   const right=assetGridRig.build(person,part,key,action,'profileRight');

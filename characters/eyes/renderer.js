@@ -48,13 +48,10 @@ function warmAlmondEyesSvg(key){
  const gaze=eyeGaze(key),closed=key==='closed'||key==='blink',happy=key==='happy';
  const wide=key==='surprised'||key==='wide',sleepy=key==='sleepy'||key==='half';
  return [[546,-1],[711,1]].map(([cx,side])=>{
-  const w=57,upper=wide?48:sleepy?17:33,lower=wide?35:sleepy?15:23;
+  const w=57,upper=wide?48:sleepy?17:33,lower=wide?35:sleepy?15:happy?17:23;
   const tilt=side*-0.035;
   const wrap=art=>`<g transform="translate(${cx} 607) matrix(1 ${tilt} 0 1 0 0)">${art}</g>`;
-  if(closed||happy){
-   const arch=happy?-32:12;
-   return wrap(line(`M-${w} 1 Q-4 ${arch} ${w} 1`,6.5)+(happy?`<path d="M-35 -5 Q0 -24 35 -5" fill="none" stroke="#9c6446" stroke-width="2.5" opacity=".45"/>`:''));
-  }
+  if(closed)return wrap(line(`M-${w} 1 Q-4 12 ${w} 1`,6.5));
   const top=`M-${w} 2 C-42 ${-upper*.78} -19 ${-upper} 1 ${-upper} C23 ${-upper} 43 ${-upper*.72} ${w} 2`;
   const contour=`${top} C40 ${lower*.86} 19 ${lower} 0 ${lower} C-24 ${lower} -42 ${lower*.73} -${w} 2Z`;
   const id=`warm-eye-${cx}-${key}`,dx=gaze.x*21,dy=gaze.y*13-2,r=wide?24:sleepy?23:26;
@@ -78,18 +75,14 @@ const naturalEyeProfiles={
 };
 function naturalPortraitEyesSvg(key,style){
  const p=naturalEyeProfiles[style],gaze=eyeGaze(key),closed=key==='closed'||key==='blink',happy=key==='happy',wide=key==='surprised'||key==='wide',sleepy=key==='sleepy'||key==='half';
- const w=p.w,up=wide?p.up*1.32:sleepy?p.up*.55:p.up,low=wide?p.low*1.22:sleepy?p.low*.70:p.low;
+ // A smile lifts the cheek and lower lid slightly; the iris stays visible.
+ const w=p.w,up=wide?p.up*1.32:sleepy?p.up*.55:p.up,low=p.low*(wide?1.22:sleepy?.70:happy?.77:1);
  const fmt=n=>Number(n.toFixed(2));
  const curve=(start,control1,control2,end)=>'C'+[control1,control2,end].map(v=>v.map(fmt).join(' ')).join(' ');
  return [[546,-1],[711,1]].map(([cx,side])=>{
   const tilt=-side*p.tilt,wrap=a=>`<g transform="translate(${cx} 607) matrix(1 ${tilt} 0 1 0 0)">${a}</g>`;
   const stroke=(d,c,width,opacity=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${width}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  if(closed||happy){
-   const arch=happy?-p.up*.94:p.low*.46;
-   let a=stroke(`M-${w} 1 Q0 ${fmt(arch)} ${w} 1`,'#2b201c',p.stroke);
-   if(happy&&p.crease)a+=stroke(`M${fmt(-w*.61)} 5 Q0 ${fmt(arch*.54+7)} ${fmt(w*.61)} 5`,'#a16a51',2.2,.30);
-   return wrap(a);
-  }
+  if(closed)return wrap(stroke(`M-${w} 1 Q0 ${fmt(p.low*.46)} ${w} 1`,'#2b201c',p.stroke));
   // Both corners stay attached as upper/lower lids vary. Curved adult and
   // rounder child contours keep the irises contained even at extreme gaze.
   const shoulder=w*p.round,inner=side*1.5;

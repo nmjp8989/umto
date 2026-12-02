@@ -13,17 +13,17 @@ function animationCardIcon(key){
 }
 const headshotAnimations=[
  ['walk','Walking','🚶','Full body · front & ¾'],['sit','Cross-legged sitting','🧘','Floor sitting · relaxed hands'],['kneel','Kneeling','🧎','Floor kneeling · quiet posture'],
- ['worried','Worried','😟','Concerned brows'],['confused','Confused','😕','Asymmetric brows'],['calm','Calm','😌','Peaceful closed eyes'],['determined','Determined','😤','Focused expression'],['proud','Proud','🙂','Gentle confident smile'],['shy','Shy','☺','Soft smile · downward gaze'],
+ ['worried','Worried','😟','Concerned brows'],['confused','Confused','😕','Asymmetric brows'],['calm','Calm','😌','Soft breathing and a steady gaze'],['determined','Determined','😤','Focused expression'],['proud','Proud','🙂','Gentle confident smile'],['shy','Shy','☺','Soft smile · downward gaze'],
  ['fear','Afraid','😨','Startle and trembling'],['delight','Delighted','🤩','Big smile and joyful bounce'],['relief','Relieved','😮‍💨','Exhale and soften'],['skeptical','Skeptical','🤨','Raised brow and side glance'],['curious','Curious','🧐','Head tilt and searching gaze'],['embarrassed','Embarrassed','😳','Look down and recover'],['disgust','Disgusted','😖','Recoil and grimace'],['astonished','Astonished','😲','Exaggerated wide-eyed shock'],['pout','Pouting','😗','Pursed lips and sulk'],
  ['smile','Smiling','😊','Friendly & warm'],['sad','Sad','😔','A gentle sigh'],
  ['laugh','Laughing','😂','Head & shoulder bounce'],['eyeRoll','Rolling eyes','🙄','Up, around & back'],
  ['wink','Winking','😉','A playful wink'],['surprise','Surprised','😮','Wide-eyed reaction'],
  ['angry','Angry','😠','Frown & head shake'],['think','Thinking','🤔','Look up & consider'],
- ['nod','Yes / nod','🙂','An approving nod'],['shake','No / head shake','😕','Side-to-side motion'],
+ ['listen','Listening','👂','Lean in and hold eye contact'],['nod','Yes / nod','🙂','An approving nod'],['shake','No / head shake','😕','Side-to-side motion'],
  ['wave','Hello / wave','👋','Raised hand & wrist wave'],['explain','Explaining','💬','Open-palm arm gesture'],
  ["explainLeft","Explain · left hand","🫲","One palm; other arm resting"],["explainRight","Explain · right hand","🫱","One palm; other arm resting"],["explainAlternate","Explain · alternate","💬","Alternate hands between ideas"],["explainGentle","Explain · gently","🤲","Small inviting gesture"],["explainEmphasis","Explain · emphasize","☝","Index finger and emphasis"],["explainCompare","Explain · compare","⚖","Both hands weigh ideas"],["explainCount","Explain · count","☝","Raise one finger and nod"],["explainPresent","Explain · present","🫴","Sweep toward a subject"],["explainHeart","Explain · sincerely","💛","Hand over heart · other palm open"],
  ['seva','Seva / offering','🤲','Both palms offer · gentle bow'],['bless','Blessing','🙏','Raised open palm · calm smile'],
- ['clap','Clapping','👏','Both palms meet · cheerful'],['stretch','Stretching','🙆','Arms overhead · big yawn'],
+ ['clap','Clapping','👏','Both palms meet · cheerful'],['stretch','Stretching','🙆','Reach, hold and release'],
  ['shrug','Shrugging','🤷','Both palms up'],['celebrate','Celebrating','🙌','Both arms lifted'],
  ['sleepy','Sleepy','😴','Slow blink & head dip'],
  ['point','Pointing','☝','One finger · presenter'],['bow','Thank-you bow','🙇','Full body · gentle bow'],
@@ -39,6 +39,110 @@ function applyAnimationFraming(key=chosenAnimation){
 }
 function syncAnimationFraming(){document.querySelectorAll('[data-animation-framing]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animationFraming===svg.dataset.animationFrame)));}
 
+// A stroke of an action, with its own rise, hold and recovery.
+function heldBeat(t,start,peak,release,end){
+ return UmtoMotion.smooth((t-start)/(peak-start))*(1-UmtoMotion.smooth((t-release)/(end-release)));
+}
+const waistGroups=new WeakMap();
+function poseProfileWaist(torso,lean){
+ let group=waistGroups.get(torso);
+ if(!lean){
+  if(group){group.replaceWith(...group.children);waistGroups.delete(torso);}
+  return;
+ }
+ if(!group||!torso.contains(group)){
+  const arm=torso.querySelector('[data-rig-arm]');
+  if(!arm)return;
+  const socket=arm.parentElement,layers=[...socket.parentElement.children];
+  group=document.createElementNS(torso.namespaceURI,'g');
+  socket.before(group);group.append(...layers.slice(layers.indexOf(socket)));
+  waistGroups.set(torso,group);
+ }
+ // The upper body follows the hip, while the shoes and the ground shadow stay planted.
+ const width=(state.framing==='full'?.94:1)*.64;
+ const slope=lean*bodyHeight()/width;
+ group.setAttribute('transform',`matrix(1 0 ${slope} 1 ${-1450*slope} 0)`);
+}
+function profileActingPose(key,t,w,p){
+ const blink=t>2.82&&t<2.96;
+ const hand=(pose,view)=>({pose,view}),rest=[-3,0,0];
+ const arms=(far,near)=>{p.arms={left:far,right:near};};
+ const hands=(far,near)=>{p.hands={left:far,right:near};};
+ const restHand=hand('relaxed','edge'),palm=hand('open','palm');
+ const beat=(a,b,c,d)=>heldBeat(t,a,b,c,d);
+ switch(key){
+ case 'nod':{
+  const dip=beat(.19,.60,.70,1.09)+.56*beat(1.20,1.49,1.56,1.96);
+  Object.assign(p,{mouth:'closed',eyes:'open',brows:'neutral',angle:-10*dip,y:1.8*dip,gazeY:16*dip});break;
+ }
+ case 'shake':{
+  // From edge-on, the nose foreshortens in both directions. The visible
+  // eye travels around the cheek while the base of the neck holds still.
+  const turn=19*beat(.12,.52,.62,1.02)-16*beat(.80,1.21,1.30,1.72)+8*beat(1.56,1.92,2.00,2.44);
+  Object.assign(p,{mouth:'closed',eyes:'open',brows:'neutral',yaw:turn,x:turn*.32,y:0,angle:turn*.06,gazeX:turn*.45});break;
+ }
+ case 'listen':
+  Object.assign(p,{mouth:'closed',eyes:'open',brows:'neutral',waistLean:.052*beat(.12,.78,2.35,3.12),angle:-2*w,gazeY:-9*w});break;
+ case 'calm':
+  p.gazeY=6*w;p.body=0;break;
+ case 'delight':{
+  const lift=beat(.18,.52,.67,1.12);
+  Object.assign(p,{eyes:t<.75?'surprised':'happy',mouth:t<.4?'O':'smile',angle:2*lift,y:-10*lift});
+  arms([-18,-72,2],[-25,-105,-3]);hands(hand('cupped','palm'),hand('cupped','palm'));break;
+ }
+ case 'wave':{
+  const sweep=Math.sin((t-.50)*Math.PI*3.4)*beat(.37,.63,1.93,2.25);
+  arms(rest,[-48-4*sweep,-104+4*sweep,21*sweep]);hands(restHand,hand('wave','palm'));break;
+ }
+ case 'celebrate':{
+  const reach=beat(.25,.72,1.78,2.46),echo=beat(.52,.96,1.72,2.32);
+  arms([-41-60*echo,-36+13*echo,6],[-56-55*reach,-63+23*reach,-8]);
+  hands(palm,palm);p.body=-3*reach;p.y=-7*reach;p.angle=3*reach;p.mouth='laugh';p.mouthFrom='smile';p.mouthMix=.7*reach;break;
+ }
+ case 'dance':{
+  const rhythm=Math.sin(2*Math.PI*t/1.8)*w;
+  arms([-32+18*rhythm,-66-18*rhythm,8*rhythm],[-35-20*rhythm,-74+20*rhythm,-9*rhythm]);
+  hands(hand('relaxed','edge'),hand('open','palm'));p.mouth='smile';p.x=6*rhythm;p.angle=2.5*rhythm;p.y=-5*rhythm*rhythm;break;
+ }
+ case 'explainEmphasis':{
+  const accent=beat(.68,.96,1.22,1.68);
+  arms(rest,[-33-12*accent,-112-8*accent,-10]);hands(restHand,hand('point','palm'));break;
+ }
+ case 'seva':{
+  const offer=beat(.26,1.07,1.97,2.71);
+  arms([-23-15*offer,-60+22*offer,-4],[-27-18*offer,-69+27*offer,-9]);
+  hands(hand('cupped','up'),hand('cupped','up'));p.waistLean=.068*offer;p.angle=-3.5*offer;p.gazeY=27*offer;break;
+ }
+ case 'bless':{
+  const release=beat(.83,1.47,1.97,2.56);
+  arms(rest,[-46-9*release,-109+16*release,-8]);hands(restHand,palm);p.gazeY=10*w;break;
+ }
+ case 'clap':{
+  const contact=beat(.55,.79,.84,1.09)+beat(1.10,1.34,1.39,1.66)+beat(1.70,1.98,2.04,2.34);
+  arms([-25,-83,0],[-33+23*contact,-55-43*contact,0]);
+  hands(palm,hand('open','edge'));p.mouth='smile';p.y=-2*contact;break;
+ }
+ case 'stretch':{
+  const reach=beat(.18,1.10,2.01,2.77);
+  // Stretch forward from the shoulders and lengthen the elbows into the hold.
+  arms([-43-58*reach,-55+49*reach,-6],[-40-38*reach,-72+51*reach,5]);
+  hands(hand('relaxed','edge'),hand('open','back'));p.waistLean=.075*reach;p.angle=-2*reach;p.gazeY=14*reach;p.eyes='open';p.mouth='closed';break;
+ }
+ case 'bow':{
+  const incline=beat(.18,1.02,1.58,2.71);
+  p.waistLean=.215*incline;p.angle=-8*incline;p.y=4*incline;p.eyes='open';p.gazeY=48*incline;
+  arms([-4,-12,0],[-6,-25,3]);hands(restHand,hand('relaxed','back'));break;
+ }
+ case 'victory':
+  arms(rest,[-42,-118,-9]);hands(restHand,hand('victory','palm'));p.angle=-2*w;break;
+ case 'fistPump':{
+  const drive=beat(.58,.89,.99,1.46)+.73*beat(1.59,1.90,1.99,2.41);
+  arms(rest,[-24-64*drive,-109+57*drive,0]);hands(restHand,hand('fist','back'));p.y=-5*drive;break;
+ }
+ }
+ if(blink&&!p.wink)p.eyes='closed';
+ if(p.waistLean)p.x+=p.waistLean*(bodyHeadPivot()-profileWaistY());
+}
 function extendAnimationPose(key,t,w,p,armWeight){
  Object.assign(p,{gazeX:state.gazeX||0,gazeY:state.gazeY||0,wink:false,arms:null,hands:null});
  const beat=Math.sin(t*3.4),pulse=(1-Math.cos(t*4))/2;
@@ -55,6 +159,7 @@ function extendAnimationPose(key,t,w,p,armWeight){
  if(key==='wink')Object.assign(p,{mouth:'smile',brows:'raised',wink:t>.5&&t<1.5,angle:-4*w});
  if(key==='think')Object.assign(p,{mouth:'closed',eyes:'open',brows:'raised',gazeX:65*w,gazeY:-75*w,angle:5*w,y:2*beat*w});
  if(key==='nod')Object.assign(p,{mouth:'smile',eyes:'happy',brows:'neutral',y:10*Math.sin(t*5)*w,angle:2*Math.sin(t*5)*w});
+ if(key==='listen')Object.assign(p,{mouth:'closed',eyes:'open',brows:'neutral',angle:2*w,gazeX:18*w});
  if(key==='shake')Object.assign(p,{mouth:'sad',brows:'raised',x:11*Math.sin(t*5)*w,angle:5*Math.sin(t*5)*w});
  if(key==='wave')Object.assign(p,{mouth:'smile',eyes:'happy',brows:'raised',angle:-2*w,arms:{left:[-43-2*Math.sin(t*5.2),-96+5*beat,16*Math.sin(t*7.8)],right:[-3,0,0]}});
  if(key==='explain')Object.assign(p,{mouth:['closed','EE','A','O'][Math.floor(t*6)%4],brows:'raised',angle:beat*w,arms:{left:[-29+4*beat,-84+6*beat,6+5*beat],right:[-24-4*beat,-65-7*beat,-6]},hands:{left:{pose:'palmUp',view:'up'},right:{pose:'point',view:'palm'}}});
@@ -118,18 +223,7 @@ function extendAnimationPose(key,t,w,p,armWeight){
  if(cameraView.startsWith('profile')){
   const direction=cameraDirections[artworkView()];
   const near=direction<0?'right':'left',far=direction<0?'left':'right';
-  if(key==='nod'){
-   // A deliberate dip of the chin, then a smaller answering nod.
-   const pulse=(center,width)=>Math.exp(-((t-center)**2)/(2*width*width));
-   const dip=(pulse(.72,.21)+.66*pulse(1.54,.23))*w;
-   p.angle=direction*10.5*dip;p.y=2*dip;p.gazeY=34*dip;
-  }
-  if(key==='shake'){
-   // Yaw around the neck; the near eye travels slightly across the cheek.
-   const swing=Math.sin((t-.08)*5.5)*Math.exp(-Math.max(0,t-.7)*.74)*w;
-   p.yaw=swing;p.x=direction*4*swing;p.angle=direction*.85*swing;
-   p.gazeX=direction*54*swing;p.mouth='closed';p.brows='neutral';
-  }
+  profileActingPose(key,t,w,p);
   if(key==='talk'||key==='explain'){
    const talking=key==='talk',beat=Math.sin(t*3.4);
    p.arms={[near]:[-41+7*beat,-63-11*beat,-9+5*beat],
@@ -169,7 +263,7 @@ function restoreHeadshotTorso(){poseTalkingArms();}
 function walkingStep(seconds,side,weight=1){
  const t=((seconds/1.2+(side===1?.5:0))%1+1)%1;
  const stance=t<.6,u=stance?t/.6:(t-.6)/.4,A=105;
- const step=UmtoMotion.stride(t,.6,A,55),forward=step.x*weight,lift=step.lift*weight;
+ const step=UmtoMotion.stride(t,.6,A,artworkView()==='profileLeft'?35:55),forward=step.x*weight,lift=step.lift*weight;
  const down=746-lift,dist=Math.hypot(forward,down),upper=380,lower=366;
  const length=upper+lower,delta=dist-length;
  // A smooth maximum with a slight pre-bend avoids the straight-knee cusp.
@@ -183,7 +277,7 @@ function poseWalkingGarment(seconds,root=document,weight=1){
  const groups=root.querySelectorAll('#torso [data-moving-garment]');
  const phase=seconds*Math.PI*2/1.2;
  const profile=artworkView()==='profileLeft';
- const kneeReach=profile?Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
+ const kneeReach=profile?bodyHeight()*Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
  const sway=12*Math.sin(phase)*weight,flutter=5*Math.sin(phase*2)*weight;
  for(const group of groups){const hem=+group.dataset.clothHem||garmentTemplate().hem;
  const progress=y=>Math.max(0,Math.min(1,(y-1400)/Math.max(120,hem-1400)));
@@ -222,12 +316,14 @@ function poseWalking(seconds,root=document,weight=1){
   const side=+leg.dataset.rigLeg,g=walkingStep(seconds,side,weight);
   const ankle=bodyAnkleX(),restKnee=standingKneeX(profile,ankle);
   const front=!turn,stepDepth=g.forward/105;
-  // Recover the screen-space stride lost in the profile torso and hip scales.
+  // The body's vertical scale sets leg length. Give a shorter character
+  // a proportionally shorter forward step in the same sagittal plane.
   const legScale=Number(leg.dataset.legScale)||1;
-  const reach=artworkView()==='profileLeft'?1/(.94*.64*legScale):.72;
+  const sideView=artworkView()==='profileLeft';
+  const reach=sideView?bodyHeight()*.92/(.94*.64*legScale):.72;
   const knee={x:restKnee+(front?8*stepDepth:turn*side*reach*g.kneeForward),y:g.kneeDown};
   const foot={x:ankle+(front?0:turn*side*reach*g.forward),y:g.down};
-  leg.querySelector('[data-leg-surface]').setAttribute('d',legOutline(profile,knee,foot));
+  leg.querySelector('[data-leg-surface]').setAttribute('d',legOutline(profile,knee,foot,sideView));
   if(profile.length)leg.querySelector('[data-shorts]').setAttribute('d',shortsOutline(profile,knee));
   const segment=(dx,dy,length,ox,oy)=>{const d=Math.hypot(dx,dy);return [dy/d,-dx/d,dx/length,dy/length,ox,oy];};
   const upper=segment(knee.x-restKnee,knee.y,380,restKnee,0);
@@ -250,7 +346,12 @@ function poseWalking(seconds,root=document,weight=1){
  }
 }
 
-function poseHeadshotArms(p,seconds=0){if(svg.dataset.animationFrame==='bust'){setBodyArmPose({left:[-3,0,0],right:[-3,0,0]});return;}if(reaction.key==='dance'&&reaction.playing&&state.framing==='full'){poseWalking(seconds*.7,document,UmtoMotion.smooth(seconds/.22));setBodyArmPose(p.arms||restingBodyPose(),p.hands||{});return;}if(reaction.key==='walk'&&reaction.playing&&state.framing==='full')poseWalking(seconds,document,UmtoMotion.smooth(seconds/.22));else setBodyArmPose(p.arms||restingBodyPose(),p.hands||{});}
+function poseDanceSteps(seconds,root=document){
+ const phase=((seconds%3.6)+3.6)%3.6;
+ const weight=.68*heldBeat(phase,0,.38,2.86,3.60);
+ poseWalking(phase*2/3,root,weight);
+}
+function poseHeadshotArms(p,seconds=0){if(svg.dataset.animationFrame==='bust'){setBodyArmPose({left:[-3,0,0],right:[-3,0,0]});return;}if(reaction.key==='dance'&&reaction.playing&&state.framing==='full'){poseDanceSteps(seconds);setBodyArmPose(p.arms||restingBodyPose(),p.hands||{});return;}if(reaction.key==='walk'&&reaction.playing&&state.framing==='full')poseWalking(seconds,document,UmtoMotion.smooth(seconds/.22));else setBodyArmPose(p.arms||restingBodyPose(),p.hands||{});}
 function syncAnimationPlayback(playing){
  const button=document.getElementById('animationPlay');if(button)button.textContent=playing?'Ⅱ Pause':'▶ Replay';
 }
@@ -274,12 +375,15 @@ function animationPoster(key,index){
   const box=clone.getAttribute('viewBox').split(' ').map(Number),bg=clone.querySelector('#background');for(const [i,attr] of ['x','y','width','height'].entries())bg.setAttribute(attr,box[i]);bg.setAttribute('fill','#edf2ef');
   clone.querySelector('#torso').innerHTML=bodyRigSvg(isFloorPosture(key)?key:state.pose,artworkView(),body||gesture);
   const covered=state.headwear&&state.headwear!=='none'&&state.headwear!=='headband';
-  const layers={face:cameraFaceOriginal,hairBack:covered?'':hairBack[state.hair],frontHair:covered?'':hairFront[state.hair],headwearBack:headwearBackSvg(state.headwear||'none'),headwearFront:headwearSvg(state.headwear||'none'),earLeft:ears[state.ears].L,earRight:ears[state.ears].R,eyebrowGroup:browSvg(p.brows),eyeGroup:animationEyesSvg(p),noseGroup:noseSvg(state.nose),beardGroup:jawBeardSvg(p.mouth),mouthGroup:mouthGroupMarkup(p.mouth),moustacheGroup:moustacheSvg(state.moustache,undefined,p.mouth),glassesGroup:glassesSvg()};
+  const from=p.mouthFrom||p.mouth,mix=p.mouthMix??1;
+  const layers={face:cameraFaceOriginal,hairBack:covered?'':hairBack[state.hair],frontHair:covered?'':hairFront[state.hair],headwearBack:headwearBackSvg(state.headwear||'none'),headwearFront:headwearSvg(state.headwear||'none'),earLeft:ears[state.ears].L,earRight:ears[state.ears].R,eyebrowGroup:browSvg(p.brows),eyeGroup:animationEyesSvg(p),noseGroup:noseSvg(state.nose),beardGroup:jawBeardSvg(p.mouth,from,mix),mouthGroup:mouthGroupMarkup(p.mouth,from,mix),moustacheGroup:moustacheSvg(state.moustache,undefined,p.mouth,from,mix),glassesGroup:glassesSvg()};
   for(const [id,art] of Object.entries(layers)){
    const layer=clone.querySelector('#'+id);layer.innerHTML=cameraMarkup(id,art);layer.setAttribute('transform',reactionHeadTransform(p,id));
   }
   poseChunniDrape({headwearBack:clone.querySelector('#headwearBack'),headwearFront:clone.querySelector('#headwearFront')},p,p.postureOffset||0);
-  if(key==='walk'||key==='dance')poseWalking(key==='walk'?.26:.65,clone);
+  poseProfileWaist(clone.querySelector('#torso'),p.waistLean);
+  if(key==='walk')poseWalking(.26,clone);
+  if(key==='dance')poseDanceSteps(1.3,clone);
   if(key!=='walk')setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},clone);
   const ns='http://www.w3.org/2000/svg',crop=document.createElementNS(ns,'clipPath'),rect=document.createElementNS(ns,'rect');crop.id='animationPosterCrop';for(const [i,attr] of ['x','y','width','height'].entries())rect.setAttribute(attr,box[i]);crop.append(rect);clone.querySelector('defs').append(crop);const art=document.createElementNS(ns,'g');art.setAttribute('clip-path','url(#animationPosterCrop)');for(const child of [...clone.children])if(child.tagName.toLowerCase()!=='defs')art.append(child);clone.append(art);
   const ids=new Map();for(const el of clone.querySelectorAll('[id]')){const id=el.id;ids.set(id,'anim-'+index+'-'+id);el.id=ids.get(id);}
@@ -401,6 +505,7 @@ function rebuildSceneCast(){
  scene.nodes=scene.cast.map(createSceneActor);document.getElementById('sceneActors').replaceChildren(...scene.nodes.map(n=>n.svg));layoutSceneActors();paintScene(scene.elapsed);
 }
 function paintSceneActorFace(node,p){
+ poseProfileWaist(node.layers.torso,p.waistLean);
  const eyesKey=[p.eyes,Math.round((p.gazeX||0)/3),Math.round((p.gazeY||0)/3),p.wink].join(':');
  const cache=node.faceParts||(node.faceParts={});
  const update=(id,key,art)=>{if(cache[id]===key)return;node.layers[id].innerHTML=cameraMarkup(id,art());remapSceneRefs(node.layers[id],node.prefix);cache[id]=key;};
@@ -421,9 +526,10 @@ function paintScene(seconds){
   const t=seconds+i*.23,action=actor.action,active=action!=='talk'||!scene.alternate||speaker===i;
   const p=action==='talk'&&scene.alternate&&active
    ? reactionPose(actor.view.startsWith('profile')?'talk':'explain',elapsed,turn,turn)
-   : reactionPose(action==='talk'?(active?(actor.view.startsWith('profile')?'talk':'explain'):'smile'):action==='listen'?'nod':action,t);
+   : reactionPose(action==='talk'?(active?(actor.view.startsWith('profile')?'talk':'explain'):'smile'):action,t);
   if(action==='talk'&&active)Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O','EE','MBP'],t,7));
-  if(action==='walk'||action==='dance')poseWalking(t*(action==='dance'?.7:1),node.scope);
+  if(action==='walk')poseWalking(t,node.scope);
+  if(action==='dance')poseDanceSteps(t,node.scope);
   if(action!=='walk')setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},node.scope);
   paintSceneActorFace(node,p);
   // New hand shapes reference this actor's own skin gradient.

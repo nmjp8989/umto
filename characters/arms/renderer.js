@@ -89,9 +89,10 @@ function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  const pose=arm.dataset.previewHandPose||spec.pose,view=arm.dataset.previewHandView||spec.view||'palm';
  const side=+arm.dataset.rigArm;
  const hand=arm.querySelector('[data-action-hand]'),depth=turn?(side===turn?.86:.96):1;
- const signature=[pose,view,roll,depth].join(':');
+ const profileSide=profileGesture?side:0;
+ const signature=[pose,view,roll,depth,profileSide].join(':');
  if(hand.dataset.signature===signature)return;
- const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'));
+ const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'),profileSide);
  hand.dataset.signature=signature;hand.dataset.actionHand=shape.key;hand.dataset.handSurface=view;
  hand.setAttribute('transform',`scale(${shape.width} 1)`);
  hand.querySelector('[data-arm-skin]').setAttribute('d',shape.d);

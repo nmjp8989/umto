@@ -4,12 +4,23 @@
 // depth left a step on the near side and a protrusion on the far side.
 // A trouser or bare leg has one outside edge from hip to ankle. Standing and
 // walking move the same knee and cuff landmarks on that contour.
-function legOutline(p,knee,foot){
+function legOutline(p,knee,foot,sideView=false){
  const thighSlope=(knee.x-p.hip*.52)/(knee.y+50),shinSlope=(foot.x-knee.x)/(foot.y-knee.y);
  const normalY=-Math.sin(Math.atan((thighSlope+shinSlope)*.5));
  const lower=foot.y-knee.y,calf=p.gathered?1.12:1.02;
  const inner=knee.x-p.knee,outer=knee.x+p.knee,iy=knee.y-normalY*p.knee,oy=knee.y+normalY*p.knee;
  const left=foot.x-p.cuff,right=foot.x+p.cuff;
+ if(sideView){
+  // Both edges pass the kneecap on a common tangent. The cloth can bend
+  // through the joint without the thigh and shin meeting at a sharp corner.
+  const tangent=Math.tan((Math.atan(thighSlope)+Math.atan(shinSlope))*.5);
+  return `M0 -50 H${p.hip}
+   C${p.hip+thighSlope*62} 83 ${outer-tangent*54} ${oy-54} ${outer} ${oy}
+   C${outer+tangent*54} ${oy+54} ${foot.x+p.knee*calf-shinSlope*82} ${foot.y-82} ${right} ${foot.y}
+   Q${foot.x} ${foot.y+(p.gathered?15:5)} ${left} ${foot.y}
+   C${foot.x-p.knee*calf-shinSlope*82} ${foot.y-82} ${inner+tangent*54} ${iy+54} ${inner} ${iy}
+   C${inner-tangent*54} ${iy-54} ${thighSlope*72} 192 0 140Z`;
+ }
  return `M0 -50 H${p.hip}
  C${p.hip+5} 75 ${outer-thighSlope*76} ${oy-76} ${outer} ${oy}
  C${outer+shinSlope*58+5} ${oy+58} ${foot.x+p.knee*calf} ${foot.y-lower*.33} ${right} ${foot.y}
@@ -40,7 +51,7 @@ function rigLegSvg(side,pose,view){
  const scale=(bodyCameraX(627+side*p.hip,turn)-origin)/p.hip;
  const hipX=view==='profileLeft'?origin-scale*ankle*.44:origin;
  return `<g data-rig-leg="${side}" data-leg-scale="${Math.abs(scale)}" transform="translate(${hipX} 1450) scale(${scale} 1)"><g data-rig-hip>`+
- `<path data-leg-surface fill="${colour}"${edge} d="${legOutline(p,knee,foot)}"/>`+
+ `<path data-leg-surface fill="${colour}"${edge} d="${legOutline(p,knee,foot,profile)}"/>`+
  (p.length?`<path data-shorts fill="${fabric}"${edge} d="${shortsOutline(p,knee)}"/>`:'')+
  `<g data-moving-leg-details>${bottomDetailsSvg(p)}</g><g data-rig-knee transform="translate(${knee.x} 380)">${folds}`+
  `<g data-rig-ankle transform="translate(${ankle-knee.x} 360) scale(${turn&&side!==turn?-1:1} 1)">`+

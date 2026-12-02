@@ -47,14 +47,14 @@
   if(action==='stand'&&!['handPose','handSurface'].includes(card.part))return;
   const {node,actor,part,key}=card;
   sceneWithState(actor,()=>{
-   const pose=action==='listen'?'nod':action;
-   const p=reactionPose(pose,t);
+   const p=reactionPose(action,t);
    if(action==='walk'){
     p.y=-3*(1-Math.cos(t*Math.PI*4/1.2));p.mouth='smile';
    }
    if(part==='mouth'){p.mouth=key;p.mouthFrom=key;p.mouthMix=1}
    if(part==='brows')p.brows=key;
-   if(action==='walk'||action==='dance')poseWalking(action==='walk'?t:t*.7,node.scope);
+   if(action==='walk')poseWalking(t,node.scope);
+   if(action==='dance')poseDanceSteps(t,node.scope);
    if(action!=='walk')setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},node.scope);
    if(action!=='stand'){
     paintSceneActorFace(node,p);

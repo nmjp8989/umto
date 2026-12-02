@@ -63,25 +63,36 @@ function silhouetteInk(id,edge){
 const FLOOR_POSTURES=Object.freeze({sit:510,kneel:355});
 function isFloorPosture(key){return Object.hasOwn(FLOOR_POSTURES,key);}
 function floorPostureOffset(key){return (FLOOR_POSTURES[key]||0)*bodyHeight();}
-// The near knee projects forward in profile. A seated foot tucks back under
-// the shin, while a kneeling foot extends behind the pelvis.
-function leftFloorLeg(seated,near,colour,b,waistY){
+// The pelvis bears weight at the back. The near shin crosses the lap and
+// conceals the far ankle, leaving just the far toe visible near the knee.
+function profileSeatedLeg(near,colour,b,waistY){
+ const p=bodyBottomProfile(),skin=state.skinColour;
+ const fill=near?colour:bodyShade(colour==='url(#skinFill)'?skin:colour,.16);
+ const hip=`M541 ${waistY} Q660 ${waistY-8} 690 ${waistY+41}`;
+ const seat=hip+' C696 1501 732 1574 743 1656 C753 1714 735 1758 685 1759 L616 1759 C551 1758 510 1747 459 1740';
+ const outline=seat+' L325 1746 C253 1750 198 1736 194 1689 C190 1648 222 1609 278 1590 C353 1566 421 1570 477 1556 Q516 1516 541 '+waistY+'Z';
+ const shoeScale=.64*b.foot;
+ const shoe=near?`<g data-rig-foot transform="translate(489 1677) rotate(-6) scale(${shoeScale} .46)">${sideShoeSvg(garmentDesign().jutti)}</g>`
+  :`<g data-rig-foot transform="translate(279 1689) scale(${-shoeScale} .49)">${sideShoeSvg(garmentDesign().jutti)}</g>`;
+ const shorts=p.length?rigFill(hip+' C701 1511 719 1549 731 1593 Q648 1623 510 1649 L441 1570 Q508 1533 541 '+waistY+'Z',near?state.trouserColour:bodyShade(state.trouserColour,.13)):'';
+ const shin=near?rigFill('M200 1696 C224 1669 264 1657 319 1657 Q402 1659 488 1668 Q506 1698 502 1723 Q404 1744 315 1745 C248 1747 210 1731 200 1696Z',fill)+rigDetail('M223 1682 C282 1645 387 1664 488 1668 M488 1669 Q502 1695 502 1723',3.4):'';
+ // The far thigh is foreshortened and rests slightly further into the
+ // page; its underside still meets the same supporting plane.
+ const depth=near?'':'translate(627 1759) scale(.83 .96) translate(-627 -1759)';
+ return `<g data-rig-leg="${near?1:-1}" transform="translate(627 0) scale(${b.hip} 1) translate(-627 0) ${depth}">${rigFill(outline,fill)}${shorts}${shoe}${shin}</g>`;
+}
+function profileKneelingLeg(near,colour,b,waistY){
  const x=near?0:31,y=near?0:-18,shade=near?colour:bodyShade(colour,.14);
  // Start the thigh inside the garment, in the folded leg's coordinate system.
  // The hip follows the torso while the drawn knee and shoe stay on the floor.
- const hip=seated
-  ? `M541 ${waistY} Q661 ${waistY-8} 692 ${waistY+41} Q707 ${waistY+78} 703 1515`
-  : `M555 ${waistY} Q648 ${waistY-8} 686 ${waistY+26} Q712 ${waistY+79} 699 1496`;
- const innerHip=seated?`Q475 1490 541 ${waistY}Z`:`Q524 1408 555 ${waistY}Z`;
- const outline=seated
-  ? 'Q726 1593 680 1643 Q644 1672 531 1694 L379 1743 Q249 1767 198 1721 Q176 1690 206 1642 Q256 1568 349 1537'
-  : 'Q703 1566 615 1638 L812 1669 Q848 1678 838 1720 Q830 1754 781 1753 L454 1752 Q358 1750 348 1691 C338 1610 432 1534 485 1464';
- const shortsEdge=seated?'Q702 1552 646 1604 L406 1668 L322 1555':'Q704 1558 611 1641 L470 1613 L449 1534';
+ const hip=`M555 ${waistY} Q648 ${waistY-8} 686 ${waistY+26} Q712 ${waistY+79} 699 1496`;
+ const innerHip=`Q524 1408 555 ${waistY}Z`;
+ const outline='Q703 1566 615 1638 L812 1669 Q848 1678 838 1720 Q830 1754 781 1753 L454 1752 Q358 1750 348 1691 C338 1610 432 1534 485 1464';
+ const shortsEdge='Q704 1558 611 1641 L470 1613 L449 1534';
  const trouser=`${hip} ${outline} ${innerHip}`,thigh=`${hip} ${shortsEdge} ${innerHip}`;
- const seam=seated?'M254 1664 Q334 1630 436 1632 Q514 1635 585 1604':'M378 1676 Q409 1646 484 1651 Q620 1683 753 1698';
- const footX=seated?385:791;
- const shoe=`<g data-rig-foot transform="translate(${footX} 1697) scale(${(seated?-1:1)*.79*b.foot} .51)">${sideShoeSvg(garmentDesign().jutti)}</g>`;
- return `<g data-rig-leg="${near?1:-1}" transform="translate(${x} ${y}) translate(627 0) scale(${b.hip} 1) translate(-627 0)">${seated?'':shoe}${rigFill(trouser,shade)}${bodyBottomProfile().length?rigFill(thigh,state.trouserColour):''}${rigDetail(seam,4)}${seated?shoe:''}</g>`;
+ const seam='M378 1676 Q409 1646 484 1651 Q620 1683 753 1698';
+ const shoe=`<g data-rig-foot transform="translate(791 1697) scale(${.79*b.foot} .51)">${sideShoeSvg(garmentDesign().jutti)}</g>`;
+ return `<g data-rig-leg="${near?1:-1}" transform="translate(${x} ${y}) translate(627 0) scale(${b.hip} 1) translate(-627 0)">${shoe}${rigFill(trouser,shade)}${bodyBottomProfile().length?rigFill(thigh,state.trouserColour):''}${rigDetail(seam,4)}</g>`;
 }
 function profileArmSvg(side,view){
  const art=rigArmSvg(side,view);
@@ -101,7 +112,10 @@ function floorRigSvg(pose,view){
  const fitX=x=>bodyCameraX(627+x*b.hip,turn);
  const lowerScale=seated?1:1.15,lowerShift=ground-1759.36*lowerScale;
  const leg=(side)=>{
-  if(view==='profileLeft')return leftFloorLeg(seated,side===near,colour,b,(1360-lowerShift)/lowerScale);
+  if(view==='profileLeft'){
+   const drawLeg=seated?profileSeatedLeg:profileKneelingLeg;
+   return drawLeg(side===near,colour,b,(1360-lowerShift)/lowerScale);
+  }
   const cx=fitX(0),scale=(fitX(side*100)-cx)/100;
   const art=seated
    ? rigFill('M-12 1435 Q115 1408 202 1480 Q300 1518 319 1600 Q344 1668 287 1701 Q208 1744 69 1730 L-74 1703 Q-103 1672 -66 1647 Q9 1617 106 1612 Q69 1558 -12 1530Z',colour)
