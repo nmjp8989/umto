@@ -62,7 +62,7 @@ function mathaTekPose(t,p,coverPoints=[]){
  // head size and compensates for child, adult, and taller body proportions.
  const preset=headPresets[state.head]||headPresets.balanced;
  const fit=.94*bodyShapeProfile().head*Math.max(75,Math.min(103,state.headSize??100))/100;
- const forehead={x:-154*preset.w*fit,y:-10-385*preset.h*fit};
+ const forehead={x:bodyHeadOffsetX()-154*preset.w*fit,y:-10-385*preset.h*fit};
  let endPitch=0;
  if(bow){
   const points=[forehead,...coverPoints];

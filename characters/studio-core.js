@@ -102,7 +102,7 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const preset=headPresets[state.head]||headPresets.balanced;
  const size=Math.max(75,Math.min(103,state.headSize??100))/100;
  const fit=(state.framing==='full'?.94:1)*bodyShapeProfile().head;
- const hx=627+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
+ const hx=627+bodyHeadOffsetX(view)+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
  const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift();
  const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot();
  const dx=(hx-627)*Math.cos((pose.yaw||0)*Math.PI/180);
@@ -112,6 +112,7 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const bodyScale=bodyViewScale(view);
  let fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
  let fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale+
+  bodyHeadOffsetX(view)*UmtoMotion.smooth((1030-sourceY)/140)+
   (pose.waistLean||0)*(fixedY-profileWaistY());
  if(pose.waistPitch){
   const drop=pose.matha?.drop||0;
@@ -159,12 +160,12 @@ function cameraMarkup(id,original,view=artworkView()){
    if(state.headwear&&state.headwear!=='none'&&state.headwear!=='headband')return '';
    art=profileHairArt(state.hair,id);
   }
-  if(art!==null)return art?fittedHeadSvg(id,adjustedFeatureSvg(id,'<g transform="translate(1254 0) scale(-1 1)">'+art+'</g>',view)):'';
+  if(art!==null)return art?fittedHeadSvg(id,adjustedFeatureSvg(id,'<g transform="translate(1254 0) scale(-1 1)">'+art+'</g>',view),undefined,undefined,view):'';
  }
  if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(original,view);
- return fittedHeadSvg(id,adjustedFeatureSvg(id,projectCameraMarkup(id,original,view),view));
+ return fittedHeadSvg(id,adjustedFeatureSvg(id,projectCameraMarkup(id,original,view),view),undefined,undefined,view);
 }
-function headTile(key){return `<svg viewBox="310 275 635 670" aria-hidden="true">${fittedHeadSvg('face',cameraFaceOriginal,key,100)}</svg>`;}
+function headTile(key){return `<svg viewBox="310 275 635 670" aria-hidden="true">${fittedHeadSvg('face',cameraFaceOriginal,key,100,'front')}</svg>`;}
 
 // Rounded vowels use an articulated upper lip and relaxed lower jaw rather
 // than a scaled outline ring. Each appearance keeps its own proportions.
@@ -232,7 +233,7 @@ function bodySizeTile(key){
  try{
   state.bodyType=key;state.framing='full';
   const face=rigFill('M420 560 Q420 350 627 350 Q834 350 834 560 V680 Q834 890 627 890 Q420 890 420 680Z','url(#skinFill)')+`<circle cx="550" cy="610" r="15" fill="#242025"/><circle cx="704" cy="610" r="15" fill="#242025"/>`+rigDetail('M550 730 Q627 800 704 730',9);
-  const art=bodyRigSvg('straight','front',true)+fittedHeadSvg('face',face),prefix='body-size-'+key+'-';
+  const art=bodyRigSvg('straight','front',true)+fittedHeadSvg('face',face,undefined,undefined,'front'),prefix='body-size-'+key+'-';
   return `<svg viewBox="-200 -200 1654 2600" aria-hidden="true">${art.replace(/id="([^"]+)"/g,(_,id)=>`id="${prefix+id}"`).replace(/url\(#([^)]*)\)/g,(_,id)=>id==='skinFill'?'url(#skinFill)':`url(#${prefix+id})`)}</svg>`;
  }finally{state.bodyType=old;state.framing=frame;}
 }

@@ -18,7 +18,7 @@ const CHARACTER_BASES={
  male:{label:'Male',example:'adult-sam',profile:{...BODY_PROFILES.classic,shoulder:1.06,hip:.96}},
  xlMale:{label:'XL Male',example:'adult-marcus',profile:{...BODY_PROFILES.fullBelly,shoulder:1.21,arm:1.22,profileWaist:1.19,profileBelly:47,profileChest:14}},
  boy:{label:'Boy',example:'kid-amir',profile:{...BODY_PROFILES.child,shoulder:.84}},
- baby:{label:'Baby',example:'toddler-milo',profile:{shoulder:.64,chest:.73,waist:.85,hip:.82,arm:.67,leg:.86,height:.48,head:.72,foot:.60,profileDepth:.91,profileBelly:30}},
+ baby:{label:'Baby',example:'toddler-milo',profile:{shoulder:.64,chest:.73,waist:.85,hip:.82,arm:.67,leg:.86,height:.48,head:.72,foot:.60,profileDepth:.91,profileBelly:30,profileHeadForward:44}},
  female:{label:'Female',example:'adult-priya',profile:{...BODY_PROFILES.classic,shoulder:.91,waist:.86,hip:1.08,arm:.88,leg:.94,height:.95}},
  xlFemale:{label:'XL Female',example:'adult-carmen',profile:{...BODY_PROFILES.rounded,shoulder:1.02,chest:1.18,waist:1.45,hip:1.40,profileWaist:1.18,profileBelly:33,profileChest:19}},
  girl:{label:'Girl',example:'kid-meher',profile:{...BODY_PROFILES.child,hip:.86,arm:.73,height:.68}}
@@ -34,6 +34,9 @@ function bodyViewScale(view=artworkView(),full=state.framing==='full'){
 function bodyHeight(full=state.framing==='full'){return full?bodyShapeProfile().height:1;}
 function bodyHeadShift(){return (2239.36-890)*(1-bodyHeight());}
 function bodyHeadPivot(){return 900+bodyHeadShift();}
+function bodyHeadOffsetX(view=artworkView()){
+ return useSideBodice(artworkView(view))?-(bodyShapeProfile().profileHeadForward??0):0;
+}
 function bodyShapeX(x,y,profile=false){
  const p=bodyShapeProfile(),anchors=[[830,1],[960,1],[1000,p.shoulder],[1210,p.chest??p.shoulder],[1400,profile?(p.profileWaist??p.waist):p.waist],[1550,p.hip],[2454,p.hip]];
  let width=anchors.at(-1)[1];
@@ -57,13 +60,15 @@ function bodyCameraX(x,turn){
 }
 function bodySurfaceProjection(view){
  const turn=cameraDirections[view]||0,profile=useSideBodice(view),build=bodyShapeProfile();
+ const neckOffset=profile?bodyHeadOffsetX(view)/bodyViewScale(view):0;
  const torsoDepth=(y,start,peak,end)=>UmtoMotion.smooth(y<=peak?(y-start)/(peak-start):(end-y)/(end-peak));
  return (x,y)=>{
   const front=profile?UmtoMotion.clamp((690-x)/245):0;
   // Round the belly above the waistband and let the cloth return inward at the hem.
   const belly=(build.profileBelly??0)*UmtoMotion.smooth(torsoDepth(y,1075,1280,1560));
   const chest=build.profileChest?build.profileChest*torsoDepth(y,1020,1155,1320):0;
-  return bodyCameraX(bodyShapeX(x,y,profile),turn)-front*(belly+chest);
+  const neck=neckOffset*UmtoMotion.smooth((1030-y)/140);
+  return bodyCameraX(bodyShapeX(x,y,profile),turn)-front*(belly+chest)+neck;
  };
 }
 function bodySurfaceSvg(art,view,mapY=y=>y,shiftX=()=>0){
