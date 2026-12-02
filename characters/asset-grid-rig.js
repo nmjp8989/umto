@@ -11,13 +11,13 @@
   handPose:['Hands',catalogs.handPose],handSurface:['Hand views',catalogs.handSurface]
  };
  let serial=1000;
- function build(person,part,key,action){
+ function build(person,part,key,action,view='profileLeft'){
   const actor=newSceneActor(person,0),look=actor.appearance;
-  actor.view='profileLeft';actor.action=action;
+  actor.view=view;actor.action=action;
   if(part==='shoe'){
    look.shirt=key==='jutti'?'formalAchkan':'crew';
    Object.assign(look,WARDROBE[look.shirt].outfitDefaults||{});
-  }else{
+  }else if(part!=='animation'){
    look[part==='dress'?'shirt':part]=key;
    if(part==='hair')look.headwear='none';
    if(part==='bottom'&&WARDROBE[look.shirt]?.template==='dress')look.shirt='crew';
@@ -39,7 +39,7 @@
    else arm.dataset.previewHandView=key;
   }
   node.svg.setAttribute('overflow','hidden');
-  node.svg.setAttribute('aria-label',groups[part][0]+' · '+key);
+  node.svg.setAttribute('aria-label',(part==='animation'?'Animation':groups[part][0])+' · '+key);
   const floorDrop=sceneWithState(actor,()=>floorPostureOffset(action));
   return {actor,node,part,key,floorDrop};
  }
@@ -47,11 +47,11 @@
   if(action==='stand'&&!['handPose','handSurface'].includes(card.part))return;
   const {node,actor,part,key}=card;
   sceneWithState(actor,()=>{
-   const p=reactionPose(action,t);
+   const pose=action==='listen'?'nod':action;
+   const p=reactionPose(pose,t);
    if(action==='walk'){
     p.y=-3*(1-Math.cos(t*Math.PI*4/1.2));p.mouth='smile';
    }
-   if(action==='talk')Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O','U','MBP'],t,7));
    if(part==='mouth'){p.mouth=key;p.mouthFrom=key;p.mouthMix=1}
    if(part==='brows')p.brows=key;
    if(action==='walk'||action==='dance')poseWalking(action==='walk'?t:t*.7,node.scope);
@@ -60,13 +60,25 @@
     paintSceneActorFace(node,p);
     node.layers.torso.setAttribute('transform','translate(0 '+p.body+')');
    }
-   for(const hand of node.svg.querySelectorAll('[data-hand-action]'))remapSceneRefs(hand,node.prefix);
+   // poseRigArm updates the existing contour and lines. Their paint servers
+   // were namespaced once when the scene actor was created.
   });
  }
+ const actions=[['stand','Standing'],['talk','Talking'],...headshotAnimations.map(([key,label])=>[key,label])];
+ // Include the scene-only actions and additional hand performances supported by the rig.
+ const gallery=new Map([...Object.entries(sceneActions),...actions]);
+ gallery.delete('stand');
+ for(const [key,label] of Object.entries({blink:'Blink',victory:'Victory sign',thumbsUp:'Thumbs up',stop:'Stop gesture',fistPump:'Fist pump',welcome:'Welcome',okay:'OK sign',pinch:'Pinching',countOne:'Count one'}))gallery.set(key,label);
+ const lead=['talk','walk','nod','shake','explain'];
+ const animations=[...new Set([...lead,...gallery.keys()])].map(key=>[key,gallery.get(key)]);
  window.assetGridRig={
   people:premadeCharacters.map(({id,name})=>[id,name]),
   groups:Object.entries(groups).map(([part,[label,options]])=>({part,label,options:Object.entries(options).map(([key,value])=>[key,typeof value==='string'?value:value.label||key])})),
-  actions:[['stand','Standing'],['talk','Talking'],...headshotAnimations.map(([id,label])=>[id,label])],
-  build,paint
+  actions,animations,
+  build,paint,
+  setFacing(card,view){
+   card.actor.view=view;
+   applyFacing(card.node.svg,view);
+  }
  };
 })();

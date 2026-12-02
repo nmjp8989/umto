@@ -2,8 +2,8 @@
 // Shared natural eye component. Preserve the common face registration.
 function eyeGaze(key){
  // Neutral gaze follows the face yaw; deliberate looks and expression offsets remain available.
- const turn=cameraDirections[cameraView]||0,offset=(state.gazeX||0)/100;
- const mirror=cameraView==='profileLeft'?-1:1;
+ const turn=cameraDirections[artworkView()]||0,offset=(state.gazeX||0)/100;
+ const mirror=artworkView()==='profileLeft'?-1:1;
  return {x:mirror*(key==='left'?-1:key==='right'?1:Math.max(-1,Math.min(1,turn*.8+offset))),y:Math.max(-1,Math.min(1,(state.gazeY||0)/100))};
 }
 

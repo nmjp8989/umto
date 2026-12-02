@@ -20,7 +20,7 @@
    reaction:reactionPose,
    face:paintSceneActorFace,
    proportions:BODY_RIG,
-   direction:view=>cameraDirections[view]||0
+   direction:view=>cameraDirections[artworkView(view)]||0
   });
   parent.postMessage({type:'umto-native-rig-ready'},location.origin);
   return;

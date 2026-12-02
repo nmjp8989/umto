@@ -66,14 +66,14 @@ const profileHairArt=(()=>{
   return shape(`M48 28 Q${x+2} 27 ${x} 62 ${curves[type]}Z`)+line(lines[type]);
  }
  const lengths={
-  longStraight:['smooth','natural',170,7,'straight'],longSideSweep:['sweep','deep',169,9,'feather'],longBluntBangs:['smooth','blunt',163,7,'straight'],
+  longSideSweep:['sweep','deep',169,9,'feather'],
   longSoftWaves:['airy','middle',171,10,'wave'],longWavyBangs:['waves','soft',165,11,'wave'],longLooseCurls:['waves','natural',170,14,'curls'],
   volumeCurls:['plush','curly',165,20,'curls'],shoulderCurls:['curls','curly',136,10,'curls'],shoulderLayers:['layers','swept',134,8,'feather'],
   shoulderStraight:['smooth','middle',130,4,'straight'],shoulderBangs:['parted','blunt',131,5,'straight'],chinBob:['smooth','natural',119,6,'bob'],
   bobSide:['sweep','deep',117,6,'bob'],bobBangs:['smooth','blunt',116,8,'bob'],angledBob:['parted','swept',123,5,'angle'],
   wavyLob:['waves','middle',132,8,'lob'],layeredLob:['layers','deep',130,6,'feather'],softLongLayers:['layers','natural',163,11,'feather'],
   curlyBangs:['curls','curly',151,12,'curls'],asymmetricCurls:['plush','deep',129,12,'curls'],long:['waves','natural',156,9,'wave'],
-  shoulderWave:['airy','swept',137,7,'lob'],indianSilky:['parted','middle',196,9,'straight'],indianWaves:['waves','middle',194,14,'wave'],mullet:['layers','jagged',139,3,'feather']
+  shoulderWave:['airy','swept',137,7,'lob'],mullet:['layers','jagged',139,3,'feather']
  };
  const shortCuts={
   shortTucked:['slick','tucked'],crop:['close','jagged'],classicShort:['smooth','combed'],sidePart:['parted','swept'],
@@ -89,11 +89,11 @@ const profileHairArt=(()=>{
  const sculpted={
   quiff:['M20 106 C8 99 7 78 9 62 Q11 34 36 27 Q51 25 62 14 Q72 3 68 -1 Q83 4 87 14 Q98 24 87 40 Q85 46 84 50','raised','M41 32 Q63 30 74 15 M61 34 Q75 30 79 22'],
   sweptSpikes:['M20 106 Q9 100 9 87 L4 90 L8 69 L1 73 L11 54 L6 53 L22 36 L14 35 L38 24 L32 21 L54 20 L66 9 L66 18 L82 10 L79 22 L92 21 L85 36 L91 36 L84 51','jagged','M22 53 L39 39 M41 37 L57 29 M67 30 L79 23'],
-  spiked:['M20 106 Q8 99 10 78 L6 81 L13 59 L8 60 L20 43 L17 32 L29 38 L30 18 L40 29 L49 3 L54 27 L66 8 L67 28 L80 16 L79 35 L91 29 L84 51','jagged','M36 41 L38 34 M49 33 L51 18 M63 37 L65 31'],
+
   punkSpikes:['M20 106 L7 97 L-5 101 L5 82 L-12 83 L4 67 L-17 60 L10 49 L-7 31 L25 35 L13 8 L39 25 L43 -7 L52 16 L70 -8 L68 18 L92 2 L79 27 L104 25 L85 41 L96 44 L84 53','jagged','M17 51 L7 48 M30 38 L23 29 M48 28 L46 17 M65 27 L67 19'],
   windswept:['M20 106 Q11 102 10 90 L0 95 L8 79 L-4 83 L5 70 L-8 74 L3 56 L-6 57 Q8 44 18 40 L4 38 Q20 30 37 27 L23 23 Q43 17 53 21 Q74 12 85 33 L84 51','swept','M12 57 Q31 34 51 33 M27 34 Q41 27 54 27'],
   sweptWave:['M20 106 Q8 98 9 81 Q3 60 15 43 Q14 27 35 25 Q42 13 57 19 Q67 20 77 12 Q91 15 90 27 Q96 34 87 42 L84 51','swept','M29 38 Q44 28 55 31 Q68 33 79 24'],
-  afro:['M20 107 Q9 116 2 106 Q-12 111 -15 99 Q-29 96 -23 82 Q-37 74 -28 61 Q-38 49 -24 40 Q-28 24 -10 23 Q-8 6 10 9 Q17 -6 32 0 Q44 -13 58 -4 Q73 -12 82 3 Q99 -1 105 15 Q121 18 117 34 Q129 45 118 56 Q124 72 110 78 Q103 87 90 82 Q90 69 83 66','curly','M-15 40 Q-9 32 -2 35 M13 16 Q21 9 28 13 M45 10 Q54 4 61 12 M80 16 Q90 14 93 22 M100 39 Q110 44 103 52 M0 86 Q-8 83 -6 74']
+
  };
  const barePatch='M20 106 Q7 96 10 77 Q10 64 17 55 Q23 49 30 48 Q26 55 23 60 Q38 55 42 60 Q36 64 34 75 L33 82 Q27 77 24 85 Q22 92 26 98Z';
  const tuft='M35 26 Q43 25 48 22 Q45 13 51 9 Q49 18 56 18 Q66 11 64 5 Q79 15 68 25 Q59 30 49 27 L40 30Z';
@@ -164,12 +164,12 @@ const profileHairArt=(()=>{
    seam(edge,.85)+line(`M37 75 Q27 90 28 ${depth-13}`,.58);
  }
  const locks={
-  longStraight:[128,'straight'],longSideSweep:[141,'angle'],longBluntBangs:[124,'straight'],
+  longSideSweep:[141,'angle'],
   longSoftWaves:[129,'curl'],longWavyBangs:[131,'curl'],longLooseCurls:[124,'curl'],
   shoulderLayers:[118,'angle'],shoulderStraight:[121,'straight'],shoulderBangs:[119,'straight'],
   chinBob:[118,'straight'],bobSide:[122,'angle'],bobBangs:[114,'straight'],angledBob:[129,'angle'],
   wavyLob:[124,'curl'],layeredLob:[125,'angle'],softLongLayers:[131,'angle'],asymmetricCurls:[116,'curl'],
-  long:[125,'curl'],shoulderWave:[121,'curl'],indianSilky:[142,'straight'],indianWaves:[134,'curl']
+  long:[125,'curl'],shoulderWave:[121,'curl'],
  };
  const clippedSides={
   buzz:'M20 105 C10 99 9 82 11 65 Q13 43 30 31 C47 18 66 23 76 37 Q82 46 81 53 Q73 40 64 40 Q51 41 45 54 Q37 64 28 69 Q20 79 20 91Z',
@@ -177,6 +177,53 @@ const profileHairArt=(()=>{
   mohawk:'M19 104 Q12 98 11 82 Q10 66 17 52 Q22 43 28 41 Q41 36 49 39 Q37 51 32 63 Q28 72 23 78 Q19 87 22 99Z'
  };
  function stubble(d){return `<path d="${d}" fill="${fill}" opacity=".32"/>`;}
+ // These cuts have different front, temple and nape shapes in the catalog.
+ // Draw their complete side silhouettes in the same units as their front art.
+ const shapedCuts={
+  longStraight:{
+   back:'M11 45 C2 62 -1 91 0 118 C0 141 0 161 -3 172 Q2 176 12 174 Q24 177 38 170 L42 121 Q44 91 53 58Z',
+   backLines:'M6 86 C3 110 6 142 4 160 M18 128 Q20 150 16 167',
+   front:'M8 104 C2 82 1 63 4 47 C7 22 20 6 39 2 Q52 -2 62 3 C78 6 88 23 87 43 Q85 53 81 58 Q79 46 75 41 Q69 35 64 38 C51 44 45 63 44 82 C43 103 44 123 42 141 Q42 157 46 168 Q36 164 33 152 Q32 165 35 176 C24 172 18 160 16 144 Q11 124 8 104Z',
+   frontLines:'M58 5 Q57 19 62 34 M52 11 C35 17 24 32 19 49 M36 42 C24 63 22 94 23 117 M36 104 Q33 132 38 151'
+  },
+  longBluntBangs:{
+   back:'M16 35 C4 59 -1 86 0 116 L-1 164 L8 169 L12 166 L20 173 L36 165 L43 101 L52 51Z',
+   backLines:'M7 87 C5 111 8 140 6 158 M18 120 Q18 144 16 163',
+   front:'M7 102 C0 72 3 43 10 28 C19 9 34 -1 52 0 C74 -1 87 17 88 39 L86 60 Q79 62 73 61 L72 55 L70 62 Q61 63 54 61 L52 57 L51 65 C47 82 47 109 47 133 L49 164 L44 160 L41 172 L37 167 L35 176 Q24 172 19 154 C16 145 12 124 7 102Z',
+   frontLines:'M25 34 Q30 15 46 9 M52 9 Q62 27 60 48 M66 17 Q76 31 77 51 M29 74 Q24 105 31 151'
+  },
+  sleekLob:{
+   back:'M10 46 C2 71 2 103 7 124 Q10 137 17 143 Q28 148 44 143 C39 129 40 110 46 81 L60 50Z',
+   backLines:'M9 91 Q9 120 19 136',
+   front:'M7 89 C3 73 3 48 12 31 C22 10 38 4 52 6 Q76 4 85 27 Q90 39 84 54 Q79 45 72 41 Q60 39 54 48 Q45 63 43 85 C41 112 45 132 52 149 Q42 147 33 140 Q26 137 22 130 C13 117 10 102 7 89Z',
+   frontLines:'M54 9 Q53 23 59 38 M48 14 Q30 23 23 44 M26 66 C20 96 27 122 40 138'
+  },
+  pixieSweep:{
+   back:'M14 58 C9 73 12 91 9 100 L16 97 L18 107 L25 101 L29 92 L37 72Z',
+   front:'M12 85 C6 71 6 54 11 41 C18 24 32 13 48 12 Q67 10 80 22 C89 32 90 43 86 54 L83 61 Q80 55 78 49 Q72 58 59 63 Q65 54 65 50 C56 57 46 68 38 73 L34 85 Q31 79 27 80 L24 88 L21 94 L19 90 L16 95Z',
+   frontLines:'M23 36 Q35 20 51 21 M65 23 C57 25 47 33 40 43 M73 29 Q66 42 54 52 M18 55 Q14 68 18 77'
+  },
+  spiked:{
+   front:'M18 100 Q10 93 10 80 C6 65 7 49 17 37 L18 25 L26 31 L30 12 Q34 13 39 24 L47 2 Q52 10 54 22 L64 8 L65 24 L76 17 L76 29 Q88 35 86 49 L83 59 Q78 45 70 44 Q58 43 50 52 Q41 63 36 70 L33 84 Q29 78 25 84 Q22 90 25 97 L21 102Z',
+   frontLines:'M20 52 Q24 38 31 36 M35 34 L38 26 M46 33 Q49 22 48 15 M60 34 L62 27 M72 39 Q76 40 78 44'
+  },
+  afro:{
+   front:'M17 104 Q9 106 4 101 Q-7 106 -11 97 Q-22 97 -23 86 Q-33 82 -29 70 Q-37 63 -30 53 Q-35 42 -25 36 Q-28 25 -15 22 Q-15 8 -2 10 Q3 -3 17 1 Q24 -10 36 -6 Q48 -15 59 -7 Q71 -13 80 -3 Q88 -4 91 9 Q102 10 101 22 Q110 29 104 38 Q108 46 99 51 Q100 60 91 61 Q87 65 82 60 L80 55 Q78 49 70 48 Q63 44 56 50 Q47 50 44 60 Q37 64 36 76 L32 82 Q26 77 24 85 Q21 92 24 98Z',
+   frontLines:'M-18 50 Q-22 43 -15 39 Q-10 38 -10 31 M-4 19 Q3 15 7 18 M18 10 Q20 4 28 5 M42 6 Q48 2 53 6 M72 7 Q80 5 84 12 M89 22 Q96 24 95 32 M94 44 Q95 47 91 50 M-19 78 Q-18 85 -12 85 M3 92 Q7 97 13 92 M20 56 Q17 50 22 46 M54 26 Q58 22 63 25'
+  },
+  indianSilky:{
+   back:'M12 36 C1 55 0 77 0 102 L-1 165 Q-3 199 -1 226 Q2 234 12 235 Q24 238 36 232 C39 213 40 182 39 158 Q37 124 47 90 L58 48Z',
+   backLines:'M6 78 C3 116 7 161 4 213 M17 121 C16 155 20 191 16 225 M29 172 Q29 202 26 224',
+   front:'M15 92 C7 84 4 70 5 52 C5 29 17 12 34 5 Q48 -1 58 0 Q79 2 86 26 Q90 43 84 56 Q79 48 75 43 Q70 38 64 38 C54 37 44 45 40 56 Q34 68 35 82 Q31 78 27 82 Q25 85 26 94 L23 90 L20 98Z',
+   frontLines:'M56 3 Q52 18 60 35 M49 7 C33 11 20 25 15 45 M43 20 C27 32 23 49 22 62 M64 8 Q76 16 80 33'
+  },
+  indianWaves:{
+   back:'M12 37 C-1 52 -7 73 -3 91 C3 107 0 119 -6 132 C-14 149 -13 162 -6 178 C0 192 -1 202 -4 215 Q-6 231 11 240 Q21 244 28 234 Q35 233 39 225 C32 211 32 199 37 183 Q44 161 37 145 Q29 130 39 111 C47 94 41 77 50 62 L56 48Z',
+   backLines:'M4 65 C-1 82 11 100 7 115 C4 132 -6 141 -4 156 M7 137 C2 152 5 162 11 175 C19 189 11 205 9 216 Q8 229 15 233 M25 153 C32 168 27 185 24 194',
+   front:'M17 98 Q10 101 9 91 Q3 86 6 76 C0 61 1 47 7 34 Q12 17 27 12 Q37 -1 52 4 Q60 -1 69 6 C83 13 90 33 85 53 L82 60 Q79 52 75 46 Q69 40 63 42 Q50 39 43 51 Q41 63 34 67 Q31 73 35 81 L32 86 Q30 79 26 83 Q24 86 26 94 Q24 97 23 100 L21 95Z',
+   frontLines:'M55 7 Q54 19 59 27 Q62 33 62 37 M47 11 Q37 11 33 20 Q29 26 22 29 Q14 34 13 47 M40 27 Q35 38 29 41 Q22 44 21 56 M66 10 Q78 19 79 29'
+  }
+ };
  const styles=Object.create(null);
  for(const [key,[c,f,y,w,type]] of Object.entries(lengths))styles[key]=[loose(y,w,type),cap(c,f)+(locks[key]?templeLock(...locks[key]):'')];
  for(const [key,[c,f]] of Object.entries(shortCuts))styles[key]=['',cap(c,f)+(shortDetails[key]?line(shortDetails[key]):'')];
@@ -190,6 +237,10 @@ const profileHairArt=(()=>{
  for(const [key,draw] of Object.entries(partial))styles[key]=['',draw()];
  for(const [key,[c,f,rear]] of Object.entries(ties))styles[key]=[rear(),cap(c,f)];
  for(const [key,draw] of Object.entries(hats))styles[key]=['',draw()];
+ for(const [key,cut] of Object.entries(shapedCuts)){
+  const rear=cut.back?shape(cut.back)+(cut.backLines?line(cut.backLines):''):'';
+  styles[key]=[rear,shape(cut.front)+line(cut.frontLines)];
+ }
  return (key,layer)=>{
   const pair=styles[key];
   if(!pair)return null;

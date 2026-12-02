@@ -3,25 +3,6 @@
 // Cloth coordinates are anchored at the forehead (85,66) and near ear (38,96).
 // The camera reflects this side elevation for a character facing left.
 const sideWrapPatterns={
- dastaar:{
-  shell:'M16 88 C6 77 5 59 10 44 Q19 17 42 9 Q59 3 78 8 Q91 14 94 30 Q99 48 91 64 Q81 61 72 63 Q53 69 35 83 Q24 91 19 95Z',
-  bands:[
-   'M13 82 Q40 55 92 47 L92 56 Q51 61 21 91Z',
-   'M8 69 Q38 43 94 34 L95 42 Q50 47 11 78Z',
-   'M8 55 Q37 33 89 21 L93 29 Q47 37 8 63Z',
-   'M13 40 Q40 22 79 11 L86 16 Q49 24 10 48Z'
-  ]
- },
- punjabiTurban:{
-  shell:'M16 88 Q5 81 3 66 Q-1 48 10 33 Q24 13 43 10 Q60 6 83 11 L96 23 Q102 42 95 59 Q87 59 76 63 Q49 74 25 93 Q20 96 16 88Z',
-  bands:[
-   'M9 82 Q32 66 62 56 L97 43 L94 52 Q55 64 18 90Z',
-   'M5 71 Q32 55 64 44 L98 32 L99 38 Q44 56 7 77Z',
-   'M4 61 Q33 44 66 34 L94 23 L97 28 Q44 45 4 66Z',
-   'M5 50 Q35 34 86 15 L90 20 Q44 37 4 56Z',
-   'M10 37 Q36 22 65 12 L78 13 Q40 26 7 43Z'
-  ]
- },
  keski:{
   shell:'M16 89 Q8 80 10 62 C10 41 21 24 39 20 Q58 12 77 20 Q89 25 91 44 L89 64 Q74 61 57 69 Q39 78 24 90 Q20 94 16 89Z',
   bands:[
@@ -47,37 +28,73 @@ const sideWrapPatterns={
    'M14 35 Q46 31 74 18 L81 23 Q52 38 10 43Z'
   ]
  },
- keskiRaised:{
-  shell:'M16 89 Q5 77 9 53 Q12 24 31 10 Q48-3 67 3 Q88 7 92 32 Q96 48 89 63 C67 64 48 72 26 90Z',
-  bands:[
-   'M10 77 Q43 58 91 45 L91 54 Q49 65 17 86Z',
-   'M8 64 Q41 44 93 32 L94 39 Q50 51 9 72Z',
-   'M11 49 Q44 28 87 18 L91 25 Q49 37 9 57Z',
-   'M18 33 Q41 17 75 8 L82 12 Q48 24 14 40Z'
-  ]
- },
- patialaDastaar:{
-  shell:'M15 88 L4 77 Q-3 59 3 43 Q10 24 26 16 Q42 9 56 8 Q76 5 87 0 Q97 8 100 22 Q104 39 97 57 L87 61 Q72 63 59 69 L29 87 Q21 94 15 88Z',
-  bands:[
-   'M7 79 L35 64 Q63 50 99 37 L98 47 Q53 62 17 87Z',
-   'M2 68 Q29 53 56 43 L101 25 L102 33 Q57 50 4 75Z',
-   'M1 55 Q28 42 59 30 Q82 22 99 14 L101 21 Q57 39 1 63Z',
-   'M5 42 Q28 30 56 22 Q80 13 92 6 L96 11 Q63 27 3 49Z',
-   'M16 27 Q40 16 59 12 Q75 8 86 3 L88 5 Q70 14 53 18 Q33 23 10 33Z'
-  ]
- }
 };
 
 // A turn's exposed upper lip catches light. The shaded lower lip gets occluded
 // by the next turn at the rear and tapers into the front tuck.
 const profileWrapFinish={
- dastaar:'M92 32 Q88 43 72 55 Q86 51 95 42Z',
- punjabiTurban:'M96 23 Q88 30 80 32 Q92 31 99 28Z',
  keski:'M86 25 Q82 30 70 33 Q81 33 89 29Z',
  womensKeski:'M84 21 Q82 28 71 34 Q82 32 89 26Z',
  keskiGol:'M88 33 Q83 38 76 40 Q85 40 90 37Z',
- keskiRaised:'M86 15 Q81 22 68 27 Q80 25 90 20Z',
- patialaDastaar:'M87 1 Q88 8 81 16 Q92 13 96 10 Q93 5 87 1Z'
+};
+
+// Each outline is built from the cloth turns themselves. The exposed
+// forehead band sits behind them; the last turn overlaps the near ear.
+const foldedProfileWraps={
+ dastaar:{
+  lining:'M16 85 Q13 69 18 48 Q30 17 59 14 Q81 10 93 30 Q91 51 86 63 Q83 61 78 62 Q58 69 32 92Z',
+  crown:'M12 60 Q6 44 15 30 Q24 13 44 8 Q63 1 74 4 Q86 7 94 23 L91 43 Q59 62 22 71Z',
+  turns:[
+   'M12 51 Q23 31 43 20 Q55 13 66 7 C50 23 39 34 30 49 L18 65 Q10 62 12 51Z',
+   'M9 62 C18 46 39 30 58 22 Q76 14 86 14 Q90 17 94 25 C67 30 35 52 15 75 Q10 71 9 62Z',
+   'M11 74 C29 55 47 41 69 33 Q86 26 93 23 Q98 26 96 32 C86 36 70 44 56 55 Q35 70 20 86 Q11 83 11 74Z',
+   'M14 83 Q32 66 50 56 C70 43 84 40 96 31 L98 41 Q97 49 88 55 C75 57 55 68 40 81 L25 95 Q17 93 14 83Z',
+   'M24 91 C42 72 63 59 80 53 Q94 48 98 40 Q97 54 90 61 Q73 62 55 74 Q35 88 29 96Z'
+  ],
+  tuck:'M88 16 Q93 18 95 25 L96 33 Q94 38 88 41 Q90 34 90 31 Q93 24 88 16Z',
+  creases:'M23 48 Q40 30 61 18 M32 60 Q58 38 85 28 M36 69 Q62 47 86 40 M73 62 Q86 56 90 52'
+ },
+ punjabiTurban:{
+  lining:'M15 90 L12 63 Q18 32 48 17 Q77 8 96 35 Q92 58 86 63 Q80 60 75 64 Q49 79 29 97Z',
+  crown:'M7 66 Q0 44 14 22 Q29 2 59 0 Q80-2 91 11 L98 32 Q93 41 77 47Z',
+  turns:[
+   'M6 53 Q11 32 27 17 Q39 7 52 4 Q29 23 22 42 L13 62Z',
+   'M4 64 Q14 44 33 29 Q49 15 76 4 L84 7 Q65 15 41 35 Q24 48 11 69Z',
+   'M5 73 Q18 48 52 29 Q74 16 86 7 L93 13 C88 25 73 33 49 45 Q29 57 13 79Z',
+   'M8 80 Q26 58 48 47 C66 38 90 23 93 13 L98 22 Q97 35 78 44 Q43 61 20 87Z',
+   'M12 85 Q33 64 55 54 Q88 37 98 23 L101 31 Q101 40 89 48 Q52 67 25 94Z',
+   'M19 91 Q44 69 64 59 Q90 47 100 34 Q101 43 97 50 Q94 54 83 58 Q57 70 34 93 L28 98Z'
+  ],
+  tuck:'M86 7 Q93 10 96 16 L100 28 Q98 32 95 34 Q97 27 92 20 Q93 18 86 7Z',
+  creases:'M20 53 Q39 32 61 20 M33 56 Q55 39 76 29 M45 61 Q67 48 84 38 M75 63 Q87 56 91 51'
+ },
+ keskiRaised:{
+  lining:'M17 88 Q7 64 18 41 Q31 19 56 18 Q81 12 90 34 Q91 54 86 63 Q75 61 59 70 L26 93Z',
+  crown:'M18 46 Q20 26 34 17 Q37 2 47-4 C61-12 76-5 78 10 Q91 17 91 36 Q72 57 28 62Z',
+  turns:[
+   'M34 21 Q50 9 74 6 Q80 8 81 14 Q51 17 34 28Z',
+   'M16 43 Q32 24 54 21 Q72 19 83 12 Q89 17 91 24 C84 31 63 34 47 39 Q24 45 14 58Z',
+   'M11 66 Q13 48 30 39 Q53 29 79 28 L91 23 Q95 28 93 37 Q78 45 60 49 Q37 55 18 73Z',
+   'M14 78 Q29 62 46 55 Q67 46 81 42 Q90 39 94 33 Q96 45 91 52 Q82 58 69 61 Q43 68 23 88Z',
+   'M20 85 Q38 71 54 65 Q78 57 91 51 L90 60 Q72 62 59 70 L29 92Z'
+  ],
+  tuck:'M86 23 Q91 24 93 30 Q94 35 90 39 Q91 32 86 29Z',
+  creases:'M45 8 Q57 0 69 0 M25 48 Q40 37 63 33 M27 64 Q43 52 63 47 M48 67 Q67 60 80 54'
+ },
+ patialaDastaar:{
+  lining:'M13 92 L9 61 Q26 20 57 10 Q81 5 96 28 Q96 56 86 65 Q84 62 81 60 Q63 70 42 88 L26 100Z',
+  crown:'M3 71 L3 46 Q4 20 25 9 C39 1 53-2 64-2 Q80-4 88 5 Q98 10 101 25 L99 44 Q65 58 22 83Z',
+  turns:[
+   'M3 49 Q6 34 16 24 Q34 8 55 3 Q62 1 67 0 Q51 15 28 29 Q15 39 5 56Z',
+   'M3 62 Q8 39 30 27 Q42 20 59 16 Q77 11 87 4 Q95 7 98 15 C82 26 68 29 51 37 Q22 48 7 70Z',
+   'M3 73 Q9 55 29 45 Q43 37 60 32 C78 27 95 21 98 15 Q104 22 102 31 C96 35 84 39 72 41 Q48 47 29 62 Q14 72 10 82Z',
+   'M4 80 Q17 63 38 52 Q53 44 76 39 Q93 36 102 30 Q104 37 100 44 Q92 49 78 51 Q49 57 30 72 L14 90Z',
+   'M8 86 Q29 68 47 61 C62 55 82 52 94 46 Q99 43 101 40 Q104 47 99 53 Q91 59 79 59 Q61 60 46 72 L23 97Z',
+   'M16 91 Q28 78 45 71 Q60 64 76 62 Q91 60 97 53 Q95 61 88 65 Q80 67 71 66 Q56 71 39 87 L27 100Z'
+  ],
+  tuck:'M96 15 C99 18 103 23 102 30 Q99 36 91 39 Q91 35 96 29 Q98 23 96 15Z',
+  creases:'M15 33 Q28 18 45 13 M11 53 Q24 36 46 30 M17 63 Q38 45 63 40 M22 74 Q44 55 70 50 M46 73 Q62 63 77 62'
+ }
 };
 
 function profileHeadwearLayer(id,key,colour=state.headwearColour){
@@ -86,6 +103,14 @@ function profileHeadwearLayer(id,key,colour=state.headwearColour){
  const shape=(d,fill,outline='none',width=1)=>`<path d="${d}" fill="${fill}" stroke="${outline}" stroke-width="${width}" stroke-linejoin="round"/>`;
  const line=(d,stroke,width,opacity=1)=>`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;
  const place=art=>`<g transform="translate(355 175) scale(5)" data-profile-cover="${key}">${art}</g>`;
+ const folded=foldedProfileWraps[key];
+ if(folded){
+  if(!front)return '';
+  const under=shape(folded.lining,bodyShade(colour,.39),'#30282c',.8);
+  const crown=shape(folded.crown,colour,deep,1.05);
+  const turns=folded.turns.map((d,i)=>shape(d,bodyShade(colour,i%2===0?.07:.01),deep,.77)).join('');
+  return place(under+crown+turns+shape(folded.tuck,shade,deep,.53)+line(folded.creases,'#fff6e8',.6,.34));
+ }
  if(wrap){
   if(!front)return '';
   const bands=wrap.bands.map(d=>{
@@ -116,10 +141,18 @@ function profileHeadwearLayer(id,key,colour=state.headwearColour){
 function leftChunniLayer(id,cloth=state.headwearColour){
  const shade=bodyShade(cloth,.22);
  if(id==='headwearBack'){
-  const back='M22 48 C25 27 43 15 65 18 C91 19 106 42 107 68 Q109 117 110 155 Q111 169 103 180 C90 173 78 171 68 173 Q41 182 17 175 L5 170 Q26 148 40 122 Q49 102 45 76 Q42 55 22 48Z';
-  return `<g transform="translate(377 210) scale(5)" data-chunni-back="">${coveringShape(back,cloth,1.2)}${coveringLines('M90 49 C101 85 95 125 104 163',shade,1.4)}</g>`;
+
+  const back='M22 43 C23 26 43 14 63 14 C90 13 108 35 112 60 C117 88 108 114 114 145 Q117 165 129 186 Q109 194 94 186 Q81 179 70 178 Q46 180 23 181 Q11 181 2 172 Q20 156 37 148 C53 135 62 110 64 91 C65 69 60 48 42 42 Q32 40 22 43Z';
+  return `<g transform="translate(377 210) scale(5)" data-chunni-back="">${coveringShape(back,cloth,1.05)}${coveringLines('M99 52 C112 85 101 112 111 151 Q115 168 122 181 M99 130 Q99 151 106 169',shade,1.1)}</g>`;
  }
- const shell='M18 51 C16 39 26 26 40 19 C60 9 82 13 94 27 C108 42 110 61 109 81 C106 114 109 151 105 178 Q98 178 91 173 Q73 162 65 148 Q51 156 38 164 Q20 178 6.4 174 L4 168 Q29 151 46 136 Q59 123 61 100 C64 76 62 60 54 51 Q42 40 32 42 Q24 43 18 51Z';
- const edging='M6.4 169.6 Q30 153 48 136 C61 121 64 97 63 77 Q62 53 48 45 Q34 36 19 49 M63 143 Q75 159 98.4 169.6';
- return `<g transform="translate(377 210) scale(5)" data-chunni-head="">${coveringShape(shell,cloth,1.2)}${coveringLines(edging,chunniTrim,1.45).replace('<path','<path data-chunni-edge="head"')}${coveringLines('M74 27 C91 41 92 62 88 86 Q82 123 85 141 M102 104 Q97 138 103 158',shade,1.15)}</g>`;
+ const panel='M19 47 C20 30 33 17 54 13 C75 9 96 17 106 34 Q118 54 113 81 C108 108 103 128 108 150 Q112 167 120 183 Q109 188 96 180 L89 171 Q81 159 78 147 Q57 159 37 172 Q20 181 3 174 L1 168 Q29 153 51 139 Q70 125 75 100 C81 77 78 55 63 45 C49 34 33 37 19 47Z';
+ const frontShadow='M78 146 C94 122 89 104 94 81 Q96 111 88 131 Q84 140 84 147 Q88 163 98 173 Q81 162 78 146Z';
+ const crownLight='M22 40 Q34 19 56 17 Q75 14 91 22 Q72 17 57 21 Q41 23 22 40Z';
+ const edging='M6.4 169.6 Q31 158 53 141 C71 127 75 115 78 97 C83 73 78 52 65 43 Q43 28 20 45 M77 145 Q79 158 98.4 169.6';
+ // A slim crescent of the hair at the temple makes the veil sit over the
+ // skull; it travels with the rest of the opening when the actor nods.
+ const hairline=['none','bald','baldSides'].includes(state.hair)?'':coveringShape('M21 46 C32 32 52 33 66 43 Q78 55 79 68 C72 55 66 51 59 49 Q44 36 22 47Z',state.hairColour,0).replace('<path','<path data-chunni-hairline=""');
+ const shadow=coveringShape(frontShadow,shade,0);
+ const shine=coveringShape(crownLight,'#fff7e9',0).replace('<path','<path data-chunni-highlight="" opacity=".19"');
+ return `<g transform="translate(377 210) scale(5)" data-chunni-head="">${coveringShape(panel,cloth,1.12)}${shadow}${shine}${hairline}${coveringLines('M90 36 Q104 54 99 81 M107 142 Q109 164 116 178 M20 173 Q34 169 44 164',shade,1.05)}${coveringLines(edging,chunniTrim,1.45).replace('<path','<path data-chunni-edge="head"')}</g>`;
 }

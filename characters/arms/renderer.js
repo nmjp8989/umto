@@ -31,7 +31,7 @@ function longSleevePath(elbow){
   'Q'+xy(turned(0,fore+3))+' '+b.cuff+'C'+b.wrist+' '+b.forearm+' '+b.exit+b.reverse+
   'C'+b.shoulder+' -64 107 -63 54Z';
 }
-function rigArmSvg(side,view=cameraView){
+function rigArmSvg(side,view=artworkView()){
  const turn=cameraDirections[view]||0,far=turn&&side===turn;
  const x=bodyCameraX(bodyShapeX(627+side*BODY_RIG.shoulderX,BODY_RIG.shoulderY),turn);
  const t=garmentTemplate(),fabric=t.sleeveColour||rigCloth(),profile=view==='profileLeft';
@@ -98,17 +98,17 @@ function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  hand.querySelector('[data-hand-lines]').setAttribute('d',shape.lines);
 }
 function setBodyArmPose(poses,hands={},root=document){
- const turn=cameraDirections[cameraView]||0;
+ const turn=cameraDirections[artworkView()]||0;
  for(const arm of root.querySelectorAll('#torso [data-rig-arm]')){
   const side=+arm.dataset.rigArm,which=side===-1?'left':'right',angles=poses[which]||[0,0,0];
   const gesture=Math.abs(angles[1])>40;
   const selected=hands[which]||(gesture?{pose:'open',view:'palm'}:{pose:'relaxed',view:turn&&side===turn?'edge':'back'});
-  poseRigArm(arm,angles,typeof selected==='string'?{pose:selected,view:'palm'}:selected,turn,cameraView==='profileLeft'&&!arm.closest('[data-floor-posture]'));
+  poseRigArm(arm,angles,typeof selected==='string'?{pose:selected,view:'palm'}:selected,turn,artworkView()==='profileLeft'&&!arm.closest('[data-floor-posture]'));
  }
 }
 // Front-view gestures are authored in each arm's mirrored joint space.
 // In profile both elbows reach toward the face; the far arm has less reach.
-function gestureArmsForView(poses,view=cameraView){
+function gestureArmsForView(poses,view=artworkView()){
  if(view!=='profileLeft'&&view!=='profileRight')return poses;
  const facing=cameraDirections[view];
  function project(angles,side){
@@ -120,7 +120,7 @@ function gestureArmsForView(poses,view=cameraView){
  }
  return {left:project(poses.left,-1),right:project(poses.right,1)};
 }
-function restingBodyPose(view=cameraView){
+function restingBodyPose(view=artworkView()){
  const poses={left:[-3,0,0],right:[-3,0,0]};
  if(state.pose==='hip')poses.right=[-18,95,15];
  const p={rest:[-3,0,0],explain:[-33,-89,-8],present:[-36,-77,-10],point:[-51,-42,3],wave:[-45,-99,10]};
@@ -143,7 +143,7 @@ function poseTalkingArms(ms=0,duration=0){
  if(svg.dataset.animationFrame==='bust'){setBodyArmPose({left:[-3,0,0],right:[-3,0,0]});return;}
  const p=restingBodyPose('front');
  const profile=cameraView.startsWith('profile');
- const near=cameraView==='profileLeft'?'right':'left';
+ const near=artworkView()==='profileLeft'?'right':'left';
  const which=profile&&state.armPose==='rest'&&state.handPose==='auto'?near:state.gestureSide===1?'right':'left';
  let lift=0;
  if(duration>0&&state.talkGestures&&!matchMedia('(prefers-reduced-motion: reduce)').matches){

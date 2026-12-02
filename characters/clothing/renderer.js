@@ -111,11 +111,13 @@ const BOTTOMS={
 function bottomProfile(){const p=BOTTOMS[state.bottom]||BOTTOMS.straight;return garmentDesign().template==='dress'&&p.skirt?BOTTOMS.leggings:p;}
 // Hide the covered leg area using the actual curved hem, with an underlap.
 // Clip in torso coordinates: legs have a separate length transform.
-function garmentLegClipPath(seconds=0,view=cameraView){
+function garmentLegClipPath(seconds=0,view=artworkView()){
  if(view==='profileLeft'){
   // The dress or skirt is painted over the legs. Keep the advancing knee
   // outside its hem visible, with an underlap from the waist to the floor.
-  return 'M-1000 1360 H2254 V4000 H-1000Z';
+  const t=garmentTemplate(),flutter=5*Math.sin(seconds*Math.PI*4/1.2);
+  const seam=t.hem<1535?t.hem-10+flutter:1360;
+  return `M-1000 ${seam} H2254 V4000 H-1000Z`;
  }
  const t=garmentTemplate(),b=bottomProfile(),skirt=b.skirt&&b.hem>t.hem;
  const hem=skirt?b.hem:t.hem,half=skirt?200+b.flare:218+t.flare;
@@ -335,20 +337,171 @@ function formalAchkanCuffSvg(fore,cloth){
  return a;
 }
 
-// Left-facing construction. The chest and front closures sit ahead of the
-// shoulder socket. Keep hems at the same height as the trouser occlusion.
-function leftProfileBodiceSvg(){
- const t=garmentTemplate(),hem=t.hem,front=420-t.flare,back=800+t.flare;
- const neck='M552 825 Q602 858 681 829 L678 963 Q686 993 720 1014 L656 1082 L514 1036 Q553 989 552 948Z';
- const outline=`M544 989 Q584 1027 668 997 Q747 994 776 1050 C809 1144 775 1248 770 1301 Q769 1371 ${back} ${hem} Q626 ${hem+25} ${front} ${hem} Q452 1336 444 1250 Q407 1184 425 1122 Q452 1039 544 989Z`;
- let art=rigFill(neck,'url(#skinFill)')+rigFill(outline)+rigDetail('M544 989 Q584 1027 668 997',4);
- if(t.buttons){
-  art+=rigDetail(`M541 1000 Q421 1120 445 1217 L${front+20} ${hem-16}`,3);
-  for(let i=0;i<4;i++)art+=`<circle cx="${[479,453,445,439][i]}" cy="${1075+i*77}" r="5" fill="${bodyShade(rigCloth(),.50)}"/>`;
+// Coordinates follow a left-facing torso: the sternum and placket are at
+// the leading edge, and the visible shoulder sits just behind the neck.
+function sideGarmentCut(t,key){
+ const h=t.hem,dress=t.template==='dress',coat=t.template==='jacket';
+ const loose=coat||['happi','dashiki','huipil','kaftan','abaya','yukata','utilityVest'].includes(key);
+ const waist=key==='hanbok'?1164:key==='anarkali'?1226:1342;
+ const flared=dress&&!['qipao','shiftDress','aoDai','kurtaDress','sweaterDress'].includes(key);
+ const front=431-t.flare*(flared?.82:.53),back=777+t.flare*(flared?1.14:.76);
+ const chest=loose?414:434,backWaist=loose?785:754;
+ const waistFront=loose?422:451,underarm=t.sleeve===0?'Q709 1032 701 1098 Q703 1140 756 1170':'Q731 997 758 1023 Q793 1050 785 1117 Q778 1148 775 1170';
+ const necks={round:'Q502 1022 493 1047 Q553 1061 660 993',v:'Q503 1024 465 1120 Q537 1075 660 993',scoop:'Q491 1056 486 1084 Q554 1103 660 993',high:'Q571 1009 660 993',hood:'Q512 1032 488 1059 Q582 1068 660 993',collar:'Q524 1020 502 1043 Q560 1050 660 993',henley:'Q501 1034 498 1052 Q560 1059 660 993',lapel:'Q497 1053 453 1167 Q541 1088 660 993',wrap:'Q501 1045 474 1110 Q533 1062 660 993'};
+ const straps=key==='camisole'||key==='sundress';
+ const neckline=straps?'Q524 1060 490 1122 Q562 1142 616 1092 L654 997 L669 997 L642 1107 Q663 1122 687 1101':necks[t.neck]||necks.round;
+ const leading=straps?`M542 990 ${neckline} L701 1032 Q714 1074 706 1118 Q713 1156 756 1170`:`M542 990 ${neckline} Q680 999 701 1005 ${underarm}`;
+ const edge=`C775 1226 ${backWaist} ${waist-48} ${backWaist} ${waist} Q${backWaist+1} ${Math.round((h+waist)/2)} ${back} ${h} Q622 ${h+26} ${front} ${h} Q${waistFront} ${Math.round((h+waist)/2)} ${waistFront} ${waist} C${waistFront+2} ${waist-43} ${chest} 1275 ${chest} 1222 C${chest-23} 1193 ${chest-12} 1139 ${chest+5} 1100 Q478 1031 542 990Z`;
+ return {outline:leading+' '+edge,neckline,h,front,back,waist,waistFront,flared,loose};
+}
+function sideClothLine(d,colour,width,opacity=1){
+ return `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+function sidePrint(t,cut){
+ const {h}=cut,ink=bodyShade(rigCloth(),.38),cream='#fff1d7',gold='#ead29a';
+ let art='';
+ if(t.pattern==='stripe'||t.pattern==='check'){
+  const step=state.shirt==='breton'?52:69;
+  for(let y=1087;y<=h+16;y+=step)art+=sideClothLine(`M280 ${y-5} Q560 ${y+16} 960 ${y-11}`,t.pattern==='check'?ink:cream,t.pattern==='check'?18:state.shirt==='breton'?13:23,.7);
+  if(t.pattern==='check')for(let x=322;x<950;x+=61)art+=sideClothLine(`M${x} 995 Q${x-9} 1212 ${x+5} ${h+15}`,ink,14,.53);
  }
- if(t.neck==='collar')art+=rigFill('M538 982 Q583 1016 661 982 L639 1026 L549 1060 L519 1011Z',bodyShade(rigCloth(),.12))+rigDetail('M519 1011 L549 1060 L639 1026',4);
- if(t.neck==='hood')art+=rigFill('M541 998 Q610 1007 681 958 Q754 928 788 988 Q805 1025 762 1078 Q691 1073 654 1027 Q594 1039 541 1011Z',bodyShade(rigCloth(),.12))+rigDetail('M541 1008 Q649 1044 724 986 M520 1029 L494 1134',5);
- if(t.pouch)art+=rigDetail('M448 1298 L493 1290 Q503 1335 531 1363 L522 1398 L423 1401',4);
- if(t.belt)art+=rigDetail('M442 1340 Q598 1361 775 1343',11);
- return art+rigDetail(`M${front+4} ${hem-18} Q627 ${hem+7} ${back-3} ${hem-18}`,3);
+ if(['dots','flowers','diamonds'].includes(t.pattern)){
+  for(let row=0,y=1100;y<h+23;row++,y+=t.pattern==='dots'?75:87)for(let x=310+(row%2)*38;x<950;x+=81){
+   if(t.pattern==='dots')art+=`<circle cx="${x}" cy="${y}" r="8" fill="${cream}" opacity=".85"/>`;
+   if(t.pattern==='diamonds')art+=sideClothLine(`M${x} ${y-17} L${x+14} ${y} L${x} ${y+17} L${x-14} ${y}Z`,gold,3.5,.95)+rigFill(`M${x} ${y-5} L${x+5} ${y} L${x} ${y+5} L${x-5} ${y}Z`,gold);
+   if(t.pattern==='flowers'){
+    for(const [dx,dy] of [[0,-9],[-9,0],[9,0],[0,9]])art+=`<circle cx="${x+dx}" cy="${y+dy}" r="7" fill="${cream}"/>`;
+    art+=`<circle cx="${x}" cy="${y}" r="4" fill="#d39d4f"/>`;
+   }
+  }
+ }
+ return art;
+}
+function sideNeckwear(t,key){
+ const c=rigCloth(),shadow=bodyShade(c,.22),inner=t.sleeveColour||'#f4ede1';
+ let a='';
+ if(t.neck==='collar'){
+  a+=rigFill('M539 972 Q601 993 665 974 L686 997 Q618 1031 541 1024 L495 1050 L508 1008Z',bodyShade(c,.09));
+  a+=rigFill('M541 977 Q589 997 651 982 L609 1018 L535 1061 L523 1021Z',c)+rigDetail('M541 977 Q590 997 651 982 M609 1018 L535 1061 L523 1021',4);
+ }
+ if(t.neck==='high'){
+  const high=key==='turtleneck'||key==='sweaterDress',y=high?925:950;
+  a+=rigFill(`M541 ${y} Q602 ${y+18} 666 ${y-5} L681 992 Q618 1025 529 1010Z`,bodyShade(c,.1))+rigDetail(`M541 ${y} Q602 ${y+18} 666 ${y-5} M529 1008 Q607 1028 681 992`,4);
+  if(high)a+=sideClothLine('M544 953 Q604 971 661 950',shadow,3);
+ }
+ if(t.neck==='hood'){
+  a+=rigFill('M533 997 Q609 1006 675 968 Q738 914 793 968 Q850 1027 797 1120 Q785 1140 763 1154 Q723 1107 664 1039 Q601 1055 518 1027Z',bodyShade(c,.14));
+  a+=rigDetail('M523 1022 Q611 1049 677 1001 Q746 941 788 988 M672 1039 Q739 1037 775 1091',4)+sideClothLine('M528 1037 Q509 1078 519 1150',shadow,7);
+ }
+ if(t.neck==='lapel'){
+  a+=rigFill('M546 990 Q589 1015 644 995 Q571 1081 450 1202 Q458 1103 536 996Z',inner);
+  a+=rigFill('M625 992 L688 995 L611 1073 L581 1079 L590 1100 L452 1210 Q501 1114 565 1051Z',bodyShade(c,.13))+rigDetail('M688 995 L611 1073 L581 1079 L590 1100 L452 1210',4.5);
+ }
+ if(t.trim==='wideBand'||t.neck==='wrap'){
+  const end=key==='hanbok'?1191:1328;
+  a+=sideClothLine(`M647 997 Q572 1057 494 1126 Q511 1172 614 ${end}`,shadow,t.trim==='wideBand'?23:8);
+  if(key==='hanbok')a+=rigFill('M521 1172 Q508 1146 489 1150 Q481 1164 504 1179 Q471 1166 469 1185 Q479 1196 512 1185 L485 1259 L500 1265 L524 1189 L543 1256 L559 1249 L535 1182Z',bodyShade(c,.36));
+ }
+ if(key==='qipao'||key==='aoDai'){
+  const edge='M539 991 Q539 1026 561 1044 Q590 1069 654 1075 Q666 1096 669 1123';
+  a+=sideClothLine(edge,shadow,7);
+  if(key==='qipao')for(const [x,y] of [[554,1033],[599,1060],[644,1077]])a+=sideClothLine(`M${x-7} ${y+5} Q${x-14} ${y-9} ${x-1} ${y-4} Q${x+11} ${y+5} ${x+17} ${y-3}`,'#ecd293',4);
+ }
+ if(key==='nehruVest'||key==='bandCollar'||key==='formalAchkan'){
+  a+=sideClothLine('M542 959 Q595 976 664 952',key==='formalAchkan'?'#ecd293':shadow,4.5);
+  a+=rigDetail('M535 973 L538 994 L547 1000',3.5);
+ }
+ if(t.tie){
+  a+=rigFill('M515 1022 L540 1030 L529 1054 L510 1059 L500 1043Z','#8a4c38')+rigFill('M512 1055 L525 1052 Q514 1105 493 1149 L482 1197 L462 1212 L460 1190 Q475 1133 512 1055Z','#ad6347');
+ }
+ if(t.bow)a+=rigFill('M498 1036 L472 1020 L466 1050 L494 1047 L501 1053 L521 1061 L527 1030 L502 1038Z','#272323');
+ return a;
+}
+function sideGarmentTrim(t,cut){
+ const {h,front,back,waist}=cut,c=rigCloth(),ink=bodyShade(c,.35),gold='#ecd293';
+ let a='';
+ if(cut.flared){
+  for(const v of [.19,.66,.88]){
+   const x=front+(back-front)*v,start=465+280*v;
+   a+=sideClothLine(`M${start} ${waist+14} Q${start} ${waist+(h-waist)*.48} ${x} ${h-21}`,ink,v===.88?7:4,.35);
+  }
+ }
+ if(t.trim==='piping'||t.trim==='embroidery'||t.trim==='formalBrocade'){
+  a+=sideClothLine(`M${front-5} ${h-22} Q618 ${h+2} ${back+5} ${h-23}`,gold,6,.95);
+  a+=sideClothLine('M526 1007 Q508 1041 482 1067 Q460 1098 452 1160',gold,5,.88);
+ }
+ if(t.trim==='embroidery'||t.trim==='formalBrocade'){
+  const end=Math.min(1300,h-38);
+  for(let y=1090;y<end;y+=34){const x=y<1150?480:466;a+=sideClothLine(`M${x} ${y-10} L${x+11} ${y} L${x} ${y+10} L${x-11} ${y}Z`,gold,3.5);}
+  if(t.trim==='formalBrocade'){
+   a+=rigFill(`M270 ${h-48} Q620 ${h-17} 975 ${h-52} V${h+22} H270Z`,bodyShade(c,.17));
+   for(let x=front+6;x<back;x+=37)a+=formalLeaf(x,h-17,1,.8);
+   for(let y=1240;y<h-74;y+=84)for(let x=505;x<845;x+=71)a+=sideClothLine(`M${x} ${y-11} Q${x+12} ${y} ${x} ${y+11} Q${x-12} ${y} ${x} ${y-11}Z`,gold,2.5,.58);
+  }
+ }
+ if(t.trim==='embroideredYoke'||t.trim==='geometricBand'){
+  let y=t.trim==='geometricBand'?1164:1099;
+  a+=sideClothLine(`M348 ${y-9} Q561 ${y+39} 889 ${y-12}`,ink,58,.86);
+  for(let x=389;x<865;x+=45)a+=sideClothLine(`M${x} ${y+8} L${x+13} ${y-7} L${x+26} ${y+8} L${x+13} ${y+22}Z`,gold,4);
+ }
+ if(t.trim==='pleats')for(let x=476;x<=506;x+=10)a+=sideClothLine(`M${x+14} 1092 Q${x-18} 1175 ${x} ${h-27}`,ink,2.8);
+ return a;
+}
+function sideGarmentDetails(t,cut,key){
+ const {h,front,back}=cut,c=rigCloth(),ink=bodyShade(c,.38);
+ const panelX=y=>y<1110?528-(y-1040)*.56:y<1250?489-(y-1110)*.06:481+(front+32-481)*Math.min(1,(y-1250)/(h-1250));
+ let a='';
+ const fastening=t.buttons||t.zip||t.trim==='formalBrocade'||t.neck==='henley';
+ if(fastening){
+  const start=t.neck==='lapel'?1180:t.neck==='high'?1017:1050;
+  const end=key==='polo'||t.neck==='henley'&&!t.buttons?1191:t.layeredVest?1474:h-12;
+  let line='';for(let y=start;y<end;y+=25)line+=(line?' L':'M')+panelX(y)+' '+y;
+  a+=sideClothLine(line+' L'+panelX(end)+' '+end,ink,t.zip?8:3.7);
+  if(t.zip)a+=rigFill('M474 1089 L484 1092 L475 1124 L465 1120Z','#b4b7b0');
+  else for(let y=start+37;y<end-8;y+=t.trim==='formalBrocade'?71:65)a+=`<circle cx="${panelX(y)+8}" cy="${y}" r="${t.trim==='formalBrocade'?8:4.5}" fill="${t.trim==='formalBrocade'?'#e6bd73':ink}"/>`;
+ }
+ if(t.pocket||t.doublePocket||t.utility){
+  const py=key==='labCoat'?1324:1125;
+  a+=rigDetail(`M495 ${py+4} Q532 ${py+12} 567 ${py} L560 ${py+73} Q528 ${py+96} 499 ${py+67}Z M497 ${py+16} Q528 ${py+24} 564 ${py+13}`,4);
+ }
+ if(key==='denimJacket')a+=sideClothLine('M440 1093 Q558 1124 782 1085 M576 1107 Q548 1245 555 1450',ink,5,.85);
+ if(key==='cardigan')a+=sideClothLine('M655 998 Q566 1073 476 1134 Q457 1257 463 1417',ink,12,.9);
+ if(key==='utilityVest'||key==='safetyVest'||key==='formalVest'||key==='nehruVest'){
+  a+=sideClothLine('M702 1006 Q674 1060 685 1108 Q694 1154 755 1172',ink,6);
+ }
+ if(key==='utilityVest')a+=rigFill('M473 1218 L479 1302 L456 1312 L446 1233Z',bodyShade(c,.22));
+ if(t.utility)a+=rigDetail('M477 1304 Q519 1316 561 1308 L558 1389 L479 1390Z M480 1320 L524 1338 L557 1322',5);
+ if(t.pouch)a+=rigDetail('M444 1305 Q487 1298 524 1301 Q530 1339 555 1362 L549 1394 Q497 1400 439 1393',4);
+ if(t.panel)a+=rigDetail('M646 999 Q642 1094 722 1181',5);
+ if(t.pattern==='sport')a+=sideClothLine('M440 1127 Q543 1159 645 1125','#f3eee2',18)+rigDetail('M470 1188 L495 1181 L477 1263 M510 1184 L525 1186 L505 1264',8);
+ if(t.suspenders)a+=sideClothLine('M618 1011 Q542 1151 538 1282 L543 1437','#41372f',23)+rigFill('M528 1400 L552 1401 L557 1430 L528 1431Z','#bfa57a');
+ if(t.safety)a+=sideClothLine('M618 995 Q527 1158 523 1428','#eee6ad',29)+sideClothLine('M360 1257 Q572 1281 855 1250 M365 1369 Q577 1390 850 1361','#e5e8d8',29);
+ if(t.belt){
+  const y=key==='hanbok'?1150:key==='yukata'?1286:1343;
+  a+=sideClothLine(`M380 ${y} Q590 ${y+24} 875 ${y-2}`,ink,key==='yukata'?86:key==='hanbok'?39:16);
+ }
+ if(t.rib)a+=sideClothLine(`M${front} ${h-33} Q624 ${h-12} ${back} ${h-35}`,ink,14,.70);
+ if(t.template==='tunic'||['qipao','aoDai','kurtaDress'].includes(key))a+=sideClothLine(`M682 ${h-13} Q665 ${h-72} 672 ${h-(key==='aoDai'?305:110)}`,ink,4,.72);
+ return a;
+}
+function sideDupattaSvg(t){
+ const end=Math.min(t.hem-14,1900),c=bodyShade(rigCloth(),.24),gold='#e9c987';
+ const back=`M662 998 Q733 979 756 1020 Q776 1069 755 1201 L777 ${end-105} Q751 ${end-85} 706 ${end-99} Q687 1420 687 1189Z`;
+ const near=`M673 995 Q625 1024 577 1061 Q522 1113 459 1101 Q427 1117 429 1165 Q458 1195 512 1173 C598 1137 608 1088 649 1064 Q626 1208 612 1390 L596 ${end-7} Q555 ${end+13} 516 ${end-1} Q548 1456 552 1230 Q545 1164 557 1123 Q625 1045 673 995Z`;
+ return rigFill(back,bodyShade(c,.13))+rigFill(near,c)+sideClothLine(`M446 1159 Q508 1194 584 1110 M575 1191 Q571 1418 536 ${end-21} M519 ${end-13} Q555 ${end+1} 596 ${end-19} M711 ${end-111} Q746 ${end-99} 774 ${end-120}`,gold,5);
+}
+function leftProfileBodiceSvg(){
+ const key=state.shirt,t=garmentTemplate(),cut=sideGarmentCut(t,key),c=rigCloth(),{h,front,back}=cut;
+ const neck='M552 825 Q607 850 681 829 L678 960 Q680 989 712 1010 L677 1104 L464 1169 Q464 1102 511 1031 Q554 992 552 953Z';
+ const base=t.layeredVest?t.sleeveColour:c;
+ const outline=cut.outline;
+ let art=rigFill(neck,'url(#skinFill)')+rigFill(outline,base);
+ art+=`<defs><clipPath id="profileGarmentCut"><path d="${outline}"/></clipPath></defs><g clip-path="url(#profileGarmentCut)">`;
+ if(t.layeredVest)art+=rigFill('M482 1001 L526 986 Q610 1018 676 972 L733 1011 Q684 1074 699 1140 Q718 1177 772 1188 L788 1473 Q653 1505 496 1492 L472 1446 L441 1491 L419 1482 L412 1138Z',c)+rigDetail('M471 1446 L496 1492 Q653 1505 788 1473',5);
+ art+=sidePrint(t,cut)+sideGarmentTrim(t,cut);
+ art+=sideGarmentDetails(t.layeredVest?{...t,buttons:true,pocket:true}:t,cut,key);
+ art+=sideClothLine(`M${front-5} ${h-14} Q621 ${h+10} ${back+5} ${h-14}`,bodyShade(base,.27),3.4)+'</g>';
+ art+=rigDetail(`M542 990 ${cut.neckline}`,4)+sideNeckwear(t,key);
+ if(t.dupatta&&state.headwear!=='chunni')art+=sideDupattaSvg(t);
+ return art;
 }

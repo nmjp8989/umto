@@ -3,6 +3,7 @@ const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?process.
 const {pathToFileURL}=require('node:url');const path=require('node:path');
 (async()=>{const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});const p=await browser.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
 await p.addScriptTag({path:path.resolve(__dirname,'chunni-regression.js')});
+await p.addScriptTag({path:path.resolve(__dirname,'../characters/asset-grid-rig.js')});
 const result=await p.evaluate(async()=>{
  // Verify support, forward knee bend, opposite steps, and seamless loop boundaries.
  for(const side of [-1,1])for(let i=0;i<=120;i++){
@@ -86,6 +87,34 @@ const result=await p.evaluate(async()=>{
    }
   }
  }finally{Object.assign(state,beforeProfile);cameraView=previousView;render();}
+ // Both cameras must paint identical fitted parts and joints at the same time.
+ // The right actor carries one reflection outside those animated layers.
+ function comparableLayer(layer,prefix){
+  let markup=layer.outerHTML.replaceAll(prefix,'');
+  // Lip clips have unique IDs for every actor and speech cue.
+  for(const clip of layer.querySelectorAll('clipPath[id]')){
+   const id=clip.id.replaceAll(prefix,'');
+   if(/^profile-mouth-\d+$/.test(id))markup=markup.replaceAll(id,'profile-mouth-local');
+  }
+  return markup;
+ }
+ for(const [person,part,key,action] of [
+  ['kid-meher','hair','indianWaves','talk'],['adult-harpreet','headwear','patialaDastaar','shake'],
+  ['adult-omar','beard','sikhTapered','nod'],['kid-meher','dress','hanbok','walk'],
+  ['adult-harpreet','shirt','formalAchkan','explainHeart'],['kid-meher','headwear','chunni','kneel']
+ ]){
+  const left=assetGridRig.build(person,part,key,action,'profileLeft');
+  const right=assetGridRig.build(person,part,key,action,'profileRight');
+  const mirror=right.node.svg.querySelector('[data-character-facing]');
+  if(left.node.svg.querySelector('[data-character-facing]')||mirror?.getAttribute('transform')!=='translate(1254 0) scale(-1 1)')throw Error('Missing profile reflection '+key);
+  for(const t of [.26,.74,1.43]){
+   for(const card of [left,right])assetGridRig.paint(card,action,t);
+   for(const id of ['torso',...reactionHeadIds]){
+    const a=left.node.layers[id],b=right.node.layers[id];
+    if(!mirror.contains(b)||comparableLayer(a,left.node.prefix)!==comparableLayer(b,right.node.prefix))throw Error('Different profile artwork: '+[person,action,id,t].join(' '));
+   }
+  }
+ }
  const chunni=await checkChunniDrape();
  for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}
  if(premadeCharacters.filter(p=>p.id.startsWith('india-')).length!==8)throw Error('Indian presets missing');

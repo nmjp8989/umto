@@ -126,7 +126,7 @@
       transform(artwork, 'scale(' + scale + ') translate(-627 ' + (-box.y - box.height) + ')');
       root.dataset.studioPreset = actor.id;
       if (spec.hipHinge) {
-        const layers = [...artwork.children];
+        const layers = [...this.torso.parentElement.children];
         const torsoIndex = layers.indexOf(this.torso);
         this.headLayers = [groupLayers(layers.slice(0, torsoIndex).filter(layer => layer.localName !== 'defs')),
           groupLayers(layers.slice(torsoIndex + 1))].filter(Boolean);
@@ -138,9 +138,13 @@
       const arms = [...this.torso.querySelectorAll('[data-rig-arm]')];
       if (arms.length !== 2) throw Error('Missing articulated Studio arms for ' + this.spec.preset);
       const foreground = arms.at(-1);
-      foreground.parentElement.insertBefore(this.props, foreground);
+      // Profile sockets have a placement group outside the animated arm.
+      const coat = this.torso.querySelector('[data-moving-garment]');
+      const armLayer = arm => arm.parentElement === coat.parentElement ? arm : arm.parentElement;
+      const nearLayer = armLayer(foreground);
+      nearLayer.before(this.props);
       if (this.spec.hipHinge) {
-        const firstArm = arms[0];
+        const firstArm = armLayer(arms[0]);
         const layers = [...firstArm.parentElement.children];
         this.upperBody = groupLayers(layers.slice(layers.indexOf(firstArm)));
         this.upperBody.dataset.upperBody = '';
@@ -166,7 +170,7 @@
 
     bendAtHips(angle = 0) {
       if (angle === 0 && this.bendAngle === 0) return;
-      const artwork = DOMMatrix.fromMatrix(this.node.svg.getScreenCTM());
+      const artwork = DOMMatrix.fromMatrix(this.torso.parentElement.getScreenCTM());
       const pivot = new DOMPoint().matrixTransform(this.hip.getScreenCTM()).matrixTransform(artwork.inverse());
       const bend = new DOMMatrix().translate(pivot.x, pivot.y).rotate(angle).translate(-pivot.x, -pivot.y);
       const toRig = DOMMatrix.fromMatrix(this.upperBody.parentElement.getScreenCTM()).inverse().multiply(artwork);

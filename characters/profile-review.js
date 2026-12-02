@@ -5,7 +5,7 @@
  switchStudioMode('customize');
  const panel=document.createElement('main');
  panel.className='profile-review';
- panel.innerHTML=`<nav><a href="asset-grid.html">Asset grid</a><a href="character-views.html">← Character views</a><a href="./">Open studio</a></nav>
+ panel.innerHTML=`<nav><a href="asset-grid.html">Asset grid</a><a href="animation-grid.html">Animation review</a><a href="character-views.html">← Character views</a><a href="./">Open studio</a></nav>
  <h1>Left profile</h1><div class="review-workspace"><section class="review-art" aria-label="Character preview"></section>
  <section class="review-tools"><label>Character<select name="person"></select></label>
  <label>Part<select name="part"></select></label><label>Style<select name="variant"></select></label>

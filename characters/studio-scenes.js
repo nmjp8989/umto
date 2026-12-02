@@ -45,7 +45,7 @@ function extendAnimationPose(key,t,w,p,armWeight){
  if(key==='shy')p.gazeY=60*w;
  if(key==='confused')p.gazeX=35*w;
  if(key==='worried')p.gazeY=25*w;
- if(isFloorPosture(key)){const offset=floorPostureOffset(key);return Object.assign(p,{mouth:'closed',eyes:t>2.82&&t<2.96?'closed':'open',brows:'neutral',y:offset+1.5*Math.sin(t*Math.PI*2/3.6),angle:.7*Math.sin(t*Math.PI*2/3.6),postureOffset:offset,arms:cameraView==='profileLeft'?{left:[-21,-54,-7],right:[21,54,7]}:{left:[-16+1.5*beat,38,-18],right:[-16-1.5*beat,38,-18]},hands:{left:{pose:'relaxed',view:'back'},right:{pose:'relaxed',view:'back'}}});}
+ if(isFloorPosture(key)){const offset=floorPostureOffset(key);return Object.assign(p,{mouth:'closed',eyes:t>2.82&&t<2.96?'closed':'open',brows:'neutral',y:offset+1.5*Math.sin(t*Math.PI*2/3.6),angle:.7*Math.sin(t*Math.PI*2/3.6),postureOffset:offset,arms:artworkView()==='profileLeft'?{left:[-21,-54,-7],right:[21,54,7]}:{left:[-16+1.5*beat,38,-18],right:[-16-1.5*beat,38,-18]},hands:{left:{pose:'relaxed',view:'back'},right:{pose:'relaxed',view:'back'}}});}
  if(key==='skeptical')p.gazeX=-65*w;
  if(key==='curious')p.gazeX=65*Math.sin(t*2.1)*w;
  if(key==='embarrassed')p.gazeY=85*w;
@@ -81,7 +81,7 @@ function extendAnimationPose(key,t,w,p,armWeight){
    // A crossing arm must be the foreground arm. The far arm is inked behind
    // the bodice by the shared rig, so folding that arm inward hides its hand.
    // Match bodyRigSvg's near-side selection in front and both 3/4 views.
-   const chest=(cameraDirections[cameraView]||0)===-1?'right':'left';
+   const chest=(cameraDirections[artworkView()]||0)===-1?'right':'left';
    const offering=chest==='left'?'right':'left';
    p.arms={
     [chest]:[-12+2*beat,106+3*beat,-5-2*beat],
@@ -116,7 +116,7 @@ function extendAnimationPose(key,t,w,p,armWeight){
  else if(key.startsWith('explain'))Object.assign(p,UmtoMotion.speechPose(['closed','EE','A','O','EE'],t,6));
  else if(key==='countOne')Object.assign(p,UmtoMotion.speechPose(['closed','EE','A'],t,5));
  if(cameraView.startsWith('profile')){
-  const direction=cameraDirections[cameraView];
+  const direction=cameraDirections[artworkView()];
   const near=direction<0?'right':'left',far=direction<0?'left':'right';
   if(key==='nod'){
    // A deliberate dip of the chin, then a smaller answering nod.
@@ -142,7 +142,7 @@ function extendAnimationPose(key,t,w,p,armWeight){
   if(key==='explainHeart'){
    // Keep the supporting hand slightly away from the torso during entry
    // and release too, rather than returning to a hidden far-side pose.
-   const chest=(cameraDirections[cameraView]||0)===-1?'right':'left';
+   const chest=(cameraDirections[artworkView()]||0)===-1?'right':'left';
    const offering=chest==='left'?'right':'left';
    rest={[chest]:[-7,-3,0],[offering]:[-16,-8,-3]};
   }
@@ -182,7 +182,7 @@ function walkingStep(seconds,side,weight=1){
 function poseWalkingGarment(seconds,root=document,weight=1){
  const groups=root.querySelectorAll('#torso [data-moving-garment]');
  const phase=seconds*Math.PI*2/1.2;
- const profile=cameraView==='profileLeft';
+ const profile=artworkView()==='profileLeft';
  const kneeReach=profile?Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
  const sway=12*Math.sin(phase)*weight,flutter=5*Math.sin(phase*2)*weight;
  for(const group of groups){const hem=+group.dataset.clothHem||garmentTemplate().hem;
@@ -217,14 +217,14 @@ function poseWalking(seconds,root=document,weight=1){
  poseWalkingGarment(seconds,root,weight);
  const occlusion=root.querySelector('#torso [data-leg-occlusion]');
  if(occlusion)occlusion.setAttribute('d',garmentLegClipPath(seconds));
- const turn=cameraDirections[cameraView]||0,profile=bodyBottomProfile();
+ const turn=cameraDirections[artworkView()]||0,profile=bodyBottomProfile();
  for(const leg of root.querySelectorAll('#torso [data-rig-leg]')){
   const side=+leg.dataset.rigLeg,g=walkingStep(seconds,side,weight);
   const ankle=bodyAnkleX(),restKnee=standingKneeX(profile,ankle);
   const front=!turn,stepDepth=g.forward/105;
   // Recover the screen-space stride lost in the profile torso and hip scales.
   const legScale=Number(leg.dataset.legScale)||1;
-  const reach=cameraView==='profileLeft'?1/(.94*.64*legScale):.72;
+  const reach=artworkView()==='profileLeft'?1/(.94*.64*legScale):.72;
   const knee={x:restKnee+(front?8*stepDepth:turn*side*reach*g.kneeForward),y:g.kneeDown};
   const foot={x:ankle+(front?0:turn*side*reach*g.forward),y:g.down};
   leg.querySelector('[data-leg-surface]').setAttribute('d',legOutline(profile,knee,foot));
@@ -246,7 +246,7 @@ function poseWalking(seconds,root=document,weight=1){
  for(const arm of root.querySelectorAll('#torso [data-rig-arm]')){
   const side=+arm.dataset.rigArm,g=walkingStep(seconds,side,weight),swing=-g.forward/105;
   const angles=[-4-(turn?turn*side*11:7)*swing,-9-(turn?turn*side*6:20)*((swing+Math.hypot(swing,.025))*.5),turn?0:3*swing];
-  poseRigArm(arm,angles,{pose:'relaxed',view:cameraView==='profileLeft'||turn&&turn===side?'edge':'back'},turn);
+  poseRigArm(arm,angles,{pose:'relaxed',view:artworkView()==='profileLeft'||turn&&turn===side?'edge':'back'},turn);
  }
 }
 
@@ -266,12 +266,13 @@ function animationPoster(key,index){
  const oldFrame=state.framing,oldView=cameraView;
  try{
   const body=isFloorPosture(key)||['walk','dance','bow'].includes(key),gesture=key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key);
-  state.framing=body||gesture?'full':'head';cameraView=oldView==='profileLeft'?oldView:'front';
+  state.framing=body||gesture?'full':'head';cameraView=oldView.startsWith('profile')?oldView:'front';
   const clone=svg.cloneNode(true),p=reactionPose(key,key==='sleepy'?1.8:key==='wink'?1:1.3);
+  applyFacing(clone,cameraView);
   clone.removeAttribute('id');clone.removeAttribute('data-reaction');clone.setAttribute('aria-hidden','true');clone.setAttribute('overflow','hidden');
   clone.setAttribute('viewBox',body?'-200 -200 1654 2600':gesture?'-150 80 1554 1730':'100 80 1054 1120');
   const box=clone.getAttribute('viewBox').split(' ').map(Number),bg=clone.querySelector('#background');for(const [i,attr] of ['x','y','width','height'].entries())bg.setAttribute(attr,box[i]);bg.setAttribute('fill','#edf2ef');
-  clone.querySelector('#torso').innerHTML=bodyRigSvg(isFloorPosture(key)?key:state.pose,cameraView,body||gesture);
+  clone.querySelector('#torso').innerHTML=bodyRigSvg(isFloorPosture(key)?key:state.pose,artworkView(),body||gesture);
   const covered=state.headwear&&state.headwear!=='none'&&state.headwear!=='headband';
   const layers={face:cameraFaceOriginal,hairBack:covered?'':hairBack[state.hair],frontHair:covered?'':hairFront[state.hair],headwearBack:headwearBackSvg(state.headwear||'none'),headwearFront:headwearSvg(state.headwear||'none'),earLeft:ears[state.ears].L,earRight:ears[state.ears].R,eyebrowGroup:browSvg(p.brows),eyeGroup:animationEyesSvg(p),noseGroup:noseSvg(state.nose),beardGroup:jawBeardSvg(p.mouth),mouthGroup:mouthGroupMarkup(p.mouth),moustacheGroup:moustacheSvg(state.moustache,undefined,p.mouth),glassesGroup:glassesSvg()};
   for(const [id,art] of Object.entries(layers)){
@@ -305,7 +306,7 @@ function drawAnimationPosters(){
 const animationTab=document.createElement('button');animationTab.id='animationsMode';animationTab.type='button';animationTab.setAttribute('role','tab');animationTab.setAttribute('aria-selected','false');animationTab.textContent='Animations';
 animationTab.onclick=()=>switchStudioMode('animations');document.querySelector('.studio-switch').append(animationTab);
 const animationPanel=document.createElement('section');animationPanel.id='animationPanel';animationPanel.hidden=true;animationPanel.setAttribute('aria-label','Character animations');
-animationPanel.innerHTML='<h2 class="animation-heading">Bring your character to life</h2><p class="animation-subtitle">Choose a pose preview to play it with your character. Use Bust only for expressions, Bust & hands for gestures, or Full body for movement.</p><div class="animation-framing" role="group" aria-label="Animation framing"><button type="button" data-animation-framing="bust" aria-pressed="true">Bust only</button><button type="button" data-animation-framing="upper" aria-pressed="false">Bust & hands</button><button type="button" data-animation-framing="full" aria-pressed="false">Full body</button></div><div class="animation-grid" role="group" aria-label="Choose animation"></div><div class="animation-transport"><button id="animationPlay" type="button">▶ Play</button><button id="animationStop" type="button">■ Reset</button><label><input type="checkbox" id="animationLoop" checked> Loop</label></div><p class="animation-status" id="animationStatus" role="status">Select an animation to preview it.</p><div class="animation-navigation"><button id="animationBack" type="button">← Back to character</button></div>';
+animationPanel.innerHTML='<h2 class="animation-heading">Bring your character to life</h2><a href="animation-grid.html">Review all profile animations</a><p class="animation-subtitle">Choose a pose preview to play it with your character. Use Bust only for expressions, Bust & hands for gestures, or Full body for movement.</p><div class="animation-framing" role="group" aria-label="Animation framing"><button type="button" data-animation-framing="bust" aria-pressed="true">Bust only</button><button type="button" data-animation-framing="upper" aria-pressed="false">Bust & hands</button><button type="button" data-animation-framing="full" aria-pressed="false">Full body</button></div><div class="animation-grid" role="group" aria-label="Choose animation"></div><div class="animation-transport"><button id="animationPlay" type="button">▶ Play</button><button id="animationStop" type="button">■ Reset</button><label><input type="checkbox" id="animationLoop" checked> Loop</label></div><p class="animation-status" id="animationStatus" role="status">Select an animation to preview it.</p><div class="animation-navigation"><button id="animationBack" type="button">← Back to character</button></div>';
 document.querySelector('.customizer').append(animationPanel);
 for(const b of document.querySelectorAll('[data-animation-framing]'))b.onclick=()=>{animationFraming=b.dataset.animationFraming;applyAnimationFraming();render();};
 for(const [key,label,icon,detail] of headshotAnimations){
@@ -378,7 +379,7 @@ function remapSceneRefs(root,prefix){
 function createSceneActor(actor,index){
  const oldFrame=svg.dataset.animationFrame;
  let copy;
- try{delete svg.dataset.animationFrame;sceneWithState(actor,()=>{applyColours(true);if(isFloorPosture(actor.action))document.getElementById('torso').innerHTML=bodyRigSvg(actor.action,cameraView,true);copy=svg.cloneNode(true);});}
+ try{delete svg.dataset.animationFrame;sceneWithState(actor,()=>{applyColours(true);if(isFloorPosture(actor.action))document.getElementById('torso').innerHTML=bodyRigSvg(actor.action,artworkView(),true);copy=svg.cloneNode(true);});}
  finally{if(oldFrame!==undefined)svg.dataset.animationFrame=oldFrame;else delete svg.dataset.animationFrame;applyColours(true);}
  copy.removeAttribute('id');copy.removeAttribute('data-reaction');copy.setAttribute('viewBox','-130 -180 1514 2480');copy.setAttribute('overflow','visible');copy.setAttribute('aria-label',actor.id==='current'?'Your character':scenePreset(actor.id)?.name||'Character');copy.querySelector('#background')?.remove();
  const prefix=`sceneActor${index}-`;

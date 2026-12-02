@@ -1,22 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Left profile asset grid · Umto</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f4ef;color:#273630;font:15px system-ui,sans-serif}
-main{max-width:1480px;margin:auto;padding:20px clamp(12px,3vw,46px) 60px}nav{display:flex;align-items:center;justify-content:space-between}nav a{color:#395f50}
-h1{font:600 clamp(28px,4vw,46px) Georgia,serif;margin:20px 0 12px}h2{font:600 23px Georgia,serif;margin:24px 0 10px}
-.controls{position:sticky;top:0;z-index:2;background:#f6f4effa;padding:10px 0;border-bottom:1px solid #bbc8bc;display:flex;align-items:end;gap:8px 14px;flex-wrap:wrap}
-label{display:grid;gap:4px;font-size:12px;font-weight:600}select,button{font:inherit;border:1px solid #acb9af;border-radius:7px;background:white;color:inherit;padding:7px 10px;cursor:pointer}select{max-width:185px}
-#play{background:#244c3e;color:white;min-width:64px}input{accent-color:#376b54}button:disabled,input:disabled{opacity:.5;cursor:default}
-output{font-variant-numeric:tabular-nums}#status{color:#496055}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
-article{overflow:hidden;border:1px solid #d5dcd2;border-radius:10px;background:white}
-.art{aspect-ratio:3/4;background:#eceee8;display:grid;place-items:center}.art svg{display:block;width:100%;height:100%}
-footer{padding:8px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px;min-height:58px}
-footer small{display:block;color:#66786c;overflow-wrap:anywhere}footer button{font-size:12px;padding:5px 7px}button[aria-pressed=true]{background:#f8e1ae;border-color:#b78333}
-iframe{width:1px;height:1px;position:absolute;pointer-events:none;opacity:0}
-@media(max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.controls{gap:5px 8px}.controls select{max-width:130px}footer{padding:6px;gap:3px}main{padding-top:12px}.art{aspect-ratio:3/4}}
-</style></head><body><main><nav><strong>Umto</strong><a href="character-views.html">Character views</a><a href="./?review=left">Single character</a></nav>
+<link rel="stylesheet" href="characters/review-grid.css?v=profile-gallery-1"></head><body><main><nav><strong>Umto</strong><a href="animation-grid.html">Animation review</a><a href="character-views.html">Character views</a><a href="./?review=left">Single character</a></nav>
 <h1>Left profile asset grid</h1>
 <div class="controls">
 <label>Animation<select id="action" disabled></select></label><button id="play" disabled>Play</button>
@@ -25,4 +10,4 @@ iframe{width:1px;height:1px;position:absolute;pointer-events:none;opacity:0}
 <label>Framing<select id="crop"><option value="full">Full body</option><option value="face">Face close-up</option></select></label>
 <label>Show<select id="filter"><option value="all">All cards</option><option value="flags">Marked for repair</option></select></label>
 </div><p id="status" role="status">Loading character assets…</p><div id="grid"></div></main>
-<script src="characters/asset-grid.js?v=profile-usage-6"></script></body></html>
+<script src="characters/asset-grid.js?v=profile-gallery-1"></script></body></html>

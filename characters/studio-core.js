@@ -91,7 +91,7 @@ catalogs.head=Object.fromEntries(Object.entries(headPresets).map(([k,p])=>[k,p.l
 // the torso projection. Its two gold edges end at the shoulder drape's anchors.
 // Pinning these ends also lets a nod flex the neck folds without lifting the
 // scarf away from the kameez or moving a separate rigid hood across its border.
-function chunniPoint(x,y,pose={},bodyOffset=0,view=cameraView){
+function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const sourceX=377+x*5,sourceY=210+y*5,turn=cameraDirections[view]||0;
  const preset=headPresets[state.head]||headPresets.balanced;
  const size=Math.max(75,Math.min(103,state.headSize??100))/100;
@@ -108,7 +108,7 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=cameraView){
  const t=Math.max(0,Math.min(1,(sourceY-830)/205)),weight=t*t*(3-2*t);
  return {x:(movingX+(fixedX-movingX)*weight-377)/5,y:(movingY+(fixedY-movingY)*weight-210)/5};
 }
-function chunniPath(source,pose={},bodyOffset=0,view=cameraView){
+function chunniPath(source,pose={},bodyOffset=0,view=artworkView()){
  const tokens=UmtoMotion.tokens(source);
  const counts={M:2,L:2,C:6,Q:4,S:4,T:2};
  let command='',i=0;const out=[];
@@ -131,7 +131,8 @@ function poseChunniDrape(layers,pose,bodyOffset=0){
   for(const path of paths)UmtoMotion.attr(path,'d',chunniPath(path.dataset.chunniSource,pose,bodyOffset));
  }
 }
-function cameraMarkup(id,original,view=cameraView){
+function cameraMarkup(id,original,view=artworkView()){
+ view=artworkView(view);
  if(view==='profileLeft'){
   let art=null;
   if(id==='headwearFront'||id==='headwearBack'){
@@ -169,6 +170,21 @@ function glassesSvg(key=state.glasses,frame=state.glassesColour,lens=state.lensC
  */
 const cameraDirections={profileLeft:-1,left:-1,front:0,right:1,profileRight:1};
 let cameraView='front';
+// The rig is authored once. Mirror the assembled SVG after artwork, animation and fitting.
+function artworkView(view=cameraView){return view==='profileRight'?'profileLeft':view;}
+function applyFacing(root,view){
+ let group=root.querySelector('[data-character-facing]');
+ if(view!=='profileRight'){
+  if(group)group.replaceWith(...group.children);
+  return;
+ }
+ if(group)return;
+ group=document.createElementNS(root.namespaceURI,'g');
+ group.setAttribute('data-character-facing','');
+ group.setAttribute('transform','translate(1254 0) scale(-1 1)');
+ const layers=[...root.children].filter(child=>child.localName==='g');
+ layers[0].before(group);group.append(...layers);
+}
 const cameraAnimatedLayerIds=['hairBack','headwearBack','earLeft','earRight','eyebrowGroup','eyeGroup','noseGroup','beardGroup','moustacheGroup','mouthGroup','glassesGroup','frontHair','headwearFront'];
 const cameraFace=document.getElementById('face');
 cameraFace.innerHTML=globalThis.UmtoArtwork.head;
@@ -256,23 +272,6 @@ function projectTorsoMarkup(original,turn){
 function profileEarSvg(){
  return '<path d="M560 612 C528 596 505 620 508 656 Q511 696 546 706 Q560 709 562 694 C550 688 543 676 545 660 Q547 640 560 636Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6" stroke-linejoin="round"/><path d="M526 652 Q543 639 548 663" fill="none" stroke="#976c57" stroke-width="6" stroke-linecap="round"/>';
 }
-// Fill-only jaw/neck mass so scarf openings never show background under the
-// chin; tapers into the torso neck below y920.
-function profileNeckSvg(){
- return '<path d="M600 828 Q650 862 706 856 L760 846 Q766 870 748 888 Q712 902 674 904 L604 904 Q596 872 600 828Z" fill="url(#skinFill)" stroke="none"/>';
-}
-// Hood-style coverings keep a face opening ahead of the nose and a rim that
-// meets the neck fill; turbans and caps keep the shared strip projection.
-const PROFILE_HOOD_OPENING='M562 620 Q570 480 660 470 Q760 476 786 560 Q792 610 802 640 Q840 664 838 692 Q806 706 794 724 Q792 764 786 792 Q778 824 762 852 Q700 888 640 872 Q580 840 566 760 Q558 690 562 620Z';
-const PROFILE_HOOD_KEYS=['hijab','wrappedHijab','keffiyeh'];
-function profileHoodSvg(id,key,colour){
- const c=colour||state.headwearColour||'#2b2727';
- const outer='M432 560 C420 420 496 296 640 292 C784 296 852 420 848 560 Q854 700 840 800 Q822 884 762 904 L560 904 Q478 862 450 762 Q436 662 432 560Z';
- if(id==='headwearBack')return `<path d="${outer}" fill="${c}" stroke="#211d1d" stroke-width="5" stroke-linejoin="round"/>`;
- let art=`<path d="${outer} ${PROFILE_HOOD_OPENING}" fill="${c}" fill-rule="evenodd" stroke="#211d1d" stroke-width="5" stroke-linejoin="round"/>`;
- if(key==='keffiyeh')art+=`<path d="M470 420 Q640 372 812 420" fill="none" stroke="#211d1d" stroke-width="16" stroke-linecap="round"/>`;
- return art;
-}
 const profileLooseHair=new Set(['longStraight','longSideSweep','longBluntBangs','longSoftWaves','longWavyBangs','longLooseCurls','volumeCurls','shoulderCurls','shoulderLayers','shoulderStraight','shoulderBangs','chinBob','bobSide','bobBangs','angledBob','wavyLob','layeredLob','softLongLayers','curlyBangs','sleekLob','long','indianSilky','indianWaves','shoulderWave','asymmetricCurls','dreads']);
 function profileBraidSvg(front){
  if(front)return '<path d="M425 661 C390 570 403 414 460 346 C542 251 711 255 770 366 Q809 425 790 507 Q751 483 720 440 C678 510 620 519 587 571 Q562 608 558 632 Q532 598 511 626 Q494 650 510 689 Q467 710 425 661Z" fill="url(#hairFill)" stroke="#241f21" stroke-width="6"/><path d="M430 579 Q421 426 547 347 M492 482 Q535 403 620 356 M727 358 Q768 403 777 458" fill="none" stroke="#fff" opacity=".14" stroke-width="5" stroke-linecap="round"/>';
@@ -286,34 +285,30 @@ function profileDumallaSvg(){
  const col=state.headwearColour,fold=bodyShade(col,.30);
  return `<g stroke-linejoin="round"><path d="M416 649 C367 591 366 491 403 385 C437 281 496 188 584 168 C674 145 742 200 785 297 C825 385 831 472 794 521 Q755 507 733 496 Q620 512 553 583 Q476 593 448 664Z" fill="${col}" stroke="#25232a" stroke-width="7"/><path d="M399 559 Q495 474 779 407 M391 509 Q511 411 772 359 M399 449 Q514 367 750 312 M416 382 Q527 311 722 270 M446 312 Q554 260 692 231 M406 607 Q521 506 792 454" fill="none" stroke="${fold}" stroke-width="6" stroke-linecap="round"/></g>`;
 }
-function profileLayer(id,original,turn){
- const reflect=art=>turn>0?art:`<g transform="translate(1254 0) scale(-1 1)">${art}</g>`;
+function profileLayer(id,original){
+ const reflect=art=>`<g transform="translate(1254 0) scale(-1 1)">${art}</g>`;
  const place=(x,scale,source,art)=>reflect(`<g transform="translate(${x} 0) scale(${scale} 1) translate(${-source} 0)">${art}</g>`);
  const eye=art=>`<g clip-path="url(#anitoonsEyeLeft)">${art}</g>`;
  const clipped=art=>reflect(`<g clip-path="url(#anitoonsProfileFace)">${art}</g>`);
- if(turn<0){
-  if((id==='frontHair'||id==='hairBack')&&['sideBraid','indianSideBraid'].includes(state.hair))return reflect(profileBraidSvg(id==='frontHair'));
-  if((id==='frontHair'||id==='hairBack')&&profileLooseHair.has(state.hair)){
-   const placed=`<g transform="translate(605 -32) scale(.86 1) translate(-627 0)">${original}</g>`;
-   return reflect(`<g clip-path="url(#profileHairline)">${placed}</g>`);
-  }
-  if(id==='headwearFront'&&state.headwear==='dumalla')return reflect(profileDumallaSvg());
-  if(id==='headwearBack'&&['hijab','wrappedHijab'].includes(state.headwear))return '';
-  if(id==='headwearFront'&&['hijab','wrappedHijab'].includes(state.headwear)){
-   const cloth=state.headwearColour;
-   return reflect(`<path d="M424 537 C405 376 499 272 627 273 Q759 270 797 436 Q803 465 788 505 Q754 447 707 451 C631 458 587 547 590 660 Q591 762 657 820 Q707 865 767 840 Q759 888 729 916 Q715 950 764 996 L829 1061 Q759 1123 642 1110 Q533 1090 441 1043 Q492 955 464 851 Q429 713 424 537Z" fill="${cloth}" stroke="#382e35" stroke-width="6" stroke-linejoin="round"/><path d="M483 769 Q517 929 724 971 M481 882 Q564 1012 762 1030 M485 984 Q577 1059 692 1078" fill="none" stroke="${bodyShade(cloth,.25)}" stroke-width="6" stroke-linecap="round"/>`);
-  }
-  if(id==='face'){
-   const nose={small:[803,806,681],round:[826,846,683],straight:[829,834,680],broad:[822,845,689],upturned:[821,841,673],flat:[798,809,685],nostrils:[814,826,685]}[state.nose]||[820,835,682];
-   const contour=PROFILE_FACE_D.replace('820 657 Q835 671 819 682',`${nose[0]} 657 Q${nose[1]} 671 ${nose[0]-1} ${nose[2]}`);
-   const earScale=state.ears==='small'?.76:1;
-   const ear=state.ears==='pointed'?'<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6"/>':profileEarSvg();
-   return reflect(`<path d="${contour}" fill="url(#skinFill)" stroke="#44332e" stroke-width="6"/><g transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${ear}</g>`);
-  }
+ if((id==='frontHair'||id==='hairBack')&&['sideBraid','indianSideBraid'].includes(state.hair))return reflect(profileBraidSvg(id==='frontHair'));
+ if((id==='frontHair'||id==='hairBack')&&profileLooseHair.has(state.hair)){
+  const placed=`<g transform="translate(605 -32) scale(.86 1) translate(-627 0)">${original}</g>`;
+  return reflect(`<g clip-path="url(#profileHairline)">${placed}</g>`);
+ }
+ if(id==='headwearFront'&&state.headwear==='dumalla')return reflect(profileDumallaSvg());
+ if(id==='headwearBack'&&['hijab','wrappedHijab'].includes(state.headwear))return '';
+ if(id==='headwearFront'&&['hijab','wrappedHijab'].includes(state.headwear)){
+  const cloth=state.headwearColour;
+  return reflect(`<path d="M424 537 C405 376 499 272 627 273 Q759 270 797 436 Q803 465 788 505 Q754 447 707 451 C631 458 587 547 590 660 Q591 762 657 820 Q707 865 767 840 Q759 888 729 916 Q715 950 764 996 L829 1061 Q759 1123 642 1110 Q533 1090 441 1043 Q492 955 464 851 Q429 713 424 537Z" fill="${cloth}" stroke="#382e35" stroke-width="6" stroke-linejoin="round"/><path d="M483 769 Q517 929 724 971 M481 882 Q564 1012 762 1030 M485 984 Q577 1059 692 1078" fill="none" stroke="${bodyShade(cloth,.25)}" stroke-width="6" stroke-linecap="round"/>`);
+ }
+ if(id==='face'){
+  const nose={small:[803,806,681],round:[826,846,683],straight:[829,834,680],broad:[822,845,689],upturned:[821,841,673],flat:[798,809,685],nostrils:[814,826,685]}[state.nose]||[820,835,682];
+  const contour=PROFILE_FACE_D.replace('820 657 Q835 671 819 682',`${nose[0]} 657 Q${nose[1]} 671 ${nose[0]-1} ${nose[2]}`);
+  const earScale=state.ears==='small'?.76:1;
+  const ear=state.ears==='pointed'?'<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6"/>':profileEarSvg();
+  return reflect(`<path d="${contour}" fill="url(#skinFill)" stroke="#44332e" stroke-width="6"/><g transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${ear}</g>`);
  }
  switch(id){
- case 'face':
-  return reflect((PROFILE_HOOD_KEYS.includes(state.headwear)?`<path d="${PROFILE_HOOD_OPENING}" fill="url(#skinFill)" stroke="none"/>`:'')+profileNeckSvg()+`<path d="${PROFILE_FACE_D}" fill="url(#skinFill)" stroke="#44332e" stroke-width="6" stroke-linejoin="round"/>`+profileEarSvg());
  case 'earLeft': case 'earRight': case 'noseGroup': return '';
  case 'eyeGroup': return place(747,.58,548,eye(original));
  case 'eyebrowGroup': return place(747,.58,548,`<g transform="translate(0 78)">${eye(original)}</g>`);
@@ -322,15 +317,15 @@ function profileLayer(id,original,turn){
  case 'moustacheGroup': return clipped(profileMoustacheSvg(state.moustache,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t));
  case 'beardGroup': return reflect(profileBeardSvg(state.beard,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t));
  default:
-  if((id==='headwearBack'||id==='headwearFront')&&PROFILE_HOOD_KEYS.includes(state.headwear))return reflect(profileHoodSvg(id,state.headwear,state.headwearColour));
   if(id==='frontHair')return place(614,.83,627,`<g transform="translate(0 -45)">${original}</g>`);
   return place(614,.83,627,original);
  }
 }
-function projectCameraMarkup(id,original,view=cameraView){
+function projectCameraMarkup(id,original,view=artworkView()){
+ view=artworkView(view);
  if(view==='front'||!original)return original;
  const turn=cameraDirections[view];
- if(view==='profileLeft'||view==='profileRight')return profileLayer(id,original,turn);
+ if(view==='profileLeft')return profileLayer(id,original);
  if(id==='torso')return projectTorsoMarkup(original,turn);
  if((id==='earRight'&&turn>0)||(id==='earLeft'&&turn<0))return '';
  // Keep each eye and brow as one shape on the curved surface: a moderate
@@ -352,10 +347,11 @@ function cameraProjectLayer(id,original){
  document.getElementById(id).innerHTML=cameraMarkup(id,original);
 }
 function applyCameraView(){
+ applyFacing(svg,cameraView);
  cameraFace.removeAttribute('transform');
  cameraTorso.removeAttribute('transform');
  applyFraming();
- cameraTorso.innerHTML=bodyRigSvg(state.pose,cameraView,state.framing==='full');
+ cameraTorso.innerHTML=bodyRigSvg(state.pose,artworkView(),state.framing==='full');
  cameraProjectLayer('face',cameraFaceOriginal);
  poseTalkingArms();
  // Each haircut supplies registered front and back artwork. Project both intact
@@ -391,7 +387,7 @@ const reactionHeadIds=[...cameraAnimatedLayerIds,'face'];
 function reactionHeadTransform(p,id){
  let transform=`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`;
  if(!p.yaw)return transform;
- const facing=cameraDirections[cameraView],depth=(id==='eyeGroup'||id==='eyebrowGroup')?9:id==='glassesGroup'?5:0;
+ const facing=cameraDirections[artworkView()],depth=(id==='eyeGroup'||id==='eyebrowGroup')?9:id==='glassesGroup'?5:0;
  return transform+` translate(627 0) scale(${1-.075*p.yaw} 1) translate(${-627+facing*depth*p.yaw} 0)`;
 }
 function reactionPose(key,seconds,period=3.6,release=3){
@@ -446,7 +442,7 @@ function reactionTick(now){
  const p=reactionPose(reaction.key,(now-reaction.started)/1000);
  if(isFloorPosture(reaction.key)&&state.framing==='full'){
   const torso=document.getElementById('torso');
-  if(!torso.querySelector('[data-floor-posture="'+reaction.key+'"]'))torso.innerHTML=bodyRigSvg(reaction.key,cameraView,true);
+  if(!torso.querySelector('[data-floor-posture="'+reaction.key+'"]'))torso.innerHTML=bodyRigSvg(reaction.key,artworkView(),true);
  }
  if(reaction.key==='walk'){p.y=-3*(1-Math.cos((now-reaction.started)/1000*Math.PI*4/1.2));p.mouth='smile';}
  const eyeKey=[p.eyes,Math.round((p.gazeX||0)/3),Math.round((p.gazeY||0)/3),p.wink].join(':');
