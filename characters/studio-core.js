@@ -113,7 +113,11 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  let fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
  let fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale+
   (pose.waistLean||0)*(fixedY-profileWaistY());
- if(pose.waistPitch)({x:fixedX,y:fixedY}=bowPoint(fixedX,fixedY,pose.waistPitch));
+ if(pose.waistPitch){
+  const drop=pose.matha?.drop||0;
+  ({x:fixedX,y:fixedY}=bowPoint(fixedX,fixedY-drop,pose.waistPitch));
+  fixedY+=drop;fixedX+=pose.matha?.shift||0;
+ }
  const t=Math.max(0,Math.min(1,(sourceY-830)/205)),weight=t*t*(3-2*t);
  return {x:(movingX+(fixedX-movingX)*weight-377)/5,y:(movingY+(fixedY-movingY)*weight-210)/5};
 }
@@ -404,6 +408,7 @@ function reactionHeadTransform(p,id){
  return transform+` translate(${627+Math.sin(radians)*depth} 0) scale(${Math.cos(radians)} 1) translate(-627 0)`;
 }
 function reactionPose(key,seconds,period=3.6,release=3){
+ if(key==='mathaTek')period=animationDuration(key);
  const t=((seconds%period)+period)%period,active=UmtoMotion.smooth((release-t)/.4),rise=UmtoMotion.smooth(t/.32),weight=active*rise;
  const blink=t>2.82&&t<2.96;
  const pose={mouth:'closed',eyes:blink?'closed':'open',brows:'neutral',x:0,y:0,angle:0,body:0};
@@ -454,6 +459,7 @@ function stopReaction(restore=true){
 function reactionTick(now){
  if(!reaction.playing)return;
  const p=reactionPose(reaction.key,(now-reaction.started)/1000);
+ fitMathaHeadwear(p,document.getElementById('headwearFront'));
  if(isFloorPosture(reaction.key)&&state.framing==='full'){
   const torso=document.getElementById('torso');
   if(!torso.querySelector('[data-floor-posture="'+reaction.key+'"]'))torso.innerHTML=bodyRigSvg(reaction.key,artworkView(),true);
@@ -469,7 +475,7 @@ function reactionTick(now){
  document.getElementById('torso').setAttribute('transform',`translate(0 ${p.body.toFixed(3)})`);
  poseChunniDrape({headwearBack:document.getElementById('headwearBack'),headwearFront:document.getElementById('headwearFront')},p,p.body+(p.postureOffset||0));
  poseProfileWaist(document.getElementById('torso'),p);
- poseHeadshotArms(p,(now-reaction.started)/1000);
+ if(!p.matha||!p.matha.fold)poseHeadshotArms(p,(now-reaction.started)/1000);
  reaction.raf=requestAnimationFrame(reactionTick);
 }
 function startReaction(key,explicit=false){

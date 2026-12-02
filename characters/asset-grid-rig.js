@@ -43,9 +43,9 @@
   const {headFrames,floorDrop}=sceneWithState(actor,()=>{
    // Use the extremes of the bow so close-ups stay framed throughout the loop.
    const headFrames=[new DOMMatrix()];
-   if(action==='bow'){
+   if(action==='bow'||action==='mathaTek'){
     const group=document.createElementNS(node.svg.namespaceURI,'g');
-    group.setAttribute('transform',reactionHeadTransform(reactionPose(action,1.12),'face'));
+    group.setAttribute('transform',reactionHeadTransform(reactionPose(action,action==='bow'?1.12:4),'face'));
     headFrames.push(group.transform.baseVal.consolidate().matrix);
    }
    return {headFrames,floorDrop:floorPostureOffset(action)};
@@ -64,7 +64,7 @@
    if(part==='brows')p.brows=key;
    if(action==='walk')poseWalking(t,node.scope);
    if(action==='dance')poseDanceSteps(t,node.scope);
-   if(action!=='walk')setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},node.scope);
+   if(action!=='walk'&&!p.matha?.fold)setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},node.scope);
    if(action!=='stand'){
     paintSceneActorFace(node,p);
     node.layers.torso.setAttribute('transform','translate(0 '+p.body+')');
@@ -78,12 +78,12 @@
  const gallery=new Map([...Object.entries(sceneActions),...actions]);
  gallery.delete('stand');
  for(const [key,label] of Object.entries({blink:'Blink',victory:'Victory sign',thumbsUp:'Thumbs up',stop:'Stop gesture',fistPump:'Fist pump',welcome:'Welcome',okay:'OK sign',pinch:'Pinching',countOne:'Count one'}))gallery.set(key,label);
- const lead=['talk','walk','nod','shake','explain'];
+ const lead=['talk','walk','mathaTek','nod','shake','explain'];
  const animations=[...new Set([...lead,...gallery.keys()])].map(key=>[key,gallery.get(key)]);
  window.assetGridRig={
   people:premadeCharacters.map(({id,name})=>[id,name]),
   groups:Object.entries(groups).map(([part,[label,options]])=>({part,label,options:Object.entries(options).map(([key,value])=>[key,typeof value==='string'?value:value.label||key])})),
-  actions,animations,
+  actions,animations,duration:animationDuration,
   build,paint,
   setFacing(card,view){
    card.actor.view=view;

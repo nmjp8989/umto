@@ -133,6 +133,25 @@ const result=await p.evaluate(async()=>{
    }
   }finally{preview.remove();}
  }
+ const mat=assetGridRig.build('kid-meher','animation','mathaTek','mathaTek');
+ document.body.append(mat.node.svg);
+ try{
+  const local=(element,x,y)=>new DOMPoint(x,y).matrixTransform(element.getCTM()).matrixTransform(mat.node.svg.getCTM().inverse());
+  assetGridRig.paint(mat,'mathaTek',0);
+  if(mat.node.svg.querySelector('[data-matha-legs]'))throw Error('Matha Tek did not start standing');
+  assetGridRig.paint(mat,'mathaTek',1.75);
+  if(mat.node.svg.querySelectorAll('[data-matha-leg]').length!==2)throw Error('Matha Tek omitted the kneeling step');
+  const face=mat.node.layers.face,pivot=sceneWithState(mat.actor,bodyHeadPivot);
+  const kneeling=local(face,627,pivot);
+  assetGridRig.paint(mat,'mathaTek',4.15);
+  const bowed=local(face,627,pivot);
+  if(bowed.x>=kneeling.x-200||bowed.y<=kneeling.y)throw Error('Matha Tek did not bow forward and down');
+  for(const hand of mat.node.svg.querySelectorAll('[data-rig-wrist]')){
+   if(Math.abs(local(hand,0,0).y-(2239.36-23))>12)throw Error('Matha Tek hands missed the floor');
+  }
+  assetGridRig.paint(mat,'mathaTek',7.05);
+  if(mat.node.svg.querySelector('[data-matha-legs]'))throw Error('Matha Tek did not return to standing');
+ }finally{mat.node.svg.remove();}
  // Both cameras must paint identical fitted parts and joints at the same time.
  // The right actor carries one reflection outside those animated layers.
  function comparableLayer(layer,prefix){

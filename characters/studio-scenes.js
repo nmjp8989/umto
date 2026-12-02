@@ -12,7 +12,7 @@ function animationCardIcon(key){
  return `<svg width="32" height="32" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="12"/>${eyes}<path d="${mouths[key]||mouths.smile}"/>${details[key]?`<path d="${details[key]}"/>`:''}</svg>`;
 }
 const headshotAnimations=[
- ['walk','Walking','🚶','Full body · front & ¾'],['sit','Cross-legged sitting','🧘','Floor sitting · relaxed hands'],['kneel','Kneeling','🧎','Floor kneeling · quiet posture'],
+ ['walk','Walking','🚶','Full body · front & ¾'],['sit','Cross-legged sitting','🧘','Floor sitting · relaxed hands'],['kneel','Kneeling','🧎','Floor kneeling · quiet posture'],['mathaTek','Matha Tek','🙏','Stand, kneel, place hands and bow to the floor'],
  ['worried','Worried','😟','Concerned brows'],['confused','Confused','😕','Asymmetric brows'],['calm','Calm','😌','Soft breathing and a steady gaze'],['determined','Determined','😤','Focused expression'],['proud','Proud','🙂','Gentle confident smile'],['shy','Shy','☺','Soft smile · downward gaze'],
  ['fear','Afraid','😨','Startle and trembling'],['delight','Delighted','🤩','Big smile and joyful bounce'],['relief','Relieved','😮‍💨','Exhale and soften'],['skeptical','Skeptical','🤨','Raised brow and side glance'],['curious','Curious','🧐','Head tilt and searching gaze'],['embarrassed','Embarrassed','😳','Look down and recover'],['disgust','Disgusted','😖','Recoil and grimace'],['astonished','Astonished','😲','Exaggerated wide-eyed shock'],['pout','Pouting','😗','Pursed lips and sulk'],
  ['smile','Smiling','😊','Friendly & warm'],['sad','Sad','😔','A gentle sigh'],
@@ -31,7 +31,7 @@ const headshotAnimations=[
 ];
 let chosenAnimation='smile',animationFraming='full';
 function applyAnimationFraming(key=chosenAnimation){
- const frame=isFloorPosture(key)?'full':animationFraming==='auto'?(['walk','dance','bow'].includes(key)?'full':(key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key))?'upper':'bust'):animationFraming;
+ const frame=(isFloorPosture(key)||key==='mathaTek')?'full':animationFraming==='auto'?(['walk','dance','bow'].includes(key)?'full':(key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key))?'upper':'bust'):animationFraming;
  svg.dataset.animationFrame=frame;
  // The medium crop retains pelvis and legs underneath the top.
  state.framing=frame==='bust'?'head':'full';
@@ -42,6 +42,153 @@ function syncAnimationFraming(){document.querySelectorAll('[data-animation-frami
 // A stroke of an action, with its own rise, hold and recovery.
 function heldBeat(t,start,peak,release,end){
  return UmtoMotion.smooth((t-start)/(peak-start))*(1-UmtoMotion.smooth((t-release)/(end-release)));
+}
+// The descent, forehead touch, and return share the same physical floor.
+function animationDuration(key){return key==='mathaTek'?7.2:key==='walk'?1.2:3.6;}
+const mathaGround=2239.36;
+const mathaWidth=.94*.64;
+const toRadians=Math.PI/180;
+function rotateForMatha(x,y,angle){
+ const a=angle*toRadians;
+ return {x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)};
+}
+function mathaTekPose(t,p,coverPoints=[]){
+ const fold=heldBeat(t,.20,1.68,5.63,6.94);
+ const bow=heldBeat(t,1.93,3.59,4.62,5.60);
+ const support=heldBeat(t,2.02,3.08,4.82,5.59);
+ const pivot=bodyHeadPivot(),waist=profileWaistY();
+ const drop=bodyHeight()*438*fold;
+ const shift=18*fold;
+ // Aim the fitted forehead at the floor. This preserves each character's own
+ // head size and compensates for child, adult, and taller body proportions.
+ const preset=headPresets[state.head]||headPresets.balanced;
+ const fit=.94*bodyShapeProfile().head*Math.max(75,Math.min(103,state.headSize??100))/100;
+ const forehead={x:-154*preset.w*fit,y:-10-385*preset.h*fit};
+ let endPitch=0;
+ if(bow){
+  const points=[forehead,...coverPoints];
+  const heightAt=angle=>{
+   const leading=Math.max(...points.map(p=>rotateForMatha(p.x,p.y,angle-9).y));
+   return waist+drop+rotateForMatha(0,pivot-waist,angle).y+leading;
+  };
+  let low=-160,high=0;
+  for(let i=0;i<16;i++){
+   const middle=(high+low)/2;
+   if(heightAt(middle)>mathaGround-4)low=middle;else high=middle;
+  }
+  endPitch=high;
+ }
+ const pitch=endPitch*bow;
+ const neck=rotateForMatha(0,pivot-waist,pitch);
+ return Object.assign(p,{
+  x:neck.x+shift,y:waist+drop+neck.y-pivot,
+  angle:pitch-9*bow,eyes:bow>.93?'closed':'open',gazeY:72*support,
+  waistPitch:pitch,postureOffset:drop,matha:{t,fold,support,drop,shift,endPitch}
+ });
+}
+const mathaHeadwearPoints=new WeakMap();
+function fitMathaHeadwear(p,front){
+ if(!p.matha||!front||!state.headwear||state.headwear==='none'||state.headwear==='headband')return;
+ let points=mathaHeadwearPoints.get(front);
+ if(!points||points.art!==front.firstElementChild){
+  const headMatrix=front.getCTM();
+  if(!headMatrix)return;
+  const toHead=headMatrix.inverse(),pivot=bodyHeadPivot();
+  const samples=[];
+  for(const path of front.querySelectorAll('path[fill]:not([fill="none"])')){
+   const matrix=path.getCTM();
+   if(!matrix||path.closest('defs'))continue;
+   const length=path.getTotalLength();
+   for(let i=0;i<24;i++){
+    const point=path.getPointAtLength(length*i/24).matrixTransform(matrix).matrixTransform(toHead);
+    if(point.y<pivot-190)samples.push({x:point.x-627,y:point.y-pivot});
+   }
+  }
+  points={art:front.firstElementChild,samples};mathaHeadwearPoints.set(front,points);
+ }
+ mathaTekPose(p.matha.t,p,points.samples);
+}
+function paintMathaLegs(torso,{fold,drop,shift}){
+ const lower=torso.querySelector('[data-lower-body]');
+ if(!lower)return;
+ let legs=lower.querySelector('[data-matha-legs]');
+ const clip=torso.querySelector('[data-leg-occlusion]');
+ if(!fold){
+  if(legs){legs.remove();for(const child of lower.children)child.removeAttribute('visibility');}
+  const pelvis=torso.querySelector('[data-rig-pelvis]');
+  if(pelvis)pelvis.removeAttribute('visibility');
+  if(clip?.dataset.mathaRest){clip.setAttribute('d',clip.dataset.mathaRest);delete clip.dataset.mathaRest;}
+  return;
+ }
+ const fit=bodyShapeProfile(),cut=bodyBottomProfile();
+ const skin=cut.length||cut.skirt;
+ if(!legs){
+  for(const child of lower.children)child.setAttribute('visibility','hidden');
+  torso.querySelector('[data-rig-pelvis]')?.setAttribute('visibility','hidden');
+  if(clip){clip.dataset.mathaRest=clip.getAttribute('d');clip.setAttribute('d','M-1000 1340 H2254 V4000 H-1000Z');}
+  legs=document.createElementNS(torso.namespaceURI,'g');legs.dataset.mathaLegs='';
+  // Cancel the standing rig's shin foreshortening. Work in hip-to-floor units.
+  legs.setAttribute('transform','translate(0 1450) scale(1 1.08695652173913) translate(0 -1450)');
+  legs.innerHTML=[-1,1].map(side=>`<g data-matha-leg="${side}">
+   <path fill="none" stroke="#292528" stroke-opacity=".72" stroke-linecap="round" stroke-linejoin="round"/>
+   <path fill="none" stroke="${bodyShade(skin?state.skinColour:state.trouserColour,side<0?.24:.02)}" stroke-linecap="round" stroke-linejoin="round"/>
+   <g data-matha-shoe>${sideShoeSvg(garmentDesign().jutti)}</g></g>`).join('');
+  lower.append(legs);
+ }
+ const radius=Math.max(34,cut.knee*.67);
+ for(const leg of legs.children){
+  const side=Number(leg.dataset.mathaLeg),offset=side<0?19:-13;
+  const hip={x:610+offset+shift/mathaWidth,y:1450+drop/bodyHeight()};
+  const knee={x:UmtoMotion.mix(619,455,fold)+offset,y:UmtoMotion.mix(1810,mathaGround-radius-1,fold)};
+  const shoeHeight=.83*fit.foot,shoeWidth=.86*fit.foot;
+  const ankle={x:UmtoMotion.mix(614,823,fold)+offset,y:mathaGround-111*shoeHeight};
+  const start=`M${hip.x} ${hip.y} Q${hip.x-54*fold} ${(hip.y+knee.y)/2} ${knee.x} ${knee.y}`;
+  const d=start+` Q${knee.x+51*fold} ${knee.y+26*fold} ${ankle.x} ${ankle.y}`;
+  for(const [index,path] of [...leg.querySelectorAll(':scope > path')].entries()){
+   path.setAttribute('d',d);path.setAttribute('stroke-width',2*radius+(index===0?7:0));
+  }
+  const shoe=leg.querySelector('[data-matha-shoe]');
+  const turn=-1+2*fold;
+  shoe.setAttribute('transform',`translate(${ankle.x} ${ankle.y}) scale(${Math.abs(turn)<.08?-.08:turn*shoeWidth} ${shoeHeight})`);
+ }
+}
+function supportMathaHands(torso,p){
+ const root=torso.ownerSVGElement;
+ const rootMatrix=root?.getCTM();
+ if(!rootMatrix)return;
+ // Solve from the shoulder sockets after pitching the torso. The two palms
+ // stay on the floor while the remaining bend brings the forehead down.
+ for(const arm of torso.querySelectorAll('[data-rig-arm]')){
+  const side=Number(arm.dataset.rigArm),weight=p.matha.support;
+  arm.dataset.mathaSocket||=arm.getAttribute('transform');
+  // Restore the reach lost to the narrow side projection when weight goes
+  // onto the hands. The socket and wrist solve share this space.
+  arm.setAttribute('transform',arm.dataset.mathaSocket+` scale(${1+.75*weight} 1)`);
+  const matrix=arm.getCTM();
+  if(!matrix)continue;
+  const shoulder=new DOMPoint(0,48).matrixTransform(matrix).matrixTransform(rootMatrix.inverse());
+  const waistX=627+p.matha.shift,waistY=profileWaistY()+p.matha.drop;
+  const endShoulder=rotateForMatha(shoulder.x-waistX,shoulder.y-waistY,p.matha.endPitch-p.waistPitch);
+  const reachX=waistX+endShoulder.x-63+side*16;
+  const goal=new DOMPoint(reachX,mathaGround-23).matrixTransform(rootMatrix).matrixTransform(matrix.inverse());
+  const x=goal.x,y=goal.y-48,a=BODY_RIG.upperArm-48,b=BODY_RIG.forearm;
+  const distance=UmtoMotion.clamp(Math.hypot(x,y),90,a+b-2);
+  const flex=Math.acos(UmtoMotion.clamp((distance**2-a*a-b*b)/(2*a*b),-1,1));
+  const forward=new DOMPoint(-1,0).matrixTransform(rootMatrix).matrixTransform(matrix.inverse());
+  const origin=new DOMPoint(0,0).matrixTransform(rootMatrix).matrixTransform(matrix.inverse());
+  const palm=Math.atan2(origin.x-forward.x,forward.y-origin.y)/toRadians;
+  const solve=bend=>{
+   const lift=(Math.atan2(-x,y)-Math.atan2(b*Math.sin(bend),a+b*Math.cos(bend)))/toRadians;
+   const elbow=bend/toRadians;
+   return [((lift+540)%360)-180,elbow,((palm-lift-elbow+540)%360)-180];
+  };
+  const candidates=[solve(flex),solve(-flex)];
+  const cost=angles=>Math.abs(angles[0])*.45+Math.abs(angles[2]);
+  const angles=cost(candidates[0])<cost(candidates[1])?candidates[0]:candidates[1];
+  const shoulderAngle=UmtoMotion.mix(side*-4,angles[0],weight);
+  poseRigArm(arm,[shoulderAngle,angles[1]*weight,angles[2]*weight],
+   {pose:weight>.28?'open':'relaxed',view:'edge'},-1,false);
+ }
 }
 const waistGroups=new WeakMap();
 const bowGarments=new WeakMap();
@@ -93,13 +240,19 @@ function poseBowLegClip(torso,pitch){
   C${691-tuck} ${top+38} ${699-tuck*.70} ${top+87} ${719-tuck*.40} ${top+128}
   C${739-tuck*.10} ${top+169} 781 1632 880 1690 V4000 H-1000Z`);
 }
-function poseProfileWaist(torso,{waistLean=0,waistPitch=0}){
+function poseProfileWaist(torso,pose){
+ const {waistLean=0,waistPitch=0,matha}=pose;
  let group=waistGroups.get(torso);
  const width=(state.framing==='full'?.94:1)*.64,height=bodyHeight();
- if(group||waistPitch)poseBowLegClip(torso,waistPitch);
- if(!waistLean&&!waistPitch){
+ if(matha)paintMathaLegs(torso,matha);
+ else if(group||waistPitch)poseBowLegClip(torso,waistPitch);
+ if(!waistLean&&!waistPitch&&!matha?.fold){
   if(group){
    drapeBowGarment(group,0,width,height);
+   for(const arm of group.querySelectorAll('[data-matha-socket]')){
+    arm.setAttribute('transform',arm.dataset.mathaSocket);
+    delete arm.dataset.mathaSocket;
+   }
    group.replaceWith(...group.children);waistGroups.delete(torso);
   }
   return;
@@ -117,8 +270,10 @@ function poseProfileWaist(torso,{waistLean=0,waistPitch=0}){
  const motion=waistPitch
   ? `translate(627 1450) scale(${1/width} ${1/height}) rotate(${waistPitch}) scale(${width} ${height}) translate(-627 -1450)`
   : `matrix(1 0 ${slope} 1 ${-1450*slope} 0)`;
- group.setAttribute('transform',motion);
+ const placement=matha?`translate(${matha.shift/width} ${matha.drop/height}) `:'';
+ group.setAttribute('transform',placement+motion);
  drapeBowGarment(group,waistPitch,width,height);
+ if(matha)supportMathaHands(torso,pose);
 }
 function profileActingPose(key,t,w,p){
  const blink=t>2.82&&t<2.96;
@@ -205,6 +360,7 @@ function profileActingPose(key,t,w,p){
 function extendAnimationPose(key,t,w,p,armWeight){
  Object.assign(p,{gazeX:state.gazeX||0,gazeY:state.gazeY||0,wink:false,arms:null,hands:null});
  const beat=Math.sin(t*3.4),pulse=(1-Math.cos(t*4))/2;
+ if(key==='mathaTek'&&artworkView()==='profileLeft')return mathaTekPose(t,p);
  if(key==='shy')p.gazeY=60*w;
  if(key==='confused')p.gazeX=35*w;
  if(key==='worried')p.gazeY=25*w;
@@ -424,6 +580,7 @@ function syncAnimationPlayback(playing){
 function playHeadshotAnimation(key){
  if(!headshotAnimations.some(a=>a[0]===key))return;
  stopDemo();chosenAnimation=key;
+ if(key==='mathaTek'&&!cameraView.startsWith('profile'))cameraView='profileLeft';
  document.querySelectorAll('[data-animation]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animation===key)));
  document.getElementById('animationStatus').textContent=headshotAnimations.find(a=>a[0]===key)[1]+' · playing'+(document.getElementById('animationLoop').checked?' in a loop':' once');
  applyAnimationFraming(key);render();startReaction(key,true);syncAnimationPlayback(true);
@@ -432,9 +589,9 @@ let animationPosterRevision=0;
 function animationPoster(key,index){
  const oldFrame=state.framing,oldView=cameraView;
  try{
-  const body=isFloorPosture(key)||['walk','dance','bow'].includes(key),gesture=key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key);
-  state.framing=body||gesture?'full':'head';cameraView=oldView.startsWith('profile')?oldView:'front';
-  const clone=svg.cloneNode(true),p=reactionPose(key,key==='sleepy'?1.8:key==='wink'?1:1.3);
+  const body=isFloorPosture(key)||['walk','dance','bow','mathaTek'].includes(key),gesture=key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key);
+  state.framing=body||gesture?'full':'head';cameraView=oldView.startsWith('profile')?oldView:key==='mathaTek'?'profileLeft':'front';
+  const clone=svg.cloneNode(true),p=reactionPose(key,key==='sleepy'?1.8:key==='wink'?1:key==='mathaTek'?4:1.3);
   applyFacing(clone,cameraView);
   clone.removeAttribute('id');clone.removeAttribute('data-reaction');clone.setAttribute('aria-hidden','true');clone.setAttribute('overflow','hidden');
   clone.setAttribute('viewBox',body?'-200 -200 1654 2600':gesture?'-150 80 1554 1730':'100 80 1054 1120');
@@ -450,7 +607,7 @@ function animationPoster(key,index){
   poseProfileWaist(clone.querySelector('#torso'),p);
   if(key==='walk')poseWalking(.26,clone);
   if(key==='dance')poseDanceSteps(1.3,clone);
-  if(key!=='walk')setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},clone);
+  if(key!=='walk'&&!p.matha)setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},clone);
   const ns='http://www.w3.org/2000/svg',crop=document.createElementNS(ns,'clipPath'),rect=document.createElementNS(ns,'rect');crop.id='animationPosterCrop';for(const [i,attr] of ['x','y','width','height'].entries())rect.setAttribute(attr,box[i]);crop.append(rect);clone.querySelector('defs').append(crop);const art=document.createElementNS(ns,'g');art.setAttribute('clip-path','url(#animationPosterCrop)');for(const child of [...clone.children])if(child.tagName.toLowerCase()!=='defs')art.append(child);clone.append(art);
   const ids=new Map();for(const el of clone.querySelectorAll('[id]')){const id=el.id;ids.set(id,'anim-'+index+'-'+id);el.id=ids.get(id);}
   for(const el of [clone,...clone.querySelectorAll('*')])for(const attr of [...el.attributes]){
@@ -497,7 +654,7 @@ document.getElementById('animationStop').onclick=()=>{reaction.pausedAt=0;stopDe
 // Check once-per-cycle completion in the existing single animation scheduler.
 const originalReactionTick=reactionTick;
 reactionTick=function(now){
- if(libraryMode==='animations'&&reaction.playing&&!document.getElementById('animationLoop').checked&&now-reaction.started>=3600){stopDemo();reaction.pausedAt=0;document.getElementById('animationStatus').textContent='Finished · press Replay to watch again';return;}
+ if(libraryMode==='animations'&&reaction.playing&&!document.getElementById('animationLoop').checked&&now-reaction.started>=(reaction.key==='mathaTek'?animationDuration(reaction.key):3.6)*1000){stopDemo();reaction.pausedAt=0;document.getElementById('animationStatus').textContent='Finished · press Replay to watch again';return;}
  originalReactionTick(now);
 };
 
@@ -571,6 +728,7 @@ function rebuildSceneCast(){
  scene.nodes=scene.cast.map(createSceneActor);document.getElementById('sceneActors').replaceChildren(...scene.nodes.map(n=>n.svg));layoutSceneActors();paintScene(scene.elapsed);
 }
 function paintSceneActorFace(node,p){
+ fitMathaHeadwear(p,node.layers.headwearFront);
  poseProfileWaist(node.layers.torso,p);
  const eyesKey=[p.eyes,Math.round((p.gazeX||0)/3),Math.round((p.gazeY||0)/3),p.wink].join(':');
  const cache=node.faceParts||(node.faceParts={});

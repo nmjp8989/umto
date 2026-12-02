@@ -16,7 +16,7 @@
  function readFlags(){try{flags=new Set(JSON.parse(localStorage.getItem(storageKey)||'[]'))}catch{}}
  readFlags();
  let rig,playing=false,raf=0,elapsed=0,start=0,lastPaint=0,buildFrame=0,observer,count=0;
- function duration(id){return id==='walk'?1.2:3.6}
+ function duration(id){return rig.duration(id)}
  function bounds(card){
   const {node,headFrames,floorDrop}=card;
   const boxes=card.headBoxes||=['face','frontHair','hairBack','headwearFront','headwearBack']
