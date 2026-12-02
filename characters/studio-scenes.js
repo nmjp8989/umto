@@ -46,7 +46,6 @@ function heldBeat(t,start,peak,release,end){
 // The descent, forehead touch, and return share the same physical floor.
 function animationDuration(key){return key==='mathaTek'?7.2:key==='walk'?1.2:3.6;}
 const mathaGround=2239.36;
-const mathaWidth=.94*.64;
 const toRadians=Math.PI/180;
 function rotateForMatha(x,y,angle){
  const a=angle*toRadians;
@@ -138,7 +137,7 @@ function paintMathaLegs(torso,{fold,drop,shift}){
  const radius=Math.max(34,cut.knee*.67);
  for(const leg of legs.children){
   const side=Number(leg.dataset.mathaLeg),offset=side<0?19:-13;
-  const hip={x:610+offset+shift/mathaWidth,y:1450+drop/bodyHeight()};
+  const hip={x:610+offset+shift/bodyViewScale(),y:1450+drop/bodyHeight()};
   const knee={x:UmtoMotion.mix(619,455,fold)+offset,y:UmtoMotion.mix(1810,mathaGround-radius-1,fold)};
   const shoeHeight=.83*fit.foot,shoeWidth=.86*fit.foot;
   const ankle={x:UmtoMotion.mix(614,823,fold)+offset,y:mathaGround-111*shoeHeight};
@@ -163,7 +162,7 @@ function supportMathaHands(torso,p){
   arm.dataset.mathaSocket||=arm.getAttribute('transform');
   // Restore the reach lost to the narrow side projection when weight goes
   // onto the hands. The socket and wrist solve share this space.
-  arm.setAttribute('transform',arm.dataset.mathaSocket+` scale(${1+.75*weight} 1)`);
+  arm.setAttribute('transform',arm.dataset.mathaSocket+` scale(${UmtoMotion.mix(1,1.12/bodyShapeProfile().profileDepth,weight)} 1)`);
   const matrix=arm.getCTM();
   if(!matrix)continue;
   const shoulder=new DOMPoint(0,48).matrixTransform(matrix).matrixTransform(rootMatrix.inverse());
@@ -243,7 +242,7 @@ function poseBowLegClip(torso,pitch){
 function poseProfileWaist(torso,pose){
  const {waistLean=0,waistPitch=0,matha}=pose;
  let group=waistGroups.get(torso);
- const width=(state.framing==='full'?.94:1)*.64,height=bodyHeight();
+ const width=bodyViewScale(),height=bodyHeight();
  if(matha)paintMathaLegs(torso,matha);
  else if(group||waistPitch)poseBowLegClip(torso,waistPitch);
  if(!waistLean&&!waistPitch&&!matha?.fold){
@@ -542,7 +541,7 @@ function poseWalking(seconds,root=document,weight=1){
   // a proportionally shorter forward step in the same sagittal plane.
   const legScale=Number(leg.dataset.legScale)||1;
   const sideView=artworkView()==='profileLeft';
-  const reach=sideView?bodyHeight()*.92/(.94*.64*legScale):.72;
+  const reach=sideView?bodyHeight()*.92/(bodyViewScale()*legScale):.72;
   const knee={x:restKnee+(front?8*stepDepth:turn*side*reach*g.kneeForward),y:g.kneeDown};
   const foot={x:ankle+(front?0:turn*side*reach*g.forward),y:g.down};
   leg.querySelector('[data-leg-surface]').setAttribute('d',legOutline(profile,knee,foot,sideView));

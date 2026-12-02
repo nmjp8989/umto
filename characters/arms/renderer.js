@@ -74,7 +74,7 @@ function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  const roll=angles[2]+(spec.roll||0);
  // Restore reach lost to horizontal torso foreshortening as the arm extends.
  const extension=profileGesture?UmtoMotion.smooth((Math.abs(angles[0])+Math.abs(angles[1])-12)/72):0;
- const reach=extension?`scale(${1+.54*extension} 1) `:'';
+ const reach=extension?`scale(${UmtoMotion.mix(1,Math.max(1,.9856/bodyShapeProfile().profileDepth),extension)} 1) `:'';
  arm.querySelector('[data-rig-shoulder]').setAttribute('transform',reach+`rotate(${angles[0]} 0 48)`);
  const elbow=`rotate(${angles[1]})`;
  arm.querySelector('[data-rig-elbow]').setAttribute('transform',elbow);

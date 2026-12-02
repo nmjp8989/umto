@@ -1,17 +1,23 @@
 'use strict';
 // Shared Umto character component. Preserve registration and rig IDs.
 const BODY_PROFILES={
- classic:{label:'Classic',shoulder:1,waist:1,hip:1,arm:1,leg:1,height:1,head:1,foot:1},
- slim:{label:'Slim',shoulder:.88,waist:.76,hip:.84,arm:.82,leg:.80,height:1,head:.97,foot:.94},
- broad:{label:'Broad',shoulder:1.19,waist:1.12,hip:1.10,arm:1.18,leg:1.10,height:1.02,head:1.02,foot:1.04},
- rounded:{label:'Rounded',shoulder:1.10,waist:1.38,hip:1.30,arm:1.17,leg:1.23,height:.94,head:1.03,foot:1.03},
- short:{label:'Short',shoulder:1.02,waist:1.04,hip:1.04,arm:1.04,leg:1.02,height:.82,head:1.02,foot:.97},
- tall:{label:'Tall',shoulder:.94,waist:.91,hip:.92,arm:.91,leg:.91,height:1.14,head:.97,foot:1},
- child:{label:'Child',shoulder:.78,waist:.82,hip:.81,arm:.76,leg:.83,height:.70,head:1.07,foot:.83},
- toddler:{label:'Toddler',shoulder:.78,waist:.97,hip:.97,arm:.78,leg:.94,height:.50,head:1.12,foot:.75}
+ classic:{label:'Classic',shoulder:1,waist:1,hip:1,arm:1,leg:1,height:1,head:1,foot:1,profileDepth:.91},
+ slim:{label:'Slim',shoulder:.88,waist:.76,hip:.84,arm:.82,leg:.80,height:1,head:.97,foot:.94,profileDepth:.84},
+ broad:{label:'Broad',shoulder:1.19,waist:1.12,hip:1.10,arm:1.18,leg:1.10,height:1.02,head:1.02,foot:1.04,profileDepth:.96},
+ rounded:{label:'Rounded',shoulder:1.10,waist:1.38,hip:1.30,arm:1.17,leg:1.23,height:.94,head:1.03,foot:1.03,profileDepth:1.04},
+ short:{label:'Short',shoulder:1.02,waist:1.04,hip:1.04,arm:1.04,leg:1.02,height:.82,head:1.02,foot:.97,profileDepth:.94},
+ tall:{label:'Tall',shoulder:.94,waist:.91,hip:.92,arm:.91,leg:.91,height:1.14,head:.97,foot:1,profileDepth:.87},
+ child:{label:'Child',shoulder:.78,waist:.82,hip:.81,arm:.76,leg:.83,height:.70,head:1.07,foot:.83,profileDepth:.91},
+ toddler:{label:'Toddler',shoulder:.78,waist:.97,hip:.97,arm:.78,leg:.94,height:.50,head:.96,foot:.75,profileDepth:.99}
 };
 
 function bodyShapeProfile(){return BODY_PROFILES[state.bodyType]||BODY_PROFILES.classic;}
+// The profile has its own chest-to-back depth. Shoulder, waist, hip and
+// leg proportions still come from the same body shape used in front view.
+function bodyViewScale(view=artworkView(),full=state.framing==='full'){
+ const profile=view==='profileLeft'||view==='profileRight';
+ return (full?.94:1)*(profile?bodyShapeProfile().profileDepth:1);
+}
 function bodyHeight(full=state.framing==='full'){return full?bodyShapeProfile().height:1;}
 function bodyHeadShift(){return (2239.36-890)*(1-bodyHeight());}
 function bodyHeadPivot(){return 900+bodyHeadShift();}
@@ -148,11 +154,10 @@ function floorRigSvg(pose,view){
 function bodyRigSvg(pose=state.pose,view=artworkView(),full=state.framing==='full'){
  if(full&&isFloorPosture(pose)){
   const floor=floorRigSvg(pose,view);
-  return view.startsWith('profile')?`<g transform="translate(627 0) scale(.64 1) translate(-627 0)">${floor}</g>`:floor;
+  return view.startsWith('profile')?`<g transform="translate(627 0) scale(${bodyShapeProfile().profileDepth} 1) translate(-627 0)">${floor}</g>`:floor;
  }
  const turn=cameraDirections[view]||0,near=turn?-turn:-1,far=-near;
- const profile=view==='profileLeft'||view==='profileRight';
- const sx=(full?.94:1)*(profile?.64:1),shift=627*(1-sx);
+ const sx=bodyViewScale(view,full),shift=627*(1-sx);
  // In profile the two shoulder sockets overlap in depth. Keep each arm's
  // animation joints inside this placement so gestures rotate at the shoulder.
  const sideCut=useSideBodice(view);

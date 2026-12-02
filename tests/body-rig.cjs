@@ -152,6 +152,20 @@ const result=await p.evaluate(async()=>{
   assetGridRig.paint(mat,'mathaTek',7.05);
   if(mat.node.svg.querySelector('[data-matha-legs]'))throw Error('Matha Tek did not return to standing');
  }finally{mat.node.svg.remove();}
+ // Body depth varies with the build, and both cameras use the same head fit.
+ const proportions={};
+ for(const type of Object.keys(BODY_PROFILES)){
+  const side=assetGridRig.build('adult-harpreet','bodyType',type,'stand','profileLeft');
+  const front=assetGridRig.build('adult-harpreet','bodyType',type,'stand','front');
+  const rigScale=card=>card.node.svg.querySelector('[data-body-rig]').transform.baseVal.getItem(0).matrix.a;
+  const ratio=rigScale(side)/rigScale(front);
+  if(ratio<.8)throw Error('Body is flattened in profile: '+type);
+  const headFit=card=>card.node.layers.face.querySelector('[data-head-fit]').transform.baseVal.getItem(2).matrix.d;
+  if(Math.abs(headFit(side)-headFit(front))>.001)throw Error('Head fit differs across cameras: '+type);
+  proportions[type]={ratio,head:headFit(front)};
+ }
+ if(!(proportions.slim.ratio<proportions.classic.ratio&&proportions.classic.ratio<proportions.broad.ratio&&proportions.broad.ratio<proportions.rounded.ratio))throw Error('Body shapes lost their distinct profile depths');
+ if(proportions.toddler.head>=proportions.child.head)throw Error('Toddler head fit is oversized');
  // Both cameras must paint identical fitted parts and joints at the same time.
  // The right actor carries one reflection outside those animated layers.
  function comparableLayer(layer,prefix){
