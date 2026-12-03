@@ -112,15 +112,17 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const hx=627+bodyHeadOffsetX(view,preset.w*size*fit)+((turn?cameraX(sourceX,turn):sourceX)-627)*preset.w*size*fit;
  const hy=890+(sourceY-890)*preset.h*size*fit+bodyHeadShift(view);
  const angle=(pose.angle||0)*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),pivot=bodyHeadPivot(view);
- const dx=(hx-627)*Math.cos((pose.yaw||0)*Math.PI/180);
- const dy=hy-pivot;
+ const scale=1+(pose.headFlex||0);
+ const dx=(hx-627)*Math.cos((pose.yaw||0)*Math.PI/180)/scale;
+ const dy=(hy-pivot)*scale;
  const movingX=627+dx*cos-dy*sin+(pose.x||0);
  const movingY=pivot+dx*sin+dy*cos+(pose.y||0);
  const bodyScale=bodyViewScale(view);
  let fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
  const awayFromWaist=fixedY-bodyOffset-profileWaistY();
  const ribLift=awayFromWaist*(pose.waistBreath||0);
- let fixedX=627+(bodySurfaceProjection(view)(sourceX,sourceY)-627)*bodyScale+
+ const torsoScale=1+(pose.waistBreath||0);
+ let fixedX=627+(bodySurfaceProjection(view)(sourceX,sourceY)-627)*bodyScale/torsoScale+
   (pose.waistLean||0)*awayFromWaist;
  fixedY+=ribLift;
  if(pose.waistPitch){
@@ -157,23 +159,39 @@ function poseChunniDrape(layers,pose,bodyOffset=0){
   for(const path of paths)UmtoMotion.attr(path,'d',chunniPath(path.dataset.chunniSource,pose,bodyOffset));
  }
 }
+const drawnHeadSilhouettes=new Set(['frontHair','hairBack','headwearFront','headwearBack','beardGroup','earLeft','earRight']);
+function headSilhouetteInk(id,art){
+ const factor=characterStyle().outline.silhouetteStroke;
+ if(!factor||!drawnHeadSilhouettes.has(id))return art;
+ return art.replace(/<(?:path|g)\b[^>]*>/g,tag=>{
+  if(/\bfill="none"|\bstroke="none"/.test(tag))return tag;
+  // The classic asset class uses a CSS width rather than an SVG attribute.
+  if(tag.includes('class="ink"'))return tag.replace('class="ink"','class="ink" style="stroke-width:6.8"');
+  return tag.replace(/stroke-width="([\d.]+)"/,(_,width)=>`stroke-width="${Number((Number(width)*factor).toFixed(2))}"`);
+ });
+}
 function cameraMarkup(id,original,view=artworkView()){
  view=artworkView(view);
+ if((id==='headwearFront'||id==='headwearBack')&&state.headwear==='chunni'&&garmentDesign().wovenSuit){
+  return projectedChunniSvg(headSilhouetteInk(id,wovenChunniHeadSvg(id,view==='profileLeft')),view);
+ }
  if(id==='face'&&characterStyle().outline.face)original=inkedFaceSvg(cameraFaceOutline);
  if(view==='profileLeft'){
   let art=null;
   if(id==='headwearFront'||id==='headwearBack'){
-   if(state.headwear==='chunni')return projectedChunniSvg(leftChunniLayer(id),view);
+   if(state.headwear==='chunni')return projectedChunniSvg(headSilhouetteInk(id,leftChunniLayer(id)),view);
    art=profileHeadwearLayer(id,state.headwear);
   }
   if(id==='frontHair'||id==='hairBack'){
    if(state.headwear&&state.headwear!=='none'&&state.headwear!=='headband')return '';
    art=profileHairArt(state.hair,id);
   }
-  if(art!==null)return art?fittedHeadSvg(id,adjustedFeatureSvg(id,'<g transform="translate(1254 0) scale(-1 1)">'+art+'</g>',view),undefined,undefined,view):'';
+  if(art!==null)return art?fittedHeadSvg(id,adjustedFeatureSvg(id,'<g transform="translate(1254 0) scale(-1 1)">'+headSilhouetteInk(id,art)+'</g>',view),undefined,undefined,view):'';
  }
- if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(original,view);
- return fittedHeadSvg(id,adjustedFeatureSvg(id,projectCameraMarkup(id,original,view),view),undefined,undefined,view);
+ if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(headSilhouetteInk(id,original),view);
+ const source=view==='profileLeft'?original:headSilhouetteInk(id,original);
+ const projected=projectCameraMarkup(id,source,view);
+ return fittedHeadSvg(id,adjustedFeatureSvg(id,view==='profileLeft'?headSilhouetteInk(id,projected):projected,view),undefined,undefined,view);
 }
 function inkedFaceSvg(contour,profile=false){
  const {outline,ink:edge}=characterStyle();
@@ -345,7 +363,7 @@ function profileLayer(id,original){
   const earScale=state.ears==='small'?.76:1;
   const ear=state.ears==='pointed'?'<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6"/>':profileEarSvg();
   const face=inkedFaceSvg(contour,true);
-  return reflect(`${face}<g data-profile-ear="" transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${ear}</g>`);
+  return reflect(`${face}<g data-profile-ear="" transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${headSilhouetteInk('earLeft',ear)}</g>`);
  }
  switch(id){
  case 'earLeft': case 'earRight': case 'noseGroup': return '';
@@ -434,9 +452,14 @@ function mouthGroupMarkup(key,from=key,t=1){
 const reaction={playing:false,raf:0,started:0,key:'neutral',button:null};
 const reactionHeadIds=[...cameraAnimatedLayerIds,'face'];
 const liveCharacter={layers:null,faceParts:{}};
-const supportedActingWeight=new Set(['talk','explain','wave','laugh','sad','surprise','countOne','shrug','think']);
+const supportedActingWeight=new Set(['talk','explain','wave','laugh','sad','surprise','countOne','shrug','think','delight','astonished']);
 function reactionHeadTransform(p,id){
- let transform=`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`;
+ const pivot=bodyHeadPivot();
+ let transform=`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${pivot})`;
+ if(p.headFlex){
+  const height=1+p.headFlex;
+  transform+=` translate(627 ${pivot}) scale(${1/height} ${height}) translate(-627 ${-pivot})`;
+ }
  if(!p.yaw)return transform;
  const radians=p.yaw*Math.PI/180;
  const depth={eyeGroup:48,eyebrowGroup:48,glassesGroup:50}[id]||0;
@@ -445,7 +468,7 @@ function reactionHeadTransform(p,id){
 function reactionPose(key,seconds,period=3.6,release=3){
  if(key==='idle'){
   const motion=UmtoMotion.idleMotion(seconds),pivot=bodyHeadPivot(),waist=profileWaistY();
-  const waistLean=.018*motion.sway,waistBreath=.010*motion.breath;
+  const waistLean=.020*motion.sway,waistBreath=.016*motion.breath-.005;
   const arms=restingBodyPose();
   for(const [i,side] of ['left','right'].entries()){
    const sign=i?1:-1;
@@ -454,18 +477,28 @@ function reactionPose(key,seconds,period=3.6,release=3){
    arms[side][2]+=sign*motion.hairLag*1.6;
   }
   return {mouth:'closed',eyes:'open',brows:'neutral',gazeX:motion.gaze,blink:motion.blink,
-   x:(pivot-waist)*waistLean,y:(pivot-waist)*waistBreath,angle:.65*motion.shoulderLag,
+   x:(pivot-waist)*waistLean,y:(pivot-waist)*waistBreath,angle:.78*motion.shoulderLag,headFlex:.004*motion.shoulderLag,
    body:0,waistLean,waistBreath,arms,hairFollow:1.7*motion.hairLag};
  }
  const pose=authoredReactionPose(key,seconds,period,release);
- if(supportedActingWeight.has(key)&&!pose.waistLean&&!pose.waistPitch){
+ if(key==='walk'){
+  const step=Math.cos(seconds*Math.PI*4/1.2);
+  pose.waistBreath=-.012*step;
+  pose.headFlex=-.005*Math.cos((seconds-.07)*Math.PI*4/1.2);
+  pose.y-=2.5*(1-step);
+  pose.mouth='smile';
+ }else if(supportedActingWeight.has(key)&&!pose.waistLean&&!pose.waistPitch){
   const time=((seconds%period)+period)%period;
   const weight=armGestureWeight(time,release);
-  const waist=profileWaistY(),pivot=bodyHeadPivot();
+  const flex=UmtoMotion.actingFlex(key,time)*weight;
   pose.waistLean=(.009*Math.sin(time*2.05)+.0007*pose.angle)*weight;
-  pose.waistBreath=.005*(1-Math.cos(time*2.5))*weight;
-  pose.x+=(pivot-waist)*pose.waistLean;
-  pose.y+=(pivot-waist)*pose.waistBreath;
+  pose.waistBreath=UmtoMotion.clamp(.004*(1-Math.cos(time*2.5))*weight+flex,-.023,.023);
+  pose.headFlex=flex*.46;
+ }
+ if(pose.waistBreath!==undefined){
+  const reach=bodyHeadPivot()-profileWaistY();
+  pose.x+=reach*(pose.waistLean||0);
+  pose.y+=reach*pose.waistBreath;
  }
  // Compare time samples instead of retaining frame history. Loose hair leads
  // into the next pose and settles after a change in head direction.
@@ -533,7 +566,6 @@ function reactionTick(now){
  if(isFloorPosture(reaction.key)&&state.framing==='full'&&!torso.querySelector('[data-floor-posture="'+reaction.key+'"]')){
   torso.innerHTML=bodyRigSvg(reaction.key,artworkView(),true);
  }
- if(reaction.key==='walk'){p.y=-3*(1-Math.cos(seconds*Math.PI*4/1.2));p.mouth='smile';}
  if(!p.matha?.fold)poseHeadshotArms(p,seconds);
  paintCharacterFrame(liveCharacter,p,p.body);
  reaction.raf=requestAnimationFrame(reactionTick);

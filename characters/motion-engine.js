@@ -22,6 +22,16 @@ function idleMotion(seconds){
   gaze:Math.sin(phase-.28)*7
  };
 }
+// Small, offset preparation, accent and settle poses. Each cue eases
+// back through neutral before the next beat, so a hold can remain readable.
+function actingFlex(action,t){
+ const pulse=(start,peak,end)=>smooth((t-start)/(peak-start))*(1-smooth((t-peak)/(end-peak)));
+ if(['surprise','delight','astonished'].includes(action)){
+  return -.016*pulse(0,.14,.28)+.021*pulse(.16,.37,.76)-.008*pulse(.54,.77,1.16);
+ }
+ if(action==='laugh')return -.014*pulse(.46,.72,.99)-.011*pulse(1.01,1.20,1.52)-.008*pulse(1.52,1.80,2.17);
+ return -.006*pulse(.10,.32,.55)+.008*pulse(.37,.72,1.25)-.005*pulse(1.85,2.25,2.87);
+}
 const attr=(el,k,v)=>{if(el){const s=String(v);if(el.getAttribute(k)!==s)el.setAttribute(k,s);}};
 const cache=new Map();
 function tokens(s){if(cache.has(s))return cache.get(s);const a=s.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g)||[];if(cache.size>=512)cache.delete(cache.keys().next().value);cache.set(s,a);return a;}
@@ -33,5 +43,5 @@ function interpolateAttribute(a,b,t){
  let i=0;return b.replace(pattern,()=>String(Number(mix(+x[i],+y[i++],t).toFixed(4))));
 }
 function speechPose(sequence,time,hz){const i=Math.floor(Math.max(0,time)*hz),key=sequence[i%sequence.length],from=i?sequence[(i-1)%sequence.length]:key;return {mouth:key,mouthFrom:from,mouthMix:from===key?1:clamp((time-i/hz)/Math.min(.065,.34/hz))};}
-g.UmtoMotion=Object.freeze({clamp,mix,smooth,stride,idleDuration,idleMotion,attr,tokens,interpolateAttribute,speechPose});
+g.UmtoMotion=Object.freeze({clamp,mix,smooth,stride,idleDuration,idleMotion,actingFlex,attr,tokens,interpolateAttribute,speechPose});
 })(globalThis);

@@ -37,7 +37,7 @@ function rigArmSvg(side,view=artworkView()){
  const t=garmentTemplate(),fabric=t.sleeveColour||rigCloth(),profile=view==='profileLeft';
  const cloth=profile?bodyShade(fabric,far?.16:.055):fabric;
  const sleeveId='premiumSleeve-'+(side<0?'left':'right'),sleeveStyle=premiumFabricStyle(sleeveId,cloth);
- const sleeveEdge=profile?` stroke="${bodyShade(fabric,.46)}" stroke-width="4" stroke-linejoin="round"`:'';
+ const sleeveEdge=profile?` stroke="${bodyShade(fabric,.46)}" stroke-width="${4*(characterStyle().outline.silhouetteStroke??1)}" stroke-linejoin="round"`:'';
  const upper=BODY_RIG.upperArm,fore=BODY_RIG.forearm;
  const socket='M-57 48 C-54 19 -32 0 -7 1 C25 2 47 24 54 56 C60 108 49 175 43 222 Q42 246 0 249 Q-41 245 -43 225 C-46 174 -59 100 -57 48Z';
  // The skin is inked as one silhouette. The elbow bones also carry prop anchors.

@@ -69,6 +69,7 @@ Object.assign(WARDROBE,{
 });
 // Reference-inspired outfits reuse the same garment and arm rig.
 Object.assign(WARDROBE,{
+ wovenKameez:{label:'Woven Punjabi kameez',template:'tunic',neck:'round',sleeve:1,hem:1845,flare:33,kameez:true,wovenSuit:true,jutti:true,suggestedColour:'#487d80',outfitDefaults:{bottom:'salwar'}},
  kurtaChunni:{label:'Kurta with draped chunni',template:'tunic',neck:'round',sleeve:.74,hem:1790,flare:35,dupatta:true,kameez:true,jutti:true,trim:'embroidery',suggestedColour:'#487d80'},
  salwarChunni:{label:'Long kurta with chunni',template:'dress',neck:'round',sleeve:1,hem:1970,flare:41,dupatta:true,kameez:true,jutti:true,trim:'embroidery',suggestedColour:'#a5647e'},
  sherwani:{label:'Sherwani · formal long coat',template:'tunic',neck:'high',sleeve:1,hem:1850,flare:22,buttons:true,trim:'piping',suggestedColour:'#70436e'},
@@ -272,6 +273,7 @@ function bodyShade(colour,amount=.14){
 }
 function rigDetail(d,w=4){return `<path d="${d}" fill="none" stroke="#161011" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;}
 function garmentBodiceSvg(){
+ if(garmentDesign().wovenSuit)return wovenKameezSvg(false);
  const d=garmentDesign(),t=garmentTemplate(),hem=t.hem,half=218+t.flare;
  const opening=d.neck==='wrap'?'L627 1130 L542 1005':d.neck==='v'?'L627 1120 L542 1005':d.neck==='scoop'?'Q627 1140 542 1005':'Q627 1080 542 1005';
  // The shoulder slopes out from the neck. Each side passes through an
@@ -381,13 +383,14 @@ function sleevelessStrapsSvg(){
 }
 function shoulderChunniSvg(view=artworkView()){
  if(state.headwear!=='chunni')return '';
+ if(garmentDesign().wovenSuit)return wovenShoulderChunniSvg(useSideBodice(view));
  if(useSideBodice(view))return profileShoulderChunniSvg();
  const cloth=state.headwearColour,shade=bodyShade(cloth,.18),deep=bodyShade(cloth,.3);
  // A full-length dupatta continues from the head, settles over both shoulders,
  // and falls in broad, unequal panels along the kameez to knee height.
  // Its long folds share the garment's bend and walking deformation.
  const drape='M346 1010 C373 976 422 958 469 977 C518 995 557 1049 616 1069 C679 1090 739 1067 785 1019 C812 990 849 975 879 997 C901 1016 903 1055 891 1106 C866 1190 851 1326 856 1496 C861 1681 884 1840 905 1931 Q819 1970 720 1935 C707 1774 712 1584 738 1430 L765 1282 C659 1293 544 1254 454 1173 C435 1321 433 1518 451 1748 Q394 1772 338 1745 C343 1567 356 1324 377 1135 Q342 1107 335 1076 Q330 1039 346 1010Z';
- return '<g data-chunni-shoulders="">'+coveringShape(drape,cloth,6)+
+ return '<g data-chunni-shoulders="">'+coveringShape(drape,cloth,6*(characterStyle().outline.silhouetteStroke??1))+
   rigFill('M347 1014 Q370 989 398 987 C376 1045 403 1119 454 1173 C435 1321 433 1518 451 1748 Q427 1759 412 1759 C403 1578 408 1345 419 1184 C369 1140 339 1084 347 1014Z',shade)+
   rigFill('M875 1003 C898 1026 896 1060 885 1110 C860 1242 837 1378 844 1544 C850 1717 878 1876 893 1936 Q874 1944 854 1949 C818 1809 812 1662 817 1521 C820 1322 862 1158 875 1003Z',shade)+
   rigFill('M462 1090 C552 1162 682 1229 793 1197 L765 1282 C661 1288 545 1248 454 1173Z',bodyShade(cloth,.08))+
@@ -408,7 +411,7 @@ function profileShoulderChunniSvg(){
  const fabric='M467 1040 C493 1017 525 1035 552 1051 C593 1077 639 1075 678 1040 C706 1013 745 996 777 1019 C803 1037 798 1069 800 1109 C807 1280 839 1454 869 1614 C889 1721 904 1835 916 1924 Q864 1951 787 1938 C782 1817 773 1702 749 1590 C726 1469 702 1351 695 1233 Q686 1199 691 1160 C650 1193 598 1220 543 1196 C531 1292 498 1440 495 1550 Q492 1641 502 1753 Q456 1769 400 1741 C412 1615 416 1505 426 1394 Q432 1291 465 1175 C444 1157 428 1123 437 1092 Q445 1064 467 1040Z';
  const nearBorder=`M${front} ${y} C515 1087 554 1152 565 1175 C542 1304 506 1463 485 1561 Q478 1654 488 1739 Q457 1751 415 1733`;
  const farBorder=`M${back} ${y} C772 1123 758 1194 780 1325 C800 1482 858 1694 899 1918 Q850 1940 804 1924`;
- return '<g data-chunni-shoulders="" data-profile-chunni-drape="">'+coveringShape(fabric,cloth,5)+
+ return '<g data-chunni-shoulders="" data-profile-chunni-drape="">'+coveringShape(fabric,cloth,5*(characterStyle().outline.silhouetteStroke??1))+
   rigFill('M775 1019 C807 1040 795 1089 810 1184 C839 1463 884 1657 916 1924 Q899 1934 880 1938 C853 1711 786 1518 777 1352 C754 1198 777 1131 775 1019Z',shade)+
   rigFill('M467 1174 Q492 1184 543 1196 C517 1344 498 1471 495 1550 Q492 1641 502 1753 L481 1759 Q464 1613 477 1534 C486 1405 503 1322 515 1201 Q483 1200 467 1174Z',shade)+
   coveringLines('M492 1083 C522 1110 544 1179 599 1193 Q647 1197 681 1169 M728 1184 C738 1406 809 1631 816 1884 M460 1357 Q431 1579 431 1704',shade,7)+
@@ -654,6 +657,7 @@ function sideDupattaSvg(t){
  return rigFill(back,bodyShade(c,.13))+rigFill(near,c)+sideClothLine(`M446 1159 Q508 1194 584 1110 M575 1191 Q571 1418 536 ${end-21} M519 ${end-13} Q555 ${end+1} 596 ${end-19} M711 ${end-111} Q746 ${end-99} 774 ${end-120}`,gold,5);
 }
 function leftProfileBodiceSvg(){
+ if(garmentDesign().wovenSuit)return wovenKameezSvg(true);
  const key=state.shirt,t=garmentTemplate(),cut=sideGarmentCut(t,key),c=rigCloth(),{h,front,back}=cut;
  const neck=bodyShapeProfile().profileHeadDrop
   ?'M552 825 Q607 850 681 829 C676 865 668 913 674 946 C680 975 693 994 712 1010 L677 1104 L464 1169 Q464 1102 511 1031 C539 1003 554 981 555 951 C556 904 552 858 552 825Z'

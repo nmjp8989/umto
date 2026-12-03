@@ -40,7 +40,7 @@ function rigLegSvg(side,pose,view){
  const fabric=far?bodyShade(state.trouserColour,.13):state.trouserColour;
  const colour=bare?(far?bodyShade(state.skinColour,.12):'url(#skinFill)'):fabric;
  const legId='premiumLeg-'+(side<0?'left':'right'),legStyle=premiumFabricStyle(legId,fabric);
- const edge=profile?' stroke="#302923" stroke-opacity=".55" stroke-width="3.5" stroke-linejoin="round"':'';
+ const edge=profile?` stroke="#302923" stroke-opacity=".55" stroke-width="${3.5*(characterStyle().outline.silhouetteStroke??1)}" stroke-linejoin="round"`:'';
  let folds=p.gathered?rigDetail('M-64 70 Q-62 174 -24 205 M60 90 Q56 213 22 251 M-25 286 Q-8 310 14 311',3):'';
  if(state.bottom==='salwar'){
   const crease=bodyShade(fabric,.30);

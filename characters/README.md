@@ -76,6 +76,10 @@ The `naturalChild`, `naturalYouth`, `naturalSoft`, `naturalStrong`, `naturalMatu
 
 `formalAchkan` in `clothing/renderer.js` adds an elegant deep-blue, knee-length formal coat with a standing collar, gold-coloured brocade detailing, buttoned front, embroidered hem/cuffs, and a coordinated cream churidar (`churidar`) and jutti. Choosing the top applies its matching bottoms and shoe colours as a starting point; headwear and all colours remain individually editable. The garment and sleeve details reuse the existing moving torso/elbow layers; trouser gathers follow the ankle rig. The original sherwani and other outfits remain unchanged. Reference: https://www.theknot.com/content/sikh-wedding and https://apnaorg.com/books/english/sikhs-legacy-of-the-punjab/sikhs-legacy-of-the-punjab.pdf (Sikh groom and bridal clothing). This is a formal fashion option, not a religious uniform.
 
+### Woven Punjabi kameez
+
+Harjit Kaur's preset uses a dedicated front and side kameez cut, woven hem, and an asymmetric chunni. The three-quarter view shares the front artwork's landmarks through the camera projection, and the native profile has a side slit and a shorter chest fold. The crown and drape share both moving shoulder anchors. The kameez, chunni, salwar and juttis use the character's selected colours.
+
 ### Fitted Sikh beard and moustache combinations
 
 Dada Ji uses the long flowing shape, Harpreet Singh uses the tapered shape, and Baldev uses the tied shape. Their front and three-quarter artwork comes from the editable SVGs in `beards/`, with matching profile contours in the beard renderer. The paired moustaches use the same upper-lip anchor in each view. Soft Coils and Long Ringlets add distinct textures and lengths, alongside updated Curly and Wavy shapes. The fitted silhouettes share a temple root beside the ear in profile. The beard silhouette stays fitted to the cheeks during speech, while the lip opening and moustache follow the viseme.
@@ -101,6 +105,12 @@ The six-second standing idle has breathing, a small shift through the waist and 
 Walks and dances add a separate hair swing. Loose hair on reactions samples the previous head angle, so it settles just after the face. Selected standing gestures transfer a small amount of weight through the torso. Keep hands, feet, prop attachments and lip-sync authoritative. Use the same time-based sampling for playback and scrubbing.
 
 Animation references: [Toon Boom’s animation principles](https://helpcentre.toonboom.com/hc/en-ca/articles/57087608774931-About-the-12-Principles-of-Animation) and [Animation Mentor on overlap and follow-through](https://www.animationmentor.com/blog/follow-through-and-overlapping-action-the-12-basic-principles-of-animation/).
+
+### Subtle squash and stretch
+
+Idle breathing, walking footfalls, and selected acting beats use bounded head and torso deformation. The torso compresses or stretches around the waist, and the head uses a smaller movement around the neck. A reciprocal width adjustment preserves projected area. The legs retain their gait and floor contacts. The chunni receives the same head and torso transforms at its anchors. Surprise and delight use an eased preparation, accent and settle, with chest deformation capped at 2.3%.
+
+References: [The Illusion of Life principles in Animation Mentor’s animation guide](https://content.animationmentor.com/pdfs/AnimationMentor_TipsTricks_EveryAnimator.pdf#page=55) and [Animation Mentor’s squash and stretch lesson](https://www.animationmentor.com/blog/squash-and-stretch-the-12-basic-principles-of-animation/).
 
 ### Motion smoothness
 

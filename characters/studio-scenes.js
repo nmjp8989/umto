@@ -115,10 +115,10 @@ function poseProfileWaist(torso,pose){
   return;
  }
  // The upper body follows the hip, while the shoes and the ground shadow stay planted.
- const slope=waistLean*height/width;
+ const slope=waistLean*height/width,sy=1+waistBreath,sx=1/sy;
  const motion=waistPitch
   ? `translate(627 1450) scale(${1/width} ${1/height}) rotate(${waistPitch}) scale(${width} ${height}) translate(-627 -1450)`
-  : `matrix(1 0 ${slope} ${1+waistBreath} ${-1450*slope} ${-1450*waistBreath})`;
+  : `matrix(${sx} 0 ${slope} ${sy} ${627*(1-sx)-1450*slope} ${-1450*waistBreath})`;
  const placement=matha?`translate(${matha.shift/width} ${matha.drop/height}) `:'';
  group.setAttribute('transform',placement+motion);
  farArm?.setAttribute('transform',placement+motion);
@@ -457,7 +457,8 @@ function animationPoster(key,index){
   for(const [i,attr] of ['x','y','width','height'].entries())bg.setAttribute(attr,box[i]);
   bg.setAttribute('fill','#edf2ef');
   const layers=renderCharacterRig(clone,isFloorPosture(key)?key:state.pose);
-  const p=reactionPose(key,key==='sleepy'?1.8:key==='wink'?1:key==='mathaTek'?4:1.3);
+  const seconds=key==='sleepy'?1.8:key==='wink'?1:key==='mathaTek'?4:key==='walk'?.26:1.3;
+  const p=reactionPose(key,seconds);
   if(key==='walk')poseWalking(.26,clone);
   if(key==='dance')poseDanceSteps(1.3,clone);
   if(key!=='walk'&&!p.matha?.fold)setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},clone);

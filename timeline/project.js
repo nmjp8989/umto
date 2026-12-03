@@ -1,5 +1,5 @@
 import { maxVoiceBytes, maxProjectVoiceChars } from './dialogue.js';
-import '../characters/visual-styles.js?v=2';
+import '../characters/visual-styles.js?v=3';
 export const fps = 24;
 export const minimumClip = 6;
 export const maximumFrames = 120 * fps;

@@ -27,8 +27,9 @@ const result=await p.evaluate(async()=>{
      if(!match||!match[1].startsWith(actor.prefix)||!actor.svg.querySelector('#'+match[1]))throw Error('Unscoped Premium Toon gradient');
     }
     if(svg.querySelector('#sharedBodyInk feGaussianBlur')||svg.querySelector('#armInk feGaussianBlur'))throw Error('Soft body outline returned');
-    if(svg.querySelector('#sharedBodyInk feMorphology')?.getAttribute('radius')!=='7')throw Error('Unexpected Premium Toon outline');
-    if(svg.querySelector('#armInk feMorphology')?.getAttribute('radius')!=='3.8'||svg.querySelector('[data-hand-lines]')?.getAttribute('stroke-width')!=='2.8')throw Error('Premium Toon hand ink is too heavy');
+    if(svg.querySelector('#face path')?.getAttribute('stroke-width')!==(view==='profileLeft'?'9.5':'10.5'))throw Error('Premium Toon face silhouette is too heavy');
+    if(svg.querySelector('#sharedBodyInk feMorphology')?.getAttribute('radius')!=='4.8')throw Error('Unexpected Premium Toon outline');
+    if(svg.querySelector('#armInk feMorphology')?.getAttribute('radius')!=='2.6'||svg.querySelector('[data-hand-lines]')?.getAttribute('stroke-width')!=='2.8')throw Error('Premium Toon hand ink is too heavy');
     for(const eyes of ['open','wide','happy','left','right','closed']){
      const markup=eyesSvg(eyes);
      if(markup.includes('NaN')||markup.includes('premium-eye-')===(eyes==='closed'))throw Error('Invalid Premium Toon eyes '+eyes);
@@ -448,6 +449,57 @@ const result=await p.evaluate(async()=>{
    if(JSON.stringify(sample(UmtoMotion.idleDuration))!==JSON.stringify(start)||
       JSON.stringify(sample(1.82))!==JSON.stringify(sampled))throw Error('Idle does not loop or seek deterministically');
   }finally{preview.remove();}
+ }
+ // The organic poses keep projected area while changing width and height.
+ const squash=assetGridRig.build('sikh-aunty','animation','idle','idle','profileRight');
+ document.body.append(squash.node.svg);
+ try{
+  for(const action of ['idle','walk','surprise','laugh']){
+   const extents=[];
+   for(const t of [0,.14,.23,.38,.56,.72,.92,1.42,2.4]){
+    assetGridRig.paint(squash,action,t);
+    const {torso,face}=squash.node.layers;
+    const upper=torso.querySelector('[data-upper-body]').transform.baseVal.consolidate()?.matrix;
+    if(upper){
+     const determinant=upper.a*upper.d-upper.b*upper.c;
+     if(Math.abs(determinant-1)>.00001||Math.abs(upper.d-1)>.024)throw Error('Torso squash changed volume or exceeded its limit '+action);
+     extents.push(upper.d);
+    }
+    const head=face.transform.baseVal.consolidate().matrix;
+    if(Math.abs(head.a*head.d-head.b*head.c-1)>.00001)throw Error('Head squash changed volume '+action);
+   }
+   if(!extents.some(n=>n<1)||!extents.some(n=>n>1))throw Error('Missing squash or stretch '+action);
+  }
+ }finally{squash.node.svg.remove();}
+ // Harjit's new garment has its own cut in every view and keeps custom colours.
+ for(const view of ['front','left','right','profileLeft','profileRight']){
+  const actor=newSceneActor('sikh-aunty',973);
+  Object.assign(actor,{view,action:'idle'});
+  Object.assign(actor.appearance,{shirtColour:'#534f83',headwearColour:'#d8908a',trouserColour:'#e5d9c6'});
+  const node=createSceneActor(actor,973);
+  document.body.append(node.svg);
+  try{sceneWithState(actor,()=>{
+   const {torso,headwearFront}=node.layers;
+   const bodice=torso.querySelector('[data-woven-kameez]');
+   const drape=torso.querySelector('[data-woven-chunni]');
+   if(!bodice?.querySelector('[fill="#534f83"]')||drape?.querySelector('path').getAttribute('fill')!=='#d8908a'||
+      !headwearFront.querySelector('[fill="#d8908a"]')||!torso.querySelector('[data-leg-surface][fill="#e5d9c6"]')){
+    throw Error('Woven suit colours missing in '+view);
+   }
+   const head=headwearFront.querySelector('[data-chunni-edge="head"]');
+   const edges=['near','far'].map(side=>drape.querySelector('[data-chunni-edge="'+side+'"]'));
+   const point=(path,length)=>{
+    const p=path.getPointAtLength(length);
+    return new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM());
+   };
+   for(const [action,time] of [['idle',0],['idle',1.18],['nod',.45],['surprise',.38]]){
+    paintCharacterFrame(node,reactionPose(action,time));
+    for(const [index,edge] of edges.entries()){
+     const a=point(head,index?head.getTotalLength():0),b=point(edge,0);
+     if(Math.hypot(a.x-b.x,a.y-b.y)>.12)throw Error('Woven suit scarf joins separate in '+view+' '+action);
+    }
+   }
+  });}finally{node.svg.remove();}
  }
  const chunni=await checkChunniDrape();
  for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}

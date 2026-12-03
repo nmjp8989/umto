@@ -59,9 +59,6 @@
   const {node,actor,part,key}=card;
   sceneWithState(actor,()=>{
    const p=reactionPose(action,t);
-   if(action==='walk'){
-    p.y=-3*(1-Math.cos(t*Math.PI*4/1.2));p.mouth='smile';
-   }
    if(part==='mouth'){p.mouth=key;p.mouthFrom=key;p.mouthMix=1}
    if(part==='brows')p.brows=key;
    if(action==='walk')poseWalking(t,node.scope);
