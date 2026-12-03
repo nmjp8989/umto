@@ -52,11 +52,15 @@ function rotateForMatha(x,y,angle){
  return {x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)};
 }
 function mathaTekPose(t,p,coverPoints=[]){
- const fold=heldBeat(t,.20,1.68,5.63,6.94);
- const bow=heldBeat(t,1.93,3.59,4.62,5.60);
- const support=heldBeat(t,2.02,3.08,4.82,5.59);
+ const fold=heldBeat(t,.20,1.90,5.63,6.94);
+ // Lean as the knees bend, then deepen the bow over the planted hands.
+ const lean=heldBeat(t,.27,1.65,5.35,6.75);
+ const deepBow=heldBeat(t,1.10,3.59,4.62,5.60);
+ const bow=.24*lean+.76*deepBow;
+ const support=heldBeat(t,.90,3.02,4.82,5.59);
  const pivot=bodyHeadPivot(),waist=profileWaistY();
- const drop=bodyHeight()*438*fold;
+ const kneelingDrop=bodyHeight()*438;
+ const drop=kneelingDrop*fold;
  const shift=18*fold;
  // Aim the fitted forehead at the floor. This preserves each character's own
  // head size and compensates for child, adult, and taller body proportions.
@@ -68,7 +72,7 @@ function mathaTekPose(t,p,coverPoints=[]){
   const points=[forehead,...coverPoints];
   const heightAt=angle=>{
    const leading=Math.max(...points.map(p=>rotateForMatha(p.x,p.y,angle-9).y));
-   return waist+drop+rotateForMatha(0,pivot-waist,angle).y+leading;
+   return waist+kneelingDrop+rotateForMatha(0,pivot-waist,angle).y+leading;
   };
   let low=-160,high=0;
   for(let i=0;i<16;i++){
