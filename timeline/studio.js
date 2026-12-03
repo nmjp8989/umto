@@ -7,6 +7,9 @@ const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
 const camera = window.UmtoCamera;
 const storageKey = 'umto-timeline-autosave';
+const sceneStorageKey = storageKey + '-scene';
+let savedProject = null;
+let savedSuccessfully = true;
 const cameraLane = Symbol('camera');
 const play = el('play');
 const scrubber = el('seek');
@@ -203,13 +206,11 @@ function tick(now) {
   } else if (currentFrame !== frame) seek(frame);
   if (finished) {
     stop();
-    autosave();
   } else frameRequest = requestAnimationFrame(tick);
 }
 play.onclick = () => {
   if (frameRequest) {
     stop();
-    autosave();
     return;
   }
   clearPlacement();
@@ -228,22 +229,36 @@ el('rewind').onclick = () => { stop(); clearPlacement(); seek(0); };
 scrubber.oninput = () => { stop(); clearPlacement(); seek(Number(scrubber.value)); };
 
 function autosave() {
+  savedSuccessfully = false;
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ project, sceneId }));
+    if (localStorage.getItem(storageKey) !== savedProject) {
+      saveStatus('Another tab saved a newer project. Download this version before reloading.');
+      return;
+    }
+    const next = JSON.stringify({ project, sceneId });
+    localStorage.setItem(storageKey, next);
+    savedProject = next;
+    savedSuccessfully = true;
+    rememberScene();
     saveStatus('Saved on this device');
   } catch {
     saveStatus('Autosave unavailable. Download your project from the Project menu.');
   }
+}
+function rememberScene() {
+  try { localStorage.setItem(sceneStorageKey, sceneId); } catch { /* Optional preference. */ }
 }
 function validation() {
   return { sets: new Set(Object.keys(sets)), presets: new Set(people.keys()), animations: actions };
 }
 function restoreAutosave() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey));
+    savedProject = localStorage.getItem(storageKey);
+    const saved = JSON.parse(savedProject);
     if (!saved) return;
     project = parseProject(JSON.stringify(saved.project), validation());
-    sceneId = project.scenes.some(scene => scene.id === saved.sceneId) ? saved.sceneId : project.scenes[0].id;
+    const remembered = localStorage.getItem(sceneStorageKey);
+    sceneId = [remembered, saved.sceneId].find(id => project.scenes.some(scene => scene.id === id)) ?? project.scenes[0].id;
     selection = null;
     saveStatus('Restored autosaved project');
   } catch {
@@ -316,7 +331,7 @@ function renderScenes() {
         return;
       }
       showScene(item.id);
-      autosave();
+      rememberScene();
       el('scene-list').querySelector('[aria-current=true]').focus();
     });
     control.className = 'scene-card';
@@ -424,6 +439,7 @@ function inspect(rebuild = true) {
   if (dialogue && rebuild) {
     el('dialogue-text').value = clip.text ?? '';
     el('remove-audio').hidden = !clip.audio;
+    el('download-audio').hidden = !clip.audio;
   }
   el('facing-field').hidden = isCamera || clip.channel === 'expression';
   el('start').value = seconds(clip.start);
@@ -959,6 +975,20 @@ el('dialogue-text').onchange = () => {
   if (selectedClip()?.text !== text) editDialogue(clip => ({ ...clip, text }));
 };
 el('remove-audio').onclick = () => editDialogue(({ audio, cues, ...clip }) => clip);
+el('download-audio').onclick = () => {
+  const audio = selectedClip()?.audio;
+  if (!audio) return;
+  const bytes = Uint8Array.from(atob(audio), char => char.charCodeAt(0));
+  const wav = String.fromCharCode(...bytes.subarray(0, 4)) === 'RIFF';
+  const ogg = String.fromCharCode(...bytes.subarray(0, 4)) === 'OggS';
+  const mp3 = String.fromCharCode(...bytes.subarray(0, 3)) === 'ID3' ||
+    (bytes[0] === 255 && (bytes[1] & 0xe6) === 0xe2);
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([bytes]));
+  link.download = 'umto-dialogue.' + (wav ? 'wav' : ogg ? 'ogg' : mp3 ? 'mp3' : 'audio');
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+};
 function captureLine() {
   return { project, scene: sceneId, lane: selection?.lane, clip: selectedClip() };
 }
@@ -969,8 +999,10 @@ async function attachVoice(file, target) {
   for (let at = 0; at < bytes.length; at += 8192) binary += String.fromCharCode(...bytes.subarray(at, at + 8192));
   const audio = btoa(binary);
   const buffer = await voice.decode(audio);
-  if (project !== target.project || sceneId !== target.scene) return false;
-  const current = trackFor(target.lane)?.find(item => item.id === target.clip.id && item.kind === 'dialogue');
+  if (project !== target.project) return false;
+  const scene = project.scenes.find(item => item.id === target.scene);
+  const actor = scene?.actors.find(item => item.id === target.lane);
+  const current = actor?.clips.find(item => item.id === target.clip.id && item.kind === 'dialogue');
   if (!current || current.text !== target.clip.text || current.audio !== target.clip.audio) return false;
   if (totalVoiceSize() - (current.audio?.length ?? 0) + audio.length > maxProjectVoiceChars) {
     throw Error('This project has reached its recording limit.');
@@ -979,8 +1011,8 @@ async function attachVoice(file, target) {
   if (length + current.start > maximumFrames) throw Error('This recording extends past the 120-second scene limit.');
   const cues = voiceCues(buffer, fps);
   change(() => {
-    setClip(target.lane, { ...current, audio, cues, length });
-    currentScene().frames = Math.max(currentScene().frames, current.start + length);
+    actor.clips = actor.clips.map(clip => clip === current ? { ...clip, audio, cues, length } : clip);
+    scene.frames = Math.max(scene.frames, current.start + length);
   });
   return true;
 }
@@ -1011,7 +1043,11 @@ try {
 } catch { /* Ignore an unreadable saved endpoint. */ }
 
 function voiceEndpoint() {
-  const url = new URL(endpointField.value.trim() || defaultVoiceEndpoint);
+  let url;
+  try { url = new URL(endpointField.value.trim() || defaultVoiceEndpoint); }
+  catch { throw Error('Enter a valid voice service URL or use Reset URL.'); }
+  const hosted = new URL(hostedVoiceEndpoint);
+  if (url.origin === hosted.origin && url.pathname === '/') url.pathname = hosted.pathname;
   const loopback = loopbackHosts.includes(url.hostname);
   if (loopback && !localStudio) throw Error('Use the hosted voice service URL in the online studio.');
   const local = localStudio && loopback && url.protocol === 'http:';
@@ -1021,6 +1057,11 @@ function voiceEndpoint() {
   try { localStorage.setItem('umto-voice-endpoint', url.href); } catch { /* Storage is optional. */ }
   return url;
 }
+el('reset-voice-url').onclick = () => {
+  endpointField.value = defaultVoiceEndpoint;
+  try { localStorage.removeItem('umto-voice-endpoint'); } catch { /* Storage is optional. */ }
+  say('Voice service URL restored.');
+};
 tokenField.onchange = () => {
   voiceToken = tokenField.value.trim();
 };
@@ -1060,10 +1101,13 @@ generate.onclick = async () => {
     }
     if (!/^audio\//i.test(response.headers.get('Content-Type') ?? '')) throw Error('The voice service did not return audio.');
     const attached = await attachVoice(await response.blob(), target);
-    say(attached ? 'Voice added. Play the clip to hear it with lip-sync.' : 'The line changed during generation. Generate it again when ready.');
+    if (!attached) say('The original clip changed or was removed. Generate the voice again.');
+    else if (!savedSuccessfully) say('Voice added. Download your project before closing this tab to keep the audio.');
+    else if (sceneId !== target.scene) say('Voice saved to its original scene.');
+    else say('Voice added and saved on this device. Play the clip to hear it with lip-sync.');
   } catch (error) {
     if (error instanceof TypeError) connection.open = true;
-    say(error instanceof TypeError ? 'Could not reach the voice service. Check its URL and whether it is running.' : error.message);
+    say(error instanceof TypeError ? 'Could not connect to the voice service. Use Reset URL in Voice service connection and try again.' : error.message);
   } finally {
     generate.disabled = false;
     generate.textContent = 'Generate voice';
