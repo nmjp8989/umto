@@ -1,0 +1,135 @@
+<!-- AIAnimationMaker · src/components/PropSvg.tsx · a9cedb5de88c8d9d7fdf5c206cebbff05cd55a18 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 114 268 218" role="img" aria-label="bajaj-scooter prop in side view">
+<ellipse cx="120" cy="315" rx="116" ry="8" fill="rgba(15, 23, 42, 0.14)">
+</ellipse>
+<g>
+<g transform="translate(120, 315) scale(1.35) translate(-120, -315)">
+<g>
+<g transform="translate(60, 287)">
+<circle cx="0" cy="0" r="24.5" fill="none" stroke="#181B22" stroke-width="7.2">
+</circle>
+<circle cx="0" cy="0" r="27.9" fill="none" stroke="#16181D" stroke-width="1.35">
+</circle>
+<circle cx="0" cy="0" r="20.7" fill="#1E293B" stroke="#16181D" stroke-width="1.1">
+</circle>
+<circle cx="0" cy="0" r="11.76" fill="#94A3B8" stroke="#16181D" stroke-width="0.9" opacity="0.85">
+</circle>
+<g transform="rotate(0)">
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(0)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(36)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(72)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(108)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(144)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(180)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(216)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(252)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(288)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(324)">
+</line>
+<circle cx="0" cy="-18" r="1.6" fill="#94A3B8">
+</circle>
+</g>
+<circle cx="0" cy="0" r="4.5" fill="#475569" stroke="#16181D" stroke-width="1.05">
+</circle>
+</g>
+<path d="M 38 258 L 32 276 L 44 278 L 46 260 Z" fill="#1A1D24" stroke="#16181D" stroke-width="0.9">
+</path>
+<rect x="32" y="261" width="8" height="6" rx="1" fill="#F8FAFC" stroke="#16181D" stroke-width="0.75">
+</rect>
+<path d="M 60 282 L 136 282 L 144 292 L 62 292 Z" fill="#1A1D24" stroke="#16181D" stroke-width="1" stroke-linejoin="round">
+</path>
+<path d="M 38 250 C 36 226 76 218 122 224 L 128 280 L 160 280 L 158 292 L 78 292 C 54 292 40 274 38 250 Z" fill="#8CC2A5" stroke="#16181D" stroke-width="1" stroke-linejoin="round">
+</path>
+<path d="M 46 254 C 48 234 86 228 112 242 C 118 260 108 282 78 284 C 58 284 46 270 46 254 Z" fill="#5F997A" stroke="#16181D" stroke-width="0.95" opacity="0.78">
+</path>
+<path d="M 54 244 Q 84 234 106 246" fill="none" stroke="#CBE8D6" stroke-width="3.2" stroke-linecap="round" opacity="0.85">
+</path>
+<line x1="58" y1="263" x2="86" y2="263" stroke="#E2E8F0" stroke-width="1.5" stroke-linecap="round">
+</line>
+<path d="M 38 240 L 47 238 L 48 252 L 38 251 Z" fill="#EF4444" stroke="#16181D" stroke-width="0.95" stroke-linejoin="round">
+</path>
+<path d="M 48 220 Q 58 212 72 216" fill="none" stroke="#1A1D24" stroke-width="4" stroke-linecap="round">
+</path>
+<path d="M 62 216 C 72 208 118 208 138 216 L 134 232 L 62 228 Z" fill="#1A1D24" stroke="#16181D" stroke-width="1" stroke-linejoin="round">
+</path>
+<path d="M 70 214 Q 100 211 130 216" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2">
+</path>
+<rect x="122" y="279" width="40" height="8" rx="2.5" fill="#1A1D24" stroke="#16181D" stroke-width="0.95">
+</rect>
+<path d="M 128 281 H 154" stroke="#475569" stroke-width="1.2" stroke-dasharray="3 2">
+</path>
+</g>
+<g>
+<g transform="translate(184, 287)">
+<circle cx="0" cy="0" r="24.5" fill="none" stroke="#181B22" stroke-width="7.2">
+</circle>
+<circle cx="0" cy="0" r="27.9" fill="none" stroke="#16181D" stroke-width="1.35">
+</circle>
+<circle cx="0" cy="0" r="20.7" fill="#1E293B" stroke="#16181D" stroke-width="1.1">
+</circle>
+<circle cx="0" cy="0" r="11.76" fill="#94A3B8" stroke="#16181D" stroke-width="0.9" opacity="0.85">
+</circle>
+<g transform="rotate(0)">
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(0)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(36)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(72)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(108)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(144)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(180)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(216)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(252)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(288)">
+</line>
+<line x1="0" y1="-4" x2="0" y2="-20.3" stroke="#334155" stroke-width="2" stroke-linecap="round" transform="rotate(324)">
+</line>
+<circle cx="0" cy="-18" r="1.6" fill="#94A3B8">
+</circle>
+</g>
+<circle cx="0" cy="0" r="4.5" fill="#475569" stroke="#16181D" stroke-width="1.05">
+</circle>
+</g>
+<path d="M 176 254 L 180 287 L 188 287" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+</path>
+<rect x="175" y="275" width="6" height="8" rx="1.5" fill="#D99B26" stroke="#16181D" stroke-width="0.8">
+</rect>
+<path d="M 161 272 C 166 252 198 252 204 274 L 182 276 Z" fill="#8CC2A5" stroke="#16181D" stroke-width="1" stroke-linejoin="round">
+</path>
+<path d="M 168 263 Q 184 256 198 266" fill="none" stroke="#CBE8D6" stroke-width="2.4" stroke-linecap="round">
+</path>
+<path d="M 160 198 L 175 196 C 188 225 190 262 177 290 L 158 290 C 168 264 166 232 160 198 Z" fill="#8CC2A5" stroke="#16181D" stroke-width="1" stroke-linejoin="round">
+</path>
+<path d="M 175 215 L 180 241" stroke="#1A1D24" stroke-width="4" stroke-linecap="round">
+</path>
+<path d="M 176 219 L 179 237" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="2 3" stroke-linecap="round">
+</path>
+<path d="M 166 178 L 174 160" stroke="#1A1D24" stroke-width="2" stroke-linecap="round">
+</path>
+<path d="M 168 156 L 182 154 L 180 162 L 168 162 Z" fill="#8CC2A5" stroke="#16181D" stroke-width="0.95">
+</path>
+<path d="M 154 180 L 178 180 C 184 187 182 197 174 200 L 154 196 Z" fill="#8CC2A5" stroke="#16181D" stroke-width="1" stroke-linejoin="round">
+</path>
+<ellipse cx="181" cy="189" rx="4.2" ry="7.8" fill="#E0F2FE" stroke="#E2E8F0" stroke-width="1.8">
+</ellipse>
+<rect x="148" y="185.5" width="14" height="6.8" rx="3" fill="#1A1D24" stroke="#16181D" stroke-width="0.95">
+</rect>
+</g>
+</g>
+</g>
+</svg>

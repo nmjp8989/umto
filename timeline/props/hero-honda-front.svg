@@ -1,0 +1,55 @@
+<!-- AIAnimationMaker · src/components/PropSvg.tsx · a9cedb5de88c8d9d7fdf5c206cebbff05cd55a18 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 122 152 206" role="img" aria-label="hero-honda prop in front view">
+<ellipse cx="120" cy="315" rx="42" ry="8" fill="rgba(15, 23, 42, 0.14)">
+</ellipse>
+<g>
+<g transform="translate(120, 315) scale(1.18) translate(-120, -315)">
+<g>
+<path d="M 88 197 Q 120 182 152 197 L 147 232 L 93 232 Z" fill="#161920" stroke="#16181D" stroke-width="1.1440677966101696" stroke-linejoin="round">
+</path>
+<path d="M 95 203 Q 120 194 145 203" fill="none" stroke="#F8FAFC" stroke-width="1.4">
+</path>
+<path d="M 76 232 L 164 232 L 158 264 L 82 264 Z" fill="none" stroke="#E2E8F0" stroke-width="4.2" stroke-linejoin="round">
+</path>
+</g>
+<g>
+<rect x="108" y="244" width="24" height="71" rx="9" fill="#14171D" stroke="#16181D" stroke-width="1.1440677966101696">
+</rect>
+<line x1="105" y1="182" x2="108" y2="280" stroke="#E2E8F0" stroke-width="5.2" stroke-linecap="round">
+</line>
+<line x1="135" y1="182" x2="132" y2="280" stroke="#E2E8F0" stroke-width="5.2" stroke-linecap="round">
+</line>
+<line x1="105" y1="210" x2="107" y2="236" stroke="#161920" stroke-width="6.8" stroke-linecap="round">
+</line>
+<line x1="135" y1="210" x2="133" y2="236" stroke="#161920" stroke-width="6.8" stroke-linecap="round">
+</line>
+<path d="M 103 252 Q 120 238 137 252 L 134 269 L 106 269 Z" fill="#E2E8F0" stroke="#16181D" stroke-width="1.1440677966101696">
+</path>
+<path d="M 88 168 L 104 176 M 152 168 L 136 176" stroke="#E2E8F0" stroke-width="2">
+</path>
+<circle cx="86" cy="166" r="5.6" fill="#E2E8F0" stroke="#16181D" stroke-width="0.95">
+</circle>
+<circle cx="154" cy="166" r="5.6" fill="#E2E8F0" stroke="#16181D" stroke-width="0.95">
+</circle>
+<circle cx="111" cy="168" r="6.2" fill="#262B36" stroke="#E2E8F0" stroke-width="1.7">
+</circle>
+<circle cx="129" cy="168" r="6.2" fill="#262B36" stroke="#E2E8F0" stroke-width="1.7">
+</circle>
+<path d="M 74 177 L 166 177" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round">
+</path>
+<rect x="68" y="173" width="17" height="8" rx="3.5" fill="#161920" stroke="#16181D" stroke-width="0.95">
+</rect>
+<rect x="155" y="173" width="17" height="8" rx="3.5" fill="#161920" stroke="#16181D" stroke-width="0.95">
+</rect>
+<circle cx="120" cy="190" r="13.5" fill="#161920" stroke="#16181D" stroke-width="1.1440677966101696">
+</circle>
+<circle cx="120" cy="190" r="10.8" fill="#FDE68A" stroke="#E2E8F0" stroke-width="2.2">
+</circle>
+<circle cx="96" cy="191" r="4.2" fill="#F59E0B" stroke="#16181D" stroke-width="0.9">
+</circle>
+<circle cx="144" cy="191" r="4.2" fill="#F59E0B" stroke="#16181D" stroke-width="0.9">
+</circle>
+</g>
+</g>
+</g>
+</svg>

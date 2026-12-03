@@ -63,10 +63,11 @@ export function actorPosition(actor, frame, beforeClip) {
   let path;
   for (const clip of actor.clips) {
     if (clip.id === beforeClip || clip.start > frame) break;
-    if (clip.channel === 'expression' || (!clip.from && !clip.to && clip.kind !== 'walk')) continue;
+    const travels = ['walk', 'animal-motion-walk', 'animal-motion-run', 'animal-motion-fly', 'prop-move'].includes(clip.kind);
+    if (clip.channel === 'expression' || (!clip.from && !clip.to && !travels)) continue;
     const from = clip.from ?? (path ? positionOnPath(path, clip.start) : initial);
     const direction = ['left', 'profileLeft'].includes(clip.view) ? -1 : 1;
-    const to = clip.to ?? (clip.kind === 'walk' ? stagePoint(from.x + direction * clip.length * 4.2, from.y) : from);
+    const to = clip.to ?? (travels ? stagePoint(from.x + direction * clip.length * (clip.kind === 'animal-motion-walk' ? 2.4 : 4.2), from.y) : from);
     path = { start: clip.start, length: clip.to ? clip.length - 1 : clip.length, from, to };
   }
   return path ? positionOnPath(path, frame) : initial;

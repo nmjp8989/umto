@@ -1,7 +1,8 @@
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=6';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=7';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
+import { animal, animalAction, animalCatalogue, motorcycle, props } from './assets.js?v=1';
 
 const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
@@ -36,6 +37,20 @@ let frameRequest = 0;
 let playback;
 let api;
 let people = new Map([['kid-meher', 'Meher']]);
+let animals = new Map();
+let animalPlayer;
+const isAsset = preset => animals.has(preset) || props.has(preset);
+const assetViews = [['profileRight', 'Original'], ['profileLeft', 'Mirrored']];
+const viewsFor = preset => animals.has(preset) ? assetViews : props.has(preset) ?
+  [['front', 'Front'], ...assetViews] : Object.entries(viewLabels);
+const propMove = 'prop-move';
+const actionChoices = (preset, expression) => {
+  if (animals.has(preset)) return expression ? [] : animals.get(preset).modes.map(mode =>
+    [animalAction(mode), animalPlayer.label(mode)]);
+  if (props.has(preset)) return expression ? [] : [[propMove, actions[propMove]]];
+  return Object.entries(actions).filter(([kind]) => !kind.startsWith('animal-motion-') &&
+    kind !== propMove && (expression ? expressionKeys.has(kind) : expression === undefined || !expressionKeys.has(kind)));
+};
 let mountedSet;
 let actorSerial = 0;
 let drag;
@@ -49,7 +64,7 @@ let libraryPage = 0;
 let libraryKey;
 let libraryPreviews = [];
 let libraryAnimation = 0;
-const libraryTabs = ['scenes', 'characters', 'actions', 'expressions'];
+const libraryTabs = ['scenes', 'characters', 'animals', 'props', 'actions', 'expressions'];
 const previewMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const libraryActor = () => currentScene().actors.find(actor => actor.id === selection?.lane);
 
@@ -65,6 +80,9 @@ const say = text => {
 };
 const saveStatus = text => { el('autosave').textContent = text; };
 const actorName = actor => people.get(actor.preset) ?? 'Character';
+const assetView = (preset, view, preview, fail) => props.has(preset) ?
+  motorcycle(props.get(preset), view, preview) :
+  animal(animalPlayer, animals.get(preset), view, preview, fail);
 const options = (select, pairs, value) => {
   select.replaceChildren(...pairs.map(([key, name]) => new Option(name, key)));
   if (value !== undefined) select.value = value;
@@ -82,6 +100,13 @@ function actorFor(sample) {
   const key = sample.id + ':' + sample.view + ':' + floor;
   const cached = actors.get(key);
   if (cached?.preset === sample.preset) return cached;
+  if (isAsset(sample.preset)) {
+    const asset = assetView(sample.preset, sample.view, false, () => say('Could not load ' + people.get(sample.preset) + '. Reload to try again.'));
+    asset.node.svg.dataset.actor = sample.id;
+    asset.preset = sample.preset;
+    actors.set(key, asset);
+    return asset;
+  }
   const character = api.create(sample.preset, sample.view, ++actorSerial, floor);
   const { svg, layers } = character.node;
   const scale = .139;
@@ -100,6 +125,10 @@ function paintActor(character, sample) {
   const { actor, node, origin, restTorso } = character;
   node.svg.setAttribute('x', sample.x - origin);
   node.svg.setAttribute('y', sample.y - character.groundOffset);
+  if (character.paint) {
+    character.paint(sample);
+    return;
+  }
   const key = [sample.motion, sample.seconds, sample.line?.id, sample.line?.audio ? sample.line.cues : sample.line?.text, sample.speechFrame, sample.expression?.kind, sample.expressionSeconds].join(':');
   if (character.poseKey === key) return;
   character.poseKey = key;
@@ -147,7 +176,7 @@ function draw() {
     stageDrag?.shot ?? evaluateCamera(scene, currentFrame, camera);
   const hint = el('placement-hint');
   hint.hidden = !placementEdit;
-  if (placementEdit) hint.textContent = 'Drag the character to set the ' + (placementEdit.edge === 'from' ? 'start' : 'end') + ' position.';
+  if (placementEdit) hint.textContent = 'Drag the layer on the stage to set the ' + (placementEdit.edge === 'from' ? 'start' : 'end') + ' position.';
   stage.setAttribute('viewBox', shot.box.map(value => value.toFixed(3)).join(' '));
   stage.dataset.shot = shot.kind;
   el('shot').textContent = (placementEdit ? 'Stage placement' : cameraLabels[shot.kind]) + (shot.move === 'cut' ? '' : ' · ' + cameraMoves[shot.move]);
@@ -426,7 +455,7 @@ function inspect(rebuild = true) {
     (isCamera ? cameraLabels[clip.kind] : actions[clip.kind]) :
     actor ? actorName(actor) : 'Scene settings';
   if (actor) {
-    el('actor-facing').value = actor.view;
+    options(el('actor-facing'), viewsFor(actor.preset), actor.view);
     el('actor-x').value = actor.x;
     return;
   }
@@ -445,10 +474,11 @@ function inspect(rebuild = true) {
   el('start').value = seconds(clip.start);
   el('length').value = seconds(clip.length);
   if (!rebuild) return;
-  options(el('action'), Object.entries(isCamera ? cameraLabels : actions)
-    .filter(([key]) => clip.channel !== 'expression' || expressionKeys.has(key)), clip.kind);
+  const preset = libraryActor()?.preset;
+  options(el('action'), isCamera ? Object.entries(cameraLabels) :
+    actionChoices(preset, clip.channel === 'expression' ? true : undefined), clip.kind);
   if (!isCamera) {
-    options(el('facing'), Object.entries(viewLabels).filter(([key]) => clip.kind !== 'mathaTek' ||
+    options(el('facing'), viewsFor(preset).filter(([key]) => clip.kind !== 'mathaTek' ||
       key.startsWith('profile')), clip.view);
     return;
   }
@@ -733,6 +763,7 @@ function addActor(preset) {
     const x = starts.find(position => scene.actors.every(actor => Math.abs(actor.x - position) >= 70)) ??
       starts[scene.actors.length];
     const actor = makeActor(preset, x);
+    if (isAsset(preset)) actor.view = 'profileRight';
     scene.actors.push(actor);
     selection = { lane: actor.id, id: null };
   });
@@ -800,6 +831,15 @@ el('add-camera').onclick = () => {
 function addClip(lane, kind, original, placement = {}) {
   const scene = currentScene();
   const track = trackFor(lane);
+  if (lane !== cameraLane && !original) {
+    const actor = scene.actors.find(item => item.id === lane);
+    const expression = placement.channel === 'expression';
+    if (!actor || !actionChoices(actor.preset, expression).some(([key]) => key === kind)) {
+      say('That action is unavailable for this layer.');
+      return;
+    }
+  }
+  say('');
   const at = placement.frame ?? (original ? original.start + original.length : currentFrame);
   // Search after the original/playhead, then extend at the end of the scene if needed.
   const required = original?.length ?? minimumClip;
@@ -1182,9 +1222,10 @@ function revealActorLibrary() {
 }
 function syncLibrary() {
   const actor = libraryActor();
-  for (const key of ['actions', 'expressions']) el('tab-' + key).hidden = !actor;
-  if (!actor && ['actions', 'expressions'].includes(libraryTab)) {
-    libraryTab = 'scenes';
+  el('tab-actions').hidden = !actor;
+  el('tab-expressions').hidden = !actor || isAsset(actor.preset);
+  if (el('tab-' + libraryTab).hidden) {
+    libraryTab = actor ? 'actions' : 'scenes';
     libraryPage = 0;
     el('library-search').value = '';
   }
@@ -1197,7 +1238,7 @@ function syncLibrary() {
   el('library-scenes').hidden = !sceneTab;
   el('library-assets').hidden = sceneTab;
   el('library-assets').setAttribute('aria-labelledby', 'tab-' + libraryTab);
-  el('library-search').placeholder = 'Search ' + libraryTab;
+  el('library-search').placeholder = 'Search ' + (libraryTab === 'animals' ? 'animals & birds' : libraryTab);
   const search = el('library-search').value.trim().toLowerCase();
   const key = [libraryTab, actor?.id, actor?.preset, actor?.view, search, libraryPage, Boolean(api)].join(':');
   if (key === libraryKey) return;
@@ -1221,17 +1262,22 @@ function renderLibrary(actor, search) {
   }
   const characters = libraryTab === 'characters';
   const expression = libraryTab === 'expressions';
-  const choices = (characters ? [...people] : Object.entries(actions).filter(([kind]) =>
-    expressionKeys.has(kind) === expression)).filter(([, label]) => label.toLowerCase().includes(search));
-  choices.sort(([a, left], [b, right]) => {
-    const rank = id => {
-      const featured = (characters ? featuredCharacters : expression ?
-        ['smile', 'sad', 'surprise', 'laugh', 'think', 'angry'] :
-        ['walk', 'wave', 'mathaTek', 'dance', 'explain', 'dialogue']).indexOf(id);
-      return featured === -1 ? 100 : featured;
-    };
-    return (search ? 0 : rank(a) - rank(b)) || left.localeCompare(right);
-  });
+  const assetTab = libraryTab === 'animals' || libraryTab === 'props';
+  const browsesActors = characters || assetTab;
+  const catalogue = libraryTab === 'animals' ? animals : props;
+  const choices = (characters ? [...people].filter(([preset]) => !isAsset(preset)) :
+    assetTab ? [...catalogue].map(([preset, entry]) => [preset, entry.name]) :
+      actionChoices(actor.preset, expression)).filter(([kind, label]) =>
+    (label + ' ' + (libraryTab === 'animals' ? animals.get(kind)?.category ?? '' : '')).toLowerCase().includes(search));
+  const featured = characters ? featuredCharacters : libraryTab === 'animals' ?
+    ['animal-dog--character', 'animal-parrot--character', 'animal-horse--character',
+      'animal-eagle--character', 'animal-elephant--character', 'animal-peacock--character'] :
+    expression ? ['smile', 'sad', 'surprise', 'laugh', 'think', 'angry'] :
+    animals.has(actor?.preset) ? ['walk', 'fly', 'run', 'sit', 'perch', 'idle'].map(animalAction) :
+    ['walk', 'wave', 'mathaTek', 'dance', 'explain', 'dialogue'];
+  const rank = id => featured.includes(id) ? featured.indexOf(id) : featured.length;
+  choices.sort(([a, left], [b, right]) =>
+    (search ? 0 : rank(a) - rank(b)) || left.localeCompare(right));
   const size = 6;
   libraryPage = Math.min(libraryPage, Math.max(0, Math.ceil(choices.length / size) - 1));
   const start = libraryPage * size;
@@ -1241,17 +1287,37 @@ function renderLibrary(actor, search) {
         delete card.dataset.dragged;
         return;
       }
-      if (characters) addActor(kind);
+      if (browsesActors) addActor(kind);
       else addClip(actor.id, kind, undefined, { frame: currentFrame, channel: expression ? 'expression' : undefined });
     });
     card.className = 'library-card';
-    card.title = characters ? 'Add ' + label : 'Add ' + label + ' at the playhead, or drag it to the timeline';
+    card.title = browsesActors ? 'Add ' + label : 'Add ' + label + ' at the playhead, or drag it to the timeline';
     const caption = document.createElement('span');
     caption.textContent = label;
     if (characters) {
       card.append(portraitFor(kind), caption);
       grid.append(card);
       framePortrait(card.firstElementChild);
+      continue;
+    }
+    if (assetTab || isAsset(actor?.preset)) {
+      const preset = assetTab ? kind : actor.preset;
+      const motion = assetTab ? 'neutral' : kind;
+      const view = assetTab ? 'profileRight' : actor.view;
+      const instance = assetView(preset, view, true, () => {
+        card.disabled = true;
+        card.title = 'This artwork could not load. Reload to try again.';
+      });
+      const svg = instance.node.svg;
+      svg.setAttribute('aria-hidden', 'true');
+      card.append(svg, caption);
+      grid.append(card);
+      const sample = { x: 0, y: 0, motion, seconds: 0 };
+      instance.paint(sample);
+      if (!assetTab) {
+        libraryPreviews.push({ instance, svg, sample, duration: 3 });
+        bindLibraryDrag(card, kind, false);
+      }
       continue;
     }
     const view = kind === 'mathaTek' ? 'profileLeft' : actor.view;
@@ -1364,7 +1430,9 @@ function bindLibraryDrag(card, kind, expression) {
       }
       ghost.style.left = next.clientX + 12 + 'px';
       ghost.style.top = next.clientY + 12 + 'px';
-      const hit = document.elementFromPoint(next.clientX, next.clientY)?.closest('[data-actor-lane]');
+      const candidate = document.elementFromPoint(next.clientX, next.clientY)?.closest('[data-actor-lane]');
+      const actor = currentScene().actors.find(item => item.id === candidate?.dataset.actorLane);
+      const hit = actor && actionChoices(actor.preset, expression).some(([key]) => key === kind) ? candidate : null;
       if (hit !== target) {
         target?.classList.remove('library-drop');
         target = hit;
@@ -1410,7 +1478,16 @@ try {
   const catalogue = api.animations();
   actions = { ...Object.fromEntries(catalogue.map(({ key, label }) => [key, label])), ...motionLabels };
   actionDurations = Object.fromEntries(catalogue.map(({ key, seconds }) => [key, seconds]));
-  people = new Map(api.characters().map(({ id, name }) => [id, name]));
+  animalPlayer = rig.contentWindow.UmtoAnimalPlayer;
+  animals = animalCatalogue(animalPlayer);
+  for (const entry of animals.values()) {
+    for (const mode of entry.modes) actions[animalAction(mode)] = animalPlayer.label(mode);
+  }
+  actions[propMove] = 'Move prop';
+  people = new Map([
+    ...api.characters().map(({ id, name }) => [id, name]),
+    ...[...animals, ...props].map(([id, entry]) => [id, entry.name])
+  ]);
 
   restoreAutosave();
   render();

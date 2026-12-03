@@ -1,0 +1,63 @@
+<!-- AIAnimationMaker · src/components/PropSvg.tsx · a9cedb5de88c8d9d7fdf5c206cebbff05cd55a18 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 122 152 206" role="img" aria-label="kawasaki prop in front view">
+<ellipse cx="120" cy="315" rx="42" ry="8" fill="rgba(15, 23, 42, 0.14)">
+</ellipse>
+<g>
+<g transform="translate(120, 315) scale(1.12) translate(-120, -315)">
+<g>
+<path d="M 85 196 Q 120 179 155 196 L 148 232 L 92 232 Z" fill="#1C2028" stroke="#16181D" stroke-width="1.2053571428571428" stroke-linejoin="round">
+</path>
+<path d="M 94 202 Q 120 192 146 202" fill="none" stroke="#94A3B8" stroke-width="1.5" opacity="0.8">
+</path>
+<rect x="87" y="224" width="66" height="28" rx="4" fill="#1F242D" stroke="#16181D" stroke-width="1.2053571428571428">
+</rect>
+<path d="M 92 230 H 148 M 92 236 H 148 M 92 242 H 148 M 92 248 H 148" stroke="#475569" stroke-width="1.2">
+</path>
+</g>
+<g>
+<rect x="106" y="244" width="28" height="71" rx="10" fill="#14171D" stroke="#16181D" stroke-width="1.2053571428571428">
+</rect>
+<line x1="103" y1="182" x2="106" y2="280" stroke="#D99B26" stroke-width="7.2" stroke-linecap="round">
+</line>
+<line x1="137" y1="182" x2="134" y2="280" stroke="#D99B26" stroke-width="7.2" stroke-linecap="round">
+</line>
+<line x1="103" y1="182" x2="106" y2="280" stroke="#16181D" stroke-width="1">
+</line>
+<line x1="137" y1="182" x2="134" y2="280" stroke="#16181D" stroke-width="1">
+</line>
+<rect x="101" y="266" width="7" height="11" rx="2" fill="#64748B" stroke="#16181D" stroke-width="0.8">
+</rect>
+<rect x="132" y="266" width="7" height="11" rx="2" fill="#64748B" stroke="#16181D" stroke-width="0.8">
+</rect>
+<path d="M 102 250 Q 120 236 138 250 L 135 268 L 105 268 Z" fill="#1C2028" stroke="#16181D" stroke-width="1.2053571428571428">
+</path>
+<circle cx="110" cy="166" r="6.8" fill="#111318" stroke="#16181D" stroke-width="1">
+</circle>
+<circle cx="130" cy="166" r="6.8" fill="#111318" stroke="#16181D" stroke-width="1">
+</circle>
+<path d="M 86 165 L 103 175 M 154 165 L 137 175" stroke="#111318" stroke-width="2.2">
+</path>
+<circle cx="84" cy="163" r="5.8" fill="#1C2028" stroke="#16181D" stroke-width="1">
+</circle>
+<circle cx="156" cy="163" r="5.8" fill="#1C2028" stroke="#16181D" stroke-width="1">
+</circle>
+<path d="M 70 177 L 170 177" stroke="#111318" stroke-width="4.4" stroke-linecap="round">
+</path>
+<rect x="65" y="173" width="17" height="8" rx="3.5" fill="#0F172A" stroke="#16181D" stroke-width="0.95">
+</rect>
+<rect x="158" y="173" width="17" height="8" rx="3.5" fill="#0F172A" stroke="#16181D" stroke-width="0.95">
+</rect>
+<circle cx="120" cy="190" r="14" fill="#111318" stroke="#16181D" stroke-width="1.2053571428571428">
+</circle>
+<circle cx="120" cy="190" r="11.2" fill="#E0F2FE" stroke="#E2E8F0" stroke-width="2.4">
+</circle>
+<line x1="111" y1="190" x2="129" y2="190" stroke="#94A3B8" stroke-width="1.7">
+</line>
+<circle cx="96" cy="191" r="3.8" fill="#F59E0B" stroke="#16181D" stroke-width="0.85">
+</circle>
+<circle cx="144" cy="191" r="3.8" fill="#F59E0B" stroke="#16181D" stroke-width="0.85">
+</circle>
+</g>
+</g>
+</g>
+</svg>

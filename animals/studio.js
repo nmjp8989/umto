@@ -1,30 +1,10 @@
 (() => {
 'use strict';
-// This library is a Studio mode, not a mission. Never initialize inside the story's hidden rig bridge.
-if(new URLSearchParams(location.search).has('missionBridge'))return;
 const base=new URL('./',document.currentScript.src),NS='http://www.w3.org/2000/svg';
 const catalog=window.UmtoAnimalCatalog,rigs=window.UmtoAnimalRigs;
-const app=document.querySelector('.app'),switcher=app?.querySelector('.studio-switch'),portrait=app?.querySelector('.portrait'),customizer=app?.querySelector('.customizer');
-if(!switcher||!portrait||!customizer||!catalog||!rigs)return;
-const el=(tag,attrs={},text='')=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;return n;};
 const svgEl=(tag,attrs={})=>{const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
-const tab=el('button',{id:'animalsMode',type:'button',role:'tab','aria-selected':'false','aria-controls':'animalLibrary'},'Animals & Birds');
-switcher.insertBefore(tab,document.getElementById('customizeMode'));
-const preview=el('section',{id:'animalPreviewPanel',hidden:'','aria-label':'Animal character preview'});
-preview.innerHTML='<div class="animal-preview-head"><div><span class="animal-kicker">CHARACTER PREVIEW</span><h2 id="animalName">Sheru · Dog</h2></div><span id="animalRigBadge" class="animal-badge">SVG RIG</span></div><div id="animalCanvas" class="animal-canvas" aria-label="Selected animal artwork"></div><div class="animal-controls"><button type="button" id="animalPlay">Pause</button><button type="button" id="animalReset">Reset</button><label>Speed <select id="animalSpeed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label>Zoom <input id="animalZoom" type="range" min="65" max="170" value="100" aria-label="Zoom animal artwork"></label></div><div class="animal-view"><span>VIEW</span><button type="button" id="animalOriginal" aria-pressed="true">Original</button><button type="button" id="animalMirror" aria-pressed="false">Mirrored</button></div><p id="animalStatus" role="status" class="animal-status"></p><div id="animalMotions" class="animal-motions" role="group" aria-label="Animation previews"></div><div class="animal-exports"><button type="button" id="animalSave">Export current pose SVG</button><button type="button" id="animalSourceSave">Save source SVG</button></div><p class="animal-footnote">Motion previews are silent. Mirrored artwork is not a new front or three-quarter drawing.</p>';
-portrait.append(preview);
-const panel=el('section',{id:'animalLibrary',role:'tabpanel','aria-labelledby':'animalsMode',hidden:''});
-panel.innerHTML='<div class="library-heading"><h2>Animals &amp; Birds</h2><p>Explore the reusable SVG library, select a character, and preview its existing rig.</p></div><label class="animal-search"><span>Search characters</span><input type="search" id="animalSearch" placeholder="Search dog, fox, crow…" autocomplete="off"></label><div class="animal-filters" id="animalFilters" role="group" aria-label="Filter by category"></div><div id="animalCount" class="animal-count"></div><div id="animalGrid" class="animal-grid" aria-label="Animal characters"></div><div id="animalDetails" class="animal-details"></div>';
-customizer.append(panel);
-const $=id=>document.getElementById(id);
-const host=$('animalCanvas').attachShadow({mode:'open'});
-host.innerHTML='<style>:host{display:block;min-height:0;height:100%}svg{display:block;width:100%;height:100%;overflow:hidden}</style>';
-const thumbMount=el('div',{class:'animal-thumb-mount','aria-hidden':'true'});document.body.append(thumbMount);
-const thumbRoot=thumbMount.attachShadow({mode:'open'});thumbRoot.innerHTML='<style>svg{width:260px;height:220px;display:block}</style>';
-const cache=new Map(),thumbnails=new Map();
-let active=false,selected=catalog[0],category='all',model=null,mode='idle',playing=false,mirror=false,zoom=1,time=0,last=0,raf=0,serial=0,thumbStarted=false;
-let transition=null;
-const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!catalog||!rigs)return;
+const cache=new Map();
 const sourceURL=file=>{const url=new URL(file,base),version=catalog.find(e=>e.file===file||(e.rig==='sheep'&&file.startsWith('sheep/')))?.sourceVersion;if(version)url.searchParams.set('v',version);return url;};
 async function source(file){
  if(!cache.has(file))cache.set(file,fetch(sourceURL(file),{cache:'no-cache'}).then(async response=>{
@@ -77,6 +57,37 @@ function viewFor(object,scale=1,flipped=false){
  const b=object.box||boxFor(object);object.frame.setAttribute('transform',flipped?'translate('+(2*b.cx)+' 0) scale(-1 1)':'');
  object.drawing.setAttribute('viewBox',[b.cx-b.width/2/scale,b.cy-b.height/2/scale,b.width/scale,b.height/scale].join(' '));
 }
+const labels={idle:'Idle',walk:'Walk',crawl:'Crawl',trot:'Trot',climb:'Climb uphill',strut:'Strut',run:'Run',charge:'Charge',headbutt:'Headbutt',threat:'Lower head',paw:'Paw ground',stalk:'Stalk',pounce:'Pounce',play:'Play bow',talk:'Talk',roar:'Roar',bellow:'Bellow',howl:'Howl',sleep:'Sleep',curl:'Curl into ball',defend:'Raise quills',dig:'Dig',root:'Root',groom:'Groom',sniff:'Sniff',alert:'Alert',sting:'Sting pose',feed:'Feed',nibble:'Nibble',peck:'Peck',crow:'Crow',flap:'Flap wings',forage:'Forage',fish:'Fish',call:'Call',croak:'Croak',sing:'Sing',songflight:'Song flight',cluck:'Cluck',bark:'Bark',bray:'Bray',bleat:'Bleat',moo:'Moo',grunt:'Grunt',pant:'Pant',fly:'Fly',flush:'Burst flight',hover:'Hover',land:'Land',unfold:'Open wings',open:'Open shell',close:'Close shell',snap:'Snap shut',retract:'Retract into shell',emerge:'Emerge',hide:'Hide and emerge',glide:'Glide',soar:'Soar',bank:'Bank',swoop:'Swoop',perch:'Perch',graze:'Graze',ruminate:'Chew cud','trunk-lift':'Raise trunk',sit:'Sit',kneel:'Kneel',hang:'Hang',spin:'Spin silk',rest:'Rest wings',swim:'Swim',dart:'Dart',leap:'Leap',breach:'Breach',spout:'Spout',dive:'Dive',turn:'Turn',hop:'Hop',jump:'Jump',slither:'Slither',display:'Display fan',wave:'Wave',pinch:'Pinch',sway:'Sway'};
+window.UmtoAnimalPlayer=Object.freeze({
+ catalogue:catalog,
+ label:mode=>labels[mode]||mode,
+ create:makeModel,
+ pose(model,motion,milliseconds){
+  if(!model.error)rigs[model.entry.rig](model.parts,model.root,motion,milliseconds);
+ }
+});
+// The character bridge shares the renderer without mounting the standalone library.
+if(new URLSearchParams(location.search).has('missionBridge'))return;
+const app=document.querySelector('.app'),switcher=app?.querySelector('.studio-switch'),portrait=app?.querySelector('.portrait'),customizer=app?.querySelector('.customizer');
+if(!switcher||!portrait||!customizer)return;
+const el=(tag,attrs={},text='')=>{const n=document.createElement(tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;return n;};
+const tab=el('button',{id:'animalsMode',type:'button',role:'tab','aria-selected':'false','aria-controls':'animalLibrary'},'Animals & Birds');
+switcher.insertBefore(tab,document.getElementById('customizeMode'));
+const preview=el('section',{id:'animalPreviewPanel',hidden:'','aria-label':'Animal character preview'});
+preview.innerHTML='<div class="animal-preview-head"><div><span class="animal-kicker">CHARACTER PREVIEW</span><h2 id="animalName">Sheru · Dog</h2></div><span id="animalRigBadge" class="animal-badge">SVG RIG</span></div><div id="animalCanvas" class="animal-canvas" aria-label="Selected animal artwork"></div><div class="animal-controls"><button type="button" id="animalPlay">Pause</button><button type="button" id="animalReset">Reset</button><label>Speed <select id="animalSpeed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label>Zoom <input id="animalZoom" type="range" min="65" max="170" value="100" aria-label="Zoom animal artwork"></label></div><div class="animal-view"><span>VIEW</span><button type="button" id="animalOriginal" aria-pressed="true">Original</button><button type="button" id="animalMirror" aria-pressed="false">Mirrored</button></div><p id="animalStatus" role="status" class="animal-status"></p><div id="animalMotions" class="animal-motions" role="group" aria-label="Animation previews"></div><div class="animal-exports"><button type="button" id="animalSave">Export current pose SVG</button><button type="button" id="animalSourceSave">Save source SVG</button></div><p class="animal-footnote">Motion previews are silent. Mirrored artwork is not a new front or three-quarter drawing.</p>';
+portrait.append(preview);
+const panel=el('section',{id:'animalLibrary',role:'tabpanel','aria-labelledby':'animalsMode',hidden:''});
+panel.innerHTML='<div class="library-heading"><h2>Animals &amp; Birds</h2><p>Explore the reusable SVG library, select a character, and preview its existing rig.</p></div><label class="animal-search"><span>Search characters</span><input type="search" id="animalSearch" placeholder="Search dog, fox, crow…" autocomplete="off"></label><div class="animal-filters" id="animalFilters" role="group" aria-label="Filter by category"></div><div id="animalCount" class="animal-count"></div><div id="animalGrid" class="animal-grid" aria-label="Animal characters"></div><div id="animalDetails" class="animal-details"></div>';
+customizer.append(panel);
+const $=id=>document.getElementById(id);
+const host=$('animalCanvas').attachShadow({mode:'open'});
+host.innerHTML='<style>:host{display:block;min-height:0;height:100%}svg{display:block;width:100%;height:100%;overflow:hidden}</style>';
+const thumbMount=el('div',{class:'animal-thumb-mount','aria-hidden':'true'});document.body.append(thumbMount);
+const thumbRoot=thumbMount.attachShadow({mode:'open'});thumbRoot.innerHTML='<style>svg{width:260px;height:220px;display:block}</style>';
+const thumbnails=new Map();
+let active=false,selected=catalog[0],category='all',model=null,mode='idle',playing=false,mirror=false,zoom=1,time=0,last=0,raf=0,serial=0,thumbStarted=false;
+let transition=null;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function capturePose(){const a=[];if(!model)return a;for(const el of [model.root,...model.root.querySelectorAll('[d],[transform]')])for(const key of ['d','transform']){const v=el.getAttribute(key);if(v!==null)a.push([el,key,v]);}return a;}
 function frame(){
  if(!active||!model||model.error)return;
@@ -96,7 +107,6 @@ function details(){
   d.append(el('a',{href:mission.href,target:'_blank',rel:'noopener',class:'animal-story'},'View character in its original story ↗'));
  }else d.append(el('p',{},'Reusable library character · not yet assigned to a story.'));
 }
-const labels={idle:'Idle',walk:'Walk',crawl:'Crawl',trot:'Trot',climb:'Climb uphill',strut:'Strut',run:'Run',charge:'Charge',headbutt:'Headbutt',threat:'Lower head',paw:'Paw ground',stalk:'Stalk',pounce:'Pounce',play:'Play bow',talk:'Talk',roar:'Roar',bellow:'Bellow',howl:'Howl',sleep:'Sleep',curl:'Curl into ball',defend:'Raise quills',dig:'Dig',root:'Root',groom:'Groom',sniff:'Sniff',alert:'Alert',sting:'Sting pose',feed:'Feed',nibble:'Nibble',peck:'Peck',crow:'Crow',flap:'Flap wings',forage:'Forage',fish:'Fish',call:'Call',croak:'Croak',sing:'Sing',songflight:'Song flight',cluck:'Cluck',bark:'Bark',bray:'Bray',bleat:'Bleat',moo:'Moo',grunt:'Grunt',pant:'Pant',fly:'Fly',flush:'Burst flight',hover:'Hover',land:'Land',unfold:'Open wings',open:'Open shell',close:'Close shell',snap:'Snap shut',retract:'Retract into shell',emerge:'Emerge',hide:'Hide and emerge',glide:'Glide',soar:'Soar',bank:'Bank',swoop:'Swoop',perch:'Perch',graze:'Graze',ruminate:'Chew cud','trunk-lift':'Raise trunk',sit:'Sit',kneel:'Kneel',hang:'Hang',spin:'Spin silk',rest:'Rest wings',swim:'Swim',dart:'Dart',leap:'Leap',breach:'Breach',spout:'Spout',dive:'Dive',turn:'Turn',hop:'Hop',jump:'Jump',slither:'Slither',display:'Display fan',wave:'Wave',pinch:'Pinch',sway:'Sway'};
 function motionButtons(){
  const box=$('animalMotions');box.replaceChildren();
  for(const m of selected.modes){const b=el('button',{type:'button','aria-pressed':String(m===mode)},labels[m]||m);b.disabled=!model||Boolean(model.error);if(b.disabled)b.title=model?.error?.message||'Character is still loading';b.onclick=()=>{transition=!reduced&&m!==mode?capturePose():null;mode=m;time=0;last=0;frame();if(model&&selected.motionBounds){boxFor(model,mode);viewFor(model,zoom,mirror);}motionButtons();start();};box.append(b);}
@@ -151,3 +161,4 @@ tab.onclick=()=>switchStudioMode('animals');
 if(new URLSearchParams(location.search).get('studio')==='animals')switchStudioMode('animals');
 window.UmtoAnimalStudio={catalog,open:()=>switchStudioMode('animals'),select:id=>{if(!active)switchStudioMode('animals');const entry=catalog.find(e=>e.id===id);if(entry)return select(entry);},status:()=>({active,selected:selected.id,mode,loaded:Boolean(model),error:model?.error?.message||null,thumbnailCount:thumbnails.size})};
 })();
+
