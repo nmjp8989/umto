@@ -490,9 +490,9 @@ const result=await p.evaluate(async()=>{
    }
    const profile=view.startsWith('profile');
    const covered=profile
-    ?[[63,26],[87,121],[84,174],[102,201],[121,320],[29,285]]
-    :[[53,23],[0,164],[112,169],[56,209],[17,316],[88,294]];
-   const opening=profile?[34,83]:[53,81];
+    ?[[63,26],[87,121],[84,174],[102,201],[121,320],[32,222]]
+    :[[53,23],[0,164],[112,169],[56,218],[56,245],[-28,297],[129,293]];
+   const openings=profile?[[34,83],[55,267]]:[[53,81],[51,287]];
    for(const [action,time] of [['idle',0],['idle',1.18],['nod',.45],['surprise',.38],['walk',.52],['kneel',1.3]]){
     const pose=reactionPose(action,time);
     paintCharacterFrame(node,pose);
@@ -504,7 +504,7 @@ const result=await p.evaluate(async()=>{
      const p=chunniPoint(x,y,pose,pose.postureOffset||0);
      return fabric.isPointInFill(new DOMPoint(p.x,p.y));
     };
-    if(!covered.every(inFabric)||inFabric(opening)){
+    if(!covered.every(inFabric)||openings.some(inFabric)){
      throw Error('Woven chunni lost shoulder coverage or obscured the face '+view+' '+action);
     }
    }

@@ -174,7 +174,7 @@ function cameraMarkup(id,original,view=artworkView()){
  if((id==='headwearFront'||id==='headwearBack')&&state.headwear==='chunni'&&garmentDesign().wovenSuit){
   const profile=view==='profileLeft';
   if(id==='headwearBack'&&profile)return '';
-  const art=id==='headwearFront'?wovenChunniSvg(profile):wovenChunniNeckSvg();
+  const art=id==='headwearFront'?wovenChunniSvg(profile):wovenChunniLiningSvg();
   return projectedChunniSvg(headSilhouetteInk(id,art),view);
  }
  if(id==='face'&&characterStyle().outline.face)original=inkedFaceSvg(cameraFaceOutline);

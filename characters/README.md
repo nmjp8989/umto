@@ -78,7 +78,7 @@ The `naturalChild`, `naturalYouth`, `naturalSoft`, `naturalStrong`, `naturalMatu
 
 ### Woven Punjabi kameez
 
-Harjit Kaur's preset uses a dedicated front and side kameez cut, woven hem, and an asymmetric chunni. The three-quarter view shares the front artwork's landmarks through the camera projection, and the native profile has a side slit and a shorter chest fold. The chunni is drawn as one continuous piece from crown to hem, with both shoulders covered. A shared path deformation blends head motion into the torso motion through the shoulder area. The kameez, chunni, salwar and juttis use the character's selected colours.
+Harjit Kaur's preset uses a dedicated front and side kameez cut, woven hem, and an asymmetric chunni. The three-quarter view shares the front artwork's landmarks through the camera projection, and the native profile has a side slit and a shorter chest fold. The chunni runs from crown to hem in one piece, wraps both shoulders, and folds across the chest. An embroidered border follows the opening and the falling edge. A shared path deformation blends head motion into the torso motion through the shoulder area. The kameez, chunni, salwar and juttis use the character's selected colours.
 
 ### Fitted Sikh beard and moustache combinations
 
