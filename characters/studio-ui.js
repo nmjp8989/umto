@@ -20,6 +20,12 @@ const cameraRow=document.createElement('div');
 cameraRow.className='camera-row';
 cameraRow.innerHTML='<span class="camera-label">CAMERA VIEW</span><div class="camera-options" role="group" aria-label="Camera view"><button type="button" data-camera-view="profileLeft" aria-pressed="false">Left profile</button><button type="button" data-camera-view="left" aria-pressed="false">◀ Left ¾</button><button type="button" data-camera-view="front" aria-pressed="true">Front</button><button type="button" data-camera-view="right" aria-pressed="false">Right ¾ ▶</button><button type="button" data-camera-view="profileRight" aria-pressed="false">Right profile</button></div>';
 document.getElementById('previewMount').after(cameraRow);
+const styleRow=document.createElement('div');styleRow.className='camera-row';
+styleRow.innerHTML='<label class="camera-label" for="characterVisualStyle">VISUAL STYLE</label><select id="characterVisualStyle" aria-label="Character visual style" style="flex:1;min-width:0;padding:9px 12px;border:1px solid #d7dcd8;border-radius:10px;background:#fff;color:#25352d;font:600 13px system-ui"><option value="premium">Premium Toon</option><option value="cinematic">Cinematic Toon</option></select>';
+cameraRow.after(styleRow);
+const visualStyleSelect=document.getElementById('characterVisualStyle');
+function syncVisualStyle(){visualStyleSelect.value=normalizeVisualStyle(state.visualStyle);}
+visualStyleSelect.onchange=()=>{checkpoint();stopDemo();state.visualStyle=normalizeVisualStyle(visualStyleSelect.value);updateApp();if(document.querySelector('.animating-screen')&&typeof drawAnimationPosters==='function')drawAnimationPosters();document.getElementById('saveStatus').textContent=CHARACTER_VISUAL_STYLES[state.visualStyle]+' · save character to keep this look';};
 function selectCameraView(view){
  if(!Object.hasOwn(cameraDirections,view))return;
  cameraView=view;
@@ -80,7 +86,7 @@ const icons={pose:'M12 1 A3 3 0 1 0 12 7 A3 3 0 1 0 12 1 M8 9 H16 L20 17 M8 9 L4
 function checkpoint(){history.push(JSON.stringify(state));if(history.length>40)history.shift()}
 const EXPRESSIONS={neutral:['closed','open','neutral'],smile:['smile','happy','raised'],sad:['sad','open','sad'],laugh:['laugh','happy','raised'],surprise:['O','surprised','raised'],angry:['MBP','open','angry'],worried:['sad','open','worried'],confused:['U','open','oneRaised'],calm:['closed','closed','neutral'],determined:['MBP','sleepy','angry'],proud:['smile','open','oneRaised'],shy:['smile','sleepy','sad'],fear:['A','surprised','worried'],delight:['laugh','open','raised'],relief:['smile','closed','neutral'],skeptical:['closed','sleepy','oneRaised'],curious:['O','open','oneRaised'],embarrassed:['MBP','sleepy','sad'],disgust:['sad','sleepy','angry'],astonished:['O','surprised','worried'],pout:['U','sleepy','sad']};
 function currentExpression(){return Object.keys(EXPRESSIONS).find(key=>EXPRESSIONS[key].every((value,i)=>value===state[['mouth','eyes','brows'][i]]))||({smile:'smile',sad:'sad',laugh:'laugh',O:'surprise',MBP:state.brows==='angry'?'angry':'neutral'})[state.mouth]||'neutral';}
-function updateApp(){expression=currentExpression();if(reaction.button)reaction.button.disabled=expression==='neutral';render();drawDesigns();document.querySelectorAll('.expressions button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.expression===expression)))}
+function updateApp(){syncVisualStyle();expression=currentExpression();if(reaction.button)reaction.button.disabled=expression==='neutral';render();drawDesigns();document.querySelectorAll('.expressions button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.expression===expression)))}
 function chooseExpression(key){stopDemo();expression=key;[state.mouth,state.eyes,state.brows]=EXPRESSIONS[key];updateApp();if(reaction.button)reaction.button.disabled=key==='neutral';startReaction(key)}
 for(const [key,label] of Object.entries({neutral:'Neutral',smile:'Smile',sad:'Sad',laugh:'Laugh',surprise:'Surprise',angry:'Angry',worried:'Worried',confused:'Confused',calm:'Calm',determined:'Determined',proud:'Proud',shy:'Shy',fear:'Afraid',delight:'Delighted',relief:'Relieved',skeptical:'Skeptical',curious:'Curious',embarrassed:'Embarrassed',disgust:'Disgusted',astonished:'Astonished',pout:'Pouting'})){const b=document.createElement('button');b.textContent=label;b.dataset.expression=key;b.onclick=()=>{checkpoint();chooseExpression(key)};document.querySelector('.expressions').append(b)}
 reaction.button=document.createElement('button');
@@ -399,7 +405,7 @@ document.getElementById('charactersMode').onclick=()=>switchStudioMode('characte
 document.getElementById('sikhCharactersMode').onclick=()=>switchStudioMode('sikh');
 document.getElementById('customizeMode').onclick=()=>switchStudioMode('customize');
 function chooseLibraryCharacter(preset){
- checkpoint();stopDemo();applyPremade(preset);selectedCharacterId=preset.id;
+ checkpoint();stopDemo();const previousStyle=normalizeVisualStyle(state.visualStyle);applyPremade(preset);if(!preset.saved)state.visualStyle=previousStyle;selectedCharacterId=preset.id;
  document.getElementById('width').value=state.width;document.getElementById('position').value=state.position;
  applyColours();updateApp();
  document.querySelectorAll('.preset-card').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.characterId===preset.id)));

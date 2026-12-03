@@ -8,6 +8,17 @@ import { evaluateActor, evaluateCamera, fitClip, makeActor, makeCamera, makeScen
 const camera = globalThis.UmtoCamera;
 const load = value => parseProject(JSON.stringify(value));
 
+test('visual style is saved per character and legacy projects remain Premium Toon', () => {
+  const project = sampleProject();
+  const actor = project.scenes[0].actors[0];
+  assert.equal(evaluateActor(actor, 0).visualStyle, 'premium');
+  actor.visualStyle = 'cinematic';
+  assert.deepEqual(load(project), project);
+  assert.equal(evaluateActor(load(project).scenes[0].actors[0], 50).visualStyle, 'cinematic');
+  actor.visualStyle = 'unknown';
+  assert.throws(() => load(project), /not a valid/);
+});
+
 test('version 1 keeps the sample cast, trims, and tracked camera behavior', () => {
   const scene = sampleProject().scenes[0];
   const oldCamera = { id: 'medium', kind: 'medium', start: 120, length: 120 };

@@ -213,8 +213,18 @@ function premiumTone(colour,amount=0){
  const target=amount>=0?255:0,t=Math.min(1,Math.abs(amount));
  return '#'+[1,3,5].map(i=>Math.round(parseInt(colour.slice(i,i+2),16)*(1-t)+target*t).toString(16).padStart(2,'0')).join('');
 }
-function premiumPalette(colour,material='fabric'){
+const CHARACTER_VISUAL_STYLES=Object.freeze({premium:'Premium Toon',cinematic:'Cinematic Toon'});
+function normalizeVisualStyle(value){return Object.hasOwn(CHARACTER_VISUAL_STYLES,value)?value:'premium';}
+function cinematicLighting(colour,amount,warm){
+ const target=warm?[255,238,211]:[17,24,45];
+ return '#'+[1,3,5].map((i,n)=>Math.round(parseInt(colour.slice(i,i+2),16)*(1-amount)+target[n]*amount).toString(16).padStart(2,'0')).join('');
+}
+function premiumPalette(colour,material='fabric',style=normalizeVisualStyle(state.visualStyle)){
  const base=/^#[0-9a-f]{6}$/i.test(colour||'')?colour:'#829bc5';
+ if(normalizeVisualStyle(style)==='cinematic'){
+  const [light,shadow]=material==='skin'?[.21,.34]:material==='hair'?[.24,.45]:[.26,.42];
+  return [cinematicLighting(base,light,true),base,cinematicLighting(base,shadow,false)];
+ }
  const tones=material==='skin'?[.15,0,-.20]:material==='hair'?[.13,0,-.28]:[.16,0,-.23];
  return tones.map(t=>premiumTone(base,t));
 }
@@ -222,8 +232,13 @@ function applyPremiumPalette(root,appearance){
  for(const [id,key,fallback] of [['skinFill','skin','#efa66a'],['hairFill','hair','#2b2727'],['shirtFill','shirt','#e56879']]){
   const gradient=root.querySelector('#'+id);
   if(!gradient)continue;
-  const palette=premiumPalette(appearance[key+'Colour']||fallback,key);
-  gradient.querySelectorAll('stop').forEach((stop,i)=>stop.setAttribute('stop-color',palette[i]||palette[2]));
+  const style=normalizeVisualStyle(appearance.visualStyle),cinematic=style==='cinematic';
+  const palette=premiumPalette(appearance[key+'Colour']||fallback,key,style);
+  const offsets=cinematic?['0%','39%','100%']:['0%',key==='skin'?'48%':'45%','100%'];
+  const angle=cinematic?(key==='hair'?'85%':'100%'):(key==='hair'?'70%':'100%');
+  const depth=cinematic?(key==='hair'?'72%':'22%'):(key==='skin'?'65%':key==='hair'?'100%':'35%');
+  gradient.setAttribute('x2',angle);gradient.setAttribute('y2',depth);
+  gradient.querySelectorAll('stop').forEach((stop,i)=>{stop.setAttribute('stop-color',palette[i]||palette[2]);stop.setAttribute('offset',offsets[i]||'100%');});
  }
 }
 // The gradient follows the articulated contour as its bounding box changes.
@@ -231,6 +246,10 @@ function applyPremiumPalette(root,appearance){
 function premiumFabricDefs(id,colour,reverse=false){
  if(!/^#[0-9a-f]{6}$/i.test(colour||''))return '';
  const [light,base,shadow]=premiumPalette(colour);
+ if(normalizeVisualStyle(state.visualStyle)==='cinematic'){
+  const bounce=cinematicLighting(colour,.17,false),rim=cinematicLighting(colour,.12,true);
+  return `<defs><linearGradient id="${id}" x1="${reverse?'100%':'0%'}" y1="0%" x2="${reverse?'0%':'100%'}" y2="26%"><stop offset="0%" stop-color="${light}"/><stop offset="12%" stop-color="${rim}"/><stop offset="39%" stop-color="${base}"/><stop offset="57%" stop-color="${base}"/><stop offset="62%" stop-color="${shadow}"/><stop offset="87%" stop-color="${shadow}"/><stop offset="100%" stop-color="${bounce}"/></linearGradient></defs>`;
+ }
  return `<defs><linearGradient id="${id}" x1="${reverse?'100%':'0%'}" y1="0%" x2="${reverse?'0%':'100%'}" y2="35%"><stop offset="0%" stop-color="${light}"/><stop offset="38%" stop-color="${base}"/><stop offset="72%" stop-color="${base}"/><stop offset="75%" stop-color="${shadow}"/><stop offset="100%" stop-color="${premiumTone(colour,-.13)}"/></linearGradient></defs>`;
 }
 function premiumFabricStyle(id,colour){

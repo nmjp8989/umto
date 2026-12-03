@@ -89,11 +89,12 @@
     fitRider,
     ...native,
     animations: () => [...actions].map(([key, label]) => ({ key, label, seconds: animationDuration(key) })),
-    create(preset, view, index, action = 'neutral') {
-      if (!isFloorPosture(action)) return native.create(preset, view, index);
+    create(preset, view, index, action = 'neutral', visualStyle = 'premium') {
+      if (!scenePreset(preset)) throw Error('Unknown Studio character ' + preset);
       const actor = newSceneActor(preset, index);
       actor.view = view;
-      actor.action = action;
+      actor.action = isFloorPosture(action) ? action : 'talk';
+      actor.appearance.visualStyle = normalizeVisualStyle(visualStyle);
       actor.appearance.pose = 'relaxed';
       return { actor, node: createSceneActor(actor, index) };
     },

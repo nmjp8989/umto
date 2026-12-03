@@ -1,6 +1,6 @@
-import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels,
+import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=8';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=9';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
 import { animal, animalAction, animalCatalogue, motorcycle, props } from './assets.js?v=2';
 
@@ -100,7 +100,7 @@ const button = (label, onClick) => {
 
 function actorFor(sample) {
   const floor = api.floor(sample.motion) ? sample.motion : 'neutral';
-  const key = sample.id + ':' + sample.view + ':' + (sample.mount ?? floor);
+  const key = sample.id + ':' + sample.view + ':' + (sample.mount ?? floor) + ':' + (sample.visualStyle ?? 'premium');
   const cached = actors.get(key);
   if (cached?.preset === sample.preset) return cached;
   if (isAsset(sample.preset)) {
@@ -110,7 +110,7 @@ function actorFor(sample) {
     actors.set(key, asset);
     return asset;
   }
-  const character = api.create(sample.preset, sample.view, ++actorSerial, floor);
+  const character = api.create(sample.preset, sample.view, ++actorSerial, floor, sample.visualStyle);
   const { svg, layers } = character.node;
   const scale = .139;
   svg.setAttribute('viewBox', '-200 -320 1654 2650');
@@ -485,6 +485,8 @@ function inspect(rebuild = true) {
     actor ? actorName(actor) : 'Scene settings';
   if (actor) {
     options(el('actor-facing'), viewsFor(actor.preset), actor.view);
+    el('actor-style-field').hidden = isAsset(actor.preset);
+    options(el('actor-style'), Object.entries(visualStyleLabels), actor.visualStyle ?? 'premium');
     el('actor-x').value = actor.x;
     const bike = props.has(actor.preset);
     const mount = bikeForRider(actor.id);
@@ -734,6 +736,11 @@ el('actor-x').onchange = () => {
 el('actor-facing').onchange = () => {
   const actor = selectedActor();
   if (actor) change(() => { actor.view = el('actor-facing').value; }, draw);
+};
+el('actor-style').onchange = () => {
+  const actor = selectedActor();
+  const value = el('actor-style').value;
+  if (actor && !isAsset(actor.preset) && Object.hasOwn(visualStyleLabels, value) && (actor.visualStyle ?? 'premium') !== value) change(() => { actor.visualStyle = value; }, render);
 };
 el('bike-rider').onchange = () => {
   const bike = selectedActor();
@@ -1294,7 +1301,7 @@ function syncLibrary() {
   el('library-assets').setAttribute('aria-labelledby', 'tab-' + libraryTab);
   el('library-search').placeholder = 'Search ' + (libraryTab === 'animals' ? 'animals & birds' : libraryTab);
   const search = el('library-search').value.trim().toLowerCase();
-  const key = [libraryTab, actor?.id, actor?.preset, actor?.view, bikeForRider(actor?.id)?.id, search, libraryPage, Boolean(api)].join(':');
+  const key = [libraryTab, actor?.id, actor?.preset, actor?.view, actor?.visualStyle, bikeForRider(actor?.id)?.id, search, libraryPage, Boolean(api)].join(':');
   if (key === libraryKey) return;
   libraryKey = key;
   cancelAnimationFrame(libraryAnimation);
@@ -1376,7 +1383,7 @@ function renderLibrary(actor, search) {
     }
     const view = kind === 'mathaTek' ? 'profileLeft' : actor.view;
     const motion = kind === 'dialogue' ? 'talk' : kind;
-    const instance = api.create(actor.preset, view, ++actorSerial, motion);
+    const instance = api.create(actor.preset, view, ++actorSerial, motion, actor.visualStyle);
     instance.origin = 0;
     instance.groundOffset = 0;
     instance.restTorso = instance.node.layers.torso.innerHTML;
@@ -1517,12 +1524,12 @@ options(el('facing'), Object.entries(viewLabels));
 options(el('actor-facing'), Object.entries(viewLabels));
 el('open').disabled = true;
 render();
-rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=4', import.meta.url).href;
+rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=5', import.meta.url).href;
 try {
   await window.UmtoNativeCharacterPlayer.open(rig);
   const doc = rig.contentDocument;
   const script = doc.createElement('script');
-  script.src = new URL('./rig.js?v=5', import.meta.url).href;
+  script.src = new URL('./rig.js?v=6', import.meta.url).href;
   await new Promise((resolve, reject) => {
     script.onload = resolve;
     script.onerror = reject;

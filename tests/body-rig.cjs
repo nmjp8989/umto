@@ -27,6 +27,21 @@ const result=await p.evaluate(async()=>{
     if(svg.querySelector('#sharedBodyInk feGaussianBlur')||svg.querySelector('#armInk feGaussianBlur'))throw Error('Soft body outline returned');
    }
   }finally{Object.assign(state,premiumBefore);cameraView=premiumView;render(true);}
+  // Switching a visual style must not replace geometry or change another actor's palette.
+  const visualBefore={...state},visualView=cameraView;
+  try{
+   Object.assign(state,{visualStyle:'premium',skinColour:'#925b3c',hairColour:'#252126',shirtColour:'#287fd2',trouserColour:'#34465d',shirt:'crew',bottom:'jeans',framing:'full',pose:'relaxed'});
+   for(const view of ['front','left','profileLeft']){
+    cameraView=view;state.visualStyle='premium';render(true);
+    const geometry=()=>[...svg.querySelectorAll('#torso path')].map(p=>p.getAttribute('d')).join('|');
+    const before=geometry(),base=svg.querySelector('#skinFill stop').getAttribute('stop-color');
+    state.visualStyle='cinematic';render(true);
+    if(svg.dataset.visualStyle!=='cinematic'||geometry()!==before)throw Error('Cinematic style altered rig geometry '+view);
+    if(svg.querySelector('#skinFill stop').getAttribute('stop-color')===base||svg.querySelectorAll('#premiumBodice stop').length!==7)throw Error('Cinematic lighting missing '+view);
+    const actor=createSceneActor({id:'current',appearance:{...state,visualStyle:'premium'},view,action:'walk',position:50},901);
+    if(actor.svg.dataset.visualStyle!=='premium'||actor.svg.querySelector('#'+actor.prefix+'skinFill stop').getAttribute('stop-color')!==base||state.visualStyle!=='cinematic')throw Error('Visual styles leaked between actors');
+   }
+  }finally{Object.assign(state,visualBefore);cameraView=visualView;render(true);}
  // Verify support, forward knee bend, opposite steps, and seamless loop boundaries.
  for(const side of [-1,1])for(let i=0;i<=120;i++){
   const t=i/100,g=walkingStep(t,side),next=walkingStep(t+.00001,side);

@@ -14,6 +14,7 @@ export const cameraLabels = {
   wide: 'Wide shot', 'two-shot': 'Two-shot', medium: 'Medium shot', 'close-up': 'Close-up'
 };
 export const cameraMoves = { cut: 'Hold', 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out' };
+export const visualStyleLabels = Object.freeze({ premium: 'Premium Toon', cinematic: 'Cinematic Toon' });
 export const viewLabels = {
   front: 'Front', left: 'Left ¾', right: 'Right ¾', profileLeft: 'Left profile', profileRight: 'Right profile'
 };
@@ -86,7 +87,7 @@ export function evaluateActor(actor, frame) {
   const expression = playing.findLast(clip => clip.channel === 'expression');
   const line = playing.findLast(clip => clip.kind === 'dialogue');
   const { position, distance } = actorPath(actor, frame);
-  return { id: actor.id, preset: actor.preset, distance, motion: motion?.kind ?? (line ? 'talk' : 'neutral'),
+  return { id: actor.id, preset: actor.preset, visualStyle: actor.visualStyle ?? 'premium', distance, motion: motion?.kind ?? (line ? 'talk' : 'neutral'),
     view: motion?.view ?? line?.view ?? actor.view,
     seconds: motion ? (frame - motion.start) / fps : line ? (frame - line.start) / fps : 0,
     expression, expressionSeconds: expression ? (frame - expression.start) / fps : 0,
@@ -230,12 +231,13 @@ export function parseProject(text, { presets, sets, animations = motionLabels } 
     const ids = new Set();
     const clipIds = new Set();
     const actors = scene.actors.map(actor => {
-      const { id, preset, x, view, y, rider } = actor ?? {};
+      const { id, preset, x, view, y, rider, visualStyle } = actor ?? {};
       if (!identifier(id) || ids.has(id) || !identifier(preset) || (presets && !presets.has(preset)) ||
           !number(x, 85, 1195) || (y !== undefined && !number(y, stageBounds.top, stageBounds.bottom)) || !Object.hasOwn(viewLabels, view)) invalid();
       if (rider !== undefined && (!identifier(rider) || !preset.startsWith('prop-'))) invalid();
+      if (visualStyle !== undefined && (!Object.hasOwn(visualStyleLabels, visualStyle) || /^(prop|animal)-/.test(preset))) invalid();
       ids.add(id);
-      return { id, preset, x, ...(rider === undefined ? {} : { rider }), ...(y === undefined ? {} : { y }), view, clips: readTrack(actor.clips, frames, clipIds) };
+      return { id, preset, x, ...(visualStyle === undefined ? {} : { visualStyle }), ...(rider === undefined ? {} : { rider }), ...(y === undefined ? {} : { y }), view, clips: readTrack(actor.clips, frames, clipIds) };
     });
     const mounted = new Set();
     for (const { rider } of actors) {
