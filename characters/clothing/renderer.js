@@ -382,8 +382,7 @@ function sleevelessStrapsSvg(){
   rigFill('M712 1005 C755 1012 820 1017 873 1027 Q907 1032 924 1061 Q902 1096 870 1116 Q784 1058 712 1042Z',c);
 }
 function shoulderChunniSvg(view=artworkView()){
- if(state.headwear!=='chunni')return '';
- if(garmentDesign().wovenSuit)return wovenShoulderChunniSvg(useSideBodice(view));
+ if(state.headwear!=='chunni'||garmentDesign().wovenSuit)return '';
  if(useSideBodice(view))return profileShoulderChunniSvg();
  const cloth=state.headwearColour,shade=bodyShade(cloth,.18),deep=bodyShade(cloth,.3);
  // A full-length dupatta continues from the head, settles over both shoulders,

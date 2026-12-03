@@ -100,10 +100,9 @@ function bowPoint(x,y,angle){
  const waist=profileWaistY(),dx=x-627,dy=y-waist;
  return {x:627+dx*cos-dy*sin,y:waist+dx*sin+dy*cos};
 }
-// The crown follows the fitted head; below the jaw the same cloth settles onto
-// the torso projection. Its two gold edges end at the shoulder drape's anchors.
-// Pinning these ends also lets a nod flex the neck folds without lifting the
-// scarf away from the kameez or moving a separate rigid hood across its border.
+// Blend the crown's head motion into the torso projection below the jaw.
+// The same deformation follows the woven scarf to its hem and holds the
+// stock scarf edges at the shoulder drape's anchors.
 function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const sourceX=377+x*5,sourceY=210+y*5,turn=cameraDirections[view]||0;
  const preset=headPresets[state.head]||headPresets.balanced;
@@ -173,7 +172,10 @@ function headSilhouetteInk(id,art){
 function cameraMarkup(id,original,view=artworkView()){
  view=artworkView(view);
  if((id==='headwearFront'||id==='headwearBack')&&state.headwear==='chunni'&&garmentDesign().wovenSuit){
-  return projectedChunniSvg(headSilhouetteInk(id,wovenChunniHeadSvg(id,view==='profileLeft')),view);
+  const profile=view==='profileLeft';
+  if(id==='headwearBack'&&profile)return '';
+  const art=id==='headwearFront'?wovenChunniSvg(profile):wovenChunniNeckSvg();
+  return projectedChunniSvg(headSilhouetteInk(id,art),view);
  }
  if(id==='face'&&characterStyle().outline.face)original=inkedFaceSvg(cameraFaceOutline);
  if(view==='profileLeft'){

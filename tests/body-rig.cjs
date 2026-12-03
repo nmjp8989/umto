@@ -332,8 +332,9 @@ const result=await p.evaluate(async()=>{
    }
   }
  }
- // The two Kaur outfits use the native side drape in both mirrored views.
- for(const preset of ['sikh-aunty','sikh-bride'])for(const view of ['profileLeft','profileRight']){
+ // The original chunni keeps its fitted side drape in both mirrored views.
+ for(const view of ['profileLeft','profileRight']){
+  const preset='sikh-bride';
   for(const action of ['nod','walk','sit','kneel']){
    const card=assetGridRig.build(preset,'animation',action,action,view);
    const {svg:preview,layers}=card.node;
@@ -481,22 +482,30 @@ const result=await p.evaluate(async()=>{
   try{sceneWithState(actor,()=>{
    const {torso,headwearFront}=node.layers;
    const bodice=torso.querySelector('[data-woven-kameez]');
-   const drape=torso.querySelector('[data-woven-chunni]');
-   if(!bodice?.querySelector('[fill="#534f83"]')||drape?.querySelector('path').getAttribute('fill')!=='#d8908a'||
-      !headwearFront.querySelector('[fill="#d8908a"]')||!torso.querySelector('[data-leg-surface][fill="#e5d9c6"]')){
+   const drape=headwearFront.querySelector('[data-woven-chunni]');
+   const fabric=drape?.querySelector('[data-chunni-fabric]');
+   if(!bodice?.querySelector('[fill="#534f83"]')||fabric?.getAttribute('fill')!=='#d8908a'||
+      !torso.querySelector('[data-leg-surface][fill="#e5d9c6"]')){
     throw Error('Woven suit colours missing in '+view);
    }
-   const head=headwearFront.querySelector('[data-chunni-edge="head"]');
-   const edges=['near','far'].map(side=>drape.querySelector('[data-chunni-edge="'+side+'"]'));
-   const point=(path,length)=>{
-    const p=path.getPointAtLength(length);
-    return new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM());
-   };
-   for(const [action,time] of [['idle',0],['idle',1.18],['nod',.45],['surprise',.38]]){
-    paintCharacterFrame(node,reactionPose(action,time));
-    for(const [index,edge] of edges.entries()){
-     const a=point(head,index?head.getTotalLength():0),b=point(edge,0);
-     if(Math.hypot(a.x-b.x,a.y-b.y)>.12)throw Error('Woven suit scarf joins separate in '+view+' '+action);
+   const profile=view.startsWith('profile');
+   const covered=profile
+    ?[[63,26],[87,121],[84,174],[102,201],[121,320],[29,285]]
+    :[[53,23],[0,164],[112,169],[56,209],[17,316],[88,294]];
+   const opening=profile?[34,83]:[53,81];
+   for(const [action,time] of [['idle',0],['idle',1.18],['nod',.45],['surprise',.38],['walk',.52],['kneel',1.3]]){
+    const pose=reactionPose(action,time);
+    paintCharacterFrame(node,pose);
+    const drapes=node.svg.querySelectorAll('[data-chunni-fabric], [data-chunni-shoulders]');
+    if(drapes.length!==1||drapes[0]!==fabric||!fabric.hasAttribute('data-chunni-source')){
+     throw Error('Woven chunni must stay in one deformable piece '+view+' '+action);
+    }
+    const inFabric=([x,y])=>{
+     const p=chunniPoint(x,y,pose,pose.postureOffset||0);
+     return fabric.isPointInFill(new DOMPoint(p.x,p.y));
+    };
+    if(!covered.every(inFabric)||inFabric(opening)){
+     throw Error('Woven chunni lost shoulder coverage or obscured the face '+view+' '+action);
     }
    }
   });}finally{node.svg.remove();}
