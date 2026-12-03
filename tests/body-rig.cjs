@@ -16,12 +16,12 @@ const result=await p.evaluate(async()=>{
      if(colours.length!==3||new Set(colours).size!==3||colours[1]!==base)throw Error('Flattened Premium Toon palette: '+id);
     }
     for(const surface of svg.querySelectorAll('[data-sleeve-surface],[data-leg-surface]')){
-     const match=surface.getAttribute('style')?.match(/url\\(#([^)]*)\\)/);
+     const match=surface.getAttribute('style')?.match(/url\(\s*['"]?#([^'")\s]+)['"]?\s*\)/);
      if(!match||!svg.querySelector('#'+match[1]))throw Error('Missing Premium Toon surface gradient '+view);
     }
     const actor=createSceneActor({id:'current',appearance:{...state},view,action:'walk',position:50},900);
     for(const surface of actor.svg.querySelectorAll('[data-sleeve-surface],[data-leg-surface]')){
-     const match=surface.getAttribute('style')?.match(/url\\(#([^)]*)\\)/);
+     const match=surface.getAttribute('style')?.match(/url\(\s*['"]?#([^'")\s]+)['"]?\s*\)/);
      if(!match||!match[1].startsWith(actor.prefix)||!actor.svg.querySelector('#'+match[1]))throw Error('Unscoped Premium Toon gradient');
     }
     if(svg.querySelector('#sharedBodyInk feGaussianBlur')||svg.querySelector('#armInk feGaussianBlur'))throw Error('Soft body outline returned');
