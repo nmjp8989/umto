@@ -46,7 +46,7 @@ test('MiMo sends English dialogue and returns the synthesized MP3', async () => 
     assert.match(url, /^https:\/\/api\.xiaomimimo\.com\//);
     assert.equal(init.headers['api-key'], env.MIMO_API_KEY);
     const payload = JSON.parse(init.body);
-    assert.equal(payload.audio.voice, 'default_en');
+    assert.equal(payload.audio.voice, 'mimo_default');
     assert.equal(payload.messages.at(-1).content, 'Hello, Meher.');
     return Response.json({ choices: [{ message: { audio: { data: btoa('ID3example') } } }] });
   });

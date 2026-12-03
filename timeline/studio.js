@@ -995,18 +995,26 @@ el('dialogue-audio').onchange = async event => {
   }
 };
 
-const defaultVoiceEndpoint = 'http://localhost:8787/voice';
+const hostedVoiceEndpoint = 'https://umto-timeline-voice.naam-jap.workers.dev/voice';
+const loopbackHosts = ['localhost', '127.0.0.1', '[::1]'];
+const localStudio = loopbackHosts.includes(location.hostname);
+const defaultVoiceEndpoint = localStudio ? 'http://localhost:8787/voice' : hostedVoiceEndpoint;
 const connection = el('voice-connection');
 const endpointField = el('voice-endpoint');
 const tokenField = el('voice-token');
 const generate = el('generate-voice');
 let voiceToken = '';
-try { endpointField.value = localStorage.getItem('umto-voice-endpoint') ?? defaultVoiceEndpoint; }
-catch { endpointField.value = defaultVoiceEndpoint; }
+endpointField.value = defaultVoiceEndpoint;
+try {
+  const saved = localStorage.getItem('umto-voice-endpoint');
+  if (saved && (localStudio || !loopbackHosts.includes(new URL(saved).hostname))) endpointField.value = saved;
+} catch { /* Ignore an unreadable saved endpoint. */ }
 
 function voiceEndpoint() {
   const url = new URL(endpointField.value.trim() || defaultVoiceEndpoint);
-  const local = url.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+  const loopback = loopbackHosts.includes(url.hostname);
+  if (loopback && !localStudio) throw Error('Use the hosted voice service URL in the online studio.');
+  const local = localStudio && loopback && url.protocol === 'http:';
   if ((!local && url.protocol !== 'https:') || url.username || url.password || url.search || url.hash) {
     throw Error('Use an HTTPS voice service URL or the local voice server.');
   }

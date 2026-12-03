@@ -39,7 +39,7 @@ const providers = {
         body: JSON.stringify({
           model: env.MIMO_TTS_MODEL || models.mimo,
           messages: [{ role: 'user', content: 'Natural conversational English.' }, { role: 'assistant', content: text }],
-          audio: { format: 'mp3', voice: env.MIMO_TTS_VOICE || 'default_en' }
+          audio: { format: 'mp3', voice: env.MIMO_TTS_VOICE || 'mimo_default' }
         }), signal: AbortSignal.timeout(60_000)
       });
       await checkProvider(response);

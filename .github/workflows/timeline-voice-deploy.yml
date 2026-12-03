@@ -64,5 +64,6 @@ jobs:
             echo "::error::Cloudflare did not report a workers.dev URL. Enable the worker's workers.dev route."
             exit 1
           fi
+          printf '### Timeline Studio voice\n\nVoice service URL: %s/voice\n' "$endpoint" >> "$GITHUB_STEP_SUMMARY"
           node verify-deployment.mjs "$endpoint/voice"
-          printf '### Timeline Studio voice\n\nVoice service URL: %s/voice\n\nVerified authorization, CORS, and audio generation for configured providers.\n' "$endpoint" >> "$GITHUB_STEP_SUMMARY"
+          printf '\nVerified authorization, CORS, and audio generation for configured providers.\n' >> "$GITHUB_STEP_SUMMARY"

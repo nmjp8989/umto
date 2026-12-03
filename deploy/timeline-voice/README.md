@@ -11,7 +11,7 @@ Use the **Deploy Timeline Studio voice** workflow on the repository's Actions ta
 1. In GitHub Actions settings, add `CLOUDFLARE_ACCOUNT_ID` as a repository variable or secret. Add a `CLOUDFLARE_API_TOKEN` secret with Workers edit access to that account. Cloudflare must have a workers.dev subdomain configured.
 2. Add a separate long random `UMTO_VOICE_TOKEN` as a repository secret. This is what the studio uses to authorize voice generation. Keep a copy in your password manager.
 3. Run the workflow from `main`. It checks authorization and generates a short sample with each configured provider before showing the `/voice` URL in its run summary.
-4. In Timeline Studio, add a **Dialogue & lip-sync** action, then enter the service URL and studio token under **Voice service connection**. Type a line, select a voice, and click **Generate voice**. Auto detects Punjabi from Gurmukhi text. Select Punjabi explicitly for transliterated Punjabi.
+4. In Timeline Studio, add a **Dialogue & lip-sync** action, then enter your studio token and confirm the service URL under **Voice service connection**. Type a line, select a voice, and click **Generate voice**. Auto detects Punjabi from Gurmukhi text. Select Punjabi explicitly for transliterated Punjabi.
 
 The workflow runs only on manual dispatch. For a manual deployment instead, run `wrangler deploy` from this directory and configure `UMTO_VOICE_TOKEN`, `GEMINI_API_KEY`, and `MIMO_API_KEY` as Worker secrets.
 
@@ -30,4 +30,4 @@ UMTO_ALLOWED_ORIGINS=https://nmjp8989.github.io,http://localhost:4173
 
 The local URL is `http://localhost:8787/voice`. Open Timeline Studio from the allowed origin. A locally served copy avoids browser restrictions on public pages connecting to local services. Pass the studio token in the editor just as for the hosted service.
 
-The defaults are Gemini `gemini-3.8-flash-tts` with Puck and MiMo `mimo-v2.5-tts` with `default_en`. Override them with `GEMINI_TTS_MODEL`, `GEMINI_TTS_VOICE`, `MIMO_TTS_MODEL`, and `MIMO_TTS_VOICE` if your account needs different supported settings.
+The defaults are Gemini `gemini-3.8-flash-tts` with Puck and MiMo `mimo-v2.5-tts` with `mimo_default`. Override them with `GEMINI_TTS_MODEL`, `GEMINI_TTS_VOICE`, `MIMO_TTS_MODEL`, and `MIMO_TTS_VOICE` if your account needs different supported settings.
