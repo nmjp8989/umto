@@ -12,9 +12,12 @@ test('visual style is saved per character and legacy projects remain Premium Too
   const project = sampleProject();
   const actor = project.scenes[0].actors[0];
   assert.equal(evaluateActor(actor, 0).visualStyle, 'premium');
-  actor.visualStyle = 'cinematic';
-  assert.deepEqual(load(project), project);
-  assert.equal(evaluateActor(load(project).scenes[0].actors[0], 50).visualStyle, 'cinematic');
+  for (const style of ['premium', 'cinematic', 'clearLine', 'sundayComics', 'physicalComedy']) {
+    actor.visualStyle = style;
+    const restored = load(project);
+    assert.deepEqual(restored, project);
+    assert.equal(evaluateActor(restored.scenes[0].actors[0], 50).visualStyle, style);
+  }
   actor.visualStyle = 'unknown';
   assert.throws(() => load(project), /not a valid/);
 });

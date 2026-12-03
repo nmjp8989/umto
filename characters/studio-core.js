@@ -150,7 +150,7 @@ function poseChunniDrape(layers,pose,bodyOffset=0){
 }
 function cameraMarkup(id,original,view=artworkView()){
  view=artworkView(view);
- if(id==='face'&&isPremiumToon())original=shape(cameraFaceOutline,'url(#skinFill)',15);
+ if(id==='face'&&characterStyle().outline.face)original=inkedFaceSvg(cameraFaceOutline);
  if(view==='profileLeft'){
   let art=null;
   if(id==='headwearFront'||id==='headwearBack'){
@@ -165,6 +165,15 @@ function cameraMarkup(id,original,view=artworkView()){
  }
  if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(original,view);
  return fittedHeadSvg(id,adjustedFeatureSvg(id,projectCameraMarkup(id,original,view),view),undefined,undefined,view);
+}
+function inkedFaceSvg(contour,profile=false){
+ const {outline,ink:edge}=characterStyle();
+ const width=profile?outline.profile:outline.face;
+ const face=`<path d="${contour}" fill="url(#skinFill)" stroke="${edge}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ if(state.visualStyle!=='sundayComics')return face;
+ const hatching=profile?'M693 685 l-11 18 M712 690 l-11 18 M731 695 l-11 18':
+  'M477 691 l9 17 M494 687 l9 17 M511 685 l9 17 M737 702 l9 -17 M754 705 l9 -17 M771 709 l9 -17';
+ return face+`<path d="${hatching}" fill="none" stroke="${edge}" stroke-width="4.8" stroke-linecap="round" opacity=".69"/>`;
 }
 function headTile(key){return `<svg viewBox="310 275 635 670" aria-hidden="true">${fittedHeadSvg('face',cameraFaceOriginal,key,100,'front')}</svg>`;}
 
@@ -325,7 +334,7 @@ function profileLayer(id,original){
   const contour=PROFILE_FACE_D.replace('820 657 Q835 671 819 682',`${nose[0]} 657 Q${nose[1]} 671 ${nose[0]-1} ${nose[2]}`);
   const earScale=state.ears==='small'?.76:1;
   const ear=state.ears==='pointed'?'<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6"/>':profileEarSvg();
-  const face=isPremiumToon()?shape(contour,'url(#skinFill)',14):`<path d="${contour}" fill="url(#skinFill)" stroke="#44332e" stroke-width="6"/>`;
+  const face=inkedFaceSvg(contour,true);
   return reflect(`${face}<g transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${ear}</g>`);
  }
  switch(id){

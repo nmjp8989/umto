@@ -38,6 +38,19 @@ const result=await p.evaluate(async()=>{
     }
    }
   }finally{Object.assign(state,premiumBefore);cameraView=premiumView;render(true);}
+  // The comic variants change the drawing in the cloned actor as well as the studio.
+  const looks=[['clearLine','4.5'],['sundayComics','11'],['physicalComedy','7']];
+  for(const [visualStyle,radius] of looks)for(const view of ['front','left','profileLeft','profileRight']){
+   const actor=newSceneActor('kid-meher',902);
+   Object.assign(actor,{view,action:'walk'});
+   Object.assign(actor.appearance,{visualStyle,shirt:'crew',bottom:'jeans',mouth:'laugh',eyes:'wide'});
+   const {svg:sample,layers}=createSceneActor(actor,902);
+   if(sample.dataset.visualStyle!==visualStyle||!layers.eyeGroup.querySelector(`clipPath[id*="${visualStyle}-eye-"]`)||
+      sample.querySelector('feMorphology')?.getAttribute('radius')!==radius||
+      layers.mouthGroup.innerHTML.includes('NaN'))throw Error('Incomplete drawing in '+visualStyle+' '+view);
+   const sleeve=layers.torso.querySelector('[data-sleeve-surface]');
+   if(!sleeve||Boolean(sleeve.style.fill)===(visualStyle==='clearLine'))throw Error('Unexpected fabric treatment '+visualStyle);
+  }
   // Switching a visual style must not replace geometry or change another actor's palette.
   const visualBefore={...state},visualView=cameraView;
   try{
@@ -48,7 +61,7 @@ const result=await p.evaluate(async()=>{
     const before=geometry(),base=svg.querySelector('#skinFill stop').getAttribute('stop-color');
     state.visualStyle='cinematic';render(true);
     if(svg.dataset.visualStyle!=='cinematic'||geometry()!==before)throw Error('Cinematic style altered rig geometry '+view);
-    if(svg.querySelector('#skinFill stop').getAttribute('stop-color')===base||svg.querySelectorAll('#premiumBodice stop').length!==7)throw Error('Cinematic lighting missing '+view);
+    if(svg.querySelector('#skinFill stop').getAttribute('stop-color')===base||svg.querySelectorAll('#skinFill stop').length!==7||svg.querySelectorAll('#premiumBodice stop').length!==7)throw Error('Cinematic lighting missing '+view);
     const actor=createSceneActor({id:'current',appearance:{...state,visualStyle:'premium'},view,action:'walk',position:50},901);
     if(actor.svg.dataset.visualStyle!=='premium'||actor.svg.querySelector('#'+actor.prefix+'skinFill stop').getAttribute('stop-color')!==base||state.visualStyle!=='cinematic')throw Error('Visual styles leaked between actors');
    }

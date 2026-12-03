@@ -207,47 +207,59 @@ function bottomDetailsSvg(p=bottomProfile()){
 function garmentDesign(id=state.shirt){return WARDROBE[id]||WARDROBE.crew;}
 function garmentTemplate(id=state.shirt){const d=garmentDesign(id);return {...GARMENT_TEMPLATES[d.template],...d};}
 
-const CHARACTER_VISUAL_STYLES=Object.freeze({premium:'Premium Toon',cinematic:'Cinematic Toon'});
-function normalizeVisualStyle(value){return Object.hasOwn(CHARACTER_VISUAL_STYLES,value)?value:'premium';}
-function cinematicLighting(colour,amount,warm){
- const target=warm?[255,238,211]:[17,24,45];
+const {labels:CHARACTER_VISUAL_STYLES,normalize:normalizeVisualStyle,styles:CHARACTER_STYLE_ART}=globalThis.UmtoCharacterStyles;
+function characterStyle(){return CHARACTER_STYLE_ART[normalizeVisualStyle(state.visualStyle)];}
+
+function mixToonColour(colour,amount,target){
  return '#'+[1,3,5].map((i,n)=>Math.round(parseInt(colour.slice(i,i+2),16)*(1-amount)+target[n]*amount).toString(16).padStart(2,'0')).join('');
 }
-function isPremiumToon(style=state.visualStyle){return normalizeVisualStyle(style)==='premium';}
+function cinematicLighting(colour,amount,warm){
+ return mixToonColour(colour,amount,warm?[255,227,178]:[21,31,65]);
+}
+function cinematicToonStops(base,material='fabric'){
+ const skin=material==='skin';
+ return [
+  [0,cinematicLighting(base,skin?.32:.47,true)],
+  [19,cinematicLighting(base,skin?.18:.25,true)],
+  [43,base],
+  [54,base],
+  [65,cinematicLighting(base,skin?.40:.56,false)],
+  [91,cinematicLighting(base,skin?.36:.54,false)],
+  [100,mixToonColour(base,skin?.29:.52,[114,208,239])]
+ ];
+}
+function toonStops(stops){return stops.map(([offset,colour])=>`<stop offset="${offset}%" stop-color="${colour}"/>`).join('');}
 function applyPremiumPalette(root,appearance){
- const cinematic=!isPremiumToon(appearance.visualStyle);
- for(const [id,key,fallback,light,shadow] of [
-  ['skinFill','skin','#efa66a',.21,.34],['hairFill','hair','#2b2727',.24,.45],['shirtFill','shirt','#e56879',.26,.42]
- ]){
+ const style=normalizeVisualStyle(appearance.visualStyle);
+ for(const [id,key,fallback] of [['skinFill','skin','#efa66a'],['hairFill','hair','#2b2727'],['shirtFill','shirt','#e56879']]){
   const gradient=root.querySelector('#'+id);
   if(!gradient)continue;
   const selected=appearance[key+'Colour'];
   const base=/^#[0-9a-f]{6}$/i.test(selected||'')?selected:fallback;
-  const palette=cinematic?[cinematicLighting(base,light,true),base,cinematicLighting(base,shadow,false)]:[base,base,base];
+  let stops=[[0,base],[39,base],[100,base]];
+  if(style==='cinematic')stops=cinematicToonStops(base,key);
+  if(style==='sundayComics'){
+   const shadow=mixToonColour(base,.22,[94,43,52]);
+   stops=[[0,base],[78,base],[78,shadow],[100,shadow]];
+  }
   gradient.setAttribute('x2',key==='hair'?'85%':'100%');
-  gradient.setAttribute('y2',key==='hair'?'72%':'22%');
-  gradient.querySelectorAll('stop').forEach((stop,i)=>{
-   stop.setAttribute('stop-color',palette[i]||palette[2]);
-   stop.setAttribute('offset',['0%','39%','100%'][i]||'100%');
-  });
+  gradient.setAttribute('y2',key==='hair'?'65%':'20%');
+  gradient.innerHTML=toonStops(stops);
  }
 }
-// The gradient follows the articulated contour as its bounding box changes.
-// Retain the original fill attribute as fallback and the rig colour contract.
+// The fill follows each moving surface. Keep the original solid fill as a fallback.
 function premiumFabricDefs(id,colour,reverse=false){
- if(!/^#[0-9a-f]{6}$/i.test(colour||''))return '';
- const base=colour;
- if(!isPremiumToon()){
-  const light=cinematicLighting(base,.26,true),shadow=cinematicLighting(base,.42,false);
-  const bounce=cinematicLighting(colour,.17,false),rim=cinematicLighting(colour,.12,true);
-  return `<defs><linearGradient id="${id}" x1="${reverse?'100%':'0%'}" y1="0%" x2="${reverse?'0%':'100%'}" y2="26%"><stop offset="0%" stop-color="${light}"/><stop offset="12%" stop-color="${rim}"/><stop offset="39%" stop-color="${base}"/><stop offset="57%" stop-color="${base}"/><stop offset="62%" stop-color="${shadow}"/><stop offset="87%" stop-color="${shadow}"/><stop offset="100%" stop-color="${bounce}"/></linearGradient></defs>`;
- }
- // Coincident stops make a single hard-edged shadow instead of a gradient wash.
- const shadow=bodyShade(base,.22);
- return `<defs><linearGradient id="${id}" x1="${reverse?'100%':'0%'}" y1="0%" x2="${reverse?'0%':'100%'}" y2="21%"><stop offset="0%" stop-color="${base}"/><stop offset="77%" stop-color="${base}"/><stop offset="77%" stop-color="${shadow}"/><stop offset="100%" stop-color="${shadow}"/></linearGradient></defs>`;
+ if(!premiumFabricStyle(id,colour))return '';
+ const style=normalizeVisualStyle(state.visualStyle),cinematic=style==='cinematic';
+ const edge=style==='sundayComics'?68:style==='physicalComedy'?85:77;
+ const shadow=style==='sundayComics'?mixToonColour(colour,.33,[88,43,60]):bodyShade(colour,.22);
+ const stops=cinematic?cinematicToonStops(colour):[[0,colour],[edge,colour],[edge,shadow],[100,shadow]];
+ // Cinematic lighting comes from the same side across both sleeves and legs.
+ const flip=reverse&&!cinematic;
+ return `<defs><linearGradient id="${id}" x1="${flip?'100%':'0%'}" y1="0%" x2="${flip?'0%':'100%'}" y2="21%">${toonStops(stops)}</linearGradient></defs>`;
 }
 function premiumFabricStyle(id,colour){
- return /^#[0-9a-f]{6}$/i.test(colour||'')?` style="fill:url(#${id})"`:'';
+ return state.visualStyle!=='clearLine'&&/^#[0-9a-f]{6}$/i.test(colour||'')?` style="fill:url(#${id})"`:'';
 }
 function premiumSurface(d,colour,id,reverse=false){
  return premiumFabricDefs(id,colour,reverse)+`<path d="${d}" fill="${colour}"${premiumFabricStyle(id,colour)} stroke="none"/>`;
@@ -279,7 +291,7 @@ function garmentBodiceSvg(){
  const body=`M542 1005 C499 1012 434 1017 381 1027 Q347 1032 330 1061 Q326 1069 325 1080 Q370 1142 426 1194 ${left} Q627 ${hem+28} ${627+half} ${hem} ${right} Q884 1142 929 1080 Q928 1069 924 1061 Q907 1032 873 1027 C820 1017 755 1012 712 1005 ${opening}Z`;
  if(d.layeredVest)return punjabiVestKurtaSvg(hem,half);
  let a=rigFill('M551 823 H703 C699 888 695 939 699 966 Q701 990 724 1008 L710 1128 H544 L530 1008 Q553 989 555 966 C559 938 555 886 551 823Z','url(#skinFill)')+premiumSurface(body,rigCloth(),'premiumBodice');
- if(!isPremiumToon()&&(t.template==='dress'||t.template==='tunic')){
+ if(state.visualStyle==='cinematic'&&(t.template==='dress'||t.template==='tunic')){
   // Soft side shadow and light panel give the long garment volume; clipped to the bodice.
   a+=`<defs><clipPath id="dressDepthClip"><path d="${body}"/></clipPath></defs><g clip-path="url(#dressDepthClip)">`+
    `<path d="M${627-half} 1000 C${627-half+42} 1200 ${627-half+30} ${hem-160} ${627-half+72} ${hem} L${627-half} ${hem}Z" fill="${bodyShade(rigCloth(),.16)}" opacity=".5"/>`+

@@ -1,4 +1,5 @@
 import { maxVoiceBytes, maxProjectVoiceChars } from './dialogue.js';
+import '../characters/visual-styles.js?v=1';
 export const fps = 24;
 export const minimumClip = 6;
 export const maximumFrames = 120 * fps;
@@ -14,7 +15,7 @@ export const cameraLabels = {
   wide: 'Wide shot', 'two-shot': 'Two-shot', medium: 'Medium shot', 'close-up': 'Close-up'
 };
 export const cameraMoves = { cut: 'Hold', 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out' };
-export const visualStyleLabels = Object.freeze({ premium: 'Premium Toon', cinematic: 'Cinematic Toon' });
+export const visualStyleLabels = globalThis.UmtoCharacterStyles.labels;
 export const viewLabels = {
   front: 'Front', left: 'Left ¾', right: 'Right ¾', profileLeft: 'Left profile', profileRight: 'Right profile'
 };

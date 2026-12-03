@@ -21,9 +21,10 @@ cameraRow.className='camera-row';
 cameraRow.innerHTML='<span class="camera-label">CAMERA VIEW</span><div class="camera-options" role="group" aria-label="Camera view"><button type="button" data-camera-view="profileLeft" aria-pressed="false">Left profile</button><button type="button" data-camera-view="left" aria-pressed="false">◀ Left ¾</button><button type="button" data-camera-view="front" aria-pressed="true">Front</button><button type="button" data-camera-view="right" aria-pressed="false">Right ¾ ▶</button><button type="button" data-camera-view="profileRight" aria-pressed="false">Right profile</button></div>';
 document.getElementById('previewMount').after(cameraRow);
 const styleRow=document.createElement('div');styleRow.className='camera-row';
-styleRow.innerHTML='<label class="camera-label" for="characterVisualStyle">VISUAL STYLE</label><select id="characterVisualStyle" aria-label="Character visual style" style="flex:1;min-width:0;padding:9px 12px;border:1px solid #d7dcd8;border-radius:10px;background:#fff;color:#25352d;font:600 13px system-ui"><option value="premium">Premium Toon</option><option value="cinematic">Cinematic Toon</option></select>';
+styleRow.innerHTML='<label class="camera-label" for="characterVisualStyle">VISUAL STYLE</label><select id="characterVisualStyle" aria-label="Character visual style" style="flex:1;min-width:0;padding:9px 12px;border:1px solid #d7dcd8;border-radius:10px;background:#fff;color:#25352d;font:600 13px system-ui"></select>';
 cameraRow.after(styleRow);
 const visualStyleSelect=document.getElementById('characterVisualStyle');
+for(const [key,label] of Object.entries(CHARACTER_VISUAL_STYLES))visualStyleSelect.add(new Option(label,key));
 function syncVisualStyle(){visualStyleSelect.value=normalizeVisualStyle(state.visualStyle);}
 visualStyleSelect.onchange=()=>{checkpoint();stopDemo();state.visualStyle=normalizeVisualStyle(visualStyleSelect.value);updateApp();if(document.querySelector('.animating-screen')&&typeof drawAnimationPosters==='function')drawAnimationPosters();document.getElementById('saveStatus').textContent=CHARACTER_VISUAL_STYLES[state.visualStyle]+' · save character to keep this look';};
 function selectCameraView(view){

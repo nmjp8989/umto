@@ -38,7 +38,8 @@ function normalizeEyeStyle(style,category='',bodyType=''){
 }
 function eyesSvg(key,style=state.eyeStyle){
  const selected=normalizeEyeStyle(style,'',state.bodyType);
- if(isPremiumToon())return premiumToonEyesSvg(key,selected);
+ const visualStyle=normalizeVisualStyle(state.visualStyle);
+ if(visualStyle!=='cinematic')return inkedEyesSvg(key,selected,visualStyle);
  return selected==='warmAlmond'?warmAlmondEyesSvg(key):naturalPortraitEyesSvg(key,selected);
 }
 
@@ -75,23 +76,35 @@ const naturalEyeProfiles={
  naturalMature:{w:55,up:29,low:23,iris:25,tilt:-.018,stroke:5,round:.52,crease:.65},
  naturalToddler:{w:49,up:36,low:30,iris:28,tilt:0,stroke:5.1,round:.72,crease:0}
 };
-// Keep each eye profile recognizable with a larger white shape, one pupil,
-// and a single inked lid. The original centres still drive the camera views.
-function premiumToonEyesSvg(key,style){
- const profile=naturalEyeProfiles[style]||premiumAlmondEye;
+const inkedEyeStyles={
+ premium:{width:7,upper:1.35,lower:1.05,stroke:7.5,pupil:.57,sclera:'#fffdf6'},
+ clearLine:{width:0,upper:.94,lower:.93,stroke:5.5,pupil:.54,sclera:'#fffdf4',iris:'#795741'},
+ sundayComics:{width:-10,upper:.80,lower:.76,stroke:10,pupil:.43,sclera:'#fff0d3'},
+ physicalComedy:{width:-2,upper:1.68,lower:1.27,stroke:8,pupil:.70,sclera:'#fffdf6'}
+};
+// Keep the existing eye anchors so gaze, blinks and profile projection work for each drawing.
+function inkedEyesSvg(key,style,visualStyle){
+ const profile=naturalEyeProfiles[style]||premiumAlmondEye,design=inkedEyeStyles[visualStyle];
+ const inkColour=CHARACTER_STYLE_ART[visualStyle].ink;
  const gaze=eyeGaze(key),closed=key==='closed'||key==='blink';
  const wide=key==='surprised'||key==='wide',sleepy=key==='sleepy'||key==='half';
- const w=profile.w+7,up=profile.up*(wide?1.70:sleepy?.58:1.35);
- const low=profile.low*(wide?1.30:key==='happy'?.55:1.05),shoulder=w*(.47+profile.round*.37);
- const radius=profile.iris*.57,dy=gaze.y*Math.min(18,(up+low)*.24)-3;
+ const w=profile.w+design.width,shoulder=w*(.47+profile.round*.37),radius=profile.iris*design.pupil;
  return [[546,-1],[711,1]].map(([cx,side])=>{
-  const tilt=-side*profile.tilt,wrap=art=>`<g transform="translate(${cx} 607) matrix(1 ${tilt} 0 1 0 0)">${art}</g>`;
-  if(closed)return wrap(line(`M-${w} 1 Q0 ${low*.76} ${w} 1`,9));
-  const top=`M-${w} 2 C-${w} ${-up*.70} -${shoulder} ${-up} 0 ${-up} C${shoulder} ${-up} ${w} ${-up*.70} ${w} 2`;
-  const contour=top+` C${w} ${low*.73} ${shoulder} ${low} 0 ${low} C-${shoulder} ${low} -${w} ${low*.73} -${w} 2Z`;
-  const id=`premium-eye-${cx}-${key}`,dx=gaze.x*(w-radius)*.72;
+  const comedy=visualStyle==='physicalComedy',offset=comedy?side*9:0;
+  const up=profile.up*(wide?(visualStyle==='premium'?1.70:design.upper*1.26):sleepy?.58:design.upper)+offset;
+  const low=profile.low*(wide?(visualStyle==='premium'?1.30:design.lower*1.24):key==='happy'?.55:design.lower);
+  const tilt=-side*profile.tilt+(comedy?.09:0);
+  const wrap=art=>`<g transform="translate(${cx} ${607-offset*.55}) matrix(1 ${tilt} 0 1 0 0)">${art}</g>`;
+  const contourPath=(d,fill,stroke)=>`<path d="${d}" fill="${fill}" stroke="${inkColour}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(closed)return wrap(contourPath(`M-${w} 1 Q0 ${low*.76} ${w} 1`,'none',design.stroke*1.2));
+  const end=visualStyle==='clearLine'?w*.83:w;
+  const top=`M-${w} 2 C-${end} ${-up*.70} -${shoulder} ${-up} 0 ${-up} C${shoulder} ${-up} ${end} ${-up*.70} ${w} 2`;
+  const contour=top+` C${end} ${low*.73} ${shoulder} ${low} 0 ${low} C-${shoulder} ${low} -${end} ${low*.73} -${w} 2Z`;
+  const id=`${visualStyle}-eye-${cx}-${key}`,dx=gaze.x*(w-radius)*.72,dy=gaze.y*Math.min(18,(up+low)*.24)-3;
+  const iris=design.iris?`<circle cx="${dx}" cy="${dy}" r="${radius*1.36}" fill="${design.iris}"/>`:'';
+  const glint=visualStyle==='sundayComics'?'':`<circle cx="${dx-radius*.27}" cy="${dy-radius*.32}" r="${radius*.21}" fill="#fffdf6"/>`;
   return wrap(`<defs><clipPath id="${id}"><path d="${contour}"/></clipPath></defs>`+
-   shape(contour,'#fffdf6',7.5)+`<g clip-path="url(#${id})"><circle cx="${dx}" cy="${dy}" r="${radius}" fill="${ink}"/><circle cx="${dx-radius*.27}" cy="${dy-radius*.32}" r="${radius*.21}" fill="#fffdf6"/></g>`);
+   contourPath(contour,design.sclera,design.stroke)+`<g clip-path="url(#${id})">${iris}<circle cx="${dx}" cy="${dy}" r="${radius}" fill="${inkColour}"/>${glint}</g>`);
  }).join('');
 }
 function naturalPortraitEyesSvg(key,style){

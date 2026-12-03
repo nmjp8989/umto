@@ -116,12 +116,12 @@ function bodySurfaceSvg(art,view,mapY=y=>y,shiftX=()=>0){
 function silhouetteInk(id,radius){
  return `<filter id="${id}" x="-30%" y="-30%" width="160%" height="160%">
   <feMorphology in="SourceAlpha" operator="dilate" radius="${radius}" result="edge"/>
-  <feFlood flood-color="${isPremiumToon()?ink:'#201917'}"/><feComposite in2="edge" operator="in"/>
+  <feFlood flood-color="${characterStyle().ink}"/><feComposite in2="edge" operator="in"/>
   <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
 }
 function bodyInkDefs(){
- const premium=isPremiumToon();
- return '<defs>'+silhouetteInk('sharedBodyInk',premium?8:4.8)+silhouetteInk('armInk',premium?5:2.8)+'</defs>';
+ const {outline}=characterStyle();
+ return '<defs>'+silhouetteInk('sharedBodyInk',outline.body)+silhouetteInk('armInk',outline.arm)+'</defs>';
 }
 // Folded floor poses retain the normal head, upper-body joints and wardrobe.
 const FLOOR_POSTURES=Object.freeze({sit:510,kneel:355});

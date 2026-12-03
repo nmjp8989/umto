@@ -36,9 +36,17 @@ Do not edit artwork.js directly: it is generated from manifest.json and the SVG 
 
 Premium Toon uses bold ink contours, flat skin and hair colours, and a single hard-edged shadow on clothing. Larger white eye shapes, distinct pupils and simpler mouths keep expressions legible in wide shots. The art retains each character's selected colours, head shape, wardrobe and feature settings. Speech and blinking use the shared character rig across front, three-quarter and profile views.
 
-## Cinematic Toon visual style
+## Visual style presets
 
-Choose Visual style beneath the camera controls in Character Studio or in the selected human character's Properties in Timeline Studio. Premium Toon remains the default for legacy characters and projects. Cinematic Toon changes the material lighting, using warm highlights, cooler deeper shadows, directional skin/hair gradients and a seven-stop fabric gradient with shadow-side reflected light. The setting is stored per character appearance or timeline actor; undo, save and reload preserve it. Both styles share body geometry, joints and speech timing. Animals and props retain their own artwork.
+Choose **Visual style** beneath the camera in Character Studio or in the selected human character's Properties in Timeline Studio. The selection is saved per character appearance or timeline actor. All styles share the rig's body geometry, joints and speech timing. Legacy projects default to Premium Toon.
+
+| Style | Artwork |
+|---|---|
+| Premium Toon | Round eyes, bold black ink and a single hard-edged garment shadow |
+| Cinematic Toon | Warm key light, deep cool shadows and a narrow blue rim on the same side of faces, hair and clothing |
+| Clear Line | Fine, even outlines, solid garment colours and almond-shaped eyes with defined irises |
+| Sunday Comics | Heavy ink, cream eye whites, cheek hatching and warm two-tone shading |
+| Physical Comedy | Asymmetric eyes and brows, a rounder nose and wider mouth shapes for reactions |
 
 ## Rig contracts
 
