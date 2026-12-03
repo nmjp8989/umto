@@ -143,8 +143,8 @@ function blendGestureArm(rest,goal,weight){
  const progress=[1-(1-weight)**1.24,weight,weight**1.24];
  return goal.map((angle,i)=>rest[i]+(angle-rest[i])*progress[i]);
 }
-function poseTalkingArms(ms=0,duration=0){
- if(svg.dataset.animationFrame==='bust'){setBodyArmPose({left:[-3,0,0],right:[-3,0,0]});return;}
+function poseTalkingArms(ms=0,duration=0,root=svg){
+ if(root.dataset.animationFrame==='bust'){setBodyArmPose({left:[-3,0,0],right:[-3,0,0]}, {}, root);return;}
  const p=restingBodyPose('front');
  const profile=cameraView.startsWith('profile');
  const near=artworkView()==='profileLeft'?'right':'left';
@@ -157,7 +157,7 @@ function poseTalkingArms(ms=0,duration=0){
  }
  const hands=state.handPose!=='auto'?{[which]:{pose:state.handPose,view:state.handSurface==='auto'?'palm':state.handSurface}}:state.armPose==='point'?{[which]:{pose:'point',view:'palm'}}:state.armPose==='wave'?{[which]:{pose:'wave',view:'palm'}}:(lift>.13||['explain','present'].includes(state.armPose))?{[which]:{pose:'palmUp',view:'up'}}:{};
  if(state.handSurface!=='auto'){hands[which]={pose:hands[which]?.pose||'relaxed',view:state.handSurface};}
- setBodyArmPose(gestureArmsForView(p),hands);
+ setBodyArmPose(gestureArmsForView(p),hands,root);
 }
 function armRigSnapshot(){return {version:4,proportions:bodyShapeProfile(),coordinateSpace:'nested local joint coordinates',body:BODY_RIG,garment:garmentDesign(),pose:restingBodyPose()};}
 

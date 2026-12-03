@@ -100,7 +100,7 @@ function profileMouthSvg(key=liveMouthCue.key,from=liveMouthCue.from,t=liveMouth
  const weight=name=>(from===name?1-mix:0)+(key===name?mix:0);
  const smile=weight('smile'),laugh=weight('laugh'),sad=weight('sad');
  const grin=smile+laugh,round=Math.max(0,((cue.round||.24)-.3)/.7)*(1-grin);
- const opening=Math.max(0,mouthOpeningFor(key,from,time)-mouthOpenings.smile*smile);
+ const opening=mouthOpeningFor(key,from,time);
  const comedy=state.visualStyle==='physicalComedy';
  const depth=opening*(54-10*laugh)*style.aperture*(comedy?1.26:1);
  const seam=746+(state.position||0),front=794,corner=742+16*round-(comedy?56:40)*grin;

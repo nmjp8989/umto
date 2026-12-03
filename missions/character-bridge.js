@@ -19,7 +19,7 @@
    readyArms:setBodyArmPose,
    restArms:restingBodyPose,
    reaction:reactionPose,
-   face:paintSceneActorFace,
+   face:paintCharacterFrame,
    proportions:BODY_RIG,
    direction:view=>cameraDirections[artworkView(view)]||0
   });

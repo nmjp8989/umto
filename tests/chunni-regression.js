@@ -115,7 +115,7 @@
 
           for (const time of frames) {
             const at = context + ' / nod ' + time.toFixed(3) + 's';
-            sceneWithState(actor, () => paintSceneActorFace(node, reactionPose('nod', time)));
+            sceneWithState(actor, () => paintCharacterFrame(node, reactionPose('nod', time)));
             landmarks.setAttribute('transform', node.layers.face.getAttribute('transform') || '');
             for (const el of root.querySelectorAll('[d],[transform]')) {
               if (/NaN|Infinity|undefined/.test((el.getAttribute('d') || '') + (el.getAttribute('transform') || ''))) fail('Non-finite SVG geometry', at);
@@ -190,7 +190,7 @@
           }
           landmarks.remove();
           if (capture && !variant.colour && !variant.headSize) {
-            sceneWithState(actor, () => paintSceneActorFace(node, reactionPose('nod', 3 * Math.PI / 10)));
+            sceneWithState(actor, () => paintCharacterFrame(node, reactionPose('nod', 3 * Math.PI / 10)));
             const copy = root.cloneNode(true);
             copy.removeAttribute('style');
             copy.setAttribute('viewBox', '235 200 810 1430');

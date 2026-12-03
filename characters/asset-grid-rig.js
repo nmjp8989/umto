@@ -67,10 +67,7 @@
    if(action==='walk')poseWalking(t,node.scope);
    if(action==='dance')poseDanceSteps(t,node.scope);
    if(action!=='walk'&&!p.matha?.fold)setBodyArmPose(p.arms||restingBodyPose(),p.hands||{},node.scope);
-   if(action!=='stand'){
-    paintSceneActorFace(node,p);
-    node.layers.torso.setAttribute('transform','translate(0 '+p.body+')');
-   }
+   if(action!=='stand')paintCharacterFrame(node,p,p.body);
    // poseRigArm updates the existing contour and lines. Their paint servers
    // were namespaced once when the scene actor was created.
   });

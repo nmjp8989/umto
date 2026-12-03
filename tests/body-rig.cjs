@@ -194,25 +194,74 @@ const result=await p.evaluate(async()=>{
    }
   }finally{preview.remove();}
  }
- const mat=assetGridRig.build('kid-meher','animation','mathaTek','mathaTek');
- document.body.append(mat.node.svg);
+ // Building a cast member must leave the live editor's animated layers in place.
+ const editorFace=svg.querySelector('#face'),editorArt=editorFace.firstElementChild;
+ const editorTorso=svg.querySelector('#torso [data-body-rig]');
+ editorFace.setAttribute('transform','rotate(4 627 900)');
+ const isolated=newSceneActor('adult-harpreet',960);
+ isolated.view='profileRight';
+ isolated.appearance.visualStyle='cinematic';
+ createSceneActor(isolated,960);
+ if(editorFace.firstElementChild!==editorArt||svg.querySelector('#torso [data-body-rig]')!==editorTorso||
+    editorFace.getAttribute('transform')!=='rotate(4 627 900)')throw Error('Actor creation reset the live editor');
+ editorFace.removeAttribute('transform');
+
+ for(const [preset,view] of [
+  ['kid-meher','profileLeft'],['adult-harpreet','profileLeft'],['kid-sidak','profileRight']
+ ]){
+  const mat=assetGridRig.build(preset,'animation','mathaTek','mathaTek',view);
+  const {svg:preview,layers}=mat.node;
+  document.body.append(preview);
+  try{
+   const facing=preview.querySelector('[data-character-facing]')||preview;
+   const local=(element,x,y)=>new DOMPoint(x,y).matrixTransform(element.getScreenCTM()).matrixTransform(facing.getScreenCTM().inverse());
+   assetGridRig.paint(mat,'mathaTek',0);
+   if(preview.querySelector('[data-matha-legs]'))throw Error('Matha Tek did not start standing');
+   assetGridRig.paint(mat,'mathaTek',1.75);
+   if(preview.querySelectorAll('[data-matha-leg]').length!==2)throw Error('Matha Tek omitted the kneeling step');
+   const pivot=sceneWithState(mat.actor,bodyHeadPivot);
+   const kneeling=local(layers.face,627,pivot);
+   for(const time of [.8,1.10,1.22,1.38,1.75,2.7,4.15,5.3,6.2]){
+    assetGridRig.paint(mat,'mathaTek',time);
+    for(const shoe of preview.querySelectorAll('[data-matha-shoe]')){
+     const origin=local(shoe,0,0),toe=local(shoe,140,0);
+     if(Math.hypot(toe.x-origin.x,toe.y-origin.y)<54)throw Error('Matha Tek shoe collapsed during rotation');
+     let ground=-Infinity;
+     for(const path of shoe.querySelectorAll('path[fill]:not([fill="none"])')){
+      const length=path.getTotalLength();
+      for(let i=0;i<50;i++){
+       const p=path.getPointAtLength(length*i/50);
+       ground=Math.max(ground,local(shoe,p.x,p.y).y);
+      }
+     }
+     if(Math.abs(ground-mathaGround)>4)throw Error('Matha Tek shoe lost floor contact');
+    }
+   }
+   // Scrub backwards into the bowed hold and verify the pose is still stable.
+   assetGridRig.paint(mat,'mathaTek',4.15);
+   const bowed=local(layers.face,627,pivot);
+   if(bowed.x>=kneeling.x-200||bowed.y<=kneeling.y)throw Error('Matha Tek did not bow forward and down');
+   const palms=[...preview.querySelectorAll('[data-rig-wrist]')].map(hand=>local(hand,0,0));
+   assetGridRig.paint(mat,'mathaTek',4.52);
+   for(const [i,hand] of [...preview.querySelectorAll('[data-rig-wrist]')].entries()){
+    const wrist=local(hand,0,0);
+    if(Math.abs(wrist.y-(mathaGround-23))>12||Math.hypot(wrist.x-palms[i].x,wrist.y-palms[i].y)>2)throw Error('Matha Tek hands left their planted hold');
+   }
+   const braid=layers.hairBack.querySelector('[data-profile-braid]');
+   if(braid&&Number(braid.getAttribute('transform').match(/-?[0-9.]+/)[0])===0)throw Error('Profile braid did not follow the bow');
+   assetGridRig.paint(mat,'mathaTek',7.05);
+   if(preview.querySelector('[data-matha-legs]')||preview.querySelector('[data-matha-socket]'))throw Error('Matha Tek did not return to standing');
+  }finally{preview.remove();}
+ }
+ const bowPoster=animationPoster('mathaTek',968);
+ document.body.append(bowPoster);
  try{
-  const local=(element,x,y)=>new DOMPoint(x,y).matrixTransform(element.getCTM()).matrixTransform(mat.node.svg.getCTM().inverse());
-  assetGridRig.paint(mat,'mathaTek',0);
-  if(mat.node.svg.querySelector('[data-matha-legs]'))throw Error('Matha Tek did not start standing');
-  assetGridRig.paint(mat,'mathaTek',1.75);
-  if(mat.node.svg.querySelectorAll('[data-matha-leg]').length!==2)throw Error('Matha Tek omitted the kneeling step');
-  const face=mat.node.layers.face,pivot=sceneWithState(mat.actor,bodyHeadPivot);
-  const kneeling=local(face,627,pivot);
-  assetGridRig.paint(mat,'mathaTek',4.15);
-  const bowed=local(face,627,pivot);
-  if(bowed.x>=kneeling.x-200||bowed.y<=kneeling.y)throw Error('Matha Tek did not bow forward and down');
-  for(const hand of mat.node.svg.querySelectorAll('[data-rig-wrist]')){
-   if(Math.abs(local(hand,0,0).y-(2239.36-23))>12)throw Error('Matha Tek hands missed the floor');
+  const hands=[...bowPoster.querySelectorAll('[data-rig-wrist]')];
+  for(const hand of hands){
+   const wrist=new DOMPoint(0,0).matrixTransform(rigLocalMatrix(hand,bowPoster.querySelector('[data-character-facing]')||bowPoster));
+   if(Math.abs(wrist.y-(mathaGround-23))>12)throw Error('Detached Matha Tek poster lost its planted hands');
   }
-  assetGridRig.paint(mat,'mathaTek',7.05);
-  if(mat.node.svg.querySelector('[data-matha-legs]'))throw Error('Matha Tek did not return to standing');
- }finally{mat.node.svg.remove();}
+ }finally{bowPoster.remove();}
  // Body depth varies with the build, and both cameras use the same head fit.
  const proportions={};
  for(const type of Object.keys(BODY_PROFILES)){

@@ -84,6 +84,12 @@ Only seven refined eye styles are exposed in Customize → Eyes. All premade cha
 
 Seven natural lip profiles share the local mouth anchor, complexion-aware lip colours, continuous upper and lower contours, and clipped teeth/tongue details. All 15 existing cue keys have individual geometry and are selectable in the speech timeline. The four older alternative keys `fine`, `wide`, `smirk`, `gap` map to compatible natural styles on load. The runtime renderer is the primary source; the 15 `mouths/*.svg` files are neutral reference poses regenerated from it. Cue timing and hard-cut lip-sync playback remain unchanged.
 
+### Character and pose rendering
+
+`renderCharacterRig` assembles the wardrobe, facial features, palette and camera projection into an SVG. The editor uses its live SVG, while animation cards and scene actors are assembled from the same clean template. Actor assembly leaves the live editor and other actors' poses intact. Scene actors namespace their SVG paint servers and clip paths after assembly.
+
+`paintCharacterFrame` applies the resolved face and body pose to those layers. Preview cards, the editor, Timeline Studio and the native mission player use this path. The renderer only changes a face drawing when its expression, gaze or speech cue changes. Matha Tek uses a separate profile contact solver that handles the kneel, shoe roll, planted hands and forehead clearance around fitted headwear.
+
 ### Motion smoothness
 
 `motion-engine.js` shares continuous Hermite stride curves, easing, immutable source path token caches and change-only SVG attributes. Walking preserves stance height and uses a slightly pre-bent, smooth knee solve to avoid snapping near full extension. Scene previews use the display frame clock and update face layers independently; speech repaints only when its cue changes. Preview walk entry is eased. Frame rate is a target, not guaranteed on all hardware.
