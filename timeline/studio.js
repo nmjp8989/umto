@@ -1,8 +1,8 @@
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=7';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=8';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
-import { animal, animalAction, animalCatalogue, motorcycle, props } from './assets.js?v=1';
+import { animal, animalAction, animalCatalogue, motorcycle, props } from './assets.js?v=2';
 
 const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
@@ -70,6 +70,9 @@ const libraryActor = () => currentScene().actors.find(actor => actor.id === sele
 
 
 const currentScene = () => project.scenes.find(scene => scene.id === sceneId);
+const bikeForRider = id => id && currentScene().actors.find(actor => actor.rider === id);
+const laneActions = (actor, expression) => bikeForRider(actor.id) && expression === false ?
+  [['dialogue', actions.dialogue]] : actionChoices(actor.preset, expression);
 const trackFor = lane => lane === cameraLane ? currentScene().camera :
   currentScene().actors.find(actor => actor.id === lane)?.clips;
 const selectedClip = () => selection && trackFor(selection.lane)?.find(clip => clip.id === selection.id);
@@ -81,7 +84,7 @@ const say = text => {
 const saveStatus = text => { el('autosave').textContent = text; };
 const actorName = actor => people.get(actor.preset) ?? 'Character';
 const assetView = (preset, view, preview, fail) => props.has(preset) ?
-  motorcycle(props.get(preset), view, preview) :
+  motorcycle(props.get(preset), view, preview, fail) :
   animal(animalPlayer, animals.get(preset), view, preview, fail);
 const options = (select, pairs, value) => {
   select.replaceChildren(...pairs.map(([key, name]) => new Option(name, key)));
@@ -97,7 +100,7 @@ const button = (label, onClick) => {
 
 function actorFor(sample) {
   const floor = api.floor(sample.motion) ? sample.motion : 'neutral';
-  const key = sample.id + ':' + sample.view + ':' + floor;
+  const key = sample.id + ':' + sample.view + ':' + (sample.mount ?? floor);
   const cached = actors.get(key);
   if (cached?.preset === sample.preset) return cached;
   if (isAsset(sample.preset)) {
@@ -123,8 +126,10 @@ function actorFor(sample) {
 }
 function paintActor(character, sample) {
   const { actor, node, origin, restTorso } = character;
-  node.svg.setAttribute('x', sample.x - origin);
-  node.svg.setAttribute('y', sample.y - character.groundOffset);
+  if (!sample.mount) {
+    node.svg.setAttribute('x', sample.x - origin);
+    node.svg.setAttribute('y', sample.y - character.groundOffset);
+  }
   if (character.paint) {
     character.paint(sample);
     return;
@@ -137,7 +142,9 @@ function paintActor(character, sample) {
   actor.action = sample.motion;
   api.withActor(actor, () => {
     const pose = api.reaction(sample.motion, sample.seconds);
-    if (sample.motion === 'walk') {
+    if (sample.mount) {
+      pose.body = 0;
+    } else if (sample.motion === 'walk') {
       api.walk(sample.seconds, node.scope);
       pose.y = -3 * (1 - Math.cos(sample.seconds * Math.PI * 4 / 1.2));
       pose.mouth = 'smile';
@@ -188,7 +195,9 @@ function draw() {
     return sample;
   }).sort((a, b) => a.y - b.y);
   if (frameRequest) voice.sync(samples, sceneId, () => currentFrame);
-  const cast = samples.map(sample => [actorFor(sample), sample]);
+  const mounts = new Map(scene.actors.filter(actor => actor.rider).map(actor => [actor.rider, actor.id]));
+  const riders = new Map(samples.filter(sample => mounts.has(sample.id)).map(sample => [mounts.get(sample.id), sample]));
+  const cast = samples.filter(sample => !mounts.has(sample.id)).map(sample => [actorFor(sample), sample]);
   const nodes = cast.map(([character]) => character.node.svg);
   if (nodes.length !== actorLayer.children.length || nodes.some((node, i) => node !== actorLayer.children[i])) {
     actorLayer.replaceChildren(...nodes);
@@ -196,8 +205,28 @@ function draw() {
   for (const [character, sample] of cast) {
     character.node.svg.dataset.motion = sample.motion;
     character.node.svg.dataset.expression = sample.expression?.kind ?? '';
-    character.node.svg.dataset.selected = String(selection?.lane === sample.id && !frameRequest);
+    character.node.svg.dataset.selected = String(!frameRequest &&
+      (selection?.lane === sample.id || riders.get(sample.id)?.id === selection?.lane && Boolean(selection)));
     paintActor(character, sample);
+    if (!character.actorSlot) continue;
+    const rider = riders.get(sample.id);
+    if (!rider) {
+      character.actorSlot.replaceChildren();
+      character.actorSlot.removeAttribute('transform');
+      continue;
+    }
+    const view = sample.view === 'front' ? 'front' : ['left', 'profileLeft'].includes(sample.view) ? 'profileLeft' : 'profileRight';
+    const riding = { ...rider, mount: sample.id, view, motion: rider.line ? 'talk' : 'neutral' };
+    const person = actorFor(riding);
+    const svg = person.node.svg;
+    svg.removeAttribute('data-actor');
+    svg.dataset.rider = rider.id;
+    paintActor(person, riding);
+    if (character.actorSlot.firstElementChild !== svg) {
+      character.actorSlot.removeAttribute('transform');
+      character.actorSlot.replaceChildren(svg);
+      api.withActor(person.actor, () => api.fitRider(person, character));
+    }
   }
 }
 
@@ -457,20 +486,35 @@ function inspect(rebuild = true) {
   if (actor) {
     options(el('actor-facing'), viewsFor(actor.preset), actor.view);
     el('actor-x').value = actor.x;
+    const bike = props.has(actor.preset);
+    const mount = bikeForRider(actor.id);
+    el('rider-field').hidden = !bike;
+    el('riding-status').hidden = !mount;
+    el('riding-status').textContent = mount ? 'Riding ' + actorName(mount) : '';
+    el('actor-facing').disabled = Boolean(mount);
+    el('actor-x').disabled = Boolean(mount);
+    if (bike) {
+      const occupied = new Set(currentScene().actors.filter(item => item.id !== actor.id).map(item => item.rider));
+      const free = currentScene().actors.filter(item => !isAsset(item.preset) && !occupied.has(item.id));
+      options(el('bike-rider'), [['', 'No rider'], ...free.map(item =>
+        [item.id, actorName(item) + ' · Track ' + (currentScene().actors.indexOf(item) + 1)])], actor.rider ?? '');
+      el('rider-help').hidden = free.length > 0;
+    }
     return;
   }
   if (!clip) return;
   el('action-label').textContent = isCamera ? 'Shot' : clip.channel === 'expression' ? 'Expression' : 'Action';
   const dialogue = clip.kind === 'dialogue';
+  const mounted = !isCamera && bikeForRider(selection.lane);
   el('camera-fields').hidden = !isCamera;
-  el('motion-path').hidden = isCamera || dialogue || clip.channel === 'expression';
+  el('motion-path').hidden = isCamera || dialogue || Boolean(mounted) || clip.channel === 'expression';
   el('dialogue-fields').hidden = !dialogue;
   if (dialogue && rebuild) {
     el('dialogue-text').value = clip.text ?? '';
     el('remove-audio').hidden = !clip.audio;
     el('download-audio').hidden = !clip.audio;
   }
-  el('facing-field').hidden = isCamera || clip.channel === 'expression';
+  el('facing-field').hidden = isCamera || Boolean(mounted) || clip.channel === 'expression';
   el('start').value = seconds(clip.start);
   el('length').value = seconds(clip.length);
   if (!rebuild) return;
@@ -691,11 +735,21 @@ el('actor-facing').onchange = () => {
   const actor = selectedActor();
   if (actor) change(() => { actor.view = el('actor-facing').value; }, draw);
 };
+el('bike-rider').onchange = () => {
+  const bike = selectedActor();
+  if (!bike || !props.has(bike.preset)) return;
+  const rider = el('bike-rider').value;
+  change(() => {
+    if (rider) bike.rider = rider;
+    else delete bike.rider;
+  });
+};
 function removeActor(actor) {
   if (!actor) return;
   change(() => {
     const scene = currentScene();
     scene.actors = scene.actors.filter(item => item.id !== actor.id);
+    for (const item of scene.actors) if (item.rider === actor.id) delete item.rider;
     scene.camera = scene.camera.map(clip => ({ ...clip,
       target: clip.target === actor.id ? '' : clip.target,
       partner: clip.partner === actor.id ? '' : clip.partner }));
@@ -834,7 +888,7 @@ function addClip(lane, kind, original, placement = {}) {
   if (lane !== cameraLane && !original) {
     const actor = scene.actors.find(item => item.id === lane);
     const expression = placement.channel === 'expression';
-    if (!actor || !actionChoices(actor.preset, expression).some(([key]) => key === kind)) {
+    if (!actor || !laneActions(actor, expression).some(([key]) => key === kind)) {
       say('That action is unavailable for this layer.');
       return;
     }
@@ -1240,7 +1294,7 @@ function syncLibrary() {
   el('library-assets').setAttribute('aria-labelledby', 'tab-' + libraryTab);
   el('library-search').placeholder = 'Search ' + (libraryTab === 'animals' ? 'animals & birds' : libraryTab);
   const search = el('library-search').value.trim().toLowerCase();
-  const key = [libraryTab, actor?.id, actor?.preset, actor?.view, search, libraryPage, Boolean(api)].join(':');
+  const key = [libraryTab, actor?.id, actor?.preset, actor?.view, bikeForRider(actor?.id)?.id, search, libraryPage, Boolean(api)].join(':');
   if (key === libraryKey) return;
   libraryKey = key;
   cancelAnimationFrame(libraryAnimation);
@@ -1267,7 +1321,7 @@ function renderLibrary(actor, search) {
   const catalogue = libraryTab === 'animals' ? animals : props;
   const choices = (characters ? [...people].filter(([preset]) => !isAsset(preset)) :
     assetTab ? [...catalogue].map(([preset, entry]) => [preset, entry.name]) :
-      actionChoices(actor.preset, expression)).filter(([kind, label]) =>
+      laneActions(actor, expression)).filter(([kind, label]) =>
     (label + ' ' + (libraryTab === 'animals' ? animals.get(kind)?.category ?? '' : '')).toLowerCase().includes(search));
   const featured = characters ? featuredCharacters : libraryTab === 'animals' ?
     ['animal-dog--character', 'animal-parrot--character', 'animal-horse--character',
@@ -1432,7 +1486,7 @@ function bindLibraryDrag(card, kind, expression) {
       ghost.style.top = next.clientY + 12 + 'px';
       const candidate = document.elementFromPoint(next.clientX, next.clientY)?.closest('[data-actor-lane]');
       const actor = currentScene().actors.find(item => item.id === candidate?.dataset.actorLane);
-      const hit = actor && actionChoices(actor.preset, expression).some(([key]) => key === kind) ? candidate : null;
+      const hit = actor && laneActions(actor, expression).some(([key]) => key === kind) ? candidate : null;
       if (hit !== target) {
         target?.classList.remove('library-drop');
         target = hit;
@@ -1468,7 +1522,7 @@ try {
   await window.UmtoNativeCharacterPlayer.open(rig);
   const doc = rig.contentDocument;
   const script = doc.createElement('script');
-  script.src = new URL('./rig.js?v=4', import.meta.url).href;
+  script.src = new URL('./rig.js?v=5', import.meta.url).href;
   await new Promise((resolve, reject) => {
     script.onload = resolve;
     script.onerror = reject;

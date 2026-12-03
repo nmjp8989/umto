@@ -13,6 +13,8 @@
 <g>
 <rect x="110" y="266" width="20" height="49" rx="7" fill="#1A1D24" stroke="#16181D" stroke-width="1">
 </rect>
+<path data-wheel-tread="" d="M120 275 V309" fill="none" stroke="#41464f" stroke-width="8" stroke-dasharray="2 5">
+</path>
 <path d="M 101 272 Q 120 256 139 272 L 137 290 L 103 290 Z" fill="#8CC2A5" stroke="#16181D" stroke-width="1" stroke-linejoin="round">
 </path>
 <path d="M 95 203 Q 120 196 145 203 C 155 236 153 276 138 292 L 102 292 C 87 276 85 236 95 203 Z" fill="#8CC2A5" stroke="#16181D" stroke-width="1" stroke-linejoin="round">

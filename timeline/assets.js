@@ -7,9 +7,9 @@ const node = (tag, attributes = {}) => {
 const left = view => view === 'left' || view === 'profileLeft';
 
 export const props = new Map([
-  ['prop-kawasaki', { name: 'Kawasaki Z900RS SE', file: 'kawasaki' }],
-  ['prop-bajaj-scooter', { name: 'Bajaj Chetak', file: 'bajaj-scooter' }],
-  ['prop-hero-honda', { name: 'Hero Honda Splendor Pro Classic', file: 'hero-honda' }]
+  ['prop-kawasaki', { name: 'Kawasaki Z900RS SE', file: 'kawasaki', fit: [1.12, 41, 83, 203, 161, 178, 112, 270, 82, 158, 188] }],
+  ['prop-bajaj-scooter', { name: 'Bajaj Chetak', file: 'bajaj-scooter', fit: [1.35, 28.5, 96, 213, 155, 189, 138, 281, 88, 152, 195] }],
+  ['prop-hero-honda', { name: 'Hero Honda Splendor Pro Classic', file: 'hero-honda', fit: [1.18, 38, 87, 206, 158, 179, 129, 270, 88, 152, 186] }]
 ]);
 export const animalAction = mode => 'animal-motion-' + mode;
 
@@ -30,20 +30,73 @@ function place(instance, width, height, groundOffset) {
   instance.paintPosition();
 }
 
-export function motorcycle(entry, view, preview) {
+const propArt = new Map();
+
+export function motorcycle(entry, view, preview, fail) {
   const front = view === 'front';
-  const wide = entry.file === 'bajaj-scooter' ? [268, 218] : [292, 206];
-  const [width, height] = front ?
-    (entry.file === 'bajaj-scooter' ? [156, 214] : [152, 206]) : wide;
+  const mirrored = left(view);
+  const scooter = entry.file === 'bajaj-scooter';
+  const [width, height] = front ? (scooter ? [156, 214] : [152, 206]) : (scooter ? [268, 218] : [292, 206]);
   const scale = .85;
-  const ground = entry.file === 'bajaj-scooter' ? 201 : 193;
-  const svg = node('svg');
-  const image = node('image', { width: width * scale, height: height * scale });
-  image.setAttribute('href', new URL('./props/' + entry.file + (front ? '-front.svg' : '-side.svg'), import.meta.url).href);
-  if (left(view)) image.setAttribute('transform', 'translate(' + (width * scale) + ' 0) scale(-1 1)');
-  svg.append(image);
-  const instance = { node: { svg }, origin: 0, groundOffset: 0, preview, paint() {}, paintPosition() {} };
+  const ground = scooter ? 201 : 193;
+  const [artScale, radius, seatX, seatY, gripX, gripY, footX, footY, frontGripA, frontGripB, frontGripY] = entry.fit;
+  const svg = node('svg', { overflow: 'visible' });
+  const art = node('g');
+  if (mirrored) art.setAttribute('transform', 'translate(' + (width * scale) + ' 0) scale(-1 1)');
+  svg.append(art);
+  const source = new URL('./props/' + entry.file + (front ? '-front.svg' : '-side.svg') + '?v=2', import.meta.url).href;
+  const image = node('image', { width: width * scale, height: height * scale, href: source });
+  art.append(image);
+  const actorSlot = node('g');
+  svg.append(actorSlot);
+  let spokes = [];
+  let tread;
+  let lastDistance = 0;
+  const project = (x, y) => {
+    const minX = front ? (scooter ? 42 : 44) : (scooter ? -12 : -24);
+    const px = (120 + (x - 120) * artScale - minX) * scale;
+    return [mirrored ? width * scale - px : px, (315 + (y - 315) * artScale - (scooter ? 114 : 122)) * scale];
+  };
+  const seat = project(front ? 120 : seatX, seatY);
+  const grips = front ? [project(frontGripA, frontGripY), project(frontGripB, frontGripY)] :
+    [project(gripX, gripY), project(gripX + 2, gripY - 4)];
+  const feet = front ? [project(84, footY), project(156, footY)] :
+    [project(footX, footY), project(footX + 3, footY - 5)];
+  const knees = front ? [project(79, seatY + 29), project(161, seatY + 29)] :
+    [project(seatX + (scooter ? 37 : 38), seatY + (scooter ? 28 : 24)),
+      project(seatX + 40, seatY + 20)];
+  const instance = {
+    node: { svg }, origin: 0, groundOffset: 0, preview, actorSlot,
+    seat, grips, feet, knees, paintPosition() {},
+    paint(sample) {
+      lastDistance = sample.distance ?? (sample.motion === 'prop-move' ? sample.seconds * 100 : 0);
+      const angle = lastDistance * (mirrored ? -1 : 1) / (radius * artScale * scale) * 180 / Math.PI;
+      for (const wheel of spokes) wheel.setAttribute('transform', 'rotate(' + (angle % 360) + ')');
+      tread?.setAttribute('stroke-dashoffset', -lastDistance / (artScale * scale) % 7);
+    }
+  };
   place(instance, width * scale, height * scale, ground * scale);
+  if (!propArt.has(source)) propArt.set(source, fetch(source).then(response => {
+    if (!response.ok) throw Error('Motorcycle artwork unavailable');
+    return response.text();
+  }).then(text => {
+    const sourceSvg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+    if (sourceSvg.localName !== 'svg') throw Error('Invalid motorcycle artwork');
+    return sourceSvg;
+  }).catch(error => {
+    propArt.delete(source);
+    throw error;
+  }));
+  propArt.get(source).then(sourceSvg => {
+    const [minX, minY] = sourceSvg.getAttribute('viewBox').split(/\s+/).map(Number);
+    const drawing = node('g', { transform: `scale(${scale}) translate(${-minX} ${-minY})`, 'aria-hidden': 'true' });
+    drawing.append(...Array.from(sourceSvg.children, child => document.importNode(child, true)));
+    art.replaceChildren(drawing);
+    spokes = [...drawing.querySelectorAll('[data-wheel-spokes]')];
+    tread = drawing.querySelector('[data-wheel-tread]');
+    instance.paint({ distance: lastDistance });
+    svg.dataset.wheelsReady = 'true';
+  }).catch(fail);
   return instance;
 }
 

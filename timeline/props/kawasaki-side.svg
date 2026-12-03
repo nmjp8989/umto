@@ -18,7 +18,7 @@
 </circle>
 <circle cx="0" cy="0" r="21.169999999999998" fill="none" stroke="#16181D" stroke-width="0.95" stroke-dasharray="2 3">
 </circle>
-<g transform="rotate(0)">
+<g data-wheel-spokes="" transform="rotate(0)">
 <path d="M -2.1 0 L -1.1 -29.5 L 1.7 -29.5 L 2.2 0 Z" fill="#D99B26" stroke="#16181D" stroke-width="0.85" transform="rotate(0)">
 </path>
 <path d="M -2.1 0 L -1.1 -29.5 L 1.7 -29.5 L 2.2 0 Z" fill="#D99B26" stroke="#16181D" stroke-width="0.85" transform="rotate(45)">
@@ -108,7 +108,7 @@
 </circle>
 <circle cx="0" cy="0" r="21.169999999999998" fill="none" stroke="#16181D" stroke-width="0.95" stroke-dasharray="2 3">
 </circle>
-<g transform="rotate(0)">
+<g data-wheel-spokes="" transform="rotate(0)">
 <path d="M -2.1 0 L -1.1 -29.5 L 1.7 -29.5 L 2.2 0 Z" fill="#D99B26" stroke="#16181D" stroke-width="0.85" transform="rotate(0)">
 </path>
 <path d="M -2.1 0 L -1.1 -29.5 L 1.7 -29.5 L 2.2 0 Z" fill="#D99B26" stroke="#16181D" stroke-width="0.85" transform="rotate(45)">

@@ -58,30 +58,39 @@ function positionOnPath(path, frame) {
   const t = clamp((frame - path.start) / path.length, 0, 1);
   return { x: mix(path.from.x, path.to.x, t), y: mix(path.from.y, path.to.y, t) };
 }
-export function actorPosition(actor, frame, beforeClip) {
+function actorPath(actor, frame, beforeClip) {
   const initial = { x: actor.x, y: actor.y ?? groundY };
   let path;
+  let distance = 0;
+  const travel = (start, end) => Math.hypot(end.x - start.x, end.y - start.y) *
+    Math.sign(end.x - start.x || start.y - end.y);
   for (const clip of actor.clips) {
     if (clip.id === beforeClip || clip.start > frame) break;
     const travels = ['walk', 'animal-motion-walk', 'animal-motion-run', 'animal-motion-fly', 'prop-move'].includes(clip.kind);
     if (clip.channel === 'expression' || (!clip.from && !clip.to && !travels)) continue;
+    if (path) distance += travel(path.from, positionOnPath(path, clip.start));
     const from = clip.from ?? (path ? positionOnPath(path, clip.start) : initial);
     const direction = ['left', 'profileLeft'].includes(clip.view) ? -1 : 1;
     const to = clip.to ?? (travels ? stagePoint(from.x + direction * clip.length * (clip.kind === 'animal-motion-walk' ? 2.4 : 4.2), from.y) : from);
     path = { start: clip.start, length: clip.to ? clip.length - 1 : clip.length, from, to };
   }
-  return path ? positionOnPath(path, frame) : initial;
+  const position = path ? positionOnPath(path, frame) : initial;
+  return { position, distance: distance + (path ? travel(path.from, position) : 0) };
+}
+export function actorPosition(actor, frame, beforeClip) {
+  return actorPath(actor, frame, beforeClip).position;
 }
 export function evaluateActor(actor, frame) {
   const playing = actor.clips.filter(clip => frame >= clip.start && frame < clip.start + clip.length);
   const motion = playing.findLast(clip => clip.kind !== 'dialogue' && clip.channel !== 'expression');
   const expression = playing.findLast(clip => clip.channel === 'expression');
   const line = playing.findLast(clip => clip.kind === 'dialogue');
-  return { id: actor.id, preset: actor.preset, motion: motion?.kind ?? (line ? 'talk' : 'neutral'),
+  const { position, distance } = actorPath(actor, frame);
+  return { id: actor.id, preset: actor.preset, distance, motion: motion?.kind ?? (line ? 'talk' : 'neutral'),
     view: motion?.view ?? line?.view ?? actor.view,
     seconds: motion ? (frame - motion.start) / fps : line ? (frame - line.start) / fps : 0,
     expression, expressionSeconds: expression ? (frame - expression.start) / fps : 0,
-    line, speechFrame: line ? frame - line.start : 0, ...actorPosition(actor, frame) };
+    line, speechFrame: line ? frame - line.start : 0, ...position };
 }
 export function evaluateCamera(scene, frame, camera) {
   const clip = activeClip(scene.camera, frame);
@@ -92,8 +101,9 @@ export function evaluateCamera(scene, frame, camera) {
   const alternatives = scene.actors.filter(actor => actor !== subject);
   const partner = kind === 'two-shot' ?
     alternatives.find(actor => actor.id === clip.partner) ?? alternatives[0] : undefined;
-  const first = subject ? actorPosition(subject, focusFrame) : { x: 640, y: groundY };
-  const second = partner && actorPosition(partner, focusFrame);
+  const mount = actor => scene.actors.find(item => item.rider === actor.id) ?? actor;
+  const first = subject ? actorPosition(mount(subject), focusFrame) : { x: 640, y: groundY };
+  const second = partner && actorPosition(mount(partner), focusFrame);
   const averageY = second ? (first.y + second.y) / 2 : first.y;
   const focus = clip.placement === 'manual' ? { x: clip.x, y: clip.y } :
     { x: second ? (first.x + second.x) / 2 : first.x, y: averageY + (kind === 'close-up' ? -209 : -139) };
@@ -220,12 +230,20 @@ export function parseProject(text, { presets, sets, animations = motionLabels } 
     const ids = new Set();
     const clipIds = new Set();
     const actors = scene.actors.map(actor => {
-      const { id, preset, x, view, y } = actor ?? {};
+      const { id, preset, x, view, y, rider } = actor ?? {};
       if (!identifier(id) || ids.has(id) || !identifier(preset) || (presets && !presets.has(preset)) ||
           !number(x, 85, 1195) || (y !== undefined && !number(y, stageBounds.top, stageBounds.bottom)) || !Object.hasOwn(viewLabels, view)) invalid();
+      if (rider !== undefined && (!identifier(rider) || !preset.startsWith('prop-'))) invalid();
       ids.add(id);
-      return { id, preset, x, ...(y === undefined ? {} : { y }), view, clips: readTrack(actor.clips, frames, clipIds) };
+      return { id, preset, x, ...(rider === undefined ? {} : { rider }), ...(y === undefined ? {} : { y }), view, clips: readTrack(actor.clips, frames, clipIds) };
     });
+    const mounted = new Set();
+    for (const { rider } of actors) {
+      if (!rider) continue;
+      const character = actors.find(actor => actor.id === rider);
+      if (!character || /^(prop|animal)-/.test(character.preset) || mounted.has(rider)) invalid();
+      mounted.add(rider);
+    }
     const camera = readTrack(scene.camera, frames, clipIds, ids);
     if (scene.cameraHidden !== undefined && (scene.cameraHidden !== true || camera.length)) invalid();
     return { id, name, set, frames, actors, camera, ...(scene.cameraHidden ? { cameraHidden: true } : {}) };

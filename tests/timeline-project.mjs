@@ -144,3 +144,32 @@ test('a deleted camera layer persists through project serialization', () => {
   assert.deepEqual(load(project), project);
   assert.equal(evaluateCamera(scene, 120, camera).kind, 'wide');
 });
+
+test('riders persist on the selected motorcycle and cannot occupy two seats', () => {
+  const project = sampleProject();
+  const scene = project.scenes[0];
+  const bike = { ...makeActor('prop-kawasaki', 640, 'bike'), rider: 'meher' };
+  scene.actors.push(bike);
+  assert.equal(load(project).scenes[0].actors[1].rider, 'meher');
+  scene.camera = [makeCamera('medium', 0, 120, 'shot')];
+  scene.camera[0].target = 'meher';
+  const ridingShot = evaluateCamera(scene, 30, camera);
+  scene.camera[0].target = 'bike';
+  assert.deepEqual(evaluateCamera(scene, 30, camera), ridingShot);
+  scene.actors.push({ ...makeActor('prop-bajaj-scooter', 820, 'scooter'), rider: 'meher' });
+  assert.throws(() => load(project), /not a valid/);
+  scene.actors[2].rider = 'missing';
+  assert.throws(() => load(project), /not a valid/);
+});
+
+test('wheel travel follows the path, holds at a stop and reverses when backing up', () => {
+  const bike = makeActor('prop-kawasaki', 600, 'bike');
+  bike.clips = [
+    { id: 'first', kind: 'prop-move', view: 'profileRight', start: 0, length: 17, to: { x: 680, y: 626 } },
+    { id: 'reverse', kind: 'prop-move', view: 'profileRight', start: 24, length: 17, to: { x: 640, y: 626 } }
+  ];
+  assert.equal(evaluateActor(bike, 8).distance, 40);
+  assert.equal(evaluateActor(bike, 22).distance, 80);
+  assert.equal(evaluateActor(bike, 32).distance, 60);
+  assert.equal(evaluateActor(bike, 41).distance, 40);
+});

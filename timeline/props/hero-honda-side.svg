@@ -14,7 +14,7 @@
 </circle>
 <circle cx="0" cy="0" r="30.7" fill="none" stroke="#CBD5E1" stroke-width="2.2">
 </circle>
-<g transform="rotate(0)">
+<g data-wheel-spokes="" transform="rotate(0)">
 <line x1="-30.2" y1="0" x2="30.2" y2="0" stroke="#CBD5E1" stroke-width="0.95" transform="rotate(0)">
 </line>
 <line x1="-30.2" y1="0" x2="30.2" y2="0" stroke="#CBD5E1" stroke-width="0.95" transform="rotate(30)">
@@ -98,7 +98,7 @@
 </circle>
 <circle cx="0" cy="0" r="30.7" fill="none" stroke="#CBD5E1" stroke-width="2.2">
 </circle>
-<g transform="rotate(0)">
+<g data-wheel-spokes="" transform="rotate(0)">
 <line x1="-30.2" y1="0" x2="30.2" y2="0" stroke="#CBD5E1" stroke-width="0.95" transform="rotate(0)">
 </line>
 <line x1="-30.2" y1="0" x2="30.2" y2="0" stroke="#CBD5E1" stroke-width="0.95" transform="rotate(30)">
