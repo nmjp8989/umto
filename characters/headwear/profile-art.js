@@ -136,23 +136,20 @@ function profileHeadwearLayer(id,key,colour=state.headwearColour){
  return null;
 }
 
-// The veil follows the head above the jaw. Its two lower border endpoints
-// use the same cloth anchors as the moving garment at (409,1058) and (869,1058).
+// Canonical left profile. The lower edges meet the drape at the chest
+// and shoulder, independent of the selected kameez or the head size.
+const profileChunniJoins=Object.freeze({front:482,back:760,y:1058});
 function leftChunniLayer(id,cloth=state.headwearColour){
- const shade=bodyShade(cloth,.22);
+ const shade=bodyShade(cloth,.22),deep=bodyShade(cloth,.32);
  if(id==='headwearBack'){
-
-  const back='M22 43 C23 26 43 14 63 14 C90 13 108 35 112 60 C117 88 108 114 114 145 Q117 165 129 186 Q109 194 94 186 Q81 179 70 178 Q46 180 23 181 Q11 181 2 172 Q20 156 37 148 C53 135 62 110 64 91 C65 69 60 48 42 42 Q32 40 22 43Z';
-  return `<g transform="translate(377 210) scale(5)" data-chunni-back="">${coveringShape(back,cloth,1.05)}${coveringLines('M99 52 C112 85 101 112 111 151 Q115 168 122 181 M99 130 Q99 151 106 169',shade,1.1)}</g>`;
+  const back='M55 35 C68 16 97 17 108 40 C119 60 113 94 112 118 C111 139 111 154 118 171 C110 176 97 174 87 170 C67 163 54 149 53 128 C52 99 67 68 55 35Z';
+  return `<g transform="translate(377 210) scale(5)" data-chunni-back="">${coveringShape(back,shade,1)}${coveringLines('M105 86 C108 115 100 141 110 165',deep,1)}</g>`;
  }
- const panel='M19 47 C20 30 33 17 54 13 C75 9 96 17 106 34 Q118 54 113 81 C108 108 103 128 108 150 Q112 167 120 183 Q109 188 96 180 L89 171 Q81 159 78 147 Q57 159 37 172 Q20 181 3 174 L1 168 Q29 153 51 139 Q70 125 75 100 C81 77 78 55 63 45 C49 34 33 37 19 47Z';
- const frontShadow='M78 146 C94 122 89 104 94 81 Q96 111 88 131 Q84 140 84 147 Q88 163 98 173 Q81 162 78 146Z';
- const crownLight='M22 40 Q34 19 56 17 Q75 14 91 22 Q72 17 57 21 Q41 23 22 40Z';
- const edging='M6.4 169.6 Q31 158 53 141 C71 127 75 115 78 97 C83 73 78 52 65 43 Q43 28 20 45 M77 145 Q79 158 98.4 169.6';
- // A slim crescent of the hair at the temple makes the veil sit over the
- // skull; it travels with the rest of the opening when the actor nods.
- const hairline=['none','bald','baldSides'].includes(state.hair)?'':coveringShape('M21 46 C32 32 52 33 66 43 Q78 55 79 68 C72 55 66 51 59 49 Q44 36 22 47Z',state.hairColour,0).replace('<path','<path data-chunni-hairline=""');
- const shadow=coveringShape(frontShadow,shade,0);
- const shine=coveringShape(crownLight,'#fff7e9',0).replace('<path','<path data-chunni-highlight="" opacity=".19"');
- return `<g transform="translate(377 210) scale(5)" data-chunni-head="">${coveringShape(panel,cloth,1.12)}${shadow}${shine}${hairline}${coveringLines('M90 36 Q104 54 99 81 M107 142 Q109 164 116 178 M20 173 Q34 169 44 164',shade,1.05)}${coveringLines(edging,chunniTrim,1.45).replace('<path','<path data-chunni-edge="head"')}</g>`;
+ const panel='M19 47 C20 31 34 17 54 13 C75 9 96 17 106 34 C118 55 113 83 109 106 C105 127 101 150 106 171 Q98 179 83 174 C69 170 64 160 61 151 C49 159 34 169 20 175 Q10 176 9 170 C23 159 39 147 52 133 C67 116 73 97 74 77 C75 58 68 48 57 42 C43 34 29 38 19 47Z';
+ const inner='M70 57 C83 76 83 107 73 125 Q66 138 61 151 C65 163 76 172 91 174 C79 164 72 155 73 147 C84 127 90 98 83 75 Q79 64 70 57Z';
+ const crownLight='M23 40 Q34 20 57 16 Q78 13 94 25 Q75 18 57 21 Q39 23 23 40Z';
+ const front=(profileChunniJoins.front-377)/5,back=(profileChunniJoins.back-377)/5,y=(profileChunniJoins.y-210)/5;
+ const edging=`M${front} ${y} C41 157 65 136 73 113 C81 92 81 62 66 46 Q43 29 20 45 M65 151 Q69 164 ${back} ${y}`;
+ const hairline=['none','bald','baldSides'].includes(state.hair)?'':coveringShape('M21 46 C32 32 52 33 66 43 Q76 52 77 65 Q67 50 58 47 Q44 36 22 47Z',state.hairColour,0).replace('<path','<path data-chunni-hairline=""');
+ return `<g transform="translate(377 210) scale(5)" data-chunni-head="">${coveringShape(panel,cloth,1.05)}${coveringShape(inner,shade,0)}${coveringShape(crownLight,'#fff7e9',0).replace('<path','<path data-chunni-highlight="" opacity=".19"')}${hairline}${coveringLines('M98 46 C106 73 96 102 94 124 Q89 149 98 167 M88 92 Q89 120 79 141',shade,1.1)}${coveringLines(edging,chunniTrim,1.25).replace('<path','<path data-chunni-edge="head"')}</g>`;
 }

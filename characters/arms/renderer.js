@@ -57,7 +57,8 @@ function rigArmSvg(side,view=artworkView()){
     `<g transform="translate(0 ${upper})"><g data-sleeve-elbow>`+
     rigFill(`M-34 ${fore-26} Q0 ${fore-18} 34 ${fore-26} L35 ${fore-5} Q0 ${fore+3} -35 ${fore-5}Z`,bodyShade(cloth,.09))+
     rigDetail(`M-35 ${fore-5} Q0 ${fore+3} 35 ${fore-5}`,3.5)+
-    (t.cuffTrim==='brocade'?formalAchkanCuffSvg(fore,cloth):'')+'</g></g>';
+    (t.cuffTrim==='brocade'?formalAchkanCuffSvg(fore,cloth):'')+
+    (t.kameez?formalGoldLine(`M-34 ${fore-24} Q0 ${fore-17} 34 ${fore-24} M-34 ${fore-12} Q0 ${fore-5} 34 ${fore-12}`,3.4):'')+'</g></g>';
   }else{
    const end=t.sleeve*upper,inside=60-end*.045,outside=66-end*.043;
    const crown='M-63 54 C-61 21 -33 -1 -6 2 C28 6 53 30 60 64';
@@ -66,6 +67,9 @@ function rigArmSvg(side,view=artworkView()){
    sleeve=`<path d="${outline}" fill="${cloth}"${sleeveStyle}${sleeveEdge||' stroke="none"'}/>`;
    if(t.rolled)sleeve+=rigFill(`M${-inside} ${end-19} Q3 ${end+1} ${outside+1} ${end-18} L${outside} ${end} Q3 ${end+20} ${-inside} ${end-1}Z`,bodyShade(cloth,.12));
    sleeve+=rigDetail(`M${-inside} ${end-1} Q3 ${end+20} ${outside} ${end}`,4.2);
+   if(t.kameez){
+    sleeve+=formalGoldLine(`M${-inside+1} ${end-20} Q3 ${end} ${outside-1} ${end-20} M${-inside+1} ${end-10} Q3 ${end+10} ${outside-1} ${end-10}`,3.3);
+   }
   }
  }
  return `<g data-rig-arm="${side}"${t.sleeve===1?' data-long-sleeve=""':''} transform="translate(${x} ${BODY_RIG.shoulderY+(far?-9:0)}) scale(${side*(far?.82:1)*bodyShapeProfile().arm} 1)"><g data-rig-shoulder>${t.sleeve>0?premiumFabricDefs(sleeveId,cloth,side<0):''}${skin}${sleeve}</g></g>`;

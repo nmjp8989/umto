@@ -111,8 +111,7 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const movingY=pivot+dx*sin+dy*cos+(pose.y||0);
  const bodyScale=bodyViewScale(view);
  let fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
- let fixedX=627+(bodyCameraX(bodyShapeX(sourceX,sourceY),turn)-627)*bodyScale+
-  (useSideBodice(view)?bodyHeadOffsetX(view)*UmtoMotion.smooth((1030-sourceY)/140):0)+
+ let fixedX=627+(bodySurfaceProjection(view)(sourceX,sourceY)-627)*bodyScale+
   (pose.waistLean||0)*(fixedY-profileWaistY());
  if(pose.waistPitch){
   const drop=pose.matha?.drop||0;

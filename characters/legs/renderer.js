@@ -41,13 +41,18 @@ function rigLegSvg(side,pose,view){
  const colour=bare?(far?bodyShade(state.skinColour,.12):'url(#skinFill)'):fabric;
  const legId='premiumLeg-'+(side<0?'left':'right'),legStyle=premiumFabricStyle(legId,fabric);
  const edge=profile?' stroke="#302923" stroke-opacity=".55" stroke-width="3.5" stroke-linejoin="round"':'';
- const folds=p.gathered?rigDetail('M-64 70 Q-62 174 -24 205 M60 90 Q56 213 22 251 M-25 286 Q-8 310 14 311',3):'';
+ let folds=p.gathered?rigDetail('M-64 70 Q-62 174 -24 205 M60 90 Q56 213 22 251 M-25 286 Q-8 310 14 311',3):'';
+ if(state.bottom==='salwar'){
+  const crease=bodyShade(fabric,.30);
+  folds=sideClothLine('M-55 46 C-64 123 -45 224 -21 261 M51 86 C63 171 35 260 21 287 M-32 280 Q-25 315 -9 326',crease,5);
+ }
  // Churidar gathers are attached at the ankle, so they travel with the
  // shin when walking instead of remaining fixed on the standing silhouette.
- const ankleFolds=p.ankleGather?[-74,-55,-36,-17].map((y,i)=>{
+ const ankleLevels=state.bottom==='salwar'?[-35,-18]:p.ankleGather?[-74,-55,-36,-17]:[];
+ const ankleFolds=ankleLevels.map((y,i)=>{
   const w=p.cuff*(.66+i*.06);
   return `<path d="M${-w} ${y} Q0 ${y+8} ${w} ${y-2}" fill="none" stroke="${bodyShade(state.trouserColour,.23)}" stroke-width="3" stroke-linecap="round"/>`;
- }).join(''):'';
+ }).join('');
  const origin=bodyCameraX(627,turn);
  const scale=(bodyCameraX(627+side*p.hip,turn)-origin)/p.hip;
  const hipX=view==='profileLeft'?origin-scale*ankle*.44:origin;

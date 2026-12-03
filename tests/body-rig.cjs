@@ -330,6 +330,32 @@ const result=await p.evaluate(async()=>{
    }
   }
  }
+ // The two Kaur outfits use the native side drape in both mirrored views.
+ for(const preset of ['sikh-aunty','sikh-bride'])for(const view of ['profileLeft','profileRight']){
+  for(const action of ['nod','walk','sit','kneel']){
+   const card=assetGridRig.build(preset,'animation',action,action,view);
+   const {svg:preview,layers}=card.node;
+   document.body.append(preview);
+   try{
+    const drape=layers.torso.querySelector('[data-profile-chunni-drape]');
+    if(!drape)throw Error('Missing side-profile chunni '+preset);
+    const head=layers.headwearFront.querySelector('[data-chunni-edge="head"]');
+    const edges=['near','far'].map(side=>drape.querySelector('[data-chunni-edge="'+side+'"]'));
+    const screenPoint=(path,distance)=>{
+     const p=path.getPointAtLength(distance);
+     return new DOMPoint(p.x,p.y).matrixTransform(path.getScreenCTM());
+    };
+    for(const t of [0,.34,.76,1.34,2.2]){
+     assetGridRig.paint(card,action,t);
+     for(const [i,edge] of edges.entries()){
+      const a=screenPoint(head,i?head.getTotalLength():0),b=screenPoint(edge,0);
+      if(Math.hypot(a.x-b.x,a.y-b.y)>.12)throw Error('Detached profile chunni edge '+[preset,view,action,t,i].join(' '));
+     }
+    }
+    if(edges[1].getBBox().height<=edges[0].getBBox().height*1.12)throw Error('Profile chunni needs unequal hanging ends');
+   }finally{preview.remove();}
+  }
+ }
  const chunni=await checkChunniDrape();
  for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}
  if(premadeCharacters.filter(p=>p.id.startsWith('india-')).length!==8)throw Error('Indian presets missing');

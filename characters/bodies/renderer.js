@@ -209,7 +209,7 @@ function floorRigSvg(pose,view){
  const skirt=bottomProfile().skirt?bodySurfaceSvg(bottomSkirtSvg(),view,mapY,lapShift):'';
  const arm=side=>profileArmSvg(side,view);
  const farArm=turn?`<g data-far-arm-layer>${arm(far)}</g>`:'';
- const garment=bodySurfaceSvg((useSideBodice(view)?leftProfileBodiceSvg():garmentBodiceSvg())+shoulderChunniSvg(),view,mapY,lapShift);
+ const garment=bodySurfaceSvg((useSideBodice(view)?leftProfileBodiceSvg():garmentBodiceSvg())+shoulderChunniSvg(view),view,mapY,lapShift);
  return filter+`<g data-body-rig="1" data-floor-posture="${pose}" data-garment="${Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew'}" transform="translate(37.62 0) scale(.94 1)">
   <ellipse cx="627" cy="2239.36" rx="${seated?330:245}" ry="24" fill="#102b42" opacity=".14"/>
   <g data-body-shape="${state.bodyType}" transform="translate(0 2239.36) scale(1 ${bodyHeight(true)}) translate(0 ${-2239.36+drop})">
@@ -255,7 +255,7 @@ function bodyRigSvg(pose=state.pose,view=artworkView(),full=state.framing==='ful
   ${full?'<ellipse cx="627" cy="2239.36" rx="300" ry="24" fill="#102b42" opacity=".14"/>':''}
   <g data-body-shape="${state.bodyType||'classic'}" transform="translate(0 2239.36) scale(1 ${bodyHeight(full)}) translate(0 -2239.36)">
    <g filter="url(#sharedBodyInk)">${farArm+lowerBody+skirt}
-    <g data-upper-body><g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(bodice+shoulderChunniSvg(),view)}</g>${(turn?'':arm(far))+arm(near)+straps}</g>
+    <g data-upper-body><g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(bodice+shoulderChunniSvg(view),view)}</g>${(turn?'':arm(far))+arm(near)+straps}</g>
    </g>
   </g>
  </g>`;

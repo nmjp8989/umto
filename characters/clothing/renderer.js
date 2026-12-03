@@ -69,8 +69,8 @@ Object.assign(WARDROBE,{
 });
 // Reference-inspired outfits reuse the same garment and arm rig.
 Object.assign(WARDROBE,{
- kurtaChunni:{label:'Kurta with draped chunni',template:'tunic',neck:'round',sleeve:.74,hem:1790,flare:35,dupatta:true,trim:'embroidery',suggestedColour:'#487d80'},
- salwarChunni:{label:'Long kurta with chunni',template:'dress',neck:'round',sleeve:1,hem:1970,flare:50,dupatta:true,suggestedColour:'#a5647e'},
+ kurtaChunni:{label:'Kurta with draped chunni',template:'tunic',neck:'round',sleeve:.74,hem:1790,flare:35,dupatta:true,kameez:true,jutti:true,trim:'embroidery',suggestedColour:'#487d80'},
+ salwarChunni:{label:'Long kurta with chunni',template:'dress',neck:'round',sleeve:1,hem:1970,flare:41,dupatta:true,kameez:true,jutti:true,trim:'embroidery',suggestedColour:'#a5647e'},
  sherwani:{label:'Sherwani · formal long coat',template:'tunic',neck:'high',sleeve:1,hem:1850,flare:22,buttons:true,trim:'piping',suggestedColour:'#70436e'},
  formalAchkan:{label:'Sikh formal achkan · embroidered',template:'tunic',neck:'high',sleeve:1,hem:1845,flare:28,trim:'formalBrocade',cuffTrim:'brocade',jutti:true,suggestedColour:'#284263',outfitDefaults:{bottom:'churidar',trouserColour:'#f1e5cf',shoeColour:'#77542d'}},
  punjabiVestKurta:{label:'Punjabi waistcoat & kurta',template:'tunic',hem:1800,flare:12,sleeve:1,sleeveColour:'#f3efe4',layeredVest:true,jutti:true,suggestedColour:'#b99a32'},
@@ -316,7 +316,14 @@ function garmentBodiceSvg(){
   if(d.trim==='embroidery'){
    a+=rigFill(`M591 1040 H665 V${Math.min(1270,hem-60)} H591Z`,bodyShade(rigCloth(),.10));
    for(let y=1090;y<Math.min(1270,hem-60);y+=34)a+=`<path d="M610 ${y} L627 ${y+13} L644 ${y} L627 ${y-13}Z" fill="none" stroke="${gold}" stroke-width="3"/>`;
-   a+=`<path d="M${627-half+8} ${hem-28} Q627 ${hem-10} ${627+half-8} ${hem-28}" fill="none" stroke="${gold}" stroke-width="6"/>`;
+   a+=sideClothLine(`M${627-half+8} ${hem-28} Q627 ${hem-10} ${627+half-8} ${hem-28}`,gold,6);
+   if(d.kameez){
+    a+=sideClothLine(`M${627-half+8} ${hem-48} Q627 ${hem-30} ${627+half-8} ${hem-48}`,gold,3);
+    for(let x=627-half+28;x<627+half-15;x+=34){
+     const y=hem-38+8*(1-((x-627)/half)**2);
+     a+=sideClothLine(`M${x-5} ${y} L${x} ${y-5} L${x+5} ${y} L${x} ${y+5}Z`,gold,2.7);
+    }
+   }
   }
   if(d.trim==='embroideredYoke'){
    a+=rigFill('M510 1010 Q627 1130 744 1010 L765 1110 Q627 1220 489 1110Z',accent);
@@ -372,8 +379,9 @@ function sleevelessStrapsSvg(){
  return rigFill('M542 1005 C499 1012 434 1017 381 1027 Q347 1032 330 1061 Q352 1096 384 1116 Q470 1058 542 1042Z',c)+
   rigFill('M712 1005 C755 1012 820 1017 873 1027 Q907 1032 924 1061 Q902 1096 870 1116 Q784 1058 712 1042Z',c);
 }
-function shoulderChunniSvg(){
+function shoulderChunniSvg(view=artworkView()){
  if(state.headwear!=='chunni')return '';
+ if(useSideBodice(view))return profileShoulderChunniSvg();
  const cloth=state.headwearColour,shade=bodyShade(cloth,.18),deep=bodyShade(cloth,.3);
  // A full-length dupatta continues from the head, settles over both shoulders,
  // and falls in broad, unequal panels along the kameez to knee height.
@@ -391,6 +399,24 @@ function shoulderChunniSvg(){
   coveringLines('M467 1051 C532 1112 592 1169 687 1176 M478 1116 C580 1197 679 1227 771 1208 M399 1192 C377 1374 370 1558 376 1692 M820 1304 C796 1493 799 1730 834 1906 M841 1565 Q846 1762 873 1882',shade,5)+
   coveringLines('M504 1174 L511 1168 L518 1176 L511 1182Z M566 1212 L573 1206 L580 1214 L573 1220Z M636 1237 L643 1231 L650 1239 L643 1245Z M708 1249 L715 1243 L722 1251 L715 1257Z',chunniTrim,2.6)+
   coveringLines('M351 1750 L349 1763 M371 1757 L370 1770 M393 1760 L393 1773 M415 1759 L416 1772 M438 1753 L440 1766 M733 1941 L732 1955 M761 1949 L761 1963 M790 1954 L791 1968 M820 1954 L822 1968 M850 1950 L853 1964 M880 1940 L884 1954',chunniTrim,3.5)+'</g>';
+}
+function profileShoulderChunniSvg(){
+ const cloth=state.headwearColour,shade=bodyShade(cloth,.17),deep=bodyShade(cloth,.29);
+ const {front,back,y}=profileChunniJoins;
+ // One length of cloth crosses the upper chest and hangs in two unequal folds.
+ // Draw it behind the near arm so gestures can move in front of the drape.
+ const fabric='M467 1040 C493 1017 525 1035 552 1051 C593 1077 639 1075 678 1040 C706 1013 745 996 777 1019 C803 1037 798 1069 800 1109 C807 1280 839 1454 869 1614 C889 1721 904 1835 916 1924 Q864 1951 787 1938 C782 1817 773 1702 749 1590 C726 1469 702 1351 695 1233 Q686 1199 691 1160 C650 1193 598 1220 543 1196 C531 1292 498 1440 495 1550 Q492 1641 502 1753 Q456 1769 400 1741 C412 1615 416 1505 426 1394 Q432 1291 465 1175 C444 1157 428 1123 437 1092 Q445 1064 467 1040Z';
+ const nearBorder=`M${front} ${y} C515 1087 554 1152 565 1175 C542 1304 506 1463 485 1561 Q478 1654 488 1739 Q457 1751 415 1733`;
+ const farBorder=`M${back} ${y} C772 1123 758 1194 780 1325 C800 1482 858 1694 899 1918 Q850 1940 804 1924`;
+ return '<g data-chunni-shoulders="" data-profile-chunni-drape="">'+coveringShape(fabric,cloth,5)+
+  rigFill('M775 1019 C807 1040 795 1089 810 1184 C839 1463 884 1657 916 1924 Q899 1934 880 1938 C853 1711 786 1518 777 1352 C754 1198 777 1131 775 1019Z',shade)+
+  rigFill('M467 1174 Q492 1184 543 1196 C517 1344 498 1471 495 1550 Q492 1641 502 1753 L481 1759 Q464 1613 477 1534 C486 1405 503 1322 515 1201 Q483 1200 467 1174Z',shade)+
+  coveringLines('M492 1083 C522 1110 544 1179 599 1193 Q647 1197 681 1169 M728 1184 C738 1406 809 1631 816 1884 M460 1357 Q431 1579 431 1704',shade,7)+
+  coveringLines('M545 1085 Q612 1135 682 1080 M750 1305 C766 1488 824 1700 847 1884',deep,4)+
+  coveringLines(nearBorder,deep,10)+coveringLines(farBorder,deep,10)+
+  coveringLines(nearBorder,chunniTrim,5.4).replace('<path','<path data-chunni-edge="near"')+
+  coveringLines(farBorder,chunniTrim,5.4).replace('<path','<path data-chunni-edge="far"')+
+  coveringLines('M412 1747 L410 1757 M435 1755 L434 1765 M459 1760 L459 1770 M483 1757 L484 1767 M804 1942 L804 1952 M828 1945 L829 1955 M853 1943 L855 1953 M879 1937 L882 1947 M902 1929 L905 1939',chunniTrim,3)+'</g>';
 }
 // Separate kurta and waistcoat hems retain the silhouette during cloth motion.
 function punjabiVestKurtaSvg(hem,half){
@@ -464,7 +490,7 @@ function sideGarmentCut(t,key){
  const h=t.hem,dress=t.template==='dress',coat=t.template==='jacket';
  const loose=coat||['happi','dashiki','huipil','kaftan','abaya','yukata','utilityVest'].includes(key);
  const waist=key==='hanbok'?1164:key==='anarkali'?1226:1342;
- const flared=dress&&!['qipao','shiftDress','aoDai','kurtaDress','sweaterDress'].includes(key);
+ const flared=dress&&!t.kameez&&!['qipao','shiftDress','aoDai','kurtaDress','sweaterDress'].includes(key);
  const playsuit=key==='playsuit';
  const front=playsuit?424:431-t.flare*(flared?.82:.53);
  // Fitted side hems settle around the hip. Long skirts and coats keep their drape.
@@ -571,6 +597,16 @@ function sideGarmentTrim(t,cut){
   a+=sideClothLine(`M348 ${y-9} Q561 ${y+39} 889 ${y-12}`,ink,58,.86);
   for(let x=389;x<865;x+=45)a+=sideClothLine(`M${x} ${y+8} L${x+13} ${y-7} L${x+26} ${y+8} L${x+13} ${y+22}Z`,gold,4);
  }
+ if(t.kameez){
+  const slit=front+(back-front)*.66;
+  a+=rigFill(`M${slit-13} ${h+25} Q${slit-4} ${h-103} ${slit+11} ${h-158} Q${slit+3} ${h-65} ${slit+14} ${h+25}Z`,bodyShade(c,.22));
+  a+=sideClothLine(`M${slit+10} ${h-154} Q${slit+1} ${h-77} ${slit+12} ${h-9}`,gold,4.4,.85);
+  a+=sideClothLine(`M${front-5} ${h-38} Q618 ${h-12} ${back+5} ${h-39}`,gold,2.5,.82);
+  for(let x=front+28;x<back-12;x+=30){
+   const y=h-37+13*(1-((x-625)/200)**2);
+   a+=sideClothLine(`M${x-5} ${y} L${x} ${y-5} L${x+5} ${y} L${x} ${y+5}Z`,gold,2.6);
+  }
+ }
  if(t.trim==='pleats')for(let x=476;x<=506;x+=10)a+=sideClothLine(`M${x+14} 1092 Q${x-18} 1175 ${x} ${h-27}`,ink,2.8);
  return a;
 }
@@ -608,7 +644,7 @@ function sideGarmentDetails(t,cut,key){
   a+=sideClothLine(`M380 ${y} Q590 ${y+24} 875 ${y-2}`,ink,key==='yukata'?86:key==='hanbok'?39:16);
  }
  if(t.rib)a+=sideClothLine(`M${front} ${h-33} Q624 ${h-12} ${back} ${h-35}`,ink,14,.70);
- if(t.template==='tunic'||['qipao','aoDai','kurtaDress'].includes(key))a+=sideClothLine(`M682 ${h-13} Q665 ${h-72} 672 ${h-(key==='aoDai'?305:110)}`,ink,4,.72);
+ if(!t.kameez&&(t.template==='tunic'||['qipao','aoDai','kurtaDress'].includes(key)))a+=sideClothLine(`M682 ${h-13} Q665 ${h-72} 672 ${h-(key==='aoDai'?305:110)}`,ink,4,.72);
  return a;
 }
 function sideDupattaSvg(t){
