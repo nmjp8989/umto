@@ -100,7 +100,7 @@ function paintActor(character, sample) {
   const key = [sample.motion, sample.seconds, sample.line?.id, sample.line?.audio ? sample.line.cues : sample.line?.text, sample.speechFrame, sample.expression?.kind, sample.expressionSeconds].join(':');
   if (character.poseKey === key) return;
   character.poseKey = key;
-  if (['walk', 'dance'].includes(node.lastMotion) && node.lastMotion !== sample.motion) node.layers.torso.innerHTML = restTorso;
+  if (['walk', 'dance', 'mathaTek'].includes(node.lastMotion) && node.lastMotion !== sample.motion) node.layers.torso.innerHTML = restTorso;
   node.lastMotion = sample.motion;
   actor.action = sample.motion;
   api.withActor(actor, () => {

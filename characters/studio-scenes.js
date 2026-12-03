@@ -153,8 +153,12 @@ function paintMathaLegs(torso,{fold,drop,shift}){
 }
 function supportMathaHands(torso,p){
  const root=torso.ownerSVGElement;
- const rootMatrix=root?.getCTM();
+ // The actor can be a nested SVG on the timeline stage. Use the same
+ // screen coordinate system for every joint and solve in left-profile units.
+ const facing=root?.querySelector('[data-character-facing]')||root;
+ const rootMatrix=facing?.getScreenCTM();
  if(!rootMatrix)return;
+ const toProfile=rootMatrix.inverse();
  // Solve from the shoulder sockets after pitching the torso. The two palms
  // stay on the floor while the remaining bend brings the forehead down.
  for(const arm of torso.querySelectorAll('[data-rig-arm]')){
@@ -163,9 +167,9 @@ function supportMathaHands(torso,p){
   // Restore the reach lost to the narrow side projection when weight goes
   // onto the hands. The socket and wrist solve share this space.
   arm.setAttribute('transform',arm.dataset.mathaSocket+` scale(${UmtoMotion.mix(1,1.12/bodyShapeProfile().profileDepth,weight)} 1)`);
-  const matrix=arm.getCTM();
+  const matrix=arm.getScreenCTM();
   if(!matrix)continue;
-  const shoulder=new DOMPoint(0,48).matrixTransform(matrix).matrixTransform(rootMatrix.inverse());
+  const shoulder=new DOMPoint(0,48).matrixTransform(matrix).matrixTransform(toProfile);
   const waistX=627+p.matha.shift,waistY=profileWaistY()+p.matha.drop;
   const endShoulder=rotateForMatha(shoulder.x-waistX,shoulder.y-waistY,p.matha.endPitch-p.waistPitch);
   const reachX=waistX+endShoulder.x-63+side*16;
