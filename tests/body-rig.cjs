@@ -490,8 +490,8 @@ const result=await p.evaluate(async()=>{
    }
    const profile=view.startsWith('profile');
    const covered=profile
-    ?[[63,26],[87,121],[84,174],[102,201],[121,320],[32,222]]
-    :[[53,23],[0,164],[112,169],[56,218],[56,245],[-28,297],[129,293]];
+    ?[[63,30],[87,121],[84,174],[102,201],[111,318],[32,219]]
+    :[[53,30],[0,160],[107,166],[55,218],[56,242],[-26,292],[126,287]];
    const openings=profile?[[34,83],[55,267]]:[[53,81],[51,287]];
    for(const [action,time] of [['idle',0],['idle',1.18],['nod',.45],['surprise',.38],['walk',.52],['kneel',1.3]]){
     const pose=reactionPose(action,time);
@@ -501,7 +501,9 @@ const result=await p.evaluate(async()=>{
      throw Error('Woven chunni must stay in one deformable piece '+view+' '+action);
     }
     const inFabric=([x,y])=>{
-     const p=chunniPoint(x,y,pose,pose.postureOffset||0);
+     const turn=profile?0:cameraDirections[view];
+     const depth=turn*UmtoMotion.smooth((y-130)/80)*(1-UmtoMotion.smooth((y-259)/96));
+     const p=chunniPoint(x+depth*((x-50)*turn<0?-9:-4),y+depth*(x-50)*.12,pose,pose.postureOffset||0);
      return fabric.isPointInFill(new DOMPoint(p.x,p.y));
     };
     if(!covered.every(inFabric)||openings.some(inFabric)){
@@ -510,6 +512,29 @@ const result=await p.evaluate(async()=>{
    }
   });}finally{node.svg.remove();}
  }
+ // Each style and border colour work with the same stable attachments.
+ const fabricActor=newSceneActor('sikh-aunty',974);
+ fabricActor.view='profileRight';
+ sceneWithState(fabricActor,()=>{
+  const calm=reactionPose('idle',.8);
+  const anchor=chunniPoint(90,170,calm),hem=chunniPoint(105,326,calm);
+  state.chunniWind=90;
+  const windyAnchor=chunniPoint(90,170,calm),windyHem=chunniPoint(105,326,calm);
+  if(Math.hypot(anchor.x-windyAnchor.x,anchor.y-windyAnchor.y)>.001||
+     Math.abs(hem.x-windyHem.x)<1)throw Error('Chunni wind must move only free cloth');
+  const walkA=reactionPose('walk',.17),walkB=reactionPose('walk',.47);
+  if(walkA.fabricFollow===walkB.fabricFollow||!reactionPose('talk',.8).fabricTalking)throw Error('Chunni follow-through missing');
+  const bow=reactionPose('mathaTek',4.2);
+  const foldedArt=document.createElementNS('http://www.w3.org/2000/svg','g');
+  for(const style of ['everyday','phulkari','elegant']){
+   Object.assign(state,{chunniStyle:style,chunniBorderColour:'#abedf3'});
+   foldedArt.innerHTML=wovenChunniSvg('profileLeft');
+   if(foldedArt.firstElementChild.dataset.wovenChunni!==style||!foldedArt.querySelector('[stroke="#abedf3"]')||
+      !!foldedArt.querySelector('[data-chunni-embroidery]')!==(style==='phulkari'))throw Error('Chunni style or custom border missing');
+   const source=foldedArt.querySelector('[data-chunni-fabric]').getAttribute('d');
+   if(/NaN|Infinity/.test(chunniPath(source,bow,bow.body)))throw Error('Matha tek chunni path is invalid');
+  }
+ });
  const chunni=await checkChunniDrape();
  for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}
  if(premadeCharacters.filter(p=>p.id.startsWith('india-')).length!==8)throw Error('Indian presets missing');

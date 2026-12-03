@@ -79,7 +79,8 @@ function bodyAnkleX(pose=state.pose){return (100+(pose==='wide'?70:pose==='strai
 const BODY_RIG=Object.freeze({shoulderX:270,shoulderY:1028,upperArm:230,forearm:228,hipY:1450,kneeY:1830,ankleY:2190});
 
 function bodyCameraX(x,turn){
- const u=x-627;return turn?627+turn*52+.84*u-turn*.20*(Math.sqrt(u*u+6400)-80):x;
+ const u=x-627,quarter=wovenThreeQuarter();
+ return turn?627+turn*52+(quarter?.78:.84)*u-turn*(quarter?.34:.20)*(Math.sqrt(u*u+6400)-80):x;
 }
 function bodySurfaceProjection(view){
  const turn=cameraDirections[view]||0,profile=useSideBodice(view),build=bodyShapeProfile();
@@ -121,7 +122,7 @@ function silhouetteInk(id,radius){
 }
 function bodyInkDefs(){
  const {outline}=characterStyle();
- return '<defs>'+silhouetteInk('sharedBodyInk',outline.body)+silhouetteInk('armInk',outline.arm)+'</defs>';
+ return '<defs>'+silhouetteInk('sharedBodyInk',outline.body*(garmentDesign().wovenSuit?.84:1))+silhouetteInk('armInk',outline.arm*(garmentDesign().wovenSuit?.89:1))+'</defs>';
 }
 // Folded floor poses retain the normal head, upper-body joints and wardrobe.
 const FLOOR_POSTURES=Object.freeze({sit:510,kneel:355});

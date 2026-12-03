@@ -7,7 +7,7 @@
 function legOutline(p,knee,foot,sideView=false){
  const thighSlope=(knee.x-p.hip*.52)/(knee.y+50),shinSlope=(foot.x-knee.x)/(foot.y-knee.y);
  const normalY=-Math.sin(Math.atan((thighSlope+shinSlope)*.5));
- const lower=foot.y-knee.y,calf=p.gathered?1.12:1.02;
+ const lower=foot.y-knee.y,calf=p.gathered?(garmentDesign().wovenSuit?1.24:1.12):1.02;
  const inner=knee.x-p.knee,outer=knee.x+p.knee,iy=knee.y-normalY*p.knee,oy=knee.y+normalY*p.knee;
  const left=foot.x-p.cuff,right=foot.x+p.cuff;
  if(sideView){
@@ -44,7 +44,10 @@ function rigLegSvg(side,pose,view){
  let folds=p.gathered?rigDetail('M-64 70 Q-62 174 -24 205 M60 90 Q56 213 22 251 M-25 286 Q-8 310 14 311',3):'';
  if(state.bottom==='salwar'){
   const crease=bodyShade(fabric,.30);
-  folds=sideClothLine('M-55 46 C-64 123 -45 224 -21 261 M51 86 C63 171 35 260 21 287 M-32 280 Q-25 315 -9 326',crease,5);
+  const foldsPath=garmentDesign().wovenSuit
+   ?'M-59 53 C-70 133 -42 223 -26 249 Q-13 270 -11 295 M48 104 C55 161 37 204 31 238 M38 260 Q30 309 10 329'
+   :'M-55 46 C-64 123 -45 224 -21 261 M51 86 C63 171 35 260 21 287 M-32 280 Q-25 315 -9 326';
+  folds=sideClothLine(foldsPath,crease,garmentDesign().wovenSuit?4:5);
  }
  // Churidar gathers are attached at the ankle, so they travel with the
  // shin when walking instead of remaining fixed on the standing silhouette.

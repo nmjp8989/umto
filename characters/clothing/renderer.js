@@ -229,6 +229,10 @@ function cinematicToonStops(base,material='fabric'){
   [100,mixToonColour(base,skin?.29:.52,[114,208,239])]
  ];
 }
+function wovenToonStops(base){
+ return [[0,mixToonColour(base,.21,[255,236,206])],[46,base],
+  [86,bodyShade(base,.19)],[100,mixToonColour(base,.13,[76,66,83])]];
+}
 function toonStops(stops){return stops.map(([offset,colour])=>`<stop offset="${offset}%" stop-color="${colour}"/>`).join('');}
 function applyPremiumPalette(root,appearance){
  const style=normalizeVisualStyle(appearance.visualStyle);
@@ -238,7 +242,7 @@ function applyPremiumPalette(root,appearance){
   const selected=appearance[key+'Colour'];
   const base=/^#[0-9a-f]{6}$/i.test(selected||'')?selected:fallback;
   let stops=[[0,base],[39,base],[100,base]];
-  if(style==='cinematic')stops=cinematicToonStops(base,key);
+  if(style==='cinematic')stops=garmentDesign(appearance.shirt).wovenSuit?wovenToonStops(base):cinematicToonStops(base,key);
   if(style==='sundayComics'){
    const shadow=mixToonColour(base,.22,[94,43,52]);
    stops=[[0,base],[78,base],[78,shadow],[100,shadow]];
@@ -254,7 +258,7 @@ function premiumFabricDefs(id,colour,reverse=false){
  const style=normalizeVisualStyle(state.visualStyle),cinematic=style==='cinematic';
  const edge=style==='sundayComics'?68:style==='physicalComedy'?85:77;
  const shadow=style==='sundayComics'?mixToonColour(colour,.33,[88,43,60]):bodyShade(colour,.22);
- const stops=cinematic?cinematicToonStops(colour):[[0,colour],[edge,colour],[edge,shadow],[100,shadow]];
+ const stops=cinematic?(garmentDesign().wovenSuit?wovenToonStops(colour):cinematicToonStops(colour)):[[0,colour],[edge,colour],[edge,shadow],[100,shadow]];
  // Cinematic lighting comes from the same side across both sleeves and legs.
  const flip=reverse&&!cinematic;
  return `<defs><linearGradient id="${id}" x1="${flip?'100%':'0%'}" y1="0%" x2="${flip?'0%':'100%'}" y2="21%">${toonStops(stops)}</linearGradient></defs>`;
@@ -382,7 +386,7 @@ function sleevelessStrapsSvg(){
   rigFill('M712 1005 C755 1012 820 1017 873 1027 Q907 1032 924 1061 Q902 1096 870 1116 Q784 1058 712 1042Z',c);
 }
 function shoulderChunniSvg(view=artworkView()){
- if(state.headwear!=='chunni'||garmentDesign().wovenSuit)return '';
+ if(state.headwear!=='chunni'||usesSoftChunni())return '';
  if(useSideBodice(view))return profileShoulderChunniSvg();
  const cloth=state.headwearColour,shade=bodyShade(cloth,.18),deep=bodyShade(cloth,.3);
  // A full-length dupatta continues from the head, settles over both shoulders,

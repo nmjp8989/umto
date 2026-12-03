@@ -13,6 +13,7 @@ const eyeStyles={
  naturalChild:'Natural round child',
  naturalYouth:'Youthful almond',
  naturalSoft:'Soft expressive almond',
+ naturalGraceful:'Soft tapered almond',
  naturalStrong:'Defined almond',
  naturalMature:'Gentle mature eyes',
  naturalToddler:'Gentle toddler eyes'
@@ -72,6 +73,7 @@ const naturalEyeProfiles={
  naturalChild:{w:55,up:40,low:30,iris:30,tilt:.018,stroke:5.4,round:.64,crease:0},
  naturalYouth:{w:57,up:35,low:25,iris:27,tilt:.028,stroke:5.5,round:.53,crease:0},
  naturalSoft:{w:58,up:34,low:24,iris:26,tilt:.045,stroke:5.3,round:.49,crease:.14},
+ naturalGraceful:{w:54,up:28,low:18,iris:22,tilt:.058,stroke:4.4,round:.40,crease:.23},
  naturalStrong:{w:59,up:31,low:22,iris:25,tilt:.014,stroke:6.2,round:.48,crease:.28},
  naturalMature:{w:55,up:29,low:23,iris:25,tilt:-.018,stroke:5,round:.52,crease:.65},
  naturalToddler:{w:49,up:36,low:30,iris:28,tilt:0,stroke:5.1,round:.72,crease:0}

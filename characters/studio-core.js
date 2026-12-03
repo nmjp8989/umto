@@ -13,7 +13,7 @@ let activeTab='mouth',demo=null;
 
 
 const {hairBack,hairFront,ears}=globalThis.UmtoArtwork;
-const state={visualStyle:'premium',gestureSide:-1,armPose:'rest',talkGestures:true,framing:'full',pose:'relaxed',trouserColour:'#34465d',shoeColour:'#f6f2e9',head:'balanced',headSize:100,gazeX:0,gazeY:0,glasses:'none',glassesColour:'#242424',lensColour:'#6c5040',lensOpacity:20,mouth:'closed',eyes:'open',brows:'neutral',nose:'soft',hair:'bun',ears:'round',width:110,position:5,mouthStyle:'soft',eyeStyle:'naturalSoft',headwear:'none',headwearColour:'#2b2727',beard:'none',moustache:'none',beardColour:'#2b2727',moustacheColour:'#2b2727',facialHair:'none',facialHairColour:'#2b2727'};
+const state={visualStyle:'premium',gestureSide:-1,armPose:'rest',talkGestures:true,framing:'full',pose:'relaxed',trouserColour:'#34465d',shoeColour:'#f6f2e9',head:'balanced',headSize:100,gazeX:0,gazeY:0,glasses:'none',glassesColour:'#242424',lensColour:'#6c5040',lensOpacity:20,mouth:'closed',eyes:'open',brows:'neutral',nose:'soft',hair:'bun',ears:'round',width:110,position:5,mouthStyle:'soft',eyeStyle:'naturalSoft',headwear:'none',headwearColour:'#2b2727',chunniStyle:'original',chunniBorderColour:'#edcda2',chunniWind:0,beard:'none',moustache:'none',beardColour:'#2b2727',moustacheColour:'#2b2727',facialHair:'none',facialHairColour:'#2b2727'};
 const catalogs={mouth:mouthNames,eyes:{open:'Open',sleepy:'Sleepy',closed:'Closed',surprised:'Wide',left:'Look left',right:'Look right',happy:'Happy'},brows:{neutral:'Neutral',raised:'Raised',angry:'Angry',worried:'Worried',sad:'Sad',oneRaised:'One raised'},nose:{soft:'Soft',button:'Button',petite:'Petite'},hair:{bun:'High bun',long:'Long waves',crop:'Short crop'},ears:{round:'Round',small:'Small',pointed:'Pointed'},mood:{neutral:'Neutral',smile:'Happy',surprise:'Surprised',anger:'Angry',sleepy:'Sleepy',sad:'Sad'}};
 catalogs.hair={...globalThis.UmtoArtwork.hairLabels};
 const hairSections={all:'All',girls:'Girls',boys:'Boys'};
@@ -24,6 +24,10 @@ catalogs.headwear=headwearNames;
 function coveringShape(d,colour,stroke=1.65){return `<path d="${d}" fill="${colour}" fill-rule="evenodd" stroke="#211d1d" stroke-width="${stroke}" stroke-linejoin="round"/>`}
 function coveringLines(d,stroke='#292525',width=1.05){return `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`}
 const chunniTrim='#edcda2';
+const chunniStyles={original:'Original',everyday:'Everyday',phulkari:'Phulkari',elegant:'Elegant'};
+function usesSoftChunni(){return state.headwear==='chunni'&&(garmentDesign().wovenSuit||state.chunniStyle!=='original');}
+function wovenThreeQuarter(view=artworkView()){return garmentDesign().wovenSuit&&(view==='left'||view==='right');}
+
 // One loose rectangular scarf, with the rear veil behind the face and the
 // bordered front folds meeting the torso drape. Every character uses this art.
 
@@ -86,7 +90,7 @@ function adjustedFeatureSvg(id,art,view){
  const x=state[key+'X']||0,y=state[key+'Y']||0,w=(state[key+'W']||100)/100,h=(state[key+'H']||100)/100;
  if(!x&&!y&&w===1&&h===1)return art;
  const turn=cameraDirections[view],baseX=id==='earLeft'?412:id==='earRight'?853:627;
- const cx=!turn?baseX:id==='noseGroup'?cameraNoseX(turn):cameraX(baseX,turn)+(id==='mouthGroup'?turn*9:0);
+ const cx=!turn?baseX:id==='noseGroup'?cameraNoseX(turn):cameraX(baseX,turn)+(id==='mouthGroup'?turn*(wovenThreeQuarter(view)?17:9):0);
  const cy={glasses:607,mouth:761,eyes:607,brows:495,nose:694,ears:665}[key];
  return `<g data-feature-fit="${key}" transform="translate(${x} ${y}) translate(${cx} ${cy}) scale(${w} ${h}) translate(${-cx} ${-cy})">${art}</g>`;
 }
@@ -130,6 +134,25 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
   fixedY+=drop;fixedX+=pose.matha?.shift||0;
  }
  const t=Math.max(0,Math.min(1,(sourceY-830)/205)),weight=t*t*(3-2*t);
+ if(usesSoftChunni()){
+  const profile=useSideBodice(view),loose=UmtoMotion.smooth((sourceY-1180)/690);
+  const phase=(pose.fabricTime||0)*2.45-(sourceY-1180)*.004;
+  const wind=Math.max(-1,Math.min(1,(state.chunniWind||0)/100));
+  const bias=profile?-1:(x<50?-1:1);
+  const follow=(pose.fabricFollow||0)*8+Math.sin(phase)*4+(pose.fabricTalking?2.5*Math.sin(phase*1.7):0);
+  fixedX+=loose*(follow+wind*(24+13*Math.sin(phase))+bias*4*Math.sin(phase*.86));
+  fixedY+=loose*(2*Math.cos(phase)+Math.abs(wind)*6*Math.sin(phase+.7));
+  if(pose.waistPitch){
+   // Rotate only the attached part with the waist. The hanging span
+   // progressively gives back that rotation and settles under gravity.
+   const pitch=pose.waistPitch*Math.PI/180;
+   const hang=Math.max(0,sourceY-1140)*bodyHeight()*.73*loose;
+   fixedX+=Math.sin(pitch)*hang;
+   const drop=(1-Math.cos(pitch))*hang;
+   const room=pose.matha?Math.max(0,mathaGround-8-fixedY):Infinity;
+   fixedY+=Math.min(drop,room);
+  }
+ }
  return {x:(movingX+(fixedX-movingX)*weight-377)/5,y:(movingY+(fixedY-movingY)*weight-210)/5};
 }
 function mapRigPath(source,point){
@@ -171,13 +194,15 @@ function headSilhouetteInk(id,art){
 }
 function cameraMarkup(id,original,view=artworkView()){
  view=artworkView(view);
- if((id==='headwearFront'||id==='headwearBack')&&state.headwear==='chunni'&&garmentDesign().wovenSuit){
+ if((id==='headwearFront'||id==='headwearBack')&&usesSoftChunni()){
   const profile=view==='profileLeft';
   if(id==='headwearBack'&&profile)return '';
-  const art=id==='headwearFront'?wovenChunniSvg(profile):wovenChunniLiningSvg();
+  const art=id==='headwearFront'?wovenChunniSvg(view):wovenChunniLiningSvg();
   return projectedChunniSvg(headSilhouetteInk(id,art),view);
  }
- if(id==='face'&&characterStyle().outline.face)original=inkedFaceSvg(cameraFaceOutline);
+ if(id==='face'&&garmentDesign().wovenSuit)original=inkedFaceSvg(cameraFaceOutline
+  .replace('720 870 674 890 627 890 C586 887 550 873 523 854','718 866 673 887 627 885 C586 884 550 869 523 854'));
+ else if(id==='face'&&characterStyle().outline.face)original=inkedFaceSvg(cameraFaceOutline);
  if(view==='profileLeft'){
   let art=null;
   if(id==='headwearFront'||id==='headwearBack'){
@@ -197,7 +222,7 @@ function cameraMarkup(id,original,view=artworkView()){
 }
 function inkedFaceSvg(contour,profile=false){
  const {outline,ink:edge}=characterStyle();
- const width=profile?outline.profile:outline.face;
+ const width=(profile?outline.profile:(outline.face??outline.profile))*(garmentDesign().wovenSuit?.82:1);
  const face=`<path d="${contour}" fill="url(#skinFill)" stroke="${edge}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
  if(state.visualStyle!=='sundayComics')return face;
  const hatching=profile?'M693 685 l-11 18 M712 690 l-11 18 M731 695 l-11 18':
@@ -308,9 +333,10 @@ const characterSvgTemplate=svg.cloneNode(true);
 function cameraX(x,turn){
  const u=x-627;
  // Facing right: screen-left is the broad near cheek; right is the far cheek.
- return 627+turn*45+ .94*u-turn*.14*(Math.sqrt(u*u+10000)-100);
+ const quarter=wovenThreeQuarter();
+ return 627+turn*(quarter?66:45)+(quarter?.88:.94)*u-turn*(quarter?.29:.14)*(Math.sqrt(u*u+10000)-100);
 }
-function cameraNoseX(turn){return cameraX(627,turn)+turn*12;}
+function cameraNoseX(turn){return cameraX(627,turn)+turn*(wovenThreeQuarter()?28:12);}
 // A broad torso has less depth than the face. The shared strip projection
 // turns every neckline, sleeve, seam and pattern without editing the assets.
 // Shear carries the neck towards the turned head and keeps the lower bust centred.
@@ -361,7 +387,8 @@ function profileLayer(id,original){
  }
  if(id==='face'){
   const nose={small:[803,806,681],round:[826,846,683],straight:[829,834,680],broad:[822,845,689],upturned:[821,841,673],flat:[798,809,685],nostrils:[814,826,685]}[state.nose]||[820,835,682];
-  const contour=PROFILE_FACE_D.replace('820 657 Q835 671 819 682',`${nose[0]} 657 Q${nose[1]} 671 ${nose[0]-1} ${nose[2]}`);
+  let contour=PROFILE_FACE_D.replace('820 657 Q835 671 819 682',`${nose[0]} 657 Q${nose[1]} 671 ${nose[0]-1} ${nose[2]}`);
+  if(garmentDesign().wovenSuit)contour=contour.replace('Q774 846 735 855 Q677 866 617 837','Q775 842 737 852 Q691 861 617 837');
   const earScale=state.ears==='small'?.76:1;
   const ear=state.ears==='pointed'?'<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6"/>':profileEarSvg();
   const face=inkedFaceSvg(contour,true);
@@ -390,14 +417,14 @@ function projectCameraMarkup(id,original,view=artworkView()){
  // Keep each eye and brow as one shape on the curved surface: a moderate
  // far-eye reduction preserves the iris and expression instead of stretching it.
  if(id==='eyeGroup'||id==='eyebrowGroup')return [[548,'Left',-1],[719,'Right',1]].map(([cx,side,sign])=>{
-  const near=sign!==turn, scale=near?.98:.87;
+  const near=sign!==turn, scale=near?.98:wovenThreeQuarter(view)?.74:.87;
   return `<g transform="translate(${cameraX(cx,turn)} 0) scale(${scale} 1) translate(${-cx} 0)"><g clip-path="url(#anitoonsEye${side})">${original}</g></g>`;
  }).join('');
  // Keep the nose in one piece and just ahead of the rest of the face as it turns.
  if(id==='noseGroup')return `<g transform="translate(${cameraNoseX(turn)} 0) scale(.90 1) translate(-627 0)">${original}</g>`;
  return cameraCuts.slice(0,-1).map((x,i)=>{
   const end=cameraCuts[i+1],scale=(cameraX(end,turn)-cameraX(x,turn))/(end-x);
-  const depth=['mouthGroup','moustacheGroup'].includes(id)?turn*9:0;
+  const depth=['mouthGroup','moustacheGroup'].includes(id)?turn*(wovenThreeQuarter(view)?17:9):0;
   const shift=cameraX(x,turn)-scale*x+depth;
   return `<g transform="matrix(${scale} 0 0 1 ${shift} 0)"><g clip-path="url(#anitoonsCameraStrip${i})">${original}</g></g>`;
  }).join('');
@@ -480,7 +507,7 @@ function reactionPose(key,seconds,period=3.6,release=3){
   }
   return {mouth:'closed',eyes:'open',brows:'neutral',gazeX:motion.gaze,blink:motion.blink,
    x:(pivot-waist)*waistLean,y:(pivot-waist)*waistBreath,angle:.78*motion.shoulderLag,headFlex:.004*motion.shoulderLag,
-   body:0,waistLean,waistBreath,arms,hairFollow:1.7*motion.hairLag};
+   body:0,waistLean,waistBreath,arms,hairFollow:1.7*motion.hairLag,fabricTime:seconds,fabricFollow:motion.shoulderLag*.6};
  }
  const pose=authoredReactionPose(key,seconds,period,release);
  if(key==='walk'){
@@ -510,6 +537,9 @@ function reactionPose(key,seconds,period=3.6,release=3){
   const previous=authoredReactionPose(key,seconds-.12,period,release);
   pose.hairFollow=UmtoMotion.clamp((previous.angle-pose.angle)*.62+(previous.x-pose.x)*.048,-4.5,4.5);
  }
+ pose.fabricTime=seconds;
+ pose.fabricTalking=key==='talk'||key==='explain'||key.startsWith('explain');
+ pose.fabricFollow=key==='walk'?1.8*Math.sin((seconds-.16)*Math.PI*4/1.2):(pose.hairFollow||0)*.28-(pose.yaw||0)*.06;
  return pose;
 }
 function authoredReactionPose(key,seconds,period,release){

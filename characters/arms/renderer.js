@@ -57,6 +57,7 @@ function rigArmSvg(side,view=artworkView()){
     `<g transform="translate(0 ${upper})"><g data-sleeve-elbow>`+
     rigFill(`M-34 ${fore-26} Q0 ${fore-18} 34 ${fore-26} L35 ${fore-5} Q0 ${fore+3} -35 ${fore-5}Z`,bodyShade(cloth,.09))+
     rigDetail(`M-35 ${fore-5} Q0 ${fore+3} 35 ${fore-5}`,3.5)+
+    (t.wovenSuit?sideClothLine('M30 52 Q9 65 0 95 M-28 146 Q-4 138 11 151',bodyShade(cloth,.22),3.8,.62):'')+
     (t.cuffTrim==='brocade'?formalAchkanCuffSvg(fore,cloth):'')+
     (t.kameez?formalGoldLine(`M-34 ${fore-24} Q0 ${fore-17} 34 ${fore-24} M-34 ${fore-12} Q0 ${fore-5} 34 ${fore-12}`,3.4):'')+'</g></g>';
   }else{
@@ -72,7 +73,7 @@ function rigArmSvg(side,view=artworkView()){
    }
   }
  }
- return `<g data-rig-arm="${side}"${t.sleeve===1?' data-long-sleeve=""':''} transform="translate(${x} ${BODY_RIG.shoulderY+(far?-9:0)}) scale(${side*(far?.82:1)*bodyShapeProfile().arm} 1)"><g data-rig-shoulder>${t.sleeve>0?premiumFabricDefs(sleeveId,cloth,side<0):''}${skin}${sleeve}</g></g>`;
+ return `<g data-rig-arm="${side}"${t.sleeve===1?' data-long-sleeve=""':''} transform="translate(${x} ${BODY_RIG.shoulderY+(far?-9:0)}) scale(${side*(far?(wovenThreeQuarter(view)?.73:.82):1)*bodyShapeProfile().arm} 1)"><g data-rig-shoulder>${t.sleeve>0?premiumFabricDefs(sleeveId,cloth,side<0):''}${skin}${sleeve}</g></g>`;
 }
 
 function poseRigArm(arm,angles,spec,turn,profileGesture=false){
@@ -94,14 +95,14 @@ function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  arm.querySelector('[data-rig-wrist]').setAttribute('transform',`rotate(${roll})`);
  // Preview cards can pin either property without changing the animated joints.
  const pose=arm.dataset.previewHandPose||spec.pose,view=arm.dataset.previewHandView||spec.view||'palm';
- const side=+arm.dataset.rigArm;
+ const side=+arm.dataset.rigArm,woven=garmentDesign().wovenSuit;
  const hand=arm.querySelector('[data-action-hand]'),depth=turn?(side===turn?.86:.96):1;
  const profileSide=profileGesture?side:0;
- const signature=[pose,view,roll,depth,profileSide].join(':');
+ const signature=[pose,view,roll,depth,profileSide,woven].join(':');
  if(hand.dataset.signature===signature)return;
  const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'),profileSide);
  hand.dataset.signature=signature;hand.dataset.actionHand=shape.key;hand.dataset.handSurface=view;
- hand.setAttribute('transform',`scale(${shape.width} 1)`);
+ hand.setAttribute('transform',`scale(${shape.width*(woven?1.13:1)} ${woven?1.10:1})`);
  hand.querySelector('[data-arm-skin]').setAttribute('d',shape.d);
  hand.querySelector('[data-hand-lines]').setAttribute('d',shape.lines);
 }

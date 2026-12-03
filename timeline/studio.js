@@ -160,7 +160,7 @@ function paintActor(character, sample) {
       }
       for (const property of ['x', 'y', 'angle']) pose[property] += (face[property] ?? 0) * .55;
     }
-    if (sample.line) Object.assign(pose, lipPose(sample.line, sample.speechFrame));
+    if (sample.line) Object.assign(pose, lipPose(sample.line, sample.speechFrame), { fabricTalking: true });
     api.face(node, pose, pose.body);
   });
 }
@@ -1524,7 +1524,7 @@ options(el('facing'), Object.entries(viewLabels));
 options(el('actor-facing'), Object.entries(viewLabels));
 el('open').disabled = true;
 render();
-rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=13', import.meta.url).href;
+rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=14', import.meta.url).href;
 try {
   await window.UmtoNativeCharacterPlayer.open(rig);
   const doc = rig.contentDocument;
