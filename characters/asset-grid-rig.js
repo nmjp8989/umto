@@ -77,7 +77,7 @@
  const gallery=new Map([...Object.entries(sceneActions),...actions]);
  gallery.delete('stand');
  for(const [key,label] of Object.entries({blink:'Blink',victory:'Victory sign',thumbsUp:'Thumbs up',stop:'Stop gesture',fistPump:'Fist pump',welcome:'Welcome',okay:'OK sign',pinch:'Pinching',countOne:'Count one'}))gallery.set(key,label);
- const lead=['talk','walk','mathaTek','nod','shake','explain'];
+ const lead=['idle','talk','walk','mathaTek','nod','shake','explain'];
  const animations=[...new Set([...lead,...gallery.keys()])].map(key=>[key,gallery.get(key)]);
  window.assetGridRig={
   people:premadeCharacters.map(({id,name})=>[id,name]),

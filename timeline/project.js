@@ -1,11 +1,11 @@
 import { maxVoiceBytes, maxProjectVoiceChars } from './dialogue.js';
-import '../characters/visual-styles.js?v=1';
+import '../characters/visual-styles.js?v=2';
 export const fps = 24;
 export const minimumClip = 6;
 export const maximumFrames = 120 * fps;
 export const maxScenes = 24;
 export const maxActors = 12;
-export const motionLabels = { walk: 'Walk', wave: 'Wave', explain: 'Explain', smile: 'Smile', dialogue: 'Dialogue & lip-sync' };
+export const motionLabels = { idle: 'Idle', walk: 'Walk', wave: 'Wave', explain: 'Explain', smile: 'Smile', dialogue: 'Dialogue & lip-sync' };
 export const expressionKeys = new Set([
   'worried', 'confused', 'calm', 'determined', 'proud', 'shy', 'fear', 'delight', 'relief',
   'skeptical', 'curious', 'embarrassed', 'disgust', 'astonished', 'pout', 'smile', 'sad',
@@ -89,7 +89,7 @@ export function evaluateActor(actor, frame) {
   const line = playing.findLast(clip => clip.kind === 'dialogue');
   const { position, distance } = actorPath(actor, frame);
   return { id: actor.id, preset: actor.preset, visualStyle: actor.visualStyle ?? 'premium', distance, motion: motion?.kind ?? (line ? 'talk' : 'neutral'),
-    view: motion?.view ?? line?.view ?? actor.view,
+    view: motion?.view ?? line?.view ?? actor.view, sceneSeconds: frame / fps,
     seconds: motion ? (frame - motion.start) / fps : line ? (frame - line.start) / fps : 0,
     expression, expressionSeconds: expression ? (frame - expression.start) / fps : 0,
     line, speechFrame: line ? frame - line.start : 0, ...position };

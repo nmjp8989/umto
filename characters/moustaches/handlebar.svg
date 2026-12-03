@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="420 650 410 350">
 <title>Handlebar</title>
 <defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
-<g id="artwork"><g transform="translate(0 0)"><path d="M627 717 Q581 690 542 720 Q504 747 490 709 Q475 681 496 674 Q473 665 469 692 Q464 753 524 755 Q583 756 627 729 Q671 756 730 755 Q790 753 785 692 Q781 665 758 674 Q779 681 764 709 Q750 747 712 720 Q673 690 627 717Z" fill="#4e362a" stroke="#161011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="artwork">
+  <path d="M627 716 C602 700 574 704 549 724 C524 742 498 730 493 711 Q489 697 506 689 Q483 683 477 703 C470 733 500 753 530 751 C573 750 596 723 627 733 C657 723 680 750 724 751 C755 753 784 733 777 703 Q771 683 747 689 Q765 696 761 711 C755 730 731 742 705 724 C679 704 653 700 627 716Z" fill="#4e362a" stroke="#2b2220" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M617 723 Q590 717 548 740 Q523 750 504 736 M638 723 Q664 717 703 740 Q729 750 750 736" fill="none" stroke="#fff5e8" stroke-width="2.5" stroke-linecap="round" opacity=".26"/>
+</g>
 </svg>

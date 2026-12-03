@@ -37,7 +37,9 @@ catalogs.beard=beardNames;catalogs.moustache=moustacheNames;
 beardNames.bushyReference='Bushy natural';beardNames.connectedReference='Connected rounded';
 moustacheNames.fullParted='Full soft moustache';
 beardNames.sikhLong='Sikh long full';beardNames.sikhTapered='Sikh tapered long';
+beardNames.sikhCoiled='Sikh soft coils';beardNames.sikhRinglets='Sikh long ringlets';
 moustacheNames.sikhCurled='Sikh long curled';moustacheNames.sikhFull='Sikh full broad';
+moustacheNames.sikhTightCurl='Sikh tight curl';moustacheNames.sikhSwept='Sikh swept ends';
 const facialHairLooks={none:{label:'Clean shaven',beard:'none',moustache:'none'},bushyFull:{label:'Bushy full + thick moustache',beard:'bushyReference',moustache:'fullParted'},connectedFull:{label:'Connected rounded + moustache',beard:'connectedReference',moustache:'natural'}};
 for(const [key,label] of Object.entries(beardNames)){if(['none','bushyReference','connectedReference'].includes(key))continue;const bare=['chinCurtain','chinstrap','sideburns','mutton','soul'].includes(key);facialHairLooks['beard_'+key]={label:label+(bare?'':' + moustache'),beard:key,moustache:bare?'none':['flowing','wide','extraLong','wavy','curly'].includes(key)?'thick':'natural'}}
 for(const [key,label] of Object.entries(moustacheNames)){if(key==='none'||key==='fullParted')continue;facialHairLooks['moustache_'+key]={label:label+' moustache',beard:'none',moustache:key}}
@@ -45,7 +47,12 @@ Object.assign(facialHairLooks,{
  flowingCurled:{label:'Flowing beard + curled moustache',beard:'flowing',moustache:'punjabi'},
  wideCurled:{label:'Wide beard + handlebar',beard:'wide',moustache:'handlebar'},
  tuckedCurled:{label:'Tucked beard + curled moustache',beard:'rolled',moustache:'punjabi'},
- tiedNatural:{label:'Tied beard + full moustache',beard:'tied',moustache:'thick'},
+ beard_sikhCoiled:{label:'Sikh soft coils + tight curl',beard:'sikhCoiled',moustache:'sikhTightCurl'},
+ beard_sikhRinglets:{label:'Sikh long ringlets + swept ends',beard:'sikhRinglets',moustache:'sikhSwept'},
+ wavySwept:{label:'Long waves + swept moustache',beard:'wavy',moustache:'sikhSwept'},
+ tiedNatural:{label:'Tied beard + full moustache',beard:'tied',moustache:'sikhFull'},
+ beard_sikhLong:{label:'Sikh long beard + full moustache',beard:'sikhLong',moustache:'sikhFull'},
+ beard_sikhTapered:{label:'Sikh tapered beard + curled moustache',beard:'sikhTapered',moustache:'sikhCurled'},
  roundTrimmed:{label:'Rounded beard + trimmed moustache',beard:'round',moustache:'short'},
  longTrimmed:{label:'Long beard + trimmed moustache',beard:'extraLong',moustache:'short'},
  fullNoMoustache:{label:'Full beard, no moustache',beard:'round',moustache:'none'},
@@ -111,8 +118,11 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const movingY=pivot+dx*sin+dy*cos+(pose.y||0);
  const bodyScale=bodyViewScale(view);
  let fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
+ const awayFromWaist=fixedY-bodyOffset-profileWaistY();
+ const ribLift=awayFromWaist*(pose.waistBreath||0);
  let fixedX=627+(bodySurfaceProjection(view)(sourceX,sourceY)-627)*bodyScale+
-  (pose.waistLean||0)*(fixedY-profileWaistY());
+  (pose.waistLean||0)*awayFromWaist;
+ fixedY+=ribLift;
  if(pose.waistPitch){
   const drop=pose.matha?.drop||0;
   ({x:fixedX,y:fixedY}=bowPoint(fixedX,fixedY-drop,pose.waistPitch));
@@ -299,6 +309,7 @@ function projectTorsoMarkup(original,turn){
 function profileEarSvg(){
  return '<path d="M560 612 C528 596 505 620 508 656 Q511 696 546 706 Q560 709 562 694 C550 688 543 676 545 660 Q547 640 560 636Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6" stroke-linejoin="round"/><path d="M526 652 Q543 639 548 663" fill="none" stroke="#976c57" stroke-width="6" stroke-linecap="round"/>';
 }
+const tailHairStyles=new Set(['indianJasmine','indianPonytail','indianSideBraid','indianTwinBraids','sideBraid','ponytail','lowPony','highPony']);
 const profileLooseHair=new Set(['longStraight','longSideSweep','longBluntBangs','longSoftWaves','longWavyBangs','longLooseCurls','volumeCurls','shoulderCurls','shoulderLayers','shoulderStraight','shoulderBangs','chinBob','bobSide','bobBangs','angledBob','wavyLob','layeredLob','softLongLayers','curlyBangs','sleekLob','long','indianSilky','indianWaves','shoulderWave','asymmetricCurls','dreads']);
 function profileBraidSvg(front){
  if(front)return '<path d="M425 661 C390 570 403 414 460 346 C542 251 711 255 770 366 Q809 425 790 507 Q751 483 720 440 C678 510 620 519 587 571 Q562 608 558 632 Q532 598 511 626 Q494 650 510 689 Q467 710 425 661Z" fill="url(#hairFill)" stroke="#241f21" stroke-width="6"/><path d="M430 579 Q421 426 547 347 M492 482 Q535 403 620 356 M727 358 Q768 403 777 458" fill="none" stroke="#fff" opacity=".14" stroke-width="5" stroke-linecap="round"/>';
@@ -334,7 +345,7 @@ function profileLayer(id,original){
   const earScale=state.ears==='small'?.76:1;
   const ear=state.ears==='pointed'?'<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6"/>':profileEarSvg();
   const face=inkedFaceSvg(contour,true);
-  return reflect(`${face}<g transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${ear}</g>`);
+  return reflect(`${face}<g data-profile-ear="" transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${ear}</g>`);
  }
  switch(id){
  case 'earLeft': case 'earRight': case 'noseGroup': return '';
@@ -400,6 +411,7 @@ function renderCharacterRig(root,bodyPose=state.pose){
 }
 // Lower jaw movement shares each hard-cut speech cue. Upper attachments stay put.
 function jawBeardSvg(viseme,from=viseme,t=1){
+ if(fittedFullBeards.has(state.beard))return beardSvg(state.beard);
  const opening=mouthOpeningFor(viseme,from,t);
  const fixed=['none','light','heavy','sideburns','mutton'].includes(state.beard);
  const stretch=fixed?0:opening*.07;
@@ -408,7 +420,7 @@ function jawBeardSvg(viseme,from=viseme,t=1){
 // Bearded faces read best when the lips sit in a shaded hollow of the beard,
 // so the mouth never looks pasted on top of flat hair.
 function mouthSocketSvg(key=state.mouth,from=key,t=1){
- if(state.beard==='none')return '';
+ if(state.beard==='none'||fittedFullBeards.has(state.beard))return '';
  const o=mouthOpeningFor(key,from,t),wid=(state.width||100)/100,base=state.beardColour||'#2b2727';
  const cy=762+(state.position||0)+o*10,rx=(70+o*16)*wid,ry=26+o*26;
  return `<ellipse cx="627" cy="${cy}" rx="${rx}" ry="${ry}" fill="${mouthMix(base,'#150e0c',.45)}" opacity=".38"/>`+
@@ -422,6 +434,7 @@ function mouthGroupMarkup(key,from=key,t=1){
 const reaction={playing:false,raf:0,started:0,key:'neutral',button:null};
 const reactionHeadIds=[...cameraAnimatedLayerIds,'face'];
 const liveCharacter={layers:null,faceParts:{}};
+const supportedActingWeight=new Set(['talk','explain','wave','laugh','sad','surprise','countOne','shrug','think']);
 function reactionHeadTransform(p,id){
  let transform=`translate(${p.x} ${p.y}) rotate(${p.angle} 627 ${bodyHeadPivot()})`;
  if(!p.yaw)return transform;
@@ -430,6 +443,41 @@ function reactionHeadTransform(p,id){
  return transform+` translate(${627+Math.sin(radians)*depth} 0) scale(${Math.cos(radians)} 1) translate(-627 0)`;
 }
 function reactionPose(key,seconds,period=3.6,release=3){
+ if(key==='idle'){
+  const motion=UmtoMotion.idleMotion(seconds),pivot=bodyHeadPivot(),waist=profileWaistY();
+  const waistLean=.018*motion.sway,waistBreath=.010*motion.breath;
+  const arms=restingBodyPose();
+  for(const [i,side] of ['left','right'].entries()){
+   const sign=i?1:-1;
+   arms[side][0]+=sign*motion.shoulderLag*1.25;
+   arms[side][1]+=sign*motion.breath*.9;
+   arms[side][2]+=sign*motion.hairLag*1.6;
+  }
+  return {mouth:'closed',eyes:'open',brows:'neutral',gazeX:motion.gaze,blink:motion.blink,
+   x:(pivot-waist)*waistLean,y:(pivot-waist)*waistBreath,angle:.65*motion.shoulderLag,
+   body:0,waistLean,waistBreath,arms,hairFollow:1.7*motion.hairLag};
+ }
+ const pose=authoredReactionPose(key,seconds,period,release);
+ if(supportedActingWeight.has(key)&&!pose.waistLean&&!pose.waistPitch){
+  const time=((seconds%period)+period)%period;
+  const weight=armGestureWeight(time,release);
+  const waist=profileWaistY(),pivot=bodyHeadPivot();
+  pose.waistLean=(.009*Math.sin(time*2.05)+.0007*pose.angle)*weight;
+  pose.waistBreath=.005*(1-Math.cos(time*2.5))*weight;
+  pose.x+=(pivot-waist)*pose.waistLean;
+  pose.y+=(pivot-waist)*pose.waistBreath;
+ }
+ // Compare time samples instead of retaining frame history. Loose hair leads
+ // into the next pose and settles after a change in head direction.
+ if(key==='walk'||key==='dance'){
+  pose.hairFollow=Math.sin((seconds-.12)*Math.PI*4/1.2)*2.0;
+ }else if(!pose.matha&&(profileLooseHair.has(state.hair)||tailHairStyles.has(state.hair))){
+  const previous=authoredReactionPose(key,seconds-.12,period,release);
+  pose.hairFollow=UmtoMotion.clamp((previous.angle-pose.angle)*.62+(previous.x-pose.x)*.048,-4.5,4.5);
+ }
+ return pose;
+}
+function authoredReactionPose(key,seconds,period,release){
  if(key==='mathaTek')period=animationDuration(key);
  const t=((seconds%period)+period)%period,active=UmtoMotion.smooth((release-t)/.4),rise=UmtoMotion.smooth(t/.32),weight=active*rise;
  const blink=t>2.82&&t<2.96;

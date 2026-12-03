@@ -23,7 +23,8 @@ function paintCharacterFrame(node,p,bodyOffset=0){
  }
  poseProfileWaist(layers.torso,p);
  const gazeX=Math.round((p.gazeX||0)/3)*3,gazeY=Math.round((p.gazeY||0)/3)*3;
- const eyesKey=[p.eyes,gazeX,gazeY,p.wink].join(':');
+ const blink=Math.round((p.blink||0)*10)/10;
+ const eyesKey=[p.eyes,gazeX,gazeY,p.wink,blink].join(':');
  const cache=node.faceParts||(node.faceParts={});
  const update=(id,key,art)=>{
   if(cache[id]===key)return;
@@ -32,18 +33,26 @@ function paintCharacterFrame(node,p,bodyOffset=0){
   if(prefix)remapSceneRefs(layer,prefix);
   cache[id]=key;
  };
- update('eyeGroup',eyesKey,()=>animationEyesSvg({eyes:p.eyes,wink:p.wink,gazeX,gazeY}));
+ update('eyeGroup',eyesKey,()=>animationEyesSvg({eyes:p.eyes,wink:p.wink,gazeX,gazeY,blink}));
  update('eyebrowGroup',p.brows,()=>browSvg(p.brows));
  const step=Math.round((p.mouthMix??1)*12)/12,from=step===1?p.mouth:(p.mouthFrom||p.mouth),mouthKey=[p.mouth,from,step].join(':');
  update('mouthGroup',mouthKey,()=>mouthGroupMarkup(p.mouth,from,step));
  update('beardGroup',mouthKey,()=>jawBeardSvg(p.mouth,from,step));
  update('moustacheGroup',mouthKey,()=>moustacheSvg(state.moustache,undefined,p.mouth,from,step));
- for(const id of reactionHeadIds)UmtoMotion.attr(layers[id],'transform',reactionHeadTransform(p,id));
  const braid=layers.hairBack.querySelector('[data-profile-braid]');
+ const loose=!braid&&(profileLooseHair.has(state.hair)||tailHairStyles.has(state.hair));
+ for(const id of reactionHeadIds){
+  let transform=reactionHeadTransform(p,id);
+  // Keep the fringe registered at the forehead. Sway the back art around
+  // its crown root, with a smaller degree of motion than the head itself.
+  if(id==='hairBack'&&loose&&p.hairFollow){
+   transform+=` rotate(${p.hairFollow.toFixed(2)} 627 ${520+bodyHeadShift()})`;
+  }
+  UmtoMotion.attr(layers[id],'transform',transform);
+ }
  if(braid){
-  // The source braid is mirrored inside the profile drawing. Let it lag the
-  // head tilt around the crown attachment instead of moving like a rigid spike.
-  const angle=UmtoMotion.clamp(p.angle*.33,-32,32);
+  // The profile braid's local drawing is reflected inside the head.
+  const angle=UmtoMotion.clamp(p.angle*.33-(p.hairFollow||0),-32,32);
   UmtoMotion.attr(braid,'transform',`rotate(${angle.toFixed(2)} 454 646)`);
  }
  poseChunniDrape(layers,p,bodyOffset+(p.postureOffset||0));

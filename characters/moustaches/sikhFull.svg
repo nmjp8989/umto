@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="420 650 410 350">
 <title>Sikh full broad</title>
 <defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
-<g id="artwork"><path d="M627 706 Q570 676 520 700 Q470 724 452 706 Q440 690 456 678 Q480 664 520 676 Q575 690 627 700 Q679 690 734 676 Q774 664 798 678 Q814 690 802 706 Q784 724 734 700 Q684 676 627 706Z" fill="#4e362a" stroke="#161011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M520 700 Q570 726 627 722 Q684 726 734 700 Q684 748 627 744 Q570 748 520 700Z" fill="#4e362a" stroke="#161011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="artwork">
+  <path d="M627 715 C604 703 583 706 558 717 C536 727 513 737 494 731 Q507 744 535 744 C567 743 596 734 617 736 Q627 739 638 736 C667 735 698 747 724 744 Q748 743 763 729 C741 736 723 729 700 718 C673 706 649 703 627 715Z" fill="#4e362a" stroke="#2b2220" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M622 721 C594 711 558 737 525 738 M636 721 C664 712 695 736 729 738" fill="none" stroke="#fff5e8" stroke-width="2.8" stroke-linecap="round" opacity=".30"/>
+</g>
 </svg>

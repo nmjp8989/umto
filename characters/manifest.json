@@ -2365,6 +2365,54 @@
       ]
     },
     {
+      "file": "beards/sikhCoiled.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "sikhCoiled"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "beards/sikhRinglets.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "beard",
+            "sikhRinglets"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/sikhTightCurl.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "sikhTightCurl"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "moustaches/sikhSwept.svg",
+      "parts": [
+        {
+          "id": "artwork",
+          "target": [
+            "moustache",
+            "sikhSwept"
+          ]
+        }
+      ]
+    },
+    {
       "file": "chunnis/tuckedChunni.svg",
       "parts": [
         {

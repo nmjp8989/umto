@@ -12,7 +12,7 @@ function animationCardIcon(key){
  return `<svg width="32" height="32" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="17" r="12"/>${eyes}<path d="${mouths[key]||mouths.smile}"/>${details[key]?`<path d="${details[key]}"/>`:''}</svg>`;
 }
 const headshotAnimations=[
- ['walk','Walking','🚶','Full body · front & ¾'],['sit','Cross-legged sitting','🧘','Floor sitting · relaxed hands'],['kneel','Kneeling','🧎','Floor kneeling · quiet posture'],['mathaTek','Matha Tek','🙏','Stand, kneel, place hands and bow to the floor'],
+ ['idle','Idle','🌿','Breathing, weight shift and blinking'],['walk','Walking','🚶','Full body · front & ¾'],['sit','Cross-legged sitting','🧘','Floor sitting · relaxed hands'],['kneel','Kneeling','🧎','Floor kneeling · quiet posture'],['mathaTek','Matha Tek','🙏','Stand, kneel, place hands and bow to the floor'],
  ['worried','Worried','😟','Concerned brows'],['confused','Confused','😕','Asymmetric brows'],['calm','Calm','😌','Soft breathing and a steady gaze'],['determined','Determined','😤','Focused expression'],['proud','Proud','🙂','Gentle confident smile'],['shy','Shy','☺','Soft smile · downward gaze'],
  ['fear','Afraid','😨','Startle and trembling'],['delight','Delighted','🤩','Big smile and joyful bounce'],['relief','Relieved','😮‍💨','Exhale and soften'],['skeptical','Skeptical','🤨','Raised brow and side glance'],['curious','Curious','🧐','Head tilt and searching gaze'],['embarrassed','Embarrassed','😳','Look down and recover'],['disgust','Disgusted','😖','Recoil and grimace'],['astonished','Astonished','😲','Exaggerated wide-eyed shock'],['pout','Pouting','😗','Pursed lips and sulk'],
  ['smile','Smiling','😊','Friendly & warm'],['sad','Sad','😔','A gentle sigh'],
@@ -31,7 +31,7 @@ const headshotAnimations=[
 ];
 let chosenAnimation='smile',animationFraming='full';
 function applyAnimationFraming(key=chosenAnimation){
- const frame=(isFloorPosture(key)||key==='mathaTek')?'full':animationFraming==='auto'?(['walk','dance','bow'].includes(key)?'full':(key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key))?'upper':'bust'):animationFraming;
+ const frame=(isFloorPosture(key)||key==='mathaTek')?'full':animationFraming==='auto'?(['idle','walk','dance','bow'].includes(key)?'full':(key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key))?'upper':'bust'):animationFraming;
  svg.dataset.animationFrame=frame;
  // The medium crop retains pelvis and legs underneath the top.
  state.framing=frame==='bust'?'head':'full';
@@ -44,7 +44,7 @@ function heldBeat(t,start,peak,release,end){
  return UmtoMotion.smooth((t-start)/(peak-start))*(1-UmtoMotion.smooth((t-release)/(end-release)));
 }
 // The descent, forehead touch, and return share the same physical floor.
-function animationDuration(key){return key==='mathaTek'?7.2:key==='walk'?1.2:3.6;}
+function animationDuration(key){return key==='idle'?UmtoMotion.idleDuration:key==='mathaTek'?7.2:key==='walk'?1.2:3.6;}
 const bowGarments=new WeakMap();
 function drapeBowGarment(group,pitch,width,height){
  let fabric=bowGarments.get(group);
@@ -96,14 +96,14 @@ function poseBowLegClip(torso,pitch){
   C${739-tuck*.10} ${top+169} 781 1632 880 1690 V4000 H-1000Z`);
 }
 function poseProfileWaist(torso,pose){
- const {waistLean=0,waistPitch=0,matha}=pose;
+ const {waistLean=0,waistPitch=0,waistBreath=0,matha}=pose;
  const group=torso.querySelector('[data-upper-body]');
  if(!group)return;
  const farArm=torso.querySelector('[data-far-arm-layer]');
  const width=bodyViewScale(),height=bodyHeight();
  if(matha)paintMathaLegs(torso,matha);
  else if(group.hasAttribute('transform')||waistPitch)poseBowLegClip(torso,waistPitch);
- if(!waistLean&&!waistPitch&&!matha?.fold){
+ if(!waistLean&&!waistPitch&&!waistBreath&&!matha?.fold){
   if(group.hasAttribute('transform')){
    drapeBowGarment(group,0,width,height);
    for(const arm of torso.querySelectorAll('[data-matha-socket]')){
@@ -118,7 +118,7 @@ function poseProfileWaist(torso,pose){
  const slope=waistLean*height/width;
  const motion=waistPitch
   ? `translate(627 1450) scale(${1/width} ${1/height}) rotate(${waistPitch}) scale(${width} ${height}) translate(-627 -1450)`
-  : `matrix(1 0 ${slope} 1 ${-1450*slope} 0)`;
+  : `matrix(1 0 ${slope} ${1+waistBreath} ${-1450*slope} ${-1450*waistBreath})`;
  const placement=matha?`translate(${matha.shift/width} ${matha.drop/height}) `:'';
  group.setAttribute('transform',placement+motion);
  farArm?.setAttribute('transform',placement+motion);
@@ -327,7 +327,8 @@ function animationEyesSvg(p){
  try{
   state.gazeX=p.gazeX;state.gazeY=p.gazeY;
   if(p.wink)return `<g clip-path="url(#anitoonsEyeLeft)">${eyesSvg('closed')}</g><g clip-path="url(#anitoonsEyeRight)">${eyesSvg('open')}</g>`;
-  return eyesSvg(p.eyes);
+  const art=eyesSvg(p.blink>=.9?'closed':p.eyes);
+  return p.blink>0&&p.blink<.9?`<g transform="translate(0 607) scale(1 ${1-.89*p.blink}) translate(0 -607)">${art}</g>`:art;
  }finally{state.gazeX=savedX;state.gazeY=savedY;}
 }
 // Animation only changes joint rotations. Clothing topology stays identical.
@@ -447,7 +448,7 @@ let animationPosterRevision=0;
 function animationPoster(key,index){
  const oldFrame=state.framing,oldView=cameraView;
  try{
-  const body=isFloorPosture(key)||['walk','dance','bow','mathaTek'].includes(key),gesture=key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key);
+  const body=isFloorPosture(key)||['idle','walk','dance','bow','mathaTek'].includes(key),gesture=key.startsWith('explain')||['wave','shrug','celebrate','point'].includes(key);
   state.framing=body||gesture?'full':'head';cameraView=oldView.startsWith('profile')?oldView:key==='mathaTek'?'profileLeft':'front';
   const clone=characterSvgTemplate.cloneNode(true);
   clone.removeAttribute('id');clone.setAttribute('aria-hidden','true');clone.setAttribute('overflow','hidden');
@@ -514,7 +515,7 @@ reactionTick=function(now){
 // Scene previews share the existing character art and pose functions.
 // Each actor owns a state snapshot and a namespaced SVG; editor state stays independent.
 const sceneLocations=window.UMTO_SCENES||{};
-const sceneActions={talk:'Talking',listen:'Listening',smile:'Smiling',wave:'Waving',explain:'Explaining',laugh:'Laughing',walk:'Walking in place',dance:'Happy dance',celebrate:'Celebrating',sit:'Cross-legged sitting',kneel:'Kneeling',sad:'Sad',surprise:'Surprised',angry:'Angry',worried:'Worried',confused:'Confused',calm:'Calm',determined:'Determined',proud:'Proud',shy:'Shy',fear:'Afraid',delight:'Delighted',relief:'Relieved',skeptical:'Skeptical',curious:'Curious',embarrassed:'Embarrassed',disgust:'Disgusted',astonished:'Astonished',pout:'Pouting',explainLeft:"Explain · left hand",explainRight:"Explain · right hand",explainAlternate:"Explain · alternate",explainGentle:"Explain · gently",explainEmphasis:"Explain · emphasize",explainCompare:"Explain · compare",explainCount:"Explain · count",explainPresent:"Explain · present",explainHeart:"Explain · sincerely"};
+const sceneActions={idle:'Idle',talk:'Talking',listen:'Listening',smile:'Smiling',wave:'Waving',explain:'Explaining',laugh:'Laughing',walk:'Walking in place',dance:'Happy dance',celebrate:'Celebrating',sit:'Cross-legged sitting',kneel:'Kneeling',sad:'Sad',surprise:'Surprised',angry:'Angry',worried:'Worried',confused:'Confused',calm:'Calm',determined:'Determined',proud:'Proud',shy:'Shy',fear:'Afraid',delight:'Delighted',relief:'Relieved',skeptical:'Skeptical',curious:'Curious',embarrassed:'Embarrassed',disgust:'Disgusted',astonished:'Astonished',pout:'Pouting',explainLeft:"Explain · left hand",explainRight:"Explain · right hand",explainAlternate:"Explain · alternate",explainGentle:"Explain · gently",explainEmphasis:"Explain · emphasize",explainCompare:"Explain · compare",explainCount:"Explain · count",explainPresent:"Explain · present",explainHeart:"Explain · sincerely"};
 const scene={location:'living',cast:[],nodes:[],playing:false,raf:0,started:0,elapsed:.9,lastPaint:0,alternate:true};
 const sceneStorageKey='anitoons-scene-v1',sceneNS='http://www.w3.org/2000/svg';
 const sceneTab=document.createElement('button');sceneTab.id='scenesMode';sceneTab.type='button';sceneTab.setAttribute('role','tab');sceneTab.setAttribute('aria-selected','false');sceneTab.textContent='Scenes';document.querySelector('.studio-switch').append(sceneTab);

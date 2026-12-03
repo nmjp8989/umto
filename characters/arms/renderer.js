@@ -48,7 +48,7 @@ function rigArmSvg(side,view=artworkView()){
   <g transform="translate(0 ${upper})"><g data-rig-elbow><g transform="translate(0 ${fore})"><g data-rig-wrist>
   <g data-hand-action display="inline"><g data-action-hand="relaxed" data-hand-surface="${hand.view}" transform="scale(${hand.width} 1)">
   <path data-arm-skin d="${hand.d}" fill="url(#skinFill)" fill-rule="evenodd"/>
-  <path data-hand-lines d="${hand.lines}" fill="none" stroke="#261d19" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-hand-lines d="${hand.lines}" fill="none" stroke="#261d19" stroke-width="${characterStyle().outline.handDetail??3.8}" stroke-linecap="round" stroke-linejoin="round"/>
   </g></g></g></g></g></g></g>`;
  let sleeve='';
  if(t.sleeve>0){

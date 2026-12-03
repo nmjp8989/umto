@@ -27,7 +27,8 @@ const result=await p.evaluate(async()=>{
      if(!match||!match[1].startsWith(actor.prefix)||!actor.svg.querySelector('#'+match[1]))throw Error('Unscoped Premium Toon gradient');
     }
     if(svg.querySelector('#sharedBodyInk feGaussianBlur')||svg.querySelector('#armInk feGaussianBlur'))throw Error('Soft body outline returned');
-    if(svg.querySelector('#sharedBodyInk feMorphology')?.getAttribute('radius')!=='8')throw Error('Missing bold body outline');
+    if(svg.querySelector('#sharedBodyInk feMorphology')?.getAttribute('radius')!=='7')throw Error('Unexpected Premium Toon outline');
+    if(svg.querySelector('#armInk feMorphology')?.getAttribute('radius')!=='3.8'||svg.querySelector('[data-hand-lines]')?.getAttribute('stroke-width')!=='2.8')throw Error('Premium Toon hand ink is too heavy');
     for(const eyes of ['open','wide','happy','left','right','closed']){
      const markup=eyesSvg(eyes);
      if(markup.includes('NaN')||markup.includes('premium-eye-')===(eyes==='closed'))throw Error('Invalid Premium Toon eyes '+eyes);
@@ -355,6 +356,98 @@ const result=await p.evaluate(async()=>{
     if(edges[1].getBBox().height<=edges[0].getBBox().height*1.12)throw Error('Profile chunni needs unequal hanging ends');
    }finally{preview.remove();}
   }
+ }
+ // Compare the same beard across cameras, including the stretched mouth cues.
+ for(const [preset,beard,moustache] of [
+  ['sikh-grandfather','sikhLong','sikhFull'],['elder-baldev','tied','sikhFull'],['adult-harpreet','sikhTapered','sikhCurled']
+ ]){
+  const depths=[];
+  for(const view of ['front','left','right','profileLeft','profileRight']){
+   const actor=newSceneActor(preset,993);
+   actor.view=view;
+   if(actor.appearance.beard!==beard||actor.appearance.moustache!==moustache)throw Error('Incorrect beard and moustache pairing '+preset);
+   const {svg:preview,layers,prefix}=createSceneActor(actor,993);
+   document.body.append(preview);
+   try{sceneWithState(actor,()=>{
+    const reference=preview.querySelector('[data-character-facing]')||preview;
+    const depth=()=>{
+     const strokes=[...layers.beardGroup.querySelectorAll('[data-beard-silhouette]')];
+     if(!strokes.length)throw Error('Missing fitted beard '+preset+' '+view);
+     return Math.max(...strokes.map(el=>{
+      const box=el.getBBox(),point=new DOMPoint(box.x,box.y+box.height);
+      return point.matrixTransform(el.getScreenCTM()).matrixTransform(reference.getScreenCTM().inverse()).y;
+     }));
+    };
+    const neutral=depth();depths.push(neutral);
+    const node={layers,prefix};
+    for(const mouth of ['A','O','smile','MBP']){
+     paintCharacterFrame(node,{...reactionPose('neutral',0),mouth,mouthFrom:'closed',mouthMix:.8});
+     if(Math.abs(depth()-neutral)>12||/NaN|undefined/.test(layers.beardGroup.innerHTML+layers.moustacheGroup.innerHTML))throw Error('Beard changes fit during speech '+preset+' '+view);
+     if(!layers.moustacheGroup.querySelector('path')||!layers.mouthGroup.querySelector('path'))throw Error('Moustache or mouth lost while speaking '+preset+' '+view);
+    }
+   });}finally{preview.remove();}
+  }
+  if(Math.max(...depths)-Math.min(...depths)>15)throw Error('Beard length changes with angle '+preset);
+ }
+ // Beard roots meet both ear bases in front and the exposed ear in profile.
+ for(const beard of ['sikhLong','sikhTapered','tied','sikhCoiled','sikhRinglets','curly','wavy']){
+  for(const view of ['front','profileLeft','profileRight']){
+   const actor=newSceneActor('adult-harpreet',994);
+   actor.view=view;
+   Object.assign(actor.appearance,{beard,moustache:beard==='sikhCoiled'?'sikhTightCurl':'sikhSwept'});
+   const {svg:preview,layers}=createSceneActor(actor,994);
+   preview.setAttribute('width',540);preview.setAttribute('height',920);
+   document.body.append(preview);
+   try{
+    const earPaths=view==='front'?[layers.earLeft.querySelector('path'),layers.earRight.querySelector('path')]:
+     [layers.face.querySelector('[data-profile-ear] path')];
+    const hair=layers.beardGroup.querySelector('[data-beard-silhouette]');
+    if(!hair||!layers.moustacheGroup.querySelector('path'))throw Error('New facial hair missing '+beard+' '+view);
+    const toHair=hair.getScreenCTM().inverse(),beardBox=hair.getBoundingClientRect();
+    for(const ear of earPaths){
+     const earBox=ear.getBoundingClientRect(),toEar=ear.getScreenCTM().inverse();
+     let contact=0,exposed=0;
+     for(let y=earBox.top+.5;y<earBox.bottom;y+=.7)for(let x=earBox.left+.5;x<earBox.right;x+=.7){
+      const sample=new DOMPoint(x,y);
+      if(!ear.isPointInFill(sample.matrixTransform(toEar)))continue;
+      if(x>=beardBox.left&&x<=beardBox.right&&y>=beardBox.top&&y<=beardBox.bottom&&hair.isPointInFill(sample.matrixTransform(toHair)))contact++;
+      else exposed++;
+     }
+     if(!contact||exposed<contact)throw Error('Beard root misses or covers its ear '+beard+' '+view+' '+contact+'/'+exposed);
+    }
+   }finally{preview.remove();}
+  }
+ }
+ // Idle is an anchored, seekable loop on different builds and camera views.
+ for(const [person,view,hair] of [
+  ['kid-meher','profileRight','indianSideBraid'],['adult-harpreet','front','crop'],
+  ['sikh-aunty','left','indianWaves'],['kid-meher','front','indianWaves']
+ ]){
+  const card=assetGridRig.build(person,'animation','idle','idle',view);
+  card.actor.appearance.hair=hair;
+  card.node=createSceneActor(card.actor,974);
+  const {svg:preview,layers}=card.node;
+  document.body.append(preview);
+  try{
+   const feet=()=>[...preview.querySelectorAll('[data-rig-foot]')].map(foot=>
+    new DOMPoint(0,110).matrixTransform(foot.getScreenCTM()).matrixTransform(preview.getScreenCTM().inverse()));
+   const sample=time=>{
+    assetGridRig.paint(card,'idle',time);
+    return [layers.face.getAttribute('transform'),layers.hairBack.getAttribute('transform'),
+     layers.torso.querySelector('[data-upper-body]').getAttribute('transform'),
+     layers.hairBack.querySelector('[data-profile-braid]')?.getAttribute('transform')];
+   };
+   const start=sample(0),anchor=feet(),sampled=sample(1.82);
+   if(start[0]===sampled[0]||start[2]===sampled[2])throw Error('Idle body looks frozen '+person+' '+view);
+   if((sampled[3]&&start[3]===sampled[3])||(view==='front'&&hair==='indianWaves'&&start[1]===sampled[1]))throw Error('Idle hair lost its overlap');
+   if(feet().some((foot,i)=>Math.hypot(foot.x-anchor[i].x,foot.y-anchor[i].y)>.002))throw Error('Idle feet drift');
+   sample(1.24);
+   if(layers.eyeGroup.querySelector('circle'))throw Error('Idle blink did not close');
+   sample(1.55);
+   if(!layers.eyeGroup.querySelector('circle'))throw Error('Idle blink did not reopen');
+   if(JSON.stringify(sample(UmtoMotion.idleDuration))!==JSON.stringify(start)||
+      JSON.stringify(sample(1.82))!==JSON.stringify(sampled))throw Error('Idle does not loop or seek deterministically');
+  }finally{preview.remove();}
  }
  const chunni=await checkChunniDrape();
  for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}

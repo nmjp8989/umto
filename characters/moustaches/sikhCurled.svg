@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="420 650 410 350">
 <title>Sikh long curled</title>
 <defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
-<g id="artwork"><path d="M627 712 Q578 681 531 706 Q480 730 452 700 Q436 680 452 664 Q470 650 486 664 Q470 668 470 684 Q476 706 512 700 Q570 690 627 720 Q684 690 742 700 Q778 706 784 684 Q784 668 768 664 Q784 650 802 664 Q818 680 802 700 Q774 730 723 706 Q676 681 627 712Z" fill="#4e362a" stroke="#161011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="artwork">
+  <path d="M627 716 C599 699 576 711 553 721 C526 733 507 728 503 710 Q499 705 499 696 C479 714 493 742 525 747 C564 753 598 723 627 733 C655 722 687 752 722 745 C750 740 766 715 751 698 Q750 708 745 714 C734 731 717 731 695 720 C671 709 649 703 627 716Z" fill="#4e362a" stroke="#2b2220" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M619 722 C585 715 541 752 515 734 M636 722 C663 714 705 746 731 734" fill="none" stroke="#fff5e8" stroke-width="2.8" stroke-linecap="round" opacity=".30"/>
+</g>
 </svg>

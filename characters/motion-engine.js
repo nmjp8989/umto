@@ -8,6 +8,20 @@ function stride(phase,duty,amplitude,height){
  const u=(t-duty)/(1-duty),m=-2*amplitude*(1-duty)/duty;
  return {x:-amplitude+m*u+(6*amplitude-3*m)*u*u+(-4*amplitude+2*m)*u*u*u,lift:height*Math.sin(Math.PI*u)**2,stance};
 }
+// Idle keys are periodic and can be sampled in any order when scrubbing.
+const idleDuration=6.4;
+function idleMotion(seconds){
+ const t=((seconds%idleDuration)+idleDuration)%idleDuration;
+ const phase=t*Math.PI*2/idleDuration;
+ const breath=(1-Math.cos(phase*2))*.5;
+ const sway=Math.sin(phase)*.77+Math.sin(phase*2)*.23;
+ const blinkAt=center=>smooth(1-Math.abs(t-center)/.12);
+ return {
+  breath, sway, shoulderLag:Math.sin(phase-.26), hairLag:Math.sin(phase-.48),
+  blink:Math.max(blinkAt(1.24),blinkAt(4.48)),
+  gaze:Math.sin(phase-.28)*7
+ };
+}
 const attr=(el,k,v)=>{if(el){const s=String(v);if(el.getAttribute(k)!==s)el.setAttribute(k,s);}};
 const cache=new Map();
 function tokens(s){if(cache.has(s))return cache.get(s);const a=s.match(/[a-zA-Z]|[-+]?(?:\d*\.\d+|\d+)(?:e[-+]?\d+)?/g)||[];if(cache.size>=512)cache.delete(cache.keys().next().value);cache.set(s,a);return a;}
@@ -19,5 +33,5 @@ function interpolateAttribute(a,b,t){
  let i=0;return b.replace(pattern,()=>String(Number(mix(+x[i],+y[i++],t).toFixed(4))));
 }
 function speechPose(sequence,time,hz){const i=Math.floor(Math.max(0,time)*hz),key=sequence[i%sequence.length],from=i?sequence[(i-1)%sequence.length]:key;return {mouth:key,mouthFrom:from,mouthMix:from===key?1:clamp((time-i/hz)/Math.min(.065,.34/hz))};}
-g.UmtoMotion=Object.freeze({clamp,mix,smooth,stride,attr,tokens,interpolateAttribute,speechPose});
+g.UmtoMotion=Object.freeze({clamp,mix,smooth,stride,idleDuration,idleMotion,attr,tokens,interpolateAttribute,speechPose});
 })(globalThis);

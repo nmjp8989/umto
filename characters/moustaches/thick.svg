@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="420 650 410 350">
 <title>Thick natural</title>
 <defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
-<g id="artwork"><g transform="translate(0 0)"><path d="M627 712 Q572 685 526 732 L540 750 Q589 759 627 735 Q665 759 714 750 L728 732 Q682 685 627 712Z" fill="#4e362a" stroke="#161011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="artwork">
+  <path d="M627 714 C601 701 575 704 551 720 Q536 731 519 735 Q539 750 572 747 Q602 745 627 733 Q651 745 682 747 Q714 750 735 735 Q719 731 702 719 C676 703 653 701 627 714Z" fill="#4e362a" stroke="#2b2220" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M620 721 Q591 713 551 739 M634 721 Q663 713 704 739" fill="none" stroke="#fff5e8" stroke-width="2.5" stroke-linecap="round" opacity=".26"/>
+</g>
 </svg>

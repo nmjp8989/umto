@@ -1,6 +1,6 @@
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=10';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=11';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
 import { animal, animalAction, animalCatalogue, motorcycle, props } from './assets.js?v=2';
 
@@ -134,14 +134,17 @@ function paintActor(character, sample) {
     character.paint(sample);
     return;
   }
-  const key = [sample.motion, sample.seconds, sample.line?.id, sample.line?.audio ? sample.line.cues : sample.line?.text, sample.speechFrame, sample.expression?.kind, sample.expressionSeconds].join(':');
+  const implicitIdle = sample.motion === 'neutral' && !sample.mount && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const idleOffset = [...String(sample.id ?? '')].reduce((total, char) => total + char.charCodeAt(0), 0) % 21 / 10;
+  const poseTime = implicitIdle ? (sample.sceneSeconds ?? sample.seconds) + idleOffset : sample.seconds;
+  const key = [sample.motion, implicitIdle, poseTime, sample.line?.id, sample.line?.audio ? sample.line.cues : sample.line?.text, sample.speechFrame, sample.expression?.kind, sample.expressionSeconds].join(':');
   if (character.poseKey === key) return;
   character.poseKey = key;
   if (['walk', 'dance', 'mathaTek'].includes(node.lastMotion) && node.lastMotion !== sample.motion) node.layers.torso.innerHTML = restTorso;
   node.lastMotion = sample.motion;
   actor.action = sample.motion;
   api.withActor(actor, () => {
-    const pose = api.reaction(sample.motion, sample.seconds);
+    const pose = api.reaction(implicitIdle ? 'idle' : sample.motion, poseTime);
     if (sample.mount) {
       pose.body = 0;
     } else if (sample.motion === 'walk') {
@@ -1334,7 +1337,7 @@ function renderLibrary(actor, search) {
       'animal-eagle--character', 'animal-elephant--character', 'animal-peacock--character'] :
     expression ? ['smile', 'sad', 'surprise', 'laugh', 'think', 'angry'] :
     animals.has(actor?.preset) ? ['walk', 'fly', 'run', 'sit', 'perch', 'idle'].map(animalAction) :
-    ['walk', 'wave', 'mathaTek', 'dance', 'explain', 'dialogue'];
+    ['idle', 'walk', 'wave', 'mathaTek', 'dance', 'explain', 'dialogue'];
   const rank = id => featured.includes(id) ? featured.indexOf(id) : featured.length;
   choices.sort(([a, left], [b, right]) =>
     (search ? 0 : rank(a) - rank(b)) || left.localeCompare(right));
@@ -1523,7 +1526,7 @@ options(el('facing'), Object.entries(viewLabels));
 options(el('actor-facing'), Object.entries(viewLabels));
 el('open').disabled = true;
 render();
-rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=9', import.meta.url).href;
+rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=11', import.meta.url).href;
 try {
   await window.UmtoNativeCharacterPlayer.open(rig);
   const doc = rig.contentDocument;

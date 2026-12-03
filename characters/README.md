@@ -76,6 +76,10 @@ The `naturalChild`, `naturalYouth`, `naturalSoft`, `naturalStrong`, `naturalMatu
 
 `formalAchkan` in `clothing/renderer.js` adds an elegant deep-blue, knee-length formal coat with a standing collar, gold-coloured brocade detailing, buttoned front, embroidered hem/cuffs, and a coordinated cream churidar (`churidar`) and jutti. Choosing the top applies its matching bottoms and shoe colours as a starting point; headwear and all colours remain individually editable. The garment and sleeve details reuse the existing moving torso/elbow layers; trouser gathers follow the ankle rig. The original sherwani and other outfits remain unchanged. Reference: https://www.theknot.com/content/sikh-wedding and https://apnaorg.com/books/english/sikhs-legacy-of-the-punjab/sikhs-legacy-of-the-punjab.pdf (Sikh groom and bridal clothing). This is a formal fashion option, not a religious uniform.
 
+### Fitted Sikh beard and moustache combinations
+
+Dada Ji uses the long flowing shape, Harpreet Singh uses the tapered shape, and Baldev uses the tied shape. Their front and three-quarter artwork comes from the editable SVGs in `beards/`, with matching profile contours in the beard renderer. The paired moustaches use the same upper-lip anchor in each view. Soft Coils and Long Ringlets add distinct textures and lengths, alongside updated Curly and Wavy shapes. The fitted silhouettes share a temple root beside the ear in profile. The beard silhouette stays fitted to the cheeks during speech, while the lip opening and moustache follow the viseme.
+
 ### Consolidated natural eye library
 
 Only seven refined eye styles are exposed in Customize → Eyes. All premade character presets now use these styles. The previous 17 eye designs and their rendering paths were removed; their old keys exist solely in `legacyEyeReplacements` to load older saves or story rigs with the closest natural eye shape. Children and elders receive age-appropriate replacements. Current saved looks and scene actors are normalized when loaded, and random generation uses the reduced library. Existing character IDs, costumes and hairstyles are unchanged.
@@ -89,6 +93,14 @@ Seven natural lip profiles share the local mouth anchor, complexion-aware lip co
 `renderCharacterRig` assembles the wardrobe, facial features, palette and camera projection into an SVG. The editor uses its live SVG, while animation cards and scene actors are assembled from the same clean template. Actor assembly leaves the live editor and other actors' poses intact. Scene actors namespace their SVG paint servers and clip paths after assembly.
 
 `paintCharacterFrame` applies the resolved face and body pose to those layers. Preview cards, the editor, Timeline Studio and the native mission player use this path. The renderer only changes a face drawing when its expression, gaze or speech cue changes. Matha Tek uses a separate profile contact solver that handles the kneel, shoe roll, planted hands and forehead clearance around fitted headwear.
+
+### Idle and overlapping action
+
+The six-second standing idle has breathing, a small shift through the waist and shoulders, a slow gaze change, and two quick blinks. Feet and the ground shadow stay in place. The chest initiates the breath, then the shoulders and wrists move on offset curves. Long back hair and braids lag the head tilt, while the roots stay near the crown. Use the Idle card for any human character. Timeline actors use it between clips during playback, with a small offset per actor. Reduced-motion mode keeps the automatic idle still.
+
+Walks and dances add a separate hair swing. Loose hair on reactions samples the previous head angle, so it settles just after the face. Selected standing gestures transfer a small amount of weight through the torso. Keep hands, feet, prop attachments and lip-sync authoritative. Use the same time-based sampling for playback and scrubbing.
+
+Animation references: [Toon Boom’s animation principles](https://helpcentre.toonboom.com/hc/en-ca/articles/57087608774931-About-the-12-Principles-of-Animation) and [Animation Mentor on overlap and follow-through](https://www.animationmentor.com/blog/follow-through-and-overlapping-action-the-12-basic-principles-of-animation/).
 
 ### Motion smoothness
 

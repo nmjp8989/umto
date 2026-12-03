@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="420 650 410 350">
 <title>Full curled</title>
 <defs><linearGradient id="hairFill"><stop stop-color="#2b2727"/><stop offset="1" stop-color="#2b2727"/></linearGradient><linearGradient id="skinFill"><stop stop-color="#f6b36e"/><stop offset="1" stop-color="#e79560"/></linearGradient><style>.ink{stroke:#15100f;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}.hairline{stroke:#140e0f;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}.thin{stroke:#170e0f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}</style></defs>
-<g id="artwork"><g transform="translate(0 0)"><path d="M627 712 Q578 681 531 712 Q479 744 472 699 Q471 678 492 676 Q463 659 451 689 Q436 753 511 765 Q573 771 627 733 Q681 771 743 765 Q818 753 803 689 Q791 659 762 676 Q783 678 782 699 Q775 744 723 712 Q676 681 627 712Z" fill="#4e362a" stroke="#161011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="artwork">
+  <path d="M627 714 C599 696 566 703 535 723 C509 740 484 722 485 701 Q486 683 503 678 Q477 668 466 694 C451 730 478 754 511 757 C562 761 595 727 627 735 C659 727 692 761 742 757 C776 754 803 730 788 694 Q777 668 751 678 Q768 683 769 701 C770 722 745 740 718 723 C688 703 654 696 627 714Z" fill="#4e362a" stroke="#2b2220" stroke-width="4.2" stroke-linejoin="round"/>
+  <path d="M617 722 C572 717 546 757 506 744 Q487 740 477 722 M639 722 C681 717 709 757 746 744 Q767 740 777 722" fill="none" stroke="#fff5e8" stroke-width="2.5" stroke-linecap="round" opacity=".26"/>
+</g>
 </svg>
