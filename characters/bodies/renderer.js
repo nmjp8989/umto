@@ -112,6 +112,7 @@ function bodySurfaceSvg(art,view,mapY=y=>y,shiftX=()=>0){
 }
 
 
+// Ink the union of moving shapes, not each separate limb: crisp edges without joint seams.
 function silhouetteInk(id,edge){
  return `<filter id="${id}" x="-30%" y="-30%" width="160%" height="160%">
   ${edge}
@@ -200,7 +201,7 @@ function floorRigSvg(pose,view){
   const shift=seated?32-252*front:22-142*front;
   return shift*u*u*(3-2*u);
  };
- const filter='<defs>'+silhouetteInk('sharedBodyInk','<feMorphology in="SourceAlpha" operator="dilate" radius="3.7"/><feGaussianBlur stdDeviation="1.5"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="3" intercept="-1"/></feComponentTransfer>')+silhouetteInk('armInk','<feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="16" intercept="-.7"/></feComponentTransfer>')+'</defs>';
+ const filter='<defs>'+silhouetteInk('sharedBodyInk','<feMorphology in="SourceAlpha" operator="dilate" radius="4.8" result="edge"/>')+silhouetteInk('armInk','<feMorphology in="SourceAlpha" operator="dilate" radius="2.8" result="edge"/>')+'</defs>';
  const skirt=bottomProfile().skirt?bodySurfaceSvg(bottomSkirtSvg(),view,mapY,lapShift):'';
  const arm=side=>profileArmSvg(side,view);
  const farArm=turn?`<g data-far-arm-layer>${arm(far)}</g>`:'';
@@ -234,8 +235,8 @@ function bodyRigSvg(pose=state.pose,view=artworkView(),full=state.framing==='ful
  const pelvis=`M${px(-hip)} 1380 H${px(hip)} L${px(hip-8)} 1470 Q${px(hip-12)} 1530 ${px(hip*.65)} 1570 Q${px(hip*.32)} 1570 ${px(0)} 1620 Q${px(-hip*.32)} 1570 ${px(-hip*.65)} 1570 Q${px(-hip+12)} 1530 ${px(-hip+8)} 1470Z`;
  // Follow the curved garment edge and keep a generous hidden underlap.
  const lower='translate(0 1450) scale(1 .92) translate(0 -1450)';
- const filter='<defs>'+silhouetteInk('sharedBodyInk','<feMorphology in="SourceAlpha" operator="dilate" radius="3.7"/><feGaussianBlur stdDeviation="1.5"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="3" intercept="-1"/></feComponentTransfer>')+
-  silhouetteInk('armInk','<feGaussianBlur in="SourceAlpha" stdDeviation="1.1"/><feComponentTransfer result="edge"><feFuncA type="linear" slope="16" intercept="-.7"/></feComponentTransfer>')+'</defs>';
+ const filter='<defs>'+silhouetteInk('sharedBodyInk','<feMorphology in="SourceAlpha" operator="dilate" radius="4.8" result="edge"/>')+
+  silhouetteInk('armInk','<feMorphology in="SourceAlpha" operator="dilate" radius="2.8" result="edge"/>')+'</defs>';
  // In a turned view, the far arm sits behind both the bodice and lower body.
  const farArm=turn?`<g data-far-arm-layer>${arm(far)}</g>`:'';
  const fit=full?garmentWaistFit(view):null;

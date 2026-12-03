@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'characters/**'
       - 'missions/*bridge.js'
       - 'tests/*rig.cjs'
       - 'tests/chunni-regression.js'

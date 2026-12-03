@@ -39,6 +39,7 @@ function rigLegSvg(side,pose,view){
  const bare=!!p.length||p.skirt,profile=view==='profileLeft',far=profile&&side===turn;
  const fabric=far?bodyShade(state.trouserColour,.13):state.trouserColour;
  const colour=bare?(far?bodyShade(state.skinColour,.12):'url(#skinFill)'):fabric;
+ const legId='premiumLeg-'+(side<0?'left':'right'),legStyle=premiumFabricStyle(legId,fabric);
  const edge=profile?' stroke="#302923" stroke-opacity=".55" stroke-width="3.5" stroke-linejoin="round"':'';
  const folds=p.gathered?rigDetail('M-64 70 Q-62 174 -24 205 M60 90 Q56 213 22 251 M-25 286 Q-8 310 14 311',3):'';
  // Churidar gathers are attached at the ankle, so they travel with the
@@ -51,8 +52,9 @@ function rigLegSvg(side,pose,view){
  const scale=(bodyCameraX(627+side*p.hip,turn)-origin)/p.hip;
  const hipX=view==='profileLeft'?origin-scale*ankle*.44:origin;
  return `<g data-rig-leg="${side}" data-leg-scale="${Math.abs(scale)}" transform="translate(${hipX} 1450) scale(${scale} 1)"><g data-rig-hip>`+
- `<path data-leg-surface fill="${colour}"${edge} d="${legOutline(p,knee,foot,profile)}"/>`+
- (p.length?`<path data-shorts fill="${fabric}"${edge} d="${shortsOutline(p,knee)}"/>`:'')+
+  ((!bare||p.length)?premiumFabricDefs(legId,fabric,side<0):'')+
+ `<path data-leg-surface fill="${colour}"${bare?'':legStyle}${edge} d="${legOutline(p,knee,foot,profile)}"/>`+
+ (p.length?`<path data-shorts fill="${fabric}"${legStyle}${edge} d="${shortsOutline(p,knee)}"/>`:'')+
  `<g data-moving-leg-details>${bottomDetailsSvg(p)}</g><g data-rig-knee transform="translate(${knee.x} 380)">${folds}`+
  `<g data-rig-ankle transform="translate(${ankle-knee.x} 360) scale(${turn&&side!==turn?-1:1} 1)">`+
  ankleFolds+`<g data-rig-foot transform="translate(0 111) scale(${bodyShapeProfile().foot} ${Math.max(1,bodyShapeProfile().foot/bodyHeight())}) translate(0 -111)">`+

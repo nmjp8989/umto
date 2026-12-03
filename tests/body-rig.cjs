@@ -5,6 +5,28 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
 await p.addScriptTag({path:path.resolve(__dirname,'chunni-regression.js')});
 await p.addScriptTag({path:path.resolve(__dirname,'../characters/asset-grid-rig.js')});
 const result=await p.evaluate(async()=>{
+  // Premium Toon: preserve selected colours and self-contained SVG references.
+  const premiumBefore={...state},premiumView=cameraView;
+  try{
+   Object.assign(state,{skinColour:'#925b3c',hairColour:'#252126',shirtColour:'#287fd2',trouserColour:'#34465d',shirt:'crew',bottom:'jeans',framing:'full',pose:'relaxed'});
+   for(const view of ['front','left','profileLeft']){
+    cameraView=view;render(true);
+    for(const [id,base] of [['skinFill',state.skinColour],['hairFill',state.hairColour],['shirtFill',state.shirtColour]]){
+     const colours=[...svg.querySelectorAll('#'+id+' stop')].map(n=>n.getAttribute('stop-color'));
+     if(colours.length!==3||new Set(colours).size!==3||colours[1]!==base)throw Error('Flattened Premium Toon palette: '+id);
+    }
+    for(const surface of svg.querySelectorAll('[data-sleeve-surface],[data-leg-surface]')){
+     const match=surface.getAttribute('style')?.match(/url\\(#([^)]*)\\)/);
+     if(!match||!svg.querySelector('#'+match[1]))throw Error('Missing Premium Toon surface gradient '+view);
+    }
+    const actor=createSceneActor({id:'current',appearance:{...state},view,action:'walk',position:50},900);
+    for(const surface of actor.svg.querySelectorAll('[data-sleeve-surface],[data-leg-surface]')){
+     const match=surface.getAttribute('style')?.match(/url\\(#([^)]*)\\)/);
+     if(!match||!match[1].startsWith(actor.prefix)||!actor.svg.querySelector('#'+match[1]))throw Error('Unscoped Premium Toon gradient');
+    }
+    if(svg.querySelector('#sharedBodyInk feGaussianBlur')||svg.querySelector('#armInk feGaussianBlur'))throw Error('Soft body outline returned');
+   }
+  }finally{Object.assign(state,premiumBefore);cameraView=premiumView;render(true);}
  // Verify support, forward knee bend, opposite steps, and seamless loop boundaries.
  for(const side of [-1,1])for(let i=0;i<=120;i++){
   const t=i/100,g=walkingStep(t,side),next=walkingStep(t+.00001,side);
