@@ -38,6 +38,7 @@ function normalizeEyeStyle(style,category='',bodyType=''){
 }
 function eyesSvg(key,style=state.eyeStyle){
  const selected=normalizeEyeStyle(style,'',state.bodyType);
+ if(isPremiumToon())return premiumToonEyesSvg(key,selected);
  return selected==='warmAlmond'?warmAlmondEyesSvg(key):naturalPortraitEyesSvg(key,selected);
 }
 
@@ -65,6 +66,7 @@ function warmAlmondEyesSvg(key){
 // Shared natural eye family for gallery presets. Keep the same head anchors and
 // eye rig contracts. Profiles change the actual lid contours and iris size,
 // rather than scaling both eyes or putting a detached dot on the sclera.
+const premiumAlmondEye={w:57,up:33,low:23,iris:26,tilt:.035,round:.41};
 const naturalEyeProfiles={
  naturalChild:{w:55,up:40,low:30,iris:30,tilt:.018,stroke:5.4,round:.64,crease:0},
  naturalYouth:{w:57,up:35,low:25,iris:27,tilt:.028,stroke:5.5,round:.53,crease:0},
@@ -73,6 +75,25 @@ const naturalEyeProfiles={
  naturalMature:{w:55,up:29,low:23,iris:25,tilt:-.018,stroke:5,round:.52,crease:.65},
  naturalToddler:{w:49,up:36,low:30,iris:28,tilt:0,stroke:5.1,round:.72,crease:0}
 };
+// Keep each eye profile recognizable with a larger white shape, one pupil,
+// and a single inked lid. The original centres still drive the camera views.
+function premiumToonEyesSvg(key,style){
+ const profile=naturalEyeProfiles[style]||premiumAlmondEye;
+ const gaze=eyeGaze(key),closed=key==='closed'||key==='blink';
+ const wide=key==='surprised'||key==='wide',sleepy=key==='sleepy'||key==='half';
+ const w=profile.w+7,up=profile.up*(wide?1.70:sleepy?.58:1.35);
+ const low=profile.low*(wide?1.30:key==='happy'?.55:1.05),shoulder=w*(.47+profile.round*.37);
+ const radius=profile.iris*.57,dy=gaze.y*Math.min(18,(up+low)*.24)-3;
+ return [[546,-1],[711,1]].map(([cx,side])=>{
+  const tilt=-side*profile.tilt,wrap=art=>`<g transform="translate(${cx} 607) matrix(1 ${tilt} 0 1 0 0)">${art}</g>`;
+  if(closed)return wrap(line(`M-${w} 1 Q0 ${low*.76} ${w} 1`,9));
+  const top=`M-${w} 2 C-${w} ${-up*.70} -${shoulder} ${-up} 0 ${-up} C${shoulder} ${-up} ${w} ${-up*.70} ${w} 2`;
+  const contour=top+` C${w} ${low*.73} ${shoulder} ${low} 0 ${low} C-${shoulder} ${low} -${w} ${low*.73} -${w} 2Z`;
+  const id=`premium-eye-${cx}-${key}`,dx=gaze.x*(w-radius)*.72;
+  return wrap(`<defs><clipPath id="${id}"><path d="${contour}"/></clipPath></defs>`+
+   shape(contour,'#fffdf6',7.5)+`<g clip-path="url(#${id})"><circle cx="${dx}" cy="${dy}" r="${radius}" fill="${ink}"/><circle cx="${dx-radius*.27}" cy="${dy-radius*.32}" r="${radius*.21}" fill="#fffdf6"/></g>`);
+ }).join('');
+}
 function naturalPortraitEyesSvg(key,style){
  const p=naturalEyeProfiles[style],gaze=eyeGaze(key),closed=key==='closed'||key==='blink',happy=key==='happy',wide=key==='surprised'||key==='wide',sleepy=key==='sleepy'||key==='half';
  // A smile lifts the cheek and lower lid slightly; the iris stays visible.

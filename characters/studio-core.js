@@ -150,6 +150,7 @@ function poseChunniDrape(layers,pose,bodyOffset=0){
 }
 function cameraMarkup(id,original,view=artworkView()){
  view=artworkView(view);
+ if(id==='face'&&isPremiumToon())original=shape(cameraFaceOutline,'url(#skinFill)',15);
  if(view==='profileLeft'){
   let art=null;
   if(id==='headwearFront'||id==='headwearBack'){
@@ -206,6 +207,7 @@ const cameraAnimatedLayerIds=['hairBack','headwearBack','earLeft','earRight','ey
 const cameraFace=document.getElementById('face');
 cameraFace.innerHTML=globalThis.UmtoArtwork.head;
 const cameraFaceOriginal=cameraFace.innerHTML;
+const cameraFaceOutline=cameraFace.querySelector('path').getAttribute('d');
 const cameraTorso=document.getElementById('torso');
 
 // CLOTHING API: add/remove designs here. Geometry and animation never branch on IDs.
@@ -323,7 +325,8 @@ function profileLayer(id,original){
   const contour=PROFILE_FACE_D.replace('820 657 Q835 671 819 682',`${nose[0]} 657 Q${nose[1]} 671 ${nose[0]-1} ${nose[2]}`);
   const earScale=state.ears==='small'?.76:1;
   const ear=state.ears==='pointed'?'<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="#976c57" stroke-width="6"/>':profileEarSvg();
-  return reflect(`<path d="${contour}" fill="url(#skinFill)" stroke="#44332e" stroke-width="6"/><g transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${ear}</g>`);
+  const face=isPremiumToon()?shape(contour,'url(#skinFill)',14):`<path d="${contour}" fill="url(#skinFill)" stroke="#44332e" stroke-width="6"/>`;
+  return reflect(`${face}<g transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${ear}</g>`);
  }
  switch(id){
  case 'earLeft': case 'earRight': case 'noseGroup': return '';

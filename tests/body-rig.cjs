@@ -5,19 +5,21 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
 await p.addScriptTag({path:path.resolve(__dirname,'chunni-regression.js')});
 await p.addScriptTag({path:path.resolve(__dirname,'../characters/asset-grid-rig.js')});
 const result=await p.evaluate(async()=>{
-  // Premium Toon: preserve selected colours and self-contained SVG references.
+  // Premium Toon uses flat fills, hard-edged shadows, and inked expressions.
   const premiumBefore={...state},premiumView=cameraView;
   try{
-   Object.assign(state,{skinColour:'#925b3c',hairColour:'#252126',shirtColour:'#287fd2',trouserColour:'#34465d',shirt:'crew',bottom:'jeans',framing:'full',pose:'relaxed'});
+   Object.assign(state,{visualStyle:'premium',skinColour:'#925b3c',hairColour:'#252126',shirtColour:'#287fd2',trouserColour:'#34465d',shirt:'crew',bottom:'jeans',framing:'full',pose:'relaxed'});
    for(const view of ['front','left','profileLeft']){
     cameraView=view;render(true);
     for(const [id,base] of [['skinFill',state.skinColour],['hairFill',state.hairColour],['shirtFill',state.shirtColour]]){
      const colours=[...svg.querySelectorAll('#'+id+' stop')].map(n=>n.getAttribute('stop-color'));
-     if(colours.length!==3||new Set(colours).size!==3||colours[1]!==base)throw Error('Flattened Premium Toon palette: '+id);
+     if(colours.length!==3||colours.some(colour=>colour!==base))throw Error('Premium Toon lost its flat base colour: '+id);
     }
     for(const surface of svg.querySelectorAll('[data-sleeve-surface],[data-leg-surface]')){
      const match=surface.getAttribute('style')?.match(/url\(\s*['"]?#([^'")\s]+)['"]?\s*\)/);
-     if(!match||!svg.querySelector('#'+match[1]))throw Error('Missing Premium Toon surface gradient '+view);
+     const stops=match&&svg.querySelectorAll('#'+match[1]+' stop');
+     if(!stops||stops.length!==4||stops[1].getAttribute('offset')!==stops[2].getAttribute('offset')||
+        stops[1].getAttribute('stop-color')===stops[2].getAttribute('stop-color'))throw Error('Missing hard-edged fabric shadow '+view);
     }
     const actor=createSceneActor({id:'current',appearance:{...state},view,action:'walk',position:50},900);
     for(const surface of actor.svg.querySelectorAll('[data-sleeve-surface],[data-leg-surface]')){
@@ -25,6 +27,15 @@ const result=await p.evaluate(async()=>{
      if(!match||!match[1].startsWith(actor.prefix)||!actor.svg.querySelector('#'+match[1]))throw Error('Unscoped Premium Toon gradient');
     }
     if(svg.querySelector('#sharedBodyInk feGaussianBlur')||svg.querySelector('#armInk feGaussianBlur'))throw Error('Soft body outline returned');
+    if(svg.querySelector('#sharedBodyInk feMorphology')?.getAttribute('radius')!=='8')throw Error('Missing bold body outline');
+    for(const eyes of ['open','wide','happy','left','right','closed']){
+     const markup=eyesSvg(eyes);
+     if(markup.includes('NaN')||markup.includes('premium-eye-')===(eyes==='closed'))throw Error('Invalid Premium Toon eyes '+eyes);
+    }
+    for(const mouth of Object.keys(mouthCues)){
+     const markup=view==='profileLeft'?profileMouthSvg(mouth,mouth,1):mouthSvg(mouth);
+     if(!markup.includes(ink)||markup.includes('NaN')||markup.includes('undefined'))throw Error('Invalid Premium Toon mouth '+mouth);
+    }
    }
   }finally{Object.assign(state,premiumBefore);cameraView=premiumView;render(true);}
   // Switching a visual style must not replace geometry or change another actor's palette.

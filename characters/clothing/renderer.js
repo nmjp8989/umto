@@ -207,50 +207,44 @@ function bottomDetailsSvg(p=bottomProfile()){
 function garmentDesign(id=state.shirt){return WARDROBE[id]||WARDROBE.crew;}
 function garmentTemplate(id=state.shirt){const d=garmentDesign(id);return {...GARMENT_TEMPLATES[d.template],...d};}
 
-// Premium Toon: preserve the selected base colour and derive material lighting.
-function premiumTone(colour,amount=0){
- if(!/^#[0-9a-f]{6}$/i.test(colour||''))return colour;
- const target=amount>=0?255:0,t=Math.min(1,Math.abs(amount));
- return '#'+[1,3,5].map(i=>Math.round(parseInt(colour.slice(i,i+2),16)*(1-t)+target*t).toString(16).padStart(2,'0')).join('');
-}
 const CHARACTER_VISUAL_STYLES=Object.freeze({premium:'Premium Toon',cinematic:'Cinematic Toon'});
 function normalizeVisualStyle(value){return Object.hasOwn(CHARACTER_VISUAL_STYLES,value)?value:'premium';}
 function cinematicLighting(colour,amount,warm){
  const target=warm?[255,238,211]:[17,24,45];
  return '#'+[1,3,5].map((i,n)=>Math.round(parseInt(colour.slice(i,i+2),16)*(1-amount)+target[n]*amount).toString(16).padStart(2,'0')).join('');
 }
-function premiumPalette(colour,material='fabric',style=normalizeVisualStyle(state.visualStyle)){
- const base=/^#[0-9a-f]{6}$/i.test(colour||'')?colour:'#829bc5';
- if(normalizeVisualStyle(style)==='cinematic'){
-  const [light,shadow]=material==='skin'?[.21,.34]:material==='hair'?[.24,.45]:[.26,.42];
-  return [cinematicLighting(base,light,true),base,cinematicLighting(base,shadow,false)];
- }
- const tones=material==='skin'?[.15,0,-.20]:material==='hair'?[.13,0,-.28]:[.16,0,-.23];
- return tones.map(t=>premiumTone(base,t));
-}
+function isPremiumToon(style=state.visualStyle){return normalizeVisualStyle(style)==='premium';}
 function applyPremiumPalette(root,appearance){
- for(const [id,key,fallback] of [['skinFill','skin','#efa66a'],['hairFill','hair','#2b2727'],['shirtFill','shirt','#e56879']]){
+ const cinematic=!isPremiumToon(appearance.visualStyle);
+ for(const [id,key,fallback,light,shadow] of [
+  ['skinFill','skin','#efa66a',.21,.34],['hairFill','hair','#2b2727',.24,.45],['shirtFill','shirt','#e56879',.26,.42]
+ ]){
   const gradient=root.querySelector('#'+id);
   if(!gradient)continue;
-  const style=normalizeVisualStyle(appearance.visualStyle),cinematic=style==='cinematic';
-  const palette=premiumPalette(appearance[key+'Colour']||fallback,key,style);
-  const offsets=cinematic?['0%','39%','100%']:['0%',key==='skin'?'48%':'45%','100%'];
-  const angle=cinematic?(key==='hair'?'85%':'100%'):(key==='hair'?'70%':'100%');
-  const depth=cinematic?(key==='hair'?'72%':'22%'):(key==='skin'?'65%':key==='hair'?'100%':'35%');
-  gradient.setAttribute('x2',angle);gradient.setAttribute('y2',depth);
-  gradient.querySelectorAll('stop').forEach((stop,i)=>{stop.setAttribute('stop-color',palette[i]||palette[2]);stop.setAttribute('offset',offsets[i]||'100%');});
+  const selected=appearance[key+'Colour'];
+  const base=/^#[0-9a-f]{6}$/i.test(selected||'')?selected:fallback;
+  const palette=cinematic?[cinematicLighting(base,light,true),base,cinematicLighting(base,shadow,false)]:[base,base,base];
+  gradient.setAttribute('x2',key==='hair'?'85%':'100%');
+  gradient.setAttribute('y2',key==='hair'?'72%':'22%');
+  gradient.querySelectorAll('stop').forEach((stop,i)=>{
+   stop.setAttribute('stop-color',palette[i]||palette[2]);
+   stop.setAttribute('offset',['0%','39%','100%'][i]||'100%');
+  });
  }
 }
 // The gradient follows the articulated contour as its bounding box changes.
 // Retain the original fill attribute as fallback and the rig colour contract.
 function premiumFabricDefs(id,colour,reverse=false){
  if(!/^#[0-9a-f]{6}$/i.test(colour||''))return '';
- const [light,base,shadow]=premiumPalette(colour);
- if(normalizeVisualStyle(state.visualStyle)==='cinematic'){
+ const base=colour;
+ if(!isPremiumToon()){
+  const light=cinematicLighting(base,.26,true),shadow=cinematicLighting(base,.42,false);
   const bounce=cinematicLighting(colour,.17,false),rim=cinematicLighting(colour,.12,true);
   return `<defs><linearGradient id="${id}" x1="${reverse?'100%':'0%'}" y1="0%" x2="${reverse?'0%':'100%'}" y2="26%"><stop offset="0%" stop-color="${light}"/><stop offset="12%" stop-color="${rim}"/><stop offset="39%" stop-color="${base}"/><stop offset="57%" stop-color="${base}"/><stop offset="62%" stop-color="${shadow}"/><stop offset="87%" stop-color="${shadow}"/><stop offset="100%" stop-color="${bounce}"/></linearGradient></defs>`;
  }
- return `<defs><linearGradient id="${id}" x1="${reverse?'100%':'0%'}" y1="0%" x2="${reverse?'0%':'100%'}" y2="35%"><stop offset="0%" stop-color="${light}"/><stop offset="38%" stop-color="${base}"/><stop offset="72%" stop-color="${base}"/><stop offset="75%" stop-color="${shadow}"/><stop offset="100%" stop-color="${premiumTone(colour,-.13)}"/></linearGradient></defs>`;
+ // Coincident stops make a single hard-edged shadow instead of a gradient wash.
+ const shadow=bodyShade(base,.22);
+ return `<defs><linearGradient id="${id}" x1="${reverse?'100%':'0%'}" y1="0%" x2="${reverse?'0%':'100%'}" y2="21%"><stop offset="0%" stop-color="${base}"/><stop offset="77%" stop-color="${base}"/><stop offset="77%" stop-color="${shadow}"/><stop offset="100%" stop-color="${shadow}"/></linearGradient></defs>`;
 }
 function premiumFabricStyle(id,colour){
  return /^#[0-9a-f]{6}$/i.test(colour||'')?` style="fill:url(#${id})"`:'';
@@ -285,7 +279,7 @@ function garmentBodiceSvg(){
  const body=`M542 1005 C499 1012 434 1017 381 1027 Q347 1032 330 1061 Q326 1069 325 1080 Q370 1142 426 1194 ${left} Q627 ${hem+28} ${627+half} ${hem} ${right} Q884 1142 929 1080 Q928 1069 924 1061 Q907 1032 873 1027 C820 1017 755 1012 712 1005 ${opening}Z`;
  if(d.layeredVest)return punjabiVestKurtaSvg(hem,half);
  let a=rigFill('M551 823 H703 C699 888 695 939 699 966 Q701 990 724 1008 L710 1128 H544 L530 1008 Q553 989 555 966 C559 938 555 886 551 823Z','url(#skinFill)')+premiumSurface(body,rigCloth(),'premiumBodice');
- if(t.template==='dress'||t.template==='tunic'){
+ if(!isPremiumToon()&&(t.template==='dress'||t.template==='tunic')){
   // Soft side shadow and light panel give the long garment volume; clipped to the bodice.
   a+=`<defs><clipPath id="dressDepthClip"><path d="${body}"/></clipPath></defs><g clip-path="url(#dressDepthClip)">`+
    `<path d="M${627-half} 1000 C${627-half+42} 1200 ${627-half+30} ${hem-160} ${627-half+72} ${hem} L${627-half} ${hem}Z" fill="${bodyShade(rigCloth(),.16)}" opacity=".5"/>`+

@@ -34,11 +34,11 @@ Do not edit artwork.js directly: it is generated from manifest.json and the SVG 
 
 ## Premium Toon visual standard
 
-Human characters use colour-adaptive skin, hair and fabric shading by default. The selected colour remains the midtone. Bodices, sleeves and standing trousers have self-contained SVG fabric gradients, including a defined shadow transition. Sleeve and leg gradients follow the existing animated surface rather than adding separate moving overlays. Body and arm outlines use a silhouette union without Gaussian blur, preserving the articulated geometry. Headwear retains its original colour and fold paths with stronger pleat contrast. Existing character IDs, saved appearances and motion contracts are unchanged. Further detailed artwork refinements can be made in the source assets independently.
+Premium Toon uses bold ink contours, flat skin and hair colours, and a single hard-edged shadow on clothing. Larger white eye shapes, distinct pupils and simpler mouths keep expressions legible in wide shots. The art retains each character's selected colours, head shape, wardrobe and feature settings. Speech and blinking use the shared character rig across front, three-quarter and profile views.
 
 ## Cinematic Toon visual style
 
-Choose Visual style beneath the camera controls in Character Studio or in the selected human character's Properties in Timeline Studio. Premium Toon remains the default for legacy characters and projects. Cinematic Toon changes the material lighting, using warm highlights, cooler deeper shadows, directional skin/hair gradients and a seven-stop fabric gradient with shadow-side reflected light. The setting is stored per character appearance or timeline actor; undo, save and reload preserve it. Both styles use the same vector paths, joints and speech animation. Animals and props retain their own artwork.
+Choose Visual style beneath the camera controls in Character Studio or in the selected human character's Properties in Timeline Studio. Premium Toon remains the default for legacy characters and projects. Cinematic Toon changes the material lighting, using warm highlights, cooler deeper shadows, directional skin/hair gradients and a seven-stop fabric gradient with shadow-side reflected light. The setting is stored per character appearance or timeline actor; undo, save and reload preserve it. Both styles share body geometry, joints and speech timing. Animals and props retain their own artwork.
 
 ## Rig contracts
 
