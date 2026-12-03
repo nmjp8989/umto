@@ -535,6 +535,33 @@ const result=await p.evaluate(async()=>{
    if(/NaN|Infinity/.test(chunniPath(source,bow,bow.body)))throw Error('Matha tek chunni path is invalid');
   }
  });
+ // Inspect the actual filled path across descent, contact and recovery.
+ const bowCard=assetGridRig.build('sikh-aunty','animation','mathaTek','mathaTek','profileRight');
+ document.body.append(bowCard.node.svg);
+ try{sceneWithState(bowCard.actor,()=>{
+  const fabric=bowCard.node.layers.headwearFront.querySelector('[data-chunni-fabric]');
+  for(const time of [0,.6,1.55,2.5,3.3,4,4.8,5.35,6.25,7.1]){
+   const pose=reactionPose('mathaTek',time);
+   paintCharacterFrame(bowCard.node,pose,pose.body);
+   const tail=chunniPoint(112,320,pose,(pose.body||0)+(pose.postureOffset||0));
+   if(!fabric.isPointInFill(new DOMPoint(tail.x,tail.y)))throw Error('Chunni tail folded out of its fill at '+time);
+   const length=fabric.getTotalLength();
+   for(let sample=0;sample<160;sample++){
+    const point=fabric.getPointAtLength(length*sample/160);
+    if(210+point.y*5>mathaGround+1)throw Error('Chunni hem passed the floor at '+time);
+   }
+  }
+  const travel=(material,x,y)=>{
+   state.fabricDrape=material;
+   const positions=Array.from({length:12},(_,i)=>chunniPoint(x,y,reactionPose('walk',i*.1)).x);
+   return Math.max(...positions)-Math.min(...positions);
+  };
+  const light=travel('light',111,326),structured=travel('structured',111,326);
+  if(light<21||light<structured*1.9||
+     Math.abs(travel('light',90,170)-travel('structured',90,170))>.001){
+   throw Error('Fabric weights must change hem travel while leaving the shoulder pinned');
+  }
+ });}finally{bowCard.node.svg.remove();}
  const chunni=await checkChunniDrape();
  for(const hair of ['indianSilky','indianWaves','indianPonytail','indianSideBraid','indianTwinBraids','indianJasmine'])for(const view of ['front','left','right','profileLeft']){state.hair=hair;cameraView=view;render();if(!document.querySelector('#frontHair path'))throw Error('Missing long hair');}
  if(premadeCharacters.filter(p=>p.id.startsWith('india-')).length!==8)throw Error('Indian presets missing');

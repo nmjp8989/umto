@@ -103,6 +103,9 @@ function drawDesigns(){
  document.getElementById('glassesSettings').hidden=feature!=='glasses';
  const chunniSettings=document.getElementById('chunniSettings');
  chunniSettings.hidden=feature!=='headwear'||state.headwear!=='chunni';
+ const fabricSettings=document.getElementById('fabricSettings');
+ fabricSettings.hidden=!(usesSoftChunni()&&feature==='headwear'||['shirt','dress'].includes(feature)||feature==='bottom'&&bottomProfile().skirt);
+ document.getElementById('fabricDrape').value=Object.hasOwn(fabricMaterials,state.fabricDrape)?state.fabricDrape:'auto';
  document.getElementById('chunniStyle').options[0].disabled=!!garmentDesign().wovenSuit;
  document.getElementById('chunniStyle').value=usesSoftChunni()&&state.chunniStyle==='original'?'everyday':state.chunniStyle;
  document.getElementById('chunniBorderColour').value=state.chunniBorderColour;
@@ -132,12 +135,20 @@ chunniSettings.innerHTML=`<label>Chunni style <select id="chunniStyle">${Object.
  <label class="colorLabel">Border colour <input id="chunniBorderColour" type="color"></label>
  <label>Wind <input id="chunniWind" type="range" min="-100" max="100" step="5" value="0"></label>`;
 document.getElementById('designs').before(chunniSettings);
-chunniSettings.querySelector('#chunniStyle').onchange=e=>{checkpoint();state.chunniStyle=e.target.value;render();};
+chunniSettings.querySelector('#chunniStyle').onchange=e=>{checkpoint();state.chunniStyle=e.target.value;updateApp();};
 for(const key of ['chunniBorderColour','chunniWind']){
  const input=document.getElementById(key);
  input.onpointerdown=checkpoint;
  input.oninput=()=>{state[key]=key==='chunniWind'?Number(input.value):input.value;render();};
 }
+const fabricSettings=document.createElement('div');
+fabricSettings.id='fabricSettings';fabricSettings.hidden=true;
+fabricSettings.innerHTML=`<label>Fabric <select id="fabricDrape">${Object.entries(fabricMaterials).map(([key,material])=>
+ `<option value="${key}">${material.label}</option>`).join('')}</select></label>`;
+document.getElementById('designs').before(fabricSettings);
+fabricSettings.querySelector('select').onchange=e=>{
+ checkpoint();state.fabricDrape=e.target.value;render();
+};
 const framingRow=document.createElement('div');framingRow.className='camera-row';framingRow.innerHTML='<span class="camera-label">FRAMING</span><div class="camera-options" role="group" aria-label="Character framing"><button data-framing="head">Headshot</button><button data-framing="full">Full body</button></div>';cameraRow.before(framingRow);
 framingRow.querySelectorAll('button').forEach(b=>b.onclick=()=>{checkpoint();state.framing=b.dataset.framing;render()});
 const bottomSettings=document.createElement('div');bottomSettings.id='bottomSettings';bottomSettings.hidden=true;bottomSettings.innerHTML='<label class="colorLabel" style="margin:0 0 15px">Shoe colour <input id="shoeColor" type="color" aria-label="Shoe colour"></label>';document.getElementById('designs').before(bottomSettings);
@@ -534,7 +545,7 @@ function saveCurrentCharacter(){
 document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';switchStudioMode('characters');}};
 
 document.getElementById('saveCharacter').onclick=()=>{try{localStorage.setItem('anitoons-character-v21',JSON.stringify(state));saveCurrentCharacter()}catch{document.getElementById('saveStatus').textContent='Device storage unavailable — use Save rig JSON below'}};
-try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(k==='talkGestures'){state[k]=saved[k]}else if(['gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='chunniStyle'?chunniStyles[saved[k]]:k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','beardColour','moustacheColour','facialHairColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}
+try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(k==='talkGestures'){state[k]=saved[k]}else if(['gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='fabricDrape'?Object.hasOwn(fabricMaterials,saved[k]):k==='chunniStyle'?chunniStyles[saved[k]]:k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','beardColour','moustacheColour','facialHairColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}
 // Migrate existing separately selected facial hair without discarding the saved look.
 if(state.facialHair==='none'&&(state.beard!=='none'||state.moustache!=='none')){const match=Object.entries(facialHairLooks).find(([,v])=>v.beard===state.beard&&v.moustache===state.moustache);if(match)state.facialHair=match[0];else{facialHairLooks.savedCustom={label:'Saved custom look',beard:state.beard,moustache:state.moustache};catalogs.facialHair.savedCustom='Saved custom look';state.facialHair='savedCustom'}state.facialHairColour=state.beard!=='none'?state.beardColour:state.moustacheColour}
 document.getElementById('width').value=state.width;document.getElementById('position').value=state.position;

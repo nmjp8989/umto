@@ -355,7 +355,13 @@ function poseWalkingGarment(seconds,root=document,weight=1){
  const phase=seconds*Math.PI*2/1.2;
  const profile=artworkView()==='profileLeft';
  const kneeReach=profile?bodyHeight()*Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
- const sway=12*Math.sin(phase)*weight,flutter=5*Math.sin(phase*2)*weight;
+ const material=fabricMaterial('garment');
+ const length=garmentTemplate().hem;
+ const flowing=garmentDesign().wovenSuit||state.fabricDrape!=='auto'||length>=1670||bottomProfile().skirt;
+ const response=flowing?material.swing/65:1;
+ const wave=flowing?phase-material.delay*Math.PI*2/1.2:phase;
+ const sway=(flowing?22:12)*response*Math.sin(wave)*weight;
+ const flutter=(flowing?8:5)*response*Math.sin(2*wave-.28)*weight;
  for(const group of groups){const hem=+group.dataset.clothHem||garmentTemplate().hem;
  const progress=y=>Math.max(0,Math.min(1,(y-1400)/Math.max(120,hem-1400)));
  // Let the leading edge drape over the advancing knee; keep the shoulder
@@ -363,7 +369,7 @@ function poseWalkingGarment(seconds,root=document,weight=1){
  const clothX=(x,y)=>{
   const q=progress(y),swing=sway*q+(x-627)*.035*q*weight*(1-Math.cos(phase*2));
   const front=Math.max(0,Math.min(1,(690-x)/280));
-  const drape=profile?UmtoMotion.smooth((y-1450)/270)*front*kneeReach*.78:0;
+  const drape=profile?UmtoMotion.smooth((y-1450)/270)*front*kneeReach*.88:0;
   return x+swing-drape;
  };
  const counts={M:2,L:2,H:1,V:1,C:6,Q:4,S:4,T:2,Z:0};

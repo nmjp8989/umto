@@ -13,7 +13,7 @@ let activeTab='mouth',demo=null;
 
 
 const {hairBack,hairFront,ears}=globalThis.UmtoArtwork;
-const state={visualStyle:'premium',gestureSide:-1,armPose:'rest',talkGestures:true,framing:'full',pose:'relaxed',trouserColour:'#34465d',shoeColour:'#f6f2e9',head:'balanced',headSize:100,gazeX:0,gazeY:0,glasses:'none',glassesColour:'#242424',lensColour:'#6c5040',lensOpacity:20,mouth:'closed',eyes:'open',brows:'neutral',nose:'soft',hair:'bun',ears:'round',width:110,position:5,mouthStyle:'soft',eyeStyle:'naturalSoft',headwear:'none',headwearColour:'#2b2727',chunniStyle:'original',chunniBorderColour:'#edcda2',chunniWind:0,beard:'none',moustache:'none',beardColour:'#2b2727',moustacheColour:'#2b2727',facialHair:'none',facialHairColour:'#2b2727'};
+const state={visualStyle:'premium',gestureSide:-1,armPose:'rest',talkGestures:true,framing:'full',pose:'relaxed',trouserColour:'#34465d',shoeColour:'#f6f2e9',head:'balanced',headSize:100,gazeX:0,gazeY:0,glasses:'none',glassesColour:'#242424',lensColour:'#6c5040',lensOpacity:20,mouth:'closed',eyes:'open',brows:'neutral',nose:'soft',hair:'bun',ears:'round',width:110,position:5,mouthStyle:'soft',eyeStyle:'naturalSoft',headwear:'none',headwearColour:'#2b2727',chunniStyle:'original',chunniBorderColour:'#edcda2',chunniWind:0,fabricDrape:'auto',beard:'none',moustache:'none',beardColour:'#2b2727',moustacheColour:'#2b2727',facialHair:'none',facialHairColour:'#2b2727'};
 const catalogs={mouth:mouthNames,eyes:{open:'Open',sleepy:'Sleepy',closed:'Closed',surprised:'Wide',left:'Look left',right:'Look right',happy:'Happy'},brows:{neutral:'Neutral',raised:'Raised',angry:'Angry',worried:'Worried',sad:'Sad',oneRaised:'One raised'},nose:{soft:'Soft',button:'Button',petite:'Petite'},hair:{bun:'High bun',long:'Long waves',crop:'Short crop'},ears:{round:'Round',small:'Small',pointed:'Pointed'},mood:{neutral:'Neutral',smile:'Happy',surprise:'Surprised',anger:'Angry',sleepy:'Sleepy',sad:'Sad'}};
 catalogs.hair={...globalThis.UmtoArtwork.hairLabels};
 const hairSections={all:'All',girls:'Girls',boys:'Boys'};
@@ -107,7 +107,7 @@ function bowPoint(x,y,angle){
 // Blend the crown's head motion into the torso projection below the jaw.
 // The same deformation follows the woven scarf to its hem and holds the
 // stock scarf edges at the shoulder drape's anchors.
-function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
+function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView(),project=bodySurfaceProjection(view)){
  const sourceX=377+x*5,sourceY=210+y*5,turn=cameraDirections[view]||0;
  const preset=headPresets[state.head]||headPresets.balanced;
  const size=Math.max(75,Math.min(103,state.headSize??100))/100;
@@ -125,34 +125,31 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView()){
  const awayFromWaist=fixedY-bodyOffset-profileWaistY();
  const ribLift=awayFromWaist*(pose.waistBreath||0);
  const torsoScale=1+(pose.waistBreath||0);
- let fixedX=627+(bodySurfaceProjection(view)(sourceX,sourceY)-627)*bodyScale/torsoScale+
+ let fixedX=627+(project(sourceX,sourceY)-627)*bodyScale/torsoScale+
   (pose.waistLean||0)*awayFromWaist;
  fixedY+=ribLift;
+ const soft=usesSoftChunni(),material=soft?fabricMaterial('chunni'):null;
+ const drop=pose.matha?.drop||0,shift=pose.matha?.shift||0;
  if(pose.waistPitch){
-  const drop=pose.matha?.drop||0;
-  ({x:fixedX,y:fixedY}=bowPoint(fixedX,fixedY-drop,pose.waistPitch));
-  fixedY+=drop;fixedX+=pose.matha?.shift||0;
- }
- const t=Math.max(0,Math.min(1,(sourceY-830)/205)),weight=t*t*(3-2*t);
- if(usesSoftChunni()){
-  const profile=useSideBodice(view),loose=UmtoMotion.smooth((sourceY-1180)/690);
-  const phase=(pose.fabricTime||0)*2.45-(sourceY-1180)*.004;
-  const wind=Math.max(-1,Math.min(1,(state.chunniWind||0)/100));
-  const bias=profile?-1:(x<50?-1:1);
-  const follow=(pose.fabricFollow||0)*8+Math.sin(phase)*4+(pose.fabricTalking?2.5*Math.sin(phase*1.7):0);
-  fixedX+=loose*(follow+wind*(24+13*Math.sin(phase))+bias*4*Math.sin(phase*.86));
-  fixedY+=loose*(2*Math.cos(phase)+Math.abs(wind)*6*Math.sin(phase+.7));
-  if(pose.waistPitch){
-   // Rotate only the attached part with the waist. The hanging span
-   // progressively gives back that rotation and settles under gravity.
-   const pitch=pose.waistPitch*Math.PI/180;
-   const hang=Math.max(0,sourceY-1140)*bodyHeight()*.73*loose;
-   fixedX+=Math.sin(pitch)*hang;
-   const drop=(1-Math.cos(pitch))*hang;
-   const room=pose.matha?Math.max(0,mathaGround-8-fixedY):Infinity;
-   fixedY+=Math.min(drop,room);
+  const span=Math.max(0,(sourceY-1190)*bodyHeight());
+  if(soft&&span){
+   const centre=627+(project(useSideBodice(view)?884:627,sourceY)-627)*bodyScale/torsoScale;
+   ({x:fixedX,y:fixedY}=bowedChunniPoint(fixedX,fixedY,span,centre,drop,pose.waistPitch,material));
+  }else{
+   ({x:fixedX,y:fixedY}=bowPoint(fixedX,fixedY-drop,pose.waistPitch));
+   fixedY+=drop;
   }
  }
+ if(soft){
+  const offset=chunniFabricOffset(x,sourceY,pose,view,material);
+  fixedX+=offset.x;fixedY+=offset.y;
+  if(pose.matha||pose.postureOffset){
+   const side=useSideBodice(view)?1:UmtoMotion.clamp((x-50)/60,-1,1);
+   ({x:fixedX,y:fixedY}=settleChunniOnFloor(fixedX,fixedY,side));
+  }
+ }
+ fixedX+=shift;
+ const t=UmtoMotion.smooth((sourceY-830)/205),weight=t;
  return {x:(movingX+(fixedX-movingX)*weight-377)/5,y:(movingY+(fixedY-movingY)*weight-210)/5};
 }
 function mapRigPath(source,point){
@@ -168,10 +165,14 @@ function mapRigPath(source,point){
  return out.join(' ');
 }
 function chunniPath(source,pose={},bodyOffset=0,view=artworkView()){
- return mapRigPath(source,(x,y)=>chunniPoint(x,y,pose,bodyOffset,view));
+ const project=bodySurfaceProjection(view);
+ return mapRigPath(source,(x,y)=>chunniPoint(x,y,pose,bodyOffset,view,project));
 }
 function projectedChunniSvg(original,view){
- return original.replace(/ d="([^"]+)"/g,(_,source)=>` data-chunni-source="${source}" d="${chunniPath(source,{},0,view)}"`);
+ return original.replace(/ d="([^"]+)"/g,(_,d)=>{
+  const source=usesSoftChunni()?fabricPathSegments(d):d;
+  return ` data-chunni-source="${source}" d="${chunniPath(source,{},0,view)}"`;
+ });
 }
 function poseChunniDrape(layers,pose,bodyOffset=0){
  for(const id of ['headwearBack','headwearFront']){
@@ -538,6 +539,7 @@ function reactionPose(key,seconds,period=3.6,release=3){
   pose.hairFollow=UmtoMotion.clamp((previous.angle-pose.angle)*.62+(previous.x-pose.x)*.048,-4.5,4.5);
  }
  pose.fabricTime=seconds;
+ if(key==='walk')pose.fabricWalk=seconds;
  pose.fabricTalking=key==='talk'||key==='explain'||key.startsWith('explain');
  pose.fabricFollow=key==='walk'?1.8*Math.sin((seconds-.16)*Math.PI*4/1.2):(pose.hairFollow||0)*.28-(pose.yaw||0)*.06;
  return pose;
