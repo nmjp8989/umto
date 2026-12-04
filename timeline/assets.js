@@ -9,7 +9,8 @@ const left = view => view === 'left' || view === 'profileLeft';
 export const props = new Map([
   ['prop-kawasaki', { name: 'Kawasaki Z900RS SE', file: 'kawasaki', fit: [1.12, 41, 83, 203, 161, 178, 112, 270, 82, 158, 188] }],
   ['prop-bajaj-scooter', { name: 'Bajaj Chetak', file: 'bajaj-scooter', fit: [1.35, 28.5, 96, 213, 155, 189, 138, 281, 88, 152, 195] }],
-  ['prop-hero-honda', { name: 'Hero Honda Splendor Pro Classic', file: 'hero-honda', fit: [1.18, 38, 87, 206, 158, 179, 129, 270, 88, 152, 186] }]
+  ['prop-hero-honda', { name: 'Hero Honda Splendor Pro Classic', file: 'hero-honda', fit: [1.18, 38, 87, 206, 158, 179, 129, 270, 88, 152, 186] }],
+  ['prop-taxi', { name: 'Taxi', file: 'taxi', sideOnly: true, rideable: false }]
 ]);
 export const animalAction = mode => 'animal-motion-' + mode;
 
@@ -96,6 +97,81 @@ export function motorcycle(entry, view, preview, fail) {
     tread = drawing.querySelector('[data-wheel-tread]');
     instance.paint({ distance: lastDistance });
     svg.dataset.wheelsReady = 'true';
+  }).catch(fail);
+  return instance;
+}
+
+// Side-view Ambassador taxi. Keep the original artwork intact and animate its wheel groups.
+export function taxi(entry, view, preview, fail) {
+  const mirrored = left(view);
+  const scale = .85;
+  const [minX, minY, width, height] = [110, 158, 575, 274];
+  const ground = 430 - minY;
+  const svg = node('svg', { overflow: 'visible' });
+  const art = node('g');
+  if (mirrored) art.setAttribute('transform', 'translate(' + (width * scale) + ' 0) scale(-1 1)');
+  svg.append(art);
+  const source = new URL('./props/' + entry.file + '-side.svg?v=1', import.meta.url).href;
+  const wheels = new Map();
+  let lastDistance = 0;
+  const instance = {
+    node: { svg }, origin: 0, groundOffset: 0, preview, paintPosition() {},
+    paint(sample) {
+      lastDistance = sample.distance ?? (sample.motion === 'prop-move' ? sample.seconds * 100 : 0);
+      const angle = lastDistance * (mirrored ? -1 : 1) / (43 * scale) * 180 / Math.PI;
+      for (const [cx, wheel] of wheels) {
+        wheel.setAttribute('transform', 'rotate(' + (angle % 360) + ' ' + cx + ' 386)');
+      }
+    }
+  };
+  place(instance, width * scale, height * scale, ground * scale);
+  if (!propArt.has(source)) propArt.set(source, fetch(source).then(response => {
+    if (!response.ok) throw Error('Taxi artwork unavailable');
+    return response.text();
+  }).then(text => {
+    const root = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
+    if (root.localName !== 'svg') throw Error('Invalid taxi artwork');
+    return root;
+  }).catch(error => {
+    propArt.delete(source);
+    throw error;
+  }));
+  propArt.get(source).then(root => {
+    const drawing = node('g', { transform: `scale(${scale}) translate(${-minX} ${-minY})`, 'aria-hidden': 'true' });
+    const letters = node('g');
+    if (mirrored) letters.setAttribute('transform', 'translate(775 0) scale(-1 1)');
+    for (const child of root.children) {
+      const part = document.importNode(child, true);
+      const id = part.getAttribute('id') ?? '';
+      // The supplied artwork has no linked IDs; avoid duplicates when several taxis are present.
+      part.removeAttribute('id');
+      const match = /^(rear|front)-(tire|sidewall-ring|steel-rim|chrome-hubcap|hub-emblem)$/.exec(id);
+      if (match) {
+        const cx = match[1] === 'rear' ? 236 : 556;
+        if (!wheels.has(cx)) {
+          const wheel = node('g', { 'data-taxi-wheel': match[1] });
+          wheels.set(cx, wheel);
+          drawing.append(wheel);
+        }
+        wheels.get(cx).append(part);
+      } else if (id.startsWith('roof-sign-')) {
+        if (!letters.parentNode) drawing.append(letters);
+        letters.append(part);
+      } else {
+        drawing.append(part);
+      }
+    }
+    // Small rim details make the otherwise concentric wheel rotation visible.
+    for (const [cx, wheel] of wheels) {
+      for (let i = 0; i < 5; i++) {
+        const a = i * Math.PI * 2 / 5;
+        wheel.append(node('circle', { cx: cx + 18 * Math.cos(a), cy: 386 + 18 * Math.sin(a), r: 2, fill: '#64748B' }));
+      }
+    }
+    art.replaceChildren(drawing);
+    instance.paint({ distance: lastDistance });
+    svg.dataset.wheelsReady = 'true';
+    svg.dataset.assetReady = 'true';
   }).catch(fail);
   return instance;
 }

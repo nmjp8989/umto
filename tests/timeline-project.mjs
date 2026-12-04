@@ -187,3 +187,17 @@ test('wheel travel follows the path, holds at a stop and reverses when backing u
   assert.equal(evaluateActor(bike, 32).distance, 60);
   assert.equal(evaluateActor(bike, 41).distance, 40);
 });
+
+
+test('taxi persists as a movable prop without the motorcycle rider pose', () => {
+  const project = sampleProject();
+  const taxi = { ...makeActor('prop-taxi', 300, 'taxi'), view: 'profileRight',
+    clips: [{ id: 'taxi-drive', kind: 'prop-move', view: 'profileRight', start: 0, length: 17,
+      to: { x: 460, y: 626 } }] };
+  project.scenes[0].actors.push(taxi);
+  assert.deepEqual(load(project), project);
+  assert.equal(evaluateActor(taxi, 8).distance, 80);
+  assert.equal(evaluateActor(taxi, 20).distance, 160);
+  taxi.rider = 'meher';
+  assert.throws(() => load(project), /not a valid/);
+});

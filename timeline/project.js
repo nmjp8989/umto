@@ -235,7 +235,7 @@ export function parseProject(text, { presets, sets, animations = motionLabels } 
       const { id, preset, x, view, y, rider, visualStyle } = actor ?? {};
       if (!identifier(id) || ids.has(id) || !identifier(preset) || (presets && !presets.has(preset)) ||
           !number(x, 85, 1195) || (y !== undefined && !number(y, stageBounds.top, stageBounds.bottom)) || !Object.hasOwn(viewLabels, view)) invalid();
-      if (rider !== undefined && (!identifier(rider) || !preset.startsWith('prop-'))) invalid();
+      if (rider !== undefined && (!identifier(rider) || !preset.startsWith('prop-') || preset === 'prop-taxi')) invalid();
       if (visualStyle !== undefined && (!Object.hasOwn(visualStyleLabels, visualStyle) || /^(prop|animal)-/.test(preset))) invalid();
       ids.add(id);
       return { id, preset, x, ...(visualStyle === undefined ? {} : { visualStyle }), ...(rider === undefined ? {} : { rider }), ...(y === undefined ? {} : { y }), view, clips: readTrack(actor.clips, frames, clipIds) };

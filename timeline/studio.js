@@ -1,8 +1,8 @@
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=12';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=13';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
-import { animal, animalAction, animalCatalogue, motorcycle, props } from './assets.js?v=2';
+import { animal, animalAction, animalCatalogue, motorcycle, taxi, props } from './assets.js?v=3';
 
 const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
@@ -41,8 +41,9 @@ let animals = new Map();
 let animalPlayer;
 const isAsset = preset => animals.has(preset) || props.has(preset);
 const assetViews = [['profileRight', 'Original'], ['profileLeft', 'Mirrored']];
-const viewsFor = preset => animals.has(preset) ? assetViews : props.has(preset) ?
+const viewsFor = preset => animals.has(preset) || props.get(preset)?.sideOnly ? assetViews : props.has(preset) ?
   [['front', 'Front'], ...assetViews] : Object.entries(viewLabels);
+const rideableProp = preset => props.has(preset) && props.get(preset).rideable !== false;
 const propMove = 'prop-move';
 const actionChoices = (preset, expression) => {
   if (animals.has(preset)) return expression ? [] : animals.get(preset).modes.map(mode =>
@@ -84,7 +85,7 @@ const say = text => {
 const saveStatus = text => { el('autosave').textContent = text; };
 const actorName = actor => people.get(actor.preset) ?? 'Character';
 const assetView = (preset, view, preview, fail) => props.has(preset) ?
-  motorcycle(props.get(preset), view, preview, fail) :
+  (props.get(preset).sideOnly ? taxi : motorcycle)(props.get(preset), view, preview, fail) :
   animal(animalPlayer, animals.get(preset), view, preview, fail);
 const options = (select, pairs, value) => {
   select.replaceChildren(...pairs.map(([key, name]) => new Option(name, key)));
@@ -488,7 +489,7 @@ function inspect(rebuild = true) {
     el('actor-style-field').hidden = isAsset(actor.preset);
     options(el('actor-style'), Object.entries(visualStyleLabels), actor.visualStyle ?? 'premium');
     el('actor-x').value = actor.x;
-    const bike = props.has(actor.preset);
+    const bike = rideableProp(actor.preset);
     const mount = bikeForRider(actor.id);
     el('rider-field').hidden = !bike;
     el('riding-status').hidden = !mount;
@@ -744,7 +745,7 @@ el('actor-style').onchange = () => {
 };
 el('bike-rider').onchange = () => {
   const bike = selectedActor();
-  if (!bike || !props.has(bike.preset)) return;
+  if (!bike || !rideableProp(bike.preset)) return;
   const rider = el('bike-rider').value;
   change(() => {
     if (rider) bike.rider = rider;
