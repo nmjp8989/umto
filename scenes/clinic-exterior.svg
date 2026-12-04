@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800">
+<title>Village clinic exterior</title>
+<rect width="1280" height="800" fill="#dbe9ef"/>
+<path d="M0 474 Q120 445 260 480 T550 465 T880 470 T1280 455 V550 H0Z" fill="#b7caa6"/>
+<rect y="540" width="1280" height="260" fill="#c6b9a0"/>
+<path d="M0 622 H1280 V800 H0Z" fill="#abaea9"/>
+<path d="M0 621 H1280" stroke="#f0e6cf" stroke-width="9"/>
+<rect x="282" y="150" width="730" height="394" rx="5" fill="#e9e1c9" stroke="#b8aa90" stroke-width="3"/>
+<path d="M257 151 H1036 L1006 116 H289Z" fill="#76938a"/>
+<path d="M281 316 H1011" stroke="#c8b996" stroke-width="8"/>
+<rect x="456" y="175" width="382" height="92" rx="8" fill="#f9f5e8" stroke="#73958c" stroke-width="3"/>
+<path d="M478 207 H504 V192 H522 V207 H548 V225 H522 V241 H504 V225 H478Z" fill="#bc544c"/>
+<text x="695" y="211" text-anchor="middle" font-family="Noto Sans Gurmukhi, sans-serif" font-size="28" font-weight="bold" fill="#38685e">ਪਿੰਡ ਦਾ ਦਵਾਖਾਨਾ</text>
+<text x="695" y="240" text-anchor="middle" font-family="sans-serif" font-size="17" letter-spacing="2" fill="#38685e">VILLAGE CLINIC</text>
+<rect x="574" y="337" width="152" height="207" rx="4" fill="#748e87" stroke="#536e68" stroke-width="5"/>
+<rect x="587" y="348" width="126" height="88" fill="#c8e0dd"/>
+<path d="M650 347 V435 M579 444 H722" stroke="#536e68" stroke-width="4"/>
+<circle cx="696" cy="474" r="5" fill="#e7d0a0"/>
+<rect x="326" y="344" width="155" height="119" rx="5" fill="#92b4b1" stroke="#738b84" stroke-width="6"/>
+<path d="M404 347 V461 M327 404 H480" stroke="#dfe9d7" stroke-width="5"/>
+<rect x="812" y="344" width="155" height="119" rx="5" fill="#92b4b1" stroke="#738b84" stroke-width="6"/>
+<path d="M890 347 V461 M813 404 H966" stroke="#dfe9d7" stroke-width="5"/>
+<path d="M546 544 H755 L784 567 H520Z" fill="#b7ab95" stroke="#a19784" stroke-width="2"/>
+<path d="M520 568 H784 L815 591 H493Z" fill="#c5bba7" stroke="#a19784" stroke-width="2"/>
+<g stroke="#788566" stroke-width="4" stroke-linecap="round"><path d="M138 533 Q121 476 105 452 M138 533 Q146 474 166 453 M138 533 Q172 487 190 481" fill="none"/><path d="M1121 533 Q1106 474 1088 454 M1121 533 Q1131 477 1154 452 M1121 533 Q1158 486 1177 482" fill="none"/></g>
+<g fill="#7fa077"><ellipse cx="111" cy="459" rx="17" ry="32" transform="rotate(-30 111 459)"/><ellipse cx="166" cy="460" rx="17" ry="32" transform="rotate(27 166 460)"/><ellipse cx="185" cy="483" rx="17" ry="31" transform="rotate(45 185 483)"/><ellipse cx="1094" cy="459" rx="17" ry="32" transform="rotate(-30 1094 459)"/><ellipse cx="1154" cy="460" rx="17" ry="32" transform="rotate(27 1154 460)"/><ellipse cx="1174" cy="483" rx="17" ry="31" transform="rotate(45 1174 483)"/></g>
+<path d="M104 512 H175 L162 555 H117Z M1087 512 H1158 L1145 555 H1100Z" fill="#ac7458" stroke="#91614b" stroke-width="3"/>
+</svg>

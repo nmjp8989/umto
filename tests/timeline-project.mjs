@@ -6,7 +6,7 @@ import { evaluateActor, evaluateCamera, fitClip, makeActor, makeCamera, makeScen
   openSpace, parseProject, sampleProject, sceneAt } from '../timeline/project.js';
 
 const camera = globalThis.UmtoCamera;
-const load = value => parseProject(JSON.stringify(value));
+const load = value => parseProject(JSON.stringify(value), { animations: { idle: 'Idle', walk: 'Walk', wave: 'Wave', explain: 'Explain', smile: 'Smile', dialogue: 'Dialogue', 'prop-move': 'Move prop' } });
 
 test('visual style is saved per character and legacy projects remain Premium Toon', () => {
   const project = sampleProject();

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline Studio · Umto</title>
-<link rel="stylesheet" href="studio.css?v=6">
+<link rel="stylesheet" href="studio.css?v=7">
 <script defer src="../scenes/catalog.js"></script>
 <script defer src="../missions/delivery-camera.js"></script>
 <script defer src="../missions/native-character-player.js"></script>
-<script type="module" src="studio.js?v=25"></script>
+<script type="module" src="studio.js?v=26"></script>
 </head>
 <body>
 <header class="masthead">
@@ -22,7 +22,7 @@
   </div>
   <details class="project-menu">
    <summary>Project <span aria-hidden="true">⌄</span></summary>
-   <div class="menu"><button id="open" type="button">Open project…</button><button id="save" type="button">Download project</button></div>
+   <div class="menu"><button id="open" type="button">Open project…</button><button id="open-story" type="button">Open story: The Hundred-Rupee Ride</button><button id="save" type="button">Download project</button></div>
   </details>
   <input id="file" type="file" accept=".json,application/json" hidden>
  </div>
@@ -52,6 +52,7 @@
   <div class="section-bar"><h1 id="preview-name">Scene preview</h1><span id="shot" class="shot">Wide shot</span></div>
   <div class="stage">
    <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated scene preview"><g id="set"></g><g id="actor"></g></svg>
+   <p id="story-subtitle" lang="pa" hidden></p>
    <p id="loading" role="status">Loading characters…</p>
   </div>
   <p id="placement-hint" class="placement-hint" hidden></p>
@@ -63,6 +64,7 @@
    </div>
    <div class="transport-end">
     <select id="playback" aria-label="Playback range"><option value="project">Entire project</option><option value="scene">This scene</option></select>
+    <label class="loop"><input id="show-subtitles" type="checkbox"> Subtitles</label>
     <label class="loop"><input id="loop" type="checkbox"> Loop</label>
    </div>
   </div>

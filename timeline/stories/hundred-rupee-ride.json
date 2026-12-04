@@ -1,0 +1,2048 @@
+{
+  "version": 2,
+  "scenes": [
+    {
+      "id": "opening",
+      "name": "01 · ਸੌ ਰੁਪਏ ਦੀ ਸਵਾਰੀ | The Hundred-Rupee Ride",
+      "set": "village-courtyard",
+      "frames": 958,
+      "actors": [
+        {
+          "id": "baldev",
+          "preset": "elder-baldev",
+          "x": 430,
+          "visualStyle": "cinematic",
+          "y": 626,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-2",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 60,
+              "length": 192,
+              "text": "ਮੇਹਰ ਪੁੱਤ, ਡਾਕਟਰ ਨੇ ਗਿਆਰਾਂ ਵਜੇ ਬੁਲਾਇਆ ਹੈ। ਪਰ ਜੇਬ ਵਿੱਚ ਸਿਰਫ਼ ਸੌ ਰੁਪਏ ਨੇ।"
+            },
+            {
+              "id": "clip-3",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "clip-4",
+              "kind": "worried",
+              "view": "right",
+              "start": 60,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-10",
+              "kind": "listen",
+              "view": "right",
+              "start": 266,
+              "length": 72
+            },
+            {
+              "id": "clip-12",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 497,
+              "length": 216,
+              "text": "ਰੱਬ ਕਰੇ ਪੁੱਤ, ਅੱਜ ਦਵਾਈ ਵੀ ਮਿਲ ਜਾਵੇ ਤੇ ਘਰ ਮੁੜਨ ਦਾ ਕਿਰਾਇਆ ਵੀ ਬਚ ਜਾਵੇ।"
+            },
+            {
+              "id": "clip-13",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 497,
+              "length": 91
+            },
+            {
+              "id": "clip-14",
+              "kind": "worried",
+              "view": "right",
+              "start": 497,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-20",
+              "kind": "listen",
+              "view": "right",
+              "start": 727,
+              "length": 72
+            },
+            {
+              "id": "clip-22",
+              "kind": "walk",
+              "view": "profileRight",
+              "start": 886,
+              "length": 72,
+              "from": {
+                "x": 430,
+                "y": 626
+              },
+              "to": {
+                "x": 610,
+                "y": 626
+              }
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 765,
+          "visualStyle": "cinematic",
+          "y": 636,
+          "view": "left",
+          "clips": [
+            {
+              "id": "clip-5",
+              "kind": "listen",
+              "view": "left",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "clip-7",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 266,
+              "length": 216,
+              "text": "ਬਾਬਾ ਜੀ, ਫ਼ਿਕਰ ਨਾ ਕਰੋ। ਮੈਂ ਤੁਹਾਡੇ ਨਾਲ ਚੱਲਦੀ ਹਾਂ। ਕੋਈ ਨਾ ਕੋਈ ਚੰਗਾ ਬੰਦਾ ਜ਼ਰੂਰ ਮਿਲੇਗਾ।"
+            },
+            {
+              "id": "clip-8",
+              "kind": "explainHeart",
+              "view": "left",
+              "start": 266,
+              "length": 91
+            },
+            {
+              "id": "clip-9",
+              "kind": "determined",
+              "view": "left",
+              "start": 266,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-15",
+              "kind": "listen",
+              "view": "left",
+              "start": 497,
+              "length": 72
+            },
+            {
+              "id": "clip-17",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 727,
+              "length": 144,
+              "text": "ਚਲੋ, ਪਹਿਲਾਂ ਚੌਕ ਵਿੱਚ ਟੈਕਸੀ ਵਾਲੇ ਭਾਜੀ ਨੂੰ ਪੁੱਛਦੇ ਹਾਂ।"
+            },
+            {
+              "id": "clip-18",
+              "kind": "explainRight",
+              "view": "left",
+              "start": 727,
+              "length": 91
+            },
+            {
+              "id": "clip-19",
+              "kind": "smile",
+              "view": "left",
+              "start": 727,
+              "length": 144,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-23",
+              "kind": "walk",
+              "view": "profileRight",
+              "start": 886,
+              "length": 72,
+              "from": {
+                "x": 765,
+                "y": 636
+              },
+              "to": {
+                "x": 970,
+                "y": 636
+              }
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "clip-1",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "baldev",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 13
+        },
+        {
+          "id": "clip-6",
+          "kind": "medium",
+          "start": 60,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "baldev",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-11",
+          "kind": "two-shot",
+          "start": 266,
+          "length": 230,
+          "move": "cut",
+          "follow": false,
+          "target": "meher",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-16",
+          "kind": "close-up",
+          "start": 497,
+          "length": 230,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "baldev",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-21",
+          "kind": "medium",
+          "start": 727,
+          "length": 158,
+          "move": "cut",
+          "follow": false,
+          "target": "meher",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-24",
+          "kind": "wide",
+          "start": 886,
+          "length": 72,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "baldev",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 15
+        }
+      ]
+    },
+    {
+      "id": "fare",
+      "name": "02 · ਪੰਜ ਸੌ ਦਾ ਕਿਰਾਇਆ | At the taxi stand",
+      "set": "street",
+      "frames": 1128,
+      "actors": [
+        {
+          "id": "taxi",
+          "preset": "prop-black-taxi",
+          "x": 965,
+          "y": 610,
+          "view": "profileRight",
+          "clips": []
+        },
+        {
+          "id": "navdeep",
+          "preset": "adult-arjan",
+          "x": 655,
+          "visualStyle": "cinematic",
+          "y": 635,
+          "view": "left",
+          "clips": [
+            {
+              "id": "clip-31",
+              "kind": "listen",
+              "view": "left",
+              "start": 72,
+              "length": 72
+            },
+            {
+              "id": "clip-33",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 278,
+              "length": 192,
+              "text": "ਪੰਜ ਸੌ ਰੁਪਏ ਲੱਗਣਗੇ, ਬਾਬਾ ਜੀ। ਅੱਜ ਭੀੜ ਬਹੁਤ ਹੈ। ਘੱਟ ਨਹੀਂ ਹੋਣੇ।"
+            },
+            {
+              "id": "clip-34",
+              "kind": "explainCount",
+              "view": "left",
+              "start": 278,
+              "length": 91
+            },
+            {
+              "id": "clip-35",
+              "kind": "proud",
+              "view": "left",
+              "start": 278,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-41",
+              "kind": "listen",
+              "view": "left",
+              "start": 485,
+              "length": 72
+            },
+            {
+              "id": "clip-43",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 667,
+              "length": 216,
+              "text": "ਕੱਲ੍ਹ ਦੀ ਗੱਲ ਕੱਲ੍ਹ ਸੀ। ਜੇ ਪੈਸੇ ਨਹੀਂ, ਤਾਂ ਪੈਦਲ ਚਲੇ ਜਾਓ। ਮੇਰਾ ਸਮਾਂ ਖ਼ਰਾਬ ਨਾ ਕਰੋ।"
+            },
+            {
+              "id": "clip-44",
+              "kind": "explainRight",
+              "view": "left",
+              "start": 667,
+              "length": 91
+            },
+            {
+              "id": "clip-45",
+              "kind": "skeptical",
+              "view": "left",
+              "start": 667,
+              "length": 216,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "baldev",
+          "preset": "elder-baldev",
+          "x": 345,
+          "visualStyle": "cinematic",
+          "y": 635,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-26",
+              "kind": "walk",
+              "view": "profileRight",
+              "start": 0,
+              "length": 72,
+              "from": {
+                "x": 260,
+                "y": 635
+              },
+              "to": {
+                "x": 345,
+                "y": 635
+              }
+            },
+            {
+              "id": "clip-28",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 72,
+              "length": 192,
+              "text": "ਭਾਜੀ, ਪਿੰਡ ਦੇ ਦਵਾਖਾਨੇ ਤੱਕ ਲੈ ਜਾਓਗੇ? ਇੱਥੋਂ ਤਾਂ ਦੋ ਕੁ ਕਿਲੋਮੀਟਰ ਹੀ ਹੈ।"
+            },
+            {
+              "id": "clip-29",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 72,
+              "length": 91
+            },
+            {
+              "id": "clip-30",
+              "kind": "calm",
+              "view": "right",
+              "start": 72,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-36",
+              "kind": "listen",
+              "view": "right",
+              "start": 278,
+              "length": 72
+            },
+            {
+              "id": "clip-46",
+              "kind": "listen",
+              "view": "right",
+              "start": 667,
+              "length": 72
+            },
+            {
+              "id": "clip-48",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 898,
+              "length": 192,
+              "text": "ਚਲ ਪੁੱਤ, ਕਿਸੇ ਹੋਰ ਨੂੰ ਪੁੱਛ ਲੈਂਦੇ ਹਾਂ। ਕਿਸੇ ਨਾਲ ਝਗੜਾ ਨਹੀਂ ਕਰਨਾ।"
+            },
+            {
+              "id": "clip-49",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 898,
+              "length": 91
+            },
+            {
+              "id": "clip-50",
+              "kind": "sad",
+              "view": "right",
+              "start": 898,
+              "length": 192,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 150,
+          "visualStyle": "cinematic",
+          "y": 643,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-27",
+              "kind": "walk",
+              "view": "profileRight",
+              "start": 0,
+              "length": 72,
+              "from": {
+                "x": 85,
+                "y": 643
+              },
+              "to": {
+                "x": 150,
+                "y": 643
+              }
+            },
+            {
+              "id": "clip-38",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 485,
+              "length": 168,
+              "text": "ਪਰ ਭਾਜੀ, ਕੱਲ੍ਹ ਤਾਂ ਇਸੇ ਰਸਤੇ ਦੇ ਸੌ ਰੁਪਏ ਲਏ ਸੀ!"
+            },
+            {
+              "id": "clip-39",
+              "kind": "explainEmphasis",
+              "view": "right",
+              "start": 485,
+              "length": 91
+            },
+            {
+              "id": "clip-40",
+              "kind": "surprise",
+              "view": "right",
+              "start": 485,
+              "length": 168,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-51",
+              "kind": "listen",
+              "view": "right",
+              "start": 898,
+              "length": 72
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "clip-25",
+          "kind": "wide",
+          "start": 0,
+          "length": 72,
+          "move": "cut",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-32",
+          "kind": "two-shot",
+          "start": 72,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "baldev",
+          "partner": "navdeep",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-37",
+          "kind": "medium",
+          "start": 278,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-42",
+          "kind": "close-up",
+          "start": 485,
+          "length": 182,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "navdeep",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-47",
+          "kind": "medium",
+          "start": 667,
+          "length": 230,
+          "move": "cut",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-52",
+          "kind": "medium",
+          "start": 898,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "baldev",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        }
+      ]
+    },
+    {
+      "id": "auto-arrives",
+      "name": "03 · ਆਟੋ ਵਾਲਾ ਭਾਜੀ | A different kind of driver",
+      "set": "street",
+      "frames": 1116,
+      "actors": [
+        {
+          "id": "auto",
+          "preset": "prop-auto-tempo",
+          "x": 925,
+          "y": 610,
+          "view": "profileLeft",
+          "clips": []
+        },
+        {
+          "id": "harpreet",
+          "preset": "adult-harpreet",
+          "x": 650,
+          "visualStyle": "cinematic",
+          "y": 638,
+          "view": "left",
+          "clips": [
+            {
+              "id": "clip-55",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 60,
+              "length": 192,
+              "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਬਾਬਾ ਜੀ! ਤੁਸੀਂ ਇੱਥੇ ਧੁੱਪ ਵਿੱਚ ਕਿਉਂ ਖੜ੍ਹੇ ਹੋ? ਕਿਤੇ ਜਾਣਾ ਹੈ?"
+            },
+            {
+              "id": "clip-56",
+              "kind": "wave",
+              "view": "left",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "clip-57",
+              "kind": "curious",
+              "view": "left",
+              "start": 60,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-63",
+              "kind": "listen",
+              "view": "left",
+              "start": 266,
+              "length": 72
+            },
+            {
+              "id": "clip-65",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 473,
+              "length": 264,
+              "text": "ਪੈਸਿਆਂ ਦੀ ਚਿੰਤਾ ਨਾ ਕਰੋ। ਜੇ ਸੌ ਨੇ ਤਾਂ ਸੌ ਸਹੀ, ਜੇ ਨਹੀਂ ਵੀ ਹੁੰਦੇ ਤਾਂ ਵੀ ਮੈਂ ਲੈ ਜਾਂਦਾ।"
+            },
+            {
+              "id": "clip-66",
+              "kind": "explainHeart",
+              "view": "left",
+              "start": 473,
+              "length": 91
+            },
+            {
+              "id": "clip-67",
+              "kind": "smile",
+              "view": "left",
+              "start": 473,
+              "length": 264,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-73",
+              "kind": "listen",
+              "view": "left",
+              "start": 751,
+              "length": 72
+            },
+            {
+              "id": "clip-75",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 886,
+              "length": 192,
+              "text": "ਆਓ ਜੀ, ਚੱਲੀਏ। ਕਿਸੇ ਦੀ ਮਦਦ ਕਰੀਏ ਤਾਂ ਦਿਨ ਚੰਗਾ ਹੋ ਜਾਂਦਾ ਹੈ।"
+            },
+            {
+              "id": "clip-76",
+              "kind": "welcome",
+              "view": "left",
+              "start": 886,
+              "length": 91
+            },
+            {
+              "id": "clip-77",
+              "kind": "smile",
+              "view": "left",
+              "start": 886,
+              "length": 192,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "baldev",
+          "preset": "elder-baldev",
+          "x": 330,
+          "visualStyle": "cinematic",
+          "y": 638,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-58",
+              "kind": "listen",
+              "view": "right",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "clip-60",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 266,
+              "length": 192,
+              "text": "ਦਵਾਖਾਨੇ ਜਾਣਾ ਹੈ ਪੁੱਤ। ਮੇਰੇ ਕੋਲ ਸੌ ਰੁਪਏ ਨੇ। ਟੈਕਸੀ ਵਾਲਾ ਪੰਜ ਸੌ ਮੰਗਦਾ ਹੈ।"
+            },
+            {
+              "id": "clip-61",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 266,
+              "length": 91
+            },
+            {
+              "id": "clip-62",
+              "kind": "sad",
+              "view": "right",
+              "start": 266,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-68",
+              "kind": "listen",
+              "view": "right",
+              "start": 473,
+              "length": 72
+            },
+            {
+              "id": "clip-78",
+              "kind": "listen",
+              "view": "right",
+              "start": 886,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 150,
+          "visualStyle": "cinematic",
+          "y": 644,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-70",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 751,
+              "length": 120,
+              "text": "ਸੱਚੀਂ ਭਾਜੀ? ਤੁਸੀਂ ਤਾਂ ਸਾਡੇ ਆਪਣੇ ਵਰਗੇ ਹੋ!"
+            },
+            {
+              "id": "clip-71",
+              "kind": "explainPresent",
+              "view": "right",
+              "start": 751,
+              "length": 91
+            },
+            {
+              "id": "clip-72",
+              "kind": "delight",
+              "view": "right",
+              "start": 751,
+              "length": 120,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "dog",
+          "preset": "animal-dog--character",
+          "x": 1100,
+          "y": 651,
+          "view": "profileLeft",
+          "clips": [
+            {
+              "id": "clip-54",
+              "kind": "animal-motion-walk",
+              "view": "profileLeft",
+              "start": 0,
+              "length": 60,
+              "from": {
+                "x": 1155,
+                "y": 651
+              },
+              "to": {
+                "x": 1005,
+                "y": 651
+              }
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "clip-53",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "auto",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 10
+        },
+        {
+          "id": "clip-59",
+          "kind": "medium",
+          "start": 60,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "harpreet",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-64",
+          "kind": "medium",
+          "start": 266,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "baldev",
+          "partner": "harpreet",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-69",
+          "kind": "close-up",
+          "start": 473,
+          "length": 278,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "harpreet",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-74",
+          "kind": "close-up",
+          "start": 751,
+          "length": 134,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "harpreet",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-79",
+          "kind": "two-shot",
+          "start": 886,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "harpreet",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        }
+      ]
+    },
+    {
+      "id": "road",
+      "name": "04 · ਦਵਾਖਾਨੇ ਦਾ ਰਸਤਾ | On the road",
+      "set": "street",
+      "frames": 144,
+      "actors": [
+        {
+          "id": "auto",
+          "preset": "prop-auto-tempo",
+          "x": 220,
+          "y": 626,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "clip-80",
+              "kind": "prop-move",
+              "view": "profileRight",
+              "start": 0,
+              "length": 144,
+              "from": {
+                "x": 220,
+                "y": 626
+              },
+              "to": {
+                "x": 1040,
+                "y": 626
+              }
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "clip-81",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": true,
+          "target": "auto",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 22
+        },
+        {
+          "id": "clip-82",
+          "kind": "medium",
+          "start": 60,
+          "length": 84,
+          "move": "cut",
+          "follow": true,
+          "target": "auto",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "name": "05 · ਦਵਾਈ ਮਿਲ ਗਈ | At the clinic",
+      "set": "clinic-exterior",
+      "frames": 910,
+      "actors": [
+        {
+          "id": "auto",
+          "preset": "prop-auto-tempo",
+          "x": 990,
+          "y": 611,
+          "view": "profileRight",
+          "clips": []
+        },
+        {
+          "id": "harpreet",
+          "preset": "adult-harpreet",
+          "x": 675,
+          "visualStyle": "cinematic",
+          "y": 637,
+          "view": "left",
+          "clips": [
+            {
+              "id": "clip-87",
+              "kind": "listen",
+              "view": "left",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "clip-89",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 314,
+              "length": 216,
+              "text": "ਬਾਬਾ ਜੀ, ਤੁਸੀਂ ਪੈਸੇ ਰੱਖੋ। ਘਰ ਮੁੜਨ ਲਈ ਵੀ ਕੁਝ ਚਾਹੀਦਾ ਹੈ। ਅੱਜ ਦੀ ਸਵਾਰੀ ਮੇਰੇ ਵੱਲੋਂ।"
+            },
+            {
+              "id": "clip-90",
+              "kind": "explainHeart",
+              "view": "left",
+              "start": 314,
+              "length": 91
+            },
+            {
+              "id": "clip-91",
+              "kind": "smile",
+              "view": "left",
+              "start": 314,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-97",
+              "kind": "listen",
+              "view": "left",
+              "start": 545,
+              "length": 72
+            },
+            {
+              "id": "clip-102",
+              "kind": "listen",
+              "view": "left",
+              "start": 751,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "baldev",
+          "preset": "elder-baldev",
+          "x": 375,
+          "visualStyle": "cinematic",
+          "y": 637,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-84",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 60,
+              "length": 240,
+              "text": "ਬਹੁਤ ਬਹੁਤ ਧੰਨਵਾਦ ਪੁੱਤ। ਡਾਕਟਰ ਨੇ ਵੇਲੇ ਸਿਰ ਦੇਖ ਲਿਆ ਤੇ ਦਵਾਈ ਵੀ ਮਿਲ ਗਈ। ਆਹ ਤੇਰਾ ਕਿਰਾਇਆ।"
+            },
+            {
+              "id": "clip-85",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "clip-86",
+              "kind": "relief",
+              "view": "right",
+              "start": 60,
+              "length": 240,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-92",
+              "kind": "listen",
+              "view": "right",
+              "start": 314,
+              "length": 72
+            },
+            {
+              "id": "clip-99",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 751,
+              "length": 120,
+              "text": "ਜਿਉਂਦਾ ਰਹਿ ਪੁੱਤ! ਨੇਕੀ ਕਦੇ ਵਿਅਰਥ ਨਹੀਂ ਜਾਂਦੀ।"
+            },
+            {
+              "id": "clip-100",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 751,
+              "length": 91
+            },
+            {
+              "id": "clip-101",
+              "kind": "delight",
+              "view": "right",
+              "start": 751,
+              "length": 120,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 170,
+          "visualStyle": "cinematic",
+          "y": 643,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-94",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 545,
+              "length": 192,
+              "text": "ਜਦੋਂ ਮੈਂ ਵੱਡੀ ਹੋਵਾਂਗੀ ਨਾ, ਮੈਂ ਵੀ ਤੁਹਾਡੇ ਵਾਂਗ ਲੋਕਾਂ ਦੀ ਮਦਦ ਕਰਾਂਗੀ।"
+            },
+            {
+              "id": "clip-95",
+              "kind": "explainHeart",
+              "view": "right",
+              "start": 545,
+              "length": 91
+            },
+            {
+              "id": "clip-96",
+              "kind": "proud",
+              "view": "right",
+              "start": 545,
+              "length": 192,
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "clip-83",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "cut",
+          "follow": false,
+          "target": "baldev",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-88",
+          "kind": "medium",
+          "start": 60,
+          "length": 254,
+          "move": "cut",
+          "follow": false,
+          "target": "baldev",
+          "partner": "harpreet",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-93",
+          "kind": "two-shot",
+          "start": 314,
+          "length": 230,
+          "move": "cut",
+          "follow": false,
+          "target": "harpreet",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-98",
+          "kind": "close-up",
+          "start": 545,
+          "length": 206,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "harpreet",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-103",
+          "kind": "close-up",
+          "start": 751,
+          "length": 134,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "baldev",
+          "partner": "harpreet",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "breakdown",
+      "name": "06 · ਹੁਣ ਕਿਸ ਨੂੰ ਲੋੜ ਹੈ? | The tables turn",
+      "set": "street",
+      "frames": 1308,
+      "actors": [
+        {
+          "id": "taxi",
+          "preset": "prop-black-taxi",
+          "x": 975,
+          "y": 610,
+          "view": "profileRight",
+          "clips": []
+        },
+        {
+          "id": "navdeep",
+          "preset": "adult-arjan",
+          "x": 650,
+          "visualStyle": "cinematic",
+          "y": 636,
+          "view": "left",
+          "clips": [
+            {
+              "id": "clip-105",
+              "kind": "worried",
+              "view": "left",
+              "start": 0,
+              "length": 60,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-107",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 60,
+              "length": 288,
+              "text": "ਓ ਹੋ! ਗੱਡੀ ਦਾ ਇੰਜਣ ਬੰਦ ਹੋ ਗਿਆ। ਘਰੋਂ ਸੁਨੇਹਾ ਆਇਆ ਹੈ ਕਿ ਮਾਂ ਦੀ ਦਵਾਈ ਲੈ ਕੇ ਛੇਤੀ ਆਵਾਂ। ਹੁਣ ਕੀ ਕਰਾਂ?"
+            },
+            {
+              "id": "clip-108",
+              "kind": "explainEmphasis",
+              "view": "left",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "clip-109",
+              "kind": "worried",
+              "view": "left",
+              "start": 60,
+              "length": 288,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-115",
+              "kind": "listen",
+              "view": "left",
+              "start": 362,
+              "length": 72
+            },
+            {
+              "id": "clip-117",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 569,
+              "length": 240,
+              "text": "ਪਰ ਮੈਂ ਤਾਂ ਸਵੇਰੇ ਉਸ ਬਾਬਾ ਜੀ ਦੀ ਮਦਦ ਵੀ ਨਹੀਂ ਕੀਤੀ ਸੀ। ਤੂੰ ਮੇਰੇ ਲਈ ਕਿਉਂ ਰੁਕਿਆ?"
+            },
+            {
+              "id": "clip-118",
+              "kind": "explainGentle",
+              "view": "left",
+              "start": 569,
+              "length": 91
+            },
+            {
+              "id": "clip-119",
+              "kind": "embarrassed",
+              "view": "left",
+              "start": 569,
+              "length": 240,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-125",
+              "kind": "listen",
+              "view": "left",
+              "start": 823,
+              "length": 72
+            },
+            {
+              "id": "clip-127",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 1102,
+              "length": 168,
+              "text": "ਅੱਜ ਤੂੰ ਮੈਨੂੰ ਬਿਨਾਂ ਡਾਂਟਿਆਂ ਹੀ ਬਹੁਤ ਵੱਡਾ ਸਬਕ ਸਿਖਾ ਦਿੱਤਾ।"
+            },
+            {
+              "id": "clip-128",
+              "kind": "explainHeart",
+              "view": "left",
+              "start": 1102,
+              "length": 91
+            },
+            {
+              "id": "clip-129",
+              "kind": "relief",
+              "view": "left",
+              "start": 1102,
+              "length": 168,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "harpreet",
+          "preset": "adult-harpreet",
+          "x": 320,
+          "visualStyle": "cinematic",
+          "y": 639,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-106",
+              "kind": "walk",
+              "view": "profileRight",
+              "start": 0,
+              "length": 60,
+              "from": {
+                "x": 260,
+                "y": 639
+              },
+              "to": {
+                "x": 410,
+                "y": 639
+              }
+            },
+            {
+              "id": "clip-110",
+              "kind": "listen",
+              "view": "right",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "clip-112",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 362,
+              "length": 192,
+              "text": "ਨਵਦੀਪ ਭਾਜੀ, ਕੀ ਹੋਇਆ? ਜੇ ਗੱਡੀ ਨਹੀਂ ਚੱਲਦੀ ਤਾਂ ਮੇਰੇ ਆਟੋ ਵਿੱਚ ਚੱਲ ਪਓ।"
+            },
+            {
+              "id": "clip-113",
+              "kind": "explainPresent",
+              "view": "right",
+              "start": 362,
+              "length": 91
+            },
+            {
+              "id": "clip-114",
+              "kind": "curious",
+              "view": "right",
+              "start": 362,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-120",
+              "kind": "listen",
+              "view": "right",
+              "start": 569,
+              "length": 72
+            },
+            {
+              "id": "clip-122",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 823,
+              "length": 264,
+              "text": "ਜੇ ਕੋਈ ਮੁਸੀਬਤ ਵਿੱਚ ਹੋਵੇ ਤਾਂ ਪਹਿਲਾਂ ਮਦਦ ਕਰੀਦੀ ਹੈ। ਹਿਸਾਬ ਕਿਤਾਬ ਬਾਅਦ ਵਿੱਚ। ਚੱਲੋ, ਤੁਹਾਡੀ ਮਾਂ ਉਡੀਕਦੀ ਹੋਣੀ ਹੈ।"
+            },
+            {
+              "id": "clip-123",
+              "kind": "explainHeart",
+              "view": "right",
+              "start": 823,
+              "length": 91
+            },
+            {
+              "id": "clip-124",
+              "kind": "calm",
+              "view": "right",
+              "start": 823,
+              "length": 264,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-130",
+              "kind": "listen",
+              "view": "right",
+              "start": 1102,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "auto",
+          "preset": "prop-auto-tempo",
+          "x": 180,
+          "y": 610,
+          "view": "profileRight",
+          "clips": []
+        }
+      ],
+      "camera": [
+        {
+          "id": "clip-104",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-111",
+          "kind": "close-up",
+          "start": 60,
+          "length": 302,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "harpreet",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-116",
+          "kind": "two-shot",
+          "start": 362,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "harpreet",
+          "partner": "navdeep",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-121",
+          "kind": "medium",
+          "start": 569,
+          "length": 254,
+          "move": "cut",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "harpreet",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-126",
+          "kind": "close-up",
+          "start": 823,
+          "length": 278,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "harpreet",
+          "partner": "navdeep",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-131",
+          "kind": "medium",
+          "start": 1102,
+          "length": 182,
+          "move": "cut",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "harpreet",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        }
+      ]
+    },
+    {
+      "id": "apology",
+      "name": "07 · ਗ਼ਲਤੀ ਦਾ ਅਹਿਸਾਸ | Making things right",
+      "set": "cafe",
+      "frames": 1260,
+      "actors": [
+        {
+          "id": "navdeep",
+          "preset": "adult-arjan",
+          "x": 420,
+          "visualStyle": "cinematic",
+          "y": 632,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-133",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 60,
+              "length": 192,
+              "text": "ਬਾਬਾ ਜੀ, ਸਵੇਰੇ ਮੈਂ ਤੁਹਾਡੇ ਨਾਲ ਚੰਗੀ ਤਰ੍ਹਾਂ ਗੱਲ ਨਹੀਂ ਕੀਤੀ। ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦਿਓ।"
+            },
+            {
+              "id": "clip-134",
+              "kind": "explainHeart",
+              "view": "right",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "clip-135",
+              "kind": "embarrassed",
+              "view": "right",
+              "start": 60,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-141",
+              "kind": "listen",
+              "view": "right",
+              "start": 266,
+              "length": 72
+            },
+            {
+              "id": "clip-143",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 521,
+              "length": 240,
+              "text": "ਅੱਜ ਤੋਂ ਮੈਂ ਕਿਸੇ ਦੀ ਮਜਬੂਰੀ ਦਾ ਫ਼ਾਇਦਾ ਨਹੀਂ ਚੁੱਕਾਂਗਾ। ਤੁਹਾਨੂੰ ਘਰ ਵੀ ਮੈਂ ਹੀ ਛੱਡ ਕੇ ਆਵਾਂਗਾ।"
+            },
+            {
+              "id": "clip-144",
+              "kind": "explainHeart",
+              "view": "right",
+              "start": 521,
+              "length": 91
+            },
+            {
+              "id": "clip-145",
+              "kind": "determined",
+              "view": "right",
+              "start": 521,
+              "length": 240,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-156",
+              "kind": "listen",
+              "view": "right",
+              "start": 982,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "baldev",
+          "preset": "elder-baldev",
+          "x": 745,
+          "visualStyle": "cinematic",
+          "y": 632,
+          "view": "left",
+          "clips": [
+            {
+              "id": "clip-136",
+              "kind": "listen",
+              "view": "left",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "clip-138",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 266,
+              "length": 240,
+              "text": "ਪੁੱਤ, ਗ਼ਲਤੀ ਮੰਨ ਲੈਣਾ ਵੀ ਵੱਡੀ ਗੱਲ ਹੈ। ਜੇ ਮਨ ਵਿੱਚ ਬਦਲਾਅ ਆ ਗਿਆ ਤਾਂ ਸਭ ਠੀਕ ਹੈ।"
+            },
+            {
+              "id": "clip-139",
+              "kind": "explainGentle",
+              "view": "left",
+              "start": 266,
+              "length": 91
+            },
+            {
+              "id": "clip-140",
+              "kind": "calm",
+              "view": "left",
+              "start": 266,
+              "length": 240,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-146",
+              "kind": "listen",
+              "view": "left",
+              "start": 521,
+              "length": 72
+            },
+            {
+              "id": "clip-151",
+              "kind": "listen",
+              "view": "left",
+              "start": 775,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 970,
+          "visualStyle": "cinematic",
+          "y": 641,
+          "view": "left",
+          "clips": [
+            {
+              "id": "clip-148",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 775,
+              "length": 192,
+              "text": "ਵਾਹ! ਹੁਣ ਸਾਡੇ ਪਿੰਡ ਵਿੱਚ ਇੱਕ ਨਹੀਂ, ਦੋ ਚੰਗੇ ਸਵਾਰੀ ਵਾਲੇ ਭਾਜੀ ਹੋ ਗਏ!"
+            },
+            {
+              "id": "clip-149",
+              "kind": "explainPresent",
+              "view": "left",
+              "start": 775,
+              "length": 91
+            },
+            {
+              "id": "clip-150",
+              "kind": "laugh",
+              "view": "left",
+              "start": 775,
+              "length": 192,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "harpreet",
+          "preset": "adult-harpreet",
+          "x": 170,
+          "visualStyle": "cinematic",
+          "y": 635,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-153",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 982,
+              "length": 240,
+              "text": "ਬੱਸ ਇਹੀ ਤਾਂ ਚਾਹੀਦਾ ਹੈ। ਹਰ ਬੰਦਾ ਇੱਕ ਹੋਰ ਬੰਦੇ ਦੀ ਮਦਦ ਕਰੇ ਤਾਂ ਪਿੰਡ ਹੀ ਬਦਲ ਜਾਵੇ।"
+            },
+            {
+              "id": "clip-154",
+              "kind": "explainHeart",
+              "view": "right",
+              "start": 982,
+              "length": 91
+            },
+            {
+              "id": "clip-155",
+              "kind": "smile",
+              "view": "right",
+              "start": 982,
+              "length": 240,
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "clip-132",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "cut",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-137",
+          "kind": "two-shot",
+          "start": 60,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-142",
+          "kind": "medium",
+          "start": 266,
+          "length": 254,
+          "move": "cut",
+          "follow": false,
+          "target": "baldev",
+          "partner": "navdeep",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-147",
+          "kind": "close-up",
+          "start": 521,
+          "length": 254,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-152",
+          "kind": "close-up",
+          "start": 775,
+          "length": 206,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-157",
+          "kind": "medium",
+          "start": 982,
+          "length": 254,
+          "move": "cut",
+          "follow": false,
+          "target": "harpreet",
+          "partner": "navdeep",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        }
+      ]
+    },
+    {
+      "id": "ending",
+      "name": "08 · ਅਸਲੀ ਕਮਾਈ | The real reward",
+      "set": "village-courtyard",
+      "frames": 982,
+      "actors": [
+        {
+          "id": "yellow",
+          "preset": "prop-taxi",
+          "x": 995,
+          "y": 609,
+          "view": "profileRight",
+          "clips": []
+        },
+        {
+          "id": "baldev",
+          "preset": "elder-baldev",
+          "x": 440,
+          "visualStyle": "cinematic",
+          "y": 638,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-162",
+              "kind": "listen",
+              "view": "right",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "clip-164",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 266,
+              "length": 240,
+              "text": "ਪੁੱਤ, ਮਿਹਨਤ ਨਾਲ ਕਮਾਉਣਾ ਚੰਗੀ ਗੱਲ ਹੈ। ਪਰ ਇਨਸਾਨੀਅਤ ਨਾਲ ਕਮਾਇਆ ਭਰੋਸਾ ਪੈਸੇ ਤੋਂ ਵੀ ਕੀਮਤੀ ਹੁੰਦਾ ਹੈ।"
+            },
+            {
+              "id": "clip-165",
+              "kind": "explainHeart",
+              "view": "right",
+              "start": 266,
+              "length": 91
+            },
+            {
+              "id": "clip-166",
+              "kind": "smile",
+              "view": "right",
+              "start": 266,
+              "length": 240,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-172",
+              "kind": "listen",
+              "view": "right",
+              "start": 521,
+              "length": 72
+            },
+            {
+              "id": "clip-174",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 727,
+              "length": 168,
+              "text": "ਯਾਦ ਰੱਖੀ ਪੁੱਤ, ਨੇਕੀ ਦਾ ਅਸਲੀ ਮੁੱਲ ਜੇਬ ਨਹੀਂ, ਦਿਲ ਦੱਸਦਾ ਹੈ।"
+            },
+            {
+              "id": "clip-175",
+              "kind": "explainHeart",
+              "view": "right",
+              "start": 727,
+              "length": 91
+            },
+            {
+              "id": "clip-176",
+              "kind": "calm",
+              "view": "right",
+              "start": 727,
+              "length": 168,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-181",
+              "kind": "smile",
+              "view": "front",
+              "start": 910,
+              "length": 72,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 710,
+          "visualStyle": "cinematic",
+          "y": 643,
+          "view": "left",
+          "clips": [
+            {
+              "id": "clip-169",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 521,
+              "length": 192,
+              "text": "ਅੱਜ ਸੌ ਰੁਪਏ ਤਾਂ ਬਚ ਗਏ, ਪਰ ਸਾਨੂੰ ਦੋ ਨਵੇਂ ਆਪਣੇ ਮਿਲ ਗਏ!"
+            },
+            {
+              "id": "clip-170",
+              "kind": "explainPresent",
+              "view": "left",
+              "start": 521,
+              "length": 91
+            },
+            {
+              "id": "clip-171",
+              "kind": "delight",
+              "view": "left",
+              "start": 521,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-177",
+              "kind": "listen",
+              "view": "left",
+              "start": 727,
+              "length": 72
+            },
+            {
+              "id": "clip-179",
+              "kind": "wave",
+              "view": "front",
+              "start": 910,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "navdeep",
+          "preset": "adult-arjan",
+          "x": 155,
+          "visualStyle": "cinematic",
+          "y": 638,
+          "view": "right",
+          "clips": [
+            {
+              "id": "clip-159",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 60,
+              "length": 192,
+              "text": "ਬਾਬਾ ਜੀ, ਇਹ ਲਓ ਤੁਹਾਡਾ ਘਰ ਆ ਗਿਆ। ਅੱਜ ਤੁਹਾਡੀ ਸਵਾਰੀ ਮੇਰੇ ਵੱਲੋਂ।"
+            },
+            {
+              "id": "clip-160",
+              "kind": "explainPresent",
+              "view": "right",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "clip-161",
+              "kind": "smile",
+              "view": "right",
+              "start": 60,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "clip-167",
+              "kind": "listen",
+              "view": "right",
+              "start": 266,
+              "length": 72
+            },
+            {
+              "id": "clip-180",
+              "kind": "wave",
+              "view": "front",
+              "start": 910,
+              "length": 72
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "clip-158",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "baldev",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 10
+        },
+        {
+          "id": "clip-163",
+          "kind": "medium",
+          "start": 60,
+          "length": 206,
+          "move": "cut",
+          "follow": false,
+          "target": "navdeep",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-168",
+          "kind": "medium",
+          "start": 266,
+          "length": 254,
+          "move": "cut",
+          "follow": false,
+          "target": "baldev",
+          "partner": "navdeep",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "clip-173",
+          "kind": "close-up",
+          "start": 521,
+          "length": 206,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "baldev",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-178",
+          "kind": "close-up",
+          "start": 727,
+          "length": 182,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "baldev",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "clip-182",
+          "kind": "wide",
+          "start": 910,
+          "length": 72,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "baldev",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 20
+        }
+      ]
+    }
+  ]
+}

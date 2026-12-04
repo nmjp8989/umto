@@ -7,7 +7,9 @@ import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props }
 const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
 const camera = window.UmtoCamera;
-const storageKey = 'umto-timeline-autosave';
+const storyMode = new URLSearchParams(location.search).get('story') === 'hundred-rupee-ride';
+const storyFile = './stories/hundred-rupee-ride.json';
+const storageKey = 'umto-timeline-autosave' + (storyMode ? '-hundred-rupee-ride' : '');
 const sceneStorageKey = storageKey + '-scene';
 let savedProject = null;
 let savedSuccessfully = true;
@@ -195,6 +197,12 @@ function draw() {
     if (stageDrag?.actor === actor.id) Object.assign(sample, stageDrag.point);
     return sample;
   }).sort((a, b) => a.y - b.y);
+  const caption = el('story-subtitle');
+  const lines = samples.filter(sample => sample.line?.text);
+  const subtitle = lines.map(sample => sample.line.text).join('  ');
+  const showSubtitle = el('show-subtitles').checked && !placementEdit && Boolean(subtitle);
+  caption.hidden = !showSubtitle;
+  if (caption.textContent !== subtitle) caption.textContent = subtitle;
   if (frameRequest) voice.sync(samples, sceneId, () => currentFrame);
   const mounts = new Map(scene.actors.filter(actor => actor.rider).map(actor => [actor.rider, actor.id]));
   const riders = new Map(samples.filter(sample => mounts.has(sample.id)).map(sample => [mounts.get(sample.id), sample]));
@@ -1241,11 +1249,21 @@ el('save').onclick = () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'umto-timeline.json';
+  link.download = storyMode ? 'hundred-rupee-ride.json' : 'umto-timeline.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   saveStatus('Project file downloaded');
 };
+el('open-story').onclick = () => {
+  closeProjectMenu();
+  const next = new URL(location.href);
+  if (storyMode) next.searchParams.delete('story');
+  else next.searchParams.set('story', 'hundred-rupee-ride');
+  location.href = next.href;
+};
+el('open-story').textContent = storyMode ? 'Return to regular workspace' : 'Open story: The Hundred-Rupee Ride';
+el('show-subtitles').checked = storyMode;
+el('show-subtitles').onchange = draw;
 el('open').onclick = () => {
   closeProjectMenu();
   el('file').click();
@@ -1551,6 +1569,13 @@ try {
     ...[...animals, ...props].map(([id, entry]) => [id, entry.name])
   ]);
 
+  if (storyMode) {
+    const response = await fetch(new URL(storyFile, import.meta.url));
+    if (!response.ok) throw Error('Story project could not load');
+    project = parseProject(await response.text(), validation());
+    sceneId = project.scenes[0].id;
+    document.title = 'The Hundred-Rupee Ride · Umto Timeline Studio';
+  }
   restoreAutosave();
   render();
   el('open').disabled = false;

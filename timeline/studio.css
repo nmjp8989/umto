@@ -236,3 +236,7 @@ textarea { resize: vertical; font: inherit; color: inherit; background: var(--su
   position: fixed; z-index: 20; pointer-events: none; padding: 5px 8px; border-radius: 6px;
   color: #241c12; background: var(--accent); box-shadow: 0 4px 12px #0007;
 }
+
+/* Dialogue captions remain independent of the camera and do not intercept stage dragging. */
+#story-subtitle { position: absolute; z-index: 2; left: 5%; right: 5%; bottom: 4%; margin: 0 auto; padding: .45em .7em; border-radius: 6px; background: #121515e6; color: white; text-align: center; font-family: "Noto Sans Gurmukhi", sans-serif; font-size: clamp(12px, 1.7vw, 22px); line-height: 1.5; font-weight: 600; pointer-events: none; max-width: 90%; }
+#story-subtitle[hidden] { display: none; }
