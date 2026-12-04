@@ -1,0 +1,64 @@
+name: Record Hundred-Rupee Ride Punjabi dialogue
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/build_timeline_story_voices.py'
+      - '.github/workflows/timeline-story-voices.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: hundred-rupee-ride-voices
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Test voice bundle integration
+        run: node --test tests/timeline-story-voices.mjs
+      - name: Generate the 32 Punjabi recordings
+        env:
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -u tools/build_timeline_story_voices.py
+      - name: Verify every generated recording
+        run: |
+          python tools/build_timeline_story_voices.py --verify
+          node --test tests/timeline-story-voices.mjs
+      - name: Publish validated recordings, including any completed partial batch
+        if: always()
+        run: |
+          test -f timeline/stories/hundred-rupee-ride-voices.json || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add timeline/stories/hundred-rupee-ride-voices.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Publish Hundred-Rupee Ride Punjabi voice recordings'
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Rebuild GitHub Pages
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent

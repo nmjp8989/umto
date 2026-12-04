@@ -3,6 +3,7 @@ import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, ex
   projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=15';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
 import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props } from './assets.js?v=5';
+import { mergeStoryVoices } from './story-voices.js?v=1';
 
 const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
@@ -1592,6 +1593,16 @@ try {
     document.title = 'The Hundred-Rupee Ride · Umto Timeline Studio';
   }
   restoreAutosave();
+  if (storyMode) {
+    try {
+      const response = await fetch(new URL('./stories/hundred-rupee-ride-voices.json', import.meta.url), { cache: 'no-cache' });
+      if (response.ok) {
+        const bundle = await response.json();
+        const result = mergeStoryVoices(project, bundle);
+        if (result.ready) saveStatus('Voice recordings ready: ' + result.ready + '/' + result.total);
+      }
+    } catch (error) { console.warn('Published story voice recordings unavailable', error); }
+  }
   render();
   el('open').disabled = false;
   el('story-premium').disabled = !storyMode;
