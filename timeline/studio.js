@@ -8,7 +8,7 @@ const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
 const camera = window.UmtoCamera;
 const storyMode = new URLSearchParams(location.search).get('story') === 'hundred-rupee-ride';
-const storyFile = './stories/hundred-rupee-ride.json';
+const storyFile = './stories/hundred-rupee-ride.json?v=2';
 const storageKey = 'umto-timeline-autosave' + (storyMode ? '-hundred-rupee-ride' : '');
 const sceneStorageKey = storageKey + '-scene';
 let savedProject = null;
@@ -1262,6 +1262,21 @@ el('open-story').onclick = () => {
   location.href = next.href;
 };
 el('open-story').textContent = storyMode ? 'Return to regular workspace' : 'Open story: The Hundred-Rupee Ride';
+for (const [id, style] of [['story-premium', 'premium'], ['story-clear', 'clearLine']]) {
+  const control = el(id);
+  control.hidden = !storyMode;
+  control.style.display = storyMode ? '' : 'none';
+  control.onclick = () => {
+    closeProjectMenu();
+    if (!storyMode || !api) return;
+    change(() => {
+      for (const scene of project.scenes) for (const actor of scene.actors) {
+        if (!isAsset(actor.preset)) actor.visualStyle = style;
+      }
+      actors.clear();
+    });
+  };
+}
 el('show-subtitles').checked = storyMode;
 el('show-subtitles').onchange = draw;
 el('open').onclick = () => {
@@ -1579,6 +1594,8 @@ try {
   restoreAutosave();
   render();
   el('open').disabled = false;
+  el('story-premium').disabled = !storyMode;
+  el('story-clear').disabled = !storyMode;
   play.disabled = false;
   el('loading').hidden = true;
 } catch (error) {

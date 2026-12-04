@@ -11,7 +11,7 @@
           "id": "baldev",
           "preset": "elder-baldev",
           "x": 430,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 626,
           "view": "right",
           "clips": [
@@ -96,7 +96,7 @@
           "id": "meher",
           "preset": "kid-meher",
           "x": 765,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 636,
           "view": "left",
           "clips": [
@@ -283,7 +283,7 @@
           "id": "navdeep",
           "preset": "adult-arjan",
           "x": 655,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 635,
           "view": "left",
           "clips": [
@@ -353,7 +353,7 @@
           "id": "baldev",
           "preset": "elder-baldev",
           "x": 345,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 635,
           "view": "right",
           "clips": [
@@ -438,7 +438,7 @@
           "id": "meher",
           "preset": "kid-meher",
           "x": 150,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 643,
           "view": "right",
           "clips": [
@@ -595,7 +595,7 @@
           "id": "harpreet",
           "preset": "adult-harpreet",
           "x": 650,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 638,
           "view": "left",
           "clips": [
@@ -688,7 +688,7 @@
           "id": "baldev",
           "preset": "elder-baldev",
           "x": 330,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 638,
           "view": "right",
           "clips": [
@@ -742,7 +742,7 @@
           "id": "meher",
           "preset": "kid-meher",
           "x": 150,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 644,
           "view": "right",
           "clips": [
@@ -963,7 +963,7 @@
           "id": "harpreet",
           "preset": "adult-harpreet",
           "x": 675,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 637,
           "view": "left",
           "clips": [
@@ -1017,7 +1017,7 @@
           "id": "baldev",
           "preset": "elder-baldev",
           "x": 375,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 637,
           "view": "right",
           "clips": [
@@ -1080,7 +1080,7 @@
           "id": "meher",
           "preset": "kid-meher",
           "x": 170,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 643,
           "view": "right",
           "clips": [
@@ -1201,7 +1201,7 @@
           "id": "navdeep",
           "preset": "adult-arjan",
           "x": 650,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 636,
           "view": "left",
           "clips": [
@@ -1302,7 +1302,7 @@
           "id": "harpreet",
           "preset": "adult-harpreet",
           "x": 320,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 639,
           "view": "right",
           "clips": [
@@ -1496,7 +1496,7 @@
           "id": "navdeep",
           "preset": "adult-arjan",
           "x": 420,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 632,
           "view": "right",
           "clips": [
@@ -1566,7 +1566,7 @@
           "id": "baldev",
           "preset": "elder-baldev",
           "x": 745,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 632,
           "view": "left",
           "clips": [
@@ -1620,7 +1620,7 @@
           "id": "meher",
           "preset": "kid-meher",
           "x": 970,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 641,
           "view": "left",
           "clips": [
@@ -1653,7 +1653,7 @@
           "id": "harpreet",
           "preset": "adult-harpreet",
           "x": 170,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 635,
           "view": "right",
           "clips": [
@@ -1788,7 +1788,7 @@
           "id": "baldev",
           "preset": "elder-baldev",
           "x": 440,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 638,
           "view": "right",
           "clips": [
@@ -1866,7 +1866,7 @@
           "id": "meher",
           "preset": "kid-meher",
           "x": 710,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 643,
           "view": "left",
           "clips": [
@@ -1913,7 +1913,7 @@
           "id": "navdeep",
           "preset": "adult-arjan",
           "x": 155,
-          "visualStyle": "cinematic",
+          "visualStyle": "premium",
           "y": 638,
           "view": "right",
           "clips": [

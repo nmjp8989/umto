@@ -12,6 +12,7 @@ test('The Hundred-Rupee Ride opens as a complete editable timeline', () => {
   const animations = Object.fromEntries(["dialogue","explainGentle","worried","listen","walk","explainHeart","determined","explainRight","smile","explainCount","proud","skeptical","calm","sad","explainEmphasis","surprise","wave","curious","welcome","explainPresent","delight","animal-motion-walk","prop-move","relief","embarrassed","laugh"].map(key => [key, key]));
   const parsed = parseProject(raw, { presets, sets, animations });
   assert.deepEqual(parsed, story);
+  assert.ok(parsed.scenes.flatMap(s => s.actors).filter(a => !/^(prop|animal)-/.test(a.preset)).every(a => a.visualStyle === 'premium'));
   assert.equal(parsed.scenes.length, 8);
   assert.ok(projectFrames(parsed) > 150 * 24);
   const all = parsed.scenes.flatMap(s => s.actors);
