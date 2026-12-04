@@ -1,0 +1,2048 @@
+{
+  "version": 2,
+  "scenes": [
+    {
+      "id": "late-night",
+      "name": "01 · ਰਾਤ ਦੀ ਖੇਡ | One more game",
+      "set": "living",
+      "frames": 936,
+      "actors": [
+        {
+          "id": "dad",
+          "preset": "adult-arjan",
+          "x": 380,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "right",
+          "clips": [
+            {
+              "id": "victory-2",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 60,
+              "length": 180,
+              "text": "ਮੇਹਰ ਪੁੱਤ, ਹੁਣ ਸੌਣ ਦਾ ਸਮਾਂ ਹੈ। ਕੱਲ੍ਹ ਪਾਰਕ ਵਿੱਚ ਦੌੜ ਵੀ ਤਾਂ ਹੈ।"
+            },
+            {
+              "id": "victory-3",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "victory-4",
+              "kind": "calm",
+              "view": "right",
+              "start": 60,
+              "length": 180,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-10",
+              "kind": "listen",
+              "view": "right",
+              "start": 258,
+              "length": 72
+            },
+            {
+              "id": "victory-12",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 492,
+              "length": 204,
+              "text": "ਜਿੱਤਣ ਲਈ ਸਰੀਰ ਨੂੰ ਆਰਾਮ ਵੀ ਚਾਹੀਦਾ ਹੈ। ਚੱਲੋ, ਫ਼ੋਨ ਰੱਖ ਕੇ ਸਮੇਂ ਸਿਰ ਸੌਂ ਜਾਈਏ।"
+            },
+            {
+              "id": "victory-13",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 492,
+              "length": 91
+            },
+            {
+              "id": "victory-14",
+              "kind": "calm",
+              "view": "right",
+              "start": 492,
+              "length": 204,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-20",
+              "kind": "listen",
+              "view": "right",
+              "start": 714,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 790,
+          "visualStyle": "premium",
+          "y": 642,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-5",
+              "kind": "listen",
+              "view": "left",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "victory-7",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 258,
+              "length": 216,
+              "text": "ਬੱਸ ਇੱਕ ਹੋਰ ਖੇਡ, ਪਾਪਾ ਜੀ! ਮੈਂ ਸਭ ਤੋਂ ਤੇਜ਼ ਹਾਂ। ਮੈਨੂੰ ਕਿਸੇ ਦੀ ਸਲਾਹ ਦੀ ਲੋੜ ਨਹੀਂ।"
+            },
+            {
+              "id": "victory-8",
+              "kind": "explainEmphasis",
+              "view": "left",
+              "start": 258,
+              "length": 91
+            },
+            {
+              "id": "victory-9",
+              "kind": "proud",
+              "view": "left",
+              "start": 258,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-15",
+              "kind": "listen",
+              "view": "left",
+              "start": 492,
+              "length": 72
+            },
+            {
+              "id": "victory-17",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 714,
+              "length": 156,
+              "text": "ਓਹੋ! ਮੇਰੀ ਖੇਡ ਮੁੱਕਣ ਤਾਂ ਦਿਓ। ਮੈਂ ਕੱਲ੍ਹ ਵੀ ਜਿੱਤ ਕੇ ਦਿਖਾਵਾਂਗੀ!"
+            },
+            {
+              "id": "victory-18",
+              "kind": "explainRight",
+              "view": "left",
+              "start": 714,
+              "length": 91
+            },
+            {
+              "id": "victory-19",
+              "kind": "skeptical",
+              "view": "left",
+              "start": 714,
+              "length": 156,
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "victory-1",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-6",
+          "kind": "two-shot",
+          "start": 60,
+          "length": 198,
+          "move": "cut",
+          "follow": false,
+          "target": "dad",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-11",
+          "kind": "close-up",
+          "start": 258,
+          "length": 234,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "dad",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-16",
+          "kind": "medium",
+          "start": 492,
+          "length": 222,
+          "move": "cut",
+          "follow": false,
+          "target": "dad",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-21",
+          "kind": "close-up",
+          "start": 714,
+          "length": 174,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "dad",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-22",
+          "kind": "wide",
+          "start": 888,
+          "length": 48,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "breakfast",
+      "name": "02 · ਜਲਦੀ ਜਲਦੀ | A rushed breakfast",
+      "set": "kitchen",
+      "frames": 900,
+      "actors": [
+        {
+          "id": "dad",
+          "preset": "adult-arjan",
+          "x": 290,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "right",
+          "clips": [
+            {
+              "id": "victory-27",
+              "kind": "listen",
+              "view": "right",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "victory-34",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 444,
+              "length": 228,
+              "text": "ਰੋਟੀ, ਦਹੀਂ, ਫਲ ਤੇ ਪਾਣੀ ਨਾਲ ਸਰੀਰ ਨੂੰ ਤਾਕਤ ਮਿਲਦੀ ਹੈ। ਦੌੜ ਤੋਂ ਪਹਿਲਾਂ ਖਾਣ ਪੀਣ ਦਾ ਧਿਆਨ ਰੱਖੀਏ।"
+            },
+            {
+              "id": "victory-35",
+              "kind": "explainPresent",
+              "view": "right",
+              "start": 444,
+              "length": 91
+            },
+            {
+              "id": "victory-36",
+              "kind": "calm",
+              "view": "right",
+              "start": 444,
+              "length": 228,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "baba",
+          "preset": "elder-baldev",
+          "x": 560,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "right",
+          "clips": [
+            {
+              "id": "victory-24",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 60,
+              "length": 180,
+              "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਪੁੱਤ! ਪਹਿਲਾਂ ਮੂੰਹ ਹੱਥ ਧੋ ਲੈ, ਫਿਰ ਆਰਾਮ ਨਾਲ ਨਾਸ਼ਤਾ ਕਰੀਏ।"
+            },
+            {
+              "id": "victory-25",
+              "kind": "wave",
+              "view": "right",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "victory-26",
+              "kind": "smile",
+              "view": "right",
+              "start": 60,
+              "length": 180,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-32",
+              "kind": "listen",
+              "view": "right",
+              "start": 258,
+              "length": 72
+            },
+            {
+              "id": "victory-37",
+              "kind": "listen",
+              "view": "right",
+              "start": 444,
+              "length": 72
+            },
+            {
+              "id": "victory-42",
+              "kind": "listen",
+              "view": "right",
+              "start": 690,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 910,
+          "visualStyle": "premium",
+          "y": 642,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-29",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 258,
+              "length": 168,
+              "text": "ਬਾਬਾ ਜੀ, ਦੇਰ ਹੋ ਗਈ! ਮੈਂ ਪਾਣੀ ਤੇ ਨਾਸ਼ਤਾ ਬਾਅਦ ਵਿੱਚ ਕਰ ਲਵਾਂਗੀ।"
+            },
+            {
+              "id": "victory-30",
+              "kind": "explainRight",
+              "view": "left",
+              "start": 258,
+              "length": 91
+            },
+            {
+              "id": "victory-31",
+              "kind": "worried",
+              "view": "left",
+              "start": 258,
+              "length": 168,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-39",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 690,
+              "length": 144,
+              "text": "ਮੈਂ ਥੋੜ੍ਹਾ ਨਾਸ਼ਤਾ ਕਰ ਲੈਂਦੀ ਹਾਂ, ਪਰ ਹੁਣ ਛੇਤੀ ਚੱਲੋ ਜੀ।"
+            },
+            {
+              "id": "victory-40",
+              "kind": "explainGentle",
+              "view": "left",
+              "start": 690,
+              "length": 91
+            },
+            {
+              "id": "victory-41",
+              "kind": "embarrassed",
+              "view": "left",
+              "start": 690,
+              "length": 144,
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "victory-23",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-28",
+          "kind": "medium",
+          "start": 60,
+          "length": 198,
+          "move": "cut",
+          "follow": false,
+          "target": "baba",
+          "partner": "dad",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-33",
+          "kind": "close-up",
+          "start": 258,
+          "length": 186,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "baba",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-38",
+          "kind": "medium",
+          "start": 444,
+          "length": 246,
+          "move": "cut",
+          "follow": false,
+          "target": "dad",
+          "partner": "baba",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-43",
+          "kind": "two-shot",
+          "start": 690,
+          "length": 162,
+          "move": "cut",
+          "follow": false,
+          "target": "meher",
+          "partner": "baba",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-44",
+          "kind": "wide",
+          "start": 852,
+          "length": 48,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "name": "03 · ਹੰਕਾਰ ਦੀ ਠੋਕਰ | Practice at the park",
+      "set": "park",
+      "frames": 1152,
+      "actors": [
+        {
+          "id": "coach",
+          "preset": "adult-harpreet",
+          "x": 800,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-46",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 60,
+              "length": 204,
+              "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਮੇਹਰ! ਅੱਜ ਅਸੀਂ ਹੌਲੀ ਹੌਲੀ ਅਭਿਆਸ ਕਰਾਂਗੇ। ਥੱਕ ਜਾਈਏ ਤਾਂ ਆਰਾਮ ਵੀ ਕਰਾਂਗੇ।"
+            },
+            {
+              "id": "victory-47",
+              "kind": "wave",
+              "view": "left",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "victory-48",
+              "kind": "smile",
+              "view": "left",
+              "start": 60,
+              "length": 204,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-54",
+              "kind": "listen",
+              "view": "left",
+              "start": 282,
+              "length": 72
+            },
+            {
+              "id": "victory-61",
+              "kind": "listen",
+              "view": "left",
+              "start": 612,
+              "length": 72
+            },
+            {
+              "id": "victory-63",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 846,
+              "length": 240,
+              "text": "ਪੁੱਤ, ਤੇਜ਼ ਹੋਣਾ ਚੰਗੀ ਗੱਲ ਹੈ। ਪਰ ਆਪਣੇ ਸਰੀਰ ਦੀ ਗੱਲ ਸੁਣਨੀ ਤੇ ਦੂਜਿਆਂ ਦੀ ਸਲਾਹ ਲੈਣੀ ਵੀ ਸਿਆਣਪ ਹੈ।"
+            },
+            {
+              "id": "victory-64",
+              "kind": "explainGentle",
+              "view": "left",
+              "start": 846,
+              "length": 91
+            },
+            {
+              "id": "victory-65",
+              "kind": "calm",
+              "view": "left",
+              "start": 846,
+              "length": 240,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 235,
+          "visualStyle": "premium",
+          "y": 642,
+          "view": "right",
+          "clips": [
+            {
+              "id": "victory-49",
+              "kind": "listen",
+              "view": "right",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "victory-51",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 282,
+              "length": 216,
+              "text": "ਕੋਚ ਜੀ, ਮੈਨੂੰ ਤਾਂ ਅਭਿਆਸ ਦੀ ਲੋੜ ਹੀ ਨਹੀਂ। ਦੇਖੋ, ਮੈਂ ਤੁਹਾਡੇ ਤੋਂ ਵੀ ਅੱਗੇ ਨਿਕਲ ਜਾਵਾਂਗੀ!"
+            },
+            {
+              "id": "victory-52",
+              "kind": "explainEmphasis",
+              "view": "right",
+              "start": 282,
+              "length": 91
+            },
+            {
+              "id": "victory-53",
+              "kind": "proud",
+              "view": "right",
+              "start": 282,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-56",
+              "kind": "walk",
+              "view": "profileRight",
+              "start": 516,
+              "length": 96,
+              "from": {
+                "x": 235,
+                "y": 642
+              },
+              "to": {
+                "x": 540,
+                "y": 642
+              }
+            },
+            {
+              "id": "victory-58",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 612,
+              "length": 216,
+              "text": "ਓਹ! ਅੱਜ ਤਾਂ ਛੇਤੀ ਥੱਕ ਗਈ ਹਾਂ। ਰਾਤ ਨੂੰ ਦੇਰ ਨਾਲ ਸੁੱਤੀ ਸੀ। ਹੁਣ ਪਾਣੀ ਵੀ ਪੀਣਾ ਹੈ।"
+            },
+            {
+              "id": "victory-59",
+              "kind": "explainHeart",
+              "view": "right",
+              "start": 612,
+              "length": 91
+            },
+            {
+              "id": "victory-60",
+              "kind": "worried",
+              "view": "right",
+              "start": 612,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-66",
+              "kind": "listen",
+              "view": "right",
+              "start": 846,
+              "length": 72
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "victory-45",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-50",
+          "kind": "wide",
+          "start": 60,
+          "length": 222,
+          "move": "cut",
+          "follow": false,
+          "target": "coach",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-55",
+          "kind": "close-up",
+          "start": 282,
+          "length": 234,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "coach",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-57",
+          "kind": "wide",
+          "start": 516,
+          "length": 96,
+          "move": "zoom-out",
+          "follow": true,
+          "target": "meher",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-62",
+          "kind": "close-up",
+          "start": 612,
+          "length": 234,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "coach",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-67",
+          "kind": "two-shot",
+          "start": 846,
+          "length": 258,
+          "move": "cut",
+          "follow": false,
+          "target": "coach",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-68",
+          "kind": "wide",
+          "start": 1104,
+          "length": 48,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "teaching",
+      "name": "04 · ਮਿੱਠਤ ਤੇ ਨਿਮਰਤਾ | Baba Ji’s lesson",
+      "set": "village-courtyard",
+      "frames": 1200,
+      "actors": [
+        {
+          "id": "baba",
+          "preset": "elder-baldev",
+          "x": 390,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "right",
+          "clips": [
+            {
+              "id": "victory-73",
+              "kind": "listen",
+              "view": "right",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "victory-75",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 294,
+              "length": 276,
+              "text": "ਗੁਰੂ ਨਾਨਕ ਸਾਹਿਬ ਜੀ ਗੁਰਬਾਣੀ ਵਿੱਚ ਸਮਝਾਉਂਦੇ ਹਨ। ਮਿਠਤੁ ਨੀਵੀ ਨਾਨਕਾ ਗੁਣ ਚੰਗਿਆਈਆ ਤਤੁ ॥ ਇਹ ਪੰਕਤੀ ਅੰਗ ਚਾਰ ਸੌ ਸੱਤਰ ਉੱਤੇ ਹੈ।"
+            },
+            {
+              "id": "victory-76",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 294,
+              "length": 91
+            },
+            {
+              "id": "victory-77",
+              "kind": "calm",
+              "view": "right",
+              "start": 294,
+              "length": 276,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-80",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 588,
+              "length": 288,
+              "text": "ਸਿੰਮਲ ਦਾ ਰੁੱਖ ਬਹੁਤ ਉੱਚਾ ਹੈ, ਪਰ ਉਸ ਦੇ ਫਲ ਫਿੱਕੇ ਹਨ। ਸਿਰਫ਼ ਵੱਡਾ ਦਿਸਣਾ ਕਾਫ਼ੀ ਨਹੀਂ। ਅਸਲ ਗੁਣ ਮਿੱਠੇ ਬੋਲ ਤੇ ਨਿਮਰਤਾ ਹਨ।"
+            },
+            {
+              "id": "victory-81",
+              "kind": "explainPresent",
+              "view": "right",
+              "start": 588,
+              "length": 91
+            },
+            {
+              "id": "victory-82",
+              "kind": "calm",
+              "view": "right",
+              "start": 588,
+              "length": 288,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-88",
+              "kind": "listen",
+              "view": "right",
+              "start": 894,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 805,
+          "visualStyle": "premium",
+          "y": 642,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-70",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 60,
+              "length": 216,
+              "text": "ਬਾਬਾ ਜੀ, ਮੈਨੂੰ ਲੱਗਦਾ ਸੀ ਮੈਂ ਸਭ ਕੁਝ ਜਾਣਦੀ ਹਾਂ। ਅੱਜ ਮੇਰਾ ਅਭਿਆਸ ਵੀ ਚੰਗਾ ਨਹੀਂ ਹੋਇਆ।"
+            },
+            {
+              "id": "victory-71",
+              "kind": "explainHeart",
+              "view": "left",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "victory-72",
+              "kind": "sad",
+              "view": "left",
+              "start": 60,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-78",
+              "kind": "listen",
+              "view": "left",
+              "start": 294,
+              "length": 72
+            },
+            {
+              "id": "victory-83",
+              "kind": "listen",
+              "view": "left",
+              "start": 588,
+              "length": 72
+            },
+            {
+              "id": "victory-85",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 894,
+              "length": 240,
+              "text": "ਮਤਲਬ ਮੈਂ ਆਪਣੀ ਤਾਕਤ ਉੱਤੇ ਖ਼ੁਸ਼ ਹੋ ਸਕਦੀ ਹਾਂ, ਪਰ ਕਿਸੇ ਨੂੰ ਛੋਟਾ ਨਾ ਸਮਝਾਂ ਤੇ ਸਾਰਿਆਂ ਦੀ ਇੱਜ਼ਤ ਕਰਾਂ?"
+            },
+            {
+              "id": "victory-86",
+              "kind": "explainHeart",
+              "view": "left",
+              "start": 894,
+              "length": 91
+            },
+            {
+              "id": "victory-87",
+              "kind": "curious",
+              "view": "left",
+              "start": 894,
+              "length": 240,
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "victory-69",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-74",
+          "kind": "close-up",
+          "start": 60,
+          "length": 234,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "baba",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-79",
+          "kind": "medium",
+          "start": 294,
+          "length": 294,
+          "move": "cut",
+          "follow": false,
+          "target": "baba",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-84",
+          "kind": "two-shot",
+          "start": 588,
+          "length": 306,
+          "move": "cut",
+          "follow": false,
+          "target": "baba",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-89",
+          "kind": "close-up",
+          "start": 894,
+          "length": 258,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "baba",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-90",
+          "kind": "wide",
+          "start": 1152,
+          "length": 48,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "new-morning",
+      "name": "05 · ਨਵੀਂ ਸਵੇਰ | A fresh start",
+      "set": "kitchen",
+      "frames": 1068,
+      "actors": [
+        {
+          "id": "dad",
+          "preset": "adult-arjan",
+          "x": 335,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "right",
+          "clips": [
+            {
+              "id": "victory-97",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 294,
+              "length": 252,
+              "text": "ਵਾਹ ਪੁੱਤ! ਨਾਸ਼ਤਾ ਕਰ ਲਈਏ, ਪਾਣੀ ਪੀ ਲਈਏ ਤੇ ਫਿਰ ਪਾਰਕ ਚੱਲੀਏ। ਰੋਜ਼ ਦੀਆਂ ਛੋਟੀਆਂ ਆਦਤਾਂ ਨਾਲ ਹੀ ਤਾਕਤ ਬਣਦੀ ਹੈ।"
+            },
+            {
+              "id": "victory-98",
+              "kind": "explainPresent",
+              "view": "right",
+              "start": 294,
+              "length": 91
+            },
+            {
+              "id": "victory-99",
+              "kind": "smile",
+              "view": "right",
+              "start": 294,
+              "length": 252,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 750,
+          "visualStyle": "premium",
+          "y": 642,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-92",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 60,
+              "length": 216,
+              "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਪਾਪਾ ਜੀ! ਅੱਜ ਮੈਂ ਸਮੇਂ ਸਿਰ ਉੱਠੀ, ਦੰਦ ਸਾਫ਼ ਕੀਤੇ ਤੇ ਹੱਥ ਧੋ ਲਏ।"
+            },
+            {
+              "id": "victory-93",
+              "kind": "wave",
+              "view": "left",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "victory-94",
+              "kind": "delight",
+              "view": "left",
+              "start": 60,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-100",
+              "kind": "listen",
+              "view": "left",
+              "start": 294,
+              "length": 72
+            },
+            {
+              "id": "victory-102",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 564,
+              "length": 228,
+              "text": "ਬਾਬਾ ਜੀ, ਕੱਲ੍ਹ ਮੈਂ ਤੁਹਾਡੇ ਨਾਲ ਰੁੱਖੇ ਬੋਲ ਬੋਲੇ ਸਨ। ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦਿਓ। ਅੱਜ ਅਸੀਂ ਇਕੱਠੇ ਨਾਸ਼ਤਾ ਕਰਾਂਗੇ।"
+            },
+            {
+              "id": "victory-103",
+              "kind": "explainHeart",
+              "view": "left",
+              "start": 564,
+              "length": 91
+            },
+            {
+              "id": "victory-104",
+              "kind": "embarrassed",
+              "view": "left",
+              "start": 564,
+              "length": 228,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-110",
+              "kind": "listen",
+              "view": "left",
+              "start": 810,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "baba",
+          "preset": "elder-baldev",
+          "x": 1010,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-95",
+              "kind": "listen",
+              "view": "left",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "victory-105",
+              "kind": "listen",
+              "view": "left",
+              "start": 564,
+              "length": 72
+            },
+            {
+              "id": "victory-107",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 810,
+              "length": 192,
+              "text": "ਜ਼ਰੂਰ ਪੁੱਤ! ਗ਼ਲਤੀ ਮੰਨ ਕੇ ਉਸ ਨੂੰ ਸੁਧਾਰਨਾ ਵੀ ਨਿਮਰਤਾ ਹੈ। ਚੜ੍ਹਦੀ ਕਲਾ ਵਿੱਚ ਰਹੋ।"
+            },
+            {
+              "id": "victory-108",
+              "kind": "explainGentle",
+              "view": "left",
+              "start": 810,
+              "length": 91
+            },
+            {
+              "id": "victory-109",
+              "kind": "smile",
+              "view": "left",
+              "start": 810,
+              "length": 192,
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "victory-91",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-96",
+          "kind": "medium",
+          "start": 60,
+          "length": 234,
+          "move": "cut",
+          "follow": false,
+          "target": "meher",
+          "partner": "baba",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-101",
+          "kind": "two-shot",
+          "start": 294,
+          "length": 270,
+          "move": "cut",
+          "follow": false,
+          "target": "dad",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-106",
+          "kind": "close-up",
+          "start": 564,
+          "length": 246,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "baba",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-111",
+          "kind": "two-shot",
+          "start": 810,
+          "length": 210,
+          "move": "cut",
+          "follow": false,
+          "target": "baba",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-112",
+          "kind": "wide",
+          "start": 1020,
+          "length": 48,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "training",
+      "name": "06 · ਮਿਹਨਤ ਤੇ ਸਬਰ | Training together",
+      "set": "park",
+      "frames": 1128,
+      "actors": [
+        {
+          "id": "coach",
+          "preset": "adult-harpreet",
+          "x": 815,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-114",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 60,
+              "length": 192,
+              "text": "ਅੱਜ ਪਹਿਲਾਂ ਹੌਲੀ ਤੁਰਾਂਗੇ। ਫਿਰ ਥੋੜ੍ਹੀ ਕਸਰਤ ਕਰਾਂਗੇ। ਮੁਕਾਬਲਾ ਆਪਣੇ ਕੱਲ੍ਹ ਨਾਲ ਵੀ ਹੁੰਦਾ ਹੈ।"
+            },
+            {
+              "id": "victory-115",
+              "kind": "explainPresent",
+              "view": "left",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "victory-116",
+              "kind": "calm",
+              "view": "left",
+              "start": 60,
+              "length": 192,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-124",
+              "kind": "listen",
+              "view": "left",
+              "start": 366,
+              "length": 72
+            },
+            {
+              "id": "victory-126",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 648,
+              "length": 180,
+              "text": "ਸ਼ਾਬਾਸ਼! ਆਪਣੀ ਰਫ਼ਤਾਰ ਨਾਲ ਚੱਲੋ, ਵਿਚਕਾਰ ਆਰਾਮ ਕਰੋ ਅਤੇ ਦੂਜਿਆਂ ਨੂੰ ਵੀ ਹੌਸਲਾ ਦਿਓ।"
+            },
+            {
+              "id": "victory-127",
+              "kind": "explainGentle",
+              "view": "left",
+              "start": 648,
+              "length": 91
+            },
+            {
+              "id": "victory-128",
+              "kind": "smile",
+              "view": "left",
+              "start": 648,
+              "length": 180,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-134",
+              "kind": "listen",
+              "view": "left",
+              "start": 846,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 210,
+          "visualStyle": "premium",
+          "y": 642,
+          "view": "right",
+          "clips": [
+            {
+              "id": "victory-117",
+              "kind": "listen",
+              "view": "right",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "victory-119",
+              "kind": "walk",
+              "view": "profileRight",
+              "start": 270,
+              "length": 96,
+              "from": {
+                "x": 210,
+                "y": 642
+              },
+              "to": {
+                "x": 490,
+                "y": 642
+              }
+            },
+            {
+              "id": "victory-121",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 366,
+              "length": 264,
+              "text": "ਕੋਚ ਜੀ, ਅੱਜ ਮੈਂ ਚੰਗੀ ਨੀਂਦ ਲੈ ਕੇ ਆਈ ਹਾਂ। ਪਾਣੀ ਵੀ ਪੀਤਾ ਹੈ। ਤੁਸੀਂ ਦੱਸੋ, ਮੈਂ ਕਿਵੇਂ ਸੁਧਾਰ ਕਰ ਸਕਦੀ ਹਾਂ?"
+            },
+            {
+              "id": "victory-122",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 366,
+              "length": 91
+            },
+            {
+              "id": "victory-123",
+              "kind": "determined",
+              "view": "right",
+              "start": 366,
+              "length": 264,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-129",
+              "kind": "listen",
+              "view": "right",
+              "start": 648,
+              "length": 72
+            },
+            {
+              "id": "victory-131",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 846,
+              "length": 216,
+              "text": "ਹੁਣ ਮੈਨੂੰ ਸਮਝ ਆ ਗਿਆ। ਹਰ ਰੋਜ਼ ਥੋੜ੍ਹੀ ਮਿਹਨਤ ਕਰਾਂਗੀ। ਜਿੱਤਾਂ ਜਾਂ ਨਾ, ਕਿਸੇ ਦਾ ਮਜ਼ਾਕ ਨਹੀਂ ਉਡਾਵਾਂਗੀ।"
+            },
+            {
+              "id": "victory-132",
+              "kind": "explainHeart",
+              "view": "right",
+              "start": 846,
+              "length": 91
+            },
+            {
+              "id": "victory-133",
+              "kind": "smile",
+              "view": "right",
+              "start": 846,
+              "length": 216,
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "victory-113",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-118",
+          "kind": "wide",
+          "start": 60,
+          "length": 210,
+          "move": "cut",
+          "follow": false,
+          "target": "coach",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-120",
+          "kind": "wide",
+          "start": 270,
+          "length": 96,
+          "move": "zoom-out",
+          "follow": true,
+          "target": "meher",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-125",
+          "kind": "medium",
+          "start": 366,
+          "length": 282,
+          "move": "cut",
+          "follow": false,
+          "target": "meher",
+          "partner": "coach",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-130",
+          "kind": "two-shot",
+          "start": 648,
+          "length": 198,
+          "move": "cut",
+          "follow": false,
+          "target": "coach",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-135",
+          "kind": "close-up",
+          "start": 846,
+          "length": 234,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "coach",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-136",
+          "kind": "wide",
+          "start": 1080,
+          "length": 48,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "choice",
+      "name": "07 · ਅਸਲੀ ਇਮਤਿਹਾਨ | The real test",
+      "set": "street",
+      "frames": 1248,
+      "actors": [
+        {
+          "id": "baba",
+          "preset": "elder-baldev",
+          "x": 390,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "right",
+          "clips": [
+            {
+              "id": "victory-143",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 246,
+              "length": 216,
+              "text": "ਪੁੱਤ, ਮੇਰੀ ਲੱਤ ਅੱਜ ਥੋੜ੍ਹੀ ਦੁਖਦੀ ਹੈ। ਮੈਂ ਹੌਲੀ ਹੌਲੀ ਘਰ ਜਾਵਾਂਗਾ। ਤੁਸੀਂ ਆਪਣੀ ਦੌੜ ਵੱਲ ਜਾਓ।"
+            },
+            {
+              "id": "victory-144",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 246,
+              "length": 91
+            },
+            {
+              "id": "victory-145",
+              "kind": "worried",
+              "view": "right",
+              "start": 246,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-160",
+              "kind": "walk",
+              "view": "profileLeft",
+              "start": 1092,
+              "length": 108,
+              "from": {
+                "x": 390,
+                "y": 635
+              },
+              "to": {
+                "x": 200,
+                "y": 635
+              }
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 975,
+          "visualStyle": "premium",
+          "y": 642,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-141",
+              "kind": "listen",
+              "view": "left",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "victory-148",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 480,
+              "length": 252,
+              "text": "ਬਾਬਾ ਜੀ, ਪਹਿਲਾਂ ਮੈਂ ਤੁਹਾਡੇ ਨਾਲ ਘਰ ਤੱਕ ਚੱਲਦੀ ਹਾਂ। ਕੋਚ ਜੀ, ਅੱਜ ਦੌੜ ਰਹਿ ਵੀ ਜਾਵੇ ਤਾਂ ਕੋਈ ਗੱਲ ਨਹੀਂ।"
+            },
+            {
+              "id": "victory-149",
+              "kind": "explainHeart",
+              "view": "left",
+              "start": 480,
+              "length": 91
+            },
+            {
+              "id": "victory-150",
+              "kind": "determined",
+              "view": "left",
+              "start": 480,
+              "length": 252,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-156",
+              "kind": "listen",
+              "view": "left",
+              "start": 750,
+              "length": 72
+            },
+            {
+              "id": "victory-158",
+              "kind": "walk",
+              "view": "profileLeft",
+              "start": 996,
+              "length": 96,
+              "from": {
+                "x": 975,
+                "y": 642
+              },
+              "to": {
+                "x": 570,
+                "y": 642
+              }
+            },
+            {
+              "id": "victory-161",
+              "kind": "walk",
+              "view": "profileLeft",
+              "start": 1092,
+              "length": 108,
+              "from": {
+                "x": 570,
+                "y": 642
+              },
+              "to": {
+                "x": 375,
+                "y": 642
+              }
+            }
+          ]
+        },
+        {
+          "id": "coach",
+          "preset": "adult-harpreet",
+          "x": 720,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-138",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 60,
+              "length": 168,
+              "text": "ਮੇਹਰ, ਦੌੜ ਸ਼ੁਰੂ ਹੋਣ ਵਾਲੀ ਹੈ। ਜੇ ਤਿਆਰ ਹੋ ਤਾਂ ਪਾਰਕ ਵੱਲ ਚੱਲੀਏ!"
+            },
+            {
+              "id": "victory-139",
+              "kind": "explainRight",
+              "view": "left",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "victory-140",
+              "kind": "smile",
+              "view": "left",
+              "start": 60,
+              "length": 168,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-146",
+              "kind": "listen",
+              "view": "left",
+              "start": 246,
+              "length": 72
+            },
+            {
+              "id": "victory-151",
+              "kind": "listen",
+              "view": "left",
+              "start": 480,
+              "length": 72
+            },
+            {
+              "id": "victory-153",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 750,
+              "length": 228,
+              "text": "ਅੱਜ ਤੂੰ ਬਹੁਤ ਸੋਹਣਾ ਫ਼ੈਸਲਾ ਕੀਤਾ ਹੈ। ਬਾਬਾ ਜੀ ਨੂੰ ਪੁੱਛ ਕੇ ਉਨ੍ਹਾਂ ਦੇ ਨਾਲ ਹੌਲੀ ਹੌਲੀ ਚੱਲਦੇ ਹਾਂ।"
+            },
+            {
+              "id": "victory-154",
+              "kind": "explainGentle",
+              "view": "left",
+              "start": 750,
+              "length": 91
+            },
+            {
+              "id": "victory-155",
+              "kind": "smile",
+              "view": "left",
+              "start": 750,
+              "length": 228,
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "victory-137",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-142",
+          "kind": "medium",
+          "start": 60,
+          "length": 186,
+          "move": "cut",
+          "follow": false,
+          "target": "coach",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-147",
+          "kind": "close-up",
+          "start": 246,
+          "length": 234,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "baba",
+          "partner": "coach",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-152",
+          "kind": "two-shot",
+          "start": 480,
+          "length": 270,
+          "move": "cut",
+          "follow": false,
+          "target": "meher",
+          "partner": "coach",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-157",
+          "kind": "medium",
+          "start": 750,
+          "length": 246,
+          "move": "cut",
+          "follow": false,
+          "target": "coach",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-159",
+          "kind": "wide",
+          "start": 996,
+          "length": 96,
+          "move": "zoom-out",
+          "follow": true,
+          "target": "meher",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-162",
+          "kind": "two-shot",
+          "start": 1092,
+          "length": 108,
+          "move": "cut",
+          "follow": true,
+          "target": "baba",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-163",
+          "kind": "wide",
+          "start": 1200,
+          "length": 48,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "victory",
+      "name": "08 · ਅਸਲੀ ਜਿੱਤ | The real victory",
+      "set": "village-courtyard",
+      "frames": 1164,
+      "actors": [
+        {
+          "id": "baba",
+          "preset": "elder-baldev",
+          "x": 300,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "right",
+          "clips": [
+            {
+              "id": "victory-170",
+              "kind": "dialogue",
+              "view": "right",
+              "start": 354,
+              "length": 228,
+              "text": "ਪੁੱਤ, ਮਿੱਠੇ ਬੋਲ, ਨਿਮਰਤਾ ਤੇ ਸੇਵਾ ਨਾਲ ਜੀਵਨ ਸੋਹਣਾ ਬਣਦਾ ਹੈ। ਇਹੀ ਗੁਰਬਾਣੀ ਨੂੰ ਆਪਣੇ ਜੀਵਨ ਵਿੱਚ ਅਪਣਾਉਣਾ ਹੈ।"
+            },
+            {
+              "id": "victory-171",
+              "kind": "explainGentle",
+              "view": "right",
+              "start": 354,
+              "length": 91
+            },
+            {
+              "id": "victory-172",
+              "kind": "calm",
+              "view": "right",
+              "start": 354,
+              "length": 228,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-178",
+              "kind": "listen",
+              "view": "right",
+              "start": 600,
+              "length": 72
+            },
+            {
+              "id": "victory-183",
+              "kind": "listen",
+              "view": "right",
+              "start": 834,
+              "length": 72
+            }
+          ]
+        },
+        {
+          "id": "meher",
+          "preset": "kid-meher",
+          "x": 640,
+          "visualStyle": "premium",
+          "y": 642,
+          "view": "front",
+          "clips": [
+            {
+              "id": "victory-168",
+              "kind": "listen",
+              "view": "front",
+              "start": 60,
+              "length": 72
+            },
+            {
+              "id": "victory-173",
+              "kind": "listen",
+              "view": "front",
+              "start": 354,
+              "length": 72
+            },
+            {
+              "id": "victory-175",
+              "kind": "dialogue",
+              "view": "front",
+              "start": 600,
+              "length": 216,
+              "text": "ਹੁਣ ਮੈਂ ਸਮੇਂ ਸਿਰ ਸੌਵਾਂਗੀ, ਪੌਸ਼ਟਿਕ ਖਾਣਾ ਖਾਵਾਂਗੀ, ਪਾਣੀ ਪੀਵਾਂਗੀ, ਖੇਡਾਂਗੀ ਤੇ ਵੱਡਿਆਂ ਨਾਲ ਪਿਆਰ ਨਾਲ ਗੱਲ ਕਰਾਂਗੀ।"
+            },
+            {
+              "id": "victory-176",
+              "kind": "explainCount",
+              "view": "front",
+              "start": 600,
+              "length": 91
+            },
+            {
+              "id": "victory-177",
+              "kind": "delight",
+              "view": "front",
+              "start": 600,
+              "length": 216,
+              "channel": "expression"
+            },
+            {
+              "id": "victory-180",
+              "kind": "dialogue",
+              "view": "front",
+              "start": 834,
+              "length": 264,
+              "text": "ਅਸਲੀ ਜਿੱਤ ਕਿਸੇ ਹੋਰ ਨੂੰ ਹਰਾਉਣਾ ਨਹੀਂ। ਅਸਲੀ ਜਿੱਤ ਆਪਣੇ ਹੰਕਾਰ ਨੂੰ ਹਰਾਉਣਾ ਹੈ। ਵਾਹਿਗੁਰੂ ਜੀ ਕਾ ਖ਼ਾਲਸਾ, ਵਾਹਿਗੁਰੂ ਜੀ ਕੀ ਫ਼ਤਹਿ!"
+            },
+            {
+              "id": "victory-181",
+              "kind": "explainHeart",
+              "view": "front",
+              "start": 834,
+              "length": 91
+            },
+            {
+              "id": "victory-182",
+              "kind": "smile",
+              "view": "front",
+              "start": 834,
+              "length": 264,
+              "channel": "expression"
+            }
+          ]
+        },
+        {
+          "id": "dad",
+          "preset": "adult-arjan",
+          "x": 1000,
+          "visualStyle": "premium",
+          "y": 635,
+          "view": "left",
+          "clips": [
+            {
+              "id": "victory-165",
+              "kind": "dialogue",
+              "view": "left",
+              "start": 60,
+              "length": 276,
+              "text": "ਮੇਹਰ, ਅੱਜ ਤੈਨੂੰ ਤਮਗਾ ਤਾਂ ਨਹੀਂ ਮਿਲਿਆ, ਪਰ ਤੂੰ ਬਾਬਾ ਜੀ ਦਾ ਸਤਿਕਾਰ ਕੀਤਾ ਤੇ ਉਨ੍ਹਾਂ ਦੀ ਮਦਦ ਕੀਤੀ। ਮੈਨੂੰ ਤੇਰੀ ਖ਼ੁਸ਼ੀ ਹੈ।"
+            },
+            {
+              "id": "victory-166",
+              "kind": "explainHeart",
+              "view": "left",
+              "start": 60,
+              "length": 91
+            },
+            {
+              "id": "victory-167",
+              "kind": "smile",
+              "view": "left",
+              "start": 60,
+              "length": 276,
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "victory-164",
+          "kind": "wide",
+          "start": 0,
+          "length": 60,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-169",
+          "kind": "two-shot",
+          "start": 60,
+          "length": 294,
+          "move": "cut",
+          "follow": false,
+          "target": "dad",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-174",
+          "kind": "medium",
+          "start": 354,
+          "length": 246,
+          "move": "cut",
+          "follow": false,
+          "target": "baba",
+          "partner": "meher",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-179",
+          "kind": "close-up",
+          "start": 600,
+          "length": 234,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "meher",
+          "partner": "baba",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        },
+        {
+          "id": "victory-184",
+          "kind": "wide",
+          "start": 834,
+          "length": 282,
+          "move": "cut",
+          "follow": false,
+          "target": "meher",
+          "partner": "baba",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30
+        },
+        {
+          "id": "victory-185",
+          "kind": "wide",
+          "start": 1116,
+          "length": 48,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    }
+  ]
+}

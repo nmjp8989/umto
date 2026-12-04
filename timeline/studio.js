@@ -8,9 +8,15 @@ import { mergeStoryVoices } from './story-voices.js?v=1';
 const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
 const camera = window.UmtoCamera;
-const storyMode = new URLSearchParams(location.search).get('story') === 'hundred-rupee-ride';
-const storyFile = './stories/hundred-rupee-ride.json?v=2';
-const storageKey = 'umto-timeline-autosave' + (storyMode ? '-hundred-rupee-ride' : '');
+const stories = Object.freeze({
+  'hundred-rupee-ride': { title: 'The Hundred-Rupee Ride', file: './stories/hundred-rupee-ride.json?v=2' },
+  'the-real-victory': { title: 'ਅਸਲੀ ਜਿੱਤ | The Real Victory', file: './stories/the-real-victory.json?v=1' }
+});
+const requestedStory = new URLSearchParams(location.search).get('story');
+const storyId = Object.hasOwn(stories, requestedStory) ? requestedStory : '';
+const storyMode = Boolean(storyId);
+const storyFile = storyMode ? stories[storyId].file : '';
+const storageKey = 'umto-timeline-autosave' + (storyMode ? '-' + storyId : '');
 const sceneStorageKey = storageKey + '-scene';
 let savedProject = null;
 let savedSuccessfully = true;
@@ -1250,19 +1256,22 @@ el('save').onclick = () => {
   const url = URL.createObjectURL(new Blob([JSON.stringify(project, null, 2)], { type: 'application/json' }));
   const link = document.createElement('a');
   link.href = url;
-  link.download = storyMode ? 'hundred-rupee-ride.json' : 'umto-timeline.json';
+  link.download = storyMode ? storyId + '.json' : 'umto-timeline.json';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   saveStatus('Project file downloaded');
 };
-el('open-story').onclick = () => {
-  closeProjectMenu();
-  const next = new URL(location.href);
-  if (storyMode) next.searchParams.delete('story');
-  else next.searchParams.set('story', 'hundred-rupee-ride');
-  location.href = next.href;
-};
-el('open-story').textContent = storyMode ? 'Return to regular workspace' : 'Open story: The Hundred-Rupee Ride';
+for (const [buttonId, slug] of [['open-story', 'hundred-rupee-ride'], ['open-healthy-story', 'the-real-victory']]) {
+  const button = el(buttonId);
+  button.textContent = storyId === slug ? 'Return to regular workspace' : 'Open story: ' + stories[slug].title;
+  button.onclick = () => {
+    closeProjectMenu();
+    const next = new URL(location.href);
+    if (storyId === slug) next.searchParams.delete('story');
+    else next.searchParams.set('story', slug);
+    location.href = next.href;
+  };
+}
 for (const [id, style] of [['story-premium', 'premium'], ['story-clear', 'clearLine']]) {
   const control = el(id);
   control.hidden = !storyMode;
@@ -1590,12 +1599,12 @@ try {
     if (!response.ok) throw Error('Story project could not load');
     project = parseProject(await response.text(), validation());
     sceneId = project.scenes[0].id;
-    document.title = 'The Hundred-Rupee Ride · Umto Timeline Studio';
+    document.title = stories[storyId].title + ' · Umto Timeline Studio';
   }
   restoreAutosave();
   if (storyMode) {
     try {
-      const response = await fetch(new URL('./stories/hundred-rupee-ride-voices.json', import.meta.url), { cache: 'no-cache' });
+      const response = await fetch(new URL('./stories/' + storyId + '-voices.json', import.meta.url), { cache: 'no-cache' });
       if (response.ok) {
         const bundle = await response.json();
         const result = mergeStoryVoices(project, bundle);
