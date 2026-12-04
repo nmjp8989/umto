@@ -11,7 +11,9 @@ export const props = new Map([
   ['prop-bajaj-scooter', { name: 'Bajaj Chetak', file: 'bajaj-scooter', fit: [1.35, 28.5, 96, 213, 155, 189, 138, 281, 88, 152, 195] }],
   ['prop-hero-honda', { name: 'Hero Honda Splendor Pro Classic', file: 'hero-honda', fit: [1.18, 38, 87, 206, 158, 179, 129, 270, 88, 152, 186] }],
   ['prop-taxi', { name: 'Taxi', file: 'taxi', sideOnly: true, rideable: false }],
-  ['prop-black-taxi', { name: 'Black Taxi', file: 'black-taxi', sideOnly: true, rideable: false }]
+  ['prop-black-taxi', { name: 'Black Taxi', file: 'black-taxi', sideOnly: true, rideable: false }],
+  ['prop-auto-tempo', { name: 'Auto Tempo', file: 'auto-tempo', sideOnly: true, rideable: false,
+    bounds: [164, 154, 444, 280], ground: 432, wheelCenters: [244, 544], wheelY: 396, wheelRadius: 35, rimMarkRadius: 14 }]
 ]);
 export const animalAction = mode => 'animal-motion-' + mode;
 
@@ -102,12 +104,16 @@ export function motorcycle(entry, view, preview, fail) {
   return instance;
 }
 
-// Side-view Ambassador taxi. Keep the original artwork intact and animate its wheel groups.
-export function taxi(entry, view, preview, fail) {
+// Side-view enclosed vehicles, with individual artwork bounds and wheel geometry.
+export function sideVehicle(entry, view, preview, fail) {
   const mirrored = left(view);
   const scale = .85;
-  const [minX, minY, width, height] = [110, 158, 575, 274];
-  const ground = 430 - minY;
+  const [minX, minY, width, height] = entry.bounds ?? [110, 158, 575, 274];
+  const ground = (entry.ground ?? 430) - minY;
+  const wheelCenters = entry.wheelCenters ?? [236, 556];
+  const wheelY = entry.wheelY ?? 386;
+  const wheelRadius = entry.wheelRadius ?? 43;
+  const rimMarkRadius = entry.rimMarkRadius ?? 18;
   const svg = node('svg', { overflow: 'visible' });
   const art = node('g');
   if (mirrored) art.setAttribute('transform', 'translate(' + (width * scale) + ' 0) scale(-1 1)');
@@ -119,19 +125,19 @@ export function taxi(entry, view, preview, fail) {
     node: { svg }, origin: 0, groundOffset: 0, preview, paintPosition() {},
     paint(sample) {
       lastDistance = sample.distance ?? (sample.motion === 'prop-move' ? sample.seconds * 100 : 0);
-      const angle = lastDistance * (mirrored ? -1 : 1) / (43 * scale) * 180 / Math.PI;
+      const angle = lastDistance * (mirrored ? -1 : 1) / (wheelRadius * scale) * 180 / Math.PI;
       for (const [cx, wheel] of wheels) {
-        wheel.setAttribute('transform', 'rotate(' + (angle % 360) + ' ' + cx + ' 386)');
+        wheel.setAttribute('transform', 'rotate(' + (angle % 360) + ' ' + cx + ' ' + wheelY + ')');
       }
     }
   };
   place(instance, width * scale, height * scale, ground * scale);
   if (!propArt.has(source)) propArt.set(source, fetch(source).then(response => {
-    if (!response.ok) throw Error('Taxi artwork unavailable');
+    if (!response.ok) throw Error('Vehicle artwork unavailable');
     return response.text();
   }).then(text => {
     const root = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement;
-    if (root.localName !== 'svg') throw Error('Invalid taxi artwork');
+    if (root.localName !== 'svg') throw Error('Invalid vehicle artwork');
     return root;
   }).catch(error => {
     propArt.delete(source);
@@ -144,13 +150,14 @@ export function taxi(entry, view, preview, fail) {
     for (const child of root.children) {
       const part = document.importNode(child, true);
       const id = part.getAttribute('id') ?? '';
-      // The supplied artwork has no linked IDs; avoid duplicates when several taxis are present.
+      // These supplied drawings have no linked IDs; avoid duplicates between vehicle instances.
       part.removeAttribute('id');
-      const match = /^(rear|front)-(tire|sidewall-ring|steel-rim|chrome-hubcap|hub-emblem)$/.exec(id);
+      const match = /^(rear|front)-(tire|sidewall-ring|steel-rim|chrome-hubcap|hub-emblem|tire-tread-ring|steel-wheel-rim|hub-cap)$/.exec(id);
       if (match) {
-        const cx = match[1] === 'rear' ? 236 : 556;
+        const cx = wheelCenters[match[1] === 'rear' ? 0 : 1];
         if (!wheels.has(cx)) {
-          const wheel = node('g', { 'data-taxi-wheel': match[1] });
+          const wheel = node('g', { 'data-vehicle-wheel': match[1] });
+          if (!entry.bounds) wheel.setAttribute('data-taxi-wheel', match[1]);
           wheels.set(cx, wheel);
           drawing.append(wheel);
         }
@@ -166,7 +173,7 @@ export function taxi(entry, view, preview, fail) {
     for (const [cx, wheel] of wheels) {
       for (let i = 0; i < 5; i++) {
         const a = i * Math.PI * 2 / 5;
-        wheel.append(node('circle', { cx: cx + 18 * Math.cos(a), cy: 386 + 18 * Math.sin(a), r: 2, fill: '#64748B' }));
+        wheel.append(node('circle', { cx: cx + rimMarkRadius * Math.cos(a), cy: wheelY + rimMarkRadius * Math.sin(a), r: 2, fill: '#64748B' }));
       }
     }
     art.replaceChildren(drawing);

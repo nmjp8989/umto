@@ -218,3 +218,18 @@ test('black taxi and yellow taxi can coexist as independent props', () => {
   black.rider = 'meher';
   assert.throws(() => load(project), /not a valid/);
 });
+
+
+test('auto tempo is a separate movable side-view prop', () => {
+  const project = sampleProject();
+  const scene = project.scenes[0];
+  const auto = { ...makeActor('prop-auto-tempo', 300, 'auto-tempo'), view: 'profileRight',
+    clips: [{ id: 'auto-drive', kind: 'prop-move', view: 'profileRight', start: 0, length: 17,
+      to: { x: 460, y: 626 } }] };
+  scene.actors.push(auto);
+  assert.deepEqual(load(project), project);
+  assert.equal(evaluateActor(auto, 8).distance, 80);
+  assert.equal(evaluateActor(auto, 20).distance, 160);
+  auto.rider = 'meher';
+  assert.throws(() => load(project), /not a valid/);
+});

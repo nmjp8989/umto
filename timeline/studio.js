@@ -1,8 +1,8 @@
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=14';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=15';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
-import { animal, animalAction, animalCatalogue, motorcycle, taxi, props } from './assets.js?v=4';
+import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props } from './assets.js?v=5';
 
 const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;
@@ -85,7 +85,7 @@ const say = text => {
 const saveStatus = text => { el('autosave').textContent = text; };
 const actorName = actor => people.get(actor.preset) ?? 'Character';
 const assetView = (preset, view, preview, fail) => props.has(preset) ?
-  (props.get(preset).sideOnly ? taxi : motorcycle)(props.get(preset), view, preview, fail) :
+  (props.get(preset).sideOnly ? sideVehicle : motorcycle)(props.get(preset), view, preview, fail) :
   animal(animalPlayer, animals.get(preset), view, preview, fail);
 const options = (select, pairs, value) => {
   select.replaceChildren(...pairs.map(([key, name]) => new Option(name, key)));
