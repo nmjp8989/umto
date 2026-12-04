@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <ellipse id="rear-wheel-well" cx="236" cy="386" rx="53" ry="50" fill="#09090B" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="front-wheel-well" cx="556" cy="386" rx="53" ry="50" fill="#09090B" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="chassis-rocker-sill" x="284" y="381" width="224" height="15" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="taxi-sign-base" x="348" y="196" width="84" height="12" rx="3" fill="#1E293B" stroke="#0F172A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="taxi-roof-beacon" d="M 352 197 L 358 172 C 360 166 365 164 372 164 L 408 164 C 415 164 420 166 422 172 L 428 197 Z" fill="#FEF08A" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="roof-sign-t-bar" d="M 366 174 L 376 174" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="roof-sign-t-stem" d="M 371 174 L 371 188" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="roof-sign-a" d="M 380 188 L 385 174 L 390 188" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="roof-sign-a-cross" d="M 382 183 L 388 183" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="roof-sign-x1" d="M 395 174 L 403 188" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="roof-sign-x2" d="M 403 174 L 395 188" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="roof-sign-i" d="M 409 174 L 409 188" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="ambassador-body-shell" d="M 146 376 C 140 344 142 314 152 294 C 174 288 202 284 226 282 C 244 242 266 212 312 204 C 344 198 418 198 456 206 C 476 212 492 246 506 280 C 552 278 606 284 644 298 C 658 312 664 338 660 368 L 652 384 L 608 384 C 608 352 586 332 556 332 C 526 332 504 352 504 384 L 288 384 C 288 352 266 332 236 332 C 206 332 184 352 184 384 Z" fill="#18181B" stroke="#09090B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="kaali-peeli-yellow-roof" d="M 226 282 C 244 242 266 212 312 204 C 344 198 418 198 456 206 C 476 212 492 246 506 280 Z" fill="#FACC15" stroke="#09090B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="rear-wheel-arch-trim" d="M 184 384 C 184 352 206 332 236 332 C 266 332 288 352 288 384" fill="none" stroke="#52525B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="front-wheel-arch-trim" d="M 504 384 C 504 352 526 332 556 332 C 586 332 608 352 608 384" fill="none" stroke="#52525B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="lower-body-shade" d="M 294 366 L 498 366 L 502 383 L 290 383 Z" fill="#27272A" stroke="none" />
+  <path id="front-fender-curve-shade" d="M 612 356 C 632 354 648 356 658 364 L 652 382 L 609 382 Z" fill="#27272A" stroke="none" />
+  <path id="bonnet-crest-trim" d="M 514 283 C 558 283 606 288 642 299" fill="none" stroke="#52525B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="roof-rain-gutter" d="M 244 272 C 258 236 276 210 314 206 L 454 208 C 468 212 482 238 494 270" fill="none" stroke="#CA8A04" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="window-frame-surround" d="M 238 280 C 254 242 272 216 312 212 L 454 214 C 468 216 484 246 496 280 Z" fill="#1E293B" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="rear-passenger-window" d="M 248 275 C 262 242 278 220 310 218 L 362 218 L 362 275 Z" fill="#334155" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="front-driver-window" d="M 374 218 L 444 219 L 444 275 L 374 275 Z" fill="#334155" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="front-quarter-vent-glass" d="M 450 220 C 464 224 476 248 486 275 L 450 275 Z" fill="#475569" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="rear-glass-reflection" d="M 274 273 L 308 220 L 326 220 L 292 273 Z" fill="#94A3B8" fill-opacity="0.28" stroke="none" />
+  <path id="front-glass-reflection" d="M 392 273 L 424 221 L 438 221 L 406 273 Z" fill="#94A3B8" fill-opacity="0.28" stroke="none" />
+  <ellipse id="driver-seat-headrest" cx="414" cy="258" rx="10" ry="13" fill="#0F172A" fill-opacity="0.6" stroke="none" />
+  <path id="steering-wheel-silhouette" d="M 452 275 L 439 258" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="taxi-meter-unit" x="458" y="263" width="10" height="11" rx="2" fill="#0F172A" stroke="#94A3B8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="chrome-waistline-molding" d="M 152 304 C 240 296 420 295 630 302" fill="none" stroke="#E2E8F0" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="taxi-checkered-band" x="300" y="311" width="184" height="10" rx="1" fill="#FACC15" stroke="#FACC15" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="taxi-checker-1" x="302" y="312" width="10" height="8" fill="#18181B" stroke="none" />
+  <rect id="taxi-checker-2" x="322" y="312" width="10" height="8" fill="#18181B" stroke="none" />
+  <rect id="taxi-checker-3" x="342" y="312" width="10" height="8" fill="#18181B" stroke="none" />
+  <rect id="taxi-checker-4" x="362" y="312" width="10" height="8" fill="#18181B" stroke="none" />
+  <rect id="taxi-checker-5" x="382" y="312" width="10" height="8" fill="#18181B" stroke="none" />
+  <rect id="taxi-checker-6" x="402" y="312" width="10" height="8" fill="#18181B" stroke="none" />
+  <rect id="taxi-checker-7" x="422" y="312" width="10" height="8" fill="#18181B" stroke="none" />
+  <rect id="taxi-checker-8" x="442" y="312" width="10" height="8" fill="#18181B" stroke="none" />
+  <rect id="taxi-checker-9" x="462" y="312" width="10" height="8" fill="#18181B" stroke="none" />
+  <path id="rear-door-seam" d="M 294 282 L 294 334 C 296 352 302 368 308 382" fill="none" stroke="#52525B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="center-door-seam" d="M 368 282 L 368 382" fill="none" stroke="#52525B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="front-door-seam" d="M 492 282 L 492 382" fill="none" stroke="#52525B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="rear-door-handle" x="304" y="299" width="18" height="5" rx="2.5" fill="#E2E8F0" stroke="#475569" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="front-door-handle" x="380" y="299" width="18" height="5" rx="2.5" fill="#E2E8F0" stroke="#475569" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="chrome-wing-mirror" d="M 494 274 L 508 264 L 520 264 C 524 264 526 276 520 278 L 506 278 Z" fill="#E2E8F0" stroke="#334155" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="headlamp-chrome-bezel" cx="645" cy="326" rx="12" ry="15" fill="#CBD5E1" stroke="#1E293B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="headlamp-glass-lens" cx="647" cy="326" rx="8" ry="11" fill="#FEF9C3" stroke="#64748B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="front-amber-indicator" cx="646" cy="350" rx="6" ry="5" fill="#F97316" stroke="#7C2D12" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path id="rear-tail-light" d="M 142 324 C 149 324 154 328 154 338 L 154 358 C 154 364 148 366 142 366 Z" fill="#EF4444" stroke="#1E293B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="rear-amber-blinker" x="143" y="348" width="9" height="10" rx="2" fill="#F59E0B" stroke="#78350F" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+  <rect id="rear-number-plate" x="158" y="334" width="24" height="11" rx="2" fill="#FACC15" stroke="#09090B" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="rear-tire" cx="236" cy="386" rx="43" ry="43" fill="#18181B" stroke="#3F3F46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="rear-sidewall-ring" cx="236" cy="386" rx="33" ry="33" fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="rear-steel-rim" cx="236" cy="386" rx="24" ry="24" fill="#E2E8F0" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="rear-chrome-hubcap" cx="236" cy="386" rx="13" ry="13" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="rear-hub-emblem" cx="236" cy="386" rx="4" ry="4" fill="#94A3B8" stroke="#334155" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="front-tire" cx="556" cy="386" rx="43" ry="43" fill="#18181B" stroke="#3F3F46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="front-sidewall-ring" cx="556" cy="386" rx="33" ry="33" fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="front-steel-rim" cx="556" cy="386" rx="24" ry="24" fill="#E2E8F0" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="front-chrome-hubcap" cx="556" cy="386" rx="13" ry="13" fill="#F8FAFC" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <ellipse id="front-hub-emblem" cx="556" cy="386" rx="4" ry="4" fill="#94A3B8" stroke="#334155" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

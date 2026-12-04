@@ -1,8 +1,8 @@
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=13';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=14';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
-import { animal, animalAction, animalCatalogue, motorcycle, taxi, props } from './assets.js?v=3';
+import { animal, animalAction, animalCatalogue, motorcycle, taxi, props } from './assets.js?v=4';
 
 const el = id => document.getElementById(id);
 const sets = window.UMTO_SCENES;

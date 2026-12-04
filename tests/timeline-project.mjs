@@ -201,3 +201,20 @@ test('taxi persists as a movable prop without the motorcycle rider pose', () => 
   taxi.rider = 'meher';
   assert.throws(() => load(project), /not a valid/);
 });
+
+
+test('black taxi and yellow taxi can coexist as independent props', () => {
+  const project = sampleProject();
+  const scene = project.scenes[0];
+  const yellow = { ...makeActor('prop-taxi', 300, 'yellow-taxi'), view: 'profileRight' };
+  const black = { ...makeActor('prop-black-taxi', 600, 'black-taxi'), view: 'profileLeft',
+    clips: [{ id: 'black-drive', kind: 'prop-move', view: 'profileLeft', start: 0, length: 17,
+      to: { x: 440, y: 626 } }] };
+  scene.actors.push(yellow, black);
+  assert.deepEqual(load(project), project);
+  assert.equal(evaluateActor(yellow, 8).distance, 0);
+  assert.equal(evaluateActor(black, 8).distance, -80);
+  assert.equal(evaluateActor(black, 20).distance, -160);
+  black.rider = 'meher';
+  assert.throws(() => load(project), /not a valid/);
+});

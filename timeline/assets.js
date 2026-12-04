@@ -10,7 +10,8 @@ export const props = new Map([
   ['prop-kawasaki', { name: 'Kawasaki Z900RS SE', file: 'kawasaki', fit: [1.12, 41, 83, 203, 161, 178, 112, 270, 82, 158, 188] }],
   ['prop-bajaj-scooter', { name: 'Bajaj Chetak', file: 'bajaj-scooter', fit: [1.35, 28.5, 96, 213, 155, 189, 138, 281, 88, 152, 195] }],
   ['prop-hero-honda', { name: 'Hero Honda Splendor Pro Classic', file: 'hero-honda', fit: [1.18, 38, 87, 206, 158, 179, 129, 270, 88, 152, 186] }],
-  ['prop-taxi', { name: 'Taxi', file: 'taxi', sideOnly: true, rideable: false }]
+  ['prop-taxi', { name: 'Taxi', file: 'taxi', sideOnly: true, rideable: false }],
+  ['prop-black-taxi', { name: 'Black Taxi', file: 'black-taxi', sideOnly: true, rideable: false }]
 ]);
 export const animalAction = mode => 'animal-motion-' + mode;
 
