@@ -1,0 +1,88 @@
+name: Rasgolla Chor Punjabi dialogue
+on:
+  push:
+    branches: [audio/rasgolla-chor]
+    paths:
+      - 'little panth/rasgolla-chor/dialogue.json'
+      - '.github/workflows/rasgolla-chor-voices.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rasgolla-chor-voices
+  cancel-in-progress: false
+jobs:
+  voices:
+    if: github.ref == 'refs/heads/audio/rasgolla-chor'
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audio encoder
+        run: python -m pip install --disable-pip-version-check imageio-ffmpeg
+      - name: Generate Punjabi dialogue
+        env:
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          workdir="$(mktemp -d)"
+          mkdir -p "$workdir/tools" "$workdir/little panth/mission-900"
+          cp tools/build_little_panth_audio.py "$workdir/tools/"
+          work="$workdir/little panth/mission-900"
+          cp 'little panth/rasgolla-chor/dialogue.json' "$work/"
+          if [ -d 'little panth/rasgolla-chor/audio' ]; then
+            cp -a 'little panth/rasgolla-chor/audio' "$work/"
+          fi
+          mkdir -p "$work/audio"
+          status=1
+          for attempt in 1 2 3; do
+            if python "$workdir/tools/build_little_panth_audio.py" --mission mission-900 --model gemini-3.8-flash-lite-tts ||
+              python "$workdir/tools/build_little_panth_audio.py" --mission mission-900; then
+              status=0
+              break
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep 55; fi
+          done
+          mkdir -p 'little panth/rasgolla-chor/audio'
+          cp -a "$work/audio/." 'little panth/rasgolla-chor/audio/'
+          exit "$status"
+      - name: Verify each clip decodes
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess
+          import imageio_ffmpeg
+          root = pathlib.Path('little panth/rasgolla-chor')
+          lines = json.loads((root / 'dialogue.json').read_text())['lines']
+          manifest = json.loads((root / 'audio/generation-manifest.json').read_text())
+          assert set(lines) == set(manifest)
+          for name, line in lines.items():
+              clip = root / 'audio' / (name + '.mp3')
+              if manifest[name]['text'] != line['pa'] or clip.stat().st_size <= 2048:
+                  raise SystemExit(f'Invalid clip: {name}')
+              subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-v', 'error', '-xerror',
+                              '-i', str(clip), '-f', 'null', '-'], check=True)
+          print(f'Verified all {len(lines)} Punjabi MP3 files.')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rasgolla-chor-punjabi-voices
+          path: little panth/rasgolla-chor/audio/
+          if-no-files-found: ignore
+      - name: Save voices to the audio branch
+        if: always()
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'little panth/rasgolla-chor/audio/'
+          git diff --cached --quiet && exit 0
+          git commit -m 'Record Rasgolla Chor Punjabi dialogue'
+          git push origin "HEAD:$GITHUB_REF"
