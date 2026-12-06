@@ -170,6 +170,45 @@ function profileArmSvg(side,view){
 function useSideBodice(view){
  return view==='profileLeft';
 }
+function groundContactShadowSvg(pose,view,floor=false){
+ const style=normalizeVisualStyle(state.visualStyle);
+ const b=bodyShapeProfile(),turn=cameraDirections[view]||0;
+ const fill=style==='storybook'?'#4a2b22':style==='farside'?'#2c241d':style==='sundayComics'?'#25171b':style==='cinematic'?'#161428':style==='clearLine'?'#252633':'#102b42';
+ const ambientOp=style==='clearLine'?'.11':style==='storybook'?'.16':style==='sundayComics'?'.20':style==='cinematic'?'.18':'.15';
+ const coreOp=style==='clearLine'?'.10':style==='storybook'?'.22':style==='sundayComics'?'.24':style==='cinematic'?'.24':'.18';
+ if(floor){
+  const seated=pose==='sit';
+  const cx=view==='profileLeft'?(seated?495:595):bodyCameraX(627,turn);
+  const rx=Number(((seated?325:245)*b.hip).toFixed(1)),ry=seated?25:22;
+  let art=`<g data-ground-shadow="${style}"><ellipse cx="${cx.toFixed(1)}" cy="2239.36" rx="${rx}" ry="${ry}" fill="${fill}" opacity="${ambientOp}"/>`+
+   `<ellipse cx="${cx.toFixed(1)}" cy="2239.36" rx="${Number((rx*.68).toFixed(1))}" ry="${Math.round(ry*.55)}" fill="${fill}" opacity="${coreOp}"/>`;
+  if(style==='farside'){
+   const ink=characterStyle().ink,ticks=[];
+   for(let x=cx-rx*.56;x<=cx+rx*.56;x+=28)ticks.push(`M${x.toFixed(1)} 2234 l-14 10`);
+   art+=`<path d="${ticks.join(' ')}" fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" opacity=".30"/>`;
+  }
+  return art+'</g>';
+ }
+ const p=bodyBottomProfile(view),ankle=bodyAnkleX(pose),origin=bodyCameraX(627,turn);
+ const footX=side=>{
+  const s=(bodyCameraX(627+side*p.hip,turn)-origin)/p.hip;
+  return (view==='profileLeft'?origin-s*ankle*.44:origin)+s*ankle;
+ };
+ const lx=footX(-1),rxFoot=footX(1),cx=(lx+rxFoot)/2,span=Math.abs(rxFoot-lx);
+ const ambientRx=Number(Math.max(225,span*.5+148*b.foot).toFixed(1));
+ const soleRx=Number((86*b.foot).toFixed(1));
+ let art=`<g data-ground-shadow="${style}"><ellipse cx="${cx.toFixed(1)}" cy="2239.36" rx="${ambientRx}" ry="25" fill="${fill}" opacity="${ambientOp}"/>`;
+ if(style!=='clearLine'||span>28){
+  art+=`<ellipse cx="${lx.toFixed(1)}" cy="2239.36" rx="${soleRx}" ry="13.5" fill="${fill}" opacity="${coreOp}"/>`;
+  if(Math.abs(rxFoot-lx)>24)art+=`<ellipse cx="${rxFoot.toFixed(1)}" cy="2239.36" rx="${soleRx}" ry="13.5" fill="${fill}" opacity="${coreOp}"/>`;
+ }
+ if(style==='farside'){
+  const ink=characterStyle().ink,ticks=[];
+  for(let x=cx-ambientRx*.62;x<=cx+ambientRx*.62;x+=26)ticks.push(`M${x.toFixed(1)} 2234 l-13 10`);
+  art+=`<path d="${ticks.join(' ')}" fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" opacity=".30"/>`;
+ }
+ return art+'</g>';
+}
 function floorRigSvg(pose,view){
  const turn=cameraDirections[view]||0,near=turn?-turn:-1,far=-near;
  const drop=FLOOR_POSTURES[pose],ground=2239.36-drop,p=bodyBottomProfile(),b=bodyShapeProfile();
@@ -212,7 +251,7 @@ function floorRigSvg(pose,view){
  const farArm=turn?`<g data-far-arm-layer>${arm(far)}</g>`:'';
  const garment=bodySurfaceSvg((useSideBodice(view)?leftProfileBodiceSvg():garmentBodiceSvg())+shoulderChunniSvg(view),view,mapY,lapShift);
  return filter+`<g data-body-rig="1" data-floor-posture="${pose}" data-garment="${Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew'}" transform="translate(37.62 0) scale(.94 1)">
-  <ellipse cx="627" cy="2239.36" rx="${seated?330:245}" ry="24" fill="#102b42" opacity=".14"/>
+  ${groundContactShadowSvg(pose,view,true)}
   <g data-body-shape="${state.bodyType}" transform="translate(0 2239.36) scale(1 ${bodyHeight(true)}) translate(0 ${-2239.36+drop})">
    <g filter="url(#sharedBodyInk)">${farArm}
     <g data-lower-body transform="translate(0 ${lowerShift}) scale(1 ${lowerScale})">${leg(far)+leg(near)}</g>${skirt}
@@ -253,7 +292,7 @@ function bodyRigSvg(pose=state.pose,view=artworkView(),full=state.framing==='ful
  const skirt=full&&bottomProfile().skirt?`<g data-moving-garment data-cloth-hem="${bottomProfile().hem}">${bodySurfaceSvg(bottomSkirtSvg(),view)}</g>`:'';
  const straps=!sideCut&&garmentTemplate().sleeve===0?`<g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(sleevelessStrapsSvg(),view)}</g>`:'';
  return filter+`<g data-body-rig="1" data-garment="${Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew'}" transform="matrix(${sx} 0 0 1 ${shift} 0)">
-  ${full?'<ellipse cx="627" cy="2239.36" rx="300" ry="24" fill="#102b42" opacity=".14"/>':''}
+  ${full?groundContactShadowSvg(pose,view,false):''}
   <g data-body-shape="${state.bodyType||'classic'}" transform="translate(0 2239.36) scale(1 ${bodyHeight(full)}) translate(0 -2239.36)">
    <g filter="url(#sharedBodyInk)">${farArm+lowerBody+skirt}
     <g data-upper-body><g data-moving-garment data-cloth-hem="${garmentTemplate().hem}">${bodySurfaceSvg(bodice+shoulderChunniSvg(view),view)}</g>${(turn?'':arm(far))+arm(near)+straps}</g>

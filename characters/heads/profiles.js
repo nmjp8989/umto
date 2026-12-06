@@ -8,16 +8,22 @@ const headPresets={
  petite:{label:'Petite',w:.90,h:.91},bold:{label:'Bold cartoon',w:1.09,h:.99}
 };
 
+function styleHeadScale(visualStyle){
+ const styles=globalThis.UmtoCharacterStyles?.styles;
+ const key=globalThis.UmtoCharacterStyles?.normalize(visualStyle)||(visualStyle||'premium');
+ return styles?.[key]?.head||{w:1,h:1};
+}
+
 function fittedHeadSvg(id,art,preset=state.head,size=state.headSize,view=artworkView()){
  if(id==='torso'||!art)return art;
  const p=headPresets[preset]||headPresets.balanced;
+ const styleScale=styleHeadScale(typeof state!=='undefined'?state.visualStyle:'premium');
  const s=Math.max(75,Math.min(103,size??100))/100;
  // Full-body proportions: bring the oversized heads into balance with the torso
  // while leaving the close-up/headshot artwork and feature registration intact.
  const bodyFit=(state.framing==='full'?.94:1)*bodyShapeProfile().head;
- const w=p.w*s*bodyFit,h=p.h*s*bodyFit;
+ const w=p.w*styleScale.w*s*bodyFit,h=p.h*styleScale.h*s*bodyFit;
  const x=bodyHeadOffsetX(view,w),y=bodyHeadShift(view);
  if(w===1&&h===1&&y===0&&x===0)return art;
  return `<g data-head-fit="${preset}" transform="translate(${x} ${y}) translate(627 890) scale(${w} ${h}) translate(-627 -890)">${art}</g>`;
 }
-

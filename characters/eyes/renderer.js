@@ -37,9 +37,12 @@ function normalizeEyeStyle(style,category='',bodyType=''){
  }
  return Object.hasOwn(legacyEyeReplacements,style)?legacyEyeReplacements[style]:'naturalSoft';
 }
+let eyeArtSerial=0;
 function eyesSvg(key,style=state.eyeStyle){
  const selected=normalizeEyeStyle(style,'',state.bodyType);
- const visualStyle=normalizeVisualStyle(state.visualStyle);
+ const visualStyle=globalThis.UmtoCharacterStyles.normalize(state.visualStyle);
+ if(visualStyle==='storybook')return storybookEyesSvg(key,selected);
+ if(visualStyle==='farside')return farsideEyesSvg(key,selected);
  if(visualStyle!=='cinematic')return inkedEyesSvg(key,selected,visualStyle);
  return selected==='warmAlmond'?warmAlmondEyesSvg(key):naturalPortraitEyesSvg(key,selected);
 }
@@ -140,3 +143,89 @@ function naturalPortraitEyesSvg(key,style){
   return wrap(a);
  }).join('');
 }
+function storybookEyesSvg(key,style){
+ const p=naturalEyeProfiles[style]||premiumAlmondEye;
+ const gaze=eyeGaze(key),closed=key==='closed'||key==='blink',happy=key==='happy';
+ const wide=key==='surprised'||key==='wide',sleepy=key==='sleepy'||key==='half';
+ const w=p.w+1,up=wide?p.up*1.36:sleepy?p.up*.54:p.up*1.12;
+ const low=p.low*(wide?1.24:sleepy?.72:happy?.74:1.06);
+ const fmt=n=>Number(n.toFixed(2));
+ const wing=['naturalGraceful','naturalSoft'].includes(style)?7.5:['naturalChild','naturalToddler'].includes(style)?4.0:5.5;
+ const crest=Math.max(4.8,(p.stroke||5.4)*1.2);
+ return [[546,-1],[711,1]].map(([cx,side])=>{
+  const tilt=-side*p.tilt,sx=v=>fmt(side*v);
+  const wrap=a=>`<g transform="translate(${cx} 607) matrix(1 ${tilt} 0 1 0 0)">${a}</g>`;
+  const stroke=(d,c,width,opacity=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${width}" opacity="${opacity}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(closed){
+   const cy=fmt(p.low*.56),wingOut=sx(w+wing*.7),wingY=fmt(-2.5);
+   const lidWash=`M${sx(-w*.85)} 0 Q0 ${fmt(-p.up*.46)} ${sx(w*.85)} 0 Q0 ${cy} ${sx(-w*.85)} 0Z`;
+   const ribbon=`M${sx(-w)} 1 Q0 ${fmt(cy+2.8)} ${sx(w)} 0 Q${sx(w+wing*.45)} -1 ${wingOut} ${wingY} Q${sx(w)} ${fmt(cy*.22)} ${sx(w*.74)} ${fmt(cy*.34)} Q0 ${fmt(cy-1.8)} ${sx(-w)} 1Z`;
+   const lash2=`M${sx(w*.88)} 2 Q${sx(w+wing*.55)} 4 ${sx(w+wing*.82)} 2`;
+   return wrap(`<path d="${lidWash}" fill="#b86b59" opacity=".16"/><path d="${ribbon}" fill="#3a2224"/><path d="${lash2}" fill="none" stroke="#3a2224" stroke-width="2.4" stroke-linecap="round"/>`);
+  }
+  if(happy){
+   const peak=fmt(-p.up*.94),arch=`M${sx(-w*.92)} 5 Q0 ${peak} ${sx(w*.92)} 5`;
+   const ribbon=`M${sx(-w*.94)} 5 Q0 ${fmt(peak-6.2)} ${sx(w*.94)} 4 Q${sx(w+wing*.65)} 0 ${sx(w+wing*.85)} -3 Q${sx(w*.90)} 3 ${sx(w*.86)} 6 Q0 ${fmt(peak+1.2)} ${sx(-w*.94)} 5Z`;
+   const cheekLift=stroke(`M${sx(-w*.68)} 13 Q0 3 ${sx(w*.68)} 13`,'#bf6858',2.6,.46);
+   return wrap(`<path d="${ribbon}" fill="#3a2224"/>`+stroke(arch,'#3a2224',2.2)+cheekLift);
+  }
+  const shoulder=w*p.round,lidW=wide?wing*.45:sleepy?wing*.65:wing;
+  const top=`M${sx(-w)} 2 C${sx(-w*.86)} ${fmt(-up*.66)} ${sx(-shoulder)} ${fmt(-up)} 0 ${fmt(-up)} C${sx(shoulder)} ${fmt(-up)} ${sx(w*.86)} ${fmt(-up*.62)} ${sx(w)} 2`;
+  const contour=`${top} C${sx(w*.82)} ${fmt(low*.82)} ${sx(shoulder)} ${fmt(low)} 0 ${fmt(low)} C${sx(-shoulder)} ${fmt(low)} ${sx(-w*.82)} ${fmt(low*.80)} ${sx(-w)} 2Z`;
+  const lash=`M${sx(-w-1)} 2 C${sx(-w*.86)} ${fmt(-up*.66-crest*.48)} ${sx(-shoulder)} ${fmt(-up-crest)} 0 ${fmt(-up-crest*.92)} C${sx(shoulder)} ${fmt(-up-crest)} ${sx(w*.88)} ${fmt(-up*.62-crest*.56)} ${sx(w+lidW)} ${fmt(-2-lidW*.38)} Q${sx(w+lidW*.42)} 2 ${sx(w)} 2.5 C${sx(w*.86)} ${fmt(-up*.62+1.2)} ${sx(shoulder)} ${fmt(-up+1.4)} 0 ${fmt(-up+1.4)} C${sx(-shoulder)} ${fmt(-up+1.4)} ${sx(-w*.86)} ${fmt(-up*.66+1.2)} ${sx(-w)} 2Z`;
+  const serial=++eyeArtSerial;
+  const clipId=`sb-eye-clip-${serial}`,scleraId=`sb-eye-sclera-${serial}`,irisId=`sb-eye-iris-${serial}`;
+  const r=p.iris*(wide?.94:1.07);
+  const dx=fmt(gaze.x*Math.min(22,w-r*.62)),dy=fmt(gaze.y*Math.min(13,(up+low)*.20)-2);
+  const defs=`<defs><clipPath id="${clipId}"><path d="${contour}"/></clipPath><linearGradient id="${scleraId}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ebd9ce"/><stop offset="28%" stop-color="#fffaf1"/><stop offset="100%" stop-color="#fffdf9"/></linearGradient><radialGradient id="${irisId}" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#4e2b21"/><stop offset="68%" stop-color="#6e3e29"/><stop offset="100%" stop-color="#2c1718"/></radialGradient></defs>`;
+  const lidShadow=`<path d="M-85 -85 H85 V${fmt(-up*.28)} Q0 ${fmt(-up*.10)} -85 ${fmt(-up*.28)}Z" fill="#c79586" opacity=".28"/>`;
+  const tearCorner=`<circle cx="${sx(-w+5)}" cy="2" r="5.5" fill="#e59784" opacity=".44"/>`;
+  const irisGlow=`<path d="M${fmt(Number(dx)-r*.64)} ${fmt(Number(dy)+r*.16)} Q${dx} ${fmt(Number(dy)+r*.86)} ${fmt(Number(dx)+r*.64)} ${fmt(Number(dy)+r*.16)} Q${dx} ${fmt(Number(dy)+r*.50)} ${fmt(Number(dx)-r*.64)} ${fmt(Number(dy)+r*.16)}Z" fill="#d99455" opacity=".56"/>`;
+  const iris=`<circle cx="${dx}" cy="${dy}" r="${fmt(r)}" fill="url(#${irisId})" stroke="#261417" stroke-width="2.2"/>${irisGlow}<circle cx="${dx}" cy="${fmt(Number(dy)-.5)}" r="${fmt(r*.46)}" fill="#190d10"/><ellipse cx="${fmt(Number(dx)-r*.31)}" cy="${fmt(Number(dy)-r*.34)}" rx="${fmt(r*.24)}" ry="${fmt(r*.18)}" transform="rotate(-22 ${fmt(Number(dx)-r*.31)} ${fmt(Number(dy)-r*.34)})" fill="#fffef9"/><circle cx="${fmt(Number(dx)+r*.30)}" cy="${fmt(Number(dy)+r*.29)}" r="${fmt(r*.095)}" fill="#fff8eb" opacity=".86"/><circle cx="${fmt(Number(dx)-r*.03)}" cy="${fmt(Number(dy)-r*.48)}" r="${fmt(r*.055)}" fill="#ffffff" opacity=".78"/>`;
+  const crease=stroke(`M${sx(-w*.68)} ${fmt(-up*.62-crest-4)} Q0 ${fmt(-up-crest-13)} ${sx(w*.74)} ${fmt(-up*.60-crest-4)}`,'#a35a4b',2.3,p.crease?Math.min(.78,.42+p.crease*.45):.40);
+  const underWarm=stroke(`M${sx(-w*.52)} ${fmt(low+7)} Q0 ${fmt(low+13)} ${sx(w*.56)} ${fmt(low+7)}`,'#b56854',2.1,p.crease?Math.min(.62,.32+p.crease*.35):.30);
+  const lowerLash=stroke(`M${sx(-w*.78)} ${fmt(low*.66)} Q0 ${fmt(low+1)} ${sx(w*.82)} ${fmt(low*.66)}`,'#5e3834',2.3,.64);
+  const feather=stroke(`M${sx(w+1)} 2 Q${sx(w+lidW*.75)} 2 ${sx(w+lidW*1.06)} -1`,'#3a2224',2.3,.85);
+  return wrap(`${defs}<path d="${contour}" fill="url(#${scleraId})" stroke="#5e3a35" stroke-width="2.8" stroke-linejoin="round"/><g clip-path="url(#${clipId})">${lidShadow}${tearCorner}${iris}</g>${lowerLash}<path d="${lash}" fill="#321c1e"/>${feather}${crease}${underWarm}`);
+ }).join('');
+}
+function farsideEyesSvg(key,style){
+ const p=naturalEyeProfiles[style]||premiumAlmondEye;
+ const gaze=eyeGaze(key),closed=key==='closed'||key==='blink',happy=key==='happy';
+ const wide=key==='surprised'||key==='wide',sleepy=key==='sleepy'||key==='half';
+ const fmt=n=>Number(n.toFixed(2));
+ const ink='#1c1816',sclera='#fffdf4',lidTone='#e6c3a4',bagTone='#755849';
+ const w=Math.max(41,Math.min(52,p.w*.78));
+ const baseH=wide?49:sleepy?27:Math.max(36,p.up*1.12);
+ const lowH=wide?40:sleepy?25:Math.max(30,p.low*1.28);
+ return [[560,-1],[697,1]].map(([cx,side])=>{
+  const sx=v=>fmt(side*v);
+  const tilt=side*-.025;
+  const wrap=a=>`<g transform="translate(${cx} 604) matrix(1 ${tilt} 0 1 0 0)">${a}</g>`;
+  if(closed){
+   const cy=fmt(p.low*.42);
+   return wrap(`<path d="M${-w} 0 Q0 ${cy} ${w} 0" fill="none" stroke="${ink}" stroke-width="6.8" stroke-linecap="round"/><path d="M${sx(-w*.68)} ${fmt(cy+11)} Q0 ${fmt(cy+17)} ${sx(w*.62)} ${fmt(cy+9)}" fill="none" stroke="${bagTone}" stroke-width="2.8" opacity=".55" stroke-linecap="round"/>`);
+  }
+  if(happy){
+   const arch=fmt(-baseH*.66);
+   return wrap(`<path d="M${-w*.92} 6 Q0 ${arch} ${w*.92} 6" fill="none" stroke="${ink}" stroke-width="7.2" stroke-linecap="round"/><path d="M${-w*.64} 14 Q0 4 ${w*.64} 14" fill="none" stroke="${bagTone}" stroke-width="3.0" opacity=".58" stroke-linecap="round"/><path d="M${sx(w*.90)} 3 l${sx(8)} -4 M${sx(w*.92)} 9 l${sx(8)} 2" fill="none" stroke="${ink}" stroke-width="3.0" stroke-linecap="round"/>`);
+  }
+  const top=`M${-w} 2 C${-w} ${fmt(-baseH*.88)} ${-w*.52} ${fmt(-baseH)} 0 ${fmt(-baseH)} C${w*.52} ${fmt(-baseH)} ${w} ${fmt(-baseH*.88)} ${w} 2`;
+  const contour=`${top} C${w} ${fmt(lowH*.86)} ${w*.52} ${fmt(lowH)} 0 ${fmt(lowH)} C${-w*.52} ${fmt(lowH)} ${-w} ${fmt(lowH*.86)} ${-w} 2Z`;
+  const serial=++eyeArtSerial;
+  const clipId=`fs-eye-clip-${serial}`;
+  const pr=wide?5.2:['naturalChild','naturalToddler'].includes(style)?6.4:5.8;
+  const dx=fmt(gaze.x*(w-pr*2.2)*.78),dy=fmt(gaze.y*Math.min(18,(baseH+lowH)*.28)+1);
+  // Heavy deadpan upper lid for mature/strong/sleepy eyes; wide popping oval for neutral/surprised.
+  const deadpanDrop=sleepy?.18:(p.crease>.22&&!wide)?-.26:null;
+  const lidBlock=deadpanDrop!==null?`<path d="M${-w-6} ${-baseH-6} H${w+6} V${fmt(baseH*deadpanDrop)} Q0 ${fmt(baseH*deadpanDrop+4)} ${-w-6} ${fmt(baseH*deadpanDrop)}Z" fill="${lidTone}" opacity=".90"/><path d="M${-w-2} ${fmt(baseH*deadpanDrop)} Q0 ${fmt(baseH*deadpanDrop+4)} ${w+2} ${fmt(baseH*deadpanDrop)}" fill="none" stroke="${ink}" stroke-width="5.2" stroke-linecap="round"/>`:'';
+  const ring=wide?`<circle cx="${dx}" cy="${dy}" r="${fmt(pr*1.9)}" fill="none" stroke="${ink}" stroke-width="2.1" opacity=".35"/>`:'';
+  const pupil=`${ring}<circle cx="${dx}" cy="${dy}" r="${pr}" fill="${ink}"/><circle cx="${fmt(Number(dx)-1.7)}" cy="${fmt(Number(dy)-1.9)}" r="1.4" fill="#fffdf6"/>`;
+  const topShadow=`<path d="M${-w+4} ${fmt(-baseH*.72)} Q0 ${fmt(-baseH*.92)} ${w-4} ${fmt(-baseH*.72)}" fill="none" stroke="#c8b39a" stroke-width="4.2" opacity=".45" stroke-linecap="round"/>`;
+  const bag=`<path d="M${sx(-w*.58)} ${fmt(lowH+10)} Q0 ${fmt(lowH+19)} ${sx(w*.56)} ${fmt(lowH+9)}" fill="none" stroke="${bagTone}" stroke-width="3.0" opacity=".56" stroke-linecap="round"/>`+
+   (p.crease?`<path d="M${sx(-w*.42)} ${fmt(lowH+19)} Q0 ${fmt(lowH+25)} ${sx(w*.40)} ${fmt(lowH+18)}" fill="none" stroke="${bagTone}" stroke-width="2.3" opacity=".38" stroke-linecap="round"/>`:'');
+  const shock=wide?`<path d="M${sx(w*.74)} ${fmt(-baseH-7)} l${sx(6)} -10 M${sx(w*1.04)} ${fmt(-baseH*.52)} l${sx(10)} -4" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>`:'';
+  return wrap(`<defs><clipPath id="${clipId}"><path d="${contour}"/></clipPath></defs><path d="${contour}" fill="${sclera}"/><g clip-path="url(#${clipId})">${topShadow}${pupil}${lidBlock}</g><path d="${contour}" fill="none" stroke="${ink}" stroke-width="6.0" stroke-linejoin="round"/><path d="${top}" fill="none" stroke="${ink}" stroke-width="7.2" stroke-linecap="round"/>${bag}${shock}`);
+ }).join('');
+}
+

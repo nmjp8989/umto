@@ -27,7 +27,7 @@ function profileBeardSvg(key,c=state.beardColour,viseme=state.mouth,from=viseme,
  const marks=profileBeardFolds[key];
  const detail=marks?`<path d="${marks}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>`:'';
 
- return `<g transform="translate(0 ${650+o*4}) scale(1 ${1+stretch}) translate(0 -650)"><path d="${d}" fill="${c}" stroke="#161011" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${detail}</g>`;
+ return `<g transform="translate(0 ${650+o*4}) scale(1 ${1+stretch}) translate(0 -650)"><path d="${d}" fill="${c}" stroke="${state.visualStyle==='storybook'||state.visualStyle==='farside'?characterStyle().ink:'#161011'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>${detail}</g>`;
 }
 
 const profileBeardContours={
@@ -160,8 +160,8 @@ function fittedProfileJaw(key,colour,opening){
  if(fittedFullBeards.has(key)){
   const silhouette=`${fullProfileCheek} ${notch} ${style.edge} ${fullProfileEarJoin}`;
   const texture=bodyShade(colour,.26);
-  return `<path data-beard-silhouette="" d="${silhouette}" fill="${colour}" stroke="#231c1b" stroke-width="5.5" stroke-linejoin="round"/><path d="${style.grain}" fill="none" stroke="${texture}" stroke-opacity=".76" stroke-width="6" stroke-linecap="round"/><path d="${style.grain}" transform="translate(3 -2)" fill="none" stroke="#fff5e8" stroke-opacity=".23" stroke-width="2.6" stroke-linecap="round"/>`;
+  return `<path data-beard-silhouette="" d="${silhouette}" fill="${colour}" stroke="${state.visualStyle==='storybook'||state.visualStyle==='farside'?characterStyle().ink:'#231c1b'}" stroke-width="5.5" stroke-linejoin="round"/><path d="${style.grain}" fill="none" stroke="${texture}" stroke-opacity=".76" stroke-width="6" stroke-linecap="round"/><path d="${style.grain}" transform="translate(3 -2)" fill="none" stroke="#fff5e8" stroke-opacity=".23" stroke-width="2.6" stroke-linecap="round"/>`;
  }
  const grain=style.grain?`<path d="${style.grain}" fill="none" stroke="#fff9ec" stroke-opacity=".20" stroke-width="3" stroke-linecap="round"/>`:'';
- return `<path d="${style.cheek} ${notch} ${style.edge}" fill="${colour}" stroke="#28201d" stroke-width="4" stroke-linejoin="round"/>${grain}`;
+ return `<path d="${style.cheek} ${notch} ${style.edge}" fill="${colour}" stroke="${state.visualStyle==='storybook'||state.visualStyle==='farside'?characterStyle().ink:'#28201d'}" stroke-width="4" stroke-linejoin="round"/>${grain}`;
 }

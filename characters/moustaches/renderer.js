@@ -15,7 +15,7 @@ function profileMoustacheSvg(key,c=state.moustacheColour,viseme=state.mouth,from
  const d=profileMoustacheContours[key]||profileMoustacheContours.natural;
  const strands=profileMoustacheGrain[key];
  const detail=strands?`<path d="${strands}" fill="none" stroke="#fff8ed" stroke-opacity=".23" stroke-width="2.3" stroke-linecap="round"/>`:'';
- return `<g transform="translate(0 ${y})"><path d="${d}" fill="${c}" stroke="#211b19" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>${detail}</g>`;
+ return `<g transform="translate(0 ${y})"><path d="${d}" fill="${c}" stroke="${state.visualStyle==='storybook'||state.visualStyle==='farside'?characterStyle().ink:'#211b19'}" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>${detail}</g>`;
 }
 
 // Anchor the thick end beneath the nose (x798). In profile the visible

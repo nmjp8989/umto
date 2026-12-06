@@ -26,7 +26,7 @@ function wovenKameezSvg(profile){
   :'M470 1282 Q456 1485 414 1754 M784 1282 Q798 1485 840 1754';
  const floral=profile?[[511,1138],[543,1123],[574,1099]]:[[569,1097],[590,1126],[627,1150],[664,1126],[685,1097]];
  const embroidery=floral.map(([x,y])=>sideClothLine(`M${x-7} ${y} L${x} ${y-8} L${x+7} ${y} L${x} ${y+8}Z`,thread,3)).join('');
- return '<g data-woven-kameez="">'+rigFill(neck,'url(#skinFill)')+premiumSurface(silhouette,cloth,'premiumBodice')+
+ return '<g data-woven-kameez="">'+rigFill(neck,'url(#skinFill)')+(typeof chinNeckShadowSvg==='function'?chinNeckShadowSvg(neck,profile):'')+premiumSurface(silhouette,cloth,'premiumBodice')+
   `<defs><clipPath id="wovenKameezCut"><path d="${silhouette}"/></clipPath></defs><g clip-path="url(#wovenKameezCut)">`+
   rigFill(yoke,shade)+rigFill(band,shade)+weave+sideClothLine(fold,shade,8,.78)+sideClothLine(seam,thread,6,.94)+
   sideClothLine(innerHem,thread,2.8,.84)+sideClothLine(profile?'M553 1250 C536 1430 548 1574 521 1706':'M554 1228 C515 1349 534 1462 489 1611 M751 1283 Q736 1476 791 1620',mouthMix(cloth,'#fff1d9',.24),8,.46)+embroidery+'</g></g>';

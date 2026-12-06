@@ -51,6 +51,24 @@ function mouthPaint(profile){
  const complexion=state.skinColour||'#c58b65',t=profile.tint;
  const look=characterStyle();
  if(look.mouth)return {edge:look.ink,cavity:'#38232a',tongue:'#ed777e',teeth:'#fffdf6'};
+ if(globalThis.UmtoCharacterStyles?.normalize(state.visualStyle)==='storybook'){
+  return {
+   storybook:true,
+   upper:mouthMix(complexion,'#a4464e',t+.17),
+   lower:mouthMix(complexion,'#dc7d7b',t+.13),
+   edge:mouthMix(complexion,'#3a2224',.80),
+   shade:mouthMix(complexion,'#944139',.56),
+   light:mouthMix(complexion,'#fff5e4',.58),
+   cavity:'#461b26',tongue:'#da747d',tongueLight:'#f2aab0',teeth:'#fffaf0'
+  };
+ }
+ if(globalThis.UmtoCharacterStyles?.normalize(state.visualStyle)==='farside'){
+  return {
+   farside:true,
+   edge:'#1c1816',cavity:'#25191b',tongue:'#d47676',teeth:'#fffdf4',
+   shade:mouthMix(complexion,'#633e34',.56)
+  };
+ }
  return {
   upper:mouthMix(complexion,'#8e454b',t+.13),
   lower:mouthMix(complexion,'#c97776',t+.08),
@@ -93,8 +111,8 @@ const liveMouthCue={key:'closed',from:'closed',t:1};
 // silhouette as the corner pulls back and up into a smile.
 function profileMouthSvg(key=liveMouthCue.key,from=liveMouthCue.from,t=liveMouthCue.t){
  const style=mouthProfiles[normalizeMouthStyle(state.mouthStyle,'',state.bodyType)];
- const paint=mouthPaint(style),n=mouthNum,cartoon=characterStyle().mouth;
- const stroke=cartoon?.line??style.stroke;
+ const paint=mouthPaint(style),n=mouthNum,cartoon=characterStyle().mouth||paint.farside;
+ const stroke=paint.farside?6.2:(cartoon?.line??style.stroke);
  const cue=mouthCueBlend(from,key,t,style.aperture);
  const time=Math.max(0,Math.min(1,t)),mix=time*time*(3-2*time);
  const weight=name=>(from===name?1-mix:0)+(key===name?mix:0);
@@ -133,24 +151,46 @@ function profileMouthSvg(key=liveMouthCue.key,from=liveMouthCue.from,t=liveMouth
  }else art+=mouthLine(start+roof,paint.edge,stroke+grin);
  if(grin>.02){
   // A short cheek crease remains visible above a full beard or moustache.
-  art+=mouthLine(`M${n(corner+8)} ${n(cornerY-9)} Q${n(corner-1)} ${n(cornerY-7)} ${n(corner-5)} ${n(cornerY+1)}`,cartoon?paint.edge:paint.shade,cartoon?cartoon.line*.53:2.8,grin*.68);
+  art+=mouthLine(`M${n(corner+8)} ${n(cornerY-9)} Q${n(corner-1)} ${n(cornerY-7)} ${n(corner-5)} ${n(cornerY+1)}`,cartoon?paint.edge:paint.shade,paint.farside?3.6:cartoon?cartoon.line*.53:2.8,grin*.68);
+ }
+ if(paint.farside){
+  const chinY=depth>1?low+10:seam+12;
+  art+=mouthLine(`M${n(corner-2)} ${n(cornerY-4)} Q${n(corner-6)} ${n(cornerY+1)} ${n(corner-3)} ${n(cornerY+6)}`,paint.edge,3.0,.75);
+  art+=mouthLine(`M${point(.66,chinY)} Q${point(.80,chinY+4)} ${point(.92,chinY)}`,paint.edge,2.5,.45);
+ }
+ if(paint.storybook&&!cartoon){
+  art+=mouthLine(`M${point(.52,low+lowerLip*.60)} Q${point(.76,low+lowerLip*.64)} ${point(.92,low+lowerLip*.40)}`,paint.light,2.2,.56);
+  art+=mouthLine(`M${point(.58,low+lowerLip+3.5)} Q${point(.76,low+lowerLip+6)} ${point(.92,low+lowerLip+2)}`,paint.shade,2.6,.34);
  }
  return art+'</g>';
 }
 function mouthSvg(key,style=state.mouthStyle,from=key,t=1){
  const selected=normalizeMouthStyle(style,'',state.bodyType),profile=mouthProfiles[selected],cue=mouthCueBlend(from,key,t,profile.aperture);
- const p=mouthPaint(profile),n=mouthNum,cartoon=characterStyle().mouth;
- const stroke=cartoon?.line??profile.stroke,w=profile.w*cue.w*(cartoon?.width??1);
- const c=cue.c*(cartoon?.expression??1),round=cue.round||.24;
+ const p=mouthPaint(profile),n=mouthNum,cartoon=characterStyle().mouth||p.farside;
+ const stroke=p.farside?6.2:(cartoon?.line??profile.stroke),w=profile.w*cue.w*(p.farside?1.04:(cartoon?.width??1));
+ const c=cue.c*(p.farside?1.18:(cartoon?.expression??1)),round=cue.round||.24;
  const pressure=cue.pressure??(cue.press?.58:1),pucker=cue.pucker||1,u=profile.up*pressure*pucker,l=profile.low*pressure*pucker;
  const left=`M${n(-w)} ${n(c)} `;
  if(cue.closed){
   const seam=cue.seam,top=seam-u,bottom=seam+l,forward=mouthArch(w,c,seam,round),reverse=mouthArch(w,c,seam,round,true);
+  if(p.farside){
+   const rest=key==='closed'?seam+2:seam;
+   const arch=mouthArch(w,c+(key==='closed'?4:0),rest,round);
+   const cornerTicks=mouthLine(`M${n(-w-4)} ${n(c+(key==='closed'?1:-3))} Q${n(-w)} ${n(c+5)} ${n(-w+6)} ${n(c+6)}`,p.edge,3.0,.75)+
+    mouthLine(`M${n(w+4)} ${n(c+(key==='closed'?1:-3))} Q${n(w)} ${n(c+5)} ${n(w-6)} ${n(c+6)}`,p.edge,3.0,.75);
+   const chinHatch=mouthLine(`M${n(-w*.24)} ${n(rest+15)} Q0 ${n(rest+20)} ${n(w*.24)} ${n(rest+15)} M${n(-w*.12)} ${n(rest+21)} l-3 6 M${n(w*.08)} ${n(rest+21)} l-3 6`,p.edge,2.5,.45);
+   return mouthLine(left+arch,p.edge,stroke*(cue.press?1.18:1))+cornerTicks+chinHatch;
+  }
   if(cartoon)return mouthLine(left+forward,p.edge,stroke*(cue.press?1.18:1));
   let a=mouthPath(left+mouthUpper(w,c,top,profile.bow*pressure)+reverse+'Z',p.upper);
   a+=mouthPath(left+forward+mouthArch(w,c,bottom,round,true)+'Z',p.lower);
   a+=mouthLine(left+forward,p.edge,profile.stroke*(cue.press?1.18:1));
-  if(!cue.press)a+=mouthLine(`M${n(-w*.40)} ${n(seam+l*.68)} Q0 ${n(seam+l*.91)} ${n(w*.40)} ${n(seam+l*.68)}`,p.light,1.9,.40);
+  if(p.storybook){
+   a+=mouthLine(`M${n(-w*.24)} ${n(top+1.6)} Q0 ${n(top+3.8)} ${n(w*.24)} ${n(top+1.6)}`,p.light,1.5,.34);
+   a+=mouthLine(`M${n(-w*.42)} ${n(seam+l*.64)} Q0 ${n(seam+l*.90)} ${n(w*.42)} ${n(seam+l*.64)}`,p.light,2.4,.56);
+   a+=mouthLine(`M${n(-w*.30)} ${n(bottom+5.2)} Q0 ${n(bottom+9.2)} ${n(w*.30)} ${n(bottom+5.2)}`,p.shade,2.6,.34);
+   if(key==='smile'||c<0)a+=mouthLine(`M${n(-w-5)} ${n(c-1)} Q${n(-w)} ${n(c+4)} ${n(-w+6)} ${n(c+5)}`,p.shade,2.2,.44)+mouthLine(`M${n(w+5)} ${n(c-1)} Q${n(w)} ${n(c+4)} ${n(w-6)} ${n(c+5)}`,p.shade,2.2,.44);
+  }else if(!cue.press)a+=mouthLine(`M${n(-w*.40)} ${n(seam+l*.68)} Q0 ${n(seam+l*.91)} ${n(w*.40)} ${n(seam+l*.68)}`,p.light,1.9,.40);
   if(selected==='mature'||key==='sad')a+=mouthLine(`M${n(-w*.45)} ${n(bottom+7)} Q0 ${n(bottom+11)} ${n(w*.45)} ${n(bottom+7)}`,p.shade,1.9,.36);
   return a;
  }
@@ -192,7 +232,10 @@ function mouthSvg(key,style=state.mouthStyle,from=key,t=1){
  if(cartoon)return a;
  if(c<0)a+=mouthLine(`M${n(-w-7)} ${n(c-1)} Q${n(-w-2)} ${n(c+4)} ${n(-w+5)} ${n(c+6)}`,p.shade,2.4,.5)+mouthLine(`M${n(w+7)} ${n(c-1)} Q${n(w+2)} ${n(c+4)} ${n(w-5)} ${n(c+6)}`,p.shade,2.4,.5);
  if(cue.bite)a+=mouthLine(`M${n(-w*.59)} ${n(low+2)} Q0 ${n(low+l*.5)} ${n(w*.59)} ${n(low+2)}`,p.shade,2,.55);
- else a+=mouthLine(`M${n(-w*.38)} ${n(low+l*.60)} Q0 ${n(low+l*.84)} ${n(w*.38)} ${n(low+l*.60)}`,p.light,1.9,.46);
+ else if(p.storybook){
+  a+=mouthLine(`M${n(-w*.40)} ${n(low+l*.58)} Q0 ${n(low+l*.84)} ${n(w*.40)} ${n(low+l*.58)}`,p.light,2.5,.58);
+  a+=mouthLine(`M${n(-w*.28)} ${n(low+l+5)} Q0 ${n(low+l+8.5)} ${n(w*.28)} ${n(low+l+5)}`,p.shade,2.6,.32);
+ }else a+=mouthLine(`M${n(-w*.38)} ${n(low+l*.60)} Q0 ${n(low+l*.84)} ${n(w*.38)} ${n(low+l*.60)}`,p.light,1.9,.46);
  return a;
 }
 function mouthStyleTile(style){

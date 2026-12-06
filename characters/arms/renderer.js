@@ -31,6 +31,13 @@ function longSleevePath(elbow){
   'Q'+xy(turned(0,fore+3))+' '+b.cuff+'C'+b.wrist+' '+b.forearm+' '+b.exit+b.reverse+
   'C'+b.shoulder+' -64 107 -63 54Z';
 }
+function handStyleAccent(styleKey=normalizeVisualStyle(state.visualStyle),ink=characterStyle().ink||'#261d19'){
+ if(styleKey==='storybook')return {d:'M-17 4 Q-4 14 14 7 Q10 28 -4 34 Q-18 28 -17 4Z',fill:'#a65745',stroke:'none',strokeWidth:'0',opacity:'.16'};
+ if(styleKey==='farside')return {d:'M-14 6 l11 4 M-16 14 l12 4 M-13 22 l9 3',fill:'none',stroke:ink,strokeWidth:'2.1',opacity:'.42'};
+ if(styleKey==='cinematic')return {d:'M9 0 Q20 12 21 28 Q9 21 6 4Z',fill:'#34243e',stroke:'none',strokeWidth:'0',opacity:'.16'};
+ if(styleKey==='sundayComics')return {d:'M-13 10 Q-1 18 12 12',fill:'none',stroke:ink,strokeWidth:'3.2',opacity:'.46'};
+ return {d:'',fill:'none',stroke:'none',strokeWidth:'0',opacity:'0'};
+}
 function rigArmSvg(side,view=artworkView()){
  const turn=cameraDirections[view]||0,far=turn&&side===turn;
  const x=bodyCameraX(bodyShapeX(627+side*BODY_RIG.shoulderX,BODY_RIG.shoulderY),turn);
@@ -42,13 +49,17 @@ function rigArmSvg(side,view=artworkView()){
  const socket='M-57 48 C-54 19 -32 0 -7 1 C25 2 47 24 54 56 C60 108 49 175 43 222 Q42 246 0 249 Q-41 245 -43 225 C-46 174 -59 100 -57 48Z';
  // The skin is inked as one silhouette. The elbow bones also carry prop anchors.
  const hand=handSurface('relaxed',turn?'edge':'back',0,1,t.sleeve===1);
+ const style=characterStyle(),styleKey=normalizeVisualStyle(state.visualStyle);
+ const handInk=style.ink||'#261d19',handWidth=style.outline.handDetail??3.8;
+ const accent=handStyleAccent(styleKey,handInk);
  const sleeveBase=t.sleeve*upper-12;
  const upperSkin=t.sleeve===0?socket:`M-45 ${sleeveBase} Q0 ${sleeveBase-15} 48 ${sleeveBase} C51 ${sleeveBase+14} 46 209 43 222 Q40 247 0 249 Q-41 245 -43 225Z`;
  const skin=`<g filter="url(#armInk)">${t.sleeve===1?'':rigFill(upperSkin,'url(#skinFill)')}
   <g transform="translate(0 ${upper})"><g data-rig-elbow><g transform="translate(0 ${fore})"><g data-rig-wrist>
   <g data-hand-action display="inline"><g data-action-hand="relaxed" data-hand-surface="${hand.view}" transform="scale(${hand.width} 1)">
   <path data-arm-skin d="${hand.d}" fill="url(#skinFill)" fill-rule="evenodd"/>
-  <path data-hand-lines d="${hand.lines}" fill="none" stroke="#261d19" stroke-width="${characterStyle().outline.handDetail??3.8}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-hand-accent d="${accent.d}" fill="${accent.fill}" stroke="${accent.stroke}" stroke-width="${accent.strokeWidth}" opacity="${accent.opacity}" stroke-linecap="round" stroke-linejoin="round"/>
+  <path data-hand-lines d="${hand.lines}" fill="none" stroke="${handInk}" stroke-width="${handWidth}" stroke-linecap="round" stroke-linejoin="round"/>
   </g></g></g></g></g></g></g>`;
  let sleeve='';
  if(t.sleeve>0){
@@ -95,16 +106,29 @@ function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  arm.querySelector('[data-rig-wrist]').setAttribute('transform',`rotate(${roll})`);
  // Preview cards can pin either property without changing the animated joints.
  const pose=arm.dataset.previewHandPose||spec.pose,view=arm.dataset.previewHandView||spec.view||'palm';
- const side=+arm.dataset.rigArm,woven=garmentDesign().wovenSuit;
+ const side=+arm.dataset.rigArm,woven=garmentDesign().wovenSuit,styleKey=normalizeVisualStyle(state.visualStyle);
  const hand=arm.querySelector('[data-action-hand]'),depth=turn?(side===turn?.86:.96):1;
  const profileSide=profileGesture?side:0;
- const signature=[pose,view,roll,depth,profileSide,woven].join(':');
+ const signature=[pose,view,roll,depth,profileSide,woven,styleKey].join(':');
  if(hand.dataset.signature===signature)return;
  const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'),profileSide);
+ const style=characterStyle(),handInk=style.ink||'#261d19',handWidth=style.outline.handDetail??3.8;
+ const accent=handStyleAccent(styleKey,handInk);
  hand.dataset.signature=signature;hand.dataset.actionHand=shape.key;hand.dataset.handSurface=view;
  hand.setAttribute('transform',`scale(${shape.width*(woven?1.13:1)} ${woven?1.10:1})`);
  hand.querySelector('[data-arm-skin]').setAttribute('d',shape.d);
- hand.querySelector('[data-hand-lines]').setAttribute('d',shape.lines);
+ const accentEl=hand.querySelector('[data-hand-accent]');
+ if(accentEl){
+  accentEl.setAttribute('d',accent.d);
+  accentEl.setAttribute('fill',accent.fill);
+  accentEl.setAttribute('stroke',accent.stroke);
+  accentEl.setAttribute('stroke-width',accent.strokeWidth);
+  accentEl.setAttribute('opacity',accent.opacity);
+ }
+ const linesEl=hand.querySelector('[data-hand-lines]');
+ linesEl.setAttribute('d',shape.lines);
+ linesEl.setAttribute('stroke',handInk);
+ linesEl.setAttribute('stroke-width',handWidth);
 }
 function setBodyArmPose(poses,hands={},root=document){
  const turn=cameraDirections[artworkView()]||0;
