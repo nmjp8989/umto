@@ -89,7 +89,13 @@ Object.assign(WARDROBE,{
 Object.assign(WARDROBE,{
  anarkali:{label:'Anarkali gown · South Asia',template:'dress',sleeve:1,hem:2080,flare:140,neck:'round',trim:'embroidery',suggestedColour:'#8e3a52'},
  patialaSuit:{label:'Patiala suit with dupatta',template:'tunic',sleeve:.74,hem:1650,flare:30,neck:'round',dupatta:true,suggestedColour:'#3f7d8c'},
- phulkariKameez:{label:'Phulkari kameez · Punjab',template:'tunic',sleeve:1,hem:1750,flare:25,neck:'round',dupatta:true,trim:'embroidery',suggestedColour:'#c05a2e'}
+ phulkariKameez:{label:'Phulkari kameez · Punjab',template:'tunic',sleeve:1,hem:1750,flare:25,neck:'round',dupatta:true,trim:'embroidery',suggestedColour:'#c05a2e'},
+ patialaShahiDress:{label:'Patiala Shahi suit · Punjabi',template:'dress',neck:'round',sleeve:.74,hem:1690,flare:42,dupatta:true,kameez:true,jutti:true,trim:'gotaPatti',suggestedColour:'#b83a5b',outfitDefaults:{bottom:'salwar',trouserColour:'#f3e5c7',shoeColour:'#8a4d2b'}},
+ phulkariBridalSuit:{label:'Phulkari Bagh suit · Punjab',template:'dress',neck:'round',sleeve:1,hem:1920,flare:46,dupatta:true,kameez:true,jutti:true,trim:'phulkariBagh',suggestedColour:'#c43c32',outfitDefaults:{bottom:'salwar',trouserColour:'#f5e7c8',shoeColour:'#8d592b'}},
+ kalidarAnarkali:{label:'Kalidar Anarkali · Punjabi',template:'dress',neck:'scoop',sleeve:1,hem:2060,flare:155,belt:true,dupatta:true,jutti:true,trim:'kalidarGota',suggestedColour:'#286b64',outfitDefaults:{bottom:'churidar',trouserColour:'#f0dfbe',shoeColour:'#8a5d2e'}},
+ punjabiSharara:{label:'Punjabi Sharara suit',template:'dress',neck:'round',sleeve:.74,hem:1665,flare:54,dupatta:true,kameez:true,jutti:true,trim:'gotaPatti',suggestedColour:'#7b3b6e',outfitDefaults:{bottom:'palazzo',trouserColour:'#e9be58',shoeColour:'#8a542a'}},
+ punjabiLehenga:{label:'Punjabi Lehenga choli',template:'dress',neck:'scoop',sleeve:.38,hem:2100,flare:165,dupatta:true,jutti:true,trim:'lehengaPanel',suggestedColour:'#a6324d',outfitDefaults:{bottom:'leggings',trouserColour:'#a6324d',shoeColour:'#945f2c'}},
+ punjabiCottonSuit:{label:'Everyday Punjabi cotton suit',template:'dress',neck:'henley',sleeve:.74,hem:1840,flare:36,dupatta:true,kameez:true,jutti:true,pattern:'flowers',trim:'piping',suggestedColour:'#4b857e',outfitDefaults:{bottom:'salwar',trouserColour:'#f7f1e3',shoeColour:'#7c5334'}}
 });
 const BOTTOMS={
  straight:{label:'Straight trousers',hip:183,knee:66,cuff:51},
@@ -160,12 +166,12 @@ function garmentLegClipPath(seconds=0,view=artworkView(),weight=1,fit=garmentWai
    C${a+2} ${y+26} ${a-1} ${y-12} ${a+8} ${y-26}Z`;
  }
  if(view==='profileLeft'){
-  const t=garmentTemplate(),cut=sideGarmentCut(t,state.shirt),short=t.hem<1535;
+  const t=garmentTemplate(),cut=sideGarmentCut(t,state.shirt),short=t.hem<1535,longFlared=cut.flared&&t.hem>=1850;
   const phase=seconds*Math.PI*2/1.2,project=bodySurfaceProjection(view);
-  const y=(short?t.hem-20:1390)+5*Math.sin(phase*2);
-  const sway=short?12*Math.sin(phase):0;
-  const front=project(short?cut.front:cut.waistFront,y)+sway+15;
-  const back=project(short?cut.back:cut.backWaist,y)+sway-21;
+  const y=(short?t.hem-20:longFlared?t.hem-36:1390)+5*Math.sin(phase*2);
+  const sway=short||longFlared?12*Math.sin(phase):0;
+  const front=project(short||longFlared?cut.front:cut.waistFront,y)+sway+15;
+  const back=project(short||longFlared?cut.back:cut.backWaist,y)+sway-21;
   // The waist opening starts inside the garment and rounds into the hip.
   // Free the knees below it so stepping does not shear the leg silhouette.
   return `M${front+20} ${y} Q${(front+back)/2} ${y+12} ${back-20} ${y}
@@ -426,6 +432,74 @@ function garmentBodiceSvg(){
    a+=rigFill('M365 1110 H890 V1204 H365Z',accent);
    for(let x=390;x<890;x+=65)a+=`<path d="M${x} 1189 L${x+28} 1127 L${x+56} 1189Z" fill="none" stroke="${gold}" stroke-width="6"/>`;
   }
+  if(d.trim==='gotaPatti'){
+   const l=627-half,r=627+half;
+   a+=`<path d="M535 1005 Q627 1098 719 1005" fill="none" stroke="${gold}" stroke-width="10" stroke-linecap="round"/>`;
+   a+=`<path d="M524 1018 Q627 1122 730 1018" fill="none" stroke="#f6e0a8" stroke-width="3.5" stroke-dasharray="10 10"/>`;
+   a+=rigFill(`M${l-8} ${hem-56} Q627 ${hem-34} ${r+8} ${hem-56} L${r+8} ${hem+16} Q627 ${hem+34} ${l-8} ${hem+16}Z`,bodyShade(rigCloth(),.18));
+   a+=`<path d="M${l} ${hem-54} Q627 ${hem-32} ${r} ${hem-54} M${l} ${hem-14} Q627 ${hem+8} ${r} ${hem-14}" fill="none" stroke="${gold}" stroke-width="5"/>`;
+   let zig='';
+   for(let x=l+16;x<r-18;x+=28){
+    const arc=1-((x-627)/half)**2,y=hem-34+14*arc;
+    zig+=`${zig?' L':'M'}${x} ${y+10} L${x+14} ${y-8}`;
+    a+=`<circle cx="${x+14}" cy="${y-14}" r="3.5" fill="#fff0c2"/>`;
+   }
+   if(zig)a+=`<path d="${zig}" fill="none" stroke="#f7e3ab" stroke-width="3.2" stroke-linejoin="round"/>`;
+   for(let y=1185;y<hem-90;y+=92)for(const x of [520,627,734])a+=`<path d="M${x} ${y-9} L${x+8} ${y} L${x} ${y+9} L${x-8} ${y}Z" fill="${gold}" opacity=".85"/>`;
+  }
+  if(d.trim==='phulkariBagh'){
+   const l=627-half,r=627+half,pal=['#f2c14e','#e45a84','#fff2d6','#4aa87d'];
+   a+=rigFill('M486 1016 Q627 1122 768 1016 L750 1218 Q627 1260 504 1218Z',bodyShade(rigCloth(),.22));
+   for(let row=0,y=1075;y<1215;row++,y+=42){
+    const xStart=526+(row%2)*24;
+    for(let col=0,x=xStart;x<=728;col++,x+=48){
+     const colr=pal[(row+col)%pal.length];
+     a+=`<path d="M${x} ${y-16} L${x+17} ${y} L${x} ${y+16} L${x-17} ${y}Z" fill="${colr}" opacity=".9"/>`;
+     a+=`<path d="M${x} ${y-6} L${x+6} ${y} L${x} ${y+6} L${x-6} ${y}Z" fill="#fff8e8"/>`;
+    }
+   }
+   a+=rigFill(`M${l-8} ${hem-84} Q627 ${hem-56} ${r+8} ${hem-84} L${r+8} ${hem+18} Q627 ${hem+36} ${l-8} ${hem+18}Z`,bodyShade(rigCloth(),.24));
+   for(let i=0,x=l+22;x<r-14;i++,x+=34){
+    const arc=1-((x-627)/half)**2,y=hem-40+15*arc;
+    a+=`<path d="M${x-14} ${y+16} L${x} ${y-16} L${x+14} ${y+16}Z" fill="${pal[i%pal.length]}" opacity=".92"/>`;
+    a+=`<circle cx="${x}" cy="${y-22}" r="4" fill="${pal[(i+2)%pal.length]}"/>`;
+   }
+   a+=`<path d="M${l} ${hem-82} Q627 ${hem-54} ${r} ${hem-82} M${l} ${hem-10} Q627 ${hem+16} ${r} ${hem-10}" fill="none" stroke="${gold}" stroke-width="5"/>`;
+  }
+  if(d.trim==='kalidarGota'){
+   const l=627-half,r=627+half,shade=bodyShade(rigCloth(),.22);
+   a+=rigFill('M426 1278 Q627 1304 828 1278 L832 1314 Q627 1340 422 1314Z',shade);
+   a+=`<path d="M424 1280 Q627 1306 830 1280 M422 1312 Q627 1338 832 1312" fill="none" stroke="${gold}" stroke-width="4.5"/>`;
+   for(const kx of [-125,-62,0,62,125]){
+    a+=`<path d="M${627+kx*.72} 1316 L${627+kx*(half/185)} ${hem-85}" fill="none" stroke="${shade}" stroke-width="3.5" opacity=".7"/>`;
+    a+=`<path d="M${627+kx*.72+4} 1316 L${627+kx*(half/185)+4} ${hem-85}" fill="none" stroke="${gold}" stroke-width="1.8" opacity=".65"/>`;
+   }
+   a+=rigFill(`M${l-8} ${hem-90} Q627 ${hem-60} ${r+8} ${hem-90} L${r+8} ${hem+24} Q627 ${hem+42} ${l-8} ${hem+24}Z`,shade);
+   a+=`<path d="M${l} ${hem-88} Q627 ${hem-58} ${r} ${hem-88} M${l} ${hem-14} Q627 ${hem+14} ${r} ${hem-14}" fill="none" stroke="${gold}" stroke-width="5.5"/>`;
+   for(let x=l+26;x<r-16;x+=42){
+    const arc=1-((x-627)/half)**2,y=hem-48+15*arc;
+    a+=`<path d="M${x} ${y-14} Q${x+14} ${y} ${x} ${y+14} Q${x-14} ${y} ${x} ${y-14}Z" fill="${gold}" opacity=".88"/>`;
+    a+=`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff4d6"/>`;
+   }
+  }
+  if(d.trim==='lehengaPanel'){
+   const l=627-half,r=627+half,shade=bodyShade(rigCloth(),.24),choli=mouthMix(rigCloth(),'#fff3da',.18);
+   a+=rigFill('M380 1015 H874 V1286 Q627 1310 380 1286Z',choli);
+   a+=`<path d="M538 1012 Q627 1138 716 1012" fill="none" stroke="${gold}" stroke-width="6"/>`;
+   a+=rigFill('M428 1272 Q627 1296 826 1272 L832 1314 Q627 1338 422 1314Z',shade);
+   a+=`<path d="M426 1274 Q627 1298 828 1274 M422 1312 Q627 1336 832 1312" fill="none" stroke="${gold}" stroke-width="5"/>`;
+   for(let x=462;x<=792;x+=44)a+=`<path d="M${x} 1293 L${x+5} 1284 L${x+10} 1293 L${x+5} 1302Z" fill="${gold}"/>`;
+   for(const kx of [-140,-84,-28,28,84,140]){
+    a+=`<path d="M${627+kx*.68} 1318 Q${627+kx*1.12} ${(1318+hem)/2} ${627+kx*(half/185)} ${hem-115}" fill="none" stroke="${shade}" stroke-width="4" opacity=".68"/>`;
+   }
+   a+=rigFill(`M${l-8} ${hem-122} Q627 ${hem-92} ${r+8} ${hem-122} L${r+8} ${hem+26} Q627 ${hem+44} ${l-8} ${hem+26}Z`,shade);
+   a+=`<path d="M${l} ${hem-120} Q627 ${hem-90} ${r} ${hem-120} M${l} ${hem-82} Q627 ${hem-52} ${r} ${hem-82} M${l} ${hem-16} Q627 ${hem+14} ${r} ${hem-16}" fill="none" stroke="${gold}" stroke-width="5"/>`;
+   for(let x=l+22;x<r-18;x+=38){
+    const arc=1-((x-627)/half)**2,y=hem-46+16*arc;
+    a+=`<path d="M${x-14} ${y+12} Q${x} ${y-18} ${x+14} ${y+12}Z" fill="none" stroke="${gold}" stroke-width="3.6"/>`;
+    a+=`<circle cx="${x}" cy="${y+2}" r="4.5" fill="#f7dfb0"/>`;
+   }
+  }
   if(d.pattern==='diamonds')for(let y=1110;y<hem-25;y+=85)for(let x=430;x<850;x+=75)a+=`<path d="M${x} ${y-15} L${x+13} ${y} L${x} ${y+15} L${x-13} ${y}Z" fill="${gold}" opacity=".8"/>`;
   if(d.pattern==='check'){for(let y=1110;y<hem;y+=66)a+=`<path d="M350 ${y} H920" stroke="${accent}" stroke-width="20" opacity=".6"/>`;for(let x=410;x<900;x+=70)a+=`<path d="M${x} 1000 V${hem}" stroke="${accent}" stroke-width="15" opacity=".5"/>`;}
   a+='</g>';
@@ -443,7 +517,10 @@ function garmentBodiceSvg(){
  if(d.buttons){a+=rigDetail(`M627 1060 V${hem-25}`,3);for(let y=1100;y<hem-30;y+=65)a+=`<circle cx="641" cy="${y}" r="4" fill="#161011"/>`;}
  if(d.pocket)a+=rigDetail('M735 1120 H804 V1190 Q769 1210 735 1190Z M735 1134 H804');
  if(d.pouch)a+=rigDetail('M531 1294 Q627 1287 723 1294 L746 1389 Q627 1400 508 1389Z');
- if(d.belt)a+=rigDetail('M414 1380 Q627 1401 840 1380',10);
+ if(d.belt){
+  const by=state.shirt==='kalidarAnarkali'?1296:1380;
+  a+=rigDetail(`M420 ${by} Q627 ${by+21} 834 ${by}`,10);
+ }
  if(d.tie)a+=rigFill('M608 1062 H646 L650 1090 L627 1112 L604 1090Z','#bd8440')+rigFill('M618 1103 H636 L653 1290 L627 1322 L601 1290Z','#bd8440')+rigDetail('M618 1103 H636 L653 1290 L627 1322 L601 1290Z',2.5);
  if(d.utility){a+=rigFill('M593 1060 H660 V1430 H593Z','#39443b')+rigDetail('M451 1190 H550 V1280 H451Z M704 1190 H803 V1280 H704Z M451 1340 H550 V1412 H451Z M704 1340 H803 V1412 H704Z',4);}
  if(d.safety)a+=rigFill('M464 1023 H501 V1434 H464Z','#ececc7')+rigFill('M753 1023 H790 V1434 H753Z','#ececc7')+rigFill('M415 1270 H839 V1305 H415Z M411 1380 H843 V1414 H411Z','#ececc7');
@@ -480,7 +557,8 @@ function shoulderChunniSvg(view=artworkView()){
  // and falls in broad, unequal panels along the kameez to knee height.
  // Its long folds share the garment's bend and walking deformation.
  const drape='M346 1010 C373 976 422 958 469 977 C518 995 557 1049 616 1069 C679 1090 739 1067 785 1019 C812 990 849 975 879 997 C901 1016 903 1055 891 1106 C866 1190 851 1326 856 1496 C861 1681 884 1840 905 1931 Q819 1970 720 1935 C707 1774 712 1584 738 1430 L765 1282 C659 1293 544 1254 454 1173 C435 1321 433 1518 451 1748 Q394 1772 338 1745 C343 1567 356 1324 377 1135 Q342 1107 335 1076 Q330 1039 346 1010Z';
- return '<g data-chunni-shoulders="">'+coveringShape(drape,cloth,6*(characterStyle().outline.silhouetteStroke??1))+
+ const chunniPat=(typeof state!=='undefined'&&state.headwearPattern&&state.headwearPattern!=='solid'&&typeof clothPatternOverlaySvg==='function')?clothPatternOverlaySvg(state.headwearPattern,cloth,[drape],5,'.68'):'';
+ return '<g data-chunni-shoulders="">'+coveringShape(drape,cloth,6*(characterStyle().outline.silhouetteStroke??1))+chunniPat+
   rigFill('M347 1014 Q370 989 398 987 C376 1045 403 1119 454 1173 C435 1321 433 1518 451 1748 Q427 1759 412 1759 C403 1578 408 1345 419 1184 C369 1140 339 1084 347 1014Z',shade)+
   rigFill('M875 1003 C898 1026 896 1060 885 1110 C860 1242 837 1378 844 1544 C850 1717 878 1876 893 1936 Q874 1944 854 1949 C818 1809 812 1662 817 1521 C820 1322 862 1158 875 1003Z',shade)+
   rigFill('M462 1090 C552 1162 682 1229 793 1197 L765 1282 C661 1288 545 1248 454 1173Z',bodyShade(cloth,.08))+
@@ -501,7 +579,8 @@ function profileShoulderChunniSvg(){
  const fabric='M467 1040 C493 1017 525 1035 552 1051 C593 1077 639 1075 678 1040 C706 1013 745 996 777 1019 C803 1037 798 1069 800 1109 C807 1280 839 1454 869 1614 C889 1721 904 1835 916 1924 Q864 1951 787 1938 C782 1817 773 1702 749 1590 C726 1469 702 1351 695 1233 Q686 1199 691 1160 C650 1193 598 1220 543 1196 C531 1292 498 1440 495 1550 Q492 1641 502 1753 Q456 1769 400 1741 C412 1615 416 1505 426 1394 Q432 1291 465 1175 C444 1157 428 1123 437 1092 Q445 1064 467 1040Z';
  const nearBorder=`M${front} ${y} C515 1087 554 1152 565 1175 C542 1304 506 1463 485 1561 Q478 1654 488 1739 Q457 1751 415 1733`;
  const farBorder=`M${back} ${y} C772 1123 758 1194 780 1325 C800 1482 858 1694 899 1918 Q850 1940 804 1924`;
- return '<g data-chunni-shoulders="" data-profile-chunni-drape="">'+coveringShape(fabric,cloth,5*(characterStyle().outline.silhouetteStroke??1))+
+ const chunniPat=(typeof state!=='undefined'&&state.headwearPattern&&state.headwearPattern!=='solid'&&typeof clothPatternOverlaySvg==='function')?clothPatternOverlaySvg(state.headwearPattern,cloth,[fabric],5,'.68'):'';
+ return '<g data-chunni-shoulders="" data-profile-chunni-drape="">'+coveringShape(fabric,cloth,5*(characterStyle().outline.silhouetteStroke??1))+chunniPat+
   rigFill('M775 1019 C807 1040 795 1089 810 1184 C839 1463 884 1657 916 1924 Q899 1934 880 1938 C853 1711 786 1518 777 1352 C754 1198 777 1131 775 1019Z',shade)+
   rigFill('M467 1174 Q492 1184 543 1196 C517 1344 498 1471 495 1550 Q492 1641 502 1753 L481 1759 Q464 1613 477 1534 C486 1405 503 1322 515 1201 Q483 1200 467 1174Z',shade)+
   coveringLines('M492 1083 C522 1110 544 1179 599 1193 Q647 1197 681 1169 M728 1184 C738 1406 809 1631 816 1884 M460 1357 Q431 1579 431 1704',shade,7)+
@@ -583,7 +662,7 @@ function formalAchkanCuffSvg(fore,cloth){
 function sideGarmentCut(t,key){
  const h=t.hem,dress=t.template==='dress',coat=t.template==='jacket';
  const loose=coat||['happi','dashiki','huipil','kaftan','abaya','yukata','utilityVest'].includes(key);
- const waist=key==='hanbok'?1164:key==='anarkali'?1226:1342;
+ const waist=key==='hanbok'?1164:(key==='anarkali'||key==='kalidarAnarkali')?1226:key==='punjabiLehenga'?1280:1342;
  const flared=dress&&!t.kameez&&!['qipao','shiftDress','aoDai','kurtaDress','sweaterDress'].includes(key);
  const playsuit=key==='playsuit';
  const front=playsuit?424:431-t.flare*(flared?.82:.53);
@@ -702,6 +781,42 @@ function sideGarmentTrim(t,cut){
   }
  }
  if(t.trim==='pleats')for(let x=476;x<=506;x+=10)a+=sideClothLine(`M${x+14} 1092 Q${x-18} 1175 ${x} ${h-27}`,ink,2.8);
+ if(t.trim==='gotaPatti'){
+  a+=sideClothLine('M526 1007 Q508 1041 482 1067 Q460 1098 452 1152',gold,6,.95);
+  a+=rigFill(`M${front-12} ${h-54} Q620 ${h-26} ${back+12} ${h-56} V${h+22} H${front-12}Z`,bodyShade(c,.18));
+  a+=sideClothLine(`M${front-6} ${h-52} Q620 ${h-24} ${back+6} ${h-54} M${front-6} ${h-16} Q620 ${h+8} ${back+6} ${h-16}`,gold,4.5,.95);
+  let zig='';
+  for(let x=front+12;x<back-16;x+=28){const y=h-34+11*(1-((x-625)/200)**2);zig+=`${zig?' L':'M'}${x} ${y+9} L${x+14} ${y-7}`;}
+  if(zig)a+=sideClothLine(zig,'#f7e3ab',3,.9);
+ }
+ if(t.trim==='phulkariBagh'){
+  const pal=['#f2c14e','#e45a84','#fff2d6','#4aa87d'];
+  a+=rigFill('M420 1020 Q560 1055 660 1015 L635 1210 Q520 1235 425 1190Z',bodyShade(c,.22));
+  for(let row=0,y=1078;y<1195;row++,y+=38)for(let col=0,x=455+(row%2)*20;x<620;col++,x+=42){
+   a+=`<path d="M${x} ${y-13} L${x+14} ${y} L${x} ${y+13} L${x-14} ${y}Z" fill="${pal[(row+col)%pal.length]}" opacity=".9"/>`;
+  }
+  a+=rigFill(`M${front-12} ${h-78} Q620 ${h-48} ${back+12} ${h-80} V${h+24} H${front-12}Z`,bodyShade(c,.24));
+  for(let i=0,x=front+18;x<back-12;i++,x+=32){const y=h-38+12*(1-((x-625)/200)**2);a+=`<path d="M${x-12} ${y+14} L${x} ${y-14} L${x+12} ${y+14}Z" fill="${pal[i%pal.length]}" opacity=".92"/>`;}
+  a+=sideClothLine(`M${front-6} ${h-76} Q620 ${h-46} ${back+6} ${h-78}`,gold,4.5,.95);
+ }
+ if(t.trim==='kalidarGota'){
+  const shade=bodyShade(c,.22);
+  a+=rigFill('M380 1212 Q580 1236 815 1210 V1244 Q580 1270 380 1244Z',shade);
+  a+=sideClothLine('M380 1214 Q580 1238 815 1212 M380 1242 Q580 1268 815 1242',gold,4.5,.95);
+  a+=rigFill(`M${front-12} ${h-84} Q620 ${h-52} ${back+12} ${h-86} V${h+26} H${front-12}Z`,shade);
+  a+=sideClothLine(`M${front-6} ${h-82} Q620 ${h-50} ${back+6} ${h-84} M${front-6} ${h-16} Q620 ${h+12} ${back+6} ${h-16}`,gold,5,.96);
+  for(let x=front+20;x<back-14;x+=38){const y=h-46+14*(1-((x-625)/260)**2);a+=`<path d="M${x} ${y-12} L${x+10} ${y} L${x} ${y+12} L${x-10} ${y}Z" fill="${gold}" opacity=".88"/>`;}
+ }
+ if(t.trim==='lehengaPanel'){
+  const shade=bodyShade(c,.24),choli=mouthMix(c,'#fff3da',.18);
+  a+=rigFill('M360 990 H860 V1268 Q580 1292 360 1268Z',choli);
+  a+=sideClothLine('M526 1007 Q500 1055 486 1084 Q554 1103 660 993',gold,5,.92);
+  a+=rigFill('M380 1264 Q580 1288 830 1262 V1300 Q580 1326 380 1300Z',shade);
+  a+=sideClothLine('M380 1266 Q580 1290 830 1264 M380 1298 Q580 1324 830 1298',gold,5,.96);
+  a+=rigFill(`M${front-14} ${h-114} Q620 ${h-82} ${back+14} ${h-116} V${h+28} H${front-14}Z`,shade);
+  a+=sideClothLine(`M${front-6} ${h-112} Q620 ${h-80} ${back+6} ${h-114} M${front-6} ${h-76} Q620 ${h-44} ${back+6} ${h-78} M${front-6} ${h-18} Q620 ${h+12} ${back+6} ${h-18}`,gold,5,.96);
+  for(let x=front+20;x<back-16;x+=36){const y=h-45+14*(1-((x-625)/270)**2);a+=sideClothLine(`M${x-12} ${y+10} Q${x} ${y-14} ${x+12} ${y+10}Z`,gold,3.2,.92);}
+ }
  return a;
 }
 function sideGarmentDetails(t,cut,key){
@@ -734,8 +849,8 @@ function sideGarmentDetails(t,cut,key){
  if(t.suspenders)a+=sideClothLine('M618 1011 Q542 1151 538 1282 L543 1437','#41372f',23)+rigFill('M528 1400 L552 1401 L557 1430 L528 1431Z','#bfa57a');
  if(t.safety)a+=sideClothLine('M618 995 Q527 1158 523 1428','#eee6ad',29)+sideClothLine('M360 1257 Q572 1281 855 1250 M365 1369 Q577 1390 850 1361','#e5e8d8',29);
  if(t.belt){
-  const y=key==='hanbok'?1150:key==='yukata'?1286:1343;
-  a+=sideClothLine(`M380 ${y} Q590 ${y+24} 875 ${y-2}`,ink,key==='yukata'?86:key==='hanbok'?39:16);
+  const y=key==='hanbok'?1150:key==='kalidarAnarkali'?1226:key==='yukata'?1286:1343;
+  a+=sideClothLine(`M380 ${y} Q590 ${y+24} 875 ${y-2}`,key==='kalidarAnarkali'?'#ecd293':ink,key==='yukata'?86:key==='hanbok'?39:14);
  }
  if(t.rib)a+=sideClothLine(`M${front} ${h-33} Q624 ${h-12} ${back} ${h-35}`,ink,14,.70);
  if(!t.kameez&&(t.template==='tunic'||['qipao','aoDai','kurtaDress'].includes(key)))a+=sideClothLine(`M682 ${h-13} Q665 ${h-72} 672 ${h-(key==='aoDai'?305:110)}`,ink,4,.72);

@@ -82,8 +82,42 @@ for(const axis of ['W','H']){
  input.oninput=()=>{state[feature+axis]=+input.value;render();syncFeatureControls()};
 }
 
-const featureNames={head:'Head',bodyType:'Character base',mouth:'Mouth',eyes:'Eyes',glasses:'Glasses',brows:'Eyebrows',nose:'Nose',ears:'Ears',hair:'Hair',facialHair:'Beard & moustache',headwear:'Headwear',skin:'Skin',shirt:'Tops',bottom:'Bottoms',dress:'Dresses',background:'Backdrop'};
-const icons={pose:'M12 1 A3 3 0 1 0 12 7 A3 3 0 1 0 12 1 M8 9 H16 L20 17 M8 9 L4 17 M9 10 V18 L7 25 M15 10 V18 L17 25 M9 18 H15',head:'M12 2 C2 2 2 9 3 15 Q4 23 12 25 Q20 23 21 15 C22 9 22 2 12 2Z',glasses:'M1 12 A5 5 0 1 0 11 12 A5 5 0 1 0 1 12 M13 12 A5 5 0 1 0 23 12 A5 5 0 1 0 13 12 M11 12 Q12 10 13 12',facialHair:'M3 8 Q5 13 8 12 L9 16 Q12 19 15 16 L16 12 Q19 13 21 8 L21 17 Q12 29 3 17Z M7 10 Q10 7 12 10 Q14 7 17 10',beard:'M3 8 Q5 13 8 12 L9 16 Q12 19 15 16 L16 12 Q19 13 21 8 L21 17 Q12 29 3 17Z',moustache:'M12 10 Q8 5 5 10 Q2 13 1 8 Q0 16 7 15 Q10 15 12 12 Q14 15 17 15 Q24 16 23 8 Q22 13 19 10 Q16 5 12 10Z',headwear:'M3 15 Q1 7 7 4 Q12 0 18 5 Q24 9 21 16 L18 19 Q12 13 6 19Z M4 12 Q12 5 20 8 M6 15 Q13 9 22 12',mouth:'M3 10 Q12 3 21 10 Q12 21 3 10Z M3 10 Q12 13 21 10',eyes:'M2 12 Q12 -1 22 12 Q12 25 2 12Z M16 12 A4 4 0 1 0 8 12 A4 4 0 1 0 16 12',brows:'M3 12 Q12 3 21 10 L21 13 Q12 7 3 15Z',nose:'M9 3 Q10 12 6 16 Q12 23 18 16 Q14 12 15 3',ears:'M17 19 Q8 27 5 14 Q3 2 13 2 Q23 4 17 13 Q12 12 12 17',hair:'M3 22 L3 10 Q1 0 11 3 Q21 -2 22 12 L20 22 L17 11 Q10 13 7 7Z',skin:'M12 2 C0 2 0 22 12 22 C24 22 24 2 12 2Z',bottom:'M5 3 H19 L21 24 H13 L12 10 L11 24 H3Z',dress:'M8 3 Q12 7 16 3 L18 10 L16 11 L22 24 H2 L8 11 L6 10Z',shirt:'M7 3 L2 6 L4 12 L7 11 L7 22 L17 22 L17 11 L20 12 L22 6 L17 3 Q12 8 7 3Z',background:'M2 3 H22 V22 H2Z M2 20 L9 12 L14 17 L18 10 L22 16'};
+const featureNames={head:'Head',bodyType:'Character base',mouth:'Mouth',eyes:'Eyes',glasses:'Glasses',brows:'Eyebrows',nose:'Nose',ears:'Ears',hair:'Hair',facialHair:'Beard & moustache',headwear:'Headwear',accessories:'Accessories',faceDetails:'Face details',skin:'Skin',shirt:'Tops',bottom:'Bottoms',dress:'Dresses',background:'Backdrop'};
+const icons={pose:'M12 1 A3 3 0 1 0 12 7 A3 3 0 1 0 12 1 M8 9 H16 L20 17 M8 9 L4 17 M9 10 V18 L7 25 M15 10 V18 L17 25 M9 18 H15',head:'M12 2 C2 2 2 9 3 15 Q4 23 12 25 Q20 23 21 15 C22 9 22 2 12 2Z',glasses:'M1 12 A5 5 0 1 0 11 12 A5 5 0 1 0 1 12 M13 12 A5 5 0 1 0 23 12 A5 5 0 1 0 13 12 M11 12 Q12 10 13 12',facialHair:'M3 8 Q5 13 8 12 L9 16 Q12 19 15 16 L16 12 Q19 13 21 8 L21 17 Q12 29 3 17Z M7 10 Q10 7 12 10 Q14 7 17 10',beard:'M3 8 Q5 13 8 12 L9 16 Q12 19 15 16 L16 12 Q19 13 21 8 L21 17 Q12 29 3 17Z',moustache:'M12 10 Q8 5 5 10 Q2 13 1 8 Q0 16 7 15 Q10 15 12 12 Q14 15 17 15 Q24 16 23 8 Q22 13 19 10 Q16 5 12 10Z',headwear:'M3 15 Q1 7 7 4 Q12 0 18 5 Q24 9 21 16 L18 19 Q12 13 6 19Z M4 12 Q12 5 20 8 M6 15 Q13 9 22 12',accessories:'M5 14 A7 7 0 1 0 19 14 A7 7 0 1 0 5 14 M8 5 Q12 2 16 5 L12 9 Z',faceDetails:'M12 3 C5 3 4 10 5 16 Q6 23 12 24 Q18 23 19 16 C20 10 19 3 12 3 M12 7 V8 M8 14 A1 1 0 1 0 8.1 14 M16 14 A1 1 0 1 0 16.1 14 M9 18 Q12 20 15 18',mouth:'M3 10 Q12 3 21 10 Q12 21 3 10Z M3 10 Q12 13 21 10',eyes:'M2 12 Q12 -1 22 12 Q12 25 2 12Z M16 12 A4 4 0 1 0 8 12 A4 4 0 1 0 16 12',brows:'M3 12 Q12 3 21 10 L21 13 Q12 7 3 15Z',nose:'M9 3 Q10 12 6 16 Q12 23 18 16 Q14 12 15 3',ears:'M17 19 Q8 27 5 14 Q3 2 13 2 Q23 4 17 13 Q12 12 12 17',hair:'M3 22 L3 10 Q1 0 11 3 Q21 -2 22 12 L20 22 L17 11 Q10 13 7 7Z',skin:'M12 2 C0 2 0 22 12 22 C24 22 24 2 12 2Z',bottom:'M5 3 H19 L21 24 H13 L12 10 L11 24 H3Z',dress:'M8 3 Q12 7 16 3 L18 10 L16 11 L22 24 H2 L8 11 L6 10Z',shirt:'M7 3 L2 6 L4 12 L7 11 L7 22 L17 22 L17 11 L20 12 L22 6 L17 3 Q12 8 7 3Z',background:'M2 3 H22 V22 H2Z M2 20 L9 12 L14 17 L18 10 L22 16'};
+let accessorySection='all';
+function accessoryTile(groupKey,key){
+ if(key==='none')return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="18" fill="none" stroke="#9aa2aa" stroke-width="3"/><path d="M19 45 L45 19" stroke="#9aa2aa" stroke-width="3" stroke-linecap="round"/></svg>';
+ if(groupKey==='earrings'){
+  const [cx,cy]=typeof earAnchor==='function'?earAnchor('L',state.ears):[394,730];
+  return `<svg viewBox="${cx-28} ${cy-18} 56 68" aria-hidden="true">${earringSvg('L',key,state.ears)}</svg>`;
+ }
+ if(groupKey==='wristAccessory'){
+  const side=key==='watch'?-1:1;
+  return `<svg viewBox="-52 -36 104 54" aria-hidden="true">${wristAccessorySvg(side,'front',key)}</svg>`;
+ }
+ if(groupKey==='necklace'){
+  return `<svg viewBox="534 918 186 138" aria-hidden="true">${necklaceSvg(false,key)}</svg>`;
+ }
+ if(groupKey==='handProp'){
+  const propSide=state.gestureSide===1?1:-1;
+  const box=key==='umbrella'?'-58 -52 120 315':key==='pen'?'-58 -72 120 156':'-56 -56 116 144';
+  return `<svg viewBox="${box}" aria-hidden="true">${handPropSvg(key,propSide)}</svg>`;
+ }
+ return '';
+}
+function facialDetailTile(key){
+ const detailKeys=facialDetailCatalog.map(([k])=>k);
+ const snapshot=Object.fromEntries(detailKeys.map(k=>[k,state[k]]));
+ try{
+  for(const k of detailKeys)state[k]=false;
+  state[key]=true;
+  if(key==='detailKajal')return `<svg viewBox="425 520 405 170" aria-hidden="true">${eyesSvg('open',state.eyeStyle)}</svg>`;
+  const box=key==='detailBindi'||key==='detailTilak'?'430 420 394 370':'435 525 384 340';
+  return `<svg viewBox="${box}" aria-hidden="true"><path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550Z" fill="#efd0ac" stroke="#85786c" stroke-width="5"/>${facialDetailsSvg(false)}<path d="M510 595 Q545 585 575 595 M680 595 Q710 585 745 595 M590 760 Q627 776 664 760" fill="none" stroke="#8a6c56" stroke-width="5" stroke-linecap="round" opacity=".55"/></svg>`;
+ }finally{
+  Object.assign(state,snapshot);
+ }
+}
 function checkpoint(){history.push(JSON.stringify(state));if(history.length>40)history.shift()}
 const EXPRESSIONS={neutral:['closed','open','neutral'],smile:['smile','happy','raised'],sad:['sad','open','sad'],laugh:['laugh','happy','raised'],surprise:['O','surprised','raised'],angry:['MBP','open','angry'],worried:['sad','open','worried'],confused:['U','open','oneRaised'],calm:['closed','closed','neutral'],determined:['MBP','sleepy','angry'],proud:['smile','open','oneRaised'],shy:['smile','sleepy','sad'],fear:['A','surprised','worried'],delight:['laugh','open','raised'],relief:['smile','closed','neutral'],skeptical:['closed','sleepy','oneRaised'],curious:['O','open','oneRaised'],embarrassed:['MBP','sleepy','sad'],disgust:['sad','sleepy','angry'],astonished:['O','surprised','worried'],pout:['U','sleepy','sad']};
 function currentExpression(){return Object.keys(EXPRESSIONS).find(key=>EXPRESSIONS[key].every((value,i)=>value===state[['mouth','eyes','brows'][i]]))||({smile:'smile',sad:'sad',laugh:'laugh',O:'surprise',MBP:state.brows==='angry'?'angry':'neutral'})[state.mouth]||'neutral';}
@@ -99,8 +133,35 @@ icons.bodyType=icons.pose;
 for(const [key,label] of Object.entries(featureNames)){const b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 24 26" aria-hidden="true"><path d="${icons[key]}"/></svg><span>${label}</span>`;b.dataset.feature=key;b.onclick=()=>{feature=key;if(['bottom','dress','bodyType'].includes(key)){state.framing='full';render();}drawDesigns()};document.querySelector('.features').append(b)}
 function drawDesigns(){
  document.getElementById('bottomSettings').hidden=feature!=='bottom';document.getElementById('shoeColor').value=state.shoeColour;
- document.getElementById('headSettings').hidden=feature!=='head';document.getElementById('gazeSettings').hidden=feature!=='eyes';document.getElementById('headSize').value=state.headSize;document.getElementById('headSizeValue').textContent=state.headSize+'%';syncGaze();for(const [id,key] of [['handPoseControl','handPose'],['handSurfaceControl','handSurface']]){const control=document.getElementById(id);if(control)control.value=state[key];}
+ document.getElementById('headSettings').hidden=feature!=='head';document.getElementById('gazeSettings').hidden=feature!=='eyes';document.getElementById('headSize').value=state.headSize;document.getElementById('headSizeValue').textContent=state.headSize+'%';syncGaze();for(const [id,key] of [['handPoseControl','handPose'],['handSurfaceControl','handSurface'],['eyelashLength','eyelashLength']]){const control=document.getElementById(id);if(control)control.value=state[key];}
  document.getElementById('glassesSettings').hidden=feature!=='glasses';
+ const facialHairSettings=document.getElementById('facialHairSettings');
+ facialHairSettings.hidden=feature!=='facialHair';
+ if(feature==='facialHair'){
+  document.getElementById('greyFacialHair').checked=!!state.greyFacialHair;
+  document.getElementById('greyFacialHairColour').value=state.greyFacialHairColour||'#d4d6dc';
+  document.getElementById('greyColourWrap').hidden=!state.greyFacialHair;
+  document.getElementById('thathaBandWrap').hidden=state.beard!=='tiedThatha';
+  document.getElementById('thathaColour').value=state.thathaColour||'#20242c';
+ }
+ const turbanSettings=document.getElementById('turbanSettings');
+ const showHeadwearSettings=feature==='headwear'&&state.headwear&&state.headwear!=='none';
+ turbanSettings.hidden=!showHeadwearSettings;
+ if(showHeadwearSettings){
+  const patternSelect=document.getElementById('headwearPattern');
+  patternSelect.value=state.headwearPattern||'solid';
+  document.getElementById('headwearPatternWrap').hidden=state.headwear==='joora';
+  const supportsFifty=typeof FIFTY_SUPPORTED_HEADWEAR!=='undefined'&&FIFTY_SUPPORTED_HEADWEAR.has(state.headwear);
+  document.getElementById('fiftyToggleWrap').hidden=!supportsFifty;
+  document.getElementById('fiftyColorWrap').hidden=!supportsFifty||!state.fiftyEnabled;
+  document.getElementById('fiftyEnabled').checked=!!state.fiftyEnabled;
+  document.getElementById('fiftyColour').value=state.fiftyColour||'#e6dfd1';
+ }
+ const accessoriesSettings=document.getElementById('accessoriesSettings');
+ accessoriesSettings.hidden=feature!=='accessories';
+ if(feature==='accessories'){
+  document.getElementById('propHandSide').value=String(state.gestureSide===1?1:-1);
+ }
  const chunniSettings=document.getElementById('chunniSettings');
  chunniSettings.hidden=feature!=='headwear'||state.headwear!=='chunni';
  const fabricSettings=document.getElementById('fabricSettings');
@@ -110,27 +171,83 @@ function drawDesigns(){
  document.getElementById('chunniStyle').value=usesSoftChunni()&&state.chunniStyle==='original'?'everyday':state.chunniStyle;
  document.getElementById('chunniBorderColour').value=state.chunniBorderColour;
  document.getElementById('chunniWind').value=state.chunniWind;
- document.getElementById('featureColourTitle').textContent=feature==='glasses'?'Frame colour':feature==='bottom'?'Bottom colour':'Colour';
+ document.getElementById('featureColourTitle').textContent=feature==='glasses'?'Frame colour':feature==='bottom'?'Bottom colour':feature==='accessories'?'Metal / accent colour':'Colour';
  document.getElementById('lensColor').value=state.lensColour;document.getElementById('lensOpacity').value=state.lensOpacity;document.getElementById('lensOpacityValue').value=state.lensOpacity+'%';
  document.getElementById('facialHairHint').hidden=!['facialHair'].includes(feature);
- document.getElementById('partColor').value=(feature==='bottom'?state.trouserColour:feature==='dress'?state.shirtColour:state[feature+'Colour'])||({skin:'#efa66a',shirt:'#e56879',hair:'#2b2727',headwear:state.headwearColour,background:'#229af0'})[feature]||'#efa66a';
+ document.getElementById('partColor').value=(feature==='bottom'?state.trouserColour:feature==='dress'?state.shirtColour:feature==='accessories'?state.accessoryColour:state[feature+'Colour'])||({skin:'#efa66a',shirt:'#e56879',hair:'#2b2727',headwear:state.headwearColour,background:'#229af0',accessories:'#d4a64a'})[feature]||'#efa66a';
  document.querySelectorAll('[data-feature]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.feature===feature)));
  document.getElementById('designs').dataset.feature=feature;
- document.getElementById('pickerTitle').textContent=featureNames[feature]+(['skin','background'].includes(feature)?' colour':' styles');
+ document.getElementById('pickerTitle').textContent=feature==='faceDetails'?'Face details (toggle multiple)':featureNames[feature]+(['skin','background'].includes(feature)?' colour':' styles');
  document.getElementById('adjustMount').hidden=true;syncFeatureControls();
- document.querySelector('.colorLabel').hidden=!['skin','shirt','bottom','dress','background','hair','headwear','facialHair','glasses'].includes(feature);
- const entries=feature==='mouth'?mouthStyles:feature==='eyes'?eyeStyles:feature==='shirt'?topNames:feature==='dress'?dressNames:catalogs[feature];const root=document.getElementById('designs');root.replaceChildren();
+ document.querySelector('.colorLabel').hidden=!['skin','shirt','bottom','dress','background','hair','headwear','facialHair','glasses','accessories'].includes(feature);
+ const root=document.getElementById('designs');root.replaceChildren();
+ if(feature==='accessories'){
+  const groups=[['earrings','Earrings',earringStyles],['wristAccessory','Wristwear & Kara',wristAccessoryStyles],['necklace','Necklaces',necklaceStyles],['handProp','Hand props',handPropStyles]];
+  const nav=document.createElement('div');nav.className='accessory-tabs';
+  for(const [k,lbl] of [['all','All'],['earrings','Earrings'],['wristAccessory','Wristwear'],['necklace','Necklaces'],['handProp','Hand props']]){
+   const btn=document.createElement('button');btn.type='button';btn.textContent=lbl;btn.setAttribute('aria-pressed',String(accessorySection===k));
+   btn.onclick=()=>{accessorySection=k;drawDesigns()};nav.append(btn);
+  }
+  root.append(nav);
+  for(const [groupKey,groupLabel,catalogObj] of groups){
+   if(accessorySection!=='all'&&accessorySection!==groupKey)continue;
+   if(accessorySection==='all'){const h=document.createElement('div');h.className='design-group-heading';h.textContent=groupLabel;root.append(h);}
+   for(const [key,label] of Object.entries(catalogObj)){
+    const b=document.createElement('button');b.className='design';b.setAttribute('aria-pressed',String(state[groupKey]===key));
+    b.innerHTML=accessoryTile(groupKey,key)+`<span>${label}</span>`;
+    b.onclick=()=>{checkpoint();stopDemo();state[groupKey]=key;if(groupKey==='handProp'&&key!=='none'&&state.armPose==='rest')state.armPose='present';updateApp();};
+    root.append(b);
+   }
+  }
+  return;
+ }
+ if(feature==='faceDetails'){
+  for(const [key,label] of facialDetailCatalog){
+   const b=document.createElement('button');b.className='design';b.setAttribute('aria-pressed',String(!!state[key]));
+   b.innerHTML=facialDetailTile(key)+`<span>${label}</span>`;
+   b.onclick=()=>{checkpoint();stopDemo();state[key]=!state[key];updateApp();};
+   root.append(b);
+  }
+  return;
+ }
+ const entries=feature==='mouth'?mouthStyles:feature==='eyes'?eyeStyles:feature==='shirt'?topNames:feature==='dress'?dressNames:catalogs[feature];
  if(!entries){const colours=feature==='skin'?['#f8d4b4','#efa66a','#ca895a','#925b3c','#593a2c']:feature==='shirt'?['#e56879','#999999','#287fd2','#e8b448','#4e8171']:['#229af0','#ff438a','#c4d8f8','#e8c596','#a9c7af'];for(const c of colours){const b=document.createElement('button');b.className='colourChoice';b.style.background=c;b.setAttribute('aria-label',c);b.onclick=()=>{checkpoint();setColour(c)};root.append(b)}return}
  if(feature==='hair'){const nav=document.createElement('div');nav.style.cssText='grid-column:1/-1;display:flex;gap:8px';for(const [key,label] of Object.entries(hairSections)){const b=document.createElement('button');b.className='design';b.textContent=label;b.dataset.hairSection=key;b.setAttribute('aria-pressed',String(key===hairSection));b.onclick=()=>{hairSection=key;drawDesigns()};nav.append(b)}root.append(nav);}
  for(const [key,label] of Object.entries(entries)){if(feature==='hair'&&hairSection!=='all'&&hairSectionFor(key)!==hairSection)continue;const b=document.createElement('button');b.className='design';const selected=feature==='mouth'?state.mouthStyle:feature==='eyes'?state.eyeStyle:feature==='dress'?state.shirt:state[feature];b.setAttribute('aria-pressed',String(selected===key));
  let art=feature==='bodyType'?bodySizeTile(key):feature==='pose'?poseTile(key):feature==='head'?headTile(key):feature==='mouth'?mouthStyleTile(key):['shirt','bottom','dress'].includes(feature)?clothingTile(key,feature):feature==='eyes'?`<svg viewBox="425 520 405 170">${eyesSvg('open',key)}</svg>`:smallTile(feature,key);
  b.innerHTML=art+`<span>${label}</span>`;b.onclick=()=>{checkpoint();stopDemo();if(feature==='mouth')state.mouthStyle=key;else if(feature==='eyes')state.eyeStyle=key;else if(feature==='facialHair'){state.facialHair=key;const look=facialHairLooks[key];state.beard=look.beard;state.moustache=look.moustache;state.beardColour=state.moustacheColour=state.facialHairColour}else if(feature==='headwear'){state.headwear=key}else{if(feature==='bottom'&&garmentDesign().template==='dress')state.shirt='crew';state[feature==='dress'?'shirt':feature]=key;if(['shirt','dress'].includes(feature)&&WARDROBE[key]?.suggestedColour)state.shirtColour=WARDROBE[key].suggestedColour;if(['shirt','dress'].includes(feature)&&WARDROBE[key]?.outfitDefaults){Object.assign(state,WARDROBE[key].outfitDefaults);state.framing='full';}if(['bottom','dress','bodyType'].includes(feature))state.framing='full';if(feature==='hair')state.headwear='none'}updateApp()};root.append(b)}
 }
-function setColour(c){state[feature==='bottom'?'trouserColour':feature==='dress'?'shirtColour':feature+'Colour']=c;if(feature==='facialHair')state.beardColour=state.moustacheColour=c;applyColours();document.getElementById('partColor').value=c}
+function setColour(c){state[feature==='bottom'?'trouserColour':feature==='dress'?'shirtColour':feature==='accessories'?'accessoryColour':feature+'Colour']=c;if(feature==='facialHair')state.beardColour=state.moustacheColour=c;applyColours();document.getElementById('partColor').value=c}
 function applyColours(skipPreviewTiles=false){const backdrop=state.backgroundColour||'#229af0';document.getElementById('background').setAttribute('fill',backdrop);document.getElementById('stage').style.background=backdrop;render(skipPreviewTiles)}
 for(const [id,key] of [['lensColor','lensColour'],['lensOpacity','lensOpacity']]){const input=document.getElementById(id);input.onpointerdown=checkpoint;input.oninput=()=>{state[key]=key==='lensOpacity'?+input.value:input.value;render();drawDesigns()}}
+const facialHairSettings=document.createElement('div');
+facialHairSettings.id='facialHairSettings';facialHairSettings.className='studio-subpanel';facialHairSettings.hidden=true;
+facialHairSettings.innerHTML='<label><input id="greyFacialHair" type="checkbox"> Salt &amp; pepper grey streaks</label><label id="greyColourWrap" class="colorLabel" hidden>Grey tint <input id="greyFacialHairColour" type="color" aria-label="Grey streak tint"></label><label id="thathaBandWrap" class="colorLabel" hidden>Thatha band <input id="thathaColour" type="color" aria-label="Thatha cloth colour"></label>';
+document.getElementById('designs').before(facialHairSettings);
+document.getElementById('greyFacialHair').onchange=e=>{checkpoint();state.greyFacialHair=e.target.checked;updateApp();};
+for(const key of ['greyFacialHairColour','thathaColour']){
+ const input=document.getElementById(key);
+ input.onpointerdown=checkpoint;
+ input.oninput=e=>{state[key]=e.target.value;render();};
+}
+
+const turbanSettings=document.createElement('div');
+turbanSettings.id='turbanSettings';turbanSettings.className='studio-subpanel';turbanSettings.hidden=true;
+turbanSettings.innerHTML=`<label id="headwearPatternWrap">Cloth pattern <select id="headwearPattern" aria-label="Headwear cloth pattern">${Object.entries(headwearPatternStyles).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label id="fiftyToggleWrap"><input id="fiftyEnabled" type="checkbox"> Fifty underscarf</label><label id="fiftyColorWrap" class="colorLabel" hidden>Fifty colour <input id="fiftyColour" type="color" aria-label="Fifty underscarf colour"></label>`;
+document.getElementById('designs').before(turbanSettings);
+document.getElementById('headwearPattern').onchange=e=>{checkpoint();state.headwearPattern=e.target.value;updateApp();};
+document.getElementById('fiftyEnabled').onchange=e=>{checkpoint();state.fiftyEnabled=e.target.checked;updateApp();};
+document.getElementById('fiftyColour').onpointerdown=checkpoint;
+document.getElementById('fiftyColour').oninput=e=>{state.fiftyColour=e.target.value;render();};
+
+const accessoriesSettings=document.createElement('div');
+accessoriesSettings.id='accessoriesSettings';accessoriesSettings.className='studio-subpanel';accessoriesSettings.hidden=true;
+accessoriesSettings.innerHTML='<label>Prop &amp; gesture hand <select id="propHandSide" aria-label="Prop and gesture hand"><option value="-1">Left hand</option><option value="1">Right hand</option></select></label><span style="font-size:11px;color:#6d7680">Kara sits on the right wrist; watch sits on the left wrist.</span>';
+document.getElementById('designs').before(accessoriesSettings);
+document.getElementById('propHandSide').onchange=e=>{checkpoint();state.gestureSide=Number(e.target.value)===1?1:-1;updateApp();};
+
 const chunniSettings=document.createElement('div');
-chunniSettings.id='chunniSettings';chunniSettings.hidden=true;
+chunniSettings.id='chunniSettings';chunniSettings.className='studio-subpanel';chunniSettings.hidden=true;
 chunniSettings.innerHTML=`<label>Chunni style <select id="chunniStyle">${Object.entries(chunniStyles).map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}</select></label>
  <label class="colorLabel">Border colour <input id="chunniBorderColour" type="color"></label>
  <label>Wind <input id="chunniWind" type="range" min="-100" max="100" step="5" value="0"></label>`;
@@ -142,7 +259,7 @@ for(const key of ['chunniBorderColour','chunniWind']){
  input.oninput=()=>{state[key]=key==='chunniWind'?Number(input.value):input.value;render();};
 }
 const fabricSettings=document.createElement('div');
-fabricSettings.id='fabricSettings';fabricSettings.hidden=true;
+fabricSettings.id='fabricSettings';fabricSettings.className='studio-subpanel';fabricSettings.hidden=true;
 fabricSettings.innerHTML=`<label>Fabric <select id="fabricDrape">${Object.entries(fabricMaterials).map(([key,material])=>
  `<option value="${key}">${material.label}</option>`).join('')}</select></label>`;
 document.getElementById('designs').before(fabricSettings);
@@ -160,8 +277,9 @@ document.getElementById('headSize').onpointerdown=checkpoint;
 document.getElementById('headSize').onkeydown=e=>{if(e.key.startsWith('Arrow'))checkpoint()};
 document.getElementById('headSize').oninput=e=>{state.headSize=+e.target.value;render();document.getElementById('headSizeValue').textContent=state.headSize+'%'};
 const gazeSettings=document.createElement('div');gazeSettings.id='gazeSettings';gazeSettings.hidden=true;
-gazeSettings.innerHTML='<span>Look direction</span><div role="group" aria-label="Look direction" style="display:grid;grid-template-columns:repeat(3,44px);gap:5px;margin:12px 0"></div><p class="hint">Neutral eyes follow the camera direction. These controls offset the gaze; blinks and reactions still work.</p>';
+gazeSettings.innerHTML=`<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap"><div><span style="font-size:12px">Look direction</span><div role="group" aria-label="Look direction" style="display:grid;grid-template-columns:repeat(3,44px);gap:5px;margin:10px 0"></div></div><div class="studio-subpanel" style="padding:0"><label>Eyelash length <select id="eyelashLength" aria-label="Eyelash length">${Object.entries(eyelashLengths).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div></div><p class="hint">Neutral eyes follow the camera direction. These controls offset the gaze; blinks and reactions still work.</p>`;
 document.getElementById('designs').before(gazeSettings);
+document.getElementById('eyelashLength').onchange=e=>{checkpoint();state.eyelashLength=e.target.value;updateApp();};
 for(const [x,y,label,symbol] of [[-100,-100,'Up left','↖'],[0,-100,'Up','↑'],[100,-100,'Up right','↗'],[-100,0,'Left','←'],[0,0,'Centre','•'],[100,0,'Right','→'],[-100,100,'Down left','↙'],[0,100,'Down','↓'],[100,100,'Down right','↘']]){const b=document.createElement('button');b.textContent=symbol;b.setAttribute('aria-label','Look '+label.toLowerCase());b.dataset.gaze=x+','+y;b.style.cssText='height:40px;border:1px solid #ccc;border-radius:12px;background:#fff;color:#20272b;font-size:20px';b.onclick=()=>{checkpoint();state.gazeX=x;state.gazeY=y;if(['left','right'].includes(state.eyes))state.eyes='open';render();syncGaze()};gazeSettings.querySelector('[role=group]').append(b)}
 function syncGaze(){document.querySelectorAll('[data-gaze]').forEach(b=>{const selected=b.dataset.gaze===state.gazeX+','+state.gazeY;b.setAttribute('aria-pressed',String(selected));b.style.background=selected?'#eee5d5':'#fff'})}
 document.getElementById('partColor').oninput=e=>setColour(e.target.value);
@@ -215,6 +333,12 @@ function randomAppearance(){
   glasses:glassesOn?randomChoice(Object.keys(catalogs.glasses).filter(k=>k!=='none')):'none',
   glassesColour:randomChoice(['#232b34','#563c2e','#8e663f']),
   lensColour:'#7c8b98',lensOpacity:15,
+  eyelashLength:'natural',headwearPattern:'solid',
+  fiftyEnabled:/patialaDastaar|punjabiTurban|morniPagri/.test(headwear)&&Math.random()<.4,
+  greyFacialHair:facialHairOn&&Math.random()<.2,
+  earrings:'none',wristAccessory:/dastaar|dumalla|punjabiTurban|morniPagri|wattanPagri|patka|keski/.test(headwear)?'kara':'none',
+  necklace:'none',handProp:'none',
+  detailFreckles:false,detailMole:false,detailBlush:false,detailDimples:false,detailSmileLines:false,detailBindi:false,detailTilak:false,detailKajal:false,
   shirt:randomChoice(Object.keys(catalogs.shirt)),shirtColour:palette.shirt,
   trouserColour:palette.trousers,shoeColour:palette.shoes,backgroundColour:palette.background
  };
@@ -545,7 +669,7 @@ function saveCurrentCharacter(){
 document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';switchStudioMode('characters');}};
 
 document.getElementById('saveCharacter').onclick=()=>{try{localStorage.setItem('anitoons-character-v21',JSON.stringify(state));saveCurrentCharacter()}catch{document.getElementById('saveStatus').textContent='Device storage unavailable — use Save rig JSON below'}};
-try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(k==='talkGestures'){state[k]=saved[k]}else if(['gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='visualStyle'?Object.hasOwn(CHARACTER_VISUAL_STYLES,saved[k]):k==='fabricDrape'?Object.hasOwn(fabricMaterials,saved[k]):k==='chunniStyle'?chunniStyles[saved[k]]:k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','beardColour','moustacheColour','facialHairColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}
+try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(typeof state[k]==='boolean'){state[k]=saved[k]}else if(k==='gestureSide'){if(saved[k]===-1||saved[k]===1)state[k]=saved[k]}else if(['gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='visualStyle'?Object.hasOwn(CHARACTER_VISUAL_STYLES,saved[k]):k==='fabricDrape'?Object.hasOwn(fabricMaterials,saved[k]):k==='chunniStyle'?chunniStyles[saved[k]]:k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','beardColour','moustacheColour','facialHairColour','greyFacialHairColour','thathaColour','fiftyColour','accessoryColour','glassesColour','lensColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k]))state[k]=saved[k]}}catch{}
 // Migrate existing separately selected facial hair without discarding the saved look.
 if(state.facialHair==='none'&&(state.beard!=='none'||state.moustache!=='none')){const match=Object.entries(facialHairLooks).find(([,v])=>v.beard===state.beard&&v.moustache===state.moustache);if(match)state.facialHair=match[0];else{facialHairLooks.savedCustom={label:'Saved custom look',beard:state.beard,moustache:state.moustache};catalogs.facialHair.savedCustom='Saved custom look';state.facialHair='savedCustom'}state.facialHairColour=state.beard!=='none'?state.beardColour:state.moustacheColour}
 document.getElementById('width').value=state.width;document.getElementById('position').value=state.position;

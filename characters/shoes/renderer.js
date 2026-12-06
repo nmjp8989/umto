@@ -6,7 +6,7 @@ function styledShoeArt(raw,turn,isSneaker){
  let art=raw.replaceAll('#5b7395',state.shoeColour)
   .replace(/stroke="#161011"/g,`stroke="${ink}"`)
   .replace(/stroke-width="[34]"/g,`stroke-width="${w}"`);
- const upperPath=art.match(/<path d="([^"]+)" fill="(?!url\(#skinFill\))([^"]+)"/);
+ const upperPath=art.match(/<path d="([^"]+)" fill="(?!url\(#skinFill\))([^"]+)"[^>]*\/>/);
  if(upperPath){
   const d=upperPath[1],clipId='shoe-clip-'+(++shoeStyleSerial);
   const shade=mouthMix(state.shoeColour,ink,.34);

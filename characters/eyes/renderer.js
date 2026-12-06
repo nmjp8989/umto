@@ -47,6 +47,31 @@ function eyesSvg(key,style=state.eyeStyle){
  return selected==='warmAlmond'?warmAlmondEyesSvg(key):naturalPortraitEyesSvg(key,selected);
 }
 
+function eyelashAndKajalSvg(w,up,low,side,ink='#241914',sx=v=>v){
+ const lash=typeof state!=='undefined'?(state.eyelashLength||'natural'):'natural';
+ const kajal=typeof state!=='undefined'&&!!state.detailKajal;
+ const fmt=n=>Number(n.toFixed(2));
+ let out='';
+ if(kajal){
+  out+=`<path data-eye-kajal="" d="M${sx(fmt(-w*.86))} ${fmt(low*.42)} Q0 ${fmt(low+2.2)} ${sx(fmt(w*.92))} ${fmt(low*.38)} L${sx(fmt(w+9))} ${fmt(-2)} Q${sx(fmt(w*.88))} ${fmt(low*.12)} ${sx(fmt(w*.74))} ${fmt(low*.35)}" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>`;
+ }
+ if(lash==='subtle'){
+  // Soften heavy crest slightly via no extra lashes.
+  return out;
+ }
+ if(lash==='full'||lash==='long'){
+  const len=lash==='long'?15.5:9.5;
+  const thick=lash==='long'?3.4:2.5;
+  const f1=sx(fmt(w*.62)),f2=sx(fmt(w*.82)),f3=sx(fmt(w*.96));
+  const y1=fmt(-up*.62),y2=fmt(-up*.34),y3=fmt(-2);
+  out+=`<path data-eye-lashes="${lash}" d="M${f1} ${y1} Q${sx(fmt(w*.76))} ${fmt(y1-len*.75)} ${sx(fmt(w*.88))} ${fmt(y1-len)} M${f2} ${y2} Q${sx(fmt(w*.98))} ${fmt(y2-len*.55)} ${sx(fmt(w*1.10))} ${fmt(y2-len*.75)} M${f3} ${y3} Q${sx(fmt(w+len*.72))} ${fmt(y3-len*.28)} ${sx(fmt(w+len))} ${fmt(y3-len*.45)}" fill="none" stroke="${ink}" stroke-width="${thick}" stroke-linecap="round"/>`;
+  if(lash==='long'){
+   out+=`<path d="M${sx(fmt(w*.34))} ${fmt(-up*.94)} Q${sx(fmt(w*.45))} ${fmt(-up*.94-len*.65)} ${sx(fmt(w*.56))} ${fmt(-up*.94-len*.85)}" fill="none" stroke="${ink}" stroke-width="2.7" stroke-linecap="round"/>`;
+  }
+ }
+ return out;
+}
+
 // A softer adult eye, with a curved upper lid, clean corners and warm brown
 // irises. Designed for Harpreet without changing other presets or eye styles.
 // Register both eyes on the same shared centres as the original rig.
@@ -62,9 +87,8 @@ function warmAlmondEyesSvg(key){
   const contour=`${top} C40 ${lower*.86} 19 ${lower} 0 ${lower} C-24 ${lower} -42 ${lower*.73} -${w} 2Z`;
   const id=`warm-eye-${cx}-${key}`,dx=gaze.x*21,dy=gaze.y*13-2,r=wide?24:sleepy?23:26;
   const iris=`<circle cx="${dx}" cy="${dy}" r="${r}" fill="#3e2b22" stroke="#241813" stroke-width="2.4"/><circle cx="${dx}" cy="${dy+3}" r="${r*.73}" fill="#67452e"/><circle cx="${dx}" cy="${dy+1}" r="${r*.49}" fill="#1d1512"/><circle cx="${dx-r*.33}" cy="${dy-r*.36}" r="${r*.20}" fill="#fffdf6"/><circle cx="${dx+r*.30}" cy="${dy+r*.30}" r="${r*.085}" fill="#fffdf6" opacity=".78"/>`;
-  // Fine lower outline; the upper lid provides the visual weight. No
-  // exaggerated outer eyelashes, and no disconnected details.
-  return wrap(`<defs><clipPath id="${id}"><path d="${contour}"/></clipPath></defs><path d="${contour}" fill="#fffaf3" stroke="#372821" stroke-width="4.1" stroke-linejoin="round"/><g clip-path="url(#${id})">${iris}</g><path d="${top}" stroke="#241914" stroke-width="6.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M-32 ${lower+8} Q0 ${lower+15} 32 ${lower+8}" stroke="#a7684b" stroke-width="2.4" fill="none" opacity=".40" stroke-linecap="round"/>`);
+  const lashW=(typeof state!=='undefined'&&state.eyelashLength==='subtle')?4.4:6.4;
+  return wrap(`<defs><clipPath id="${id}"><path d="${contour}"/></clipPath></defs><path d="${contour}" fill="#fffaf3" stroke="#372821" stroke-width="4.1" stroke-linejoin="round"/><g clip-path="url(#${id})">${iris}</g><path d="${top}" stroke="#241914" stroke-width="${lashW}" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M-32 ${lower+8} Q0 ${lower+15} 32 ${lower+8}" stroke="#a7684b" stroke-width="2.4" fill="none" opacity=".40" stroke-linecap="round"/>${eyelashAndKajalSvg(w,upper,lower,side,'#241914',v=>v*side)}`);
  }).join('');
 }
 
@@ -109,7 +133,7 @@ function inkedEyesSvg(key,style,visualStyle){
   const iris=design.iris?`<circle cx="${dx}" cy="${dy}" r="${radius*1.36}" fill="${design.iris}"/>`:'';
   const glint=visualStyle==='sundayComics'?'':`<circle cx="${dx-radius*.27}" cy="${dy-radius*.32}" r="${radius*.21}" fill="#fffdf6"/>`;
   return wrap(`<defs><clipPath id="${id}"><path d="${contour}"/></clipPath></defs>`+
-   contourPath(contour,design.sclera,design.stroke)+`<g clip-path="url(#${id})">${iris}<circle cx="${dx}" cy="${dy}" r="${radius}" fill="${inkColour}"/>${glint}</g>`);
+   contourPath(contour,design.sclera,design.stroke)+`<g clip-path="url(#${id})">${iris}<circle cx="${dx}" cy="${dy}" r="${radius}" fill="${inkColour}"/>${glint}</g>${eyelashAndKajalSvg(w,up,low,side,inkColour,v=>v*side)}`);
  }).join('');
 }
 function naturalPortraitEyesSvg(key,style){
@@ -135,11 +159,12 @@ function naturalPortraitEyesSvg(key,style){
    circle(dx-r*.32,dy-r*.35,r*.20,'#fffdf6')+
    circle(dx+r*.32,dy+r*.32,r*.085,'#fffdf6','opacity=".76"');
   let a=`<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#fffaf5" stroke="#392b25" stroke-width="3.9" stroke-linejoin="round"/><g clip-path="url(#${id})">${iris}</g>`;
-  a+=stroke(top,'#2b201c',p.stroke);
+  a+=stroke(top,'#2b201c',typeof state!=='undefined'&&state.eyelashLength==='subtle'?p.stroke*.74:p.stroke);
   if(p.crease){
    a+=stroke(`M${fmt(-w*.70)} ${fmt(-up*.65-9)} Q0 ${fmt(-up-19)} ${fmt(w*.70)} ${fmt(-up*.65-9)}`,'#9d6048',2.4,p.crease*.64);
    a+=stroke(`M${fmt(-w*.52)} ${fmt(low+7)} Q0 ${fmt(low+13)} ${fmt(w*.52)} ${fmt(low+7)}`,'#a66a50',2.1,p.crease*.62);
   }
+  a+=eyelashAndKajalSvg(w,up,low,side,'#2b201c',v=>v*side);
   return wrap(a);
  }).join('');
 }
@@ -185,8 +210,10 @@ function storybookEyesSvg(key,style){
   const crease=stroke(`M${sx(-w*.68)} ${fmt(-up*.62-crest-4)} Q0 ${fmt(-up-crest-13)} ${sx(w*.74)} ${fmt(-up*.60-crest-4)}`,'#a35a4b',2.3,p.crease?Math.min(.78,.42+p.crease*.45):.40);
   const underWarm=stroke(`M${sx(-w*.52)} ${fmt(low+7)} Q0 ${fmt(low+13)} ${sx(w*.56)} ${fmt(low+7)}`,'#b56854',2.1,p.crease?Math.min(.62,.32+p.crease*.35):.30);
   const lowerLash=stroke(`M${sx(-w*.78)} ${fmt(low*.66)} Q0 ${fmt(low+1)} ${sx(w*.82)} ${fmt(low*.66)}`,'#5e3834',2.3,.64);
-  const feather=stroke(`M${sx(w+1)} 2 Q${sx(w+lidW*.75)} 2 ${sx(w+lidW*1.06)} -1`,'#3a2224',2.3,.85);
-  return wrap(`${defs}<path d="${contour}" fill="url(#${scleraId})" stroke="#5e3a35" stroke-width="2.8" stroke-linejoin="round"/><g clip-path="url(#${clipId})">${lidShadow}${tearCorner}${iris}</g>${lowerLash}<path d="${lash}" fill="#321c1e"/>${feather}${crease}${underWarm}`);
+  const lashLength=typeof state!=='undefined'?(state.eyelashLength||'natural'):'natural';
+  const showWing=lashLength!=='subtle';
+  const feather=showWing?stroke(`M${sx(w+1)} 2 Q${sx(w+lidW*.75)} 2 ${sx(w+lidW*1.06)} -1`,'#3a2224',2.3,.85):'';
+  return wrap(`${defs}<path d="${contour}" fill="url(#${scleraId})" stroke="#5e3a35" stroke-width="2.8" stroke-linejoin="round"/><g clip-path="url(#${clipId})">${lidShadow}${tearCorner}${iris}</g>${lowerLash}${showWing?`<path d="${lash}" fill="#321c1e"/>`:''}${feather}${crease}${underWarm}${eyelashAndKajalSvg(w,up,low,side,'#3a2224',sx)}`);
  }).join('');
 }
 function farsideEyesSvg(key,style){
@@ -225,7 +252,7 @@ function farsideEyesSvg(key,style){
   const bag=`<path d="M${sx(-w*.58)} ${fmt(lowH+10)} Q0 ${fmt(lowH+19)} ${sx(w*.56)} ${fmt(lowH+9)}" fill="none" stroke="${bagTone}" stroke-width="3.0" opacity=".56" stroke-linecap="round"/>`+
    (p.crease?`<path d="M${sx(-w*.42)} ${fmt(lowH+19)} Q0 ${fmt(lowH+25)} ${sx(w*.40)} ${fmt(lowH+18)}" fill="none" stroke="${bagTone}" stroke-width="2.3" opacity=".38" stroke-linecap="round"/>`:'');
   const shock=wide?`<path d="M${sx(w*.74)} ${fmt(-baseH-7)} l${sx(6)} -10 M${sx(w*1.04)} ${fmt(-baseH*.52)} l${sx(10)} -4" fill="none" stroke="${ink}" stroke-width="3.2" stroke-linecap="round"/>`:'';
-  return wrap(`<defs><clipPath id="${clipId}"><path d="${contour}"/></clipPath></defs><path d="${contour}" fill="${sclera}"/><g clip-path="url(#${clipId})">${topShadow}${pupil}${lidBlock}</g><path d="${contour}" fill="none" stroke="${ink}" stroke-width="6.0" stroke-linejoin="round"/><path d="${top}" fill="none" stroke="${ink}" stroke-width="7.2" stroke-linecap="round"/>${bag}${shock}`);
+  return wrap(`<defs><clipPath id="${clipId}"><path d="${contour}"/></clipPath></defs><path d="${contour}" fill="${sclera}"/><g clip-path="url(#${clipId})">${topShadow}${pupil}${lidBlock}</g><path d="${contour}" fill="none" stroke="${ink}" stroke-width="6.0" stroke-linejoin="round"/><path d="${top}" fill="none" stroke="${ink}" stroke-width="7.2" stroke-linecap="round"/>${bag}${shock}${eyelashAndKajalSvg(w,baseH,lowH,side,ink,sx)}`);
  }).join('');
 }
 

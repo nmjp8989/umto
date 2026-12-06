@@ -78,8 +78,9 @@ function wovenChunniSvg(view){
   const near=(x-50)*turn<0;
   return {x:x+depth*(near?-9:-4),y:y+depth*(x-50)*.12};
  };
+ const chunniPat=(typeof state!=='undefined'&&state.headwearPattern&&state.headwearPattern!=='solid'&&typeof clothPatternOverlaySvg==='function')?clothPatternOverlaySvg(state.headwearPattern,cloth,[cut],1,'.72'):'';
  const art=(state.hair==='bald'?'':`<path d="${hair}" fill="url(#hairFill)"/>`)+
-  coveringShape(cut,cloth,.83).replace('<path','<path data-chunni-fabric=""')+details;
+  coveringShape(cut,cloth,.83).replace('<path','<path data-chunni-fabric=""')+chunniPat+details;
  const turned=turn?art.replace(/ d="([^"]+)"/g,(_,d)=>` d="${mapRigPath(d,skew)}"`):art;
  return `<g data-woven-chunni="${style}" ${profile?'data-profile-chunni-drape=""':''} transform="translate(377 210) scale(5)">${paint}${turned}</g>`;
 }

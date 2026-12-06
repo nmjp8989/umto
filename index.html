@@ -44,7 +44,15 @@
 .camera-options button[aria-pressed=true]{background:#1d252b;color:white;box-shadow:0 1px 4px #0002}
 .camera-options button:focus-visible{outline:3px solid #328ed6;outline-offset:2px}
 @media(max-width:700px){.camera-row{margin:10px 12px 0;padding:8px;gap:6px}.camera-options{flex:1;justify-content:space-between}.camera-options button{flex:1;padding:8px 3px;font-size:10px}}
-.designs:is([data-feature="shirt"],[data-feature="bottom"],[data-feature="dress"]) .design{border-radius:16px;aspect-ratio:.92;padding:6px}.designs:is([data-feature="shirt"],[data-feature="bottom"],[data-feature="dress"]) .design svg{height:78%}
+.designs:is([data-feature="shirt"],[data-feature="bottom"],[data-feature="dress"],[data-feature="headwear"],[data-feature="accessories"],[data-feature="faceDetails"]) .design{border-radius:16px;aspect-ratio:.92;padding:6px}.designs:is([data-feature="shirt"],[data-feature="bottom"],[data-feature="dress"],[data-feature="headwear"],[data-feature="accessories"],[data-feature="faceDetails"]) .design svg{height:76%}
+.studio-subpanel{padding:0 0 14px;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;font-size:12px;color:#46505a}
+.studio-subpanel label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.studio-subpanel select{padding:6px 10px;border:1px solid #d7dcd8;border-radius:9px;background:#fff;color:#25352d;font:500 12px system-ui}
+.studio-subpanel input[type=checkbox]{width:15px;height:15px;accent-color:#a78349;margin:0}
+.accessory-tabs{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.accessory-tabs button{border:1px solid #d9ddd9;border-radius:10px;background:#f5f5f3;padding:6px 11px;font-size:11px;font-weight:600;color:#3d4743}
+.accessory-tabs button[aria-pressed=true]{background:#1d252b;color:#fff;border-color:#1d252b}
+.design-group-heading{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.04em;color:#646e78;text-transform:uppercase;padding:8px 2px 2px;margin-top:2px;border-top:1px solid #f0f0ed}
 .reactionControl{margin:10px 0 0;border:1px solid #ddd;background:white;border-radius:20px;padding:8px 13px;font-size:12px!important}.reactionControl:disabled{opacity:.45;cursor:default}@media(max-width:700px){.reactionControl{margin:2px 15px 10px}}
 #previewMount{position:relative}.featureControls{position:absolute;z-index:2;right:8px;bottom:8px;width:108px;padding:8px;border-radius:14px;background:#ffffffeb;box-shadow:0 2px 10px #0001;color:#25303a}.featureControls strong{display:block;text-align:center;font-size:11px;margin-bottom:4px}.fitArrows{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.fitArrows button{border:1px solid #d6dde0;border-radius:9px;background:white;min-height:29px;padding:2px;font-size:18px!important}.fitArrows [data-move=up]{grid-column:2}.fitArrows [data-move=left]{grid-column:1;grid-row:2}.fitArrows [data-move=reset]{grid-column:2;grid-row:2}.fitArrows [data-move=right]{grid-column:3;grid-row:2}.fitArrows [data-move=down]{grid-column:2;grid-row:3}.featureControls label{display:block;font-size:10px;margin-top:5px}.featureControls output{float:right;font-size:9px;color:#58616a}.featureControls input{display:block;width:100%;margin:3px 0 0;accent-color:#a78349;height:17px}@media(max-width:700px){.featureControls{width:91px;padding:6px;right:6px;bottom:6px}.fitArrows button{min-height:28px}}
 
@@ -125,28 +133,29 @@
 </main><div class="footer">Umto prototype v108 · Local/offline · No uploads or external requests</div>
 <script src="characters/motion-engine.js?v=organic-1"></script>
 <script src="characters/artwork.js?v=sikh-beards-2"></script>
-<script src="characters/visual-styles.js?v=style-craft-1"></script>
-<script src="characters/eyes/renderer.js?v=farside-1"></script>
+<script src="characters/visual-styles.js?v=style-craft-2"></script>
+<script src="characters/eyes/renderer.js?v=style-craft-2"></script>
 <script src="characters/mouths/renderer.js?v=farside-1"></script>
 <script src="characters/heads/profiles.js?v=style-craft-1"></script>
 <script src="characters/heads/profile-hair.js?v=profile-gallery-1"></script>
-<script src="characters/bodies/renderer.js?v=style-craft-1"></script>
-<script src="characters/clothing/renderer.js?v=style-craft-1"></script>
+<script src="characters/bodies/renderer.js?v=style-craft-2"></script>
+<script src="characters/clothing/renderer.js?v=style-craft-2"></script>
 <script src="characters/clothing/fabric.js?v=1"></script>
-<script src="characters/clothing/punjabi-suit.js?v=style-craft-1"></script>
-<script src="characters/arms/renderer.js?v=style-craft-1"></script>
+<script src="characters/clothing/punjabi-suit.js?v=style-craft-2"></script>
+<script src="characters/arms/renderer.js?v=style-craft-2"></script>
 <script src="characters/legs/renderer.js?v=soft-chunni-1"></script>
 <script src="characters/hands/renderer.js?v=profile-acting-2"></script>
 <script src="characters/eyebrows/renderer.js?v=farside-1"></script>
 <script src="characters/noses/renderer.js?v=farside-1"></script>
-<script src="characters/headwear/renderer.js?v=farside-1"></script>
-<script src="characters/headwear/profile-art.js?v=chunni-drape-1"></script>
-<script src="characters/beards/renderer.js?v=farside-1"></script>
-<script src="characters/moustaches/renderer.js?v=farside-1"></script>
-<script src="characters/shoes/renderer.js?v=style-craft-1"></script>
+<script src="characters/headwear/renderer.js?v=style-craft-2"></script>
+<script src="characters/headwear/profile-art.js?v=style-craft-2"></script>
+<script src="characters/beards/renderer.js?v=style-craft-2"></script>
+<script src="characters/moustaches/renderer.js?v=style-craft-2"></script>
+<script src="characters/shoes/renderer.js?v=style-craft-2"></script>
+<script src="characters/accessories/renderer.js?v=accessories-1"></script>
 <script src="characters/pose-renderer.js?v=idle-1"></script>
-<script src="characters/studio-core.js?v=style-craft-1"></script>
-<script src="characters/studio-ui.js?v=visual-style-preview-1"></script>
+<script src="characters/studio-core.js?v=style-craft-2"></script>
+<script src="characters/studio-ui.js?v=style-craft-2"></script>
 <script src="characters/matha-tek.js?v=1"></script>
 <script src="characters/studio-scenes.js?v=body-drape-2"></script>
 <script src="little panth/fox-character.js"></script>

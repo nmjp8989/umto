@@ -60,7 +60,7 @@ function rigArmSvg(side,view=artworkView()){
   <path data-arm-skin d="${hand.d}" fill="url(#skinFill)" fill-rule="evenodd"/>
   <path data-hand-accent d="${accent.d}" fill="${accent.fill}" stroke="${accent.stroke}" stroke-width="${accent.strokeWidth}" opacity="${accent.opacity}" stroke-linecap="round" stroke-linejoin="round"/>
   <path data-hand-lines d="${hand.lines}" fill="none" stroke="${handInk}" stroke-width="${handWidth}" stroke-linecap="round" stroke-linejoin="round"/>
-  </g></g></g></g></g></g></g>`;
+   </g><g data-hand-prop>${typeof handPropSvg==='function'?handPropSvg(state.handProp,side,hand.key,hand.view):''}</g></g></g></g></g></g></g>`;
  let sleeve='';
  if(t.sleeve>0){
   if(t.sleeve===1){
@@ -84,7 +84,8 @@ function rigArmSvg(side,view=artworkView()){
    }
   }
  }
- return `<g data-rig-arm="${side}"${t.sleeve===1?' data-long-sleeve=""':''} transform="translate(${x} ${BODY_RIG.shoulderY+(far?-9:0)}) scale(${side*(far?(wovenThreeQuarter(view)?.73:.82):1)*bodyShapeProfile().arm} 1)"><g data-rig-shoulder>${t.sleeve>0?premiumFabricDefs(sleeveId,cloth,side<0):''}${skin}${sleeve}</g></g>`;
+ const wristOverlay=`<g transform="translate(0 ${upper})"><g data-wrist-elbow><g transform="translate(0 ${fore})"><g data-wrist-rotate><g data-wrist-slot>${typeof wristAccessorySvg==='function'?wristAccessorySvg(side,view):''}</g></g></g></g></g>`;
+ return `<g data-rig-arm="${side}"${t.sleeve===1?' data-long-sleeve=""':''} transform="translate(${x} ${BODY_RIG.shoulderY+(far?-9:0)}) scale(${side*(far?(wovenThreeQuarter(view)?.73:.82):1)*bodyShapeProfile().arm} 1)"><g data-rig-shoulder>${t.sleeve>0?premiumFabricDefs(sleeveId,cloth,side<0):''}${skin}${sleeve}${wristOverlay}</g></g>`;
 }
 
 function poseRigArm(arm,angles,spec,turn,profileGesture=false){
@@ -98,18 +99,21 @@ function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  const elbow=`rotate(${angles[1]})`;
  arm.querySelector('[data-rig-elbow]').setAttribute('transform',elbow);
  arm.querySelector('[data-sleeve-elbow]')?.setAttribute('transform',elbow);
+ arm.querySelector('[data-wrist-elbow]')?.setAttribute('transform',elbow);
  const sleeve=arm.querySelector('[data-sleeve-surface]');
  if(sleeve&&sleeve.dataset.bend!==String(angles[1])){
   sleeve.dataset.bend=String(angles[1]);
   sleeve.setAttribute('d',longSleevePath(angles[1]));
  }
  arm.querySelector('[data-rig-wrist]').setAttribute('transform',`rotate(${roll})`);
+ arm.querySelector('[data-wrist-rotate]')?.setAttribute('transform',`rotate(${roll})`);
  // Preview cards can pin either property without changing the animated joints.
  const pose=arm.dataset.previewHandPose||spec.pose,view=arm.dataset.previewHandView||spec.view||'palm';
  const side=+arm.dataset.rigArm,woven=garmentDesign().wovenSuit,styleKey=normalizeVisualStyle(state.visualStyle);
  const hand=arm.querySelector('[data-action-hand]'),depth=turn?(side===turn?.86:.96):1;
  const profileSide=profileGesture?side:0;
- const signature=[pose,view,roll,depth,profileSide,woven,styleKey].join(':');
+ const accKey=[state.handProp||'none',state.gestureSide||-1,state.wristAccessory||'none',state.accessoryColour||''].join(',');
+ const signature=[pose,view,roll,depth,profileSide,woven,styleKey,accKey].join(':');
  if(hand.dataset.signature===signature)return;
  const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'),profileSide);
  const style=characterStyle(),handInk=style.ink||'#261d19',handWidth=style.outline.handDetail??3.8;
@@ -129,6 +133,10 @@ function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  linesEl.setAttribute('d',shape.lines);
  linesEl.setAttribute('stroke',handInk);
  linesEl.setAttribute('stroke-width',handWidth);
+ const propEl=arm.querySelector('[data-hand-prop]');
+ if(propEl&&typeof handPropSvg==='function')propEl.innerHTML=handPropSvg(state.handProp,side,shape.key,view);
+ const wristEl=arm.querySelector('[data-wrist-slot]');
+ if(wristEl&&typeof wristAccessorySvg==='function')wristEl.innerHTML=wristAccessorySvg(side,artworkView());
 }
 function setBodyArmPose(poses,hands={},root=document){
  const turn=cameraDirections[artworkView()]||0;
@@ -157,7 +165,10 @@ function restingBodyPose(view=artworkView()){
  const poses={left:[-3,0,0],right:[-3,0,0]};
  if(state.pose==='hip')poses.right=[-18,95,15];
  const p={rest:[-3,0,0],explain:[-33,-89,-8],present:[-36,-77,-10],point:[-51,-42,3],wave:[-45,-99,10]};
- if(state.armPose!=='rest')poses[state.gestureSide===1?'right':'left']=p[state.armPose]||p.rest;
+ const propActive=state.handProp&&state.handProp!=='none';
+ const activeArm=(view==='profileLeft'&&propActive)?'right':(state.gestureSide===1?'right':'left');
+ if(state.armPose!=='rest')poses[activeArm]=p[state.armPose]||p.rest;
+ else if(propActive)poses[activeArm]=p.present;
  return gestureArmsForView(poses,view);
 }
 function armGestureWeight(time,end){
@@ -177,14 +188,15 @@ function poseTalkingArms(ms=0,duration=0,root=svg){
  const p=restingBodyPose('front');
  const profile=cameraView.startsWith('profile');
  const near=artworkView()==='profileLeft'?'right':'left';
- const which=profile&&state.armPose==='rest'&&state.handPose==='auto'?near:state.gestureSide===1?'right':'left';
+ const propActive=state.handProp&&state.handProp!=='none';
+ const which=(profile&&((state.armPose==='rest'&&state.handPose==='auto')||propActive))?near:state.gestureSide===1?'right':'left';
  let lift=0;
  if(duration>0&&state.talkGestures&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   lift=armGestureWeight(ms/1000,duration/1000);
   const gesture=[-30+4*Math.sin(ms/500),-80+7*Math.sin(ms/420),-5+7*Math.sin(ms/395)];
   p[which]=blendGestureArm(p[which],gesture,lift);
  }
- const hands=state.handPose!=='auto'?{[which]:{pose:state.handPose,view:state.handSurface==='auto'?'palm':state.handSurface}}:state.armPose==='point'?{[which]:{pose:'point',view:'palm'}}:state.armPose==='wave'?{[which]:{pose:'wave',view:'palm'}}:(lift>.13||['explain','present'].includes(state.armPose))?{[which]:{pose:'palmUp',view:'up'}}:{};
+ const hands=state.handPose!=='auto'?{[which]:{pose:state.handPose,view:state.handSurface==='auto'?'palm':state.handSurface}}:state.armPose==='point'?{[which]:{pose:'point',view:'palm'}}:state.armPose==='wave'?{[which]:{pose:'wave',view:'palm'}}:(lift>.13||['explain','present'].includes(state.armPose)||propActive)?{[which]:{pose:'palmUp',view:'up'}}:{};
  if(state.handSurface!=='auto'){hands[which]={pose:hands[which]?.pose||'relaxed',view:state.handSurface};}
  setBodyArmPose(gestureArmsForView(p),hands,root);
 }
