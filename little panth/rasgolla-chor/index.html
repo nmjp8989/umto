@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#213b34">
+<title>ਰਸਗੁੱਲਾ ਚੋਰ · Little Panth</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;font-family:"Noto Sans Gurmukhi","Noto Sans",system-ui,sans-serif;--ink:#203b32;--cream:#fff1ce;--gold:#f5c56b}
+body{margin:0;background:#172d27;min-height:100dvh;display:grid;place-items:center}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+.game{width:min(100vw,57dvh);height:100dvh;max-width:575px;position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;background:#b98353;color:var(--cream)}
+.set{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#ab774c}
+header,.panel{position:absolute;inset-inline:4.7%;z-index:4}
+header{top:max(2%,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:2.3cqw 3.1cqw;background:#17342de8;border:1px solid #fff1ce8c;border-radius:4cqw;box-shadow:0 2cqw 5cqw #28180c38}
+header img{width:28cqw;height:auto;display:block}
+.location{text-align:center;font-size:3.7cqw;font-weight:750;flex:1}
+.sound{width:10cqw;min-height:36px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:1px solid #fff1ce7c;background:#ffffff13;padding:0;flex:none}
+.sound svg{width:52%;color:var(--cream)}
+.sound[aria-pressed="false"]{opacity:.75}
+.panel{bottom:max(2.4%,env(safe-area-inset-bottom));padding:4.2cqw;background:#203a31f7;border-radius:5cqw;border:1px solid #f3d9a3a6;box-shadow:0 2cqw 5cqw #28180c58}
+.kicker{margin:0 0 1.9cqw;color:#ffd48b;font-size:3.4cqw;font-weight:850;line-height:1.25}
+h1{font-size:11cqw;margin:0 0 1.5cqw;color:#fff3d4;line-height:1.1}
+.line{font-size:5.1cqw;margin:0 0 3.3cqw;line-height:1.45;text-wrap:pretty}
+.actions{display:flex;gap:2cqw;flex-wrap:wrap}
+.action{min-height:44px;border-radius:3cqw;border:0;padding:2.3cqw 3cqw;flex:1 1 auto;background:var(--gold);color:#242d22;font-weight:820;font-size:4.15cqw}
+.action.secondary{background:#fff1ce16;border:1px solid #fff1ce77;color:var(--cream)}
+.action:disabled{opacity:.55;cursor:default}
+.stage{position:absolute;inset:0;pointer-events:none}
+.actor{position:absolute;bottom:max(var(--stand),var(--panel-clearance,23%));transform:translate(-50%,0);object-fit:contain;object-position:bottom center;filter:drop-shadow(0 1cqw .8cqw #3c251743)}
+.mark{position:absolute;transform:translate(-50%,-50%);width:22cqw;height:21cqw;display:grid;place-items:center;border:0;background:transparent;padding:0;pointer-events:auto;z-index:3}
+.mark svg{width:90%;height:90%;filter:drop-shadow(0 1cqw .7cqw #34221065)}
+.mark.static{pointer-events:none}
+.mark[data-picked="true"]{visibility:hidden}
+.mark.hot{border-radius:4cqw;border:2px solid #fff3d4;background:#213b3470;box-shadow:0 0 0 .6cqw #f5c56b66}
+.mark-caption{position:absolute;top:100%;white-space:nowrap;background:#203b32;border-radius:2cqw;padding:1.2cqw 2cqw;color:#fff1ce;font-size:3.6cqw}
+.box.tied path{stroke-dasharray:none}
+.track{position:absolute;inset:0;overflow:hidden;touch-action:none}
+.road{position:absolute;inset:37% 0 17%;pointer-events:none;background:linear-gradient(180deg,transparent,#31261945);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.track-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.runner,.rider,.obstacle{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.runner{width:20%;top:70%;z-index:2;transition:left 130ms ease-out}
+.runner img{width:100%;height:100%;filter:drop-shadow(0 1cqw 1.6cqw #2f221b)}
+.rider{width:15%;top:42%;filter:drop-shadow(0 1cqw 1cqw #2f221b8f)}
+.rider svg,.obstacle svg,.train svg,.crossing svg{display:block;width:100%;height:100%;overflow:visible}
+.rider svg{position:relative}
+.rider img,.snatcher img{position:absolute;left:50%;bottom:32%;width:44%;height:auto;transform:translateX(-50%);object-fit:cover;object-position:top;aspect-ratio:1;clip-path:inset(0 0 5% round 0 0 14% 14%)}
+.snatcher{position:absolute;left:87%;top:57%;width:22%;height:auto;transform:translate(-50%,-50%);color:#282a23;animation:snatch 1.1s ease-in-out both}
+.snatcher svg{position:relative;display:block;width:100%}
+@keyframes snatch{from{left:37%;opacity:0}16%{opacity:1}77%{left:82%}to{left:89%;opacity:1}}
+.railroad{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.crossing{position:absolute;top:48%;width:100%;height:15cqw}
+.train{position:absolute;top:39%;width:165%;height:19cqw;left:-170%;z-index:1}
+.train.moving{animation:train 2.1s linear 1 forwards}
+.wheel-spin{transform-box:fill-box;transform-origin:center;animation:spin .52s linear infinite}
+@keyframes train{to{left:107%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.meter{position:absolute;z-index:2;top:10%;inset-inline:7%;border-radius:3cqw;background:#203a31;color:var(--cream);padding:2.5cqw;font-size:3.8cqw;display:flex;align-items:center;gap:3cqw}
+.meter progress{width:100%;accent-color:var(--gold);height:1.45em}
+@media(prefers-reduced-motion:reduce){.runner{transition:none}.snatcher{animation:none}.wheel-spin{animation:none}.train.moving{animation-timing-function:steps(5,end)}}
+[hidden]{display:none!important}
+
+.runner{top:min(67%,calc(100% - var(--panel-clearance,23%) - 19cqw));width:18%}
+.actor,.runner-sprite{display:block;background-repeat:no-repeat;background-position:0 0}
+.actor{width:auto;transform-origin:50% 99%;animation:idle-body var(--breath,3.5s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+.actor.speaking{animation:talk-body 1.34s ease-in-out infinite}
+.runner-sprite{width:100%;height:auto;filter:drop-shadow(0 1cqw 1.1cqw #2f221b82)}
+.rider{animation:rider-pedal .57s ease-in-out infinite}
+.snatcher .stolen-box{position:absolute;left:68%;top:19%;width:36%;transform:rotate(13deg)}
+.mark.passing{animation:sweet-pass .48s ease-in forwards;pointer-events:none}
+.mark.knot-cinch svg{animation:knot-cinch .35s ease-out}
+@keyframes sweet-pass{to{transform:translate(43%,-38%) scale(.62);opacity:0}}
+@keyframes knot-cinch{40%{transform:rotate(-8deg) scale(.86)}70%{transform:rotate(3deg) scale(1.08)}}
+@keyframes idle-body{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.012,1.016)}}
+@keyframes talk-body{0%,100%{transform:translateX(-50%) rotate(0)}38%{transform:translateX(-50%) rotate(-1.7deg)}70%{transform:translateX(-50%) rotate(.9deg)}}
+@keyframes rider-pedal{0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}50%{transform:translate(-50%,-54%) rotate(1.5deg)}}
+@media(prefers-reduced-motion:reduce){.actor,.actor.speaking,.rider,.mark.passing,.mark.knot-cinch svg{animation:none}}
+</style>
+</head>
+<body>
+<main class="game">
+ <div class="set" id="set" aria-hidden="true"></div>
+ <div class="stage" id="stage"></div>
+ <header><img id="brand" alt="Little Panth"><div class="location" id="place"></div><button class="sound" id="sound" aria-label="ਖੇਡ ਦੀ ਆਵਾਜ਼" aria-pressed="false"></button></header>
+ <section class="panel" aria-live="polite">
+  <div class="kicker" id="speaker"></div>
+  <h1 id="title" hidden>ਰਸਗੁੱਲਾ ਚੋਰ</h1>
+  <p class="line" id="line"></p>
+  <div class="actions" id="actions"></div>
+ </section>
+</main>
+<script src="./game.js"></script>
+</body>
+</html>

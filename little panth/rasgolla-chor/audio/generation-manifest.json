@@ -1,0 +1,212 @@
+{
+  "start": {
+    "hash": "d26972ef2f7a242991a1c816ff994f1846dd9e4727a2adabe41303c35530ea20",
+    "voice": "Aoede",
+    "text": "ਚੌਵੀ ਰਸਗੁੱਲੇ। ਇੱਕ ਖੜਕਦੀ ਘੰਟੀ। ਇੱਕ ਵੱਡੀ ਚੋਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "errand": {
+    "hash": "662eaf6340d871f0063d8000dd94acb55f12868e2cf9243d1161871813b19666",
+    "voice": "Pulcherrima",
+    "text": "ਮਾਸੀ ਜੀ ਅੰਮ੍ਰਿਤਸਰੋਂ ਸੱਤ ਵਜੇ ਆਉਣਗੇ। ਹਲਵਾਈ ਅੰਕਲ ਤੋਂ ਚੌਵੀ ਰਸਗੁੱਲੇ ਲੈ ਆਓ। ਸਿੱਧੇ ਘਰ ਮੁੜਨਾ!",
+    "speaker": "dadi",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "lane": {
+    "hash": "3e070e6f22219f5e84b6ac24a422ce1517604896f914bbe56ac612b9080262b2",
+    "voice": "Orus",
+    "text": "ਪੈਸੇ ਮੇਰੇ ਕੋਲ ਨੇ। ਮੇਹਰ, ਛੋਟੀ ਗਲੀ ਰਾਹੀਂ ਚੱਲੀਏ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "shop": {
+    "hash": "56916d836b95d41bb590520d8e7e2d219b7954abd53a77e9c736b64ebc8d99c8",
+    "voice": "Algieba",
+    "text": "ਚੌਵੀ ਰਸਗੁੱਲੇ ਮਿੱਟੀ ਦੀ ਹਾਂਡੀ ਵਿੱਚ। ਡੱਬੇ ਨੂੰ ਸਿੱਧਾ ਰੱਖਣਾ। ਚਾਸ਼ਨੀ ਨੂੰ ਵੀ ਚੱਕਰ ਆ ਜਾਂਦੇ ਨੇ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "tie": {
+    "hash": "665dd73da138345bb77ca7fc8e8858984b4dcd736565c55942e3c342b227449b",
+    "voice": "Kore",
+    "text": "ਲਾਲ ਡੋਰੀ ਨਾਲ ਡੱਬਾ ਬੰਨ੍ਹ ਲਈਏ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "snatch": {
+    "hash": "b6cb08f9554559bf0285d1597156d9305a752263b7960303b69095cf57177b57",
+    "voice": "Orus",
+    "text": "ਓਏ! ਕਾਲੇ ਸਾਈਕਲ ਵਾਲਾ ਡੱਬਾ ਲੈ ਗਿਆ! ਮੇਰੇ ਹੱਥ ’ਚ ਤਾਂ ਡੋਰੀ ਹੀ ਰਹਿ ਗਈ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "trail": {
+    "hash": "4bad72123f31bffefacb628f32a7b67c49d0f650d7fa1a1d59c3e60e61669cb9",
+    "voice": "Kore",
+    "text": "ਮੈਂ ਉਹਦਾ ਚੀਂ-ਚੀਂ ਕਰਦਾ ਪੈਡਲ ਸੁਣਿਆ! ਵੇਖ, ਚਾਸ਼ਨੀ ਦੀਆਂ ਬੂੰਦਾਂ। ਇਨ੍ਹਾਂ ਦੇ ਪਿੱਛੇ ਚੱਲੀਏ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "market": {
+    "hash": "57af2097f604a3656ea21d06d7b6d85d9beb8f3ed1bd7a3419c757eb4faf63c3",
+    "voice": "Aoede",
+    "text": "ਖੱਬੇ ਜਾਂ ਸੱਜੇ ਸਰਕੋ। ਗੱਡਿਆਂ ਤੇ ਗਾਵਾਂ ਤੋਂ ਬਚੋ। ਬੂੰਦਾਂ ਤੁਹਾਨੂੰ ਰਾਹ ਦਿਖਾਉਣਗੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "rail": {
+    "hash": "9c6d929607fe42acf7a7ed4f71b86c9f35f8bc71e1e19fb2ebd4b337b46d3dc2",
+    "voice": "Kore",
+    "text": "ਪਹਿਲਾਂ ਰੇਲ ਲੰਘਣ ਦਿਓ। ਫਾਟਕ ਪੂਰਾ ਖੁੱਲ੍ਹੇ ਤਾਂ ਹੀ ਪਾਰ ਜਾਵਾਂਗੇ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "tea": {
+    "hash": "de01865017b36b51b94cec39d08a0a5bd58fb5a174da7a1193d038ceba1b21f4",
+    "voice": "Puck",
+    "text": "ਉਹ ਕਹਿੰਦਾ ਸੀ ਡੱਬਾ ਉਹਦਾ ਆਪਣਾ ਹੈ। ਤੁਸੀਂ ਕੀ ਵੇਖਿਆ?",
+    "speaker": "baldev",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "mela": {
+    "hash": "b0a48386f49bc3af7002ff7d3a065725a25383a917ec5f34810545d121dfc814",
+    "voice": "Kore",
+    "text": "ਢੋਲਾਂ ਦੀ ਆਵਾਜ਼ ਬਹੁਤ ਉੱਚੀ ਹੈ। ਉਹ ਕਿਹੜੀ ਆਵਾਜ਼ ਸੀ ਜਿਸ ਤੋਂ ਸਾਨੂੰ ਸਾਈਕਲ ਦਾ ਪਤਾ ਲੱਗਿਆ?",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "canal": {
+    "hash": "9c046c92b034575a939390f6e5af93da2b77df3c489e4098a2c72c194ebc57f2",
+    "voice": "Aoede",
+    "text": "ਪੱਥਰਾਂ ਤੇ ਗੱਡਿਆਂ ਤੋਂ ਬਚੋ। ਚਾਸ਼ਨੀ ਦੀਆਂ ਬੂੰਦਾਂ ਨਹਿਰ ਤੱਕ ਜਾਂਦੀਆਂ ਨੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "bank": {
+    "hash": "1e5386ec365ecc341a942c95f6efb23d7ced4b9e5ff834fa067bb80ea4704245",
+    "voice": "Charon",
+    "text": "ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦਿਓ। ਮੇਰੀ ਧੀ ਕਈ ਦਿਨਾਂ ਤੋਂ ਰਸਗੁੱਲੇ ਮੰਗਦੀ ਸੀ। ਮੇਰੇ ਕੋਲ ਪੈਸੇ ਨਹੀਂ ਸਨ। ਅੱਧੇ ਤਾਂ ਮੈਂ ਆਪ ਹੀ ਖਾ ਲਏ।",
+    "speaker": "baba",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "help": {
+    "hash": "d4d91622d3cac2a599f127518bce71ea239ee1e60748269463b58817a2c75dfb",
+    "voice": "Kore",
+    "text": "ਇੱਕ ਰਸਗੁੱਲਾ ਹੁਣ ਲੈ ਲਓ। ਪਰ ਜੋ ਹੋਇਆ, ਉਹ ਬੀਜੀ ਨੂੰ ਦੱਸਾਂਗੇ। ਤੁਹਾਡੇ ਕੋਲ ਸਾਈਕਲ ਹੈ। ਅੰਕਲ ਨੂੰ ਮਿਠਾਈ ਘਰਾਂ ਤੱਕ ਪਹੁੰਚਾਉਣ ਵਾਲਾ ਚਾਹੀਦਾ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "return": {
+    "hash": "79ce61423b4cd59a2f9ac1524f6db872ca4d23c2c3a8cd159e529c09eb0fb7a6",
+    "voice": "Orus",
+    "text": "ਬੀਜੀ, ਡੱਬਾ ਕਾਲੂ ਚਾਚਾ ਲੈ ਗਏ ਸਨ। ਅਸੀਂ ਲੱਭ ਲਿਆ, ਪਰ ਹੁਣ ਅੱਧੇ ਹੀ ਬਚੇ ਨੇ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "beeji": {
+    "hash": "1de90b2fc296d5081ed2cbfc85a7fc9c0e465dd9f217e3fcf5d73f3d990b0c41",
+    "voice": "Pulcherrima",
+    "text": "ਮੈਂ ਨਿੱਕੀ ਹੁੰਦੀ ਤਾਂ ਪੂਰਾ ਡੱਬਾ ਖਾ ਗਈ ਸੀ! ਕਾਲੂ, ਮੇਰੀ ਇਹ ਚਿੱਠੀ ਹਲਵਾਈ ਕੋਲ ਲੈ ਜਾ।",
+    "speaker": "dadi",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "job": {
+    "hash": "eb5fbf60ecc5091b234c353f5fe79bcb76ff4ffcd834a129dcb6632f67ee53e9",
+    "voice": "Algieba",
+    "text": "ਕੱਲ੍ਹ ਤੋਂ ਮੇਰੇ ਨਾਲ ਮਿਠਾਈ ਪਹੁੰਚਾਉਣ ਦਾ ਕੰਮ ਕਰੀਂ। ਆਹ ਹਾਂਡੀ ਤੇਰੀ ਧੀ ਲਈ ਹੈ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "end": {
+    "hash": "2210a85901c367c91ba600d0c1b13df5439cdfbd58d3505f979d1aa684720515",
+    "voice": "Vindemiatrix",
+    "text": "ਦਰਜਨ ਰਸਗੁੱਲੇ ਤੇ ਸਾਰੇ ਇਕੱਠੇ? ਵਾਹ! ਵੰਡ ਕੇ ਖਾਈਏ ਤਾਂ ਸਾਰਿਆਂ ਲਈ ਕਾਫ਼ੀ ਨੇ।",
+    "speaker": "teacher",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "tie-done": {
+    "hash": "d1ca2dd8d2cd6d8f3883042fc2d7b48ffcafb94c13ae908c9e194640e09d762e",
+    "voice": "Kore",
+    "text": "ਗੰਢ ਲੱਗ ਗਈ। ਹੁਣ ਡੱਬਾ ਸਿੱਧਾ ਫੜੋ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "tie-pull": {
+    "hash": "0289555b7d208f082aab5e36acfbaf8caa5196b2ee8e48fc227c9a302af6e731",
+    "voice": "Kore",
+    "text": "ਡੋਰੀ ਲਪੇਟ ਲਈ। ਇੱਕ ਵਾਰੀ ਹੋਰ ਦਬਾ ਕੇ ਗੰਢ ਕੱਸੋ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "tea-yes": {
+    "hash": "fa30b4d213489d31abb1d35d2be81ddce2d2f41bc8450d8fed9407c1d237e52f",
+    "voice": "Puck",
+    "text": "ਬਿਲਕੁਲ! ਡੋਰੀ ਦਾ ਦੂਜਾ ਸਿਰਾ ਉਸਦੇ ਡੱਬੇ ’ਤੇ ਸੀ। ਮੈਂ ਉਹਨੂੰ ਪੰਡਾਲ ਵੱਲ ਜਾਂਦਾ ਵੇਖਿਆ।",
+    "speaker": "baldev",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "tea-hint": {
+    "hash": "ed8d7e1b80f6c9f0da963d168a1a4a3f153d82290a908a5bea1c6c780770c685",
+    "voice": "Puck",
+    "text": "ਇਹ ਕੱਪ ਤਾਂ ਮੇਰਾ ਹੈ। ਡੱਬੇ ਨਾਲ ਕੀ ਬੱਝਿਆ ਹੋਇਆ ਸੀ?",
+    "speaker": "baldev",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "mela-yes": {
+    "hash": "08c03a89b679f657297b7141a9c2c99144c706630901031183cf6d147c5ca61d",
+    "voice": "Kore",
+    "text": "ਇਹੀ ਆਵਾਜ਼ ਸੀ! ਉਹ ਨਹਿਰ ਵਾਲੀ ਸੜਕ ਵੱਲ ਗਿਆ ਹੈ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "mela-hint": {
+    "hash": "52a2f9ae659580dcad070845dac08e5151db31aa9a568902be80a49ee05715d5",
+    "voice": "Kore",
+    "text": "ਢੋਲ ਤਾਂ ਇੱਥੇ ਵੱਜ ਰਹੇ ਨੇ। ਸਾਈਕਲ ਤੋਂ ਕਿਹੜੀ ਆਵਾਜ਼ ਆਈ ਸੀ?",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "share-done": {
+    "hash": "11996a60589016a39d496078e26e28181cfd8bd7d4320954fe56ad181cbf9c12",
+    "voice": "Charon",
+    "text": "ਮੈਂ ਬੀਜੀ ਕੋਲ ਤੁਹਾਡੇ ਨਾਲ ਚੱਲਦਾ ਹਾਂ।",
+    "speaker": "baba",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "rail-wait": {
+    "hash": "8e5c2660c4db656a4fd94ade0b0219d0a66e5c44943c39632b26bfd80774e547",
+    "voice": "Kore",
+    "text": "ਰੇਲ ਲੰਘ ਰਹੀ ਹੈ। ਫਾਟਕ ਤੋਂ ਪਿੱਛੇ ਰਹੋ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "rail-clear": {
+    "hash": "7ac3d733a810d7f7db37326c7cc800feea5a48673fcde276a9204ba4873d0b63",
+    "voice": "Kore",
+    "text": "ਰੇਲ ਲੰਘ ਗਈ ਤੇ ਫਾਟਕ ਖੁੱਲ੍ਹ ਗਿਆ। ਹੁਣ ਪਾਰ ਜਾਓ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "market-done": {
+    "hash": "77d70cc4a8dcbef4bc552fa6e936c99c47d7cbfc256a75f91bb15f29476c271a",
+    "voice": "Kore",
+    "text": "ਬੂੰਦਾਂ ਫਾਟਕ ਕੋਲ ਜਾ ਕੇ ਮੁੱਕ ਗਈਆਂ!",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "canal-done": {
+    "hash": "52cee680610311ae1503261f84751d258129e1f83aee120ec12f0d72860ba692",
+    "voice": "Kore",
+    "text": "ਸਾਈਕਲ ਨਹਿਰ ਦੇ ਕੰਢੇ ਖੜ੍ਹਾ ਹੈ। ਆਓ, ਕਾਲੂ ਚਾਚਾ ਨਾਲ ਗੱਲ ਕਰੀਏ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "chase-retry": {
+    "hash": "ebe667ac6fd4f18465dd908d20ecd866b28bff13883f157df87eaed7e44b93ec",
+    "voice": "Aoede",
+    "text": "ਕਾਲੂ ਚਾਚਾ ਅੱਖੋਂ ਓਝਲ ਹੋ ਗਏ। ਫੇਰ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
