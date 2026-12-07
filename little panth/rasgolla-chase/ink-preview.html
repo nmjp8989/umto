@@ -62,6 +62,19 @@ button{background:#fff9e9}
 #en{font-family:Georgia,serif;font-style:italic;color:#211d17;opacity:1}
 .chase-overlay{background:#211d173d}
 
+
+/* Browser-composited ink wash. No custom WebGL shaders or Pixi filter targets. */
+#pixi-stage,#stage{
+ filter:grayscale(1) contrast(1.20) brightness(1.12) sepia(.20);
+}
+#wrap::after{
+ background:repeating-linear-gradient(135deg,rgba(36,30,20,.022) 0px,rgba(36,30,20,.022) 1px,transparent 1px,transparent 5px);
+ pointer-events:none;
+ box-shadow:inset 0 0 0 4px #211d17;
+}
+#title.on,#end.on{visibility:visible;opacity:1}
+.ink-error{position:absolute;inset:0;z-index:10;display:grid;place-content:center;text-align:center;gap:16px;padding:24px;background:var(--card);color:var(--ink)}
+
 </style></head><body>
 <div id="wrap">
 <svg id="stage" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice" aria-label="Rasgolla Chor story and obstacle course"><g id="cam"><g id="bg"></g><g id="far"></g><g id="scr"></g><g id="cast"></g><g id="fg"></g></g></svg>
@@ -123,7 +136,7 @@ const cap=$('#cap'),who=$('#who'),pa=$('#pa'),en=$('#en');
 async function say(id,emo='idle',o={}){
  const l=L[id],a=o.mouth===false?null:actors[l.w],my=epoch;
  who.textContent=NAME[l.w]||'';who.style.display=who.textContent?'block':'none';
- cap.classList.add('on');pa.textContent='';en.textContent='';let done=false;tapRes=()=>{done=true};
+ cap.hidden=false;cap.classList.add('on');pa.textContent='';en.textContent='';let done=false;tapRes=()=>{done=true};
  if(a&&!o.nofocus)look(1.45,a.x,a.y-a.h*.5+40);
  const au=voice(id);let ended=!au;if(au){au.onended=()=>ended=true;au.onerror=()=>ended=true}
  const mouths=['talkA','talkEE','talkO','talkEE'];let i=0;const t0=performance.now();
@@ -251,69 +264,37 @@ $('#again').onclick=()=>{
 };
 $('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';if(muted){dhol(false);vox&&vox.pause()}};
 
-</script><script src="./pixi/pixi.min.js"></script><script src="./pixi/story-art.js"></script><script src="./pixi/story.js"></script><script src="./obstacles.js"></script><script>
-/* Keep the original scene graph, atlas, animations, input and audio.
-   The filter operates on the composed frame, so hatch marks are stable
-   between sprite frames and do not bleed across atlas cells. */
-const inkFragment = `
-precision mediump float;
-varying vec2 vTextureCoord;
-uniform sampler2D uSampler;
-uniform vec4 inputSize;
-uniform vec4 inputClamp;
-vec3 at(vec2 uv) {
-  vec4 c = texture2D(uSampler, clamp(uv,inputClamp.xy,inputClamp.zw));
-  return c.rgb + (1.0-c.a)*vec3(0.91,0.87,0.76);
-}
-float lum(vec3 c){return dot(c,vec3(0.299,0.587,0.114));}
-float edge(vec3 a,vec3 b){return length(a-b)*0.57735;}
-void main(){
-  vec2 uv=vTextureCoord;
-  vec2 d=inputSize.zw;
-  vec3 c=at(uv);
-  float l=lum(c);
-  float e=max(edge(at(uv-vec2(d.x,0.0)),at(uv+vec2(d.x,0.0))),
-              edge(at(uv-vec2(0.0,d.y)),at(uv+vec2(0.0,d.y))));
-  float k=smoothstep(0.11,0.38,e);
-  // Four ink-wash values with a restrained warm-paper tint.
-  float wash=0.42+0.58*smoothstep(0.20,0.95,l);
-  wash=mix(wash,floor(wash*5.0+0.5)/5.0,0.65);
-  vec2 p=uv*inputSize.xy;
-  float h1=1.0-smoothstep(0.11,0.23,abs(fract((p.x+p.y)/7.0)-0.5));
-  float h2=1.0-smoothstep(0.10,0.22,abs(fract((p.x-p.y)/9.0)-0.5));
-  float mid=(1.0-smoothstep(0.39,0.69,l))*smoothstep(0.17,0.32,l);
-  float shade=h1*mid*0.28+h2*(1.0-smoothstep(0.30,0.45,l))*0.16;
-  float grain=fract(sin(dot(mod(floor(p),vec2(97.0,89.0)),vec2(12.9898,78.233)))*4375.1);
-  vec3 paper=vec3(0.985,0.950,0.865);
-  vec3 ink=vec3(0.105,0.09,0.07);
-  float darkness=clamp(1.0-wash+shade+(grain-0.5)*0.035,0.0,1.0);
-  vec3 outColor=mix(paper,ink,darkness);
-  outColor=mix(outColor,ink,max(k*0.84,1.0-smoothstep(0.11,0.28,l)));
-  gl_FragColor=vec4(outColor,1.0);
-}`;
-const originalLoadInk=loadStoryGraphics;
-loadStoryGraphics=async function(){
-  await originalLoadInk();
-  try{
-    const filter=new PIXI.Filter(undefined,inkFragment);
-    filter.padding=0;
-    world.filterArea=new PIXI.Rectangle(0,0,540,960);
-    world.filters=[filter];
-    // Fail gracefully on older/mobile GPUs rather than blocking the game.
-    const render=storyRenderer.render.bind(storyRenderer);
-    let fallback=false;
-    storyRenderer.render=function(...args){
-      try{return render(...args)}catch(err){
-        if(fallback)throw err;
-        fallback=true;world.filters=null;world.filterArea=null;
-        storyRenderer.view.style.filter='grayscale(1) sepia(.22) contrast(1.16)';
-        console.warn('Ink shader unavailable; using ink-wash fallback.',err);
-        return render(...args);
-      }
-    };
-  }catch(err){
-    storyRenderer.view.style.filter='grayscale(1) sepia(.22) contrast(1.16)';
-    console.warn('Ink shader unavailable; using ink-wash fallback.',err);
+</script><script src="./pixi/pixi.min.js"></script><script src="./pixi/story-art.js"></script><script src="./pixi/story.js"></script><script src="./obstacles.js"></script>
+<script>
+(function(){
+  const root=document.querySelector('#wrap');
+  const menu=document.querySelector('#title');
+  function fail(error){
+    console.error('Rasgolla ink preview:',error);
+    if(root.querySelector('.ink-error'))return;
+    const box=document.createElement('div');
+    box.className='ink-error';
+    const title=document.createElement('strong');title.textContent='The game could not start.';
+    const detail=document.createElement('p');detail.textContent='Try reloading. If the problem continues, the original game is available below.';
+    const retry=document.createElement('button');retry.textContent='Reload game';retry.onclick=()=>location.reload();
+    const original=document.createElement('a');original.href='./index.html';original.textContent='Open original game';
+    box.append(title,detail,retry,original);root.appendChild(box);
   }
-};
+  if(typeof PIXI==='undefined'||typeof storyArt==='undefined'||typeof enterGame!=='function'){
+    fail('Missing game scripts');return;
+  }
+  // A game-start failure is visible instead of leaving the fade overlay on screen.
+  for(const id of ['play','quick-chase']){
+    const button=document.getElementById(id), start=button.onclick;
+    button.onclick=async function(event){
+      try{await start.call(this,event)}catch(error){fail(error)}
+    };
+  }
+  window.addEventListener('unhandledrejection',event=>{
+    if(!menu.classList.contains('on'))fail(event.reason);
+  });
+  window.addEventListener('error',event=>{
+    if(!menu.classList.contains('on')&&event.error)fail(event.error);
+  });
+})();
 </script></body></html>
