@@ -12,9 +12,9 @@ const chaseLevels = {
  }
 };
 const obstacleArt = {
- crate:{draw:crateSvg, halfWidth:32, clearance:76, label:'Box'},
- cow:{draw:cowSvg, halfWidth:43, clearance:102, label:'Cow'},
- cart:{draw:cartSvg, halfWidth:42, clearance:81, label:'Cart'}
+ crate:{halfWidth:32, clearance:76, label:'Box'},
+ cow:{halfWidth:43, clearance:102, label:'Cow'},
+ cart:{halfWidth:42, clearance:81, label:'Cart'}
 };
 const chaseHud=$('#chase-hud'), chaseOverlay=$('#chase-overlay'), jumpButton=$('#jump');
 const chaseTitle=$('#chase-title'), chaseText=$('#chase-text'), chaseAction=$('#chase-action');
@@ -24,7 +24,7 @@ const playerX=167, feetY=822, jumpSeconds=1.03;
 
 let jumpActive=null;
 jumpButton.addEventListener('click',()=>jumpActive?.());
-svg.addEventListener('pointerdown',()=>jumpActive?.());
+$('#wrap').addEventListener('pointerdown',event=>{if(!event.target.closest('button'))jumpActive?.()});
 window.addEventListener('keydown',event=>{
  if(!jumpActive || !['Space','ArrowUp'].includes(event.code) ||
     (event.target instanceof HTMLElement && event.target.closest('button') && event.target!==jumpButton))return;
@@ -56,7 +56,7 @@ async function obstacleRound(key,intro){
    mkActor(id,'right',x,y,h);
   }
   const thief=mkThief(424,feetY-3);
-  thief.rack.innerHTML=boxSvg(false);
+  loadRack(thief);
   snapCam(1,270,590);
   await fade(0);
   if(intro&&!result)await narrate(intro,{auto:true});
@@ -72,13 +72,10 @@ async function obstacleRound(key,intro){
 }
 
 function runObstacleLevel(level,thief){
- const wheels=thief.g.querySelectorAll('.wh');
+ const wheels=thief.wheels;
  const hurdles=level.hurdles.map(([kind,distance])=>{
-  const art=obstacleArt[kind],node=el(art.draw());
-  node.dataset.obstacle=kind;
-  node.setAttribute('aria-label',art.label);
-  node.setAttribute('transform','translate('+distance+' '+feetY+')');
-  fgL.prepend(node);
+  const art=obstacleArt[kind],node=sprite(kind,props,distance,feetY);
+  props.setChildIndex(node,0);
   return {art,node,distance,outcome:null};
  });
  chaseHud.hidden=false;
@@ -102,7 +99,11 @@ function runObstacleLevel(level,thief){
   SFX.whoosh();
  };
  return new Promise(resolve=>{
+  const resetClock=()=>{lastTime=null};
+  document.addEventListener("visibilitychange",resetClock);
   const finish=won=>{
+   document.removeEventListener("visibilitychange",resetClock);
+   hurdles.forEach(item=>removeObject(item.node));
    jumpActive=null;
    jumpButton.hidden=true;
    dhol(false);
@@ -117,47 +118,60 @@ function runObstacleLevel(level,thief){
    if(won)SFX.sparkle();
    resolve({won,cleared});
   };
-  function tick(now){
-   if(lastTime!==null&&!document.hidden)time+=Math.min((now-lastTime)/1000,.04);
-   lastTime=now;
+  function jumpLift(){
    const jumpPhase=(time-jumpStarted)/jumpSeconds;
    const airborne=jumpPhase>=0&&jumpPhase<1;
    const lift=airborne?153*Math.pow(Math.sin(Math.PI*jumpPhase),.58):0;
-   if(!airborne)delete chaseHud.dataset.jumping;
-   const distance=time*level.speed;
-   scrollTo(distance);
+   return lift;
+  }
+  function advance(step){
+   time+=step;
+   const distance=time*level.speed,lift=jumpLift();
    for(const item of hurdles){
     const x=item.distance-distance;
-    item.node.setAttribute('transform','translate('+x+' '+feetY+')');
     if(item.outcome)continue;
     const separation=x-playerX;
     if(Math.abs(separation)<=item.art.halfWidth && lift<item.art.clearance){
      item.outcome='hit';
-     item.node.dataset.outcome='hit';
      strikes++;
      hitUntil=time+.24;
      chaseStatus.textContent='ਰੁਕਾਵਟ ਲੱਗੀ · Watch the next obstacle';
      SFX.thud();updateHud();
     }else if(separation<-item.art.halfWidth){
      item.outcome='clear';
-     item.node.dataset.outcome='clear';
      cleared++;
      chaseStatus.textContent='ਸ਼ਾਬਾਸ਼ · Obstacle cleared';
      SFX.pop();updateHud();
     }
    }
+  }
+  function tick(now){
+   const elapsed=lastTime===null || document.hidden?0:(now-lastTime)/1000;
+   lastTime=now;
+   // Test collisions in small steps even if the renderer misses a frame.
+   for(let remaining=elapsed;remaining>0 && strikes<3 && time*level.speed<level.hurdles.at(-1)[1]+165;){
+    const step=Math.min(remaining,1/60);
+    advance(step);
+    remaining-=step;
+   }
+   const lift=jumpLift(),airborne=time-jumpStarted<jumpSeconds,distance=time*level.speed;
+   if(!airborne)delete chaseHud.dataset.jumping;
+   const runnerPose=time<hitUntil?'alarm':airborne?'walk4':WALK[Math.floor(time*13)%WALK.length];
+   const riderPose=WALK[Math.floor(time*12)%WALK.length];
+   const bikeX=424+(chaseMotion.matches?0:6*Math.sin(time*3));
+   scrollTo(distance);
+   for(const item of hurdles)item.node.x=item.distance-distance;
    for(const id of ['pinku','tuni']){
     const actor=actors[id];
     actor.y=feetY+(id==='tuni'?7:0)-lift;
     place(actor);
-    setF(actor,time<hitUntil?'alarm':airborne?'walk4':WALK[Math.floor(time*13)%WALK.length]);
+    setF(actor,runnerPose);
    }
-   const bikeX=424+(chaseMotion.matches?0:6*Math.sin(time*3));
-   thief.g.setAttribute('transform','translate('+bikeX+' '+thief.y+')');
+   thief.g.x=bikeX;
    thief.c.x=bikeX;
    place(thief.c);
-   setF(thief.c,WALK[Math.floor(time*12)%WALK.length]);
-   wheels.forEach(wheel=>wheel.style.transform='rotate('+distance*2.7+'deg)');
+   setF(thief.c,riderPose);
+   wheels.forEach(wheel=>wheel.angle=distance*2.7);
    if(strikes>=3){finish(false);return}
    if(distance>level.hurdles.at(-1)[1]-playerX+165){finish(true);return}
    requestAnimationFrame(tick);
