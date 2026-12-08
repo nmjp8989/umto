@@ -26,9 +26,15 @@ button:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
 #wrap{max-width:calc(100dvh*9/16);height:100dvh;max-height:100%}
 #stage,#pixi-stage{touch-action:manipulation}
 #title{overflow:auto}
-.chase-hud{position:absolute;z-index:3;top:max(9px,env(safe-area-inset-top));left:70px;right:12px;min-height:44px;padding:4px 13px;border:2px solid var(--ink);border-radius:15px;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);color:var(--ink)}
+.chase-hud{position:absolute;z-index:3;top:max(9px,env(safe-area-inset-top));left:70px;right:12px;min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:15px;display:flex;flex-direction:column;gap:5px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.chase-row{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%}
+.chase-round{font-size:12px;font-weight:700;opacity:.75;font-family:"Baloo 2",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.chase-stats{display:flex;gap:10px;align-items:center;font-weight:800;white-space:nowrap}
 .chase-count{white-space:nowrap;font-weight:800}
 .chase-count small{font-weight:500}
+.chase-progress{width:100%;height:6px;background:#ead8b4;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+#chase-progress-fill{height:100%;width:4%;background:linear-gradient(90deg,#f2a93b,#c4452d);transition:width .1s linear}
+@media(prefers-reduced-motion:reduce){#chase-progress-fill{transition:none}}
 #jump{position:absolute;left:18px;right:18px;z-index:4;min-height:58px;bottom:max(16px,env(safe-area-inset-bottom));background:#ffcf66;touch-action:manipulation}
 #jump span{margin-left:8px}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -43,8 +49,15 @@ button:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
 <div id="cap" role="status" hidden><div id="who"></div><div id="pa"></div><div id="en"></div></div>
 <div id="fade"></div>
 <div id="chase-hud" class="chase-hud" hidden>
- <span id="chase-hearts" role="img"></span>
- <span class="chase-count"><span id="chase-score">0 / 0</span> <small lang="en">cleared</small></span>
+ <div class="chase-row">
+  <span id="chase-hearts" role="img"></span>
+  <span id="chase-round" class="chase-round"></span>
+  <div class="chase-stats">
+   <span id="chase-sweets" title="Rasgullas caught">🍥 0</span>
+   <span class="chase-count"><span id="chase-score">0 / 0</span> <small lang="en">cleared</small></span>
+  </div>
+ </div>
+ <div class="chase-progress" aria-hidden="true"><div id="chase-progress-fill"></div></div>
 </div>
 <button id="jump" hidden aria-label="Jump">ਛਾਲ · Jump <span aria-hidden="true">↑</span></button>
 <section id="retry-panel" hidden aria-labelledby="retry-title">
@@ -222,4 +235,4 @@ $('#again').onclick=()=>{
 };
 $('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';if(muted){dhol(false);vox&&vox.pause()}};
 
-</script><script src="./pixi/pixi.min.js"></script><script src="./pixi/story-art.js"></script><script src="./pixi/story.js"></script><script src="./hurdle-art.js"></script><script src="./chase-levels.js"></script><script src="./obstacles.js"></script></body></html>
+</script><script src="./pixi/pixi.min.js"></script><script src="./pixi/story-art.js"></script><script src="./pixi/story.js"></script><script src="./kalu-cycle.js"></script><script src="./hurdle-art.js"></script><script src="./chase-levels.js"></script><script src="./obstacles.js"></script></body></html>
