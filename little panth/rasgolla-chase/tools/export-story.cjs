@@ -11,6 +11,7 @@ const {pathToFileURL} = require('node:url');
   const page=await browser.newPage();
   await page.goto(pathToFileURL(path.join(dir,'index.html')).href,{waitUntil:'domcontentloaded'});
   await page.addScriptTag({path:path.resolve(dir,'../../characters/arms/renderer.js')});
+  await page.addScriptTag({path:path.resolve(dir,'../../characters/legs/renderer.js')});
   await page.addScriptTag({path:path.join(__dirname,'art-source.js')});
   for(const name of ['pinku','tuni','beeji','chacha','halwai'])await page.addScriptTag({path:path.join(dir,'story-cast',name+'.js')});
   const data=await page.evaluate(async()=>{
@@ -65,6 +66,48 @@ const {pathToFileURL} = require('node:url');
       for(const k of slot.headLayers)layers.get(k)?.setAttribute('transform',fr.head);
       const key=id+'/'+view+'/'+name,box=[-245,-435,490,490];
       await bake(key,group.innerHTML,box);
+      if(view==='right'&&name==='idle'&&['pinku','tuni'].includes(id)){
+       // Use the native hip-to-ankle contour so the trouser and shoe stay joined.
+       function soleHeight(actor){
+        document.querySelector('#stage').append(actor);
+        const inverse=actor.getScreenCTM().inverse();
+        const height=Math.max(...[...actor.querySelectorAll('[data-rig-foot]')].map(foot=>{
+         const box=foot.getBBox(),matrix=inverse.multiply(foot.getScreenCTM());
+         return Math.max(...[box.x,box.x+box.width].map(x=>new DOMPoint(x,box.y+box.height).matrixTransform(matrix).y));
+        }));
+        actor.remove();return height;
+       }
+       const standingSole=soleHeight(group);
+       for(const [pose,bend,swing] of [['launch',.24,22],['tuck',1,58],['reach',.44,34],['land',.55,12]]){
+        const jump=group.cloneNode(true);jump.firstElementChild.remove();
+        jump.querySelectorAll('[data-ground-shadow]').forEach(node=>node.remove());
+        for(const leg of jump.querySelectorAll('[data-rig-leg]')){
+         const side=Number(leg.dataset.rigLeg),surface=leg.querySelector('[data-leg-surface]');
+         const hip=Number(surface.getAttribute('d').match(/H\s*([\d.]+)/)[1]);
+         const kneeJoint=leg.querySelector('[data-rig-knee]'),ankle=leg.querySelector('[data-rig-ankle]');
+         const rest=kneeJoint.transform.baseVal.consolidate().matrix.e;
+         const footRest=rest+ankle.transform.baseVal.getItem(0).matrix.e;
+         const fold=bend*(side===1?1:.73);
+         const knee={x:rest+side*145*fold,y:380-110*fold};
+         const foot={x:footRest-side*56*fold,y:740-306*fold};
+         surface.setAttribute('d',legOutline({hip,knee:hip*.47,cuff:hip*.38},knee,foot));
+         const dx=(foot.x-knee.x)/360,dy=(foot.y-knee.y)/360;
+         kneeJoint.setAttribute('transform',`matrix(1 0 ${dx} ${dy} ${knee.x} ${knee.y})`);
+         ankle.setAttribute('transform',`translate(0 360) matrix(1 0 ${-dx/dy} ${1/dy} 0 0) scale(${side===1?1:-1} 1)`);
+        }
+        for(const arm of jump.querySelectorAll('[data-rig-arm]')){
+         const side=Number(arm.dataset.rigArm);
+         const angle=id==='pinku'?swing*(side===1?-1:.45):-swing*(side===1?.55:1.15);
+         arm.querySelector('[data-rig-shoulder]').setAttribute('transform',`rotate(${angle} 0 48)`);
+         for(const joint of arm.querySelectorAll('[data-rig-elbow],[data-sleeve-elbow],[data-wrist-elbow]'))joint.setAttribute('transform',`rotate(${-swing*.48})`);
+        }
+        if(pose==='land'||pose==='launch'){
+         // Register the low point of the bent legs to the original ground line.
+         const inner=jump.firstElementChild;inner.setAttribute('y',String(-366+standingSole-soleHeight(jump)));
+        }
+        await bake(id+'/'+view+'/'+pose,jump.innerHTML,box);
+       }
+      }
       if(key==='beeji/left/point'){
        document.querySelector('#stage').append(group);
        let tip;

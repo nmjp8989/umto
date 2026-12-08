@@ -4,12 +4,13 @@ const hurdleArt={
  hay:{width:108,height:70,halfWidth:42,clearance:62,label:'Haystack'},
  bricks:{width:96,height:48,halfWidth:40,clearance:44,label:'Red bricks'},
  dog:{width:77,height:35,halfWidth:32,clearance:31,label:'Sleeping dog'},
+ widePuddle:{width:142,height:26,halfWidth:64,clearance:10,label:'Wide puddle'},
  puddle:{width:104,height:22,halfWidth:45,clearance:9,label:'Puddle'}
 };
 async function loadHurdleImages(){
- return Promise.all(Object.keys(hurdleArt).map(async kind=>{
+ return Promise.all([...Object.keys(hurdleArt),'dog-alert'].map(async kind=>{
   const image=new Image();
-  image.src='./art/hurdles/'+(kind==='dog'?'sleeping-dog':kind)+'.webp';
+  image.src='./art/hurdles/'+(kind==='dog'?'sleeping-dog':kind==='widePuddle'?'puddle':kind)+'.webp';
   await image.decode();return [kind,image];
  }));
 }

@@ -3,15 +3,15 @@
 const chaseLevels={
  market:{
   name:'ਬਾਜ਼ਾਰ',english:'Bazaar',speed:248,
-  hurdles:[['crate',560],['dog',1050],['hay',1490],['puddle',2060]]
+  hurdles:[['crate',560],['bricks',1160],['hay',1680],['dog',2260]]
  },
  crossing:{
   name:'ਰੇਲਵੇ ਫਾਟਕ',english:'Railway Crossing',speed:266,
-  hurdles:[['bricks',590],['puddle',1080],['crate',1520],['bricks',2090]]
+  hurdles:[['bricks',590],['puddle',1080],['crate',1520],['hay',2090]]
  },
  canal:{
   name:'ਨਹਿਰ ਦਾ ਰਾਹ',english:'Canal Road',speed:285,
-  hurdles:[['hay',610],['bricks',1060],['dog',1610],['crate',2070],['puddle',2615]]
+  hurdles:[['hay',610],['bricks',1060],['dog',1610],['crate',2070],['widePuddle',2615]]
  }
 };
 const playerX=167,tuniX=105,feetY=822,jumpSeconds=1.03,tuniDelay=.23;

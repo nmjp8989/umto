@@ -34,14 +34,20 @@ function runObstacleLevel(level,thief){
   const art=hurdleArt[kind],node=sprite("hurdle-"+kind,props,distance,feetY);
   node.width=art.width;node.height=art.height;
   props.setChildIndex(node,0);
-  return {art,node,distance,outcome:null};
+  return {kind,art,node,distance,outcome:null,attempt:null};
  });
  chaseHud.hidden=false;
  jumpButton.hidden=false;
- jumpHint.hidden=level!==chaseLevels.market;jumpHint.style.opacity='1';
+ const shadows={};
+ for(const id of ['pinku','tuni']){
+  const shadow=new PIXI.Graphics().beginFill(0x3d2718,.22).drawEllipse(0,0,id==='pinku'?43:35,5).endFill();
+  cast.addChildAt(shadow,0);shadow.position.set(actors[id].x,actors[id].y);shadow.visible=false;shadows[id]=shadow;
+ }
+ jumpHint.hidden=true;jumpHint.style.opacity='1';
  jumpButton.focus({preventScroll:true});
  let time=0, lastTime=null, jumpStarted=-Infinity, cleared=0;
- let hearts=3,blocked=null;
+ let hearts=3,blocked=null,cleanStreak=0,gain=0,bikeGain=0,glanceUntil=0;
+ let quiet=false,dogLanding=-Infinity;
  const panel=$('#retry-panel'),action=$('#retry-action'),heartDisplay=$('#chase-hearts');
  const updateHud=()=>{
   heartDisplay.textContent='♥'.repeat(hearts)+'♡'.repeat(3-hearts);
@@ -54,14 +60,17 @@ function runObstacleLevel(level,thief){
  jumpActive=()=>{
   if(blocked||time-jumpStarted<jumpSeconds)return;
   jumpStarted=time;
+  const next=hurdles.find(item=>!item.outcome);
+  if(next)next.attempt=time;
   chaseHud.dataset.jumping='true';
-  SFX.whoosh();
+  if(!quiet)SFX.whoosh();
  };
  return new Promise(resolve=>{
   const resetClock=()=>{lastTime=null};
   document.addEventListener("visibilitychange",resetClock);
   const finish=()=>{
    document.removeEventListener("visibilitychange",resetClock);
+   Object.values(shadows).forEach(removeObject);
    hurdles.forEach(item=>removeObject(item.node));
    action.onclick=null;panel.hidden=true;
    jumpActive=null;
@@ -87,21 +96,31 @@ function runObstacleLevel(level,thief){
     const outcome=chaseCollision(item.art,item.distance-distance,time,jumpStarted);
     if(outcome==='hit'){
      blocked=item;
-     hearts--;
+     hearts--;cleanStreak=0;item.missed=true;
      jumpStarted=-Infinity;
      delete chaseHud.dataset.jumping;
      SFX.thud();dhol(false);updateHud();
      jumpButton.hidden=true;jumpHint.hidden=true;
-     $('#retry-title').textContent=hearts?'Jump just before the '+item.art.label.toLowerCase()+'.':'Out of hearts';
-     action.textContent=hearts?'Jump again':'Try again';
+     const ideal=(item.distance-playerX)/level.speed-jumpSeconds*.5;
+     const tip=item.attempt===null?'Tap just before the '+item.art.label.toLowerCase()+'.':
+      item.attempt<ideal?'Jump a little later.':'Jump a little earlier.';
+     $('#retry-title').textContent=hearts?tip:'Out of hearts';
+     action.textContent=hearts?'Try that jump again':'Try again';
      chaseStatus.textContent=hearts?'Stopped at the obstacle':'Out of hearts';
      panel.hidden=false;action.focus({preventScroll:true});
      return;
     }else if(outcome==='clear'){
      item.outcome='clear';
      cleared++;
+     if(!item.missed)cleanStreak++;
+     if(cleanStreak>=2 || (level===chaseLevels.canal&&cleared===hurdles.length)){
+      gain=Math.min(55,gain+(cleared===hurdles.length?32:23));
+      glanceUntil=time+.7;cleanStreak=0;
+     }
+     if(item.kind==='dog')dogLanding=jumpStarted+tuniDelay+jumpSeconds;
+
      chaseStatus.textContent='ਸ਼ਾਬਾਸ਼ · Obstacle cleared';
-     SFX.pop();updateHud();
+     if(!quiet)SFX.pop();updateHud();
     }
    }
   }
@@ -116,20 +135,38 @@ function runObstacleLevel(level,thief){
    }
    const distance=time*level.speed;
    if(time-jumpStarted>=jumpSeconds+tuniDelay)delete chaseHud.dataset.jumping;
-   const bikeX=chaseBicycleX+(chaseMotion.matches?0:4*Math.sin(time*3));
+   bikeGain+=(gain-bikeGain)*(1-Math.exp(-elapsed*6));
+   const bikeX=chaseBicycleX-bikeGain+(chaseMotion.matches?0:4*Math.sin(time*3));
    scrollTo(distance);
    for(const item of hurdles){
-    item.node.position.set(item.distance-distance,feetY);
+    const x=item.distance-distance;
+    item.node.position.set(x,feetY);
+    if(item.kind==='dog'){
+     const near=x<playerX+145 && x>-40;
+     if(near!==quiet&&!blocked){quiet=near;dhol(!near)}
+     const twitch=!chaseMotion.matches&&item.outcome==='clear'&&
+      ((x>tuniX-item.art.halfWidth-32)||(time>=dogLanding&&time<dogLanding+.16));
+     item.node.texture=frames.get(twitch?'hurdle-dog-alert':'hurdle-dog');
+    }
    }
    for(const id of ['pinku','tuni']){
     const actor=actors[id];
     const lift=chaseJumpLift(time,jumpStarted,id==='tuni'?tuniDelay:0);
     actor.y=feetY+(id==='tuni'?7:0)-lift;
     place(actor);
-    setF(actor,blocked?'alarm':lift>0?'walk4':WALK[Math.floor(time*13)%WALK.length]);
+    const phase=(time-jumpStarted-(id==='tuni'?tuniDelay:0))/jumpSeconds;
+    const jumping=phase>=0&&phase<1.14;
+    shadows[id].visible=jumping;shadows[id].scale.x=1-.38*lift/153;
+    const pose=phase<.18?'launch':phase<.63?'tuck':phase<1?'reach':'land';
+    setF(actor,blocked?'alarm':jumping?pose:WALK[Math.floor(time*13)%WALK.length]);
    }
-   thief.place(bikeX,distance,glanceWhileRiding(time));
-   if(time>1.4)jumpHint.style.opacity='0';
+   thief.place(bikeX,distance,!chaseMotion.matches&&(time<glanceUntil||glanceWhileRiding(time)));
+   if(level===chaseLevels.market&&!blocked){
+    const lead=(hurdles[0].distance-playerX-distance)/level.speed;
+    if(lead<=.81 && lead>.30 && hurdles[0].attempt===null){
+     jumpHint.hidden=false;jumpHint.style.opacity='1';
+    }else if(!jumpHint.hidden)jumpHint.style.opacity='0';
+   }
    if(blocked)return;
    if(distance>level.hurdles.at(-1)[1]-playerX+165){finish();return}
    requestAnimationFrame(tick);
@@ -139,15 +176,16 @@ function runObstacleLevel(level,thief){
    const checkpoint=blocked.distance;
    const restart=hearts===0;
    if(restart){
-    hearts=3;cleared=0;
-    for(const item of hurdles)item.outcome=null;
+    hearts=3;cleared=0;cleanStreak=0;gain=0;bikeGain=0;
+    for(const item of hurdles){item.outcome=null;item.attempt=null;item.missed=false}
    }
-   // Leave half a jump of approach so both children can clear this obstacle.
-   time=restart?0:(checkpoint-playerX)/level.speed-jumpSeconds*.5;
+   // Replay the approach so the player can use the timing feedback.
+   time=restart?0:(checkpoint-playerX)/level.speed-1.30;
+   blocked.attempt=null;quiet=false;dogLanding=-Infinity;glanceUntil=0;
    blocked=null;lastTime=null;jumpStarted=-Infinity;
    panel.hidden=true;jumpButton.hidden=false;updateHud();dhol(true);
    jumpButton.focus({preventScroll:true});
-   if(!restart)jumpActive();
+
    requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
