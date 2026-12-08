@@ -27,7 +27,7 @@ jobs:
           game = Path('little panth/rasgolla-chase')
           raw = re.search(r'<script id="lines" type="application/json">(.*?)</script>', (game/'index.html').read_text(), re.S)[1]
           voices = {'n':'narrator', 'beeji':'dadi', 'pinku':'boy', 'tuni':'mehar', 'halwai':'baldev', 'chacha':'harpreet'}
-          lines = {key:{'speaker':voices[line['w']], 'pa':line['pa']} for key,line in json.loads(raw).items()}
+          lines = {key:{'speaker':voices[line['w']], 'pa':line['pa']} for key,line in json.loads(raw).items() if key == "b4"}
           (game/'dialogue.json').write_text(json.dumps({'lines':lines}, ensure_ascii=False))
           PY
       - name: Generate the Punjabi cast
