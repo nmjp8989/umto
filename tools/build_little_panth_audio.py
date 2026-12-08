@@ -73,7 +73,7 @@ def main():
  p.add_argument("--dry-run",action="store_true")
  p.add_argument("--include-sacred-draft",action="store_true",help="Include a synthetic recitation of the Japji Sahib line.")
  args=p.parse_args()
- if not re.fullmatch(r"mission-[0-9]{3}",args.mission):p.error("--mission must be in the form mission-NNN")
+ if not re.fullmatch(r"mission-[0-9]{3}|rasgolla-chase",args.mission):p.error("--mission must be mission-NNN or rasgolla-chase")
  if not (1<=args.max_new_lines<=100):p.error("--max-new-lines must be between 1 and 100")
  mission=ROOT/"little panth"/args.mission
  AUDIO=mission/"audio"

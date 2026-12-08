@@ -1,0 +1,63 @@
+name: Rasgolla Chase audio
+
+on:
+  push:
+    branches: ['audio/rasgolla-chase-tinku-pinky']
+    paths: ['.github/workflows/rasgolla-chase-audio.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install imageio-ffmpeg
+      - name: Read dialogue directly from the game
+        run: |
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+          game = Path('little panth/rasgolla-chase')
+          raw = re.search(r'<script id="lines" type="application/json">(.*?)</script>', (game/'index.html').read_text(), re.S)[1]
+          voices = {'n':'narrator', 'beeji':'dadi', 'pinku':'boy', 'tuni':'mehar', 'halwai':'baldev', 'chacha':'harpreet'}
+          lines = {key:{'speaker':voices[line['w']], 'pa':line['pa']} for key,line in json.loads(raw).items()}
+          (game/'dialogue.json').write_text(json.dumps({'lines':lines}, ensure_ascii=False))
+          PY
+      - name: Generate the Punjabi cast
+        env:
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python tools/build_little_panth_audio.py --mission rasgolla-chase || python tools/build_little_panth_audio.py --mission rasgolla-chase --model gemini-3.8-flash-lite-tts
+      - name: Generate a Lyria instrumental
+        if: always()
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python - <<'PY'
+          import runpy
+          from pathlib import Path
+          score = runpy.run_path('tools/little-panth-005-score.py')['main']
+          score.__globals__.update(
+            OUTPUT=Path('little panth/rasgolla-chase/audio/score.mp3'),
+            PROMPT="A 30-second instrumental score for a Punjabi kids' game, a warm funny chase through a village bazaar. Light tumbi plucks, short bansuri phrases, and soft dholki, around 100 BPM. Leave generous space for Punjabi dialogue. No vocals, no sound effects. Begin and end on the same gentle pulse for looping."
+          )
+          score()
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rasgolla-chase-audio
+          path: little panth/rasgolla-chase/audio/
+          if-no-files-found: error
