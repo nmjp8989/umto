@@ -669,11 +669,11 @@ function sideGarmentCut(t,key){
  // Fitted side hems settle around the hip. Long skirts and coats keep their drape.
  const back=t.hem<1535?754+Math.min(12,t.flare*.45):777+t.flare*(flared?1.14:.76);
  const chest=loose?414:434,backWaist=loose?785:754;
- const waistFront=playsuit?409:loose?422:451,underarm=t.sleeve===0?'Q709 1032 701 1098 Q703 1140 756 1170':'Q731 997 758 1023 Q793 1050 785 1117 Q778 1148 775 1170';
+ const waistFront=playsuit?409:loose?422:451,underarm=t.sleeve===0?'Q709 1032 701 1098 Q703 1140 756 1170':'Q734 994 758 1023 Q793 1050 785 1117 Q778 1148 775 1170';
  const necks={round:'Q502 1022 493 1047 Q553 1061 660 993',v:'Q503 1024 465 1120 Q537 1075 660 993',scoop:'Q491 1056 486 1084 Q554 1103 660 993',high:'Q571 1009 660 993',hood:'Q512 1032 488 1059 Q582 1068 660 993',collar:'Q524 1020 502 1043 Q560 1050 660 993',henley:'Q501 1034 498 1052 Q560 1059 660 993',lapel:'Q497 1053 453 1167 Q541 1088 660 993',wrap:'Q501 1045 474 1110 Q533 1062 660 993'};
  const straps=key==='camisole'||key==='sundress';
  const neckline=straps?'Q524 1060 490 1122 Q562 1142 616 1092 L654 997 L669 997 L642 1107 Q663 1122 687 1101':necks[t.neck]||necks.round;
- const leading=straps?`M542 990 ${neckline} L701 1032 Q714 1074 706 1118 Q713 1156 756 1170`:`M542 990 ${neckline} Q680 999 701 1005 ${underarm}`;
+ const leading=straps?`M542 990 ${neckline} L701 1032 Q714 1074 706 1118 Q713 1156 756 1170`:`M542 990 ${neckline} ${t.sleeve===0?'Q680 999 701 1005':'Q678 988 706 994'} ${underarm}`;
  const skirtDrop=h-waist,roundHem=Math.min(34,skirtDrop*.3);
  const edge=playsuit?
   `C775 1220 771 1280 773 1342 C775 1422 766 1480 ${back} ${h} Q622 ${h+18} ${front} ${h} C407 1474 408 1407 409 1342 C410 1277 423 1223 435 1188 Q456 1065 542 990Z`:
@@ -866,8 +866,8 @@ function leftProfileBodiceSvg(){
  if(garmentDesign().wovenSuit)return wovenKameezSvg(true);
  const key=state.shirt,t=garmentTemplate(),cut=sideGarmentCut(t,key),c=rigCloth(),{h,front,back}=cut;
  const neck=bodyShapeProfile().profileHeadDrop
-  ?'M552 825 Q607 850 681 829 C676 865 668 913 674 946 C680 975 693 994 712 1010 L677 1104 L464 1169 Q464 1102 511 1031 C539 1003 554 981 555 951 C556 904 552 858 552 825Z'
-  :'M552 825 Q607 850 681 829 L678 960 Q680 989 712 1010 L677 1104 L464 1169 Q464 1102 511 1031 Q554 992 552 953Z';
+  ?'M552 825 Q607 850 681 829 C676 865 668 913 674 946 C678 975 684 994 690 1016 L677 1104 L464 1169 Q464 1102 511 1031 C539 1003 554 981 555 951 C556 904 552 858 552 825Z'
+  :'M552 825 Q607 850 681 829 L678 960 Q680 985 690 1016 L677 1104 L464 1169 Q464 1102 511 1031 Q554 992 552 953Z';
  const base=t.layeredVest?t.sleeveColour:c;
  const outline=cut.outline;
  let art=rigFill(neck,'url(#skinFill)')+chinNeckShadowSvg(neck,true)+premiumSurface(outline,base,'premiumBodice');

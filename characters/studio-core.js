@@ -210,7 +210,7 @@ function poseChunniDrape(layers,pose,bodyOffset=0){
   for(const path of paths)UmtoMotion.attr(path,'d',chunniPath(path.dataset.chunniSource,pose,bodyOffset));
  }
 }
-const drawnHeadSilhouettes=new Set(['frontHair','hairBack','headwearFront','headwearBack','beardGroup','moustacheGroup','earLeft','earRight']);
+const drawnHeadSilhouettes=new Set(['frontHair','hairBack','headwearFront','headwearBack','beardGroup','moustacheGroup','earLeft','earRight','profileEar']);
 const storybookDarkInks=/#(?:171414|171111|161011|211d1d|292525|241f20|16141a|241f21|231c1b|28201d|25232a|15100f|140e0f|170e0f|2a2528|211e22|29242a|26242a|1b1718)/gi;
 let hairClipSerial=0;
 function styleHairOverlay(d,isScaled,id){
@@ -286,8 +286,19 @@ function headSilhouetteInk(id,art){
    const isScaled=/transform="translate\(377 210\) scale\(5\)"/.test(out);
    const overlay=styleHairOverlay(fillPaths,isScaled,id);
    if(overlay){
-    const lastIdx=out.lastIndexOf('</g>');
-    out=isScaled&&lastIdx>0?out.slice(0,lastIdx)+overlay+out.slice(lastIdx):out+overlay;
+    let insertAt=-1;
+    if(isScaled){
+     const startMatch=out.match(/<g\b[^>]*transform="translate\(377 210\) scale\(5\)"[^>]*>/);
+     if(startMatch){
+      let depth=1;
+      const tagRe=/<\/?g\b[^>]*>/g;tagRe.lastIndex=startMatch.index+startMatch[0].length;
+      for(let m;(m=tagRe.exec(out));){
+       if(m[0].startsWith('</'))depth--;else depth++;
+       if(depth===0){insertAt=m.index;break;}
+      }
+     }
+    }
+    out=isScaled&&insertAt>0?out.slice(0,insertAt)+overlay+out.slice(insertAt):out+overlay;
    }
   }
  }
@@ -609,7 +620,7 @@ function profileLayer(id,original){
   const ear=state.ears==='pointed'?`<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="${characterStyle().ink||'#976c57'}" stroke-width="${((characterStyle().outline.profile||6)*.72).toFixed(2)}"/>`:profileEarSvg();
   const profileEarring=typeof earringSvg==='function'?earringSvg('profile',state.earrings,state.ears):'';
   const face=inkedFaceSvg(contour,true);
-  return reflect(`${face}<g data-profile-ear="" transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${headSilhouetteInk('earLeft',ear)}${profileEarring}</g>`);
+  return reflect(`${face}<g data-profile-ear="" transform="translate(540 655) scale(${earScale}) translate(-540 -655)">${headSilhouetteInk('profileEar',ear)}${profileEarring}</g>`);
  }
  switch(id){
  case 'earLeft': case 'earRight': case 'noseGroup': return '';
