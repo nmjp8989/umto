@@ -1,0 +1,28 @@
+name: Family Album Punjabi audio
+on:
+  push:
+    branches: ['audio/family-album-prototype']
+permissions:
+  contents: read
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install imageio-ffmpeg
+      - name: Record the prototype
+        env:
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python tools/build_little_panth_audio.py --mission family-album || python tools/build_little_panth_audio.py --mission family-album --model gemini-3.8-flash-lite-tts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: family-album-audio
+          path: little panth/family-album/audio/
+          if-no-files-found: error
