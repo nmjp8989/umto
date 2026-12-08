@@ -10,10 +10,11 @@ const {pathToFileURL} = require('node:url');
  try{
   const page=await browser.newPage();
   await page.goto(pathToFileURL(path.join(dir,'index.html')).href,{waitUntil:'domcontentloaded'});
+  await page.addScriptTag({path:path.resolve(dir,'../../characters/arms/renderer.js')});
   await page.addScriptTag({path:path.join(__dirname,'art-source.js')});
   for(const name of ['pinku','tuni','beeji','chacha','halwai'])await page.addScriptTag({path:path.join(dir,'story-cast',name+'.js')});
   const data=await page.evaluate(async()=>{
-   const frames={},locations={};
+   const frames={},locations={},grips={};
    async function bake(key,markup,box){
     const [x,y,w,h]=box, img=new Image();
     img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+box.join(' ')+'">'+markup+'</svg>');
@@ -62,7 +63,15 @@ const {pathToFileURL} = require('node:url');
       const layers=new Map([...group.querySelectorAll('[data-scene-layer]')].map(e=>[e.dataset.sceneLayer,e]));
       for(const [k,v] of Object.entries(fr.parts))if(layers.has(k))layers.get(k).innerHTML=v;
       for(const k of slot.headLayers)layers.get(k)?.setAttribute('transform',fr.head);
-      await bake(id+'/'+view+'/'+name,group.innerHTML,[-245,-435,490,490]);
+      const key=id+'/'+view+'/'+name,box=[-245,-435,490,490];
+      await bake(key,group.innerHTML,box);
+      if(['pinku','halwai','chacha'].includes(id)){
+       document.querySelector('#stage').append(group);
+       const grip=carryingGrip(group,layers.get('torso'),id);
+       grips[key]=[grip.x,grip.y];
+       await bake(key+'/carry',group.innerHTML,box);
+       group.remove();
+      }
      }
     }
    }
@@ -73,7 +82,7 @@ const {pathToFileURL} = require('node:url');
     ['gate','<g '+O+'><path d="M0 800V560" stroke-width="12"/><rect x="-18" y="520" width="36" height="52" rx="6" fill="#2a2a30"/></g>',[-24,514,48,296]],
     ['boom','<g '+O+'><rect x="0" y="-8" width="230" height="16" fill="#fffaf0"/>'+[0,1,2,3].map(i=>'<rect x="'+(20+i*52)+'" y="-8" width="26" height="16" fill="#c4452d"/>').join('')+'</g>',[-4,-12,239,24]]
    ])await bake(name,markup,box);
-   return {frames,locations};
+   return {frames,locations,grips};
   });
   writeFileSync(path.join(tmp,'frames.json'),JSON.stringify(data));
   execFileSync('python3',[path.join(__dirname,'pack-story.py'),tmp,path.join(dir,'pixi','story-art.js')],{stdio:'inherit'});

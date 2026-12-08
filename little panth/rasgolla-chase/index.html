@@ -61,6 +61,7 @@ button:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
 <div id="title" class="ov on"><div style="font-size:60px;line-height:1">🍥</div><h1>ਰਸਗੁੱਲਾ<br>ਚੋਰ</h1><p class="sub">ਦੋ ਬੱਚੇ, ਇੱਕ ਡੱਬਾ,<br>ਤੇ ਇੱਕ ਚੀਂ-ਚੀਂ ਕਰਦਾ ਸਾਈਕਲ।<br><small>Two kids, one box, one squeaky bicycle.</small></p><button id="play">ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ · Story game</button><button id="quick-chase">ਸਿੱਧੀ ਦੌੜ · Chase only</button></div>
 <div id="end" class="ov"><h1>ਸਮਾਪਤ</h1><p class="sub">ਵੰਡ ਕੇ ਖਾਣ ਵਿੱਚ ਹੀ ਮਿਠਾਸ ਆ।<br><small>The End</small></p><button id="again">ਮੁੱਖ ਮੀਨੂ · Main menu</button></div>
 </div>
+<script src="../../missions/delivery-camera.js"></script><script src="./sweet-box.js"></script><script src="./biji-opening.js"></script>
 <script id="lines" type="application/json">{"n1": {"w": "n", "pa": "ਪੰਜਾਬ ਦਾ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਪਿੰਡ। ਸ਼ਾਮ ਦਾ ਵੇਲਾ।", "en": "A little village in Punjab. Evening time."}, "b1": {"w": "beeji", "pa": "ਪਿੰਕੂ, ਟੁਨੀ! ਅੱਜ ਸ਼ਾਮ ਸੱਤ ਵਜੇ ਤੁਹਾਡੀ ਮਾਸੀ ਅੰਮ੍ਰਿਤਸਰ ਤੋਂ ਆ ਰਹੀ ਆ।", "en": "Pinku, Tuni! Your Massi is coming from Amritsar at seven tonight."}, "b2": {"w": "beeji", "pa": "ਹਲਵਾਈ ਚਾਚੇ ਦੀ ਦੁਕਾਨ ਤੋਂ ਦੋ ਦਰਜਨ ਰਸਗੁੱਲੇ ਲੈ ਆਓ। ਸਿੱਧੇ ਜਾਣਾ, ਸਿੱਧੇ ਆਉਣਾ!", "en": "Fetch two dozen rasgullas from Halwai Chacha’s shop. Go straight, come straight back!"}, "p1": {"w": "pinku", "pa": "ਫ਼ਿਕਰ ਨਾ ਕਰੋ ਬੀਜੀ, ਪੈਸੇ ਮੇਰੇ ਕੋਲ ਨੇ। ਮੈਂ ਵੱਡਾ ਆਂ, ਸਮਝਦਾਰ ਵੀ!", "en": "Don’t worry, Beeji, I have the money. I’m the elder, and sensible too!"}, "t1": {"w": "tuni", "pa": "ਮੈਨੂੰ ਤਾਂ ਹੁਣੇ ਤੋਂ ਰਸਗੁੱਲਿਆਂ ਦੀ ਮਹਿਕ ਆ ਰਹੀ ਆ!", "en": "I can smell the rasgullas already!"}, "b3": {"w": "beeji", "pa": "ਰਸਤੇ ਵਿੱਚ ਖੇਡਣ ਨਾ ਲੱਗ ਪੈਣਾ। ਜਾਓ, ਮੇਰੇ ਸ਼ੇਰ ਬੱਚਿਓ!", "en": "Don’t start playing on the way. Go, my brave ones!"}, "n2": {"w": "n", "pa": "ਪਿੰਡ ਦੀਆਂ ਗਲੀਆਂ ਵਿੱਚੋਂ ਲੰਘਦੇ ਹੋਏ…", "en": "Through the lanes of the village…"}, "t2": {"w": "tuni", "pa": "ਵੇਖ ਵੀਰੇ, ਗਾਂ ਨੇ ਸਾਰਾ ਰਸਤਾ ਮੱਲ ਲਿਆ!", "en": "Look, brother, the cow has blocked the whole road!"}, "p2": {"w": "pinku", "pa": "ਕੋਈ ਨਾ, ਗਾਂ ਮਾਤਾ ਨੂੰ ਲੰਘ ਲੈਣ ਦੇ। ਫੇਰ ਚੱਲਾਂਗੇ।", "en": "No problem, let Mother Cow pass first. Then we’ll go."}, "h1": {"w": "halwai", "pa": "ਆਓ ਆਓ, ਮੇਰੇ ਛੋਟੇ ਗਾਹਕੋ! ਅੱਜ ਗਰਮਾ-ਗਰਮ ਰਸਗੁੱਲੇ ਬਣੇ ਨੇ।", "en": "Come, come, my little customers! Piping hot rasgullas today."}, "p3": {"w": "pinku", "pa": "ਚਾਚਾ ਜੀ, ਦੋ ਦਰਜਨ ਰਸਗੁੱਲੇ ਪੈਕ ਕਰ ਦਿਓ।", "en": "Chacha ji, please pack two dozen rasgullas."}, "h2": {"w": "halwai", "pa": "ਲਓ ਪੁੱਤਰ, ਡੱਬਾ ਸਿੱਧਾ ਫੜ ਕੇ ਲਿਜਾਣਾ। ਚਾਸ਼ਨੀ ਡੁੱਲ੍ਹ ਗਈ ਤਾਂ ਸਾਰਾ ਮਜ਼ਾ ਗਿਆ!", "en": "Here, son, carry the box level. If the syrup spills, all the fun is gone!"}, "t3": {"w": "tuni", "pa": "ਵੀਰੇ, ਇੱਕ ਰਸਗੁੱਲਾ ਚੱਖ ਲਈਏ?", "en": "Brother, shall we taste just one?"}, "p4": {"w": "pinku", "pa": "ਨਹੀਂ ਟੁਨੀ! ਪਹਿਲਾਂ ਮਾਸੀ ਜੀ।", "en": "No, Tuni! Massi ji first."}, "t4": {"w": "tuni", "pa": "ਹਾਏ, ਕਿੰਨੀ ਸੋਹਣੀ ਖ਼ੁਸ਼ਬੂ ਆ ਰਹੀ ਆ…", "en": "Ahh, what a lovely smell…"}, "x1": {"w": "n", "pa": "ਟਣ-ਟਣ! ਚੀਂ-ਚੀਂ-ਚੀਂ…", "en": "Ting-ting! Squeak-squeak-squeak…"}, "p5": {"w": "pinku", "pa": "ਓਏ! ਮੇਰਾ ਡੱਬਾ! ਚੋਰ! ਚੋਰ!", "en": "Hey! My box! Thief! Thief!"}, "t5": {"w": "tuni", "pa": "ਮੈਂ ਉਹ ਚੀਂ-ਚੀਂ ਕਰਦੀ ਪੈਡਲ ਪਛਾਣ ਲਈ! ਚੱਲ ਵੀਰੇ, ਪਿੱਛੇ ਲੱਗੀਏ!", "en": "I know that squeaky pedal! Come on, brother, after him!"}, "n3": {"w": "n", "pa": "ਬਜ਼ਾਰ ਵਿੱਚ ਗਾਵਾਂ ਤੇ ਰੇੜ੍ਹੀਆਂ ਤੋਂ ਬਚਦੇ ਹੋਏ…", "en": "Dodging cows and carts through the bazaar…"}, "c1": {"w": "chacha", "pa": "ਮਾਫ਼ ਕਰਨਾ ਬੱਚਿਓ, ਮੈਥੋਂ ਰਿਹਾ ਨਹੀਂ ਗਿਆ!", "en": "Sorry, children, I couldn’t help myself!"}, "n4": {"w": "n", "pa": "ਰੇਲਵੇ ਫਾਟਕ ਬੰਦ ਹੋਣ ਲੱਗਾ…", "en": "The railway gate began to close…"}, "p6": {"w": "pinku", "pa": "ਹਾਏ! ਫਾਟਕ ਬੰਦ ਹੋ ਗਿਆ!", "en": "Oh no! The gate has closed!"}, "t6": {"w": "tuni", "pa": "ਰੇਲ ਲੰਘ ਲੈਣ ਦੇ ਵੀਰੇ। ਉਹ ਬਹੁਤੀ ਦੂਰ ਨਹੀਂ ਜਾ ਸਕਦਾ।", "en": "Let the train pass, brother. He can’t go very far."}, "n5": {"w": "n", "pa": "ਨਹਿਰ ਦੇ ਕੰਢੇ ਸਾਈਕਲ ਹੌਲੀ ਹੋ ਗਿਆ…", "en": "Along the canal bank, the bicycle slowed down…"}, "n6": {"w": "n", "pa": "ਨਹਿਰ ਕੰਢੇ ਸੂਰਜ ਡੁੱਬ ਰਿਹਾ ਸੀ।", "en": "The sun was setting by the canal."}, "c2": {"w": "chacha", "pa": "ਮੈਂ ਅੱਧਾ ਡੱਬਾ ਖਾ ਲਿਆ… ਮੇਰੀ ਨਿੱਕੀ ਧੀ ਹਰ ਹਫ਼ਤੇ ਰਸਗੁੱਲੇ ਮੰਗਦੀ ਆ, ਪਰ ਮੇਰੇ ਕੋਲ ਪੈਸੇ ਨਹੀਂ ਹੁੰਦੇ।", "en": "I ate half the box… My little daughter asks for rasgullas every week, but I never have the money."}, "c3": {"w": "chacha", "pa": "ਮਾਫ਼ ਕਰ ਦਿਓ, ਬੱਚਿਓ। ਮੈਥੋਂ ਰਿਹਾ ਨਹੀਂ ਗਿਆ।", "en": "Forgive me, children. I couldn’t stop myself."}, "p7": {"w": "pinku", "pa": "ਚਾਚਾ, ਚੋਰੀ ਕਰਨਾ ਗ਼ਲਤ ਆ! ਬੀਜੀ ਬਹੁਤ ਦੁਖੀ ਹੋਣਗੇ…", "en": "Chacha, stealing is wrong! Beeji will be so sad…"}, "t7": {"w": "tuni", "pa": "ਚਾਚਾ, ਤੁਹਾਡੇ ਕੋਲ ਸਾਈਕਲ ਹੈ ਨਾ? ਹਲਵਾਈ ਚਾਚੇ ਨੂੰ ਸਮਾਨ ਪਹੁੰਚਾਉਣ ਲਈ ਬੰਦਾ ਚਾਹੀਦਾ ਆ। ਮਿਹਨਤ ਕਰ ਕੇ ਕਮਾਓ, ਚੋਰੀ ਨਾ ਕਰੋ।", "en": "Chacha, you have a bicycle, right? Halwai Chacha needs someone to make deliveries. Earn by working, don’t steal."}, "c4": {"w": "chacha", "pa": "ਤੂੰ ਠੀਕ ਕਹਿੰਦੀ ਏਂ, ਧੀਏ। ਅੱਜ ਤੋਂ ਮਿਹਨਤ ਹੀ ਕਰਾਂਗਾ।", "en": "You’re right, daughter. From today I’ll only work honestly."}, "h3": {"w": "halwai", "pa": "ਆ ਜਾ ਕਾਲੂ, ਮੇਰੇ ਕੋਲ ਡਿਲਿਵਰੀ ਦਾ ਕੰਮ ਪਿਆ ਆ। ਤੇ ਇਹ ਡੱਬਾ ਤੇਰੀ ਧੀ ਲਈ।", "en": "Come, Kalu, I have delivery work for you. And this box is for your daughter."}, "p8": {"w": "pinku", "pa": "ਬੀਜੀ… ਡੱਬਾ ਖੋਹਿਆ ਗਿਆ, ਅੱਧੇ ਰਸਗੁੱਲੇ ਹੀ ਬਚੇ ਨੇ। ਮੇਰੀ ਗ਼ਲਤੀ ਸੀ।", "en": "Beeji… the box was snatched, only half the rasgullas are left. It was my mistake."}, "b4": {"w": "beeji", "pa": "ਹਾ ਹਾ ਹਾ! ਮੈਂ ਵੀ ਨਿੱਕੀ ਹੁੰਦੀ ਹਲਵਾਈ ਦੀ ਪੂਰੀ ਪਰਾਤ ਬਰਫ਼ੀ ਦੀ ਚੱਟ ਕਰ ਗਈ ਸੀ!", "en": "Ha ha ha! When I was little, I finished off a whole tray of the halwai’s barfi myself!"}, "b5": {"w": "beeji", "pa": "ਆ ਜਾਓ ਸਾਰੇ, ਮਾਸੀ ਜੀ ਵੀ ਆ ਗਏ। ਰਲ-ਮਿਲ ਕੇ ਖਾਵਾਂਗੇ!", "en": "Come, everyone, Massi ji has arrived. We’ll eat together!"}, "n7": {"w": "n", "pa": "ਵੰਡ ਕੇ ਖਾਣ ਵਿੱਚ ਹੀ ਅਸਲ ਮਿਠਾਸ ਆ।", "en": "The real sweetness is in sharing."}}</script>
 <script id="voice">window.VOICE={};</script>
 <script>
@@ -101,7 +102,7 @@ async function say(id,emo='idle',o={}){
  const l=L[id],a=o.mouth===false?null:actors[l.w],my=epoch;
  who.textContent=NAME[l.w]||'';who.style.display=who.textContent?'block':'none';
  cap.classList.add('on');pa.textContent='';en.textContent='';let done=false;tapRes=()=>{done=true};
- if(a&&!o.nofocus)look(1.45,a.x,a.y-a.h*.5+40);
+ if(openingCamera)openingCue(id);else if(a&&!o.nofocus)look(1.45,a.x,a.y-a.h*.5+40);
  const au=voice(id);let ended=!au;if(au){au.onended=()=>ended=true;au.onerror=()=>ended=true}
  const mouths=['talkA','talkEE','talkO','talkEE'];let i=0;const t0=performance.now();
  while(!done&&my===epoch){
@@ -111,7 +112,7 @@ async function say(id,emo='idle',o={}){
   await sleep(40)}
  if(au){au.pause()}pa.textContent=l.pa;en.textContent=l.en;if(a)setF(a,emo);tapRes=null;
  if(!o.auto&&done===false&&my===epoch){}
- cap.classList.remove('on');look(cur.z>1.3?DEF.z:cur.z,DEF.x,DEF.y)}
+ cap.classList.remove('on');if(!openingCamera)look(cur.z>1.3?DEF.z:cur.z,DEF.x,DEF.y)}
 const narrate=(id,o={})=>say(id,'idle',{...o,mouth:false,nofocus:true});
 // ---------- scene plumbing ----------
 const fade=async(on)=>{$('#fade').style.opacity=on?1:0;await sleep(450)};
@@ -120,27 +121,29 @@ const chest=id=>{const a=actors[id],d=a.view==='right'?1:-1;return{x:a.x+d*a.h*.
 // ---------- the story ----------
 async function story(){
  // 1 — home: Beeji sends them
- scene('home');snapCam(1.0,280,650);look(1.12,290,650);await fade(0);
- mkActor('beeji','left',370,835,400);mkActor('pinku','right',150,850,330);mkActor('tuni','right',235,860,285);
+ scene('biji');startOpeningCamera();
+ mkActor('beeji','left',370,746,262);mkActor('pinku','right',145,753,204);mkActor('tuni','right',227,758,179);await fade(0);
  await narrate('n1',{auto:true});
  await say('b1','point');await say('b2','point');
- SFX.coin();{const c=chest('pinku');fly('coin',340,700,c.x,c.y,.8,-80,720)}pose('pinku','happy');
+ SFX.coin();{const c=chest('pinku'),from=chest('beeji');openingCue('p1');fly('coin',from.x,from.y,c.x,c.y,.8,-52,720)}pose('pinku','happy');
  await say('p1','happy');await say('t1','celebrate');await say('b3','happy');
  await fade(1);
  // 2 — village lane: cow crossing
- scene('market');mkActor('pinku','right',60,840,330);mkActor('tuni','right',-20,850,285);
- await fade(0);narrate('n2',{auto:true});
- await run(['pinku','tuni'],2.4,200);
- const cow=sprite('cow',cast);cast.setChildIndex(cow,0);const cp=tween(k=>{cow.position.set(700-k*900,880+Math.sin(k*40)*3)},9);
- await sleep(1500);pose('tuni','wonder');await say('t2','wonder');await say('p2','happy');await cp;removeObject(cow);
- await run(['pinku','tuni'],1.6,200);
+ scene('lane');startOpeningCamera();
+ mkActor('pinku','right',149,796,204);mkActor('tuni','right',239,804,179);
+ addLaneCow();await fade(0);narrate('n2',{auto:true});
+ await run(['pinku','tuni'],2.4,106);
+ await sleep(1100);pose('tuni','wonder');await say('t2','wonder');await say('p2','happy');
+ openingCue('laneExit');await run(['pinku','tuni'],1.8,106);
  await fade(1);
  // 3 — halwai shop: the box is packed and handed over
- scene('shop');mkActor('halwai','left',390,830,400);mkActor('pinku','right',60,850,330);mkActor('tuni','right',-20,860,285);
- await fade(0);await Promise.all([walk('pinku',190,1.3),walk('tuni',100,1.3)]);
+ scene('sweetShop');startOpeningCamera();
+ mkActor('halwai','left',359,793,346);mkActor('pinku','right',105,785,266);mkActor('tuni','right',24,793,232);
+ await fade(0);await Promise.all([walk('pinku',249,1.3),walk('tuni',149,1.3)]);
  await say('h1','happy');await say('p3','happy');
- pose('halwai','celebrate');SFX.pop();const bx=sprite('closed',props,300,600);await sleep(900);
- await say('h2','happy');SFX.pop();removeObject(bx);{const c=chest('pinku');await fly('closed',300,600,c.x,c.y,.7,-120)}hold('pinku',true);
+ pose('halwai','happy');hold('halwai',true,true);await sleep(700);SFX.pop();hold('halwai',true);
+ await say('h2','happy');
+ await passShopBox();
  await say('t3','wonder');await say('p4','happy');
  await fade(1);
  // 4 — the walk home and the snatch
@@ -152,7 +155,7 @@ async function story(){
  const T=mkThief(-260,812);look(1.2,230,640);
  await rideTo(T,170,1.0);
  pose('pinku','alarm');pose('tuni','alarm');SFX.whoosh();shake(14);
- {const c=chest('pinku');hold('pinku',false);await fly('closed',c.x,c.y,T.x-72,T.y-106,.35,-60)}loadRack(T);SFX.thud();
+ {const c=boxCenter(actors.pinku);hold('pinku',false);await fly('closed',c.x,c.y,T.x-72,T.y-106,.35,-60)}loadRack(T);SFX.thud();
  const ride=rideTo(T,1000,1.5);look(1.0,330,650);await ride;
  await say('p5','alarm');await say('t5','point');
  await fade(1);
@@ -187,7 +190,7 @@ async function story(){
  await narrate('n6',{auto:true});
  await say('c2','concern');await say('c3','concern');await say('p7','alarm');await say('t7','point');
  pose('chacha','happy');await say('c4','happy');
- {const c=chest('chacha'),d=chest('pinku');hold('chacha',false);SFX.pop();await fly('closed',c.x,c.y,d.x,d.y,.7,-110)}hold('pinku',true);
+ {const kid=actors.pinku;kid.receiving=true;refreshGrip(kid);const c=boxCenter(actors.chacha),d=boxCenter(kid);hold('chacha',false);SFX.pop();await fly('closed',c.x,c.y,d.x,d.y,.7,-40,0,boxScale(actors.chacha),boxScale(kid));kid.receiving=false}hold('pinku',true);
  await fade(1);
  // 9 — halwai gives Chacha work
  scene('shop');mkActor('halwai','left',380,830,400);mkActor('chacha','right',40,845,400,'happy');

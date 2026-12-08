@@ -1,7 +1,7 @@
 'use strict';
 // Shared Umto character component. Preserve registration and rig IDs.
-function longSleevePath(elbow){
- const {upperArm:upper,forearm:fore}=BODY_RIG;
+function longSleevePath(elbow,dimensions=BODY_RIG){
+ const {upperArm:upper,forearm:fore}=dimensions;
  const angle=elbow*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle);
  const turned=(x,y)=>[x*cos-y*sin,upper+x*sin+y*cos];
  const xy=p=>p.map(n=>n.toFixed(2)).join(' ');

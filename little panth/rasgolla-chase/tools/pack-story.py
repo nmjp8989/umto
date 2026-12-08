@@ -34,5 +34,5 @@ for crop, keys in sorted(unique.values(), key=lambda item: -item[0].height):
     x += w+2
     row = max(row, h)
 save_page(y+row+2)
-Path(sys.argv[2]).write_text("const storyArt=" + json.dumps(dict(frames=frames, pages=pages, locations=source["locations"]), separators=(",", ":")) + ";\n")
+Path(sys.argv[2]).write_text("const storyArt=" + json.dumps(dict(frames=frames, pages=pages, locations=source["locations"], grips=source["grips"]), separators=(",", ":")) + ";\n")
 print(f"{len(frames)} frames on {len(pages)} texture pages")

@@ -8,6 +8,16 @@ async function loadStoryGraphics(){
   const image=new Image(); image.src=url;await image.decode();
   return PIXI.BaseTexture.from(image);
  }));
+ const courtyard=new Image();courtyard.src=courtyardURL;await courtyard.decode();
+ frames.set("courtyard",PIXI.Texture.from(courtyard));
+ const [lane,cow,shop]=await Promise.all([laneURL,laneCowURL,sweetShopURL].map(async url=>{
+  const image=new Image();image.src=url;await image.decode();return PIXI.Texture.from(image);
+ }));
+ frames.set('lane',lane);frames.set('sweetShop',shop);
+ for(let i=0;i<24;i++){
+  const texture=new PIXI.Texture(cow.baseTexture,new PIXI.Rectangle(i%6*336,Math.floor(i/6)*192,336,192));
+  texture.defaultAnchor.set(200/448,236/256);frames.set('lane-cow-'+i,texture);
+ }
  storyRenderer=new PIXI.Renderer({width:540,height:960,backgroundColor:0,antialias:false});
  function register(key,page,x,y,w,h,dx,dy){
   const texture=new PIXI.Texture(bases[page],new PIXI.Rectangle(x,y,w,h));
@@ -37,13 +47,13 @@ function group(parent,x=0,y=0){
  const g=new PIXI.Container();parent.addChild(g);g.position.set(x,y);return g;
 }
 function removeObject(object){object.destroy({children:true})}
-let lastDraw,sceneStart=0;
+let lastDraw,sceneStart=0,laneTile=null;
 function drawStory(now){
  requestAnimationFrame(drawStory);
  if(!scenery || document.hidden || $('#title').classList.contains('on') || $('#end').classList.contains('on')){lastDraw=null;return}
  const elapsed=lastDraw==null?1:Math.min(6,(now-lastDraw)*.06);lastDraw=now;
  const blend=reducedMotion.matches?1:1-Math.pow(.92,elapsed);
- for(const k of ['z','x','y'])cur[k]+=(goal[k]-cur[k])*blend;
+ if(!updateOpeningCamera(now))for(const k of ['z','x','y'])cur[k]+=(goal[k]-cur[k])*blend;
  shk*=Math.pow(.9,elapsed);
  const j=!reducedMotion.matches && shk>.3?(Math.random()-.5)*shk:0;
  world.position.set(270+j,480+j);world.scale.set(cur.z);world.pivot.set(cur.x,cur.y);
@@ -68,11 +78,21 @@ function addScenery(parent,parts){
  }
 }
 function scene(id){
+ openingCamera=null;
  epoch++;tapRes=null;dhol(false);
  for(const child of world.removeChildren())removeObject(child);
  for(const key of Object.keys(actors))delete actors[key];
  effects.length=0;tileLayers.length=0;scrollX=0;sceneStart=performance.now();
- const art=storyArt.locations[id];scenery=group(world);addScenery(scenery,art.bg);
+ const art=storyArt.locations[id]||{};scenery=group(world);
+ laneTile=null;
+ if(id==='sweetShop'){
+  sprite('sweetShop',scenery,0,0);
+ }else if(id==='lane'){
+  laneTile=new PIXI.TilingSprite(frames.get('lane'),540,960);scenery.addChild(laneTile);
+ }else if(id==='biji'){
+  const yard=new PIXI.TilingSprite(frames.get('courtyard'),540,960);
+  yard.tilePosition.x=courtyardOffset;scenery.addChild(yard);
+ }else addScenery(scenery,art.bg);
  for(const [layer,rate] of [['far',.3],['near',1]]){
   if(!art[layer])continue;
   const parent=group(world);
@@ -84,6 +104,7 @@ function scene(id){
 }
 function scrollTo(x){
  scrollX=x;
+ if(laneTile)laneTile.tilePosition.x=-x;
  for(const layer of tileLayers)layer.parent.x=-(x*layer.rate%540);
 }
 function mkActor(id,view,x,y,h,pose='idle'){
@@ -96,23 +117,33 @@ function mkActor(id,view,x,y,h,pose='idle'){
 }
 function setF(a,name){
  if(a.frame===name)return;
- const texture=frames.get(a.prefix+name)||frames.get(a.prefix+'idle');
+ const key=frames.has(a.prefix+name)?a.prefix+name:a.prefix+'idle';
+ const carrying=a.hold || a.receiving;
+ const texture=frames.get(carrying?key+'/carry':key);
  a.body.texture=texture;a.body.anchor.copyFrom(texture.defaultAnchor);a.frame=name;
+ if(carrying){
+  const [x,y]=storyArt.grips[key];a.grip={x:x*a.h/400,y:y*a.h/400};
+  if(a.box)a.box.position.set(a.grip.x,a.grip.y+29*boxScale(a));
+ }
 }
 function place(a){a.g.position.set(a.x,a.y)}
+function refreshGrip(a){
+ const name=a.frame||'idle';a.frame='';setF(a,name);
+}
 function hold(id,on,open){
  const a=actors[id];
  if(a.box){removeObject(a.box);a.box=null}
  a.hold=on?(open?2:1):0;
  if(on){
-  a.box=sprite(open?'open':'closed',a.g,(a.view==='right'?1:-1)*a.h*.075,-a.h*.36);
-  a.box.scale.set(a.h/380);
+  a.box=sprite(open?'open':'closed',a.g);
+  a.g.setChildIndex(a.box,0);a.box.scale.set(boxScale(a));
  }
+ refreshGrip(a);
 }
-function fly(key,fx,fy,tx,ty,sec,arc=-90,spin=0){
+function fly(key,fx,fy,tx,ty,sec,arc=-90,spin=0,startScale=1,endScale=1){
  const s=sprite(key,props);
  return tween(k=>{
-  s.position.set(fx+(tx-fx)*k,fy+(ty-fy)*k+arc*4*k*(1-k));s.angle=k*spin;
+  s.position.set(fx+(tx-fx)*k,fy+(ty-fy)*k+arc*4*k*(1-k));s.angle=k*spin;s.scale.set(startScale+(endScale-startScale)*k);
  },sec).then(()=>{if(!s.destroyed)removeObject(s)});
 }
 function makeBike(parent,x,y){
@@ -176,4 +207,12 @@ async function enterGame(){
   $('#title .sub').textContent='Graphics could not start. Please reopen the game and try again.';
   return false;
  }finally{buttons.forEach(b=>b.disabled=false)}
+}
+
+function addLaneCow(){
+ const cow=sprite('lane-cow-0',cast);cast.setChildIndex(cow,0);
+ cow.scale.set(-.64,.64);
+ walkLaneCow((frame,x,y)=>{
+  cow.texture=frames.get('lane-cow-'+frame);cow.position.set(x,y);
+ });
 }
