@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-137 -151 313 142">
+  <title>Dog — shared Umto character</title>
+  <defs>
+    <linearGradient id="dog-coat-body-v2" gradientUnits="userSpaceOnUse" x1="-25" y1="-146" x2="7" y2="5"><stop stop-color="#efbd81"/><stop offset=".46" stop-color="#d59a61"/><stop offset="1" stop-color="#b37a4e"/></linearGradient>
+    <linearGradient id="dog-coat-head-v2" gradientUnits="userSpaceOnUse" x1="0" y1="-58" x2="6" y2="39"><stop stop-color="#f0c48a"/><stop offset=".64" stop-color="#e1a66c"/><stop offset="1" stop-color="#d49a61"/></linearGradient>
+    <linearGradient id="dog-ear-v2" x1="0" y1="0" x2=".65" y2="1"><stop stop-color="#c58b58"/><stop offset="1" stop-color="#8f5a3d"/></linearGradient>
+    <linearGradient id="dog-chest-v2" x1="0" y1="0" x2=".35" y2="1"><stop stop-color="#fff0d3"/><stop offset="1" stop-color="#e4c69b"/></linearGradient>
+    <g id="roti-shape">
+      <path d="M-25-3q4-11 17-14 10-3 24 3l9 9-6 6 2 5-9 8q-14 3-27-2-15-4-10-15Z" fill="url(#bread)" stroke="#a87850" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M-20-2q5-9 17-10m-12 21q12 9 29 1" fill="none" stroke="#fbe2a9" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#b6804f" opacity=".79"><ellipse cx="-7" cy="-1" rx="2.9" ry="1.7"/><ellipse cx="8" cy="6" rx="3.3" ry="2.2"/>
+        <circle cx="7" cy="-8" r="1.9"/><circle cx="-13" cy="4" r="1.8"/><ellipse cx="15" cy="-4" rx="2" ry="1.2"/></g>
+    </g>
+<linearGradient id="bread" x2=".31" y2="1">
+      <stop stop-color="#fbdfa0"/><stop offset="1" stop-color="#d2a068"/>
+    </linearGradient>
+  </defs>
+  <g id="dog" stroke-linecap="round" stroke-linejoin="round">
+    <g id="dog-tail" transform="rotate(-82 -82 -83)">
+      <path d="M-83-91C-106-92-135-112-146-136Q-152-149-161-144C-170-138-155-108-133-94Q-105-76-82-77Z" fill="#cf965f" stroke="#986647" stroke-width="3"/>
+      <path d="M-146-136Q-154-153-161-144Q-168-136-156-119L-143-125Z" fill="#f1debd"/>
+      <path d="M-139-115Q-117-91-95-86" fill="none" stroke="#eab57b" stroke-width="2.9"/>
+    </g>
+    <g id="dog-rear-far" display="none"><path data-dog-skin="" d="M-67 -72 Q-55 -92 -43 -72 C-39 -53 -30.84 -44.28 -31.8 -35.28 Q-51 -22 -51.6 -15 Q-38 -7 -40 -2 Q-41 0 -45 0 L-63 0 Q-68 0 -65 -6 Q-63 -18 -46.32 -35.28 C-48.120000000000005 -44.28 -71 -52 -67 -72Z" fill="#ad794f"/><path data-dog-edge="" d="M-43 -72 C-39 -53 -30.84 -44.28 -31.8 -35.28 Q-51 -22 -51.6 -15 Q-38 -7 -40 -2 Q-41 0 -45 0 L-63 0 Q-68 0 -65 -6 Q-63 -18 -46.32 -35.28 C-48.120000000000005 -44.28 -71 -52 -67 -72" fill="none" stroke="#986647" stroke-width="2.5" stroke-opacity="0.8"/><path data-dog-paw="" d="M-62.52 -14 Q-57 -10 -51.6 -15 Q-38 -7 -40 -2 Q-41 0 -45 0 L-63 0 Q-68 0 -65 -6 Z" fill="#dfc49e" stroke="#ae8b65" stroke-width="1.2"/><path data-dog-toes="" d="M-51 -1q0-4 2-5M-45 -1q0-3 1-4" fill="none" stroke="#bc9d7a" stroke-width="1.5"/></g>
+    <g id="dog-front-far" display="none"><path data-dog-skin="" d="M18 -80 Q29 -100 40 -80 C44 -61 33.480000000000004 -48.2 32.6 -39.2 Q34.5 -22 33.95 -15 Q44 -7 42 -2 Q41 0 37 0 L21 0 Q16 0 19 -6 Q23.5 -18 19.29 -39.2 C17.64 -48.2 14 -60 18 -80Z" fill="#ad794f"/><path data-dog-edge="" d="M40 -80 C44 -61 33.480000000000004 -48.2 32.6 -39.2 Q34.5 -22 33.95 -15 Q44 -7 42 -2 Q41 0 37 0 L21 0 Q16 0 19 -6 Q23.5 -18 19.29 -39.2 C17.64 -48.2 14 -60 18 -80" fill="none" stroke="#986647" stroke-width="2.5" stroke-opacity="0.8"/><path data-dog-paw="" d="M23.939999999999998 -14 Q29 -10 33.95 -15 Q44 -7 42 -2 Q41 0 37 0 L21 0 Q16 0 19 -6 Z" fill="#dfc49e" stroke="#ae8b65" stroke-width="1.2"/><path data-dog-toes="" d="M32 -1q0-4 2-5M38 -1q0-3 1-4" fill="none" stroke="#bc9d7a" stroke-width="1.5"/></g>
+    <g id="dog-body">
+      <path d="M-101-77C-104-100-86-113-62-116Q-35-119-10-113C10-109 18-114 25-128Q34-144 48-140Q69-137 77-117C84-102 85-81 73-63Q64-48 46-43C19-35-8-36-31-42Q-49-51-62-42C-88-42-104-53-101-77Z" fill="url(#dog-coat-body-v2)" stroke="#986647" stroke-width="3.4"/>
+      <path d="M48-137Q69-134 77-114C83-99 81-80 73-65Q63-51 45-47Q44-57 49-69Q45-64 38-65Q39-73 43-85Q34-97 39-111Z" fill="url(#dog-chest-v2)"/>
+      <path d="M-91-88Q-83-107-62-109Q-35-113-10-107Q11-103 25-116" fill="none" stroke="#f1c58c" stroke-width="3.2" opacity=".8"/>
+      <path d="M-35-49Q-13-42 15-46" fill="none" stroke="#b47a4e" stroke-width="2.3" opacity=".55"/>
+    </g>
+    <g id="dog-rear-near" display="none"><path data-dog-skin="" d="M-86 -78 Q-70 -98 -54 -78 C-50 -59 -43.12 -47.22 -44.4 -38.22 Q-61 -22 -61.8 -15 Q-46 -7 -48 -2 Q-49 0 -53 0 L-79 0 Q-84 0 -81 -6 Q-77 -18 -63.76 -38.22 C-66.16 -47.22 -90 -58 -86 -78Z" fill="url(#dog-coat-body-v2)"/><path data-dog-edge="" d="M-54 -78 C-50 -59 -43.12 -47.22 -44.4 -38.22 Q-61 -22 -61.8 -15 Q-46 -7 -48 -2 Q-49 0 -53 0 L-79 0 Q-84 0 -81 -6 Q-77 -18 -63.76 -38.22 C-66.16 -47.22 -90 -58 -86 -78" fill="none" stroke="#986647" stroke-width="2.9" stroke-opacity="0.72"/><path data-dog-paw="" d="M-76.36 -14 Q-69 -10 -61.8 -15 Q-46 -7 -48 -2 Q-49 0 -53 0 L-79 0 Q-84 0 -81 -6 Z" fill="#f3dfbb" stroke="#ae8b65" stroke-width="1.2"/><path data-dog-toes="" d="M-63 -1q0-4 2-5M-57 -1q0-3 1-4" fill="none" stroke="#bc9d7a" stroke-width="1.5"/></g>
+    <g id="dog-sit" opacity="0">
+      <path d="M-98-78Q-76-91-58-73C-42-56-55-35-63-22Q-50-20-41-9Q-37-1-49 0H-84Q-98-4-100-25Q-109-48-98-78Z" fill="url(#dog-coat-body-v2)" stroke="#986647" stroke-width="3"/>
+      <path d="M-65-18Q-51-19-41-9Q-36-1-48 0H-82Q-84-6-80-14Z" fill="#f3dfbb"/>
+      <path d="M-50-4l-1-4m-7 4-1-5" fill="none" stroke="#bc9d7a" stroke-width="1.6"/>
+    </g>
+    <g id="dog-front-near" display="none"><path data-dog-skin="" d="M43 -82 Q56 -102 69 -82 C73 -63 61.84 -49.18 60.8 -40.18 Q65.5 -22 64.85 -15 Q76 -7 74 -2 Q73 0 69 0 L49 0 Q44 0 47 -6 Q52.5 -18 45.07 -40.18 C43.12 -49.18 39 -62 43 -82Z" fill="url(#dog-coat-body-v2)"/><path data-dog-edge="" d="M69 -82 C73 -63 61.84 -49.18 60.8 -40.18 Q65.5 -22 64.85 -15 Q76 -7 74 -2 Q73 0 69 0 L49 0 Q44 0 47 -6 Q52.5 -18 45.07 -40.18 C43.12 -49.18 39 -62 43 -82" fill="none" stroke="#986647" stroke-width="2.9" stroke-opacity="0.72"/><path data-dog-paw="" d="M53.019999999999996 -14 Q59 -10 64.85 -15 Q76 -7 74 -2 Q73 0 69 0 L49 0 Q44 0 47 -6 Z" fill="#f3dfbb" stroke="#ae8b65" stroke-width="1.2"/><path data-dog-toes="" d="M62 -1q0-4 2-5M68 -1q0-3 1-4" fill="none" stroke="#bc9d7a" stroke-width="1.5"/></g>
+    <path d="M8 -45Q31 -48 56 -44Q76 -45 78 -37Q78 -31 60 -32L24 -32Q10 -33 8 -45Z" fill="#e7bf91" stroke="#ac7952"/><g id="dog-head" transform="translate(36 -62) rotate(14)">
+      <path d="M-14-38C-32-58-53-44-48-24Q-45-6-31 5L-9-17Z" fill="url(#dog-ear-v2)" stroke="#946344" stroke-width="2.8"/>
+      <!-- The lower cheek overlaps the neck without an outline across the joint. -->
+      <path d="M-29 20C-34 4-33-17-22-34C-10-52 16-58 36-48Q55-39 65-23Q82-25 96-15Q110-8 103 1Q102 7 96 9C80 19 61 21 48 17Q43 27 31 33Q15 38 3 35Q-19 36-29 20Z" fill="url(#dog-coat-head-v2)"/>
+      <path d="M-29 20C-34 4-33-17-22-34C-10-52 16-58 36-48Q55-39 65-23Q82-25 96-15Q110-8 103 1Q102 7 96 9" fill="none" stroke="#986647" stroke-width="3.2"/>
+      <path d="M22-48Q34-35 42-26Q50-18 65-18L67-9Q44-12 34-25Q29-36 22-48Z" fill="#f7e4c1"/>
+       <path id="dog-ear" d="M-11-43Q-28-48-36-34C-43-16-37 7-26 23Q-18 36-8 29C7 15 3-4 12-22Q18-40-11-43Z" fill="url(#dog-ear-v2)" stroke="#946344" stroke-width="2.8"/>
+      <path d="M-26-34Q-35-14-24 13Q-19 25-14 23" fill="none" stroke="#d69e74" stroke-width="2.4"/>
+      <path d="M-12-39Q1-40 6-29" fill="none" stroke="#e5ad7b" stroke-width="2"/>
+      <!-- Upper lip stays attached to the muzzle; the cavity and lower jaw share their animated boundary. -->
+      <path id="dog-open-mouth" d="M48 17C61 21 80 19 96 9C80 19 61 21 48 17Z" fill="#493132" opacity="0"/>
+      <path id="dog-tongue" d="M59 20Q68 21 82 17Q85 20 81 22Q68 25 59 20Z" fill="#ce8384" stroke="#a25e65" stroke-width=".7" opacity="0"/>
+      <path id="dog-tongue-line" d="M68 20Q75 21 79 20" fill="none" stroke="#a96169" stroke-width="1" opacity="0"/>
+      <path id="dog-tooth" d="M87 13Q89 12 92 11L88 18Q87 18 87 13Z" fill="#f8e8d2" opacity="0"/>
+      <path id="dog-jaw" d="M48 17C61 21 80 19 96 9Q98 20 83 28Q65 35 47 30Q39 26 48 17Z" fill="url(#dog-chest-v2)"/>
+      <path id="dog-jaw-outline" d="M96 9Q98 20 83 28Q65 35 47 30Q39 26 48 17" fill="none" stroke="#a77a58" stroke-width="1.8"/>
+      <path d="M41-12C56-18 73-17 91-12Q104-7 103 1Q102 7 96 9C80 19 61 21 48 17Q38 16 36 5Z" fill="url(#dog-chest-v2)"/>
+      <path d="M83-16Q93-19 103-12Q108-5 100 2Q93 7 84 0Q80-7 83-16Z" fill="#493735" stroke="#49352f" stroke-width="1.2"/>
+      <path d="M87-13Q93-16 98-12" fill="none" stroke="#ad8d7b" stroke-width="2.2"/>
+      <path id="dog-lip" d="M48 17C61 21 80 19 96 9Q99 6 99 3" fill="none" stroke="#795343" stroke-width="2.1"/>
+      <path d="M44 15Q46 17 48 17" fill="none" stroke="#a77a58" stroke-width="1.2"/>
+      <g fill="#b68c6f"><circle cx="70" cy="5" r="1.35"/><circle cx="77" cy="8" r="1.25"/><circle cx="67" cy="11" r="1.15"/></g>
+      <g id="dog-eye" display="none">
+        <path d="M30-19Q35-30 44-28Q54-26 57-18Q52-8 43-8Q34-9 30-19Z" fill="#f9ecd7" stroke="#a37251" stroke-width="1.2"/>
+        <ellipse cx="45.4" cy="-18" rx="7.1" ry="8.1" fill="#80583c"/><ellipse cx="47" cy="-18" rx="4.6" ry="5.8" fill="#362a27"/>
+      </g>
+      <circle id="dog-eye-glint" cx="44.2" cy="-21" r="2.15" fill="#fff9eb"/>
+      <path id="dog-lid" d="M31-18Q44-11 56-18" fill="none" stroke="#805641" stroke-width="2.3" opacity="1"/>
+      <path d="M30-34Q41-40 51-34" fill="none" stroke="#9b6a47" stroke-width="2.8"/>
+      <g id="moti-mouth" transform="translate(81 20)"/>
+      <g id="dog-bread" transform="translate(73 18) rotate(-12) scale(.86)" opacity="0"><use href="#roti-shape"/></g>
+    </g>
+    <!-- A collar hides the moving neck overlap, instead of a hard circular head joint. -->
+    <g id="dog-collar" display="none">
+      <path d="M24-82Q47-71 76-86L78-75Q52-60 29-70Z" fill="var(--dog-collar,#6489a3)" stroke="var(--dog-collar-edge,#4f6983)" stroke-width="2"/>
+      <path d="M31-78Q50-68 72-81" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.5"/>
+      <circle cx="62" cy="-72" r="3.1" fill="none" stroke="#c99a53" stroke-width="1.8"/>
+      <path d="M62-69Q69-67 67-60Q64-55 59-59Q54-65 62-69Z" fill="#e8c17a" stroke="#a27c4e" stroke-width="1.7"/>
+    </g>
+  </g>
+</svg>

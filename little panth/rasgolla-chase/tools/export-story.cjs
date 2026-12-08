@@ -65,6 +65,19 @@ const {pathToFileURL} = require('node:url');
       for(const k of slot.headLayers)layers.get(k)?.setAttribute('transform',fr.head);
       const key=id+'/'+view+'/'+name,box=[-245,-435,490,490];
       await bake(key,group.innerHTML,box);
+      if(key==='beeji/left/point'){
+       document.querySelector('#stage').append(group);
+       let tip;
+       for(const path of group.querySelectorAll('[data-action-hand] path')){
+        const length=path.getTotalLength();if(!length)continue;
+        const transform=group.getScreenCTM().inverse().multiply(path.getScreenCTM());
+        for(let i=0;i<=80;i++){
+         const point=path.getPointAtLength(length*i/80).matrixTransform(transform);
+         if(!tip||point.x<tip.x)tip=point;
+        }
+       }
+       grips[key]=[tip.x,tip.y];group.remove();
+      }
       if(['pinku','halwai','chacha'].includes(id)){
        document.querySelector('#stage').append(group);
        const grip=carryingGrip(group,layers.get('torso'),id);
@@ -78,6 +91,7 @@ const {pathToFileURL} = require('node:url');
    for(const [name,markup,box] of [
     ['crate',crateSvg(),[-132,-150,268,165]],['cart',cartSvg(),[-132,-150,268,165]],['cow',cowSvg(),[-132,-150,268,165]],['wheel',wheel(0),[-48,-48,96,96]],
     ['coin',coinSvg,[-12,-12,24,24]],['closed',boxSvg(false),[-42,-44,84,80]],['open',boxSvg(true),[-42,-44,84,80]],
+    ['heldClosed',boxSvg(false,true),[-42,-44,84,80]],['heldOpen',boxSvg(true,true),[-42,-44,84,80]],
     ['train',trainSvg(),[-10,-275,1290,315]],['bareBike',bike().replace(/<g class="wh".*?<\/g><\/g>/g,''),[-145,-170,270,230]],
     ['gate','<g '+O+'><path d="M0 800V560" stroke-width="12"/><rect x="-18" y="520" width="36" height="52" rx="6" fill="#2a2a30"/></g>',[-24,514,48,296]],
     ['boom','<g '+O+'><rect x="0" y="-8" width="230" height="16" fill="#fffaf0"/>'+[0,1,2,3].map(i=>'<rect x="'+(20+i*52)+'" y="-8" width="26" height="16" fill="#c4452d"/>').join('')+'</g>',[-4,-12,239,24]]

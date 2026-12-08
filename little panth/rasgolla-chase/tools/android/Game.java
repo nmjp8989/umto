@@ -26,6 +26,6 @@ public class Game extends Activity {
             }
         });
         setContentView(game);
-        game.loadUrl("https://appassets.androidplatform.net/little%20panth/rasgolla-chase/ink-preview.html");
+        game.loadUrl("https://appassets.androidplatform.net/little%20panth/rasgolla-chase/index.html");
     }
 }

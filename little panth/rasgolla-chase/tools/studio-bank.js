@@ -18,7 +18,7 @@ function loadFarSideBank(){
     pinku:['kid-sidak',{shirt:'crew',bodyType:'child'}],
     tuni:['kid-meher',{shirt:'kurtaChunni',shirtColour:'#d9487b',bottom:'salwar',trouserColour:'#305e60',bodyType:'short'}],
     beeji:['elder-bibi-ji',{}],
-    chacha:['adult-harpreet',{skinColour:'#c79559',shirt:'crew',shirtColour:'#e8dcc0',trouserColour:'#5b4a3a',headwearColour:'#c4452d',bodyType:'classic'}],
+    chacha:['kalu-rasgolla-chase',{}],
     halwai:['elder-baldev',{shirt:'crew',shirtColour:'#fffaf0',trouserColour:'#e8e1cd',headwearColour:'#f2a93b',bodyType:'classic'}]
    };
    const reactions={happy:'smile',celebrate:'celebrate',concern:'sad',wonder:'shrug',alarm:'stop',point:'point'};
@@ -27,7 +27,7 @@ function loadFarSideBank(){
    const result={};
    for(const [id,[preset,changes]] of Object.entries(defs)){
     result[id]={};
-    for(const view of ['left','right']){
+    for(const view of id==='chacha'?['left','right','profileRight']:['left','right']){
      const actor=w.newSceneActor(preset,0);
      actor.view=view;Object.assign(actor.appearance,changes,{visualStyle:'farside',framing:'full',pose:'relaxed'});
      const base=w.createSceneActor(actor,serial++);
@@ -38,7 +38,7 @@ function loadFarSideBank(){
      const cloth=pinned?['headwearBack','headwearFront']:[];
      const headLayers=['hairBack','headwearBack','earLeft','earRight','eyebrowGroup','eyeGroup','noseGroup','beardGroup','moustacheGroup','mouthGroup','glassesGroup','frontHair','headwearFront','face'].filter(k=>!cloth.includes(k));
      const slot={base:base.svg.outerHTML,frames:{},headLayers};result[id][view]=slot;
-     for(const key of keys){
+     for(const key of view==='profileRight'?['idle']:keys){
       const copy=base.svg.cloneNode(true);
       const layers=Object.fromEntries([...copy.querySelectorAll('[data-scene-layer]')].map(e=>[e.dataset.sceneLayer,e]));
       const scope={querySelector:s=>copy.querySelector(s.replace(/#torso/g,'[data-scene-layer="torso"]')),querySelectorAll:s=>copy.querySelectorAll(s.replace(/#torso/g,'[data-scene-layer="torso"]'))};
