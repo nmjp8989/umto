@@ -1,0 +1,159 @@
+{
+  "mission": 38,
+  "title": "ਬਘਿਆੜ ਤੇ ਸਾਰਸ",
+  "englishTitle": "The Wolf and the Crane",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Crane",
+    "author": "Aesop",
+    "collection": "The Æsop for Children",
+    "editionYear": 1919,
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling; a gentle, non-graphic depiction of the fable, emphasizing gratitude and keeping promises."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "wolf": "Wolf",
+    "stork": "Crane"
+  },
+  "scenes": [
+    {
+      "id": "trouble",
+      "title": "The wolf is in trouble",
+      "review": "Wide rocky woodland bank; the wolf stops and looks uncomfortable. The small bone is illustrated only as a story prop.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "promise",
+      "title": "A promise of a reward",
+      "review": "The crane lands nearby, the wolf turns toward it and promises a reward.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "help",
+      "title": "The crane helps",
+      "review": "Two-shot, then a close-up on the crane and wolf. The prop emerges in a gentle, non-graphic cartoon action.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "reward",
+      "title": "The crane asks for the promised reward",
+      "review": "The crane asks calmly. Camera alternates between both faces, retaining screen direction.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "leave",
+      "title": "A broken promise",
+      "review": "The wolf turns and walks away. The crane is disappointed, spreads its wings, and takes flight.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "moral",
+      "title": "Keep your promises",
+      "review": "Crane flies above a golden river landscape and settles on the opposite bank; a peaceful wide final shot.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਇੱਕ ਬਘਿਆੜ ਨਦੀ ਦੇ ਕੰਢੇ ਬੈਠਾ ਖਾਣਾ ਖਾ ਰਿਹਾ ਸੀ। ਅਚਾਨਕ ਇੱਕ ਛੋਟੀ ਹੱਡੀ ਉਸ ਦੇ ਗਲੇ ਵਿੱਚ ਫਸ ਗਈ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਬਹੁਤ ਪਰੇਸ਼ਾਨ ਹੋ ਗਿਆ। ਉਸ ਨੇ ਚਾਰੇ ਪਾਸੇ ਵੇਖਿਆ, ਪਰ ਕੋਈ ਵੀ ਉਸ ਦੀ ਮਦਦ ਕਰਨ ਲਈ ਤਿਆਰ ਨਹੀਂ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਉਸੇ ਵੇਲੇ ਇੱਕ ਸਾਰਸ ਉੱਥੋਂ ਲੰਘ ਰਿਹਾ ਸੀ। ਬਘਿਆੜ ਨੇ ਉਸ ਦੀ ਲੰਮੀ ਚੁੰਝ ਵੇਖੀ ਤੇ ਮਦਦ ਲਈ ਬੇਨਤੀ ਕੀਤੀ।"
+    },
+    "s2-2": {
+      "speaker": "wolf",
+      "pa": "ਸਾਰਸ ਭਰਾ, ਜੇ ਤੂੰ ਮੇਰੀ ਇਹ ਮੁਸੀਬਤ ਦੂਰ ਕਰ ਦੇਵੇਂ ਤਾਂ ਮੈਂ ਤੈਨੂੰ ਬਹੁਤ ਵੱਡਾ ਇਨਾਮ ਦੇਵਾਂਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਸਾਰਸ ਨੂੰ ਉਸ ਉੱਤੇ ਤਰਸ ਆ ਗਿਆ। ਉਹ ਧਿਆਨ ਨਾਲ ਨੇੜੇ ਆਇਆ ਅਤੇ ਆਪਣੀ ਲੰਮੀ ਚੁੰਝ ਨਾਲ ਹੱਡੀ ਬਾਹਰ ਕੱਢ ਦਿੱਤੀ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੂੰ ਸੁੱਖ ਦਾ ਸਾਹ ਆਇਆ। ਉਹ ਖੁਸ਼ ਹੋ ਗਿਆ ਅਤੇ ਫਿਰ ਆਰਾਮ ਨਾਲ ਖੜ੍ਹਾ ਹੋ ਗਿਆ।"
+    },
+    "s4-1": {
+      "speaker": "stork",
+      "pa": "ਬਘਿਆੜ ਭਰਾ, ਮੈਂ ਤੇਰੀ ਮਦਦ ਕਰ ਦਿੱਤੀ ਹੈ। ਹੁਣ ਮੇਰਾ ਇਨਾਮ ਕਿੱਥੇ ਹੈ?"
+    },
+    "s4-2": {
+      "speaker": "wolf",
+      "pa": "ਇਨਾਮ? ਤੂੰ ਤਾਂ ਮੇਰੇ ਕੋਲੋਂ ਸਹੀ ਸਲਾਮਤ ਚਲਾ ਜਾ ਰਿਹਾ ਹੈਂ। ਇਹੀ ਤੇਰੇ ਲਈ ਬਹੁਤ ਵੱਡਾ ਇਨਾਮ ਹੈ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਸਾਰਸ ਬਹੁਤ ਹੈਰਾਨ ਹੋਇਆ। ਬਘਿਆੜ ਆਪਣਾ ਵਾਅਦਾ ਭੁੱਲ ਗਿਆ ਸੀ। ਉਹ ਸਾਰਸ ਦਾ ਧੰਨਵਾਦ ਕਰਨ ਦੀ ਥਾਂ ਉੱਥੋਂ ਤੁਰ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਸਾਰਸ ਨੇ ਸੋਚਿਆ ਕਿ ਉਸ ਨੇ ਮਦਦ ਕਰ ਕੇ ਚੰਗਾ ਕੰਮ ਕੀਤਾ ਸੀ, ਪਰ ਬਘਿਆੜ ਨੂੰ ਆਪਣੀ ਗੱਲ ਦਾ ਪੱਕਾ ਰਹਿਣਾ ਚਾਹੀਦਾ ਸੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਜੇ ਕੋਈ ਸਾਡੀ ਮੁਸੀਬਤ ਵੇਲੇ ਮਦਦ ਕਰੇ ਤਾਂ ਸਾਨੂੰ ਉਸ ਦਾ ਦਿਲੋਂ ਧੰਨਵਾਦ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਕਿਸੇ ਨਾਲ ਕੀਤਾ ਵਾਅਦਾ ਕਦੇ ਨਾ ਭੁੱਲੋ। ਨੇਕੀ ਕਰੋ, ਸਮਝਦਾਰੀ ਨਾਲ ਕੰਮ ਲਓ ਅਤੇ ਆਪਣੀ ਬੋਲੀ ਉੱਤੇ ਸਦਾ ਪੱਕੇ ਰਹੋ।"
+    }
+  }
+}
