@@ -61,5 +61,26 @@
     "text": "ਡੱਡੂ ਨੇ ਛਾਲ ਮਾਰੀ ਅਤੇ ਤਲਾਬ ਵਿੱਚ ਇੱਕ ਹਰੇ ਪੱਤੇ ਉੱਤੇ ਜਾ ਬੈਠਾ। ਬਲਦ ਇਹ ਕੰਮ ਨਹੀਂ ਕਰ ਸਕਦਾ ਸੀ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "f16383dac7eeeaba7903df545cfdd10f90cd0bb1915e0185230eb244d018688d",
+    "voice": "Puck",
+    "text": "ਹੁਣ ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ। ਛੋਟਾ ਹੋਣਾ ਕੋਈ ਮਾੜੀ ਗੱਲ ਨਹੀਂ। ਮੈਂ ਤੈਰ ਸਕਦਾ ਹਾਂ ਅਤੇ ਸੋਹਣੀਆਂ ਛਾਲਾਂ ਮਾਰ ਸਕਦਾ ਹਾਂ!",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "eeae0b491e095e23ad3b1ceda8dd390e92379064cdea5b991a5ad8a794c00e8d",
+    "voice": "Aoede",
+    "text": "ਡੱਡੂ ਖੁਸ਼ ਹੋ ਗਿਆ। ਉਸ ਨੇ ਦੂਜਿਆਂ ਵਰਗਾ ਬਣਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਛੱਡ ਦਿੱਤੀ ਅਤੇ ਆਪਣੇ ਗੁਣਾਂ ਦੀ ਕਦਰ ਕਰਨੀ ਸਿੱਖ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "92aae2d4823fee4b75446742981929d6bfdba6e80f1d73424f91c8e2668b3bfc",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਹਰ ਜੀਵ ਦੀ ਆਪਣੀ ਖ਼ਾਸੀਅਤ ਹੁੰਦੀ ਹੈ। ਦੂਜਿਆਂ ਨਾਲ ਆਪਣੀ ਤੁਲਨਾ ਕਰਨ ਦੀ ਥਾਂ ਆਪਣੇ ਗੁਣਾਂ ਨੂੰ ਪਛਾਣੋ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਹੋਰ ਚੰਗਾ ਬਣਾਓ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
   }
 }
