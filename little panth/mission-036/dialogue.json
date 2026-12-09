@@ -1,0 +1,158 @@
+{
+  "mission": 36,
+  "title": "ਰਿੱਛ ਤੇ ਮੱਖੀਆਂ",
+  "englishTitle": "The Bear and the Bees",
+  "score": "orchard",
+  "source": {
+    "title": "The Bear and the Bees",
+    "author": "Aesop",
+    "collection": "The Æsop for Children",
+    "editionYear": 1919,
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for Little Panth; the bear safely wades into the stream."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "bear": "Bear"
+  },
+  "scenes": [
+    {
+      "id": "forest",
+      "title": "A hungry bear enters the forest",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ],
+      "review": "Establish the sunlit woodland and stream; bear walks into frame, sniffing."
+    },
+    {
+      "id": "honey",
+      "title": "The bear finds honey",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ],
+      "review": "Bear approaches, sniffs the hive, then lifts a forepaw toward it."
+    },
+    {
+      "id": "warning",
+      "title": "A bee warns him away",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ],
+      "review": "A single bee flies out and circles near the bear's muzzle; bear recoils and lowers paw."
+    },
+    {
+      "id": "anger",
+      "title": "Anger makes trouble worse",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ],
+      "review": "Bear visibly swipes at the hive. Hive rocks in place, bees emerge from its entrance; no broken limbs or injury.",
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "escape",
+      "title": "The bear runs to the stream",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ],
+      "review": "A swarm follows the running bear. He wades into the stream; water occludes his lower body and ripples expand.",
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "lesson",
+      "title": "A calmer choice",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "review": "Bear sits safely on the far bank, bees return to the hive. Quiet final hold on a peaceful woodland."
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਇੱਕ ਭੁੱਖਾ ਰਿੱਛ ਜੰਗਲ ਵਿੱਚ ਖਾਣਾ ਲੱਭਦਾ ਫਿਰ ਰਿਹਾ ਸੀ। ਉਸ ਨੂੰ ਮਿੱਠੀ ਜਿਹੀ ਖ਼ੁਸ਼ਬੂ ਆਈ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਹੌਲੀ ਹੌਲੀ ਖ਼ੁਸ਼ਬੂ ਦੇ ਪਿੱਛੇ ਤੁਰ ਪਿਆ। ਇੱਕ ਪੁਰਾਣੇ ਦਰੱਖਤ ਵਿੱਚ ਮੱਖੀਆਂ ਦਾ ਛੱਤਾ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਛੱਤੇ ਵਿੱਚ ਬਹੁਤ ਸਾਰਾ ਸ਼ਹਿਦ ਸੀ। ਰਿੱਛ ਨੇ ਆਪਣੀ ਨੱਕ ਛੱਤੇ ਦੇ ਨੇੜੇ ਕੀਤੀ ਤੇ ਪੰਜਾ ਅੱਗੇ ਵਧਾਇਆ।"
+    },
+    "s2-2": {
+      "speaker": "bear",
+      "pa": "ਇੰਨਾ ਮਿੱਠਾ ਸ਼ਹਿਦ! ਅੱਜ ਤਾਂ ਮੇਰੀ ਦਾਵਤ ਹੋਵੇਗੀ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਮੱਖੀ ਬਾਹਰ ਨਿਕਲੀ। ਉਹ ਆਪਣੇ ਘਰ ਦੀ ਰਾਖੀ ਕਰ ਰਹੀ ਸੀ। ਜਦੋਂ ਰਿੱਛ ਹੋਰ ਨੇੜੇ ਆਇਆ ਤਾਂ ਉਸ ਨੇ ਰਿੱਛ ਦੇ ਨੱਕ ਉੱਤੇ ਡੰਗ ਮਾਰਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਰਿੱਛ ਪਿੱਛੇ ਹਟਿਆ ਤੇ ਆਪਣਾ ਨੱਕ ਮਲਣ ਲੱਗ ਪਿਆ। ਪਰ ਥੋੜ੍ਹੀ ਜਿਹੀ ਦਰਦ ਉੱਤੇ ਉਸ ਨੂੰ ਬਹੁਤ ਗੁੱਸਾ ਚੜ੍ਹ ਗਿਆ।"
+    },
+    "s4-1": {
+      "speaker": "bear",
+      "pa": "ਤੂੰ ਮੈਨੂੰ ਡੰਗ ਮਾਰਿਆ? ਹੁਣ ਮੈਂ ਤੈਨੂੰ ਦਿਖਾਉਂਦਾ ਹਾਂ!"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਰਿੱਛ ਨੇ ਗੁੱਸੇ ਵਿੱਚ ਛੱਤੇ ਉੱਤੇ ਪੰਜਾ ਮਾਰਿਆ। ਛੱਤਾ ਹਿੱਲਿਆ ਤੇ ਬਹੁਤ ਸਾਰੀਆਂ ਮੱਖੀਆਂ ਇਕੱਠੀਆਂ ਬਾਹਰ ਨਿਕਲ ਆਈਆਂ। ਹੁਣ ਉਹ ਆਪਣੇ ਘਰ ਨੂੰ ਬਚਾਉਣ ਲੱਗੀਆਂ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਰਿੱਛ ਘਬਰਾ ਗਿਆ। ਉਹ ਜਿੰਨੀ ਤੇਜ਼ੀ ਨਾਲ ਦੌੜ ਸਕਦਾ ਸੀ, ਨਦੀ ਵੱਲ ਦੌੜਿਆ। ਮੱਖੀਆਂ ਉਸ ਦੇ ਪਿੱਛੇ ਪਿੱਛੇ ਉੱਡਣ ਲੱਗੀਆਂ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਨਦੀ ਦੇ ਠੰਢੇ ਪਾਣੀ ਵਿੱਚ ਉਤਰ ਗਿਆ। ਕੁਝ ਚਿਰ ਬਾਅਦ ਮੱਖੀਆਂ ਆਪਣੇ ਛੱਤੇ ਵੱਲ ਮੁੜ ਗਈਆਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਰਿੱਛ ਨੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ। ਉਸ ਨੇ ਸੋਚਿਆ, ਜੇ ਮੈਂ ਪਹਿਲਾਂ ਹੀ ਚੁੱਪਚਾਪ ਤੁਰ ਜਾਂਦਾ ਤਾਂ ਇੰਨੀ ਮੁਸੀਬਤ ਨਾ ਪੈਂਦੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਗੁੱਸੇ ਵਿੱਚ ਕੀਤਾ ਕੰਮ ਅਕਸਰ ਛੋਟੀ ਮੁਸੀਬਤ ਨੂੰ ਵੱਡਾ ਬਣਾ ਦਿੰਦਾ ਹੈ। ਸ਼ਾਂਤ ਰਹਿ ਕੇ ਸੋਚਣਾ ਹੀ ਸਮਝਦਾਰੀ ਹੈ।"
+    }
+  }
+}
