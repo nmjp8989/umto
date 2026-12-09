@@ -9,6 +9,7 @@ The optional Gurbani clip is a synthetic recitation.
 from __future__ import annotations
 import argparse
 import base64
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import os
@@ -82,11 +83,13 @@ def main():
  p.add_argument("--mission", default="mission-001", metavar="mission-NNN")
  p.add_argument("--model", choices=TTS_MODELS, default=MODEL)
  p.add_argument("--max-new-lines",type=int,default=100,help="Hard limit on billed requests in one run.")
+ p.add_argument("--request-delay",type=float,default=1.0,help="Minimum pause before every Gemini request, in seconds.")
  p.add_argument("--dry-run",action="store_true")
  p.add_argument("--include-sacred-draft",action="store_true",help="Include a synthetic recitation of the Japji Sahib line.")
  args=p.parse_args()
  if not re.fullmatch(r"mission-[0-9]{3}",args.mission):p.error("--mission must be in the form mission-NNN")
  if not (1<=args.max_new_lines<=100):p.error("--max-new-lines must be between 1 and 100")
+ if not 1<=args.request_delay<=60:p.error("--request-delay must be between 1 and 60 seconds")
  mission=ROOT/"little panth"/args.mission
  AUDIO=mission/"audio"
  STATE=AUDIO/"generation-manifest.json"
@@ -139,6 +142,8 @@ def main():
    name,key=keys[index]
    rotate=False
    for attempt in range(2):
+    # Pace every actual request, including credential/model retries.
+    time.sleep(args.request_delay)
     req=urllib.request.Request(url,data=request_bytes,
         headers={"Content-Type":"application/json","x-goog-api-key":key},method="POST")
     try:
@@ -148,6 +153,24 @@ def main():
     except urllib.error.HTTPError as error:
      status=error.code
      # Avoid logging exception bodies: diagnostic text might contain sensitive details.
+     if status==429 and attempt==0:
+      # Retry once on the same credential after a meaningful cooldown.
+      # Retry-After can be a number of seconds or an HTTP date.
+      retry_after=error.headers.get("Retry-After","") if error.headers else ""
+      delay=15.0
+      if retry_after:
+       try:
+        delay=max(delay,float(retry_after))
+       except ValueError:
+        try:
+         delay=max(delay,parsedate_to_datetime(retry_after).timestamp()-time.time())
+        except (TypeError,ValueError,OverflowError):
+         pass
+      if delay>300:
+       raise RuntimeError(f"{id}: Gemini requested a cooldown longer than five minutes; retry later.") from None
+      print(f"{id}: HTTP 429; cooling down {delay:.0f} seconds before one retry.",flush=True)
+      time.sleep(delay)
+      continue
      if status in (401,403,429):
       print(f"{id}: {name} returned HTTP {status}; trying the next configured credential.",flush=True)
       rotate=True
