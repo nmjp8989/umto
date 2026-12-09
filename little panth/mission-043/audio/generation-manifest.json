@@ -1,0 +1,79 @@
+{
+  "s1-1": {
+    "hash": "2accda95e2f669e65457279c6b3041812a56a8c724cb1ea22604bc688d6e066c",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਇੱਕ ਮੋਰ ਝੀਲ ਦੇ ਕੰਢੇ ਟਹਿਲ ਰਿਹਾ ਸੀ। ਸਵੇਰ ਦਾ ਸਮਾਂ ਸੀ ਅਤੇ ਚਾਰੇ ਪਾਸੇ ਹਰੇ ਭਰੇ ਦਰੱਖਤ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "a53bae6b4714b5214c484fbfd5f52d317e64c9f8c766637f212d32f9165b6a1d",
+    "voice": "Aoede",
+    "text": "ਉਸੇ ਵੇਲੇ ਇੱਕ ਸਾਰਸ ਵੀ ਉੱਥੇ ਆ ਪਹੁੰਚਿਆ। ਦੋਵੇਂ ਪੰਛੀ ਇੱਕ ਦੂਜੇ ਦੇ ਨੇੜੇ ਆ ਕੇ ਰੁਕ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "b1e3eefe49b4d3aaf1c63baaf0d85d1dd2b6bf6cfe98e8347eff667ee23a11d4",
+    "voice": "Aoede",
+    "text": "ਮੋਰ ਨੇ ਆਪਣੇ ਰੰਗ ਬਿਰੰਗੇ ਖੰਭ ਖੋਲ੍ਹ ਲਏ। ਸੂਰਜ ਦੀ ਰੌਸ਼ਨੀ ਵਿੱਚ ਉਸ ਦੇ ਖੰਭਾਂ ਦੇ ਸੋਹਣੇ ਰੰਗ ਚਮਕਣ ਲੱਗ ਪਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "39660686b2bff4f87113e364918da7f7d60dc89d92bc9be6310669ab309cc256",
+    "voice": "Puck",
+    "text": "ਵੇਖ ਸਾਰਸ ਭਰਾ, ਮੇਰੇ ਖੰਭ ਕਿੰਨੇ ਸੋਹਣੇ ਹਨ! ਤੇਰੇ ਖੰਭ ਤਾਂ ਸਾਦੇ ਜਿਹੇ ਹਨ। ਕੀ ਤੇਰੇ ਕੋਲ ਮੇਰੇ ਵਰਗੀ ਸੁੰਦਰਤਾ ਹੈ?",
+    "speaker": "peacock",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "d1e5d146ad43e724c474d3b9f571b20df336d82f745a646f3875fdf53e963178",
+    "voice": "Aoede",
+    "text": "ਸਾਰਸ ਨੇ ਮੋਰ ਦੀ ਗੱਲ ਸੁਣੀ। ਉਸ ਨੇ ਗੁੱਸਾ ਨਹੀਂ ਕੀਤਾ, ਸਗੋਂ ਮੁਸਕਰਾ ਕੇ ਬੜੇ ਪਿਆਰ ਨਾਲ ਜਵਾਬ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "1991f665e01325e05d8fe480f3f672bf72fa6405e36307b40a6a1ce4f9533c97",
+    "voice": "Charon",
+    "text": "ਤੇਰੇ ਖੰਭ ਸੱਚਮੁੱਚ ਬਹੁਤ ਸੋਹਣੇ ਹਨ, ਮੋਰ ਭਰਾ। ਪਰ ਮੇਰੇ ਖੰਭ ਮੈਨੂੰ ਦੂਰ ਦੂਰ ਤੱਕ ਉੱਡਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।",
+    "speaker": "stork",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "2e90731fbed8bf2766e00d4ba02181cc6639e0a27403f5c8bc8c6f115312eeb9",
+    "voice": "Aoede",
+    "text": "ਇਹ ਕਹਿ ਕੇ ਸਾਰਸ ਨੇ ਆਪਣੇ ਵੱਡੇ ਖੰਭ ਖੋਲ੍ਹੇ ਅਤੇ ਅਸਮਾਨ ਵੱਲ ਉੱਡ ਪਿਆ। ਮੋਰ ਉਸ ਨੂੰ ਬੜੀ ਹੈਰਾਨੀ ਨਾਲ ਵੇਖਦਾ ਰਿਹਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "865e8cac9ac0c07349c6ef984dff3be066a27bb6757e56ac672c13bfff2108e2",
+    "voice": "Aoede",
+    "text": "ਸਾਰਸ ਝੀਲ ਦੇ ਉੱਪਰੋਂ ਉੱਡਦਾ ਹੋਇਆ ਦੂਰ ਪਹਾੜੀਆਂ ਵੱਲ ਚਲਾ ਗਿਆ। ਉਸ ਦੇ ਸਾਦੇ ਖੰਭ ਉਸ ਲਈ ਬਹੁਤ ਕੀਮਤੀ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "8a0454a1558b3b1319be536a2ceb718aa9835e53ed80ae69273e1c438c2f2aad",
+    "voice": "Puck",
+    "text": "ਹੁਣ ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ। ਹਰ ਕਿਸੇ ਵਿੱਚ ਕੋਈ ਨਾ ਕੋਈ ਖ਼ਾਸ ਗੁਣ ਹੁੰਦਾ ਹੈ। ਸਿਰਫ਼ ਸੁੰਦਰਤਾ ਉੱਤੇ ਮਾਣ ਨਹੀਂ ਕਰਨਾ ਚਾਹੀਦਾ।",
+    "speaker": "peacock",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "d6172d57093ee2ca8fb38ae3330bbf6c94fdf39abe26ed70ade27853d2625f56",
+    "voice": "Aoede",
+    "text": "ਮੋਰ ਨੇ ਸਾਰਸ ਦੀ ਗੱਲ ਯਾਦ ਰੱਖੀ। ਉਸ ਨੇ ਆਪਣੇ ਸੋਹਣੇ ਖੰਭਾਂ ਦੀ ਕਦਰ ਕੀਤੀ ਅਤੇ ਦੂਜਿਆਂ ਦੇ ਗੁਣਾਂ ਦਾ ਸਤਿਕਾਰ ਕਰਨਾ ਸਿੱਖ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "668d60ca2547180dd3fc35878fffb9b573370cc7dd85c3017235a3482b7baa29",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਹਰ ਕੋਈ ਆਪਣੇ ਆਪ ਵਿੱਚ ਖ਼ਾਸ ਹੁੰਦਾ ਹੈ। ਕਿਸੇ ਦਾ ਮਜ਼ਾਕ ਉਡਾਉਣ ਦੀ ਥਾਂ ਉਸ ਦੇ ਚੰਗੇ ਗੁਣਾਂ ਨੂੰ ਪਛਾਣੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
