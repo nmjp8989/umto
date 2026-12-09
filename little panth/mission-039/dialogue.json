@@ -1,0 +1,159 @@
+{
+  "mission": 39,
+  "title": "ਘੋੜਾ ਤੇ ਖੋਤਾ",
+  "englishTitle": "The Horse and the Donkey",
+  "score": "orchard",
+  "source": {
+    "title": "The Horse and the Ass",
+    "author": "Aesop",
+    "collection": "The Æsop for Children",
+    "editionYear": 1919,
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling with a child-friendly ending: the exhausted donkey rests and the horse learns to share a burden."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "horse": "Horse",
+    "donkey": "Donkey"
+  },
+  "scenes": [
+    {
+      "id": "road",
+      "title": "A journey to the market",
+      "review": "Establish a sunlit country lane, distant farm buildings and two animals walking in the same direction. Donkey carries two tied sacks; horse is unladen.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "request",
+      "title": "A small request",
+      "review": "Track the tired donkey, which slows and lowers its head. Horse pauses ahead; the camera moves to a two-shot.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "refusal",
+      "title": "The horse refuses",
+      "review": "Close on the horse as it refuses, then track its departure. The donkey stays behind with the sacks.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "stop",
+      "title": "The donkey needs a rest",
+      "review": "Donkey comes to a complete stop at a shady tree; horse looks back. Show bags resting safely on the ground after the owner unloads them, without depicting injury.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "learn",
+      "title": "The horse learns his lesson",
+      "review": "Cut on the narration to the horse carrying both sacks, then show the donkey walking alongside. Horse lowers head and speaks regretfully.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "together",
+      "title": "Share the burden",
+      "review": "Both animals walk together into a warm late-afternoon village approach. Finish with a wide composition.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਇੱਕ ਘੋੜਾ ਅਤੇ ਇੱਕ ਖੋਤਾ ਆਪਣੇ ਮਾਲਕ ਨਾਲ ਪਿੰਡ ਤੋਂ ਸ਼ਹਿਰ ਵੱਲ ਜਾ ਰਹੇ ਸਨ। ਰਸਤਾ ਲੰਮਾ ਸੀ ਅਤੇ ਧੁੱਪ ਤੇਜ਼ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਖੋਤੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਅਨਾਜ ਦੀਆਂ ਦੋ ਭਾਰੀਆਂ ਬੋਰੀਆਂ ਸਨ। ਘੋੜਾ ਬਿਨਾਂ ਕਿਸੇ ਭਾਰ ਦੇ ਆਰਾਮ ਨਾਲ ਤੁਰ ਰਿਹਾ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਥੋੜ੍ਹੀ ਦੂਰ ਜਾ ਕੇ ਖੋਤਾ ਥੱਕ ਗਿਆ। ਉਸ ਦੀਆਂ ਲੱਤਾਂ ਕੰਬਣ ਲੱਗੀਆਂ ਅਤੇ ਉਸ ਨੇ ਘੋੜੇ ਨੂੰ ਆਵਾਜ਼ ਮਾਰੀ।"
+    },
+    "s2-2": {
+      "speaker": "donkey",
+      "pa": "ਭਰਾ, ਮੇਰੀ ਇੱਕ ਬੋਰੀ ਚੁੱਕ ਲੈ। ਜੇ ਆਪਾਂ ਭਾਰ ਵੰਡ ਲਈਏ ਤਾਂ ਦੋਵੇਂ ਆਰਾਮ ਨਾਲ ਸ਼ਹਿਰ ਪਹੁੰਚ ਜਾਵਾਂਗੇ।"
+    },
+    "s3-1": {
+      "speaker": "horse",
+      "pa": "ਮੈਂ ਤੇਰਾ ਭਾਰ ਕਿਉਂ ਚੁੱਕਾਂ? ਇਹ ਤੇਰਾ ਕੰਮ ਹੈ। ਤੂੰ ਆਪਣਾ ਰਾਹ ਵੇਖ, ਮੈਂ ਆਪਣਾ ਰਾਹ ਵੇਖਾਂਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਇਹ ਆਖ ਕੇ ਘੋੜਾ ਅੱਗੇ ਤੁਰ ਪਿਆ। ਵਿਚਾਰਾ ਖੋਤਾ ਹੌਲੀ ਹੌਲੀ ਉਸ ਦੇ ਪਿੱਛੇ ਚੱਲਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦਾ ਰਿਹਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਅਖ਼ੀਰ ਖੋਤੇ ਤੋਂ ਹੋਰ ਤੁਰਿਆ ਨਾ ਗਿਆ। ਉਹ ਇੱਕ ਦਰੱਖਤ ਦੀ ਛਾਂ ਹੇਠ ਰੁਕ ਗਿਆ ਅਤੇ ਪਾਣੀ ਪੀ ਕੇ ਆਰਾਮ ਕਰਨ ਲੱਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਮਾਲਕ ਨੇ ਖੋਤੇ ਦੀਆਂ ਦੋਵੇਂ ਬੋਰੀਆਂ ਉਤਾਰ ਦਿੱਤੀਆਂ। ਹੁਣ ਸਾਰਾ ਅਨਾਜ ਘੋੜੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਰੱਖਣਾ ਪਿਆ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਹੁਣ ਘੋੜੇ ਨੂੰ ਪਤਾ ਲੱਗਿਆ ਕਿ ਬੋਰੀਆਂ ਕਿੰਨੀਆਂ ਭਾਰੀਆਂ ਸਨ। ਉਹ ਸ਼ਰਮਿੰਦਾ ਹੋਇਆ ਅਤੇ ਖੋਤੇ ਕੋਲੋਂ ਮੁਆਫ਼ੀ ਮੰਗਣ ਲੱਗਾ।"
+    },
+    "s5-2": {
+      "speaker": "horse",
+      "pa": "ਭਰਾ, ਜੇ ਮੈਂ ਪਹਿਲਾਂ ਤੇਰੀ ਥੋੜ੍ਹੀ ਜਿਹੀ ਮਦਦ ਕਰ ਦਿੰਦਾ ਤਾਂ ਅੱਜ ਮੈਨੂੰ ਸਾਰਾ ਭਾਰ ਇਕੱਲਿਆਂ ਨਾ ਚੁੱਕਣਾ ਪੈਂਦਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਉਸ ਨੂੰ ਮੁਆਫ਼ ਕਰ ਦਿੱਤਾ। ਦੋਵੇਂ ਇਕੱਠੇ ਤੁਰ ਪਏ ਅਤੇ ਸ਼ਾਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ ਟਿਕਾਣੇ ਉੱਤੇ ਪਹੁੰਚ ਗਏ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਜਦੋਂ ਕੋਈ ਮੁਸੀਬਤ ਵਿੱਚ ਹੋਵੇ ਤਾਂ ਉਸ ਦਾ ਸਾਥ ਦਿਓ। ਮਿਲ ਕੇ ਕੰਮ ਕਰਨ ਨਾਲ ਔਖਾ ਰਸਤਾ ਵੀ ਸੌਖਾ ਹੋ ਜਾਂਦਾ ਹੈ।"
+    }
+  }
+}
