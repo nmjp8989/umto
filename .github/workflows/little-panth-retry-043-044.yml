@@ -1,0 +1,95 @@
+name: Little Panth retry incomplete narration 043-044
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/little-panth-retry-043-044.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: little-panth-retry-043-044
+  cancel-in-progress: false
+jobs:
+  voices:
+    name: Retry Mission ${{ matrix.mission }} missing voices
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mission: ['043', '044']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate the 12 Punjabi dialogue lines
+        run: |
+          python - <<'PY'
+          import json, runpy
+          from pathlib import Path
+          data=json.loads(Path('little panth/mission-${{ matrix.mission }}/dialogue.json').read_text())
+          ids=[x for scene in data['scenes'] for x in scene['lines']]
+          assert len(data['scenes'])==6 and len(ids)==len(set(ids))==12
+          assert set(ids)==set(data['lines'])
+          assert all(data['lines'][i]['speaker'] in data['speakers'] for i in ids)
+          voices=runpy.run_path('tools/build_little_panth_audio.py')['VOICES']
+          assert all(data['lines'][i]['speaker'] in voices for i in ids)
+          PY
+          python tools/build_little_panth_audio.py --mission mission-${{ matrix.mission }} --dry-run
+      - name: Install audio and alignment tools
+        run: python -m pip install --disable-pip-version-check imageio-ffmpeg numpy sherpa-onnx==1.13.0
+      - name: Record only missing Gemini Punjabi clips
+        env:
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if python tools/build_little_panth_audio.py --mission mission-${{ matrix.mission }} --model gemini-3.8-flash-lite-tts ||
+              python tools/build_little_panth_audio.py --mission mission-${{ matrix.mission }}; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then sleep 55; fi
+          done
+          exit 1
+      - name: Align recorded Punjabi words
+        run: |
+          base=https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main
+          curl -fL --retry 3 "$base/pa/model.int8.onnx" -o /tmp/lp${{ matrix.mission }}-pa.onnx
+          curl -fL --retry 3 "$base/tokens.txt" -o /tmp/lp${{ matrix.mission }}-tokens.txt
+          python tools/little-panth-004-align.py /tmp/lp${{ matrix.mission }}-pa.onnx /tmp/lp${{ matrix.mission }}-tokens.txt --mission mission-${{ matrix.mission }}
+      - name: Verify all 12 recorded clips and aligned words
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('little panth/mission-${{ matrix.mission }}')
+          lines=json.loads((root/'dialogue.json').read_text())['lines']
+          m=json.loads((root/'audio/generation-manifest.json').read_text())
+          t=json.loads((root/'audio/word-timings.json').read_text())
+          for i,line in lines.items():
+              assert (root/'audio'/f'{i}.mp3').stat().st_size>2048,i
+              assert m[i]['text']==line['pa'],i
+              assert t[i]['dialogueHash']==m[i]['hash'],i
+              assert len(t[i]['words'])==len(line['pa'].split()),i
+          print('All 12 recorded and word-aligned Punjabi clips verified.')
+          PY
+      - name: Save only Mission ${{ matrix.mission }} audio cache
+        if: always()
+        run: |
+          test -d 'little panth/mission-${{ matrix.mission }}/audio' || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'little panth/mission-${{ matrix.mission }}/audio/'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record and align Punjabi voices for Little Panth Mission ${{ matrix.mission }}'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
