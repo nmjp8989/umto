@@ -1,0 +1,157 @@
+{
+  "mission": 44,
+  "title": "ਬਿਮਾਰ ਸ਼ੇਰ ਤੇ ਲੂੰਬੜੀ",
+  "englishTitle": "The Sick Lion and the Fox",
+  "score": "orchard",
+  "source": {
+    "title": "The Sick Lion and the Fox",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling; the danger is implied through tracks rather than depicting harm. Emphasizes observation and caution."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "lion": "Lion",
+    "fox": "Fox"
+  },
+  "scenes": [
+    {
+      "id": "cave",
+      "title": "The old lion's plan",
+      "review": "A shaded rocky hillside with a cave opening. The old lion rests just inside the entrance and opens his eyes thoughtfully.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "visitors",
+      "title": "The curious fox arrives",
+      "review": "The fox walks up a winding trail toward the cave and pauses a safe distance away. Several sets of footprints mark the dusty ground.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "invitation",
+      "title": "Come inside",
+      "review": "The lion raises his head and speaks from the shaded cave entrance. The fox listens from the open path, with ample separation between the two characters.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "tracks",
+      "title": "Footprints tell a story",
+      "review": "Camera pans down from the fox's lowered head to the footprints leading into the cave. The tracks all point in the same direction.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "wisdom",
+      "title": "A wise decision",
+      "review": "The fox takes a cautious step back. The lion looks disappointed as she politely declines his invitation and turns away.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Look before you leap",
+      "review": "The fox walks away along the sunny woodland path. The lion remains inside his cave. End with a peaceful wide shot.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਜੰਗਲ ਵਿੱਚ ਇੱਕ ਬੁੱਢਾ ਸ਼ੇਰ ਰਹਿੰਦਾ ਸੀ। ਹੁਣ ਉਸ ਵਿੱਚ ਪਹਿਲਾਂ ਵਰਗੀ ਤਾਕਤ ਨਹੀਂ ਸੀ ਰਹੀ ਅਤੇ ਉਸ ਨੂੰ ਭੋਜਨ ਲੱਭਣ ਵਿੱਚ ਮੁਸ਼ਕਲ ਆਉਂਦੀ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਉਸ ਨੇ ਇੱਕ ਚਾਲ ਸੋਚੀ। ਉਸ ਨੇ ਸਾਰੇ ਜਾਨਵਰਾਂ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜਿਆ ਕਿ ਉਹ ਬਿਮਾਰ ਹੈ ਅਤੇ ਉਸ ਨੂੰ ਮਿਲਣ ਲਈ ਆਉਣ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਕੁਝ ਜਾਨਵਰ ਸ਼ੇਰ ਨੂੰ ਮਿਲਣ ਲਈ ਉਸ ਦੀ ਗੁਫ਼ਾ ਵਿੱਚ ਗਏ। ਇੱਕ ਦਿਨ ਇੱਕ ਸਿਆਣੀ ਲੂੰਬੜੀ ਵੀ ਉਸ ਗੁਫ਼ਾ ਕੋਲ ਆ ਪਹੁੰਚੀ।"
+    },
+    "s2-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਗੁਫ਼ਾ ਦੇ ਬਾਹਰ ਹੀ ਰੁਕ ਗਈ। ਉਸ ਨੇ ਅੰਦਰ ਜਾਣ ਦੀ ਬਜਾਏ ਪਹਿਲਾਂ ਆਪਣੇ ਆਲੇ ਦੁਆਲੇ ਧਿਆਨ ਨਾਲ ਵੇਖਿਆ।"
+    },
+    "s3-1": {
+      "speaker": "lion",
+      "pa": "ਲੂੰਬੜੀ ਭੈਣੇ, ਤੂੰ ਬਾਹਰ ਕਿਉਂ ਖੜ੍ਹੀ ਹੈਂ? ਅੰਦਰ ਆ ਜਾ। ਮੇਰੇ ਕੋਲ ਬੈਠ ਕੇ ਮੇਰਾ ਹਾਲ ਚਾਲ ਪੁੱਛ ਲੈ।"
+    },
+    "s3-2": {
+      "speaker": "fox",
+      "pa": "ਸ਼ੇਰ ਮਹਾਰਾਜ, ਮੈਂ ਤੁਹਾਡਾ ਹਾਲ ਪੁੱਛਣ ਹੀ ਆਈ ਹਾਂ। ਪਰ ਮੈਨੂੰ ਇੱਥੇ ਕੁਝ ਅਜੀਬ ਜਿਹਾ ਦਿਖਾਈ ਦੇ ਰਿਹਾ ਹੈ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਨੇ ਜ਼ਮੀਨ ਉੱਤੇ ਪੈਰਾਂ ਦੇ ਨਿਸ਼ਾਨ ਵੇਖੇ। ਸਾਰੇ ਨਿਸ਼ਾਨ ਗੁਫ਼ਾ ਦੇ ਅੰਦਰ ਵੱਲ ਜਾ ਰਹੇ ਸਨ, ਪਰ ਬਾਹਰ ਆਉਣ ਵਾਲਾ ਕੋਈ ਨਿਸ਼ਾਨ ਨਹੀਂ ਸੀ।"
+    },
+    "s4-2": {
+      "speaker": "fox",
+      "pa": "ਮਹਾਰਾਜ, ਇੰਨੇ ਸਾਰੇ ਜਾਨਵਰ ਅੰਦਰ ਗਏ ਹਨ। ਪਰ ਕਿਸੇ ਦੇ ਵੀ ਵਾਪਸ ਆਉਣ ਦੇ ਨਿਸ਼ਾਨ ਕਿਉਂ ਨਹੀਂ ਹਨ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਸ਼ੇਰ ਕੋਲ ਇਸ ਗੱਲ ਦਾ ਕੋਈ ਜਵਾਬ ਨਹੀਂ ਸੀ। ਲੂੰਬੜੀ ਸਮਝ ਗਈ ਕਿ ਉਸ ਨੂੰ ਅੰਦਰ ਬੁਲਾਉਣ ਪਿੱਛੇ ਸ਼ੇਰ ਦੀ ਕੋਈ ਚਾਲ ਹੈ।"
+    },
+    "s5-2": {
+      "speaker": "fox",
+      "pa": "ਮੈਂ ਤੁਹਾਡੇ ਲਈ ਚੰਗੀ ਸਿਹਤ ਦੀ ਕਾਮਨਾ ਕਰਦੀ ਹਾਂ। ਪਰ ਜਦੋਂ ਤੱਕ ਮੈਨੂੰ ਸੱਚਾਈ ਪਤਾ ਨਹੀਂ ਲੱਗਦੀ, ਮੈਂ ਗੁਫ਼ਾ ਦੇ ਅੰਦਰ ਨਹੀਂ ਜਾਵਾਂਗੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਆਪਣੀ ਸਿਆਣਪ ਨਾਲ ਮੁਸੀਬਤ ਤੋਂ ਬਚ ਗਈ। ਉਸ ਨੇ ਜਲਦਬਾਜ਼ੀ ਕਰਨ ਦੀ ਥਾਂ ਪਹਿਲਾਂ ਸੋਚਿਆ ਅਤੇ ਫਿਰ ਸਹੀ ਫ਼ੈਸਲਾ ਕੀਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਕੋਈ ਵੀ ਕੰਮ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਾਲਾਤ ਨੂੰ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸਮਝੋ। ਸਾਵਧਾਨੀ ਅਤੇ ਸੋਚ ਸਮਝ ਕੇ ਲਿਆ ਫ਼ੈਸਲਾ ਸਾਨੂੰ ਕਈ ਮੁਸੀਬਤਾਂ ਤੋਂ ਬਚਾ ਸਕਦਾ ਹੈ।"
+    }
+  }
+}
