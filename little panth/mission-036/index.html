@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff6e5">
   <meta name="robots" content="noindex">
-  <meta name="mission-revision" content="bear-bees-audio-4">
+  <meta name="mission-revision" content="bear-bees-camera-5">
   <meta name="description" content="ਰਿੱਛ ਤੇ ਮੱਖੀਆਂ. An animated Punjabi read-along of Aesop's fable about a hungry bear, a hive, and staying calm.">
   <title>Little Panth XXXVI · ਰਿੱਛ ਤੇ ਮੱਖੀਆਂ</title>
   <link rel="stylesheet" href="../mission-004/style.css?v=gentle-reading-12pct">
@@ -16,14 +16,14 @@
   <script>window.UmtoAnimalRigs = {};</script>
   <script defer src="../../animals/woodland-rig.js?v=woodland-portrait-20261129-11"></script>
   <script defer src="../../animals/small-flyers-rig.js?v=small-flyers-20261129-13"></script>
-  <script defer src="stage.js?v=bear-bees-library-2"></script>
+  <script defer src="stage.js?v=bear-bees-camera-5"></script>
   <script defer src="../mission-005/sound.js?v=well2"></script>
   <script defer src="../mission-005/review.js?v=well2"></script>
-  <script defer src="player.js?v=bear-bees-audio-4"></script>
+  <script defer src="player.js?v=bear-bees-camera-5"></script>
 <style>#movie[data-voice-status="incomplete"]:after{content:"Animation preview · Punjabi narration pending";position:absolute;bottom:8px;left:8px;z-index:5;font:11px system-ui;background:#fff8e4e8;color:#55422e;padding:6px 9px;border-radius:6px;pointer-events:none}
-#listen-story{position:absolute;z-index:8;right:12px;bottom:12px;max-width:calc(100% - 24px);padding:10px 16px;border:1px solid #9b632d;border-radius:999px;background:#fff6df;color:#513716;font:bold 14px system-ui;cursor:pointer;box-shadow:0 2px 8px #0003}#listen-story[hidden]{display:none!important}#listen-story:focus-visible{outline:3px solid #efac46;outline-offset:3px}
 
-#audio-diagnostics{position:absolute;left:12px;top:12px;z-index:10;max-width:calc(100% - 24px);background:#fff8ebee;color:#513716;padding:6px 8px;border-radius:7px;font:12px system-ui}#audio-diagnostics[hidden]{display:none!important}#audio-diagnostics a{color:#513716}#listen-story{bottom:18px;right:50%;transform:translateX(50%);width:max-content;max-width:calc(100% - 24px);padding:13px 18px;text-align:center;white-space:normal}
+
+#movie[data-audio-playback="awaiting-tap"],#movie[data-audio-playback="blocked"]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -31,8 +31,6 @@
   <main class="book" id="book" data-layout="spread" aria-label="ਰਿੱਛ ਤੇ ਮੱਖੀਆਂ">
     <section class="page art-page" aria-label="ਐਨੀਮੇਸ਼ਨ">
       <div id="movie" class="movie" role="group" aria-label="ਕਹਾਣੀ ਸੁਣਨ ਲਈ ਤਸਵੀਰ ਉੱਤੇ ਟੈਪ ਕਰੋ" tabindex="0">
-        <details id="audio-diagnostics" hidden><summary>Test Punjabi recording</summary><p><a href="audio/s1-1.mp3?v=b5250bdf" target="_blank" rel="noopener">Open the first recorded MP3</a></p></details>
-        <button id="listen-story" type="button" hidden>▶ ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ · Play sound</button>
         <div class="story-loading" id="loading" role="status">ਕਹਾਣੀ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ…</div>
       </div>
     </section>
