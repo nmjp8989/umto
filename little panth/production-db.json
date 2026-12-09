@@ -113,8 +113,10 @@
       "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, Aesop's fables in Punjabi, Aesop fables, The Bear and the Bees, ਰਿੱਛ ਤੇ ਮੱਖੀਆਂ, The Stag and His Reflection, ਹਿਰਨ ਤੇ ਉਸ ਦਾ ਅਕਸ, The Wolf and the Crane, ਬਘਿਆੜ ਤੇ ਸਾਰਸ, The Horse and the Donkey, ਘੋੜਾ ਤੇ ਖੋਤਾ, The Wild Boar and the Fox, ਜੰਗਲੀ ਸੂਰ ਤੇ ਲੂੰਬੜੀ, ਕੁੱਕੜ ਤੇ ਹੀਰਾ",
       "youtubeTitle": "11 Read Along Punjabi Stories | Aesop's Fables | Little Panth",
       "youtubeUpload": {
-        "status": "uploading",
-        "updatedAt": "2026-12-09T04:12:10.831Z"
+        "status": "private",
+        "thumbnail": true,
+        "updatedAt": "2026-12-09T04:12:29.295Z",
+        "videoFingerprint": "e45dfaec44f4a49d0faaeb9b135ff9d862b21a53fd822a2b8f497ed01e82669e"
       }
     }
   ],
@@ -281,5 +283,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T04:12:10.831Z"
+  "updatedAt": "2026-12-09T04:12:29.296Z"
 }
