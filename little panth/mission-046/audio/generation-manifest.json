@@ -1,0 +1,37 @@
+{
+  "s1-1": {
+    "hash": "2d65be8079820db7e72dcd94f6c985397da40836bfb7e8c40e79dbf48363c6cd",
+    "voice": "Aoede",
+    "text": "ਸਮੁੰਦਰ ਦੇ ਕੰਢੇ ਇੱਕ ਕੇਕੜੀ ਆਪਣੇ ਛੋਟੇ ਬੱਚੇ ਨਾਲ ਰਹਿੰਦੀ ਸੀ। ਸਵੇਰ ਵੇਲੇ ਦੋਵੇਂ ਰੇਤ ਉੱਤੇ ਭੋਜਨ ਲੱਭਣ ਲਈ ਨਿਕਲ ਪਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "e41b6aea970b43762d77dcc73910c605748edb2cff49245e483e63dc422c40a9",
+    "voice": "Aoede",
+    "text": "ਛੋਟਾ ਕੇਕੜਾ ਆਪਣੇ ਪੈਰਾਂ ਨਾਲ ਇੱਧਰ ਉੱਧਰ ਤੁਰ ਰਿਹਾ ਸੀ। ਉਹ ਬਾਕੀ ਕੇਕੜਿਆਂ ਵਾਂਗ ਪਾਸੇ ਵੱਲ ਤੁਰਦਾ ਹੋਇਆ ਬਹੁਤ ਖੁਸ਼ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "39d5e8f0b27d0368b5c339977b59d0ab80177674daabed54efef0e49aff1d349",
+    "voice": "Kore",
+    "text": "ਪੁੱਤਰ, ਤੂੰ ਹਰ ਵੇਲੇ ਪਾਸੇ ਵੱਲ ਕਿਉਂ ਤੁਰਦਾ ਰਹਿੰਦਾ ਹੈਂ? ਤੈਨੂੰ ਸਿੱਧਾ ਤੁਰਨਾ ਸਿੱਖਣਾ ਚਾਹੀਦਾ ਹੈ। ਇੰਜ ਤੁਰਨਾ ਠੀਕ ਨਹੀਂ ਹੈ।",
+    "speaker": "mother-crab",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "624b7bd620f8f565ac9cb44131687eb5142e625633e788226ddff332ee0740de",
+    "voice": "Aoede",
+    "text": "ਬੱਚੇ ਨੇ ਆਪਣੀ ਮਾਂ ਦੀ ਗੱਲ ਬੜੇ ਧਿਆਨ ਨਾਲ ਸੁਣੀ। ਉਹ ਸਿੱਖਣਾ ਚਾਹੁੰਦਾ ਸੀ, ਪਰ ਉਸ ਨੂੰ ਸਮਝ ਨਹੀਂ ਆਈ ਕਿ ਸਿੱਧਾ ਕਿਵੇਂ ਤੁਰਿਆ ਜਾਂਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "4540aa091977771603ccb1339bf1d1c6c3f82081338dd020fa7a61ea9475720b",
+    "voice": "Puck",
+    "text": "ਮਾਂ ਜੀ, ਤੁਸੀਂ ਮੈਨੂੰ ਸਿੱਧਾ ਤੁਰ ਕੇ ਵਿਖਾ ਦਿਓ। ਮੈਂ ਤੁਹਾਨੂੰ ਵੇਖ ਕੇ ਸਿੱਖ ਲਵਾਂਗਾ। ਫਿਰ ਮੈਂ ਵੀ ਉਸੇ ਤਰ੍ਹਾਂ ਤੁਰਾਂਗਾ।",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
