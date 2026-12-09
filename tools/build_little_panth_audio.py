@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate and cache Little Panth Punjabi voices through Gemini TTS.
 
-GitHub Actions secrets GEMINI_API_KEY2, GEMINI_API_KEY3 and GEMINI_API_KEY are used server-side only.
+GitHub Actions secrets GEMINI_API_KEY4, GEMINI_API_KEY5, GEMINI_API_KEY2, GEMINI_API_KEY3 and GEMINI_API_KEY are used server-side only.
 Outputs reusable MP3 files under the selected Little Panth mission’s audio directory.
 Skip unchanged clips based on text, voice, model and speaker style.
 The optional Gurbani clip is a synthetic recitation.
@@ -119,9 +119,9 @@ def main():
  if not pending:return 0
  # Priority order requested for this mission; each key is provided by Actions as a secret.
  # Multiple keys may share one Google project quota. Never print or persist API key values.
- key_names=("GEMINI_API_KEY2","GEMINI_API_KEY3","GEMINI_API_KEY")
+ key_names=("GEMINI_API_KEY4","GEMINI_API_KEY5","GEMINI_API_KEY2","GEMINI_API_KEY3","GEMINI_API_KEY")
  keys=[(name,os.environ[name].strip()) for name in key_names if os.environ.get(name,"").strip()]
- if not keys:raise SystemExit("No Gemini key configured. Add GEMINI_API_KEY2, GEMINI_API_KEY3 or GEMINI_API_KEY in repository Actions secrets.")
+ if not keys:raise SystemExit("No Gemini key configured. Add a Gemini API key in repository Actions secrets (GEMINI_API_KEY4, GEMINI_API_KEY5, GEMINI_API_KEY2, GEMINI_API_KEY3 or GEMINI_API_KEY).")
  print("Gemini credential priority: "+", ".join(name for name,_ in keys),flush=True)
  active_key=0
  AUDIO.mkdir(parents=True,exist_ok=True)
@@ -190,7 +190,7 @@ def main():
     break
    if rotate:active_key=index+1
   if result is None:
-   raise RuntimeError(f"{id}: no usable Gemini key remains; check quota and permissions on GEMINI_API_KEY2, GEMINI_API_KEY3 and GEMINI_API_KEY.")
+   raise RuntimeError(f"{id}: no usable Gemini key remains; check quota and permissions on all five configured Gemini API key slots.")
   parts=result.get("candidates",[{}])[0].get("content",{}).get("parts",[])
   inline=next((a.get("inlineData") for a in parts if a.get("inlineData",{}).get("data")),None)
   if not inline:raise RuntimeError(f"{id}: Gemini returned no audio for this line.")
