@@ -4,13 +4,21 @@ const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)}
 function word(l,w,f){const i=l.reading.words.findIndex(v=>v.replace(/\p{P}/gu,'')===w);return i<0?mix(l.start,l.end,f):l.start+l.reading.timings[i][0];}
 function cues(s){const [a,b]=s.lines;return {tired:word(a,'ਥੱਕ',.42),refuse:word(a,'ਕਿਉਂ',.4),depart:word(b,'ਅੱਗੇ',.31),stop:word(a,'ਰੁਕ',.64),unload:word(b,'ਉਤਾਰ',.4),load:word(b,'ਪਿੱਠ',.75)};}
 function eventsFor(s){const [a,b]=s.lines,c=cues(s);if(s.id==='road'||s.id==='together')return Array.from({length:8},(_,i)=>({ms:mix(a.start,b.end,(i+.2)/8),sound:'step'}));if(s.id==='request')return [{ms:a.start+350,sound:'step'},{ms:c.tired,sound:'step'}];if(s.id==='refusal')return [0,.25,.5,.75].map(f=>({ms:mix(c.depart,b.end,f),sound:'step'}));if(s.id==='stop')return [{ms:c.stop+800,sound:'sip'},{ms:c.unload,sound:'twig'}];return [];}
-let studio;
+let studio=null,studioPromise=null;
 async function prepare(){
  const frame=document.getElementById('owner-studio');
- studio=await window.UmtoNativeCharacterPlayer.open(frame);
+ // The scenery and animals must never be blocked by the optional human renderer.
+ studioPromise=Promise.resolve().then(()=>window.UmtoNativeCharacterPlayer.open(frame))
+  .then(api=>{studio=api;return api;})
+  .catch(error=>{console.warn('Mission 039 owner rig:',error.message);return null;});
+ // Give the usual fast native bridge a short head start, without blanking the story.
+ await Promise.race([studioPromise,new Promise(resolve=>setTimeout(resolve,1800))]);
 }
 class Stage{
- constructor(svg){this.svg=svg;this.p=Object.fromEntries([...svg.querySelectorAll('[id]')].map(n=>[n.id,n]));this.camera=new window.UmtoCamera.DeliveryCamera(svg);this.reduced=matchMedia('(prefers-reduced-motion: reduce)');if(!this.p.horse||!this.p.donkey||!window.UmtoHorseRig||!window.UmtoDonkeyRig)throw Error('Missing library equine rigs');this.owner=new window.UmtoNativeCharacterPlayer.Character(studio,svg,this.p.owner,this.p['owner-props'],{preset:'elder-baldev',view:'right',height:267,serial:539});}
+ constructor(svg){this.svg=svg;this.p=Object.fromEntries([...svg.querySelectorAll('[id]')].map(n=>[n.id,n]));this.camera=new window.UmtoCamera.DeliveryCamera(svg);this.reduced=matchMedia('(prefers-reduced-motion: reduce)');if(!this.p.horse||!this.p.donkey||!window.UmtoHorseRig||!window.UmtoDonkeyRig)throw Error('Missing library equine rigs');this.owner=null;this.ownerFrame=null;this.svg.dataset.ownerStatus='loading';if(studio)this.mountOwner(studio);else studioPromise?.then(api=>{if(api)this.mountOwner(api);else this.svg.dataset.ownerStatus='unavailable';});}
+ mountOwner(api){try{this.owner=new window.UmtoNativeCharacterPlayer.Character(api,this.svg,this.p.owner,this.p['owner-props'],{preset:'elder-baldev',view:'right',height:267,serial:539});this.svg.dataset.ownerStatus='ready';if(this.ownerFrame)this.paintOwner(...this.ownerFrame);}catch(error){this.ownerFailed(error);}}
+ ownerFailed(error){this.owner=null;this.svg.dataset.ownerStatus='unavailable';this.p.owner.replaceChildren();attr(this.p['owner-shadow'],'opacity',0);console.warn('Mission 039 owner renderer:',error.message);}
+ paintOwner(pose,t,still){this.ownerFrame=[pose,t,still];if(!this.owner){attr(this.p['owner-shadow'],'opacity',0);return;}try{this.owner.paint(pose,t,null,still);attr(this.p['owner-shadow'],'opacity',.8);}catch(error){this.ownerFailed(error);}}
  select(s){this.scene=s;this.key='';}
  draw(t,speech){
  const s=this.scene,p=this.p,[a,b]=s.lines,c=cues(s),z=t/1000,still=this.reduced.matches;
@@ -81,9 +89,9 @@ class Stage{
  const ownerPose={x:ox,y:oy,lean,grips,expression,quietHands:true,walk:walking&&!still?Math.abs(ox)*.018:null};
  tx(p['owner-plane'],of<0?'translate('+(2*ox)+' 0) scale(-1 1)':'');
  attr(p['owner-shadow'],'cx',ox);attr(p['owner-shadow'],'cy',oy+5);
- this.owner.paint(ownerPose,t,null,still);
+ this.paintOwner(ownerPose,t,still);
  const shot=still?{preset:'wide',focus:{x:640,y:360},width:1280,motion:'static',cut:true}:{preset,focus,width,motion,cut:true};const key=JSON.stringify(shot);if(key!==this.key){this.camera.cue(shot);this.key=key;}
- this.last={scene:s.id,time:t,x:dx,y:dy,horseX:hx,donkeyMode:dm,horseMode:hm,bagOwner,unload,groundBags,packAttached:bagOwner!=='ground',ownerX:ox,ownerY:oy,ownerWalking:walking,ownerPreset:'elder-baldev',animalLibrary:true,camera:{...shot,viewBox:[...this.camera.current]}};Object.assign(this.svg.dataset,{scene:s.id,animalRig:'umto-library',bagOwner,cameraZoom:(1280/this.camera.current[2]).toFixed(2)});
+ this.last={scene:s.id,time:t,x:dx,y:dy,horseX:hx,donkeyMode:dm,horseMode:hm,bagOwner,unload,groundBags,packAttached:bagOwner!=='ground',ownerX:ox,ownerY:oy,ownerWalking:walking,ownerPreset:'elder-baldev',ownerStatus:this.svg.dataset.ownerStatus,animalLibrary:true,camera:{...shot,viewBox:[...this.camera.current]}};Object.assign(this.svg.dataset,{scene:s.id,animalRig:'umto-library',bagOwner,cameraZoom:(1280/this.camera.current[2]).toFixed(2)});
  }
  state(){return this.last;}
 }
