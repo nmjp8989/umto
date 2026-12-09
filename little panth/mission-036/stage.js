@@ -1,52 +1,68 @@
 (() => {
 'use strict';
-const clamp=x=>Math.max(0,Math.min(1,x)), ease=x=>{x=clamp(x);return x*x*(3-2*x)}, mix=(a,b,t)=>a+(b-a)*t;
-const phase=(t,a,b)=>clamp((t-a)/Math.max(1,b-a)), tx=(n,s)=>n.setAttribute('transform',s), attr=(n,a,v)=>n.setAttribute(a,String(v));
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const phase=(t,a,b)=>clamp((t-a)/Math.max(1,b-a)),tx=(n,s)=>n.setAttribute('transform',s),attr=(n,a,v)=>n.setAttribute(a,String(v));
 const span=(scene,index)=>scene.lines[index];
-function eventsFor(scene){const a=span(scene,0),b=span(scene,1);
+const wordAt=(line,word,fallback)=>{const i=line.reading?.words?.findIndex(w=>w.replace(/\p{P}/gu,'')===word)??-1;return i<0?mix(line.start,line.end,fallback):line.start+(line.reading.timings?.[i]?.[0]??line.duration*i/line.reading.words.length);};
+function cues(s){const a=span(s,0),b=span(s,1);return {
+  smell:wordAt(a,'ਖ਼ੁਸ਼ਬੂ',.8),paw:wordAt(a,'ਪੰਜਾ',.72),sting:wordAt(a,'ਡੰਗ',.78),
+  strike:wordAt(b,'ਪੰਜਾ',.22),emerge:wordAt(b,'ਬਾਹਰ',.65),river:wordAt(b,'ਪਾਣੀ',.25),returning:wordAt(b,'ਮੁੜ',.83)
+};}
+function eventsFor(scene){const a=span(scene,0),b=span(scene,1),c=cues(scene);
 switch(scene.id){
 case 'forest':return [0.15,.4,.65,.9].map(f=>({ms:mix(a.start,b.end,f),sound:'step'}));
 case 'honey':return [{ms:a.start+500,sound:'step'}];
-case 'warning':return [{ms:a.start+400,sound:'buzz'},{ms:mix(a.start,a.end,.85),sound:'spring'}];
-case 'anger':return [{ms:b.start+450,sound:'twig'},{ms:b.start+950,sound:'buzz'}];
-case 'escape':return [0.12,.32,.52,.72].map(f=>({ms:mix(a.start,a.end,f),sound:'step'})).concat([{ms:b.start,sound:'plop'},{ms:a.start+300,sound:'buzz'}]);
-default:return [{ms:a.start+700,sound:'sip'}];}}
+case 'warning':return [{ms:a.start+400,sound:'buzz'},{ms:c.sting,sound:'spring'}];
+case 'anger':return [{ms:c.strike,sound:'twig'},{ms:c.emerge,sound:'buzz'}];
+case 'escape':return [0.12,.32,.52,.72].map(f=>({ms:mix(a.start,a.end,f),sound:'step'})).concat([{ms:c.river,sound:'plop'},{ms:a.start+300,sound:'buzz'}]);
+default:return [];}}
 class Stage{
-constructor(svg){this.svg=svg;this.p=Object.fromEntries([...svg.querySelectorAll('[id]')].map(n=>[n.id,n]));this.camera=new window.UmtoCamera.DeliveryCamera(svg);this.reduced=matchMedia('(prefers-reduced-motion: reduce)');}
+constructor(svg){this.svg=svg;this.p=Object.fromEntries([...svg.querySelectorAll('[id]')].map(n=>[n.id,n]));this.camera=new window.UmtoCamera.DeliveryCamera(svg);this.reduced=matchMedia('(prefers-reduced-motion: reduce)');
+if(!this.p.bear||!this.p['bee-library-art'])throw Error('Umto animal library was not hydrated');
+if(!window.UmtoWoodlandRig||!window.UmtoSmallFlyersRig)throw Error('Umto animal motion library missing');}
 select(scene){this.scene=scene;this.key='';}
 draw(t,speech,word){
-const s=this.scene,p=this.p,a=span(s,0),b=span(s,1),f=phase(t,a.start,a.end),g=phase(t,b.start,b.end),z=t/1000;
-let x=200,y=590,sc=1.02,facing=1,walk=0,reach=0,head=0,angry=0,bee=0,swarm=0,returning=0,swim=0,hive=0,look=0;
+const s=this.scene,p=this.p,a=span(s,0),b=span(s,1),c=cues(s),z=t/1000,still=this.reduced.matches;
+let x=200,y=590,sc=1.34,facing=1,walk=0,reach=0,head=0,bee=0,swarm=0,returning=0,swim=0,hive=0,mode='idle',distance=0;
 let focus={x:640,y:360},width=1280,preset='establishing';
 switch(s.id){
-case 'forest':x=mix(135,500,ease(phase(t,a.start,b.end)));walk=phase(t,a.start,b.end);head=-3+Math.sin(z*2)*3;bee=.18;break;
-case 'honey':x=mix(500,565,ease(phase(t,a.start,a.start+1800)));walk=phase(t,a.start,a.start+1800);reach=ease(phase(t,a.start+1200,a.end));head=-12;bee=.18;focus={x:600,y:430};width=930;preset='medium';break;
-case 'warning':x=mix(565,501,ease(phase(t,mix(a.start,a.end,.74),b.start+600)));reach=1-ease(phase(t,mix(a.start,a.end,.63),b.start));bee=ease(phase(t,a.start,a.start+1100));head=-12+28*ease(phase(t,mix(a.start,a.end,.67),a.end));angry=ease(phase(t,b.start,b.end));focus={x:610,y:445};width=830;preset='medium';break;
-case 'anger':x=mix(501,555,ease(phase(t,b.start,b.start+500)));angry=1;head=-9;reach=ease(phase(t,a.start,a.end))*(1-ease(phase(t,b.start+500,b.start+1500)));hive=t>b.start+400?Math.sin((t-b.start-400)/110)*13*Math.exp(-(t-b.start-400)/900):0;swarm=ease(phase(t,b.start+600,b.end));bee=1;focus={x:610,y:420};width=990;preset='medium';break;
-case 'escape':x=mix(555,1027,ease(phase(t,a.start,b.start+900)));walk=phase(t,a.start,b.start+900);swarm=1;head=9;swim=ease(phase(t,b.start,b.start+1400));y=590+swim*98;returning=ease(phase(t,b.start+1700,b.end));head=mix(9,-4,swim);break;
-case 'lesson':x=mix(1027,1190,ease(phase(t,a.start,a.start+1800)));swim=1-ease(phase(t,a.start,a.start+1800));y=590+swim*98;walk=phase(t,a.start,a.start+1800);facing=1;head=4;look=1;bee=.2;focus={x:800,y:370};width=1280;break;
+case 'forest':{const end=Math.max(a.end,b.end-900);walk=phase(t,a.start,end);x=mix(135,500,ease(walk));distance=x-135;head=-3-7*ease(phase(t,c.smell,c.smell+600));bee=.2;break;}
+case 'honey':walk=phase(t,a.start,a.start+1800);x=mix(500,558,ease(walk));distance=x-500;reach=ease(phase(t,c.paw-650,c.paw+500));head=-16;bee=.3;focus={x:595,y:425};width=960;preset='medium';break;
+case 'warning':{const recoil=ease(phase(t,c.sting,c.sting+1100));x=mix(558,502,recoil);distance=558-x;walk=phase(t,c.sting,c.sting+1100);reach=(1-ease(phase(t,c.sting,c.sting+500)))+.55*ease(phase(t,b.start,b.start+500))*(1-ease(phase(t,b.end-1000,b.end)));bee=ease(phase(t,a.start,a.start+900));head=mix(-16,17,recoil);focus={x:605,y:425};width=880;preset='medium';break;}
+case 'anger':{walk=phase(t,b.start,b.start+500);x=mix(502,558,ease(walk));distance=x-502;head=-12;reach=.65*ease(phase(t,a.start,a.end))+.35*ease(phase(t,c.strike-400,c.strike));reach*=1-ease(phase(t,c.strike+120,c.strike+850));hive=t>=c.strike?Math.sin((t-c.strike)/100)*12*Math.exp(-(t-c.strike)/880):0;swarm=ease(phase(t,c.emerge-350,c.emerge+1600));bee=1;focus={x:600,y:410};width=1000;preset='medium';break;}
+case 'escape':{const arrival=Math.max(a.end,c.river+550);walk=phase(t,a.start,arrival);x=mix(558,1027,ease(walk));distance=x-558;swarm=1;head=7;swim=ease(phase(t,c.river-350,c.river+950));y=590+swim*98;returning=ease(phase(t,Math.max(c.river+1000,c.returning-1000),b.end));head=mix(7,-4,swim);mode='run';break;}
+case 'lesson':walk=phase(t,a.start,a.start+1800);x=mix(1027,1135,ease(walk));distance=x-1027;swim=1-ease(walk);y=590+swim*98;facing=walk>=1?-1:1;head=3;bee=.3;break;
 }
-const moving=walk>0&&walk<1, step=moving?Math.sin(x*.062):0, stride=moving?23:0, bob=moving?Math.abs(step)*3:0;
-if(this.reduced.matches){bob=0;hive=0;}
-tx(p.bear,'translate('+x+' '+(y-bob)+') scale('+(facing*sc)+' '+sc+')');attr(p['bear-shadow'],'cx',x);attr(p['bear-shadow'],'opacity',.2*(1-swim));
-const foot=(id,px,py,angle)=>tx(p[id],'rotate('+angle+' '+px+' '+py+')');
-foot('rear',-59,-100,step*stride*.65);foot('rear-far',-64,-95,-step*stride*.65);foot('front-far',56,-100,step*stride*.65);
-tx(p.arm,'rotate('+(-reach*112-step*stride*.65)+' 57 -110)');
-tx(p.head,'translate(64 -139) rotate('+head+')');
-const blink=!this.reduced.matches&&(t+720)%4100>3970;attr(p.eye,'ry',blink?1:9);attr(p.pupil,'opacity',blink?0:1);
-attr(p.brow,'d',angry>.6?'M15-24L33-17':'M15-26q8-5 18 0');
-const talking=speech?.speaker==='bear'&&t>=speech.start&&t<speech.end;attr(p.mouth,'ry',talking?2+Math.abs(Math.sin(z*20))*5:1.5);
-tx(p.hive,'rotate('+hive+' 0 -52)');
-attr(p['swim-water'],'opacity',swim>.12?1:0);attr(p.ripple1,'rx',72+8*Math.sin(z*3));attr(p.ripple2,'rx',100+10*Math.sin(z*3+1));
-for(let i=0;i<12;i++){const n=p['bee-'+i];let visible=i===0?bee>0||swarm>0:swarm>i/13;let bx=722,by=417;
-if(s.id==='warning'){bx=mix(718,x+132,ease(phase(t,a.start,mix(a.start,a.end,.82))));by=mix(418,y-124,ease(f));}
-else if(s.id==='anger'){bx=mix(722,x+125,swarm*.75);by=mix(418,y-140,swarm);}
-else if(s.id==='escape'){bx=mix(x-80,722,returning);by=mix(470-swim*25,418,returning);}
-else{bx=722;by=417;}
-const rad=swarm>0?Math.min(75,12+i*6):18,theta=z*(2.7+i*.08)+i*2.399;const ox=Math.cos(theta)*rad,oy=Math.sin(theta*1.13)*rad*.62;
-attr(n,'opacity',visible?(i===0?Math.max(bee,swarm):Math.min(1,swarm*1.7)):0);tx(n,'translate('+(bx+ox)+' '+(by+oy)+') scale('+(1+Math.sin(z*16+i)*.06)+')');}
+const moving=walk>0&&walk<1;const talking=speech?.speaker==='bear'&&t>=speech.start&&t<speech.end;
+mode=still?'idle':moving?(mode==='run'?'run':'walk'):talking?'talk':'idle';
+// Use the central Umto woodland rig, sampled by distance during travel.
+// The story only adds world placement, a hive-reaching forepaw and head acting.
+const rigTime=still?0:moving?distance/(sc*(mode==='run'?90:40))*1000:t;
+window.UmtoWoodlandRig.apply('bear',p,p.bear,mode,rigTime);
+const pose=window.UmtoWoodlandRig.pose('bear',mode,rigTime);
+tx(p.bear,'translate('+x+' '+y+') scale('+(facing*sc)+' '+sc+')');
+tx(p['bear-head'],'translate(0 '+pose.bob+') rotate('+(pose.nod+head)+' 45 -90)');
+tx(p['bear-front-near'],'rotate('+(-Math.min(1,reach)*126)+' 49 -75)');
+attr(p['bear-shadow'],'cx',x);attr(p['bear-shadow'],'opacity',.2*(1-swim));
+tx(p.hive,'rotate('+(still?0:hive)+' 0 -52)');
+attr(p['swim-water'],'opacity',swim>.12?1:0);
+attr(p.ripple1,'rx',72+(still?0:8*Math.sin(z*3)));attr(p.ripple2,'rx',100+(still?0:10*Math.sin(z*3+1)));
+window.UmtoSmallFlyersRig.apply('bee',p,p['bee-library-art'],still?'idle':'fly',still?0:t);
+// One hydrated, animated honeybee from the library is instanced twelve times.
+// Each instance follows its own flight path; no duplicate rig IDs or artwork.
+for(let i=0;i<12;i++){
+ const n=p['bee-flight-'+i];let visible=i===0?bee>0||swarm>0:swarm>i/13;
+ let bx=722,by=417,face=1;
+ if(s.id==='warning'){const approach=ease(phase(t,a.start,c.sting));const leave=ease(phase(t,c.sting+180,c.sting+1300));bx=mix(mix(722,716,approach),750,leave);by=mix(mix(417,456,approach),400,leave);}
+ else if(s.id==='anger'){bx=mix(722,x+125,swarm*.75);by=mix(417,y-130,swarm);}
+ else if(s.id==='escape'){bx=mix(x-78,722,returning);by=mix(470-swim*25,417,returning);face=returning>.1?1:-1;}
+ const rad=swarm>0?Math.min(85,12+i*6):18,theta=still?i*2.399:z*(2.7+i*.08)+i*2.399;
+ const ox=Math.cos(theta)*rad,oy=Math.sin(theta*1.13)*rad*.62,size=.145+(i%3)*.013;
+ const alpha=visible?(i===0?Math.max(bee,swarm):Math.min(1,swarm*1.7))*(s.id==='escape'?1-returning*.85:1):0;
+ attr(n,'opacity',alpha);tx(n,'translate('+(bx+ox)+' '+(by+oy)+') scale('+(size*face)+' '+size+') translate(0 45)');
+}
 const shot={preset,focus,width,motion:'static',cut:true},key=JSON.stringify(shot);if(key!==this.key){this.camera.cue(shot);this.key=key;}
-this.last={scene:s.id,time:t,x,y,swim,swarm,reach};Object.assign(this.svg.dataset,{scene:s.id,bearX:String(x),bearY:String(y),swarm:String(swarm)});
+this.last={scene:s.id,time:t,x,y,swim,swarm,reach,mode,animalLibrary:true};Object.assign(this.svg.dataset,{scene:s.id,bearX:String(x),bearY:String(y),swarm:String(swarm),animalRig:'umto-library',bearMode:mode});
 }
 state(){return this.last;}
 }
