@@ -1,0 +1,154 @@
+{
+  "mission": 42,
+  "title": "ਕੁੱਕੜ ਤੇ ਹੀਰਾ",
+  "englishTitle": "The Rooster and the Jewel",
+  "score": "orchard",
+  "source": {
+    "title": "The Cock and the Jewel",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling of the fable emphasizing usefulness, needs and contentment."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "rooster": "Rooster"
+  },
+  "scenes": [
+    {
+      "id": "morning",
+      "title": "A hungry rooster",
+      "review": "Wide sunrise farmyard shot. The rooster walks from the shade of the wooden fence onto the straw-covered threshing yard.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "discovery",
+      "title": "Something sparkling",
+      "review": "The rooster pecks the straw, uncovering a red jewel beneath it. Camera closes in on the reveal.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "examine",
+      "title": "What can I do with it?",
+      "review": "Rooster leans down for a closer look, then stands upright and speaks. The camera keeps a visible gap between its beak and the jewel.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "grain",
+      "title": "A few useful grains",
+      "review": "Pan toward a patch of golden wheat grains. The rooster walks around the jewel and starts eating the grains, with individual grains disappearing on peck contact.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "choice",
+      "title": "A wise choice",
+      "review": "Medium shot of the satisfied rooster beside the remaining wheat. He looks toward the jewel from a distance and crows happily.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Value what you need",
+      "review": "Pull back to the golden farmyard as the rooster walks away; the jewel remains where it was found.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਸਵੇਰ ਇੱਕ ਕੁੱਕੜ ਪਿੰਡ ਦੇ ਵਿਹੜੇ ਵਿੱਚ ਦਾਣਿਆਂ ਦੀ ਭਾਲ ਕਰ ਰਿਹਾ ਸੀ। ਉਸ ਨੂੰ ਬਹੁਤ ਭੁੱਖ ਲੱਗੀ ਹੋਈ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਕਦੇ ਇੱਧਰ ਤੁਰਦਾ ਤੇ ਕਦੇ ਉੱਧਰ। ਉਹ ਆਪਣੀ ਚੁੰਝ ਨਾਲ ਸੁੱਕੀ ਪਰਾਲੀ ਹਟਾ ਕੇ ਕਣਕ ਦੇ ਦਾਣੇ ਲੱਭ ਰਿਹਾ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਅਚਾਨਕ ਪਰਾਲੀ ਹੇਠੋਂ ਇੱਕ ਚਮਕਦੀ ਹੋਈ ਚੀਜ਼ ਨਜ਼ਰ ਆਈ। ਕੁੱਕੜ ਨੇ ਆਪਣਾ ਸਿਰ ਝੁਕਾਇਆ ਅਤੇ ਉਸ ਚੀਜ਼ ਨੂੰ ਧਿਆਨ ਨਾਲ ਵੇਖਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਇੱਕ ਬਹੁਤ ਕੀਮਤੀ ਲਾਲ ਹੀਰਾ ਸੀ। ਸੂਰਜ ਦੀ ਰੌਸ਼ਨੀ ਉਸ ਉੱਤੇ ਪੈ ਰਹੀ ਸੀ ਅਤੇ ਉਹ ਬੜਾ ਸੋਹਣਾ ਚਮਕ ਰਿਹਾ ਸੀ।"
+    },
+    "s3-1": {
+      "speaker": "rooster",
+      "pa": "ਵਾਹ! ਕਿੰਨਾ ਸੋਹਣਾ ਪੱਥਰ ਹੈ! ਜੇ ਕਿਸੇ ਜੌਹਰੀ ਨੂੰ ਇਹ ਮਿਲ ਜਾਂਦਾ ਤਾਂ ਉਹ ਬਹੁਤ ਖੁਸ਼ ਹੁੰਦਾ।"
+    },
+    "s3-2": {
+      "speaker": "rooster",
+      "pa": "ਪਰ ਮੈਂ ਇਸ ਦਾ ਕੀ ਕਰਾਂ? ਮੈਂ ਤਾਂ ਭੁੱਖਾ ਹਾਂ। ਇਹ ਨਾ ਮੇਰੀ ਭੁੱਖ ਮਿਟਾ ਸਕਦਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਮੇਰੇ ਕਿਸੇ ਹੋਰ ਕੰਮ ਆ ਸਕਦਾ ਹੈ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਏਨੇ ਨੂੰ ਕੁੱਕੜ ਨੂੰ ਥੋੜ੍ਹੀ ਦੂਰ ਕਣਕ ਦੇ ਕੁਝ ਦਾਣੇ ਦਿਖਾਈ ਦਿੱਤੇ। ਉਹ ਹੀਰਾ ਛੱਡ ਕੇ ਛੇਤੀ ਨਾਲ ਦਾਣਿਆਂ ਵੱਲ ਤੁਰ ਪਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਨੇ ਇੱਕ ਇੱਕ ਕਰ ਕੇ ਦਾਣੇ ਚੁਗਣੇ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੇ। ਹੁਣ ਉਸ ਦੀ ਭੁੱਖ ਹੌਲੀ ਹੌਲੀ ਮਿਟਣ ਲੱਗ ਪਈ।"
+    },
+    "s5-1": {
+      "speaker": "rooster",
+      "pa": "ਮੇਰੇ ਲਈ ਇਹ ਥੋੜ੍ਹੇ ਜਿਹੇ ਦਾਣੇ ਉਸ ਕੀਮਤੀ ਹੀਰੇ ਨਾਲੋਂ ਵੱਧ ਚੰਗੇ ਹਨ। ਮੈਨੂੰ ਉਹੀ ਚੀਜ਼ ਚਾਹੀਦੀ ਹੈ ਜੋ ਮੇਰੇ ਕੰਮ ਆਵੇ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਕੁੱਕੜ ਨੇ ਪੇਟ ਭਰ ਕੇ ਦਾਣੇ ਖਾਧੇ ਅਤੇ ਖੁਸ਼ੀ ਨਾਲ ਬਾਂਗ ਦਿੱਤੀ। ਉਸ ਨੇ ਹੀਰੇ ਦੀ ਚਮਕ ਦੇ ਲਾਲਚ ਵਿੱਚ ਆਪਣੀ ਲੋੜ ਨਹੀਂ ਭੁੱਲੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਹਰ ਚਮਕਣ ਵਾਲੀ ਚੀਜ਼ ਸਾਡੇ ਲਈ ਜ਼ਰੂਰੀ ਨਹੀਂ ਹੁੰਦੀ। ਕਿਸੇ ਚੀਜ਼ ਦੀ ਅਸਲ ਕੀਮਤ ਉਸ ਦੀ ਵਰਤੋਂ ਨਾਲ ਪਤਾ ਲੱਗਦੀ ਹੈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਆਪਣੀਆਂ ਲੋੜਾਂ ਨੂੰ ਸਮਝੋ ਅਤੇ ਜੋ ਕੁਝ ਤੁਹਾਡੇ ਕੋਲ ਹੈ ਉਸ ਦੀ ਕਦਰ ਕਰੋ। ਸਿਆਣਪ ਮਹਿੰਗੀਆਂ ਚੀਜ਼ਾਂ ਨਾਲੋਂ ਕਿਤੇ ਵੱਧ ਕੀਮਤੀ ਹੁੰਦੀ ਹੈ।"
+    }
+  }
+}
