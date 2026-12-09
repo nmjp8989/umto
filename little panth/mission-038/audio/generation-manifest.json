@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "a0a638775581d3f7824a73a5a16fcf5b163dfe8cc225a367728665f358e1f0e2",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਇੱਕ ਬਘਿਆੜ ਨਦੀ ਦੇ ਕੰਢੇ ਬੈਠਾ ਖਾਣਾ ਖਾ ਰਿਹਾ ਸੀ। ਅਚਾਨਕ ਇੱਕ ਛੋਟੀ ਹੱਡੀ ਉਸ ਦੇ ਗਲੇ ਵਿੱਚ ਫਸ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "35ca1650d605b155f89c5c4e127b3201a5ad68b8a6d2724825c03ed70c72d21a",
+    "voice": "Aoede",
+    "text": "ਉਹ ਬਹੁਤ ਪਰੇਸ਼ਾਨ ਹੋ ਗਿਆ। ਉਸ ਨੇ ਚਾਰੇ ਪਾਸੇ ਵੇਖਿਆ, ਪਰ ਕੋਈ ਵੀ ਉਸ ਦੀ ਮਦਦ ਕਰਨ ਲਈ ਤਿਆਰ ਨਹੀਂ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "bbd0f36df49670c15818ed859cacaa68ea2a1c785b8460e9cb432648f1a1b34d",
+    "voice": "Aoede",
+    "text": "ਉਸੇ ਵੇਲੇ ਇੱਕ ਸਾਰਸ ਉੱਥੋਂ ਲੰਘ ਰਿਹਾ ਸੀ। ਬਘਿਆੜ ਨੇ ਉਸ ਦੀ ਲੰਮੀ ਚੁੰਝ ਵੇਖੀ ਤੇ ਮਦਦ ਲਈ ਬੇਨਤੀ ਕੀਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "ccbad214fb8548419e26af64ea75f1e8c63a7784ba2263894e2eb876aafad648",
+    "voice": "Fenrir",
+    "text": "ਸਾਰਸ ਭਰਾ, ਜੇ ਤੂੰ ਮੇਰੀ ਇਹ ਮੁਸੀਬਤ ਦੂਰ ਕਰ ਦੇਵੇਂ ਤਾਂ ਮੈਂ ਤੈਨੂੰ ਬਹੁਤ ਵੱਡਾ ਇਨਾਮ ਦੇਵਾਂਗਾ।",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "f7b00fc787ae46759edaaa67ab4394d70c87fcf2afe9cb8eb7a9e135ebd43792",
+    "voice": "Aoede",
+    "text": "ਸਾਰਸ ਨੂੰ ਉਸ ਉੱਤੇ ਤਰਸ ਆ ਗਿਆ। ਉਹ ਧਿਆਨ ਨਾਲ ਨੇੜੇ ਆਇਆ ਅਤੇ ਆਪਣੀ ਲੰਮੀ ਚੁੰਝ ਨਾਲ ਹੱਡੀ ਬਾਹਰ ਕੱਢ ਦਿੱਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "c3f130ba275e486cc754f98f7d9fe2200ecbdbbbd805befca95e51461b5feded",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੂੰ ਸੁੱਖ ਦਾ ਸਾਹ ਆਇਆ। ਉਹ ਖੁਸ਼ ਹੋ ਗਿਆ ਅਤੇ ਫਿਰ ਆਰਾਮ ਨਾਲ ਖੜ੍ਹਾ ਹੋ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "ba6bea4ebb0a6a924293247b1de260abaa9db5a6e80d1ae129a2935a58c2fe93",
+    "voice": "Charon",
+    "text": "ਬਘਿਆੜ ਭਰਾ, ਮੈਂ ਤੇਰੀ ਮਦਦ ਕਰ ਦਿੱਤੀ ਹੈ। ਹੁਣ ਮੇਰਾ ਇਨਾਮ ਕਿੱਥੇ ਹੈ?",
+    "speaker": "stork",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "df8f4294ce63cfe1fb053df43574815f2da72ecef42e7d3b09529f9c93360b2b",
+    "voice": "Fenrir",
+    "text": "ਇਨਾਮ? ਤੂੰ ਤਾਂ ਮੇਰੇ ਕੋਲੋਂ ਸਹੀ ਸਲਾਮਤ ਚਲਾ ਜਾ ਰਿਹਾ ਹੈਂ। ਇਹੀ ਤੇਰੇ ਲਈ ਬਹੁਤ ਵੱਡਾ ਇਨਾਮ ਹੈ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "c40a044c34e666bd0b04f8e7fd1a2c9fb4a21081e0941bb22d4c3830755c2be7",
+    "voice": "Aoede",
+    "text": "ਸਾਰਸ ਬਹੁਤ ਹੈਰਾਨ ਹੋਇਆ। ਬਘਿਆੜ ਆਪਣਾ ਵਾਅਦਾ ਭੁੱਲ ਗਿਆ ਸੀ। ਉਹ ਸਾਰਸ ਦਾ ਧੰਨਵਾਦ ਕਰਨ ਦੀ ਥਾਂ ਉੱਥੋਂ ਤੁਰ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "31dc5ef285148e9a3489b5612fd9dc61f336014f5041eb8a69d3a490fd00d8b9",
+    "voice": "Aoede",
+    "text": "ਸਾਰਸ ਨੇ ਸੋਚਿਆ ਕਿ ਉਸ ਨੇ ਮਦਦ ਕਰ ਕੇ ਚੰਗਾ ਕੰਮ ਕੀਤਾ ਸੀ, ਪਰ ਬਘਿਆੜ ਨੂੰ ਆਪਣੀ ਗੱਲ ਦਾ ਪੱਕਾ ਰਹਿਣਾ ਚਾਹੀਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "921af015f96a0f3d8b3835197c9f35542a877f4d932b12457aa80d7b51364be7",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਜੇ ਕੋਈ ਸਾਡੀ ਮੁਸੀਬਤ ਵੇਲੇ ਮਦਦ ਕਰੇ ਤਾਂ ਸਾਨੂੰ ਉਸ ਦਾ ਦਿਲੋਂ ਧੰਨਵਾਦ ਕਰਨਾ ਚਾਹੀਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "beb8142da7d66b90a549ffe0c974e48368495778172c4a22640403bee9d12e18",
+    "voice": "Aoede",
+    "text": "ਕਿਸੇ ਨਾਲ ਕੀਤਾ ਵਾਅਦਾ ਕਦੇ ਨਾ ਭੁੱਲੋ। ਨੇਕੀ ਕਰੋ, ਸਮਝਦਾਰੀ ਨਾਲ ਕੰਮ ਲਓ ਅਤੇ ਆਪਣੀ ਬੋਲੀ ਉੱਤੇ ਸਦਾ ਪੱਕੇ ਰਹੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
