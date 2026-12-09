@@ -151,7 +151,10 @@
     playing = true;
     if (position >= scenes[selected].duration) draw(0);
     startedAt = performance.now() - position;
-    if (activated) sound.playScene(scenes[selected], position);
+    if (activated) {
+      const ok = sound.playScene(scenes[selected], position);
+      if (!ok) { playing = false; activated = false; listenButton.hidden = false; listenButton.textContent = '▶ Resume with sound'; movie.dataset.audioPlayback = 'blocked'; return; }
+    }
     cancelAnimationFrame(frameRequest);
     draw(position);
     frameRequest = requestAnimationFrame(loop);
@@ -161,19 +164,21 @@
     if (!scenes.length) return;
     const request = ++playRequest;
     if (restart) select(reviewing ? selected : 0);
-    if (!sound.context) { play(); return; }
-    if (sound.clips.size === 0 && !reviewing) { listenButton.hidden = false; listenButton.textContent = '↻ Reload Punjabi audio'; return; }
+    if (!sound.context) { listenButton.hidden = false; listenButton.textContent = 'Audio unavailable — try MP3 below'; return; }
+    if (!voicesReady && !reviewing) { listenButton.hidden = false; listenButton.textContent = '↻ Reload Punjabi audio (' + sound.clips.size + '/12)'; return; }
     let unlocked = false;
     try { unlocked = await sound.unlock(); } catch {}
     if (request !== playRequest) return;
     if (!unlocked) {
-      $('loading').hidden = false;
-      $('loading').textContent = 'ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਆਵਾਜ਼ ਨਹੀਂ ਚੱਲ ਸਕੀ।';
+      listenButton.hidden = false;
+      listenButton.textContent = '▶ Try enabling sound again';
+      movie.dataset.audioPlayback = 'blocked';
       return;
     }
     $('loading').hidden = true;
     activated = unlocked;
     listenButton.hidden = true;
+    movie.dataset.audioPlayback = 'running';
     play();
   }
 
@@ -231,10 +236,14 @@
     const initial = reviewing ? scenes.findIndex(scene => scene.id === params.get('scene')) : 0;
     select(Math.max(0, initial));
     if (!reviewing && !compiling) {
+      // Never start the story silently. Wait for a real click/tap, then start
+      // the narration, score, effects and timeline together from scene one.
       listenButton.hidden = false;
-      if (sound.clips.size === 0) listenButton.textContent = '↻ Reload Punjabi audio';
-      play();
-      if (navigator.getAutoplayPolicy?.('audiocontext') === 'allowed') playWithSound(true);
+      listenButton.textContent = voicesReady ? '▶ ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ · Play story with sound' : '↻ Reload Punjabi audio (' + sound.clips.size + '/12)';
+      movie.dataset.audioPlayback = voicesReady ? 'awaiting-tap' : 'missing-audio';
+      const diagnostics = $('audio-diagnostics');
+      diagnostics.hidden = voicesReady;
+      diagnostics.querySelector('summary').textContent = 'Audio loaded: ' + sound.clips.size + '/12 clips · Test recording';
     }
     if (compiling) {
       const ids = scenes.flatMap(s => s.lines.map(l => l.id));
@@ -268,6 +277,7 @@
           scene: selected, position, playing, audioActive: sound.elapsed() !== null,
           words: lineInFrame?.reading.words, line: lineInFrame?.id,
           word: wordInFrame, clips: sound.clips.size, voicesReady, generatedScore: sound.generatedScore,
+          audioContextState: sound.context?.state, audioSources: sound.sources.length, audioPlayback: movie.dataset.audioPlayback,
           effects: Object.keys(sound.effects || {}),
           scenes: scenes.map(scene => ({
             id: scene.id, duration: scene.duration, events: scene.events,
@@ -285,7 +295,7 @@
 
   listenButton.addEventListener('click', event => {
     event.stopPropagation();
-    if (sound.clips.size === 0) { const u = new URL(location.href); u.searchParams.set('reload', String(Date.now())); location.replace(u.href); return; }
+    if (!voicesReady) { const u = new URL(location.href); u.searchParams.set('reload', String(Date.now())); location.replace(u.href); return; }
     hear();
   });
   movie.addEventListener('click', hear);
