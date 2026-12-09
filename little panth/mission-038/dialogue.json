@@ -20,7 +20,7 @@
     {
       "id": "trouble",
       "title": "The wolf is in trouble",
-      "review": "Wide rocky woodland bank; the wolf stops and looks uncomfortable. The small bone is illustrated only as a story prop.",
+      "review": "Show the wolf chewing a clearly visible bone, then the bone lodges, the wolf recoils and lowers into a distressed crouch with paws on the ground.",
       "framing": "wide",
       "focus": {
         "x": 640,
@@ -34,7 +34,7 @@
     {
       "id": "promise",
       "title": "A promise of a reward",
-      "review": "The crane lands nearby, the wolf turns toward it and promises a reward.",
+      "review": "The crane lands nearby. The wolf remains down and asks for help, promising a reward.",
       "framing": "wide",
       "focus": {
         "x": 640,
@@ -48,7 +48,7 @@
     {
       "id": "help",
       "title": "The crane helps",
-      "review": "Two-shot, then a close-up on the crane and wolf. The prop emerges in a gentle, non-graphic cartoon action.",
+      "review": "A gentle non-graphic close-up of the crane removing the cartoon bone; the wolf rises in relief.",
       "framing": "wide",
       "focus": {
         "x": 640,
@@ -92,7 +92,7 @@
     {
       "id": "moral",
       "title": "Keep your promises",
-      "review": "Crane flies above a golden river landscape and settles on the opposite bank; a peaceful wide final shot.",
+      "review": "The crane keeps flying above the river and grows smaller as it recedes. No standing on the river.",
       "framing": "wide",
       "focus": {
         "x": 640,
