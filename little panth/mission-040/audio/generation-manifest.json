@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "c1475fc05a561daabf8e97e03a97278653b2eb18c325f396e922107dbad916bd",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਸਵੇਰ ਇੱਕ ਜੰਗਲੀ ਸੂਰ ਜੰਗਲ ਵਿੱਚ ਤੁਰਦਾ ਹੋਇਆ ਇੱਕ ਵੱਡੇ ਦਰੱਖਤ ਕੋਲ ਪਹੁੰਚਿਆ। ਉੱਥੇ ਚਾਰੇ ਪਾਸੇ ਸ਼ਾਂਤੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "073109fb63d8406a3483d31bf50d7d67e09f3b52f701172d62339fd822fa0ad2",
+    "voice": "Aoede",
+    "text": "ਉਸ ਨੇ ਦਰੱਖਤ ਦੇ ਤਣੇ ਨਾਲ ਆਪਣੇ ਲੰਮੇ ਦੰਦ ਰਗੜਨੇ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੇ। ਉਹ ਬੜੇ ਧਿਆਨ ਨਾਲ ਆਪਣਾ ਕੰਮ ਕਰ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "0fbb3167ad6f04211ad9ed507ee7b101beb1b83700cae80a5b22c960023e0786",
+    "voice": "Aoede",
+    "text": "ਨੇੜਿਓਂ ਇੱਕ ਲੂੰਬੜੀ ਲੰਘ ਰਹੀ ਸੀ। ਸੂਰ ਨੂੰ ਇਹ ਕੰਮ ਕਰਦਾ ਵੇਖ ਕੇ ਉਹ ਰੁਕ ਗਈ ਅਤੇ ਹੈਰਾਨੀ ਨਾਲ ਉਸ ਵੱਲ ਦੇਖਣ ਲੱਗੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "7e3dcfb8124849a8caec020656fd0b41196080739fcc561393bed7b4c97b1bee",
+    "voice": "Kore",
+    "text": "ਸੂਰ ਭਰਾ, ਤੂੰ ਆਪਣੇ ਦੰਦ ਕਿਉਂ ਤਿੱਖੇ ਕਰ ਰਿਹਾ ਹੈਂ? ਇੱਥੇ ਤਾਂ ਕੋਈ ਖ਼ਤਰਾ ਨਹੀਂ ਹੈ। ਥੋੜ੍ਹਾ ਆਰਾਮ ਕਰ ਲੈ!",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "4a7d382e29faf41b700ee07295879b78ae383ab157ea9b6e3f4aaab5cf5cb386",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜੀ ਨੇ ਇੱਧਰ ਉੱਧਰ ਨਜ਼ਰ ਮਾਰੀ। ਨਾ ਕੋਈ ਸ਼ਿਕਾਰੀ ਸੀ, ਨਾ ਕੋਈ ਹੋਰ ਜਾਨਵਰ ਉਸ ਨੂੰ ਡਰਾਉਣ ਲਈ ਆ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "c7529ac845fc320fb4e148b0191af7404ebd1be7d4c9984c693e1c5d151e7bce",
+    "voice": "Iapetus",
+    "text": "ਭੈਣੇ, ਮੈਂ ਇਸੇ ਲਈ ਤਾਂ ਹੁਣ ਤਿਆਰੀ ਕਰ ਰਿਹਾ ਹਾਂ। ਜੇ ਖ਼ਤਰਾ ਆਉਣ ਤੋਂ ਬਾਅਦ ਤਿਆਰੀ ਕਰਨ ਲੱਗਾਂਗਾ ਤਾਂ ਬਹੁਤ ਦੇਰ ਹੋ ਜਾਵੇਗੀ।",
+    "speaker": "boar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "5501b1c26b82e48177eac8d562c8b13fa1348c21da80e5c0014295dc61035504",
+    "voice": "Iapetus",
+    "text": "ਜਦੋਂ ਮੁਸੀਬਤ ਆਵੇਗੀ, ਮੈਨੂੰ ਆਪਣੀ ਰੱਖਿਆ ਕਰਨੀ ਪਵੇਗੀ। ਉਸ ਵੇਲੇ ਮੇਰੇ ਕੋਲ ਦੰਦ ਤਿੱਖੇ ਕਰਨ ਦਾ ਸਮਾਂ ਨਹੀਂ ਹੋਵੇਗਾ।",
+    "speaker": "boar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "f4397ce143a64ef9e6dd268d36ba924c03ccaff384586129c79054a9c6692d71",
+    "voice": "Aoede",
+    "text": "ਇਹ ਕਹਿ ਕੇ ਸੂਰ ਮੁੜ ਆਪਣੇ ਕੰਮ ਵਿੱਚ ਜੁਟ ਗਿਆ। ਲੂੰਬੜੀ ਚੁੱਪ ਕਰ ਕੇ ਉਸ ਦੀ ਗੱਲ ਬਾਰੇ ਸੋਚਣ ਲੱਗੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "7d59d4bf858efd8984334bff19fa8d1ec0c9eef518ef1d0544863e9f7fb09311",
+    "voice": "Kore",
+    "text": "ਤੇਰੀ ਗੱਲ ਤਾਂ ਬਿਲਕੁਲ ਠੀਕ ਹੈ! ਕੰਮ ਸਮੇਂ ਸਿਰ ਕਰ ਲੈਣਾ ਚਾਹੀਦਾ ਹੈ। ਮੁਸੀਬਤ ਆਉਣ ਦੀ ਉਡੀਕ ਨਹੀਂ ਕਰਨੀ ਚਾਹੀਦੀ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "dfca1a173b51abebf6d6c88277804f7d111d0893ef5476ff653eaccfea38200b",
+    "voice": "Aoede",
+    "text": "ਸੂਰ ਨੇ ਆਪਣਾ ਕੰਮ ਮੁਕਾਇਆ। ਲੂੰਬੜੀ ਨੇ ਉਸ ਤੋਂ ਸਿੱਖੀ ਗੱਲ ਯਾਦ ਰੱਖੀ ਅਤੇ ਦੋਵੇਂ ਖੁਸ਼ ਹੋ ਕੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "3f492c1a84721eedf35ca0c3998111a6579becbb3b03c798c6f7181a41b1792f",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਸਾਨੂੰ ਵੀ ਹਰ ਕੰਮ ਦੀ ਤਿਆਰੀ ਪਹਿਲਾਂ ਹੀ ਕਰ ਲੈਣੀ ਚਾਹੀਦੀ ਹੈ, ਜਿਵੇਂ ਸਕੂਲ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣਾ ਬਸਤਾ ਤਿਆਰ ਕਰਨਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "031e3a5139c4157fcdb84f3896a5c82022b4f21c57c1a5455df923ada12a4de0",
+    "voice": "Aoede",
+    "text": "ਸਮੇਂ ਦੀ ਕਦਰ ਕਰੋ ਅਤੇ ਅੱਜ ਦਾ ਕੰਮ ਕੱਲ੍ਹ ਉੱਤੇ ਨਾ ਛੱਡੋ। ਪਹਿਲਾਂ ਕੀਤੀ ਤਿਆਰੀ ਸਾਨੂੰ ਮੁਸੀਬਤ ਵੇਲੇ ਬਹੁਤ ਕੰਮ ਆਉਂਦੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
