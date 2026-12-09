@@ -5,7 +5,6 @@
   const book = $('book');
   const movie = $('movie');
   const readingLine = $('reading');
-  const listenButton = $('listen-story');
   const audioVersion = 'b5250bdf';
   const audioURL = url => { const u = new URL(url, location.href); u.searchParams.set('v', audioVersion); return u.href; };
   const params = new URLSearchParams(location.search);
@@ -153,7 +152,7 @@
     startedAt = performance.now() - position;
     if (activated) {
       const ok = sound.playScene(scenes[selected], position);
-      if (!ok) { playing = false; activated = false; listenButton.hidden = false; listenButton.textContent = '▶ Resume with sound'; movie.dataset.audioPlayback = 'blocked'; return; }
+      if (!ok) { playing = false; activated = false; movie.dataset.audioPlayback = 'blocked'; return; }
     }
     cancelAnimationFrame(frameRequest);
     draw(position);
@@ -164,20 +163,16 @@
     if (!scenes.length) return;
     const request = ++playRequest;
     if (restart) select(reviewing ? selected : 0);
-    if (!sound.context) { listenButton.hidden = false; listenButton.textContent = 'Audio unavailable — try MP3 below'; return; }
-    if (!voicesReady && !reviewing) { listenButton.hidden = false; listenButton.textContent = '↻ Reload Punjabi audio (' + sound.clips.size + '/12)'; return; }
+    if (!sound.context || (!voicesReady && !reviewing)) { movie.dataset.audioPlayback = 'missing-audio'; return; }
     let unlocked = false;
     try { unlocked = await sound.unlock(); } catch {}
     if (request !== playRequest) return;
     if (!unlocked) {
-      listenButton.hidden = false;
-      listenButton.textContent = '▶ Try enabling sound again';
       movie.dataset.audioPlayback = 'blocked';
       return;
     }
     $('loading').hidden = true;
     activated = unlocked;
-    listenButton.hidden = true;
     movie.dataset.audioPlayback = 'running';
     play();
   }
@@ -193,7 +188,7 @@
   async function start() {
     const [data, drawing, manifest, timings] = await Promise.all([
       read('dialogue.json'),
-      read('art/stage.svg?v=bear-bees-library-2', 'text'),
+      read('art/stage.svg?v=bear-bees-camera-5', 'text'),
       read(audioURL('audio/generation-manifest.json')).catch(() => ({})),
       read(audioURL('audio/word-timings.json')).catch(() => ({})),
       document.fonts.load('700 48px "Little Panth Gurmukhi"', book.getAttribute('aria-label')).catch(() => {}),
@@ -236,14 +231,9 @@
     const initial = reviewing ? scenes.findIndex(scene => scene.id === params.get('scene')) : 0;
     select(Math.max(0, initial));
     if (!reviewing && !compiling) {
-      // Never start the story silently. Wait for a real click/tap, then start
-      // the narration, score, effects and timeline together from scene one.
-      listenButton.hidden = false;
-      listenButton.textContent = voicesReady ? '▶ ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ · Play story with sound' : '↻ Reload Punjabi audio (' + sound.clips.size + '/12)';
+      // Clean picture-tap interaction, with audible autoplay only if allowed.
       movie.dataset.audioPlayback = voicesReady ? 'awaiting-tap' : 'missing-audio';
-      const diagnostics = $('audio-diagnostics');
-      diagnostics.hidden = voicesReady;
-      diagnostics.querySelector('summary').textContent = 'Audio loaded: ' + sound.clips.size + '/12 clips · Test recording';
+      if (voicesReady && navigator.getAutoplayPolicy?.('audiocontext') === 'allowed') playWithSound(true);
     }
     if (compiling) {
       const ids = scenes.flatMap(s => s.lines.map(l => l.id));
@@ -290,17 +280,11 @@
 
   function hear() {
     if (reviewing || !scenes.length || (activated && playing)) return;
+    if (!voicesReady) { const u = new URL(location.href); u.searchParams.set('reload', String(Date.now())); location.replace(u.href); return; }
     playWithSound(true);
   }
-
-  listenButton.addEventListener('click', event => {
-    event.stopPropagation();
-    if (!voicesReady) { const u = new URL(location.href); u.searchParams.set('reload', String(Date.now())); location.replace(u.href); return; }
-    hear();
-  });
   movie.addEventListener('click', hear);
   movie.addEventListener('keydown', event => {
-    if (event.target === listenButton) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       hear();
