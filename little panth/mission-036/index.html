@@ -19,14 +19,17 @@
   <script defer src="stage.js?v=bear-bees-library-2"></script>
   <script defer src="../mission-005/sound.js?v=well2"></script>
   <script defer src="../mission-005/review.js?v=well2"></script>
-  <script defer src="player.js?v=bear-bees-library-2"></script>
-<style>#movie[data-voice-status="incomplete"]:after{content:"Animation preview · Punjabi narration pending";position:absolute;bottom:8px;left:8px;z-index:5;font:11px system-ui;background:#fff8e4e8;color:#55422e;padding:6px 9px;border-radius:6px;pointer-events:none}</style>
+  <script defer src="player.js?v=bear-bees-audio-3"></script>
+<style>#movie[data-voice-status="incomplete"]:after{content:"Animation preview · Punjabi narration pending";position:absolute;bottom:8px;left:8px;z-index:5;font:11px system-ui;background:#fff8e4e8;color:#55422e;padding:6px 9px;border-radius:6px;pointer-events:none}
+#listen-story{position:absolute;z-index:8;right:12px;bottom:12px;max-width:calc(100% - 24px);padding:10px 16px;border:1px solid #9b632d;border-radius:999px;background:#fff6df;color:#513716;font:bold 14px system-ui;cursor:pointer;box-shadow:0 2px 8px #0003}#listen-story[hidden]{display:none!important}#listen-story:focus-visible{outline:3px solid #efac46;outline-offset:3px}
+</style>
 </head>
 <body>
 <div class="shell" id="shell">
   <main class="book" id="book" data-layout="spread" aria-label="ਰਿੱਛ ਤੇ ਮੱਖੀਆਂ">
     <section class="page art-page" aria-label="ਐਨੀਮੇਸ਼ਨ">
       <div id="movie" class="movie" role="group" aria-label="ਕਹਾਣੀ ਸੁਣਨ ਲਈ ਤਸਵੀਰ ਉੱਤੇ ਟੈਪ ਕਰੋ" tabindex="0">
+        <button id="listen-story" type="button" hidden>▶ ਪੰਜਾਬੀ ਵਿੱਚ ਸੁਣੋ · Play sound</button>
         <div class="story-loading" id="loading" role="status">ਕਹਾਣੀ ਤਿਆਰ ਹੋ ਰਹੀ ਹੈ…</div>
       </div>
     </section>
