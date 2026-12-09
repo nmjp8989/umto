@@ -1,0 +1,158 @@
+{
+  "mission": 37,
+  "title": "ਹਿਰਨ ਤੇ ਉਸ ਦਾ ਅਕਸ",
+  "englishTitle": "The Stag and His Reflection",
+  "score": "orchard",
+  "source": {
+    "title": "The Stag and His Reflection",
+    "author": "Aesop",
+    "collection": "The Æsop for Children",
+    "editionYear": 1919,
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling with a nonfatal, child-friendly ending: the stag learns to value usefulness over appearance and frees his antlers."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "stag": "Stag"
+  },
+  "scenes": [
+    {
+      "id": "pond",
+      "title": "A stag finds a quiet pool",
+      "review": "A wide woodland opening; the stag walks toward the water. Its reflection is the actual animated character, reflected in the pool.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "admire",
+      "title": "Beautiful antlers",
+      "review": "Zoom toward the head and reflection; the stag admires his antlers.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "legs",
+      "title": "The stag dislikes his legs",
+      "review": "Tilt down to the slender legs; cut back to the alert face as a lion appears.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "chase",
+      "title": "The forest chase",
+      "review": "The tracking camera follows both running animals. Their spacing and direction remain continuous.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "snag",
+      "title": "The antlers get caught",
+      "review": "Close-up on the moving branch; stag backs up, frees his antlers and leaps away before the lion reaches him.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "lesson",
+      "title": "Value what helps you",
+      "review": "Peaceful final clearing; the stag pauses, reflects, and the camera opens out.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਇੱਕ ਹਿਰਨ ਨੂੰ ਬਹੁਤ ਪਿਆਸ ਲੱਗੀ। ਉਹ ਜੰਗਲ ਵਿੱਚ ਤੁਰਦਾ ਤੁਰਦਾ ਇੱਕ ਸਾਫ਼ ਪਾਣੀ ਦੇ ਤਲਾਬ ਕੋਲ ਪਹੁੰਚਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਨੇ ਪਾਣੀ ਪੀਤਾ। ਫਿਰ ਜਦੋਂ ਉਸ ਨੇ ਹੇਠਾਂ ਵੇਖਿਆ ਤਾਂ ਉਸ ਨੂੰ ਪਾਣੀ ਵਿੱਚ ਆਪਣਾ ਅਕਸ ਨਜ਼ਰ ਆਇਆ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਹਿਰਨ ਨੇ ਆਪਣੇ ਵੱਡੇ ਤੇ ਸੋਹਣੇ ਸਿੰਗ ਵੇਖੇ। ਉਹ ਆਪਣੀ ਸੁੰਦਰਤਾ ਉੱਤੇ ਬਹੁਤ ਮਾਣ ਕਰਨ ਲੱਗ ਪਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "stag",
+      "pa": "ਵਾਹ! ਮੇਰੇ ਸਿੰਗ ਤਾਂ ਕਿਸੇ ਰਾਜੇ ਦੇ ਤਾਜ ਵਰਗੇ ਹਨ। ਕਿੰਨੇ ਸੋਹਣੇ ਲੱਗਦੇ ਹਨ!"
+    },
+    "s3-1": {
+      "speaker": "stag",
+      "pa": "ਪਰ ਮੇਰੀਆਂ ਲੱਤਾਂ ਕਿੰਨੀਆਂ ਪਤਲੀਆਂ ਹਨ! ਕਾਸ਼ ਇਹ ਵੀ ਮੇਰੇ ਸਿੰਗਾਂ ਵਾਂਗ ਸੋਹਣੀਆਂ ਹੁੰਦੀਆਂ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਏਨੇ ਨੂੰ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਇੱਕ ਸ਼ੇਰ ਨਿਕਲਿਆ। ਹਿਰਨ ਨੇ ਪਿੱਛੇ ਮੁੜ ਕੇ ਵੇਖਿਆ ਤੇ ਡਰ ਗਿਆ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਹਿਰਨ ਬਿਜਲੀ ਵਾਂਗ ਦੌੜਿਆ। ਜਿਨ੍ਹਾਂ ਪਤਲੀਆਂ ਲੱਤਾਂ ਨੂੰ ਉਹ ਮਾੜਾ ਸਮਝਦਾ ਸੀ, ਉਨ੍ਹਾਂ ਨੇ ਉਸ ਨੂੰ ਸ਼ੇਰ ਤੋਂ ਬਹੁਤ ਅੱਗੇ ਪਹੁੰਚਾ ਦਿੱਤਾ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਅੱਗੇ ਸੰਘਣੀਆਂ ਝਾੜੀਆਂ ਸਨ। ਹਿਰਨ ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਲੰਘਣ ਲੱਗਾ, ਪਰ ਉਸ ਦੇ ਸਿੰਗ ਇੱਕ ਟਾਹਣੀ ਵਿੱਚ ਫਸ ਗਏ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਸ਼ੇਰ ਨੇੜੇ ਆ ਰਿਹਾ ਸੀ। ਹਿਰਨ ਨੇ ਘਬਰਾਉਣ ਦੀ ਥਾਂ ਸਿਰ ਹੌਲੀ ਜਿਹੀ ਪਿੱਛੇ ਖਿੱਚਿਆ ਤੇ ਸਿੰਗ ਟਾਹਣੀ ਵਿੱਚੋਂ ਕੱਢ ਲਏ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਇੱਕ ਲੰਮੀ ਛਾਲ ਮਾਰ ਕੇ ਖੁੱਲ੍ਹੇ ਮੈਦਾਨ ਵਿੱਚ ਪਹੁੰਚ ਗਿਆ। ਸ਼ੇਰ ਝਾੜੀਆਂ ਕੋਲ ਹੀ ਰੁਕ ਗਿਆ।"
+    },
+    "s6-1": {
+      "speaker": "stag",
+      "pa": "ਅੱਜ ਮੈਨੂੰ ਪਤਾ ਲੱਗ ਗਿਆ ਕਿ ਮੇਰੀਆਂ ਪਤਲੀਆਂ ਲੱਤਾਂ ਕਿੰਨੀਆਂ ਕੀਮਤੀ ਹਨ। ਸਿਰਫ਼ ਸੋਹਣਾ ਹੋਣਾ ਹੀ ਸਭ ਕੁਝ ਨਹੀਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਕਿਸੇ ਚੀਜ਼ ਦੀ ਕਦਰ ਉਸ ਦੀ ਦਿੱਖ ਨਾਲ ਨਹੀਂ, ਉਸ ਦੇ ਗੁਣਾਂ ਨਾਲ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ। ਆਪਣੇ ਗੁਣਾਂ ਲਈ ਸ਼ੁਕਰਗੁਜ਼ਾਰ ਰਹੋ।"
+    }
+  }
+}
