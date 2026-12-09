@@ -97,7 +97,7 @@ jobs:
         run: |
           root='https://nmjp8989.github.io/umto/little%20panth/mission-036'
           for n in {1..12}; do
-            if curl -fsSL "$root/?verify=$n-${{ github.sha }}" -o /tmp/lp036-page.html && grep -q 'bear-bees-camera-5' /tmp/lp036-page.html && curl -fsSL "$root/audio/s1-1.mp3?v=b5250bdf" -o /tmp/lp036-test.mp3 && curl -fsSL "$root/audio/generation-manifest.json?v=b5250bdf" -o /tmp/lp036-manifest.json; then
+            if curl -fsSL "$root/?verify=$n-${{ github.sha }}" -o /tmp/lp036-page.html && grep -q 'bear-bees-pond-6' /tmp/lp036-page.html && curl -fsSL "$root/audio/s1-1.mp3?v=b5250bdf" -o /tmp/lp036-test.mp3 && curl -fsSL "$root/audio/generation-manifest.json?v=b5250bdf" -o /tmp/lp036-manifest.json; then
               python - <<'PY'
           import json
           from pathlib import Path
