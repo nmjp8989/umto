@@ -1,0 +1,51 @@
+{
+  "s1-1": {
+    "hash": "7ac7ed9a320dc37d03a21bd4736fdf94cd36ffd971710b0d1aea05aabcf2dc37",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਛੋਟੇ ਜਿਹੇ ਤਲਾਬ ਕੋਲ ਇੱਕ ਡੱਡੂ ਰਹਿੰਦਾ ਸੀ। ਉਹ ਸਾਰਾ ਦਿਨ ਪਾਣੀ ਵਿੱਚ ਤੈਰਦਾ ਅਤੇ ਹਰੇ ਘਾਹ ਵਿੱਚ ਛਾਲਾਂ ਮਾਰਦਾ ਰਹਿੰਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "1b765038e86226267224b932b2948b922a0e8de1f99ad077a9b127f42730cce0",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਇੱਕ ਵੱਡਾ ਬਲਦ ਉਸ ਤਲਾਬ ਦੇ ਨੇੜੇ ਘਾਹ ਖਾਣ ਆਇਆ। ਡੱਡੂ ਉਸ ਦੇ ਵੱਡੇ ਸਰੀਰ ਨੂੰ ਵੇਖ ਕੇ ਹੈਰਾਨ ਰਹਿ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "a68b4c7714663fd87d524cf39e423653a6dac19299c489adbb097fc1c9fce0d9",
+    "voice": "Aoede",
+    "text": "ਡੱਡੂ ਨੇ ਸੋਚਿਆ ਕਿ ਕਾਸ਼ ਉਹ ਵੀ ਬਲਦ ਜਿੰਨਾ ਵੱਡਾ ਅਤੇ ਤਾਕਤਵਰ ਹੁੰਦਾ। ਉਸ ਨੂੰ ਆਪਣਾ ਛੋਟਾ ਜਿਹਾ ਸਰੀਰ ਚੰਗਾ ਨਹੀਂ ਲੱਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "4682b38a7c9bd290b8942d03e38f2b771005eedd7b183d8f86353d913b9f7ee3",
+    "voice": "Puck",
+    "text": "ਮੈਂ ਵੀ ਇੰਨਾ ਵੱਡਾ ਬਣ ਸਕਦਾ ਹਾਂ! ਮੈਂ ਆਪਣੇ ਸਰੀਰ ਵਿੱਚ ਬਹੁਤ ਸਾਰੀ ਹਵਾ ਭਰ ਲਵਾਂਗਾ ਅਤੇ ਬਲਦ ਵਰਗਾ ਬਣ ਜਾਵਾਂਗਾ।",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "539c9534d7b4ec6b80939e7de7e3962469666f7d4dbaeb62a3d77d8faab4cd70",
+    "voice": "Aoede",
+    "text": "ਡੱਡੂ ਨੇ ਇੱਕ ਲੰਮਾ ਸਾਹ ਲਿਆ ਅਤੇ ਆਪਣਾ ਢਿੱਡ ਫੁਲਾ ਲਿਆ। ਪਰ ਉਹ ਹਾਲੇ ਵੀ ਬਲਦ ਨਾਲੋਂ ਬਹੁਤ ਛੋਟਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "60c71db4ed891bf8b104408599fedb5c0c4a18449b49d3d5c93b1725c30a720f",
+    "voice": "Aoede",
+    "text": "ਉਸ ਨੇ ਫਿਰ ਸਾਹ ਭਰਿਆ। ਇਸ ਵਾਰ ਉਸ ਨੂੰ ਆਪਣਾ ਢਿੱਡ ਤਣਿਆ ਹੋਇਆ ਮਹਿਸੂਸ ਹੋਇਆ ਅਤੇ ਸਾਹ ਲੈਣ ਵਿੱਚ ਔਖ ਹੋਣ ਲੱਗੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "205d48d0c153e6050b29e4c244a10dcb88e4a7da01ec822891ad2f6fbf602f91",
+    "voice": "Iapetus",
+    "text": "ਡੱਡੂ ਭਰਾ, ਤੂੰ ਆਪਣੇ ਆਪ ਨੂੰ ਕਿਉਂ ਤੰਗ ਕਰ ਰਿਹਾ ਹੈਂ? ਮੇਰਾ ਸਰੀਰ ਮੇਰੇ ਕੰਮਾਂ ਲਈ ਢੁੱਕਵਾਂ ਹੈ ਅਤੇ ਤੇਰਾ ਸਰੀਰ ਤੇਰੇ ਕੰਮਾਂ ਲਈ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
