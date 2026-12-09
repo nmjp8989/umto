@@ -66,8 +66,16 @@ tx(p['bear-head'],'translate(0 '+pose.bob+') rotate('+(pose.nod+head)+' 45 -90)'
 tx(p['bear-front-near'],'rotate('+(-Math.min(1,reach)*126)+' 49 -75)');
 attr(p['bear-shadow'],'cx',x);attr(p['bear-shadow'],'opacity',.2*(1-swim));
 tx(p.hive,'rotate('+(still?0:hive)+' 0 -52)');
-attr(p['swim-water'],'opacity',swim>.12?1:0);
-attr(p.ripple1,'rx',72+(still?0:8*Math.sin(z*3)));attr(p.ripple2,'rx',100+(still?0:10*Math.sin(z*3+1)));
+// Keep the river visible continuously. Only the foreground water occludes the submerged legs.
+const waterY=590+8*Math.sin(z*1.8), wet=ease(phase(swim,.02,.34));
+attr(p['swim-water'],'opacity',wet);
+attr(p['water-occlusion'],'d','M866 '+waterY+'Q924 '+(waterY-4)+' 980 '+waterY+'T1090 '+waterY+'T1280 '+waterY+'V720H866Z');
+tx(p['pond-current'],'translate('+(still?0:4*Math.sin(z*.65))+' '+(still?0:1.5*Math.cos(z*.8))+')');
+for(const [n,id] of ['ripple1','ripple2'].entries()){const wave=((z*.7+n*.52)%1);attr(p[id],'cx',x);attr(p[id],'cy',waterY+4+n*11);attr(p[id],'rx',46+wave*56+n*18);attr(p[id],'ry',8+wave*9+n*4);attr(p[id],'opacity',wet*(1-wave*.72));}
+tx(p['wake-glints'],'translate('+x+' '+(waterY-2)+')');
+const splash=s.id==='escape'?phase(t,c.river-350,c.river+1000):1;
+for(let n=0;n<8;n++){const node=p['splash-'+n],f=clamp(splash-(n%3)*.06),arc=4*f*(1-f);attr(node,'cx',x+(n-3.5)*15*f);attr(node,'cy',waterY-arc*(25+(n*19)%50));attr(node,'opacity',still?0:arc*wet);}
+
 window.UmtoSmallFlyersRig.apply('bee',p,p['bee-library-art'],still?'idle':'fly',still?0:t);
 // One hydrated, animated honeybee from the library is instanced twelve times.
 // Each instance follows its own flight path; no duplicate rig IDs or artwork.
