@@ -188,7 +188,7 @@
   async function start() {
     const [data, drawing, manifest, timings] = await Promise.all([
       read('dialogue.json'),
-      read('art/stage.svg?v=bear-bees-camera-5', 'text'),
+      read('art/stage.svg?v=bear-bees-pond-6', 'text'),
       read(audioURL('audio/generation-manifest.json')).catch(() => ({})),
       read(audioURL('audio/word-timings.json')).catch(() => ({})),
       document.fonts.load('700 48px "Little Panth Gurmukhi"', book.getAttribute('aria-label')).catch(() => {}),
