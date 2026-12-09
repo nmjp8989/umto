@@ -32,6 +32,7 @@ jobs:
           python-version: '3.11'
       - name: Validate the 12 Punjabi dialogue lines
         run: |
+          python -m py_compile tools/build_little_panth_audio.py
           python - <<'PY'
           import json, runpy
           from pathlib import Path
@@ -57,7 +58,7 @@ jobs:
               python tools/build_little_panth_audio.py --mission mission-${{ matrix.mission }}; then
               exit 0
             fi
-            if [ "$attempt" -lt 5 ]; then sleep 55; fi
+            if [ "$attempt" -lt 5 ]; then sleep "$((60 * attempt))"; fi
           done
           exit 1
       - name: Align recorded Punjabi words
