@@ -1,0 +1,44 @@
+{
+  "s1-1": {
+    "hash": "d4d2314637ef4641514927472892f77b07f8f76cd64e3255231588a1f9931beb",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਜੰਗਲ ਵਿੱਚ ਇੱਕ ਬੁੱਢਾ ਸ਼ੇਰ ਰਹਿੰਦਾ ਸੀ। ਹੁਣ ਉਸ ਵਿੱਚ ਪਹਿਲਾਂ ਵਰਗੀ ਤਾਕਤ ਨਹੀਂ ਸੀ ਰਹੀ ਅਤੇ ਉਸ ਨੂੰ ਭੋਜਨ ਲੱਭਣ ਵਿੱਚ ਮੁਸ਼ਕਲ ਆਉਂਦੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "5eb19ced3d02f150d5df89f138d0404e342c5b9cdcdc2eae20317266cc03a0fb",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਉਸ ਨੇ ਇੱਕ ਚਾਲ ਸੋਚੀ। ਉਸ ਨੇ ਸਾਰੇ ਜਾਨਵਰਾਂ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜਿਆ ਕਿ ਉਹ ਬਿਮਾਰ ਹੈ ਅਤੇ ਉਸ ਨੂੰ ਮਿਲਣ ਲਈ ਆਉਣ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "ef8a29865ccd24fa77e4a9200ccaed604424795969670da3d50649e15edddeb4",
+    "voice": "Aoede",
+    "text": "ਕੁਝ ਜਾਨਵਰ ਸ਼ੇਰ ਨੂੰ ਮਿਲਣ ਲਈ ਉਸ ਦੀ ਗੁਫ਼ਾ ਵਿੱਚ ਗਏ। ਇੱਕ ਦਿਨ ਇੱਕ ਸਿਆਣੀ ਲੂੰਬੜੀ ਵੀ ਉਸ ਗੁਫ਼ਾ ਕੋਲ ਆ ਪਹੁੰਚੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "bd51e720c495d7c91eace0c7a12f8c326314a6e476d5b70cf0cd8d15bd0d8db2",
+    "voice": "Aoede",
+    "text": "ਉਹ ਗੁਫ਼ਾ ਦੇ ਬਾਹਰ ਹੀ ਰੁਕ ਗਈ। ਉਸ ਨੇ ਅੰਦਰ ਜਾਣ ਦੀ ਬਜਾਏ ਪਹਿਲਾਂ ਆਪਣੇ ਆਲੇ ਦੁਆਲੇ ਧਿਆਨ ਨਾਲ ਵੇਖਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "f4bcb4c5084dc3da95cdba77ebe31a50528e9842fdfaa3e70200d03298018830",
+    "voice": "Charon",
+    "text": "ਲੂੰਬੜੀ ਭੈਣੇ, ਤੂੰ ਬਾਹਰ ਕਿਉਂ ਖੜ੍ਹੀ ਹੈਂ? ਅੰਦਰ ਆ ਜਾ। ਮੇਰੇ ਕੋਲ ਬੈਠ ਕੇ ਮੇਰਾ ਹਾਲ ਚਾਲ ਪੁੱਛ ਲੈ।",
+    "speaker": "lion",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "7d713febd14dd7c4fb8ec35ddfec2b157aaea26236106b12dd80429b56b92887",
+    "voice": "Kore",
+    "text": "ਸ਼ੇਰ ਮਹਾਰਾਜ, ਮੈਂ ਤੁਹਾਡਾ ਹਾਲ ਪੁੱਛਣ ਹੀ ਆਈ ਹਾਂ। ਪਰ ਮੈਨੂੰ ਇੱਥੇ ਕੁਝ ਅਜੀਬ ਜਿਹਾ ਦਿਖਾਈ ਦੇ ਰਿਹਾ ਹੈ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
