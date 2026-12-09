@@ -1,0 +1,157 @@
+{
+  "mission": 41,
+  "title": "ਸ਼ੇਰ ਤੇ ਜੰਗਲੀ ਸੂਰ",
+  "englishTitle": "The Lion and the Wild Boar",
+  "score": "orchard",
+  "source": {
+    "title": "The Lion and the Boar",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling with a non-contact quarrel and peaceful resolution, teaching cooperation and sharing."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "lion": "Lion",
+    "boar": "Wild Boar"
+  },
+  "scenes": [
+    {
+      "id": "thirst",
+      "title": "A dry summer afternoon",
+      "review": "Establishing shot of a dry woodland with a small blue-green pool. The lion walks from the left and the boar approaches from the right.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "argument",
+      "title": "Who will drink first?",
+      "review": "Camera moves into a balanced two-shot. The animals face each other across the spring and speak in turn.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "quarrel",
+      "title": "An unnecessary quarrel",
+      "review": "The animals stamp, growl and step forward and back without hitting each other. Dust rises from the dry ground.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "realise",
+      "title": "Look up!",
+      "review": "Tilt to circling vultures high above the pool, then frame the animals together. Both relax as they realize their quarrel is pointless.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "share",
+      "title": "Sharing the water",
+      "review": "Show each animal lowering its head to the pool edge. Small ripples start at the water contact points. Vultures fly into the distance.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Peace is better than fighting",
+      "review": "The animals walk away in opposite directions, healthy and calm. Hold the bright, quiet waterhole for the moral.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਗਰਮੀਆਂ ਦੇ ਦਿਨ ਸਨ। ਜੰਗਲ ਵਿੱਚ ਬਹੁਤ ਗਰਮੀ ਪੈ ਰਹੀ ਸੀ। ਇੱਕ ਸ਼ੇਰ ਅਤੇ ਇੱਕ ਜੰਗਲੀ ਸੂਰ ਨੂੰ ਬਹੁਤ ਪਿਆਸ ਲੱਗੀ ਹੋਈ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਦੋਵੇਂ ਪਾਣੀ ਦੀ ਭਾਲ ਕਰਦੇ ਹੋਏ ਇੱਕ ਛੋਟੇ ਜਿਹੇ ਤਲਾਬ ਕੋਲ ਪਹੁੰਚ ਗਏ। ਉਨ੍ਹਾਂ ਨੇ ਪਾਣੀ ਵੇਖਿਆ ਤਾਂ ਬਹੁਤ ਖੁਸ਼ ਹੋਏ।"
+    },
+    "s2-1": {
+      "speaker": "lion",
+      "pa": "ਮੈਂ ਜੰਗਲ ਦਾ ਰਾਜਾ ਹਾਂ। ਪਹਿਲਾਂ ਮੈਂ ਪਾਣੀ ਪੀਵਾਂਗਾ। ਤੂੰ ਥੋੜ੍ਹਾ ਪਿੱਛੇ ਹਟ ਜਾ!"
+    },
+    "s2-2": {
+      "speaker": "boar",
+      "pa": "ਮੈਨੂੰ ਵੀ ਤੇਰੇ ਜਿੰਨੀ ਹੀ ਪਿਆਸ ਲੱਗੀ ਹੈ। ਮੈਂ ਵੀ ਇੱਥੇ ਪਾਣੀ ਪੀਣ ਆਇਆ ਹਾਂ। ਤੂੰ ਮੇਰਾ ਰਾਹ ਕਿਉਂ ਰੋਕ ਰਿਹਾ ਹੈਂ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਦੋਵੇਂ ਗੁੱਸੇ ਹੋ ਗਏ। ਉਹ ਪਾਣੀ ਪੀਣ ਦੀ ਥਾਂ ਇੱਕ ਦੂਜੇ ਨਾਲ ਝਗੜਨ ਲੱਗ ਪਏ। ਕਾਫ਼ੀ ਸਮਾਂ ਇਸੇ ਤਰ੍ਹਾਂ ਲੰਘ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਅਚਾਨਕ ਸੂਰ ਦੀ ਨਜ਼ਰ ਅਸਮਾਨ ਵੱਲ ਪਈ। ਉੱਪਰ ਕੁਝ ਗਿਰਝਾਂ ਗੇੜੇ ਲਾ ਰਹੀਆਂ ਸਨ। ਸੂਰ ਨੇ ਸ਼ੇਰ ਨੂੰ ਰੁਕਣ ਲਈ ਕਿਹਾ।"
+    },
+    "s4-1": {
+      "speaker": "boar",
+      "pa": "ਉੱਪਰ ਵੇਖ, ਸ਼ੇਰ ਭਰਾ! ਜੇ ਆਪਾਂ ਲੜਦੇ ਰਹੇ ਤਾਂ ਦੋਵਾਂ ਦਾ ਨੁਕਸਾਨ ਹੋਵੇਗਾ। ਆਪਾਂ ਪਾਣੀ ਵੰਡ ਕੇ ਕਿਉਂ ਨਹੀਂ ਪੀ ਲੈਂਦੇ?"
+    },
+    "s4-2": {
+      "speaker": "lion",
+      "pa": "ਤੂੰ ਬਿਲਕੁਲ ਠੀਕ ਕਹਿੰਦਾ ਹੈਂ। ਝਗੜਾ ਕਰਨ ਨਾਲ ਸਾਡੀ ਪਿਆਸ ਨਹੀਂ ਬੁਝੇਗੀ। ਆ, ਆਪਾਂ ਮਿਲ ਕੇ ਪਾਣੀ ਪੀਂਦੇ ਹਾਂ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਸ਼ੇਰ ਨੇ ਇੱਕ ਪਾਸੇ ਤੋਂ ਪਾਣੀ ਪੀਤਾ ਅਤੇ ਸੂਰ ਨੇ ਦੂਜੇ ਪਾਸੇ ਤੋਂ। ਦੋਵਾਂ ਦੀ ਪਿਆਸ ਬੁੱਝ ਗਈ ਅਤੇ ਉਹ ਸ਼ਾਂਤ ਹੋ ਗਏ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਗਿਰਝਾਂ ਵੀ ਉੱਥੋਂ ਉੱਡ ਗਈਆਂ। ਸ਼ੇਰ ਅਤੇ ਸੂਰ ਨੇ ਸਮਝ ਲਿਆ ਕਿ ਮਿਲ ਕੇ ਰਹਿਣ ਵਿੱਚ ਹੀ ਦੋਵਾਂ ਦੀ ਭਲਾਈ ਹੈ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਕਿਸੇ ਛੋਟੀ ਜਿਹੀ ਗੱਲ ਪਿੱਛੇ ਲੜਾਈ ਕਰਨ ਨਾਲ ਕਿਸੇ ਦਾ ਵੀ ਭਲਾ ਨਹੀਂ ਹੁੰਦਾ। ਗੱਲਬਾਤ ਕਰ ਕੇ ਮਸਲਾ ਹੱਲ ਕਰੋ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਜਦੋਂ ਅਸੀਂ ਚੀਜ਼ਾਂ ਵੰਡਦੇ ਹਾਂ ਅਤੇ ਇੱਕ ਦੂਜੇ ਦਾ ਸਤਿਕਾਰ ਕਰਦੇ ਹਾਂ ਤਾਂ ਸਾਰੇ ਖੁਸ਼ ਰਹਿੰਦੇ ਹਨ। ਮਿਲਵਰਤਣ ਵਿੱਚ ਹੀ ਸਿਆਣਪ ਹੈ।"
+    }
+  }
+}
