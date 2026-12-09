@@ -1,0 +1,157 @@
+{
+  "mission": 40,
+  "title": "ਜੰਗਲੀ ਸੂਰ ਤੇ ਲੂੰਬੜੀ",
+  "englishTitle": "The Wild Boar and the Fox",
+  "score": "orchard",
+  "source": {
+    "title": "The Wild Boar and the Fox",
+    "author": "Aesop",
+    "collection": "The Æsop for Children",
+    "editionYear": 1919,
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling, teaching preparation and doing work on time."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "fox": "Fox",
+    "boar": "Wild Boar"
+  },
+  "scenes": [
+    {
+      "id": "morning",
+      "title": "A busy morning in the forest",
+      "review": "The wild boar approaches a sturdy old tree. Morning light reveals a rocky woodland clearing and the fox approaching in the distance.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "curious",
+      "title": "The curious fox",
+      "review": "The fox walks up, watches the repetitive motion, and asks why the boar is working so hard.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "look",
+      "title": "No danger in sight",
+      "review": "Fox looks around the clearing. A little breeze moves the leaves. The boar pauses and turns toward the fox.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "explain",
+      "title": "Be ready beforehand",
+      "review": "Close two-shot on both animals; the boar speaks, then turns back toward the tree. A close-up shows the tusks contacting the bark.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "understand",
+      "title": "The fox understands",
+      "review": "The fox nods and speaks appreciatively. The boar finishes sharpening, steps back, and turns to face her.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Prepare today",
+      "review": "Wide sunny clearing, both animals walking off in opposite directions. Hold the peaceful landscape for the final words.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਸਵੇਰ ਇੱਕ ਜੰਗਲੀ ਸੂਰ ਜੰਗਲ ਵਿੱਚ ਤੁਰਦਾ ਹੋਇਆ ਇੱਕ ਵੱਡੇ ਦਰੱਖਤ ਕੋਲ ਪਹੁੰਚਿਆ। ਉੱਥੇ ਚਾਰੇ ਪਾਸੇ ਸ਼ਾਂਤੀ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਨੇ ਦਰੱਖਤ ਦੇ ਤਣੇ ਨਾਲ ਆਪਣੇ ਲੰਮੇ ਦੰਦ ਰਗੜਨੇ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੇ। ਉਹ ਬੜੇ ਧਿਆਨ ਨਾਲ ਆਪਣਾ ਕੰਮ ਕਰ ਰਿਹਾ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਨੇੜਿਓਂ ਇੱਕ ਲੂੰਬੜੀ ਲੰਘ ਰਹੀ ਸੀ। ਸੂਰ ਨੂੰ ਇਹ ਕੰਮ ਕਰਦਾ ਵੇਖ ਕੇ ਉਹ ਰੁਕ ਗਈ ਅਤੇ ਹੈਰਾਨੀ ਨਾਲ ਉਸ ਵੱਲ ਦੇਖਣ ਲੱਗੀ।"
+    },
+    "s2-2": {
+      "speaker": "fox",
+      "pa": "ਸੂਰ ਭਰਾ, ਤੂੰ ਆਪਣੇ ਦੰਦ ਕਿਉਂ ਤਿੱਖੇ ਕਰ ਰਿਹਾ ਹੈਂ? ਇੱਥੇ ਤਾਂ ਕੋਈ ਖ਼ਤਰਾ ਨਹੀਂ ਹੈ। ਥੋੜ੍ਹਾ ਆਰਾਮ ਕਰ ਲੈ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਨੇ ਇੱਧਰ ਉੱਧਰ ਨਜ਼ਰ ਮਾਰੀ। ਨਾ ਕੋਈ ਸ਼ਿਕਾਰੀ ਸੀ, ਨਾ ਕੋਈ ਹੋਰ ਜਾਨਵਰ ਉਸ ਨੂੰ ਡਰਾਉਣ ਲਈ ਆ ਰਿਹਾ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "boar",
+      "pa": "ਭੈਣੇ, ਮੈਂ ਇਸੇ ਲਈ ਤਾਂ ਹੁਣ ਤਿਆਰੀ ਕਰ ਰਿਹਾ ਹਾਂ। ਜੇ ਖ਼ਤਰਾ ਆਉਣ ਤੋਂ ਬਾਅਦ ਤਿਆਰੀ ਕਰਨ ਲੱਗਾਂਗਾ ਤਾਂ ਬਹੁਤ ਦੇਰ ਹੋ ਜਾਵੇਗੀ।"
+    },
+    "s4-1": {
+      "speaker": "boar",
+      "pa": "ਜਦੋਂ ਮੁਸੀਬਤ ਆਵੇਗੀ, ਮੈਨੂੰ ਆਪਣੀ ਰੱਖਿਆ ਕਰਨੀ ਪਵੇਗੀ। ਉਸ ਵੇਲੇ ਮੇਰੇ ਕੋਲ ਦੰਦ ਤਿੱਖੇ ਕਰਨ ਦਾ ਸਮਾਂ ਨਹੀਂ ਹੋਵੇਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਇਹ ਕਹਿ ਕੇ ਸੂਰ ਮੁੜ ਆਪਣੇ ਕੰਮ ਵਿੱਚ ਜੁਟ ਗਿਆ। ਲੂੰਬੜੀ ਚੁੱਪ ਕਰ ਕੇ ਉਸ ਦੀ ਗੱਲ ਬਾਰੇ ਸੋਚਣ ਲੱਗੀ।"
+    },
+    "s5-1": {
+      "speaker": "fox",
+      "pa": "ਤੇਰੀ ਗੱਲ ਤਾਂ ਬਿਲਕੁਲ ਠੀਕ ਹੈ! ਕੰਮ ਸਮੇਂ ਸਿਰ ਕਰ ਲੈਣਾ ਚਾਹੀਦਾ ਹੈ। ਮੁਸੀਬਤ ਆਉਣ ਦੀ ਉਡੀਕ ਨਹੀਂ ਕਰਨੀ ਚਾਹੀਦੀ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਸੂਰ ਨੇ ਆਪਣਾ ਕੰਮ ਮੁਕਾਇਆ। ਲੂੰਬੜੀ ਨੇ ਉਸ ਤੋਂ ਸਿੱਖੀ ਗੱਲ ਯਾਦ ਰੱਖੀ ਅਤੇ ਦੋਵੇਂ ਖੁਸ਼ ਹੋ ਕੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਏ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਸਾਨੂੰ ਵੀ ਹਰ ਕੰਮ ਦੀ ਤਿਆਰੀ ਪਹਿਲਾਂ ਹੀ ਕਰ ਲੈਣੀ ਚਾਹੀਦੀ ਹੈ, ਜਿਵੇਂ ਸਕੂਲ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣਾ ਬਸਤਾ ਤਿਆਰ ਕਰਨਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਸਮੇਂ ਦੀ ਕਦਰ ਕਰੋ ਅਤੇ ਅੱਜ ਦਾ ਕੰਮ ਕੱਲ੍ਹ ਉੱਤੇ ਨਾ ਛੱਡੋ। ਪਹਿਲਾਂ ਕੀਤੀ ਤਿਆਰੀ ਸਾਨੂੰ ਮੁਸੀਬਤ ਵੇਲੇ ਬਹੁਤ ਕੰਮ ਆਉਂਦੀ ਹੈ।"
+    }
+  }
+}
