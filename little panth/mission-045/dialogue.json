@@ -1,0 +1,155 @@
+{
+  "mission": 45,
+  "title": "ਡੱਡੂ ਤੇ ਬਲਦ",
+  "englishTitle": "The Frog and the Ox",
+  "score": "orchard",
+  "source": {
+    "title": "The Frog and the Ox",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Child-friendly Punjabi retelling: the frog stops inflating before harm and learns to appreciate its natural strengths."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "frog": "Frog",
+    "ox": "Ox"
+  },
+  "scenes": [
+    {
+      "id": "pond",
+      "title": "A visitor to the pond",
+      "review": "Wide shot of a green pasture beside a little pond. The frog hops onto the grassy bank and a large ox walks into the field.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "I want to be that big",
+      "review": "A wide two-shot establishes the enormous natural size difference; then close in on the frog looking at the ox.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "puff",
+      "title": "The frog tries to grow",
+      "review": "In a close-up the frog takes several breaths. Its belly expands while the feet stay anchored; the ox remains much larger.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "advice",
+      "title": "The ox notices",
+      "review": "The ox lowers its head, speaks kindly, and shows no threat. The frog lets out the air and returns to its normal shape.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "strength",
+      "title": "Small but skilful",
+      "review": "Frog hops back to the pond, lands safely on a broad lily pad and smiles. A few gentle ripples circle the pad.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Appreciate who you are",
+      "review": "The ox walks peacefully through the meadow as the frog rests on the lily pad. End on a sunlit pastoral wide shot.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਛੋਟੇ ਜਿਹੇ ਤਲਾਬ ਕੋਲ ਇੱਕ ਡੱਡੂ ਰਹਿੰਦਾ ਸੀ। ਉਹ ਸਾਰਾ ਦਿਨ ਪਾਣੀ ਵਿੱਚ ਤੈਰਦਾ ਅਤੇ ਹਰੇ ਘਾਹ ਵਿੱਚ ਛਾਲਾਂ ਮਾਰਦਾ ਰਹਿੰਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਇੱਕ ਵੱਡਾ ਬਲਦ ਉਸ ਤਲਾਬ ਦੇ ਨੇੜੇ ਘਾਹ ਖਾਣ ਆਇਆ। ਡੱਡੂ ਉਸ ਦੇ ਵੱਡੇ ਸਰੀਰ ਨੂੰ ਵੇਖ ਕੇ ਹੈਰਾਨ ਰਹਿ ਗਿਆ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਡੱਡੂ ਨੇ ਸੋਚਿਆ ਕਿ ਕਾਸ਼ ਉਹ ਵੀ ਬਲਦ ਜਿੰਨਾ ਵੱਡਾ ਅਤੇ ਤਾਕਤਵਰ ਹੁੰਦਾ। ਉਸ ਨੂੰ ਆਪਣਾ ਛੋਟਾ ਜਿਹਾ ਸਰੀਰ ਚੰਗਾ ਨਹੀਂ ਲੱਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "frog",
+      "pa": "ਮੈਂ ਵੀ ਇੰਨਾ ਵੱਡਾ ਬਣ ਸਕਦਾ ਹਾਂ! ਮੈਂ ਆਪਣੇ ਸਰੀਰ ਵਿੱਚ ਬਹੁਤ ਸਾਰੀ ਹਵਾ ਭਰ ਲਵਾਂਗਾ ਅਤੇ ਬਲਦ ਵਰਗਾ ਬਣ ਜਾਵਾਂਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਡੱਡੂ ਨੇ ਇੱਕ ਲੰਮਾ ਸਾਹ ਲਿਆ ਅਤੇ ਆਪਣਾ ਢਿੱਡ ਫੁਲਾ ਲਿਆ। ਪਰ ਉਹ ਹਾਲੇ ਵੀ ਬਲਦ ਨਾਲੋਂ ਬਹੁਤ ਛੋਟਾ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਨੇ ਫਿਰ ਸਾਹ ਭਰਿਆ। ਇਸ ਵਾਰ ਉਸ ਨੂੰ ਆਪਣਾ ਢਿੱਡ ਤਣਿਆ ਹੋਇਆ ਮਹਿਸੂਸ ਹੋਇਆ ਅਤੇ ਸਾਹ ਲੈਣ ਵਿੱਚ ਔਖ ਹੋਣ ਲੱਗੀ।"
+    },
+    "s4-1": {
+      "speaker": "ox",
+      "pa": "ਡੱਡੂ ਭਰਾ, ਤੂੰ ਆਪਣੇ ਆਪ ਨੂੰ ਕਿਉਂ ਤੰਗ ਕਰ ਰਿਹਾ ਹੈਂ? ਮੇਰਾ ਸਰੀਰ ਮੇਰੇ ਕੰਮਾਂ ਲਈ ਢੁੱਕਵਾਂ ਹੈ ਅਤੇ ਤੇਰਾ ਸਰੀਰ ਤੇਰੇ ਕੰਮਾਂ ਲਈ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਡੱਡੂ ਨੇ ਬਲਦ ਦੀ ਗੱਲ ਸੁਣੀ। ਉਸ ਨੇ ਹੌਲੀ ਹੌਲੀ ਸਾਰੀ ਹਵਾ ਛੱਡ ਦਿੱਤੀ। ਹੁਣ ਉਸ ਨੂੰ ਬਹੁਤ ਆਰਾਮ ਮਹਿਸੂਸ ਹੋਇਆ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਡੱਡੂ ਨੇ ਛਾਲ ਮਾਰੀ ਅਤੇ ਤਲਾਬ ਵਿੱਚ ਇੱਕ ਹਰੇ ਪੱਤੇ ਉੱਤੇ ਜਾ ਬੈਠਾ। ਬਲਦ ਇਹ ਕੰਮ ਨਹੀਂ ਕਰ ਸਕਦਾ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "frog",
+      "pa": "ਹੁਣ ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ। ਛੋਟਾ ਹੋਣਾ ਕੋਈ ਮਾੜੀ ਗੱਲ ਨਹੀਂ। ਮੈਂ ਤੈਰ ਸਕਦਾ ਹਾਂ ਅਤੇ ਸੋਹਣੀਆਂ ਛਾਲਾਂ ਮਾਰ ਸਕਦਾ ਹਾਂ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਡੱਡੂ ਖੁਸ਼ ਹੋ ਗਿਆ। ਉਸ ਨੇ ਦੂਜਿਆਂ ਵਰਗਾ ਬਣਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਛੱਡ ਦਿੱਤੀ ਅਤੇ ਆਪਣੇ ਗੁਣਾਂ ਦੀ ਕਦਰ ਕਰਨੀ ਸਿੱਖ ਲਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਹਰ ਜੀਵ ਦੀ ਆਪਣੀ ਖ਼ਾਸੀਅਤ ਹੁੰਦੀ ਹੈ। ਦੂਜਿਆਂ ਨਾਲ ਆਪਣੀ ਤੁਲਨਾ ਕਰਨ ਦੀ ਥਾਂ ਆਪਣੇ ਗੁਣਾਂ ਨੂੰ ਪਛਾਣੋ ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਹੋਰ ਚੰਗਾ ਬਣਾਓ।"
+    }
+  }
+}
