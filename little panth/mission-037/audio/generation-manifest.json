@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "55f37a676b81fc8abc27fba894bd4685f5000aca3c21ca8ec5fe2c6c3109c039",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਇੱਕ ਹਿਰਨ ਨੂੰ ਬਹੁਤ ਪਿਆਸ ਲੱਗੀ। ਉਹ ਜੰਗਲ ਵਿੱਚ ਤੁਰਦਾ ਤੁਰਦਾ ਇੱਕ ਸਾਫ਼ ਪਾਣੀ ਦੇ ਤਲਾਬ ਕੋਲ ਪਹੁੰਚਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "741a255977b877d3885623d9d112b2fbe96c7f266a66bc84a8ff5aba2d146c33",
+    "voice": "Aoede",
+    "text": "ਉਸ ਨੇ ਪਾਣੀ ਪੀਤਾ। ਫਿਰ ਜਦੋਂ ਉਸ ਨੇ ਹੇਠਾਂ ਵੇਖਿਆ ਤਾਂ ਉਸ ਨੂੰ ਪਾਣੀ ਵਿੱਚ ਆਪਣਾ ਅਕਸ ਨਜ਼ਰ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "9e9b5953a7b8aa0c6b0273d1697b67c86ee0d5cf08500343bc76c9a5fea97a8b",
+    "voice": "Aoede",
+    "text": "ਹਿਰਨ ਨੇ ਆਪਣੇ ਵੱਡੇ ਤੇ ਸੋਹਣੇ ਸਿੰਗ ਵੇਖੇ। ਉਹ ਆਪਣੀ ਸੁੰਦਰਤਾ ਉੱਤੇ ਬਹੁਤ ਮਾਣ ਕਰਨ ਲੱਗ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "14ecac47cae2d2f0bac0e079fe6e918240abf22892111b0ad5d581269e98ddfc",
+    "voice": "Puck",
+    "text": "ਵਾਹ! ਮੇਰੇ ਸਿੰਗ ਤਾਂ ਕਿਸੇ ਰਾਜੇ ਦੇ ਤਾਜ ਵਰਗੇ ਹਨ। ਕਿੰਨੇ ਸੋਹਣੇ ਲੱਗਦੇ ਹਨ!",
+    "speaker": "stag",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "c384d306bf23045d8f361e967657cb8fcbee8f70cd01b588b442cc2d02a274f8",
+    "voice": "Puck",
+    "text": "ਪਰ ਮੇਰੀਆਂ ਲੱਤਾਂ ਕਿੰਨੀਆਂ ਪਤਲੀਆਂ ਹਨ! ਕਾਸ਼ ਇਹ ਵੀ ਮੇਰੇ ਸਿੰਗਾਂ ਵਾਂਗ ਸੋਹਣੀਆਂ ਹੁੰਦੀਆਂ।",
+    "speaker": "stag",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "bb70276630ec635acebc870927fff8be9ee4c559b08b7d41d6061d990904cc57",
+    "voice": "Aoede",
+    "text": "ਏਨੇ ਨੂੰ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਇੱਕ ਸ਼ੇਰ ਨਿਕਲਿਆ। ਹਿਰਨ ਨੇ ਪਿੱਛੇ ਮੁੜ ਕੇ ਵੇਖਿਆ ਤੇ ਡਰ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "f5eedbfd9d4d13aec2c8d7ebc5e7ae1da947cc602e52fd7596c37105bb3c8eba",
+    "voice": "Aoede",
+    "text": "ਹਿਰਨ ਬਿਜਲੀ ਵਾਂਗ ਦੌੜਿਆ। ਜਿਨ੍ਹਾਂ ਪਤਲੀਆਂ ਲੱਤਾਂ ਨੂੰ ਉਹ ਮਾੜਾ ਸਮਝਦਾ ਸੀ, ਉਨ੍ਹਾਂ ਨੇ ਉਸ ਨੂੰ ਸ਼ੇਰ ਤੋਂ ਬਹੁਤ ਅੱਗੇ ਪਹੁੰਚਾ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "97d699ea3255c9f2b68d34d12713b4bce8d66386a4c9e06e510a5e0ed399a29c",
+    "voice": "Aoede",
+    "text": "ਅੱਗੇ ਸੰਘਣੀਆਂ ਝਾੜੀਆਂ ਸਨ। ਹਿਰਨ ਉਨ੍ਹਾਂ ਵਿੱਚੋਂ ਲੰਘਣ ਲੱਗਾ, ਪਰ ਉਸ ਦੇ ਸਿੰਗ ਇੱਕ ਟਾਹਣੀ ਵਿੱਚ ਫਸ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "ee25e9413b0bd1e67b4c7531c305b5678ac37ab1b7c6395262eb1deeff1b9fd7",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਨੇੜੇ ਆ ਰਿਹਾ ਸੀ। ਹਿਰਨ ਨੇ ਘਬਰਾਉਣ ਦੀ ਥਾਂ ਸਿਰ ਹੌਲੀ ਜਿਹੀ ਪਿੱਛੇ ਖਿੱਚਿਆ ਤੇ ਸਿੰਗ ਟਾਹਣੀ ਵਿੱਚੋਂ ਕੱਢ ਲਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "4dd67bfb924fa1f3225822eceaa2ef498d5867a13140c9dddf7fd4c524befecf",
+    "voice": "Aoede",
+    "text": "ਉਹ ਇੱਕ ਲੰਮੀ ਛਾਲ ਮਾਰ ਕੇ ਖੁੱਲ੍ਹੇ ਮੈਦਾਨ ਵਿੱਚ ਪਹੁੰਚ ਗਿਆ। ਸ਼ੇਰ ਝਾੜੀਆਂ ਕੋਲ ਹੀ ਰੁਕ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "fba2c09cfc34f0f9b1291e49403fb96c8f3acc1e366e9781c248b80ff4b4d575",
+    "voice": "Puck",
+    "text": "ਅੱਜ ਮੈਨੂੰ ਪਤਾ ਲੱਗ ਗਿਆ ਕਿ ਮੇਰੀਆਂ ਪਤਲੀਆਂ ਲੱਤਾਂ ਕਿੰਨੀਆਂ ਕੀਮਤੀ ਹਨ। ਸਿਰਫ਼ ਸੋਹਣਾ ਹੋਣਾ ਹੀ ਸਭ ਕੁਝ ਨਹੀਂ।",
+    "speaker": "stag",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "133f51375941e464a4ceb2f1202a38315b58a4c5ece0972a46e0e0ebc8029cb8",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਕਿਸੇ ਚੀਜ਼ ਦੀ ਕਦਰ ਉਸ ਦੀ ਦਿੱਖ ਨਾਲ ਨਹੀਂ, ਉਸ ਦੇ ਗੁਣਾਂ ਨਾਲ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ। ਆਪਣੇ ਗੁਣਾਂ ਲਈ ਸ਼ੁਕਰਗੁਜ਼ਾਰ ਰਹੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
