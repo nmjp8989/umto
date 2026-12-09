@@ -5,7 +5,7 @@
   headwear:['Headwear',headwearNames],hair:['Hair',catalogs.hair],shirt:['Tops',topNames],
   dress:['Dresses',dressNames],bottom:['Bottoms',catalogs.bottom],shoe:['Footwear',{sneaker:'Sneakers',jutti:'Jutti'}],
   head:['Head shape',headPresets],bodyType:['Character base',CHARACTER_BASES],
-  eyeStyle:['Eyes',eyeStyles],brows:['Brows',catalogs.brows],nose:['Noses',catalogs.nose],ears:['Ears',catalogs.ears],
+  eyeStyle:['Eyes',eyeStyles],browStyle:['Brow shape',browStyles],brows:['Brows',catalogs.brows],nose:['Noses',catalogs.nose],ears:['Ears',catalogs.ears],
   mouthStyle:['Lips',mouthStyles],mouth:['Mouth poses',mouthNames],glasses:['Glasses',catalogs.glasses],
   beard:['Beards',beardNames],moustache:['Moustaches',moustacheNames],facialHair:['Beard and moustache sets',facialHairLooks],
   handPose:['Hands',catalogs.handPose],handSurface:['Hand views',catalogs.handSurface]

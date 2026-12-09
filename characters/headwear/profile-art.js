@@ -292,6 +292,8 @@ const profileChunniJoins=Object.freeze({front:482,back:760,y:1058});
 function leftChunniLayer(id,cloth=state.headwearColour){
  const shade=bodyShade(cloth,.22),deep=bodyShade(cloth,.32);
  const pat=typeof state!=='undefined'?state.headwearPattern:'solid';
+ const cStyle=typeof state!=='undefined'?(state.chunniStyle||'original'):'original';
+ const borderCol=(typeof state!=='undefined'&&/^#[0-9a-f]{6}$/i.test(state.chunniBorderColour||''))?state.chunniBorderColour:chunniTrim;
  if(id==='headwearBack'){
   const back='M55 35 C68 16 97 17 108 40 C119 60 113 94 112 118 C111 139 111 154 118 171 C110 176 97 174 87 170 C67 163 54 149 53 128 C52 99 67 68 55 35Z';
   const patSvg=pat&&pat!=='solid'?clothPatternOverlaySvg(pat,shade,[back],1,'.65'):'';
@@ -304,5 +306,15 @@ function leftChunniLayer(id,cloth=state.headwearColour){
  const edging=`M${front} ${y} C41 157 65 136 73 113 C81 92 81 62 66 46 Q43 29 20 45 M65 151 Q69 164 ${back} ${y}`;
  const hairline=['none','bald','baldSides'].includes(state.hair)?'':coveringShape('M21 46 C32 32 52 33 66 43 Q76 52 77 65 Q67 50 58 47 Q44 36 22 47Z',state.hairColour,0).replace('<path','<path data-chunni-hairline=""');
  const patSvg=pat&&pat!=='solid'?clothPatternOverlaySvg(pat,cloth,[panel],1,'.72'):'';
- return `<g transform="translate(377 210) scale(5)" data-chunni-head="">${coveringShape(panel,cloth,1.05)}${patSvg}${coveringShape(inner,shade,0)}${coveringShape(crownLight,'#fff7e9',0).replace('<path','<path data-chunni-highlight="" opacity=".19"')}${hairline}${coveringLines('M98 46 C106 73 96 102 94 124 Q89 149 98 167 M88 92 Q89 120 79 141',shade,1.1)}${coveringLines(edging,chunniTrim,1.25).replace('<path','<path data-chunni-edge="head"')}</g>`;
+ let styleDetail='';
+ if(cStyle==='everyday'){
+  styleDetail=coveringLines(`M${front+2.5} ${y} C44 157 68 136 76 113 C84 92 84 62 68 44 Q44 26 20 42`,borderCol,.55);
+ }else if(cStyle==='phulkari'){
+  const pts=[[42,22],[68,20],[92,35],[98,64],[95,98],[88,132]];
+  const flowers=pts.map(([x,py])=>`M${x} ${py-2.4} Q${x+.5} ${py-.5} ${x+2.3} ${py} Q${x+.5} ${py+.5} ${x} ${py+2.4} Q${x-.5} ${py+.5} ${x-2.3} ${py} Q${x-.5} ${py-.5} ${x} ${py-2.4}Z`).join(' ');
+  styleDetail=`<path data-chunni-embroidery="" d="${flowers}" fill="${borderCol}" opacity=".82"/>`;
+ }else if(cStyle==='elegant'){
+  styleDetail=coveringLines(edging,borderCol,.65).replace('<path','<path stroke-dasharray=".8 1.5"');
+ }
+ return `<g transform="translate(377 210) scale(5)" data-chunni-head="">${coveringShape(panel,cloth,1.05)}${patSvg}${coveringShape(inner,shade,0)}${coveringShape(crownLight,'#fff7e9',0).replace('<path','<path data-chunni-highlight="" opacity=".19"')}${hairline}${coveringLines('M98 46 C106 73 96 102 94 124 Q89 149 98 167 M88 92 Q89 120 79 141',shade,1.1)}${coveringLines(edging,borderCol,1.25).replace('<path','<path data-chunni-edge="head"')}${styleDetail}</g>`;
 }

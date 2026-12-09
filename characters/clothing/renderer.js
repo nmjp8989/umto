@@ -549,30 +549,62 @@ function sleevelessStrapsSvg(){
  return rigFill('M542 1005 C499 1012 434 1017 381 1027 Q347 1032 330 1061 Q352 1096 384 1116 Q470 1058 542 1042Z',c)+
   rigFill('M712 1005 C755 1012 820 1017 873 1027 Q907 1032 924 1061 Q902 1096 870 1116 Q784 1058 712 1042Z',c);
 }
+function chunniMotifsSvg(points,fill,size=7){
+ const s=size,h=Number((s*.34).toFixed(2));
+ const d=points.map(([x,y])=>`M${x} ${y-s} Q${x+h} ${y-h} ${x+s} ${y} Q${x+h} ${y+h} ${x} ${y+s} Q${x-h} ${y+h} ${x-s} ${y} Q${x-h} ${y-h} ${x} ${y-s}Z`).join(' ');
+ return `<path data-chunni-motifs="" d="${d}" fill="${fill}" opacity=".88"/>`;
+}
 function shoulderChunniSvg(view=artworkView()){
- if(state.headwear!=='chunni'||usesSoftChunni())return '';
+ if(state.headwear!=='chunni')return '';
  if(useSideBodice(view))return profileShoulderChunniSvg();
  const cloth=state.headwearColour,shade=bodyShade(cloth,.18),deep=bodyShade(cloth,.3);
+ const style=typeof state!=='undefined'?(state.chunniStyle||'original'):'original';
+ const trim=typeof activeChunniBorderColour==='function'?activeChunniBorderColour():chunniTrim;
+ const selvedge=style==='everyday'?bodyShade(trim,.14):deep;
  // A full-length dupatta continues from the head, settles over both shoulders,
  // and falls in broad, unequal panels along the kameez to knee height.
  // Its long folds share the garment's bend and walking deformation.
  const drape='M346 1010 C373 976 422 958 469 977 C518 995 557 1049 616 1069 C679 1090 739 1067 785 1019 C812 990 849 975 879 997 C901 1016 903 1055 891 1106 C866 1190 851 1326 856 1496 C861 1681 884 1840 905 1931 Q819 1970 720 1935 C707 1774 712 1584 738 1430 L765 1282 C659 1293 544 1254 454 1173 C435 1321 433 1518 451 1748 Q394 1772 338 1745 C343 1567 356 1324 377 1135 Q342 1107 335 1076 Q330 1039 346 1010Z';
  const chunniPat=(typeof state!=='undefined'&&state.headwearPattern&&state.headwearPattern!=='solid'&&typeof clothPatternOverlaySvg==='function')?clothPatternOverlaySvg(state.headwearPattern,cloth,[drape],5,'.68'):'';
- return '<g data-chunni-shoulders="">'+coveringShape(drape,cloth,6*(characterStyle().outline.silhouetteStroke??1))+chunniPat+
+ const nearEdge='M409 1058 C462 1158 625 1283 779 1256 C742 1450 722 1694 735 1918 Q817 1951 888 1920 M352 1728 Q393 1750 437 1732';
+ const farEdge='M869 1058 C860 1148 832 1319 833 1494 C834 1660 859 1836 888 1920';
+ let borderArt=coveringLines(nearEdge,selvedge,style==='everyday'?8.5:12)+
+  coveringLines(nearEdge,trim,style==='everyday'?5:6).replace('<path','<path data-chunni-edge="near"')+
+  coveringLines(farEdge,selvedge,style==='everyday'?8:11)+
+  coveringLines(farEdge,trim,style==='everyday'?4.8:6).replace('<path','<path data-chunni-edge="far"');
+ if(style==='everyday'){
+  const innerLine='M425 1072 C478 1166 631 1272 773 1244 M350 1709 Q394 1730 439 1712 M734 1898 Q815 1930 886 1900';
+  borderArt+=coveringLines(innerLine,trim,2.8);
+ }else if(style==='elegant'){
+  const innerZari='M422 1068 C477 1164 630 1274 776 1246 M351 1712 Q393 1734 438 1715 M735 1900 Q816 1933 886 1902';
+  borderArt+=coveringLines(innerZari,trim,2.4);
+ }
+ let styleDetail='';
+ if(style==='phulkari'){
+  styleDetail=chunniMotifsSvg([[482,1152],[542,1200],[615,1232],[694,1246],[754,1236],[394,1580],[392,1675],[774,1625],[786,1745],[804,1855]],trim,9);
+ }else if(style==='everyday'){
+  styleDetail=coveringLines('M353 1692 Q394 1712 438 1695 M733 1882 Q813 1912 883 1884',bodyShade(cloth,.24),2.4);
+ }else if(style==='elegant'){
+  styleDetail=chunniMotifsSvg([[515,1176],[627,1233],[738,1244],[792,1886],[394,1690]],trim,6.5);
+ }else{
+  styleDetail=coveringLines('M504 1174 L511 1168 L518 1176 L511 1182Z M566 1212 L573 1206 L580 1214 L573 1220Z M636 1237 L643 1231 L650 1239 L643 1245Z M708 1249 L715 1243 L722 1251 L715 1257Z',trim,2.6);
+ }
+ const tassels=style==='everyday'?'':coveringLines('M351 1750 L349 1763 M371 1757 L370 1770 M393 1760 L393 1773 M415 1759 L416 1772 M438 1753 L440 1766 M733 1941 L732 1955 M761 1949 L761 1963 M790 1954 L791 1968 M820 1954 L822 1968 M850 1950 L853 1964 M880 1940 L884 1954',trim,3.5);
+ return `<g data-chunni-shoulders="" data-chunni-style="${style}">`+coveringShape(drape,cloth,6*(characterStyle().outline.silhouetteStroke??1))+chunniPat+
   rigFill('M347 1014 Q370 989 398 987 C376 1045 403 1119 454 1173 C435 1321 433 1518 451 1748 Q427 1759 412 1759 C403 1578 408 1345 419 1184 C369 1140 339 1084 347 1014Z',shade)+
   rigFill('M875 1003 C898 1026 896 1060 885 1110 C860 1242 837 1378 844 1544 C850 1717 878 1876 893 1936 Q874 1944 854 1949 C818 1809 812 1662 817 1521 C820 1322 862 1158 875 1003Z',shade)+
   rigFill('M462 1090 C552 1162 682 1229 793 1197 L765 1282 C661 1288 545 1248 454 1173Z',bodyShade(cloth,.08))+
   `<path d="M453 1021 C511 1064 555 1111 614 1131 Q696 1164 776 1108 M395 1221 C378 1396 370 1587 374 1715 M797 1335 C769 1517 773 1754 803 1900" fill="none" stroke="#fff7e9" stroke-opacity=".15" stroke-width="13" stroke-linecap="round"/>`+
-  coveringLines('M409 1058 C462 1158 625 1283 779 1256 C742 1450 722 1694 735 1918 Q817 1951 888 1920 M352 1728 Q393 1750 437 1732',deep,12)+
-  coveringLines('M409 1058 C462 1158 625 1283 779 1256 C742 1450 722 1694 735 1918 Q817 1951 888 1920 M352 1728 Q393 1750 437 1732',chunniTrim,6).replace('<path','<path data-chunni-edge="near"')+
-  coveringLines('M869 1058 C860 1148 832 1319 833 1494 C834 1660 859 1836 888 1920',deep,11)+
-  coveringLines('M869 1058 C860 1148 832 1319 833 1494 C834 1660 859 1836 888 1920',chunniTrim,6).replace('<path','<path data-chunni-edge="far"')+
+  borderArt+
   coveringLines('M467 1051 C532 1112 592 1169 687 1176 M478 1116 C580 1197 679 1227 771 1208 M399 1192 C377 1374 370 1558 376 1692 M820 1304 C796 1493 799 1730 834 1906 M841 1565 Q846 1762 873 1882',shade,5)+
-  coveringLines('M504 1174 L511 1168 L518 1176 L511 1182Z M566 1212 L573 1206 L580 1214 L573 1220Z M636 1237 L643 1231 L650 1239 L643 1245Z M708 1249 L715 1243 L722 1251 L715 1257Z',chunniTrim,2.6)+
-  coveringLines('M351 1750 L349 1763 M371 1757 L370 1770 M393 1760 L393 1773 M415 1759 L416 1772 M438 1753 L440 1766 M733 1941 L732 1955 M761 1949 L761 1963 M790 1954 L791 1968 M820 1954 L822 1968 M850 1950 L853 1964 M880 1940 L884 1954',chunniTrim,3.5)+'</g>';
+  styleDetail+tesselsIfNeeded(tassels)+'</g>';
 }
+function tesselsIfNeeded(s){return s||'';}
 function profileShoulderChunniSvg(){
  const cloth=state.headwearColour,shade=bodyShade(cloth,.17),deep=bodyShade(cloth,.29);
+ const style=typeof state!=='undefined'?(state.chunniStyle||'original'):'original';
+ const trim=typeof activeChunniBorderColour==='function'?activeChunniBorderColour():chunniTrim;
+ const selvedge=style==='everyday'?bodyShade(trim,.14):deep;
  const {front,back,y}=profileChunniJoins;
  // One length of cloth crosses the upper chest and hangs in two unequal folds.
  // Draw it behind the near arm so gestures can move in front of the drape.
@@ -580,15 +612,24 @@ function profileShoulderChunniSvg(){
  const nearBorder=`M${front} ${y} C515 1087 554 1152 565 1175 C542 1304 506 1463 485 1561 Q478 1654 488 1739 Q457 1751 415 1733`;
  const farBorder=`M${back} ${y} C772 1123 758 1194 780 1325 C800 1482 858 1694 899 1918 Q850 1940 804 1924`;
  const chunniPat=(typeof state!=='undefined'&&state.headwearPattern&&state.headwearPattern!=='solid'&&typeof clothPatternOverlaySvg==='function')?clothPatternOverlaySvg(state.headwearPattern,cloth,[fabric],5,'.68'):'';
- return '<g data-chunni-shoulders="" data-profile-chunni-drape="">'+coveringShape(fabric,cloth,5*(characterStyle().outline.silhouetteStroke??1))+chunniPat+
+ let profileAccent='';
+ if(style==='everyday'){
+  profileAccent=coveringLines('M417 1714 Q455 1732 487 1721 M802 1906 Q849 1922 895 1901',trim,2.5);
+ }else if(style==='phulkari'){
+  profileAccent=chunniMotifsSvg([[556,1152],[622,1160],[452,1625],[838,1765],[864,1870]],trim,8);
+ }else if(style==='elegant'){
+  profileAccent=coveringLines('M416 1716 Q456 1734 487 1723 M802 1908 Q849 1924 895 1903',trim,2.2)+chunniMotifsSvg([[452,1692],[848,1886]],trim,6);
+ }
+ const tassels=style==='everyday'?'':coveringLines('M412 1747 L410 1757 M435 1755 L434 1765 M459 1760 L459 1770 M483 1757 L484 1767 M804 1942 L804 1952 M828 1945 L829 1955 M853 1943 L855 1953 M879 1937 L882 1947 M902 1929 L905 1939',trim,3);
+ return `<g data-chunni-shoulders="" data-profile-chunni-drape="" data-chunni-style="${style}">`+coveringShape(fabric,cloth,5*(characterStyle().outline.silhouetteStroke??1))+chunniPat+
   rigFill('M775 1019 C807 1040 795 1089 810 1184 C839 1463 884 1657 916 1924 Q899 1934 880 1938 C853 1711 786 1518 777 1352 C754 1198 777 1131 775 1019Z',shade)+
   rigFill('M467 1174 Q492 1184 543 1196 C517 1344 498 1471 495 1550 Q492 1641 502 1753 L481 1759 Q464 1613 477 1534 C486 1405 503 1322 515 1201 Q483 1200 467 1174Z',shade)+
   coveringLines('M492 1083 C522 1110 544 1179 599 1193 Q647 1197 681 1169 M728 1184 C738 1406 809 1631 816 1884 M460 1357 Q431 1579 431 1704',shade,7)+
   coveringLines('M545 1085 Q612 1135 682 1080 M750 1305 C766 1488 824 1700 847 1884',deep,4)+
-  coveringLines(nearBorder,deep,10)+coveringLines(farBorder,deep,10)+
-  coveringLines(nearBorder,chunniTrim,5.4).replace('<path','<path data-chunni-edge="near"')+
-  coveringLines(farBorder,chunniTrim,5.4).replace('<path','<path data-chunni-edge="far"')+
-  coveringLines('M412 1747 L410 1757 M435 1755 L434 1765 M459 1760 L459 1770 M483 1757 L484 1767 M804 1942 L804 1952 M828 1945 L829 1955 M853 1943 L855 1953 M879 1937 L882 1947 M902 1929 L905 1939',chunniTrim,3)+'</g>';
+  coveringLines(nearBorder,selvedge,style==='everyday'?7.5:10)+coveringLines(farBorder,selvedge,style==='everyday'?7.5:10)+
+  coveringLines(nearBorder,trim,style==='everyday'?4.6:5.4).replace('<path','<path data-chunni-edge="near"')+
+  coveringLines(farBorder,trim,style==='everyday'?4.6:5.4).replace('<path','<path data-chunni-edge="far"')+
+  profileAccent+tesselsIfNeeded(tassels)+'</g>';
 }
 // Separate kurta and waistcoat hems retain the silhouette during cloth motion.
 function punjabiVestKurtaSvg(hem,half){

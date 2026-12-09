@@ -53,6 +53,9 @@ const facialDetailCatalog=Object.freeze([
  ['detailFreckles','Freckles'],
  ['detailMole','Beauty mark'],
  ['detailBlush','Warm cheek blush'],
+ ['detailCheekContour','Sculpted cheekbones'],
+ ['detailChinCleft','Chin dimple / cleft'],
+ ['detailUnderEye','Soft under-eye crease'],
  ['detailDimples','Smile dimples'],
  ['detailSmileLines','Elder / smile lines'],
  ['detailKajal','Kajal / lower liner'],
@@ -265,14 +268,28 @@ function facialDetailsSvg(profile=false){
  const ink=accessoryInk();
  const skin=state.skinColour||'#efa66a';
  const warmShade=typeof mouthMix==='function'?mouthMix(skin,'#8c4435',.42):'#9a5c44';
- const blushCol=typeof mouthMix==='function'?mouthMix(skin,'#dc424d',.52):'#df626a';
+ const softLight=typeof mouthMix==='function'?mouthMix(skin,'#fff3e0',.44):'#f9d7ba';
+ const blushCol=typeof mouthMix==='function'?mouthMix(skin,'#dc424d',.48):'#df626a';
  const parts=[];
  if(state.detailBlush){
   if(profile){
-   parts.push(`<ellipse data-face-detail="blush" cx="708" cy="686" rx="44" ry="24" fill="${blushCol}" opacity=".42"/><ellipse cx="708" cy="686" rx="26" ry="14" fill="${blushCol}" opacity=".26"/>`);
+   parts.push(`<ellipse data-face-detail="blush" cx="708" cy="686" rx="40" ry="21" fill="${blushCol}" opacity=".34"/><ellipse cx="708" cy="686" rx="23" ry="12" fill="${blushCol}" opacity=".20"/>`);
   }else{
-   parts.push(`<ellipse data-face-detail="blush" cx="498" cy="684" rx="48" ry="25" fill="${blushCol}" opacity=".42"/><ellipse cx="498" cy="684" rx="28" ry="14" fill="${blushCol}" opacity=".26"/><ellipse cx="756" cy="684" rx="48" ry="25" fill="${blushCol}" opacity=".42"/><ellipse cx="756" cy="684" rx="28" ry="14" fill="${blushCol}" opacity=".26"/>`);
+   parts.push(`<ellipse data-face-detail="blush" cx="498" cy="684" rx="44" ry="22" fill="${blushCol}" opacity=".34"/><ellipse cx="498" cy="684" rx="25" ry="12" fill="${blushCol}" opacity=".20"/><ellipse cx="756" cy="684" rx="44" ry="22" fill="${blushCol}" opacity=".34"/><ellipse cx="756" cy="684" rx="25" ry="12" fill="${blushCol}" opacity=".20"/>`);
   }
+ }
+ if(state.detailCheekContour){
+  if(profile){
+   parts.push(`<path data-face-detail="cheekContour" d="M640 704 Q686 692 730 676 Q696 714 646 724Z" fill="${warmShade}" opacity=".22"/><path d="M668 672 Q702 664 728 656" fill="none" stroke="${softLight}" stroke-width="5" stroke-linecap="round" opacity=".32"/>`);
+  }else{
+   parts.push(`<path data-face-detail="cheekContour" d="M460 698 Q494 714 532 718 Q496 730 462 715Z M794 698 Q760 714 722 718 Q758 730 792 715Z" fill="${warmShade}" opacity=".20"/><path d="M466 672 Q496 664 524 672 M788 672 Q758 664 730 672" fill="none" stroke="${softLight}" stroke-width="5" stroke-linecap="round" opacity=".30"/>`);
+  }
+ }
+ if(state.detailUnderEye){
+  const d=profile
+   ?'M690 634 Q716 644 736 635'
+   :'M512 635 Q546 647 576 636 M678 636 Q708 647 742 635';
+  parts.push(`<path data-face-detail="underEye" d="${d}" fill="none" stroke="${warmShade}" stroke-width="2.6" stroke-linecap="round" opacity=".44"/>`);
  }
  if(state.detailFreckles){
   const pts=profile
@@ -283,13 +300,19 @@ function facialDetailsSvg(profile=false){
  }
  if(state.detailMole){
   const [mx,my]=profile?[744,712]:[701,710];
-  parts.push(`<circle data-face-detail="mole" cx="${mx}" cy="${my}" r="4.4" fill="${ink}" opacity=".85"/>`);
+  parts.push(`<circle data-face-detail="mole" cx="${mx}" cy="${my}" r="3.8" fill="${ink}" opacity=".84"/>`);
  }
  if(state.detailDimples){
   const d=profile
    ?'M716 742 Q710 755 717 766'
    :'M534 742 Q526 756 536 770 M720 742 Q728 756 718 770';
   parts.push(`<path data-face-detail="dimples" d="${d}" fill="none" stroke="${warmShade}" stroke-width="3.6" stroke-linecap="round" opacity=".62"/>`);
+ }
+ if(state.detailChinCleft){
+  const d=profile
+   ?'M770 832 Q768 841 772 848'
+   :'M627 836 Q625 845 627 854';
+  parts.push(`<path data-face-detail="chinCleft" d="${d}" fill="none" stroke="${warmShade}" stroke-width="3.4" stroke-linecap="round" opacity=".58"/>`);
  }
  if(state.detailSmileLines){
   const d=profile
