@@ -82,6 +82,39 @@
         "updatedAt": "2026-11-28T23:42:48.572Z",
         "videoFingerprint": "88a9c6ea61ec94a28501335ec4904d93a1298667f9fcb6c918fbbbf78fbaa573"
       }
+    },
+    {
+      "artifactId": "16246494563",
+      "createdAt": "2026-12-09T04:11:32.412Z",
+      "episodes": [
+        "036",
+        "037",
+        "038",
+        "039",
+        "040",
+        "041",
+        "042",
+        "043",
+        "044",
+        "045",
+        "046"
+      ],
+      "filename": "vol2aesops.mp4",
+      "format": "mp4",
+      "id": "github-48225441177",
+      "kind": "github",
+      "name": "vol2aesops",
+      "runId": "48225441177",
+      "seconds": 1248,
+      "sourceCommit": "c60ae27fdf4f5020c78862424c1b896dc22e96f2",
+      "watermark": true,
+      "youtubeDescription": "Enjoy 11 animated Punjabi stories from Little Panth. Listen to the narration and follow the Gurmukhi text.\n\nStories in this collection:\nThe Bear and the Bees (ਰਿੱਛ ਤੇ ਮੱਖੀਆਂ)\nThe Stag and His Reflection (ਹਿਰਨ ਤੇ ਉਸ ਦਾ ਅਕਸ)\nThe Wolf and the Crane (ਬਘਿਆੜ ਤੇ ਸਾਰਸ)\nThe Horse and the Donkey (ਘੋੜਾ ਤੇ ਖੋਤਾ)\nThe Wild Boar and the Fox (ਜੰਗਲੀ ਸੂਰ ਤੇ ਲੂੰਬੜੀ)\nThe Lion and the Wild Boar (ਸ਼ੇਰ ਤੇ ਜੰਗਲੀ ਸੂਰ)\nThe Rooster and the Jewel (ਕੁੱਕੜ ਤੇ ਹੀਰਾ)\nThe Peacock and the Crane (ਮੋਰ ਤੇ ਸਾਰਸ)\nThe Sick Lion and the Fox (ਬਿਮਾਰ ਸ਼ੇਰ ਤੇ ਲੂੰਬੜੀ)\nThe Frog and the Ox (ਡੱਡੂ ਤੇ ਬਲਦ)\nThe Mother Crab and Her Child (ਕੇਕੜੀ ਤੇ ਉਸ ਦਾ ਬੱਚਾ)\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਅਤੇ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਬੱਚਿਆਂ ਲਈ ਮਨੋਰੰਜਕ ਅਤੇ ਸਿੱਖਿਆਦਾਇਕ ਕਹਾਣੀਆਂ।\n\nPerfect for families practising Punjabi listening and Gurmukhi reading.\n\n#PunjabiStories #ReadAlongPunjabi #LittlePanth",
+      "youtubeRequested": true,
+      "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, Aesop's fables in Punjabi, Aesop fables, The Bear and the Bees, ਰਿੱਛ ਤੇ ਮੱਖੀਆਂ, The Stag and His Reflection, ਹਿਰਨ ਤੇ ਉਸ ਦਾ ਅਕਸ, The Wolf and the Crane, ਬਘਿਆੜ ਤੇ ਸਾਰਸ, The Horse and the Donkey, ਘੋੜਾ ਤੇ ਖੋਤਾ, The Wild Boar and the Fox, ਜੰਗਲੀ ਸੂਰ ਤੇ ਲੂੰਬੜੀ, ਕੁੱਕੜ ਤੇ ਹੀਰਾ",
+      "youtubeTitle": "11 Read Along Punjabi Stories | Aesop's Fables | Little Panth",
+      "youtubeUpload": {
+        "status": "pending"
+      }
     }
   ],
   "reviews": {
@@ -247,5 +280,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T04:03:07.637Z"
+  "updatedAt": "2026-12-09T04:11:32.412Z"
 }
