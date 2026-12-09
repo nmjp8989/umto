@@ -1,0 +1,36 @@
+:root{color:#38241c;background:#213934;font-family:"Noto Sans Gurmukhi",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 48% 10%,#38534a,#1c342e 75%)}
+[hidden]{display:none!important}
+.album{width:min(760px,100%);margin:0 auto;padding:clamp(12px,3.4vw,30px)}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff2d8;margin:3px 2px 14px}
+.heading h1{margin:0;font-size:clamp(29px,6vw,44px);line-height:1.25;font-weight:700}
+.heading p{font:700 12px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#edc891;margin:4px 0 0}
+.home{white-space:nowrap;color:#fff2d8;text-underline-offset:4px;font:600 13px "DM Sans",sans-serif}
+.stage{position:relative;isolation:isolate;aspect-ratio:16/9;overflow:hidden;background:#c99569;border:3px solid #f3dbad;border-radius:17px 17px 0 0}
+.stage svg{display:block;width:100%;height:100%}
+.choices{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+button{cursor:pointer}
+.target{position:relative;background:transparent;border:3px solid transparent;margin:7px;border-radius:10px;color:#fff5d9;font:700 15px "DM Sans",sans-serif;padding:0;touch-action:manipulation}
+.target span{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#35251ddd}
+.target:hover:not(:disabled),.target:focus-visible{border-color:#ffe9ae;outline:2px solid #2c211a;outline-offset:-5px;background:#fff2af12}
+.target[data-correct="true"]{border-color:#e9fabe}
+.lesson{min-height:235px;display:flex;flex-direction:column;gap:13px;background:#fff4dd;border-radius:0 0 17px 17px;padding:19px clamp(16px,4vw,34px) 21px;box-shadow:0 8px 28px #111d1b50}
+.progress{display:flex;gap:6px;padding:0;margin:0;list-style:none}
+.progress li{width:23px;height:4px;background:#dfc9a9;border-radius:10px}
+.progress .done{background:#426b53}.progress [aria-current]{background:#a75432}
+.copy h2{font-size:clamp(21px,4.8vw,29px);margin:0;font-weight:700;line-height:1.5}
+.copy p{font:600 clamp(14px,2.4vw,17px)/1.45 "DM Sans",sans-serif;color:#674e3e;margin:5px 0 0}
+.connection{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;padding:0;margin:0}
+.connection li{font-weight:700;font-size:15px;background:#e9edcf;padding:5px 10px;border-radius:8px}
+.connection li+li::before{content:"→";color:#525c3a;margin-right:9px}
+#message{font-size:14px;margin:0;color:#6d412d}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;align-items:center}
+.actions button{font:700 15px "Noto Sans Gurmukhi",system-ui,sans-serif;padding:9px 13px;min-height:44px;border-radius:9px;border:1px solid #315343}
+.actions button span{display:block;font:600 12px "DM Sans",sans-serif}
+.primary{color:#fff9e9;background:#315343;margin-left:auto}
+.quiet{background:transparent;color:#315343}.actions button:disabled{opacity:.65;cursor:default}
+.actions button:focus-visible,.home:focus-visible{outline:2px solid #ba6c3c;outline-offset:3px}
+.actor{transition:opacity .28s ease}.actor.dim{opacity:.6}
+@media(max-width:520px){.stage{aspect-ratio:1.28}.lesson{padding-top:15px}.heading{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){.actor{transition:none}}

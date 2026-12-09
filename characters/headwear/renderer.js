@@ -198,47 +198,19 @@ function headwearBackSvg(key,colour=state.headwearColour){
  return out;
 }
 
-function activeChunniBorderColour(){
- if(typeof state!=='undefined'&&/^#[0-9a-f]{6}$/i.test(state.chunniBorderColour||''))return state.chunniBorderColour;
- return typeof chunniTrim!=='undefined'?chunniTrim:'#edcda2';
-}
-
-function chunniHeadDetailsSvg(style,borderCol,cloth){
- const shade=bodyShade(cloth,.22);
- if(style==='everyday'){
-  const inner='M2.5 168 C0 156 10 140 7 121 C2 102 -1 81 4 63 C9 42 29 29 52 29 C74 28 92 40 100 58 C110 79 102 106 96 127 C94 144 102 155 100 169';
-  return `<path data-chunni-everyday-trim="" d="${inner}" fill="none" stroke="${borderCol}" stroke-width="0.55" stroke-linecap="round" opacity=".68"/>`;
- }
- if(style==='phulkari'){
-  const pts=[[24,25],[46,16],[72,18],[93,31],[106,56],[104,84],[3,88],[2,118]];
-  const flowers=pts.map(([x,y])=>`M${x} ${y-2.5} Q${x+.5} ${y-.5} ${x+2.4} ${y} Q${x+.5} ${y+.5} ${x} ${y+2.5} Q${x-.5} ${y+.5} ${x-2.4} ${y} Q${x-.5} ${y-.5} ${x} ${y-2.5}Z`).join(' ');
-  const rim='M6.4 169.6 C1.1 159.6 15 143 12 123 C6 104 2 83 7 65 C12 44 32 32 52 32 C72 31 89 42 97 59 C108 80 99 106 92 127 C90 144 100 153 98.4 169.6';
-  return `<path data-chunni-stitch="" d="${rim}" fill="none" stroke="${shade}" stroke-width="0.6" stroke-dasharray="1.3 2.1" stroke-linecap="round"/><path data-chunni-embroidery="" d="${flowers}" fill="${borderCol}" opacity=".82"/>`;
- }
- if(style==='elegant'){
-  const inner='M3 168 C0 156 10 140 7 121 C2 102 -1 81 4 63 C9 42 29 29 52 29 C74 28 92 40 100 58 C110 79 102 106 96 127 C94 144 102 155 100 169';
-  return `<path data-chunni-elegant-trim="" d="${inner}" fill="none" stroke="${borderCol}" stroke-width="0.7" stroke-dasharray=".8 1.5" stroke-linecap="round" opacity=".88"/>`;
- }
- return '';
-}
-
 function headwearSvg(key,colour=state.headwearColour){
  if(!key||key==='none')return '';
  let art=globalThis.UmtoArtwork.headwear[key]||'';
  if(!art)return '';
  if(art.includes('turban-edge-1'))art=art.replaceAll('turban-edge-1','turban-edge-'+(++headwearSerial));
  let out=recolourHeadwear(art,colour);
- const cStyle=typeof state!=='undefined'?(state.chunniStyle||'original'):'original';
- const borderCol=activeChunniBorderColour();
- if(key==='chunni')out=out.replaceAll('stroke="#edcda2"',`stroke="${borderCol}"`);
  const isScaled=/scale\(5\)/.test(out);
  const paths=[...out.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map(m=>m[1]).filter(Boolean);
  const pat=typeof state!=='undefined'?state.headwearPattern:'solid';
  const patSvg=(pat&&pat!=='solid'&&key!=='joora')?clothPatternOverlaySvg(pat,colour,paths.slice(0,1),isScaled?1:5,'.86'):'';
  const styleSvg=styleHeadwearFrontOverlay(key,paths.slice(0,1),colour,isScaled);
- const chunniDetailSvg=key==='chunni'?chunniHeadDetailsSvg(cStyle,borderCol,colour):'';
  const fiftySvg=isScaled?fiftyUnderscarfFrontSvg(key):'';
- if(patSvg||styleSvg||fiftySvg||chunniDetailSvg){
+ if(patSvg||styleSvg||fiftySvg){
   const idx=out.lastIndexOf('</g>');
   if(idx>0){
    let injected=out;
@@ -247,9 +219,9 @@ function headwearSvg(key,colour=state.headwearColour){
     if(firstPath>0)injected=injected.slice(0,firstPath)+fiftySvg+injected.slice(firstPath);
    }
    const endIdx=injected.lastIndexOf('</g>');
-   out=injected.slice(0,endIdx)+patSvg+styleSvg+chunniDetailSvg+injected.slice(endIdx);
+   out=injected.slice(0,endIdx)+patSvg+styleSvg+injected.slice(endIdx);
   }else{
-   out=fiftySvg+out+patSvg+styleSvg+chunniDetailSvg;
+   out=fiftySvg+out+patSvg+styleSvg;
   }
  }
  return out;

@@ -1,0 +1,93 @@
+{
+  "welcome": {
+    "hash": "508472357656358c1d0f1840d209791f42cd7964fd1d7bf14bd10d4e50f51e56",
+    "voice": "Aoede",
+    "text": "ਆਓ, ਸਿਦਕ ਤੇ ਮੇਹਰ ਨਾਲ ਪਰਿਵਾਰ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵੇਖੀਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "bhua": {
+    "hash": "fc5ac4a7b3edebef766f3f2330816fd6871a9105b94a49800016ca146e000bbb",
+    "voice": "Leda",
+    "text": "ਮੈਂ ਸਿਦਕ ਦੇ ਪਾਪਾ ਦੀ ਭੈਣ ਹਾਂ। ਸਿਦਕ ਮੈਨੂੰ ਭੂਆ ਕਹਿੰਦਾ ਹੈ।",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "massi": {
+    "hash": "12920f149755ad76ed5fa88dce2b6e2679b3709429de02aeccbf16b48dbd050e",
+    "voice": "Vindemiatrix",
+    "text": "ਮੈਂ ਸਿਦਕ ਦੀ ਮੰਮੀ ਦੀ ਭੈਣ ਹਾਂ। ਸਿਦਕ ਮੈਨੂੰ ਮਾਸੀ ਕਹਿੰਦਾ ਹੈ।",
+    "speaker": "pari",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "nand": {
+    "hash": "efed1e712c4c3be7af9d456dce96727ff24e4fc9a7afb239ca108dd1ec3905c3",
+    "voice": "Pulcherrima",
+    "text": "ਇਹ ਮੇਰੇ ਪਤੀ ਦੀ ਭੈਣ ਹੈ। ਮੈਂ ਇਸ ਨੂੰ ਆਪਣੀ ਨਣਦ ਕਹਿੰਦੀ ਹਾਂ।",
+    "speaker": "dadi",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "q1": {
+    "hash": "539ecfaa109313c99e4d7a1a3a11edc5c52ee677395a7b3f3b617e1a74c2e15b",
+    "voice": "Aoede",
+    "text": "ਭੂਆ ’ਤੇ ਟੈਪ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "q2": {
+    "hash": "615feaee07b07f800680d22269a88d9596d8089efbe65eb89d49a7ea74e7d71a",
+    "voice": "Aoede",
+    "text": "ਮਾਸੀ ’ਤੇ ਟੈਪ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "q3": {
+    "hash": "018e108fd4a98edfbe5a268b54261f125d5088dde199827f772f9fa1fb310d24",
+    "voice": "Aoede",
+    "text": "ਸਿਦਕ ਦੇ ਪਾਪਾ ਦੀ ਭੈਣ ਕੌਣ ਹੈ? ਉਸ ’ਤੇ ਟੈਪ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "q4": {
+    "hash": "07c335fa9cf9d64c9a9c7fef1e01cd5d85a1ed2295b39a6085a51adf35e980ff",
+    "voice": "Aoede",
+    "text": "ਸਿਦਕ ਦੀ ਮੰਮੀ ਦੀ ਭੈਣ ਕੌਣ ਹੈ? ਉਸ ’ਤੇ ਟੈਪ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "q5": {
+    "hash": "2cb768ccc4e9bf3bb7886955cc68c8601127538af52c4efae6b777df4ebc8638",
+    "voice": "Aoede",
+    "text": "ਮੰਮੀ ਦੇ ਪਤੀ ਦੀ ਭੈਣ ਕੌਣ ਹੈ? ਉਸ ’ਤੇ ਟੈਪ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "q6": {
+    "hash": "af585b59471d309d1aca791f5f3eee77f0a9a2cb4c3ffae688f4b7e04035e415",
+    "voice": "Aoede",
+    "text": "ਮੰਮੀ ਦੀ ਨਣਦ ਕੌਣ ਹੈ? ਉਸ ’ਤੇ ਟੈਪ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "yes_bhua": {
+    "hash": "92894ab96af82f4fb6353e336a6ea6f49aae81d0e66c80cf36394f9a2b7cfbda",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਬਾਸ਼! ਪਾਪਾ ਦੀ ਭੈਣ, ਭੂਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "yes_massi": {
+    "hash": "bfe066c0560199e9790f4cc3577ce979bab23d4e639037f1e05c53e0ac6f6fb1",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਬਾਸ਼! ਮੰਮੀ ਦੀ ਭੈਣ, ਮਾਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "yes_nand": {
+    "hash": "f3b4ff63314b832565957e8d93847eec4709823ec15e0bcbb27fbffb0927ecbf",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਬਾਸ਼! ਪਤੀ ਦੀ ਭੈਣ, ਨਣਦ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

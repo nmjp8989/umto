@@ -38,7 +38,7 @@ const path=require('node:path');
    const ridingTorso=makeUpper('profileRight',true);
    const headForward=makeUpper('profileRight');
    const headBack=makeUpper('left');
-   const canvas=document.createElement('canvas');canvas.width=5*288;canvas.height=5*312;
+   const canvas=document.createElement('canvas');canvas.width=5*288;canvas.height=6*312;
    const ctx=canvas.getContext('2d');
    const cycleWidth=288,cycleHeight=312;
    const solveTwoBone=(sx,sy,gx,gy,l1,l2,bend)=>{
@@ -61,11 +61,15 @@ const path=require('node:path');
     const nx=efx-sx,ny=efy-sy,len=Math.hypot(nx,ny)||1,px=+(-ny/len*4.8).toFixed(1),py=+(nx/len*4.8).toFixed(1);
     return `<path d="M${sx} ${sy} L${efx} ${efy} L${gx} ${gy}" fill="none" stroke="#1c1816" stroke-width="12.5"/><path d="M${sx} ${sy} L${cx} ${cy}" fill="none" stroke="${far?'#34575d':'#426f77'}" stroke-width="9.4"/><path d="M${cx-px} ${cy-py} L${cx+px} ${cy+py}" stroke="${far?'#2c4b50':'#375c63'}" stroke-width="4.2"/><path d="M${cx} ${cy} L${efx} ${efy} L${gx} ${gy}" fill="none" stroke="${far?'#986347':'#b17555'}" stroke-width="8.4"/><circle cx="${gx}" cy="${gy}" r="4.8" fill="${far?'#986347':'#b17555'}" stroke="#1c1816" stroke-width="1.8"/>`;
    };
-   for(let i=0;i<25;i++){
-    const phase=i%12,angle=phase*Math.PI/6,spin=phase*30,rider=i<24;
-    const bob=rider?+(-1.4*Math.abs(Math.sin(angle))).toFixed(2):0,lean=rider?+(12+Math.cos(angle)).toFixed(2):0;
+   // Straighten the near leg from saddle to road while the far foot stays on a pedal.
+   const plantedLeg=`<path d="M-17 -117 Q-1 -100 -2 -69 Q-7 -38 -4 -8" fill="none" stroke="#1c1816" stroke-width="18.5"/>
+      <path d="M-17 -117 Q-1 -100 -2 -69 Q-7 -38 -4 -8" fill="none" stroke="#514352" stroke-width="14.2"/>
+      <path d="M-11 -9Q-3 -13 4 -8L16 -5Q19 -2 15 0H-12Z" fill="#643c29" stroke="#1c1816" stroke-width="1.7"/>`;
+   for(let i=0;i<26;i++){
+    const phase=i%12,angle=phase*Math.PI/6,spin=phase*30,stopped=i===25,rider=i!==24;
+    const bob=rider&&!stopped?+(-1.4*Math.abs(Math.sin(angle))).toFixed(2):0,lean=rider&&!stopped?+(12+Math.cos(angle)).toFixed(2):0;
     const head=i>=12?headBack:headForward;
-    const wheel=(x)=>`<g transform="translate(${x} -43)"><circle r="40" fill="none" stroke="#2d2522" stroke-width="6.2"/><circle r="35.2" fill="#dfceb0" fill-opacity=".08" stroke="#c3b19c" stroke-width="1.7"/><g transform="rotate(${spin})" stroke="#86776b" stroke-width="1.15">${Array.from({length:12},(_,j)=>`<path transform="rotate(${j*30})" d="M-35 0H35"/>`).join('')}</g><circle r="4.4" fill="#c7a26c" stroke="#4b392f" stroke-width="1.5"/></g>`;
+    const wheel=(x)=>`<g transform="translate(${x} -43)"><circle r="40" fill="none" stroke="#2d2522" stroke-width="6.2"/><circle r="35.2" fill="#dfceb0" fill-opacity=".08" stroke="#c3b19c" stroke-width="1.7"/>${rider?'':`<g transform="rotate(${spin})" stroke="#86776b" stroke-width="1.15">${Array.from({length:12},(_,j)=>`<path transform="rotate(${j*30})" d="M-35 0H35"/>`).join('')}<rect x="-3" y="-30" width="6" height="11" rx="2" fill="#efb56a" stroke="#68452e" stroke-width="1"/></g>`}<circle r="4.4" fill="#c7a26c" stroke="#4b392f" stroke-width="1.5"/></g>`;
     const teeth=Array.from({length:6},(_,j)=>`<path transform="rotate(${j*30+spin})" d="M-11.5 0H11.5"/>`).join('');
     const art=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-144 -302 ${cycleWidth} ${cycleHeight}" width="${cycleWidth}" height="${cycleHeight}">
     <g stroke-linecap="round" stroke-linejoin="round">
@@ -80,7 +84,7 @@ const path=require('node:path');
       <circle cx="62" cy="-140" r="5.6" fill="#e9b763" stroke="#624631" stroke-width="1.8"/><path d="M47 -118H72" fill="none" stroke="#49382d" stroke-width="3.6"/><circle cx="77" cy="-118" r="5.5" fill="#ffd978" stroke="#4b392f" stroke-width="1.8"/>
       <path d="M-72 -46L7 -51M-72 -39L7 -40" stroke="#695348" stroke-width="2.3"/><g transform="translate(7 -47)" stroke="#5c4a40" stroke-width="2">${teeth}</g><circle cx="7" cy="-47" r="9.5" fill="#a8927a" stroke="#49382d" stroke-width="2.8"/>
       ${rider?arm(-7,+(-162+bob).toFixed(1),70,-148,true):''}
-      ${rider?'<g transform="rotate('+lean+' -18 -123) translate(0 '+bob+')">'+ridingTorso+head+'</g>'+leg(-17,+(-117+bob).toFixed(1),7,-47,angle,false)+arm(-15.5,+(-161+bob).toFixed(1),65,-147,false):''}
+      ${rider?'<g transform="rotate('+lean+' -18 -123) translate(0 '+bob+')">'+ridingTorso+head+'</g>'+(stopped?plantedLeg:leg(-17,+(-117+bob).toFixed(1),7,-47,angle,false))+arm(-15.5,+(-161+bob).toFixed(1),65,-147,false):''}
     </g></svg>`;
     const image=new Image();image.src='data:image/svg+xml,'+encodeURIComponent(art);
     await image.decode();ctx.drawImage(image,(i%5)*cycleWidth,Math.floor(i/5)*cycleHeight);

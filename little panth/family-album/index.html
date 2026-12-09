@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ਸਾਡਾ ਪਰਿਵਾਰ · Our Family</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;600;700&family=DM+Sans:wght@600;700&display=swap">
+<link rel="stylesheet" href="album.css">
+<script defer src="../../missions/delivery-camera.js"></script>
+<script defer src="album.js"></script>
+</head>
+<body>
+<main class="album">
+ <header class="heading">
+  <div><h1>ਸਾਡਾ ਪਰਿਵਾਰ</h1><p lang="en">Our Family</p></div>
+  <a class="home" href="../index.html" aria-label="Little Panth home">← <span lang="en">Little Panth</span></a>
+ </header>
+ <div class="stage">
+  <svg id="picture" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <image href="../rasgolla-chase/art/biji-courtyard.webp" x="0" y="0" width="1280" height="720" preserveAspectRatio="xMidYMid slice"/>
+   <path d="M0 720V150Q0 0 140 0H1140Q1280 0 1280 150V720" fill="#401e14" opacity=".08"/>
+   <g id="cast"></g>
+  </svg>
+  <div class="choices" hidden>
+   <button class="target" data-choice="left" aria-label="ਖੱਬੇ ਪਾਸੇ ਵਾਲੀ ਤਸਵੀਰ · Left portrait"><span aria-hidden="true">1</span></button>
+   <button class="target" data-choice="right" aria-label="ਸੱਜੇ ਪਾਸੇ ਵਾਲੀ ਤਸਵੀਰ · Right portrait"><span aria-hidden="true">2</span></button>
+  </div>
+ </div>
+ <section class="lesson" aria-labelledby="prompt">
+  <ol class="progress" aria-label="ਛੇ ਸਵਾਲ · Six questions"></ol>
+  <div class="copy" aria-live="polite" aria-atomic="true">
+   <h2 id="prompt">ਪਰਿਵਾਰ ਦੀਆਂ ਤਸਵੀਰਾਂ</h2>
+   <p id="translation" lang="en">Look through Sidak and Mehar’s family album.</p>
+  </div>
+  <ol class="connection" hidden></ol>
+  <p id="message" role="status" hidden></p>
+  <div class="actions">
+   <button id="listen" class="quiet" type="button" hidden>ਫੇਰ ਸੁਣੋ <span lang="en">Hear again</span></button>
+   <button id="next" class="primary" type="button" disabled>ਸ਼ੁਰੂ ਕਰੋ <span lang="en">Start</span></button>
+  </div>
+ </section>
+</main>
+</body>
+</html>

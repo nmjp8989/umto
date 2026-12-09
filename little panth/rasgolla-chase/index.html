@@ -25,52 +25,37 @@ button:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
 [hidden]{display:none!important}
 #wrap{max-width:calc(100dvh*9/16);height:100dvh;max-height:100%}
 #stage,#pixi-stage{touch-action:manipulation}
-#title{overflow:auto}
-.chase-hud{position:absolute;z-index:3;top:max(9px,env(safe-area-inset-top));left:70px;right:12px;min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:15px;display:flex;flex-direction:column;gap:5px;background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
-.chase-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;width:100%}
-.chase-round{font-size:12px;font-weight:700;opacity:.75;font-family:"Baloo 2",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px}
-.chase-stats{display:flex;gap:10px;align-items:center;font-weight:800;white-space:nowrap}
-.chase-count{white-space:nowrap;font-weight:800}
-.chase-count small{font-weight:500}
-.chase-progress{width:100%;height:6px;background:#ead8b4;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
-#chase-progress-fill{height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#f2a93b,#c4452d);transition:transform .1s linear}
-@media(prefers-reduced-motion:reduce){#chase-progress-fill{transition:none}}
-#jump{position:absolute;left:18px;right:18px;z-index:4;min-height:58px;bottom:max(16px,env(safe-area-inset-bottom));background:#ffcf66;touch-action:manipulation}
-#jump span{margin-left:8px}
+#title{overflow:auto;justify-content:space-between;gap:24px;padding:clamp(56px,10vh,112px) 18px clamp(42px,10vh,94px);color:#fff8df;background:#483322 url("./art/title-chase.webp") center 52%/cover no-repeat;isolation:isolate}
+#title::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#24170eed 0%,#27180cba 12%,#28190b4d 28%,transparent 44%,transparent 68%,#28180dbd 87%,#25160deb 100%)}
+#title h1{margin:0;font-size:clamp(35px,10vw,65px);line-height:1.24;text-shadow:0 3px #35190d,0 5px 13px #201009}
+#title h1 small{display:block;margin-top:8px;font:800 clamp(15px,4vw,20px)/1.5 "Baloo 2",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffdb8c}
+#title-heading::after{content:'';display:block;width:48px;height:2px;margin:15px auto 0;background:#ffdb8c}
+#title .sub:empty{display:none}
+#title .sub{position:absolute;bottom:10px;padding:0 14px;font-size:13px}
+#play{display:flex;align-items:center;justify-content:center;gap:13px;min-height:61px;min-width:min(224px,90%);background:linear-gradient(#ffe999,#ffc34f);border-radius:999px;box-shadow:0 5px 0 #783e1f,0 10px 24px #21120982;font-weight:800;animation:start-breathe 1.9s ease-in-out 3}
+#play:active,#play:disabled{animation:none}
+@keyframes start-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.048)}}
+@media(prefers-reduced-motion:reduce){#play{animation:none}}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#jump-hint{position:absolute;top:25%;left:50%;transform:translateX(-50%);padding:.45em .9em;border-radius:1em;background:#382619;color:#fff;pointer-events:none;transition:opacity .35s}
-@media(prefers-reduced-motion:reduce){#jump-hint{transition:none}}
-#chase-hearts{color:#ae3541;letter-spacing:2px}
-#retry-panel{position:absolute;z-index:5;top:29%;left:50%;transform:translateX(-50%);width:max-content;max-width:85%;display:grid;gap:.6em;text-align:center;padding:14px 22px;border-radius:15px;background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+#jump-hint{position:absolute;z-index:5;top:31%;left:0;right:0;text-align:center;pointer-events:none;color:#ffdc38;font:italic 900 clamp(29px,9vw,58px)/1.15 Impact,"Archivo Black",system-ui,sans-serif;letter-spacing:.015em;paint-order:stroke fill;-webkit-text-stroke:5px #17120a;text-shadow:3px 4px #17120a}
 </style></head><body>
 <div id="wrap">
 <svg id="stage" viewBox="0 0 540 960" preserveAspectRatio="xMidYMid slice" aria-label="Rasgolla Chor story and obstacle course"><g id="cam"><g id="bg"></g><g id="far"></g><g id="scr"></g><g id="cast"></g><g id="fg"></g></g></svg>
 <button id="mute" aria-label="Sound on or off">🔊</button>
 <div id="cap" role="status" hidden><div id="who"></div><div id="pa"></div><div id="en"></div></div>
 <div id="fade"></div>
-<div id="chase-hud" class="chase-hud" hidden>
- <div class="chase-row">
-  <span id="chase-hearts" role="img"></span>
-  <span id="chase-round" class="chase-round"></span>
-  <div class="chase-stats">
-   <span id="chase-sweets" title="Rasgullas caught">🍥 0</span>
-   <span class="chase-count"><span id="chase-score">0 / 0</span> <small lang="en">cleared</small></span>
-  </div>
- </div>
- <div class="chase-progress" aria-hidden="true"><div id="chase-progress-fill"></div></div>
-</div>
-<button id="jump" hidden aria-label="Jump">ਛਾਲ · Jump <span aria-hidden="true">↑</span></button>
-<section id="retry-panel" hidden aria-labelledby="retry-title">
- <strong id="retry-title"></strong><button id="retry-action"></button>
-</section>
 <div id="jump-hint" hidden>Tap to jump</div>
 <div class="visually-hidden" id="chase-status" role="status"></div>
-<div id="title" class="ov on"><div style="font-size:60px;line-height:1">🍥</div><h1>ਰਸਗੁੱਲਾ<br>ਚੋਰ</h1><p class="sub">ਦੋ ਬੱਚੇ, ਇੱਕ ਡੱਬਾ,<br>ਤੇ ਇੱਕ ਚੀਂ-ਚੀਂ ਕਰਦਾ ਸਾਈਕਲ।<br><small>Two kids, one box, one squeaky bicycle.</small></p><button id="play">ਖੇਡ ਸ਼ੁਰੂ ਕਰੋ · Story game</button></div>
+<div id="title" class="ov on">
+ <h1 id="title-heading">ਰਸਗੁੱਲਾ ਚੋਰ<small lang="en">Rasgolla Chase</small></h1>
+ <button id="play"><span aria-hidden="true">▶</span><span lang="en">Start Game</span></button>
+ <p class="sub" role="status"></p>
+</div>
 <div id="end" class="ov"><h1>ਸਮਾਪਤ</h1><p class="sub">ਵੰਡ ਕੇ ਖਾਣ ਵਿੱਚ ਹੀ ਮਿਠਾਸ ਆ।<br><small>The End</small></p><button id="again">ਮੁੱਖ ਮੀਨੂ · Main menu</button></div>
 </div>
 <script src="../../missions/delivery-camera.js"></script><script src="./sweet-box.js"></script><script src="./biji-opening.js"></script><script src="./canal-water.js"></script>
-<script id="lines" type="application/json">{"n1":{"w":"n","pa":"ਪੰਜਾਬ ਦਾ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਪਿੰਡ। ਸ਼ਾਮ ਦਾ ਵੇਲਾ।","en":"A little village in Punjab. Evening time."},"b1":{"w":"beeji","pa":"ਟਿੰਕੂ, ਪਿੰਕੀ! ਅੱਜ ਸ਼ਾਮ ਸੱਤ ਵਜੇ ਤੁਹਾਡੀ ਮਾਸੀ ਅੰਮ੍ਰਿਤਸਰੋਂ ਰੇਲ ਗੱਡੀ ’ਚ ਆ ਰਹੀ ਆ।","en":"Tinku, Pinky! Your Massi is coming by train from Amritsar at seven tonight."},"b2":{"w":"beeji","pa":"ਹਲਵਾਈ ਚਾਚੇ ਦੀ ਦੁਕਾਨ ਤੋਂ ਦੋ ਦਰਜਨ ਰਸਗੁੱਲੇ ਲੈ ਆਓ। ਸਿੱਧੇ ਜਾਣਾ, ਸਿੱਧੇ ਆਉਣਾ!","en":"Fetch two dozen rasgullas from Halwai Chacha’s shop. Go straight, come straight back!"},"p1":{"w":"pinku","pa":"ਫ਼ਿਕਰ ਨਾ ਕਰੋ ਬੀਜੀ, ਪੈਸੇ ਮੇਰੇ ਕੋਲ ਨੇ। ਮੈਂ ਵੱਡਾ ਆਂ, ਸਮਝਦਾਰ ਵੀ!","en":"Don’t worry, Beeji, I have the money. I’m the elder, and sensible too!"},"t1":{"w":"tuni","pa":"ਮੈਨੂੰ ਤਾਂ ਹੁਣੇ ਤੋਂ ਰਸਗੁੱਲਿਆਂ ਦੀ ਮਹਿਕ ਆ ਰਹੀ ਆ!","en":"I can smell the rasgullas already!"},"b3":{"w":"beeji","pa":"ਰਸਤੇ ਵਿੱਚ ਖੇਡਣ ਨਾ ਲੱਗ ਪੈਣਾ। ਜਾਓ, ਮੇਰੇ ਸ਼ੇਰ ਬੱਚਿਓ!","en":"Don’t start playing on the way. Go, my brave ones!"},"n2":{"w":"n","pa":"ਪਿੰਡ ਦੀਆਂ ਗਲੀਆਂ ਵਿੱਚੋਂ ਲੰਘਦੇ ਹੋਏ…","en":"Through the lanes of the village…"},"t2":{"w":"tuni","pa":"ਵੇਖ ਵੀਰੇ, ਗਾਂ ਲੰਘ ਰਹੀ ਏ!","en":"Look, brother, a cow is crossing!"},"p2":{"w":"pinku","pa":"ਚੱਲ ਪਿੰਕੀ, ਛੇਤੀ ਕਰੀਏ! ਮਾਸੀ ਵਾਲੀ ਗੱਡੀ ਵੀ ਆਉਣ ਵਾਲੀ ਆ।","en":"Come on, Pinky, let's hurry! Massi’s train will be here soon."},"h1":{"w":"halwai","pa":"ਆਓ ਆਓ, ਮੇਰੇ ਛੋਟੇ ਗਾਹਕੋ! ਅੱਜ ਗਰਮਾ-ਗਰਮ ਰਸਗੁੱਲੇ ਬਣੇ ਨੇ।","en":"Come, come, my little customers! Piping hot rasgullas today."},"p3":{"w":"pinku","pa":"ਚਾਚਾ ਜੀ, ਦੋ ਦਰਜਨ ਰਸਗੁੱਲੇ ਪੈਕ ਕਰ ਦਿਓ।","en":"Chacha ji, please pack two dozen rasgullas."},"h2":{"w":"halwai","pa":"ਲਓ ਪੁੱਤਰ, ਡੱਬਾ ਸਿੱਧਾ ਫੜ ਕੇ ਲਿਜਾਣਾ। ਚਾਸ਼ਨੀ ਡੁੱਲ੍ਹ ਗਈ ਤਾਂ ਸਾਰਾ ਮਜ਼ਾ ਗਿਆ!","en":"Here, son, carry the box level. If the syrup spills, all the fun is gone!"},"t3":{"w":"tuni","pa":"ਵੀਰੇ, ਇੱਕ ਰਸਗੁੱਲਾ ਚੱਖ ਲਈਏ?","en":"Brother, shall we taste just one?"},"p4":{"w":"pinku","pa":"ਨਹੀਂ ਪਿੰਕੀ! ਪਹਿਲਾਂ ਮਾਸੀ ਜੀ।","en":"No, Pinky! Massi ji first."},"t4":{"w":"tuni","pa":"ਹਾਏ, ਕਿੰਨੀ ਸੋਹਣੀ ਖ਼ੁਸ਼ਬੂ ਆ ਰਹੀ ਆ…","en":"Ahh, what a lovely smell…"},"x1":{"w":"n","pa":"ਟਣ-ਟਣ! ਚੀਂ-ਚੀਂ-ਚੀਂ…","en":"Ting-ting! Squeak-squeak-squeak…"},"p5":{"w":"pinku","pa":"ਓਏ! ਮੇਰਾ ਡੱਬਾ! ਚੋਰ! ਚੋਰ!","en":"Hey! My box! Thief! Thief!"},"t5":{"w":"tuni","pa":"ਮੈਂ ਉਹ ਚੀਂ-ਚੀਂ ਕਰਦੀ ਪੈਡਲ ਪਛਾਣ ਲਈ! ਚੱਲ ਵੀਰੇ, ਪਿੱਛੇ ਲੱਗੀਏ!","en":"I know that squeaky pedal! Come on, brother, after him!"},"n3":{"w":"n","pa":"ਬਜ਼ਾਰ ਵਿੱਚ ਗਾਵਾਂ ਤੇ ਰੇੜ੍ਹੀਆਂ ਤੋਂ ਬਚਦੇ ਹੋਏ…","en":"Dodging cows and carts through the bazaar…"},"c1":{"w":"chacha","pa":"ਮਾਫ਼ ਕਰਨਾ ਬੱਚਿਓ, ਮੈਥੋਂ ਰਿਹਾ ਨਹੀਂ ਗਿਆ!","en":"Sorry, children, I couldn’t help myself!"},"n4":{"w":"n","pa":"ਰੇਲਵੇ ਫਾਟਕ ਬੰਦ ਹੋਣ ਲੱਗਾ…","en":"The railway gate began to close…"},"p6":{"w":"pinku","pa":"ਹਾਏ! ਫਾਟਕ ਬੰਦ ਹੋ ਗਿਆ!","en":"Oh no! The gate has closed!"},"t6":{"w":"tuni","pa":"ਔਹ ਵੇਖ ਵੀਰੇ! ਲੱਗਦਾ ਮਾਸੀ ਵਾਲੀ ਗੱਡੀ ਆ ਰਹੀ ਆ! ਫਾਟਕ ਖੁੱਲ੍ਹਣ ਦੇ, ਫੇਰ ਚੱਲਾਂਗੇ।","en":"Look, brother! I think that’s Massi’s train coming! Let’s wait for the gate to open, then go."},"n5":{"w":"n","pa":"ਨਹਿਰ ਦੇ ਕੰਢੇ ਸਾਈਕਲ ਹੌਲੀ ਹੋ ਗਿਆ…","en":"Along the canal bank, the bicycle slowed down…"},"n6":{"w":"n","pa":"ਨਹਿਰ ਕੰਢੇ ਸੂਰਜ ਡੁੱਬ ਰਿਹਾ ਸੀ।","en":"The sun was setting by the canal."},"c2":{"w":"chacha","pa":"ਮੈਂ ਅੱਧਾ ਡੱਬਾ ਖਾ ਲਿਆ… ਮੇਰੀ ਨਿੱਕੀ ਧੀ ਹਰ ਹਫ਼ਤੇ ਰਸਗੁੱਲੇ ਮੰਗਦੀ ਆ, ਪਰ ਮੇਰੇ ਕੋਲ ਪੈਸੇ ਨਹੀਂ ਹੁੰਦੇ।","en":"I ate half the box… My little daughter asks for rasgullas every week, but I never have the money."},"c3":{"w":"chacha","pa":"ਮਾਫ਼ ਕਰ ਦਿਓ, ਬੱਚਿਓ। ਮੈਥੋਂ ਰਿਹਾ ਨਹੀਂ ਗਿਆ।","en":"Forgive me, children. I couldn’t stop myself."},"p7":{"w":"pinku","pa":"ਚਾਚਾ, ਚੋਰੀ ਕਰਨਾ ਗ਼ਲਤ ਆ! ਬੀਜੀ ਬਹੁਤ ਦੁਖੀ ਹੋਣਗੇ…","en":"Chacha, stealing is wrong! Beeji will be so sad…"},"t7":{"w":"tuni","pa":"ਚਾਚਾ, ਤੁਹਾਡੇ ਕੋਲ ਸਾਈਕਲ ਹੈ ਨਾ? ਹਲਵਾਈ ਚਾਚੇ ਨੂੰ ਸਮਾਨ ਪਹੁੰਚਾਉਣ ਲਈ ਬੰਦਾ ਚਾਹੀਦਾ ਆ। ਮਿਹਨਤ ਕਰ ਕੇ ਕਮਾਓ, ਚੋਰੀ ਨਾ ਕਰੋ।","en":"Chacha, you have a bicycle, right? Halwai Chacha needs someone to make deliveries. Earn by working, don’t steal."},"c4":{"w":"chacha","pa":"ਤੂੰ ਠੀਕ ਕਹਿੰਦੀ ਏਂ, ਧੀਏ। ਅੱਜ ਤੋਂ ਮਿਹਨਤ ਹੀ ਕਰਾਂਗਾ।","en":"You’re right, daughter. From today I’ll only work honestly."},"h3":{"w":"halwai","pa":"ਆ ਜਾ ਕਾਲੂ, ਮੇਰੇ ਕੋਲ ਡਿਲਿਵਰੀ ਦਾ ਕੰਮ ਪਿਆ ਆ। ਤੇ ਇਹ ਡੱਬਾ ਤੇਰੀ ਧੀ ਲਈ।","en":"Come, Kalu, I have delivery work for you. And this box is for your daughter."},"p8":{"w":"pinku","pa":"ਬੀਜੀ… ਡੱਬਾ ਖੋਹਿਆ ਗਿਆ, ਅੱਧੇ ਰਸਗੁੱਲੇ ਹੀ ਬਚੇ ਨੇ। ਮੇਰੀ ਗ਼ਲਤੀ ਸੀ।","en":"Beeji… the box was snatched, only half the rasgullas are left. It was my mistake."},"b4":{"w":"beeji","pa":"ਕੋਈ ਗੱਲ ਨਹੀਂ, ਬੱਚਿਓ। ਤੁਸੀਂ ਚੰਗਾ ਕੰਮ ਕੀਤਾ। ਤੁਸੀਂ ਕਾਲੂ ਚਾਚਾ ਦੀ ਗੱਲ ਸੁਣੀ ਤੇ ਉਸ ਦੀ ਮਦਦ ਕੀਤੀ। ਮੈਨੂੰ ਤੁਹਾਡੇ ’ਤੇ ਮਾਣ ਆ।","en":"It’s okay, children. You did a good thing. You listened to Kalu Chacha and helped him. I’m proud of you."}}</script>
-<script id="voice">window.VOICE={};</script>
+<script id="lines" type="application/json">{"b1":{"w":"beeji","pa":"ਟਿੰਕੂ, ਪਿੰਕੀ! ਅੱਜ ਸ਼ਾਮ ਸੱਤ ਵਜੇ ਤੁਹਾਡੀ ਮਾਸੀ ਅੰਮ੍ਰਿਤਸਰੋਂ ਰੇਲ ਗੱਡੀ ’ਚ ਆ ਰਹੀ ਆ।","en":"Tinku, Pinky! Your Massi is coming by train from Amritsar at seven tonight."},"b2":{"w":"beeji","pa":"ਹਲਵਾਈ ਚਾਚੇ ਦੀ ਦੁਕਾਨ ਤੋਂ ਦੋ ਦਰਜਨ ਰਸਗੁੱਲੇ ਲੈ ਆਓ। ਸਿੱਧੇ ਜਾਣਾ, ਸਿੱਧੇ ਆਉਣਾ!","en":"Fetch two dozen rasgullas from Halwai Chacha’s shop. Go straight, come straight back!"},"p1":{"w":"pinku","pa":"ਫ਼ਿਕਰ ਨਾ ਕਰੋ ਬੀਜੀ, ਪੈਸੇ ਮੇਰੇ ਕੋਲ ਨੇ। ਮੈਂ ਵੱਡਾ ਆਂ, ਸਮਝਦਾਰ ਵੀ!","en":"Don’t worry, Beeji, I have the money. I’m the elder, and sensible too!"},"t1":{"w":"tuni","pa":"ਮੈਨੂੰ ਤਾਂ ਹੁਣੇ ਤੋਂ ਰਸਗੁੱਲਿਆਂ ਦੀ ਮਹਿਕ ਆ ਰਹੀ ਆ!","en":"I can smell the rasgullas already!"},"b3":{"w":"beeji","pa":"ਰਸਤੇ ਵਿੱਚ ਖੇਡਣ ਨਾ ਲੱਗ ਪੈਣਾ। ਜਾਓ, ਮੇਰੇ ਸ਼ੇਰ ਬੱਚਿਓ!","en":"Don’t start playing on the way. Go, my brave ones!"},"t2":{"w":"tuni","pa":"ਵੇਖ ਵੀਰੇ, ਗਾਂ ਲੰਘ ਰਹੀ ਏ!","en":"Look, brother, a cow is crossing!"},"p2":{"w":"pinku","pa":"ਚੱਲ ਪਿੰਕੀ, ਛੇਤੀ ਕਰੀਏ! ਮਾਸੀ ਵਾਲੀ ਗੱਡੀ ਵੀ ਆਉਣ ਵਾਲੀ ਆ।","en":"Come on, Pinky, let's hurry! Massi’s train will be here soon."},"h1":{"w":"halwai","pa":"ਆਓ ਆਓ, ਮੇਰੇ ਛੋਟੇ ਗਾਹਕੋ! ਅੱਜ ਗਰਮਾ-ਗਰਮ ਰਸਗੁੱਲੇ ਬਣੇ ਨੇ।","en":"Come, come, my little customers! Piping hot rasgullas today."},"p3":{"w":"pinku","pa":"ਚਾਚਾ ਜੀ, ਦੋ ਦਰਜਨ ਰਸਗੁੱਲੇ ਪੈਕ ਕਰ ਦਿਓ।","en":"Chacha ji, please pack two dozen rasgullas."},"h2":{"w":"halwai","pa":"ਲਓ ਪੁੱਤਰ, ਡੱਬਾ ਸਿੱਧਾ ਫੜ ਕੇ ਲਿਜਾਣਾ। ਚਾਸ਼ਨੀ ਡੁੱਲ੍ਹ ਗਈ ਤਾਂ ਸਾਰਾ ਮਜ਼ਾ ਗਿਆ!","en":"Here, son, carry the box level. If the syrup spills, all the fun is gone!"},"t3":{"w":"tuni","pa":"ਵੀਰੇ, ਇੱਕ ਰਸਗੁੱਲਾ ਚੱਖ ਲਈਏ?","en":"Brother, shall we taste just one?"},"p4":{"w":"pinku","pa":"ਨਹੀਂ ਪਿੰਕੀ! ਪਹਿਲਾਂ ਮਾਸੀ ਜੀ।","en":"No, Pinky! Massi ji first."},"t4":{"w":"tuni","pa":"ਹਾਏ, ਕਿੰਨੀ ਸੋਹਣੀ ਖ਼ੁਸ਼ਬੂ ਆ ਰਹੀ ਆ…","en":"Ahh, what a lovely smell…"},"p5":{"w":"pinku","pa":"ਓਏ! ਮੇਰਾ ਡੱਬਾ! ਚੋਰ! ਚੋਰ!","en":"Hey! My box! Thief! Thief!"},"t5":{"w":"tuni","pa":"ਮੈਂ ਉਹ ਚੀਂ-ਚੀਂ ਕਰਦੀ ਪੈਡਲ ਪਛਾਣ ਲਈ! ਚੱਲ ਵੀਰੇ, ਪਿੱਛੇ ਲੱਗੀਏ!","en":"I know that squeaky pedal! Come on, brother, after him!"},"c1":{"w":"chacha","pa":"ਮਾਫ਼ ਕਰਨਾ ਬੱਚਿਓ, ਮੈਥੋਂ ਰਿਹਾ ਨਹੀਂ ਗਿਆ!","en":"Sorry, children, I couldn’t help myself!"},"p6":{"w":"pinku","pa":"ਹਾਏ! ਫਾਟਕ ਬੰਦ ਹੋ ਗਿਆ!","en":"Oh no! The gate has closed!"},"t6":{"w":"tuni","pa":"ਔਹ ਵੇਖ ਵੀਰੇ! ਲੱਗਦਾ ਮਾਸੀ ਵਾਲੀ ਗੱਡੀ ਆ ਰਹੀ ਆ! ਫਾਟਕ ਖੁੱਲ੍ਹਣ ਦੇ, ਫੇਰ ਚੱਲਾਂਗੇ।","en":"Look, brother! I think that’s Massi’s train coming! Let’s wait for the gate to open, then go."},"c2":{"w":"chacha","pa":"ਮੈਂ ਅੱਧਾ ਡੱਬਾ ਖਾ ਲਿਆ… ਮੇਰੀ ਨਿੱਕੀ ਧੀ ਹਰ ਹਫ਼ਤੇ ਰਸਗੁੱਲੇ ਮੰਗਦੀ ਆ, ਪਰ ਮੇਰੇ ਕੋਲ ਪੈਸੇ ਨਹੀਂ ਹੁੰਦੇ।","en":"I ate half the box… My little daughter asks for rasgullas every week, but I never have the money."},"c3":{"w":"chacha","pa":"ਮਾਫ਼ ਕਰ ਦਿਓ, ਬੱਚਿਓ। ਮੈਥੋਂ ਰਿਹਾ ਨਹੀਂ ਗਿਆ।","en":"Forgive me, children. I couldn’t stop myself."},"p7":{"w":"pinku","pa":"ਚਾਚਾ, ਚੋਰੀ ਕਰਨਾ ਗ਼ਲਤ ਆ! ਬੀਜੀ ਬਹੁਤ ਦੁਖੀ ਹੋਣਗੇ…","en":"Chacha, stealing is wrong! Beeji will be so sad…"},"t7":{"w":"tuni","pa":"ਚਾਚਾ, ਤੁਹਾਡੇ ਕੋਲ ਸਾਈਕਲ ਹੈ ਨਾ? ਹਲਵਾਈ ਚਾਚੇ ਨੂੰ ਸਮਾਨ ਪਹੁੰਚਾਉਣ ਲਈ ਬੰਦਾ ਚਾਹੀਦਾ ਆ। ਮਿਹਨਤ ਕਰ ਕੇ ਕਮਾਓ, ਚੋਰੀ ਨਾ ਕਰੋ।","en":"Chacha, you have a bicycle, right? Halwai Chacha needs someone to make deliveries. Earn by working, don’t steal."},"c4":{"w":"chacha","pa":"ਤੂੰ ਠੀਕ ਕਹਿੰਦੀ ਏਂ, ਧੀਏ। ਅੱਜ ਤੋਂ ਮਿਹਨਤ ਹੀ ਕਰਾਂਗਾ।","en":"You’re right, daughter. From today I’ll only work honestly."},"h3":{"w":"halwai","pa":"ਆ ਜਾ ਕਾਲੂ, ਮੇਰੇ ਕੋਲ ਡਿਲਿਵਰੀ ਦਾ ਕੰਮ ਪਿਆ ਆ। ਤੇ ਇਹ ਡੱਬਾ ਤੇਰੀ ਧੀ ਲਈ।","en":"Come, Kalu, I have delivery work for you. And this box is for your daughter."},"p8":{"w":"pinku","pa":"ਬੀਜੀ… ਡੱਬਾ ਖੋਹਿਆ ਗਿਆ, ਅੱਧੇ ਰਸਗੁੱਲੇ ਹੀ ਬਚੇ ਨੇ। ਮੇਰੀ ਗ਼ਲਤੀ ਸੀ।","en":"Beeji… the box was snatched, only half the rasgullas are left. It was my mistake."},"b4":{"w":"beeji","pa":"ਕੋਈ ਗੱਲ ਨਹੀਂ, ਬੱਚਿਓ। ਤੁਸੀਂ ਚੰਗਾ ਕੰਮ ਕੀਤਾ। ਤੁਸੀਂ ਕਾਲੂ ਚਾਚਾ ਦੀ ਗੱਲ ਸੁਣੀ ਤੇ ਉਸ ਦੀ ਮਦਦ ਕੀਤੀ। ਮੈਨੂੰ ਤੁਹਾਡੇ ’ਤੇ ਮਾਣ ਆ।","en":"It’s okay, children. You did a good thing. You listened to Kalu Chacha and helped him. I’m proud of you."}}</script>
+<script src="./audio/voice-map.js"></script>
 <script>
 const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const svg=$('#stage');
@@ -90,10 +75,32 @@ let AC=null,muted=false;
 const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
 function tone(f,d,type='sine',v=.15,t0=0,f2){if(muted)return;try{const c=ac(),o=c.createOscillator(),g=c.createGain(),n=c.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+d)}catch(e){}}
 const SFX={bell:()=>[0,.17].forEach(t=>{tone(2300,.5,'sine',.1,t);tone(3400,.35,'sine',.04,t)}),horn:()=>{tone(170,1.8,'sawtooth',.09);tone(214,1.8,'sawtooth',.07)},coin:()=>{tone(1900,.12,'square',.04);tone(2500,.3,'square',.04,.08)},pop:()=>tone(520,.14,'sine',.14,0,180),whoosh:()=>tone(1100,.45,'sawtooth',.035,0,120),thud:()=>tone(130,.3,'sine',.22,0,45),sparkle:()=>[0,.1,.2,.3].forEach((t,i)=>tone(1100+i*350,.35,'triangle',.07,t)),rumble:()=>tone(60,3,'sawtooth',.06,0,45)};
-let dholT=null;
-function dhol(on){clearInterval(dholT);if(!on)return;let i=0;const P=[1,0,.5,1,0,.5,1,.5];dholT=setInterval(()=>{const v=P[i++%8];if(v)tone(v===1?95:170,.2,'sine',v*.2,0,45)},210)}
-const VO=window.VOICE||{};let vox=null;
-function voice(id){if(!VO[id]||muted)return null;vox=new Audio(VO[id]);vox.play().catch(()=>{});return vox}
+function playTrainPass(seconds){
+ if(muted)return;
+ SFX.horn();
+ tone(173,.92,'triangle',.13,.38,149);
+ tone(218,.90,'sawtooth',.05,.39,190);
+ // Filtered rolling noise swells as the engine approaches and trails off past the last car.
+ const context=ac(),start=context.currentTime;
+ const buffer=context.createBuffer(1,Math.round(context.sampleRate*seconds),context.sampleRate);
+ const samples=buffer.getChannelData(0);
+ for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+ const rumble=context.createBufferSource(),filter=context.createBiquadFilter(),volume=context.createGain();
+ rumble.buffer=buffer;filter.type='lowpass';filter.frequency.value=290;
+ rumble.connect(filter);filter.connect(volume);volume.connect(context.destination);
+ volume.gain.setValueAtTime(.001,start);
+ volume.gain.linearRampToValueAtTime(.35,start+1.1);
+ volume.gain.linearRampToValueAtTime(.24,start+seconds-1.3);
+ volume.gain.exponentialRampToValueAtTime(.001,start+seconds);
+ rumble.start(start);
+ for(let beat=.52;beat<seconds-.26;beat+=.31){
+  const scale=Math.min(1,(seconds-beat)/2);
+  tone(118,.10,'triangle',.12*scale,beat,57);
+  tone(288,.055,'triangle',.08*scale,beat+.072,123);
+ }
+}
+const VO=window.VOICE||{};
+let vox=null;
 // ---------- camera ----------
 const DEF={z:1.1,x:270,y:650};let cur={...DEF},goal={...DEF},shk=0;
 const clampX=(z,x)=>Math.max(270/z,Math.min(540-270/z,x));
@@ -103,24 +110,31 @@ function snapCam(z,x,y){cur={z,x:clampX(z,x),y};goal={...cur}}
 const shake=n=>shk=n;
 // ---------- captions (Punjabi + English) ----------
 const L=JSON.parse($('#lines').textContent);
-const NAME={pinku:'ਟਿੰਕੂ',tuni:'ਪਿੰਕੀ',beeji:'ਬੀਜੀ',chacha:'ਕਾਲੂ ਚਾਚਾ',halwai:'ਹਲਵਾਈ ਚਾਚਾ',n:''};
+const NAME={pinku:'ਟਿੰਕੂ',tuni:'ਪਿੰਕੀ',beeji:'ਬੀਜੀ',chacha:'ਕਾਲੂ ਚਾਚਾ',halwai:'ਹਲਵਾਈ ਚਾਚਾ'};
 const cap=$('#cap'),who=$('#who'),pa=$('#pa'),en=$('#en');
 async function say(id,emo='idle',o={}){
  const l=L[id],a=o.mouth===false?null:actors[l.w],my=epoch;
  who.textContent=NAME[l.w]||'';who.style.display=who.textContent?'block':'none';
  cap.classList.add('on');pa.textContent='';en.textContent='';let done=false;tapRes=()=>{done=true};
  if(openingCamera)openingCue(id);else if(a&&!o.nofocus)look(1.45,a.x,a.y-a.h*.5+40);
- const au=voice(id);let ended=!au;if(au){au.onended=()=>ended=true;au.onerror=()=>ended=true}
+ let ended=true;
+ const au=VO[id]&&!muted?new Audio(VO[id]):null;
+ if(au){
+  vox?.pause();vox=au;ended=false;
+  au.onended=au.onerror=au.onpause=()=>{ended=true};
+  au.play().catch(()=>{ended=true});
+ }
  const mouths=['talkA','talkEE','talkO','talkEE'];let i=0;const t0=performance.now();
  while(!done&&my===epoch){
   const typed=Math.min(l.pa.length,Math.floor((performance.now()-t0)/(au?58:34)));pa.textContent=l.pa.slice(0,typed);
   if(a&&(typed<l.pa.length||!ended))setF(a,mouths[Math.floor((performance.now()-t0)/130)%4]);else if(a)setF(a,emo);
   if(typed>=l.pa.length){en.textContent=l.en;if(ended&&performance.now()-t0>(o.auto?1900:800+l.pa.length*45))break}
   await sleep(40)}
- if(au){au.pause()}pa.textContent=l.pa;en.textContent=l.en;if(a)setF(a,emo);tapRes=null;
+ if(au){au.pause();if(vox===au)vox=null}
+ if(my!==epoch)return;
+ pa.textContent=l.pa;en.textContent=l.en;if(a)setF(a,emo);tapRes=null;
  if(!o.auto&&done===false&&my===epoch){}
  cap.classList.remove('on');if(!openingCamera)look(cur.z>1.3?DEF.z:cur.z,DEF.x,DEF.y)}
-const narrate=(id,o={})=>say(id,'idle',{...o,mouth:false,nofocus:true});
 // ---------- scene plumbing ----------
 const fade=async(on)=>{$('#fade').style.opacity=on?1:0;await sleep(450)};
 // ---------- props ----------
@@ -128,7 +142,7 @@ const chest=id=>{const a=actors[id],d=a.view==='right'?1:-1;return{x:a.x+d*a.h*.
 // ---------- the story ----------
 async function railwayGateScene(){
  scene('crossing');startOpeningCamera();mkActor('pinku','right',200,830,266);mkActor('tuni','right',108,840,232);
- const T3=mkThief(378,812);loadRack(T3);await fade(0);narrate('n4',{auto:true});
+ const T3=mkThief(378,812);loadRack(T3);await fade(0);
  const {g:gate,boom}=makeGate();
  await run(['pinku','tuni'],3.2,420,k=>{
   const x=378+Math.sin(k*9)*12;T3.place(x,scrollX);gate.x=340+420*3.2-scrollX;
@@ -137,9 +151,9 @@ async function railwayGateScene(){
  const bm=tween(k=>boom.angle=-75+75*k,1.4);
  // thief slips through before the boom drops; kids stop at the gate
  await rideTo(T3,700,1.3);pose('pinku','alarm');await bm;
- await say('p6','alarm');SFX.horn();openingCue('trainPass');
+ await say('p6','alarm');playTrainPass(trainSeconds);openingCue('trainPass');
  const train=addCrossingTrain();
- const trainPass=tween(k=>train.place(575-k*2250),3.6);
+ const trainPass=tween(k=>train.place(575-k*trainTravel),trainSeconds);
  await sleep(900);await say('t6','point',{auto:true});await trainPass;train.remove();
  SFX.bell();await tween(k=>boom.angle=-75*k,1);
  await fade(1);
@@ -148,7 +162,6 @@ async function story(){
  // 1 — home: Beeji sends them
  scene('biji');startOpeningCamera();
  mkActor('beeji','left',370,746,262);mkActor('pinku','right',145,753,204);mkActor('tuni','right',227,758,179);await fade(0);
- await narrate('n1',{auto:true});
  await say('b1','point');await say('b2','point');
  SFX.coin();{const c=chest('pinku'),biji=actors.beeji,[x,y]=storyArt.grips['beeji/left/point'],from={x:biji.x+x*biji.h/400,y:biji.y+y*biji.h/400};openingCue('p1');await fly('coin',from.x,from.y,c.x,c.y,.8,-52,720)}pose('pinku','happy');
  await say('p1','happy');await say('t1','celebrate');await say('b3','happy');
@@ -156,7 +169,7 @@ async function story(){
  // Establish the gate, follow both children onto the lane, then hold for the crossing.
  scene('lane');startOpeningCamera();scrollTo(386);
  addLaneCow();await fade(0);
- await Promise.all([enterLane('pinku',149,796,204,0),enterLane('tuni',239,804,179,540),narrate('n2',{auto:true})]);
+ await Promise.all([enterLane('pinku',149,796,204,0),enterLane('tuni',239,804,179,540)]);
  await sleep(1100);pose('tuni','wonder');await say('t2','wonder');await say('p2','happy');
  openingCue('laneExit');await run(['pinku','tuni'],1.8,106);
  await fade(1);
@@ -175,32 +188,41 @@ async function story(){
  await fade(0);
  await run(['pinku','tuni'],2.8,124);
  await say('t4','wonder');
- SFX.bell();narrate('x1',{auto:true});
- const T=mkThief(-140,744);openingCue('bikeBell');
- await rideTo(T,boxCenter(actors.pinku).x+72,1.65);
- pose('pinku','alarm');pose('tuni','alarm');SFX.whoosh();
- {const c=boxCenter(actors.pinku);hold('pinku',false);await fly('closed',c.x,c.y,T.x-72,T.y-106,.35,-12,0,boxScale(actors.pinku),.8)}loadRack(T);SFX.thud();
+ SFX.bell();
+ const T=mkThief(-140,744,true);openingCue('bikeBell');
+ await rideTo(T,boxCenter(actors.pinku).x+72*T.g.scale.x,1.65);
+ pose('pinku','alarm');pose('tuni','alarm');
+ const stolen=boxCenter(actors.pinku);
+ const rack=rackBoxCenter(T);
+ hold('pinku',false);
+ tone(650,.18,'triangle',.17,0,160);tone(118,.22,'sine',.16,0,55);
+ const transfer=fly('closed',stolen.x,stolen.y,rack.x,rack.y,.35,-12,0,boxScale(actors.pinku),.8);
+ const puff=snatchPuff(stolen.x,stolen.y);
+ await transfer;loadRack(T);SFX.thud();
+ await puff;
  openingCue('bikeExit');await rideTo(T,790,1.35);
  await say('p5','alarm');await say('t5','point');
  await fade(1);
  // 5 — player-controlled bazaar chase
- await obstacleRound('market','n3');
+ await obstacleRound('market');
  await say('c1','alarm',{mouth:false,auto:true});
  await fade(1);
  // 6 — railway crossing and the train
  await obstacleRound('crossing');
  await fade(1);
  await railwayGateScene();
- // 7 — canal road
- await obstacleRound('canal','n5');
- dhol(false);await fade(1);
- // 8 — canal bank: the confession
- scene('canalBank');startOpeningCamera();
- const parked=makeBike(scenery,434,755).g;parked.angle=-8;parked.scale.set(.73);
- mkActor('chacha','left',355,792,305,'concern');hold('chacha',true,true);
- mkActor('pinku','right',-55,803,242);mkActor('tuni','right',-128,811,213);
- await fade(0);await Promise.all([walk('pinku',221,2.15,'right'),walk('tuni',123,2.3,'right')]);
- await narrate('n6',{auto:true});
+ // 7 — canal road. The final landing leads into the braking shot.
+ const stopped=await obstacleRound('canal');
+ await fade(1);
+ // 8 — match the stopped bicycle and children into the canal bank conversation.
+ scene('canalBank');
+ startOpeningCamera();
+ const {x:bikeX,y:bikeY}=stopped.bicycle;
+ makeBike(scenery,bikeX,bikeY);
+ mkActor('chacha','left',bikeX+38,feetY,305,'concern');hold('chacha',true,true);
+ for(const child of stopped.children)mkActor(child.id,'right',child.x,child.y,child.h);
+ await fade(0);
+
  await say('c2','concern');await say('c3','concern');await say('p7','alarm');await say('t7','point');
  pose('chacha','happy');await say('c4','happy');
  await passShopBox('chacha');
@@ -228,11 +250,11 @@ async function story(){
  pose('pinku','happy');pose('tuni','happy');
  await say('b4','happy');
  await fade(1);$('#end').classList.add('on')}
-$('#play').onclick=async()=>{try{ac().resume()}catch(e){}if(!await enterGame())return;$('#end').classList.remove('on');story()};
+$('#play').onclick=async()=>{if($('#play').disabled)return;try{ac().resume()}catch(e){}if(!await enterGame())return;$('#end').classList.remove('on');story()};
 $('#again').onclick=()=>{
  $('#end').classList.remove('on');
  $('#title').classList.add('on');
 };
-$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';if(muted){dhol(false);vox&&vox.pause()}};
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊';if(muted)vox?.pause()};
 
 </script><script src="./pixi/pixi.min.js"></script><script src="./pixi/story-art.js"></script><script src="./pixi/story.js"></script><script src="./hurdle-art.js"></script><script src="./chase-levels.js"></script><script src="./obstacles.js"></script></body></html>

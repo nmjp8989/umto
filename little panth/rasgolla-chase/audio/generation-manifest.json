@@ -1,0 +1,184 @@
+{
+  "b1": {
+    "hash": "4b42eb765597959dfab7de3d09f726f7f3407b684ba8192d9de4d96508cc6908",
+    "voice": "Pulcherrima",
+    "text": "ਟਿੰਕੂ, ਪਿੰਕੀ! ਅੱਜ ਸ਼ਾਮ ਸੱਤ ਵਜੇ ਤੁਹਾਡੀ ਮਾਸੀ ਅੰਮ੍ਰਿਤਸਰੋਂ ਰੇਲ ਗੱਡੀ ’ਚ ਆ ਰਹੀ ਆ।",
+    "speaker": "dadi",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "b2": {
+    "hash": "18cc8e8a335d5e89df8472d90cc0bc6b71c760d01a2e123a62ddde76fa267c1b",
+    "voice": "Pulcherrima",
+    "text": "ਹਲਵਾਈ ਚਾਚੇ ਦੀ ਦੁਕਾਨ ਤੋਂ ਦੋ ਦਰਜਨ ਰਸਗੁੱਲੇ ਲੈ ਆਓ। ਸਿੱਧੇ ਜਾਣਾ, ਸਿੱਧੇ ਆਉਣਾ!",
+    "speaker": "dadi",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "p1": {
+    "hash": "d7ee31db0b298151d88d907fbfbb41e677743aa12d5ae16eb44d442b04e5bc88",
+    "voice": "Orus",
+    "text": "ਫ਼ਿਕਰ ਨਾ ਕਰੋ ਬੀਜੀ, ਪੈਸੇ ਮੇਰੇ ਕੋਲ ਨੇ। ਮੈਂ ਵੱਡਾ ਆਂ, ਸਮਝਦਾਰ ਵੀ!",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "t1": {
+    "hash": "e1b869d3202a531d9129a95f762a7815338b6d696d7f1c551db6ebd0a1320240",
+    "voice": "Kore",
+    "text": "ਮੈਨੂੰ ਤਾਂ ਹੁਣੇ ਤੋਂ ਰਸਗੁੱਲਿਆਂ ਦੀ ਮਹਿਕ ਆ ਰਹੀ ਆ!",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "b3": {
+    "hash": "70e6b43d3851f2f62b451eba3e95a0d590464fd24c61833de3052580d078dd4a",
+    "voice": "Pulcherrima",
+    "text": "ਰਸਤੇ ਵਿੱਚ ਖੇਡਣ ਨਾ ਲੱਗ ਪੈਣਾ। ਜਾਓ, ਮੇਰੇ ਸ਼ੇਰ ਬੱਚਿਓ!",
+    "speaker": "dadi",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "t2": {
+    "hash": "fbcb47cca61ac9a767a4c874c0bbb90f84cc884376925a39fdce92f18c2942db",
+    "voice": "Kore",
+    "text": "ਵੇਖ ਵੀਰੇ, ਗਾਂ ਲੰਘ ਰਹੀ ਏ!",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "p2": {
+    "hash": "3bd3ff3281cdaba2e0faa7e224da958f7d89f30193fe498569afadc42ed74b1b",
+    "voice": "Orus",
+    "text": "ਚੱਲ ਪਿੰਕੀ, ਛੇਤੀ ਕਰੀਏ! ਮਾਸੀ ਵਾਲੀ ਗੱਡੀ ਵੀ ਆਉਣ ਵਾਲੀ ਆ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "h1": {
+    "hash": "b16c04c8538a85817af7747924e370d9aec26af5d073837d8f29c10a64b08cd2",
+    "voice": "Puck",
+    "text": "ਆਓ ਆਓ, ਮੇਰੇ ਛੋਟੇ ਗਾਹਕੋ! ਅੱਜ ਗਰਮਾ-ਗਰਮ ਰਸਗੁੱਲੇ ਬਣੇ ਨੇ।",
+    "speaker": "baldev",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "p3": {
+    "hash": "ce67dd9c5b691df14fefa7b7cbbc3e35f50f079555f1975de25e474b6d0e88e3",
+    "voice": "Orus",
+    "text": "ਚਾਚਾ ਜੀ, ਦੋ ਦਰਜਨ ਰਸਗੁੱਲੇ ਪੈਕ ਕਰ ਦਿਓ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "h2": {
+    "hash": "971b23b2cc873415219366b180ce07f07b4d16d587c2eac6615d8c6ea44e8c49",
+    "voice": "Puck",
+    "text": "ਲਓ ਪੁੱਤਰ, ਡੱਬਾ ਸਿੱਧਾ ਫੜ ਕੇ ਲਿਜਾਣਾ। ਚਾਸ਼ਨੀ ਡੁੱਲ੍ਹ ਗਈ ਤਾਂ ਸਾਰਾ ਮਜ਼ਾ ਗਿਆ!",
+    "speaker": "baldev",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "t3": {
+    "hash": "b2cf1f1e1cbf268d4a260b8adf470385a14a5204f4e23cd71d4df437bdd2b2d4",
+    "voice": "Kore",
+    "text": "ਵੀਰੇ, ਇੱਕ ਰਸਗੁੱਲਾ ਚੱਖ ਲਈਏ?",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "p4": {
+    "hash": "4042edaab99544703a44add87614a134084aa4f374e6e31f85153c813fea62c5",
+    "voice": "Orus",
+    "text": "ਨਹੀਂ ਪਿੰਕੀ! ਪਹਿਲਾਂ ਮਾਸੀ ਜੀ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "t4": {
+    "hash": "87a89f9150c3ad4b91e99e7e0e5319e2f02227edf298d84bd5626d37f2d3048b",
+    "voice": "Kore",
+    "text": "ਹਾਏ, ਕਿੰਨੀ ਸੋਹਣੀ ਖ਼ੁਸ਼ਬੂ ਆ ਰਹੀ ਆ…",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "p5": {
+    "hash": "9869f0da99548bd27b6d64589cc1d7145303b9c729973e84ef10c9b1cea5d9d1",
+    "voice": "Orus",
+    "text": "ਓਏ! ਮੇਰਾ ਡੱਬਾ! ਚੋਰ! ਚੋਰ!",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "t5": {
+    "hash": "d617eade98a84b796b781b617f078abd27c0eaa181e6403d3145cec330fcefd3",
+    "voice": "Kore",
+    "text": "ਮੈਂ ਉਹ ਚੀਂ-ਚੀਂ ਕਰਦੀ ਪੈਡਲ ਪਛਾਣ ਲਈ! ਚੱਲ ਵੀਰੇ, ਪਿੱਛੇ ਲੱਗੀਏ!",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "c1": {
+    "hash": "5a4755f6988bad59a075a5431178107bce63684f850a6518796ac67fb8134bfe",
+    "voice": "Algieba",
+    "text": "ਮਾਫ਼ ਕਰਨਾ ਬੱਚਿਓ, ਮੈਥੋਂ ਰਿਹਾ ਨਹੀਂ ਗਿਆ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "p6": {
+    "hash": "992e87c8cb67a6353a2dd72a7aeb31df8191ec69b0f44a5428e01e2e8cb253d3",
+    "voice": "Orus",
+    "text": "ਹਾਏ! ਫਾਟਕ ਬੰਦ ਹੋ ਗਿਆ!",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "t6": {
+    "hash": "b783447dc92c1ea501fb40776f27e6ff82162edc141d5555e800cdce499cf9e4",
+    "voice": "Kore",
+    "text": "ਔਹ ਵੇਖ ਵੀਰੇ! ਲੱਗਦਾ ਮਾਸੀ ਵਾਲੀ ਗੱਡੀ ਆ ਰਹੀ ਆ! ਫਾਟਕ ਖੁੱਲ੍ਹਣ ਦੇ, ਫੇਰ ਚੱਲਾਂਗੇ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "c2": {
+    "hash": "82428809085fa9f250bfc336860fbb7f2667d4c08037318d299fa44f7123e166",
+    "voice": "Algieba",
+    "text": "ਮੈਂ ਅੱਧਾ ਡੱਬਾ ਖਾ ਲਿਆ… ਮੇਰੀ ਨਿੱਕੀ ਧੀ ਹਰ ਹਫ਼ਤੇ ਰਸਗੁੱਲੇ ਮੰਗਦੀ ਆ, ਪਰ ਮੇਰੇ ਕੋਲ ਪੈਸੇ ਨਹੀਂ ਹੁੰਦੇ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "c3": {
+    "hash": "2f2a31aca1129a2bc9da79b940d9401986e2ec489049003775332ec04ce299e0",
+    "voice": "Algieba",
+    "text": "ਮਾਫ਼ ਕਰ ਦਿਓ, ਬੱਚਿਓ। ਮੈਥੋਂ ਰਿਹਾ ਨਹੀਂ ਗਿਆ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "p7": {
+    "hash": "89da4f7a36e3ca592903d7d3461ae7d79873a50b82c7bbbcda94fc44ddbd8c3b",
+    "voice": "Orus",
+    "text": "ਚਾਚਾ, ਚੋਰੀ ਕਰਨਾ ਗ਼ਲਤ ਆ! ਬੀਜੀ ਬਹੁਤ ਦੁਖੀ ਹੋਣਗੇ…",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "t7": {
+    "hash": "a346cd63e2ec181ea71c7218d31b9223b8e7d8727149fa741dd580dce997da04",
+    "voice": "Kore",
+    "text": "ਚਾਚਾ, ਤੁਹਾਡੇ ਕੋਲ ਸਾਈਕਲ ਹੈ ਨਾ? ਹਲਵਾਈ ਚਾਚੇ ਨੂੰ ਸਮਾਨ ਪਹੁੰਚਾਉਣ ਲਈ ਬੰਦਾ ਚਾਹੀਦਾ ਆ। ਮਿਹਨਤ ਕਰ ਕੇ ਕਮਾਓ, ਚੋਰੀ ਨਾ ਕਰੋ।",
+    "speaker": "mehar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "c4": {
+    "hash": "9ba72a2362f5bc5cc2849877681c2c12d3f31978e3ea04b932550c01984cb90a",
+    "voice": "Charon",
+    "text": "ਤੂੰ ਠੀਕ ਕਹਿੰਦੀ ਏਂ, ਧੀਏ। ਅੱਜ ਤੋਂ ਮਿਹਨਤ ਹੀ ਕਰਾਂਗਾ।",
+    "speaker": "baba",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "h3": {
+    "hash": "a2723d8d87b3a1af09fcc5813197ba0eff4b97b193f300859be44a80c06ab682",
+    "voice": "Algieba",
+    "text": "ਆ ਜਾ ਕਾਲੂ, ਮੇਰੇ ਕੋਲ ਡਿਲਿਵਰੀ ਦਾ ਕੰਮ ਪਿਆ ਆ। ਤੇ ਇਹ ਡੱਬਾ ਤੇਰੀ ਧੀ ਲਈ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "p8": {
+    "hash": "67fca19f817842073f5705ec53a4a37cf1d1fffebd722eec3f179d643a2f9fae",
+    "voice": "Orus",
+    "text": "ਬੀਜੀ… ਡੱਬਾ ਖੋਹਿਆ ਗਿਆ, ਅੱਧੇ ਰਸਗੁੱਲੇ ਹੀ ਬਚੇ ਨੇ। ਮੇਰੀ ਗ਼ਲਤੀ ਸੀ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "b4": {
+    "hash": "a62a6a386be98a5fdfbabe45bfd6519fc85e6b8787078e43cf26ca3d8863afad",
+    "voice": "Pulcherrima",
+    "text": "ਕੋਈ ਗੱਲ ਨਹੀਂ, ਬੱਚਿਓ। ਤੁਸੀਂ ਚੰਗਾ ਕੰਮ ਕੀਤਾ। ਤੁਸੀਂ ਕਾਲੂ ਚਾਚਾ ਦੀ ਗੱਲ ਸੁਣੀ ਤੇ ਉਸ ਦੀ ਮਦਦ ਕੀਤੀ। ਮੈਨੂੰ ਤੁਹਾਡੇ ’ਤੇ ਮਾਣ ਆ।",
+    "speaker": "dadi",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

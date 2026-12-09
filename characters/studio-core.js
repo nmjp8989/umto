@@ -323,6 +323,12 @@ function headSilhouetteInk(id,art){
 }
 function cameraMarkup(id,original,view=artworkView()){
  view=artworkView(view);
+ if((id==='headwearFront'||id==='headwearBack')&&usesSoftChunni()){
+  const profile=view==='profileLeft';
+  if(id==='headwearBack'&&profile)return '';
+  const art=id==='headwearFront'?wovenChunniSvg(view):wovenChunniLiningSvg();
+  return projectedChunniSvg(headSilhouetteInk(id,art),view);
+ }
  if(id==='face'&&(garmentDesign().wovenSuit||characterStyle().outline.face)){
   original=inkedFaceSvg(headFaceContour(state.head,garmentDesign().wovenSuit),false,state.head);
  }
@@ -509,7 +515,7 @@ const dressNames=Object.fromEntries(Object.entries(WARDROBE).filter(([,v])=>v.te
 catalogs.shirt={...topNames,...dressNames};catalogs.dress=dressNames;state.shirt='crew';
 const standingPoses={relaxed:'Relaxed standing',straight:'Straight standing',wide:'Wide stance',hip:'Hand on hip'};
 catalogs.pose=standingPoses;catalogs.framing={head:'Headshot',full:'Full body'};
-function poseTile(key){return `<svg viewBox="220 800 820 1600" aria-hidden="true">${bodyRigSvg(key,'front',true)}</svg>`;}
+function poseTile(key){return `<svg viewBox="220 800 820 1600" aria-hidden="true">${standingBodyCompositeSvg(key,'front')}</svg>`;}
 function clothingTile(key,section='shirt'){
  const oldShirt=state.shirt,oldBottom=state.bottom,oldColour=state.shirtColour,oldTrouser=state.trouserColour,oldShoe=state.shoeColour,oldFrame=state.framing;
  try{

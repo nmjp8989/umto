@@ -5,7 +5,7 @@ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 async function loadStoryGraphics(){
  const bicycleImage=await preloadBicycle();
  const bicycle=PIXI.BaseTexture.from(bicycleImage);
- for(let i=0;i<=bicycleParkedFrame;i++){
+ for(let i=0;i<=bicycleStoppedFrame;i++){
   const texture=new PIXI.Texture(bicycle,new PIXI.Rectangle(i%bicycleColumns*bicycleWidth,Math.floor(i/bicycleColumns)*bicycleHeight,bicycleWidth,bicycleHeight));
   texture.defaultAnchor.set(144/bicycleWidth,302/bicycleHeight);
   frames.set('bicycle-'+i,texture);
@@ -96,7 +96,7 @@ function addScenery(parent,parts){
 }
 function scene(id){
  openingCamera=null;
- epoch++;tapRes=null;dhol(false);
+ epoch++;tapRes=null;
  for(const child of world.removeChildren())removeObject(child);
  for(const key of Object.keys(actors))delete actors[key];
  effects.length=0;tileLayers.length=0;scrollX=0;sceneStart=performance.now();
@@ -182,21 +182,64 @@ function fly(key,fx,fy,tx,ty,sec,arc=-90,spin=0,startScale=1,endScale=1){
   if(key==='coin'&&!reducedMotion.matches)s.scale.x*=.15+.85*Math.abs(Math.cos(4*Math.PI*k));
  },sec).then(()=>{if(!s.destroyed)removeObject(s)});
 }
+function snatchPuff(x,y){
+ const cloud=group(props,x,y);
+ const puffs=[[-14,-6,20],[-24,9,13],[9,-13,21],[21,5,16],[5,16,18]];
+ for(const [dx,dy,radius] of puffs){
+  const puff=new PIXI.Graphics().lineStyle(2,0x8d6649,.65)
+   .beginFill(0xffe8be).drawCircle(0,0,radius).endFill();
+  puff.position.set(dx,dy);cloud.addChild(puff);
+ }
+ const rays=Array.from({length:14},(_,index)=>{
+  const angle=index*Math.PI/7, radius=index%2?9:25;
+  return [radius*Math.cos(angle),radius*Math.sin(angle)];
+ }).flat();
+ const flash=new PIXI.Graphics().beginFill(0xfff5ba).drawPolygon(rays).endFill();
+ cloud.addChild(flash);
+ return tween(progress=>{
+  if(!reducedMotion.matches){
+   cloud.scale.set(.45+1.2*(1-(1-progress)**3));
+   puffs.forEach(([dx,dy],index)=>cloud.children[index].position.set(dx*(1+.8*progress),dy*(1+.8*progress)));
+  }
+  flash.alpha=Math.max(0,1-4*progress);
+  cloud.alpha=1-progress**2;
+ },.48).then(()=>{if(!cloud.destroyed)removeObject(cloud)});
+}
 function makeBike(parent,x,y,rider=false){
- const g=group(parent,x,y),body=sprite('bicycle-'+(rider?0:bicycleParkedFrame),g);
- return {g,x,y,place(at,distance,lookBack=false){
-  this.x=at;g.x=at;
+ const g=group(parent,x,y);
+ g.scale.set(1.03,1.16);
+ // Rotate the spokes independently of the rider frames to keep the wheels smooth.
+ const wheels=rider?[-72,76].map(x=>{
+  const wheel=new PIXI.Graphics().lineStyle(1.2,0x86776b);
+  for(let spoke=0;spoke<24;spoke++){
+   const angle=spoke*Math.PI/12;
+   wheel.moveTo(0,0).lineTo(35*Math.cos(angle),35*Math.sin(angle));
+  }
+  wheel.lineStyle(1,0x68452e).beginFill(0xffc458).drawRoundedRect(-3,-33,6,13,2).endFill();
+  wheel.lineStyle(1,0x544b40).beginFill(0xf9ecd3).drawRoundedRect(-2,25,4,8,1).endFill();
+  g.addChild(wheel);wheel.position.set(x,-43);
+  return wheel;
+ }):[];
+ const body=sprite('bicycle-'+(rider?0:bicycleParkedFrame),g);
+ return {g,x,y,distance:0,place(at,distance,lookBack=false){
+  this.x=at;this.distance=distance;g.x=at;
+  for(const wheel of wheels)wheel.rotation=distance/40;
   if(rider)body.texture=frames.get('bicycle-'+bicycleFrame(distance,lookBack));
- }};
+ },plantFoot(){body.texture=frames.get('bicycle-'+bicycleStoppedFrame)}};
+}
+function rackBoxCenter(bike){
+ return {x:bike.x-72*bike.g.scale.x,y:bike.y-106*bike.g.scale.y};
 }
 function loadRack(bike){sprite('closed',bike.g,-72,-106).scale.set(.8)}
-function mkThief(x,y,scale=1){
- const bicycle=makeBike(props,x,y,true);
- bicycle.g.scale.set(scale);
- return bicycle;
+function mkThief(x,y,behindCast=false){
+ return makeBike(behindCast?scenery:props,x,y,true);
 }
 function rideTo(bike,x,sec){
- const from=bike.x;return tween(k=>bike.place(from+(x-from)*k,from+(x-from)*k),sec);
+ const from=bike.x,startDistance=bike.distance;
+ return tween(k=>{
+  const travelled=(x-from)*k;
+  bike.place(from+travelled,startDistance+travelled);
+ },sec);
 }
 function makeGate(){
  const g=group(cast);cast.setChildIndex(g,0);
@@ -243,17 +286,18 @@ async function enterGame(){
 
 async function enterLane(id,x,y,h,delay){
  await sleep(delay);
- const a=mkActor(id,'right',72,585,h);
- const gate=new PIXI.Graphics().beginFill(0xffffff).drawRect(91,0,540,960).endFill();
- cast.addChild(gate);a.g.mask=gate;
+ // The open courtyard aisle spans world x=115–244 at the threshold.
+ const gateX=id==='pinku'?163:202;
+ const a=mkActor(id,'right',gateX,564,h);
  await tween(k=>{
-  const exit=Math.min(1,k*3), approach=Math.max(0,(k-1/3)*1.5);
-  a.x=72+52*exit+(x-124)*approach;
-  a.y=585+29*exit+(y-614)*approach;
-  a.g.scale.set(.52+.48*approach);
+  const throughGate=Math.min(1,k/.34);
+  const approach=Math.max(0,(k-.34)/.66);
+  a.x=gateX+(x-gateX)*approach;
+  a.y=564+52*throughGate+(y-616)*approach;
+  a.g.scale.set(.48+.52*approach);
   setF(a,WALK[Math.floor(k*28)%WALK.length]);place(a);
  },3.2);
- a.g.mask=null;removeObject(gate);setF(a,'idle');
+ setF(a,'idle');
 }
 
 function addLaneCow(){

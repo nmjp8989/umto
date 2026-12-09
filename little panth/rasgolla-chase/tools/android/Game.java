@@ -12,6 +12,7 @@ public class Game extends Activity {
         super.onCreate(state);
         WebView game = new WebView(this);
         game.getSettings().setJavaScriptEnabled(true);
+        game.getSettings().setMediaPlaybackRequiresUserGesture(false);
         game.getSettings().setDomStorageEnabled(true);
         game.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {

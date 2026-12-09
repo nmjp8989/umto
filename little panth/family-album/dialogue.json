@@ -1,0 +1,17 @@
+{
+  "lines": {
+    "welcome": {"speaker":"narrator","pa":"ਆਓ, ਸਿਦਕ ਤੇ ਮੇਹਰ ਨਾਲ ਪਰਿਵਾਰ ਦੀਆਂ ਤਸਵੀਰਾਂ ਵੇਖੀਏ।","en":"Let’s look at family photos with Sidak and Mehar."},
+    "bhua": {"speaker":"cat","pa":"ਮੈਂ ਸਿਦਕ ਦੇ ਪਾਪਾ ਦੀ ਭੈਣ ਹਾਂ। ਸਿਦਕ ਮੈਨੂੰ ਭੂਆ ਕਹਿੰਦਾ ਹੈ।","en":"I’m Sidak’s dad’s sister. Sidak calls me Bhua."},
+    "massi": {"speaker":"pari","pa":"ਮੈਂ ਸਿਦਕ ਦੀ ਮੰਮੀ ਦੀ ਭੈਣ ਹਾਂ। ਸਿਦਕ ਮੈਨੂੰ ਮਾਸੀ ਕਹਿੰਦਾ ਹੈ।","en":"I’m Sidak’s mum’s sister. Sidak calls me Massi."},
+    "nand": {"speaker":"dadi","pa":"ਇਹ ਮੇਰੇ ਪਤੀ ਦੀ ਭੈਣ ਹੈ। ਮੈਂ ਇਸ ਨੂੰ ਆਪਣੀ ਨਣਦ ਕਹਿੰਦੀ ਹਾਂ।","en":"She is my husband’s sister. That makes her my Nanad."},
+    "q1": {"speaker":"narrator","pa":"ਭੂਆ ’ਤੇ ਟੈਪ ਕਰੋ।","en":"Tap Bhua."},
+    "q2": {"speaker":"narrator","pa":"ਮਾਸੀ ’ਤੇ ਟੈਪ ਕਰੋ।","en":"Tap Massi."},
+    "q3": {"speaker":"narrator","pa":"ਸਿਦਕ ਦੇ ਪਾਪਾ ਦੀ ਭੈਣ ਕੌਣ ਹੈ? ਉਸ ’ਤੇ ਟੈਪ ਕਰੋ।","en":"Who is Sidak’s dad’s sister? Tap her."},
+    "q4": {"speaker":"narrator","pa":"ਸਿਦਕ ਦੀ ਮੰਮੀ ਦੀ ਭੈਣ ਕੌਣ ਹੈ? ਉਸ ’ਤੇ ਟੈਪ ਕਰੋ।","en":"Who is Sidak’s mum’s sister? Tap her."},
+    "q5": {"speaker":"narrator","pa":"ਮੰਮੀ ਦੇ ਪਤੀ ਦੀ ਭੈਣ ਕੌਣ ਹੈ? ਉਸ ’ਤੇ ਟੈਪ ਕਰੋ।","en":"Who is Mum’s husband’s sister? Tap her."},
+    "q6": {"speaker":"narrator","pa":"ਮੰਮੀ ਦੀ ਨਣਦ ਕੌਣ ਹੈ? ਉਸ ’ਤੇ ਟੈਪ ਕਰੋ।","en":"Who is Mum’s Nanad? Tap her."},
+    "yes_bhua": {"speaker":"narrator","pa":"ਸ਼ਾਬਾਸ਼! ਪਾਪਾ ਦੀ ਭੈਣ, ਭੂਆ।","en":"Well done! Dad’s sister is Bhua."},
+    "yes_massi": {"speaker":"narrator","pa":"ਸ਼ਾਬਾਸ਼! ਮੰਮੀ ਦੀ ਭੈਣ, ਮਾਸੀ।","en":"Well done! Mum’s sister is Massi."},
+    "yes_nand": {"speaker":"narrator","pa":"ਸ਼ਾਬਾਸ਼! ਪਤੀ ਦੀ ਭੈਣ, ਨਣਦ।","en":"Well done! A husband’s sister is Nanad."}
+  }
+}
