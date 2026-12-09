@@ -33,5 +33,54 @@
     "text": "ਮਾਂ ਜੀ, ਤੁਸੀਂ ਮੈਨੂੰ ਸਿੱਧਾ ਤੁਰ ਕੇ ਵਿਖਾ ਦਿਓ। ਮੈਂ ਤੁਹਾਨੂੰ ਵੇਖ ਕੇ ਸਿੱਖ ਲਵਾਂਗਾ। ਫਿਰ ਮੈਂ ਵੀ ਉਸੇ ਤਰ੍ਹਾਂ ਤੁਰਾਂਗਾ।",
     "speaker": "child-crab",
     "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "f40f3be0a84c56a097a1b9e57e88a4c68dff8471d5fd0b0f537506806a461b88",
+    "voice": "Kore",
+    "text": "ਹਾਂ ਪੁੱਤਰ, ਇਹ ਤਾਂ ਬਹੁਤ ਸੌਖਾ ਕੰਮ ਹੈ। ਹੁਣ ਤੂੰ ਮੇਰੇ ਵੱਲ ਧਿਆਨ ਨਾਲ ਵੇਖੀਂ। ਮੈਂ ਤੈਨੂੰ ਸਿੱਧਾ ਤੁਰ ਕੇ ਵਿਖਾਉਂਦੀ ਹਾਂ।",
+    "speaker": "mother-crab",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "c23ce6cd58565ed58525cab7d9594db64693e73cafc9a74f580d97572eca948b",
+    "voice": "Aoede",
+    "text": "ਕੇਕੜੀ ਨੇ ਸਿੱਧਾ ਤੁਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ। ਪਰ ਉਸ ਦੇ ਪੈਰ ਵੀ ਪਾਸੇ ਵੱਲ ਹੀ ਚੱਲਣ ਲੱਗ ਪਏ। ਉਹ ਰੁਕ ਗਈ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "8f2b947c13731f4629b4fb0aff77f0726fae32240b54e8815e4d41953c2b144d",
+    "voice": "Aoede",
+    "text": "ਇਸ ਵਾਰ ਵੀ ਉਹ ਸਿੱਧਾ ਨਹੀਂ ਤੁਰ ਸਕੀ। ਉਸ ਨੂੰ ਅਹਿਸਾਸ ਹੋਇਆ ਕਿ ਉਸ ਦੇ ਆਪਣੇ ਪੈਰ ਵੀ ਬੱਚੇ ਦੇ ਪੈਰਾਂ ਵਾਂਗ ਹੀ ਹਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "436cb858c9ca0a9952f40ca1e49d3a3ea3214ab5fe650fca80e178ec97b94853",
+    "voice": "Kore",
+    "text": "ਪੁੱਤਰ, ਹੁਣ ਮੈਨੂੰ ਆਪਣੀ ਗ਼ਲਤੀ ਸਮਝ ਆ ਗਈ ਹੈ। ਮੈਂ ਆਪ ਜੋ ਕੰਮ ਨਹੀਂ ਕਰ ਸਕਦੀ, ਉਹ ਤੈਨੂੰ ਕਿਵੇਂ ਸਿਖਾ ਸਕਦੀ ਹਾਂ?",
+    "speaker": "mother-crab",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "761312f380cc673d203e72cd8ba897ab51462ab7371c9c7020ecf53ec601def8",
+    "voice": "Puck",
+    "text": "ਕੋਈ ਗੱਲ ਨਹੀਂ ਮਾਂ ਜੀ। ਆਪਾਂ ਦੋਵੇਂ ਆਪਣੇ ਪੈਰਾਂ ਨਾਲ ਜਿਵੇਂ ਤੁਰ ਸਕਦੇ ਹਾਂ, ਉਵੇਂ ਹੀ ਤੁਰਦੇ ਹਾਂ। ਆਓ ਆਪਾਂ ਖੇਡੀਏ!",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "e490f8b18dd50061072fc9e53e5034abb9cf9ad0dc44ba6b894e4ee911d956a9",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਖੁਸ਼ੀ ਖੁਸ਼ੀ ਸਮੁੰਦਰ ਦੇ ਕੰਢੇ ਪਾਸੇ ਵੱਲ ਤੁਰਨ ਲੱਗ ਪਏ। ਮਾਂ ਨੇ ਫ਼ੈਸਲਾ ਕੀਤਾ ਕਿ ਉਹ ਪਹਿਲਾਂ ਆਪ ਚੰਗੀ ਮਿਸਾਲ ਬਣੇਗੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "739e7850273203e4efd49bca64f72b069cf7a97aa0c2a42a959c054cb61fbee3",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਦੂਜਿਆਂ ਨੂੰ ਕੋਈ ਚੰਗੀ ਆਦਤ ਸਿਖਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹ ਆਦਤ ਆਪਣੇ ਜੀਵਨ ਵਿੱਚ ਅਪਣਾਓ। ਸਾਡੇ ਚੰਗੇ ਕੰਮ ਸਾਡੀਆਂ ਗੱਲਾਂ ਨਾਲੋਂ ਵੱਧ ਅਸਰ ਕਰਦੇ ਹਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
   }
 }
