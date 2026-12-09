@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "face5aa8ef7317f0809c710f34124be0288959703c1e1e684fba1517e43bfd18",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਇੱਕ ਭੁੱਖਾ ਰਿੱਛ ਜੰਗਲ ਵਿੱਚ ਖਾਣਾ ਲੱਭਦਾ ਫਿਰ ਰਿਹਾ ਸੀ। ਉਸ ਨੂੰ ਮਿੱਠੀ ਜਿਹੀ ਖ਼ੁਸ਼ਬੂ ਆਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "e280a14be64701fa7b25bd2c9d9412656ce26a8d0dd8f39f86436adf85836797",
+    "voice": "Aoede",
+    "text": "ਉਹ ਹੌਲੀ ਹੌਲੀ ਖ਼ੁਸ਼ਬੂ ਦੇ ਪਿੱਛੇ ਤੁਰ ਪਿਆ। ਇੱਕ ਪੁਰਾਣੇ ਦਰੱਖਤ ਵਿੱਚ ਮੱਖੀਆਂ ਦਾ ਛੱਤਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "7ac3af5927f957f64b865d2132bc086e73adfde153a3d6b04bd978a76943b1a5",
+    "voice": "Aoede",
+    "text": "ਛੱਤੇ ਵਿੱਚ ਬਹੁਤ ਸਾਰਾ ਸ਼ਹਿਦ ਸੀ। ਰਿੱਛ ਨੇ ਆਪਣੀ ਨੱਕ ਛੱਤੇ ਦੇ ਨੇੜੇ ਕੀਤੀ ਤੇ ਪੰਜਾ ਅੱਗੇ ਵਧਾਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "e05ea4ae84804e5ea67b5451dbff5aca8f9e437889513535f759c2f15e51478f",
+    "voice": "Orus",
+    "text": "ਇੰਨਾ ਮਿੱਠਾ ਸ਼ਹਿਦ! ਅੱਜ ਤਾਂ ਮੇਰੀ ਦਾਵਤ ਹੋਵੇਗੀ!",
+    "speaker": "bear",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "cb8c3bf11f619c6810cd6ca6f8053c5d09f236c11cc426b92b1c8f521761a213",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਮੱਖੀ ਬਾਹਰ ਨਿਕਲੀ। ਉਹ ਆਪਣੇ ਘਰ ਦੀ ਰਾਖੀ ਕਰ ਰਹੀ ਸੀ। ਜਦੋਂ ਰਿੱਛ ਹੋਰ ਨੇੜੇ ਆਇਆ ਤਾਂ ਉਸ ਨੇ ਰਿੱਛ ਦੇ ਨੱਕ ਉੱਤੇ ਡੰਗ ਮਾਰਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "7b2dca28414df966d2b1223b1e321669fc9603d5c0701b77a2d4cb4aba02494e",
+    "voice": "Aoede",
+    "text": "ਰਿੱਛ ਪਿੱਛੇ ਹਟਿਆ ਤੇ ਆਪਣਾ ਨੱਕ ਮਲਣ ਲੱਗ ਪਿਆ। ਪਰ ਥੋੜ੍ਹੀ ਜਿਹੀ ਦਰਦ ਉੱਤੇ ਉਸ ਨੂੰ ਬਹੁਤ ਗੁੱਸਾ ਚੜ੍ਹ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "81ce4079449487ace23f46012a259f0209b0f78b79bccc31cf3cf28044620131",
+    "voice": "Orus",
+    "text": "ਤੂੰ ਮੈਨੂੰ ਡੰਗ ਮਾਰਿਆ? ਹੁਣ ਮੈਂ ਤੈਨੂੰ ਦਿਖਾਉਂਦਾ ਹਾਂ!",
+    "speaker": "bear",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "01e2d7a856cf1958fa0c73184f76a05b542b1a2fa6635efeb2423b94ec64a0c7",
+    "voice": "Aoede",
+    "text": "ਰਿੱਛ ਨੇ ਗੁੱਸੇ ਵਿੱਚ ਛੱਤੇ ਉੱਤੇ ਪੰਜਾ ਮਾਰਿਆ। ਛੱਤਾ ਹਿੱਲਿਆ ਤੇ ਬਹੁਤ ਸਾਰੀਆਂ ਮੱਖੀਆਂ ਇਕੱਠੀਆਂ ਬਾਹਰ ਨਿਕਲ ਆਈਆਂ। ਹੁਣ ਉਹ ਆਪਣੇ ਘਰ ਨੂੰ ਬਚਾਉਣ ਲੱਗੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "72cd7ccc8ff0b7903eb19191a0ad5d4609a47d392497d633e846305cba483d99",
+    "voice": "Aoede",
+    "text": "ਰਿੱਛ ਘਬਰਾ ਗਿਆ। ਉਹ ਜਿੰਨੀ ਤੇਜ਼ੀ ਨਾਲ ਦੌੜ ਸਕਦਾ ਸੀ, ਨਦੀ ਵੱਲ ਦੌੜਿਆ। ਮੱਖੀਆਂ ਉਸ ਦੇ ਪਿੱਛੇ ਪਿੱਛੇ ਉੱਡਣ ਲੱਗੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "92ff988674533302a4ca09e7524e9e9e0e10d8db0deba122bb47e132d7aac495",
+    "voice": "Aoede",
+    "text": "ਉਹ ਨਦੀ ਦੇ ਠੰਢੇ ਪਾਣੀ ਵਿੱਚ ਉਤਰ ਗਿਆ। ਕੁਝ ਚਿਰ ਬਾਅਦ ਮੱਖੀਆਂ ਆਪਣੇ ਛੱਤੇ ਵੱਲ ਮੁੜ ਗਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "2f1a0de3d5151b116c1e15f8a77de96d17cb9a5b03870310dab82a3c0931eb64",
+    "voice": "Aoede",
+    "text": "ਰਿੱਛ ਨੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ। ਉਸ ਨੇ ਸੋਚਿਆ, ਜੇ ਮੈਂ ਪਹਿਲਾਂ ਹੀ ਚੁੱਪਚਾਪ ਤੁਰ ਜਾਂਦਾ ਤਾਂ ਇੰਨੀ ਮੁਸੀਬਤ ਨਾ ਪੈਂਦੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "afe569525347e5e027444a940a50726432ee30d2cdc9bdfe22766cc1979942ec",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਗੁੱਸੇ ਵਿੱਚ ਕੀਤਾ ਕੰਮ ਅਕਸਰ ਛੋਟੀ ਮੁਸੀਬਤ ਨੂੰ ਵੱਡਾ ਬਣਾ ਦਿੰਦਾ ਹੈ। ਸ਼ਾਂਤ ਰਹਿ ਕੇ ਸੋਚਣਾ ਹੀ ਸਮਝਦਾਰੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
