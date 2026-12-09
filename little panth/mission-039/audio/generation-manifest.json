@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "ed23caa6434392b73e3d15bc7e67f5f8ea934a15cb6b568d51fddd84c320e215",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਇੱਕ ਘੋੜਾ ਅਤੇ ਇੱਕ ਖੋਤਾ ਆਪਣੇ ਮਾਲਕ ਨਾਲ ਪਿੰਡ ਤੋਂ ਸ਼ਹਿਰ ਵੱਲ ਜਾ ਰਹੇ ਸਨ। ਰਸਤਾ ਲੰਮਾ ਸੀ ਅਤੇ ਧੁੱਪ ਤੇਜ਼ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "2f7e78a192fb4258673c45c09dd546eaa3efc3646264cb6f771f9519ad8b5b55",
+    "voice": "Aoede",
+    "text": "ਖੋਤੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਅਨਾਜ ਦੀਆਂ ਦੋ ਭਾਰੀਆਂ ਬੋਰੀਆਂ ਸਨ। ਘੋੜਾ ਬਿਨਾਂ ਕਿਸੇ ਭਾਰ ਦੇ ਆਰਾਮ ਨਾਲ ਤੁਰ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "e24f64f3244804a3c77b659949b021cf3100ea32b5171a0076ee7308a56ca594",
+    "voice": "Aoede",
+    "text": "ਥੋੜ੍ਹੀ ਦੂਰ ਜਾ ਕੇ ਖੋਤਾ ਥੱਕ ਗਿਆ। ਉਸ ਦੀਆਂ ਲੱਤਾਂ ਕੰਬਣ ਲੱਗੀਆਂ ਅਤੇ ਉਸ ਨੇ ਘੋੜੇ ਨੂੰ ਆਵਾਜ਼ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "1e69be1d9a891d481410d1318142efeb1821cd7403d29b77448516d976e4b81b",
+    "voice": "Charon",
+    "text": "ਭਰਾ, ਮੇਰੀ ਇੱਕ ਬੋਰੀ ਚੁੱਕ ਲੈ। ਜੇ ਆਪਾਂ ਭਾਰ ਵੰਡ ਲਈਏ ਤਾਂ ਦੋਵੇਂ ਆਰਾਮ ਨਾਲ ਸ਼ਹਿਰ ਪਹੁੰਚ ਜਾਵਾਂਗੇ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "19a2f4d16bfe3174ebc62a6f79343e1a817cec3ac015999c050434a08049a806",
+    "voice": "Iapetus",
+    "text": "ਮੈਂ ਤੇਰਾ ਭਾਰ ਕਿਉਂ ਚੁੱਕਾਂ? ਇਹ ਤੇਰਾ ਕੰਮ ਹੈ। ਤੂੰ ਆਪਣਾ ਰਾਹ ਵੇਖ, ਮੈਂ ਆਪਣਾ ਰਾਹ ਵੇਖਾਂਗਾ।",
+    "speaker": "horse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "fa4ff502b7540be92bef996055e3c68a8f576ca87f578b9337789bf7aec9e247",
+    "voice": "Aoede",
+    "text": "ਇਹ ਆਖ ਕੇ ਘੋੜਾ ਅੱਗੇ ਤੁਰ ਪਿਆ। ਵਿਚਾਰਾ ਖੋਤਾ ਹੌਲੀ ਹੌਲੀ ਉਸ ਦੇ ਪਿੱਛੇ ਚੱਲਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰਦਾ ਰਿਹਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "36efb15ffb86e9f24100af10573330c382ce142042d76616ec8c968d0cc41396",
+    "voice": "Aoede",
+    "text": "ਅਖ਼ੀਰ ਖੋਤੇ ਤੋਂ ਹੋਰ ਤੁਰਿਆ ਨਾ ਗਿਆ। ਉਹ ਇੱਕ ਦਰੱਖਤ ਦੀ ਛਾਂ ਹੇਠ ਰੁਕ ਗਿਆ ਅਤੇ ਪਾਣੀ ਪੀ ਕੇ ਆਰਾਮ ਕਰਨ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "676a806d76579796caf5af0da714540d0478aeb406408b56fb9a84b6e124a84a",
+    "voice": "Aoede",
+    "text": "ਮਾਲਕ ਨੇ ਖੋਤੇ ਦੀਆਂ ਦੋਵੇਂ ਬੋਰੀਆਂ ਉਤਾਰ ਦਿੱਤੀਆਂ। ਹੁਣ ਸਾਰਾ ਅਨਾਜ ਘੋੜੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਰੱਖਣਾ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "73202f58d97fc0db8ba182bad02c42514ac23c25c2fb376157aff39cee414abc",
+    "voice": "Aoede",
+    "text": "ਹੁਣ ਘੋੜੇ ਨੂੰ ਪਤਾ ਲੱਗਿਆ ਕਿ ਬੋਰੀਆਂ ਕਿੰਨੀਆਂ ਭਾਰੀਆਂ ਸਨ। ਉਹ ਸ਼ਰਮਿੰਦਾ ਹੋਇਆ ਅਤੇ ਖੋਤੇ ਕੋਲੋਂ ਮੁਆਫ਼ੀ ਮੰਗਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "2baa89ff6e7b5f947a4cdb83267eeb5573b15cd80c870ec443685fa386f80db8",
+    "voice": "Iapetus",
+    "text": "ਭਰਾ, ਜੇ ਮੈਂ ਪਹਿਲਾਂ ਤੇਰੀ ਥੋੜ੍ਹੀ ਜਿਹੀ ਮਦਦ ਕਰ ਦਿੰਦਾ ਤਾਂ ਅੱਜ ਮੈਨੂੰ ਸਾਰਾ ਭਾਰ ਇਕੱਲਿਆਂ ਨਾ ਚੁੱਕਣਾ ਪੈਂਦਾ।",
+    "speaker": "horse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "7fe5f52357acda525eb27eb905f5df30d2d6f90e441df567282452bf5c3c344f",
+    "voice": "Aoede",
+    "text": "ਖੋਤੇ ਨੇ ਉਸ ਨੂੰ ਮੁਆਫ਼ ਕਰ ਦਿੱਤਾ। ਦੋਵੇਂ ਇਕੱਠੇ ਤੁਰ ਪਏ ਅਤੇ ਸ਼ਾਮ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ ਟਿਕਾਣੇ ਉੱਤੇ ਪਹੁੰਚ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "2fd1792e8e62d8a6f33508ed97936fe3597f9b56452ff1d942e422710a91d646",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਜਦੋਂ ਕੋਈ ਮੁਸੀਬਤ ਵਿੱਚ ਹੋਵੇ ਤਾਂ ਉਸ ਦਾ ਸਾਥ ਦਿਓ। ਮਿਲ ਕੇ ਕੰਮ ਕਰਨ ਨਾਲ ਔਖਾ ਰਸਤਾ ਵੀ ਸੌਖਾ ਹੋ ਜਾਂਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
