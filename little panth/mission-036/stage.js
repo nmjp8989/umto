@@ -16,6 +16,27 @@ case 'warning':return [{ms:a.start+400,sound:'buzz'},{ms:c.sting,sound:'spring'}
 case 'anger':return [{ms:c.strike,sound:'twig'},{ms:c.emerge,sound:'buzz'}];
 case 'escape':return [0.12,.32,.52,.72].map(f=>({ms:mix(a.start,a.end,f),sound:'step'})).concat([{ms:c.river,sound:'plop'},{ms:a.start+300,sound:'buzz'}]);
 default:return [];}}
+// Time-directed framing using the existing Umto DeliveryCamera.
+// Sample eased camera positions by scene time so review, seek and export agree.
+function directedCamera(s,t,x,y){
+ const a=span(s,0),b=span(s,1),c=cues(s);
+ const q=(at,cx,cy,width,preset,motion='zoom')=>({at,cx,cy,width,preset,motion});
+ let keys;
+ switch(s.id){
+ case 'forest':keys=[q(0,640,360,1280,'establishing','static'),q(a.start+1200,640,360,1280,'establishing'),q(c.smell,480,435,900,'medium','pan'),q(b.start+1200,565,420,790,'medium','pan'),q(s.duration,615,425,720,'medium')];break;
+ case 'honey':keys=[q(0,615,425,720,'medium'),q(a.start+850,615,425,720,'medium'),q(c.paw-500,661,420,520,'close-up'),q(b.start,670,425,485,'close-up'),q(s.duration,654,425,530,'close-up')];break;
+ case 'warning':keys=[q(0,654,425,530,'close-up'),q(a.start+1100,686,429,445,'close-up'),q(c.sting-450,688,443,360,'extreme-close-up'),q(c.sting+650,630,450,660,'medium'),q(b.start+1100,582,450,590,'medium-close','pan'),q(s.duration,582,445,550,'medium-close')];break;
+ case 'anger':keys=[q(0,582,445,550,'medium-close'),q(a.end,610,435,505,'close-up'),q(c.strike-350,661,430,470,'close-up'),q(c.strike+550,655,425,640,'medium'),q(c.emerge+1000,655,425,820,'medium'),q(s.duration,680,435,1000,'two-shot')];break;
+ case 'escape':{const wide=ease(phase(t,c.river-900,c.river+1100));return {preset:wide>.5?'wide':'follow',motion:wide>.95?'static':'tracking',focus:{x:mix(x+30,920,wide),y:mix(y-115,495,wide)},width:mix(890,1280,wide)};}
+ case 'lesson':keys=[q(0,920,495,1280,'wide'),q(a.start+2100,1105,485,690,'medium-close'),q(b.start-250,1080,485,630,'medium-close'),q(b.end-600,640,360,1280,'establishing'),q(s.duration,640,360,1280,'establishing')];break;
+ default:return {preset:'wide',motion:'static',focus:{x:640,y:360},width:1280};
+ }
+ keys.sort((u,v)=>u.at-v.at);
+ const next=keys.findIndex(k=>k.at>t);
+ if(next===0||next<0){const k=keys[next===0?0:keys.length-1];return {preset:k.preset,motion:'static',focus:{x:k.cx,y:k.cy},width:k.width};}
+ const from=keys[next-1],to=keys[next],f=ease(phase(t,from.at,to.at));
+ return {preset:f<.5?from.preset:to.preset,motion:to.motion,focus:{x:mix(from.cx,to.cx,f),y:mix(from.cy,to.cy,f)},width:mix(from.width,to.width,f)};
+}
 class Stage{
 constructor(svg){this.svg=svg;this.p=Object.fromEntries([...svg.querySelectorAll('[id]')].map(n=>[n.id,n]));this.camera=new window.UmtoCamera.DeliveryCamera(svg);this.reduced=matchMedia('(prefers-reduced-motion: reduce)');
 if(!this.p.bear||!this.p['bee-library-art'])throw Error('Umto animal library was not hydrated');
@@ -61,8 +82,10 @@ for(let i=0;i<12;i++){
  const alpha=visible?(i===0?Math.max(bee,swarm):Math.min(1,swarm*1.7))*(s.id==='escape'?1-returning*.85:1):0;
  attr(n,'opacity',alpha);tx(n,'translate('+(bx+ox)+' '+(by+oy)+') scale('+(size*face)+' '+size+') translate(0 45)');
 }
-const shot={preset,focus,width,motion:'static',cut:true},key=JSON.stringify(shot);if(key!==this.key){this.camera.cue(shot);this.key=key;}
-this.last={scene:s.id,time:t,x,y,swim,swarm,reach,mode,animalLibrary:true};Object.assign(this.svg.dataset,{scene:s.id,bearX:String(x),bearY:String(y),swarm:String(swarm),animalRig:'umto-library',bearMode:mode});
+const framing=still?{preset:'wide',focus:{x:640,y:360},width:1280,motion:'static'}:directedCamera(s,t,x,y);
+const shot={...framing,cut:true},key=JSON.stringify(shot);if(key!==this.key){this.camera.cue(shot);this.key=key;}
+this.svg.dataset.cameraZoom=(1280/this.camera.current[2]).toFixed(2);
+this.last={scene:s.id,time:t,x,y,swim,swarm,reach,mode,animalLibrary:true,camera:{...framing,viewBox:[...this.camera.current]}};Object.assign(this.svg.dataset,{scene:s.id,bearX:String(x),bearY:String(y),swarm:String(swarm),animalRig:'umto-library',bearMode:mode});
 }
 state(){return this.last;}
 }
