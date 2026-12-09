@@ -5,7 +5,7 @@
   const book = $('book');
   const movie = $('movie');
   const readingLine = $('reading');
-  const audioVersion = 'wolf-crane-1';
+  const audioVersion = 'wolf-crane-2';
   const audioURL = url => { const u = new URL(url, location.href); u.searchParams.set('v', audioVersion); return u.href; };
   const params = new URLSearchParams(location.search);
   const reviewing = params.get('review') === '1';
@@ -181,7 +181,7 @@
   async function start() {
     const [data, drawing, manifest, timings] = await Promise.all([
       read('dialogue.json'),
-      read('art/stage.svg?v=wolf-crane-1', 'text'),
+      read('art/stage.svg?v=wolf-crane-2', 'text'),
       read(audioURL('audio/generation-manifest.json')).catch(() => ({})),
       read(audioURL('audio/word-timings.json')).catch(() => ({})),
       document.fonts.load('700 48px "Little Panth Gurmukhi"', book.getAttribute('aria-label')).catch(() => {}),
