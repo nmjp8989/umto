@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "e43149e07608b654a0a5af9bce7e9f38fab270ba4bac772aa6fe5e03bdaa307b",
+    "voice": "Aoede",
+    "text": "ਗਰਮੀਆਂ ਦੇ ਦਿਨ ਸਨ। ਜੰਗਲ ਵਿੱਚ ਬਹੁਤ ਗਰਮੀ ਪੈ ਰਹੀ ਸੀ। ਇੱਕ ਸ਼ੇਰ ਅਤੇ ਇੱਕ ਜੰਗਲੀ ਸੂਰ ਨੂੰ ਬਹੁਤ ਪਿਆਸ ਲੱਗੀ ਹੋਈ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "c15980b9645a210e28886b6f1ae4931fd7152adca8ba392e6eeb5db3b0292618",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਪਾਣੀ ਦੀ ਭਾਲ ਕਰਦੇ ਹੋਏ ਇੱਕ ਛੋਟੇ ਜਿਹੇ ਤਲਾਬ ਕੋਲ ਪਹੁੰਚ ਗਏ। ਉਨ੍ਹਾਂ ਨੇ ਪਾਣੀ ਵੇਖਿਆ ਤਾਂ ਬਹੁਤ ਖੁਸ਼ ਹੋਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "3eaceab6f66d77a49b9365420fa2a50980ddd0246750dc190ca9541aec993139",
+    "voice": "Charon",
+    "text": "ਮੈਂ ਜੰਗਲ ਦਾ ਰਾਜਾ ਹਾਂ। ਪਹਿਲਾਂ ਮੈਂ ਪਾਣੀ ਪੀਵਾਂਗਾ। ਤੂੰ ਥੋੜ੍ਹਾ ਪਿੱਛੇ ਹਟ ਜਾ!",
+    "speaker": "lion",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "7710bae57eae8a9c1c3a4e6a0197124cc8568edcbc23ef5421bcec421dd690ab",
+    "voice": "Iapetus",
+    "text": "ਮੈਨੂੰ ਵੀ ਤੇਰੇ ਜਿੰਨੀ ਹੀ ਪਿਆਸ ਲੱਗੀ ਹੈ। ਮੈਂ ਵੀ ਇੱਥੇ ਪਾਣੀ ਪੀਣ ਆਇਆ ਹਾਂ। ਤੂੰ ਮੇਰਾ ਰਾਹ ਕਿਉਂ ਰੋਕ ਰਿਹਾ ਹੈਂ?",
+    "speaker": "boar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "212e3d23d7968a4a921ed2b58d41383cc835b166733cc1ad8799d95d517e1e70",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਗੁੱਸੇ ਹੋ ਗਏ। ਉਹ ਪਾਣੀ ਪੀਣ ਦੀ ਥਾਂ ਇੱਕ ਦੂਜੇ ਨਾਲ ਝਗੜਨ ਲੱਗ ਪਏ। ਕਾਫ਼ੀ ਸਮਾਂ ਇਸੇ ਤਰ੍ਹਾਂ ਲੰਘ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "9856676b75b82200f9e81808851dc447d023bd840194529ee9238d2d255c6433",
+    "voice": "Aoede",
+    "text": "ਅਚਾਨਕ ਸੂਰ ਦੀ ਨਜ਼ਰ ਅਸਮਾਨ ਵੱਲ ਪਈ। ਉੱਪਰ ਕੁਝ ਗਿਰਝਾਂ ਗੇੜੇ ਲਾ ਰਹੀਆਂ ਸਨ। ਸੂਰ ਨੇ ਸ਼ੇਰ ਨੂੰ ਰੁਕਣ ਲਈ ਕਿਹਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "5fd6ecae1f9de7f37231396ac5f92662ae81acd301f7a99396a97df792c82425",
+    "voice": "Iapetus",
+    "text": "ਉੱਪਰ ਵੇਖ, ਸ਼ੇਰ ਭਰਾ! ਜੇ ਆਪਾਂ ਲੜਦੇ ਰਹੇ ਤਾਂ ਦੋਵਾਂ ਦਾ ਨੁਕਸਾਨ ਹੋਵੇਗਾ। ਆਪਾਂ ਪਾਣੀ ਵੰਡ ਕੇ ਕਿਉਂ ਨਹੀਂ ਪੀ ਲੈਂਦੇ?",
+    "speaker": "boar",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "fca0f59ca9875305f03feb3870e9ecd29c44798ba5d5e09019f5808a7735702e",
+    "voice": "Charon",
+    "text": "ਤੂੰ ਬਿਲਕੁਲ ਠੀਕ ਕਹਿੰਦਾ ਹੈਂ। ਝਗੜਾ ਕਰਨ ਨਾਲ ਸਾਡੀ ਪਿਆਸ ਨਹੀਂ ਬੁਝੇਗੀ। ਆ, ਆਪਾਂ ਮਿਲ ਕੇ ਪਾਣੀ ਪੀਂਦੇ ਹਾਂ।",
+    "speaker": "lion",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "405ca3bd8f0c261a5c6e7d97a2dceb52ebff912e85ebbcce5b2aea09c58c5021",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਨੇ ਇੱਕ ਪਾਸੇ ਤੋਂ ਪਾਣੀ ਪੀਤਾ ਅਤੇ ਸੂਰ ਨੇ ਦੂਜੇ ਪਾਸੇ ਤੋਂ। ਦੋਵਾਂ ਦੀ ਪਿਆਸ ਬੁੱਝ ਗਈ ਅਤੇ ਉਹ ਸ਼ਾਂਤ ਹੋ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "7be3d5736b4222a6a821c1c2f9e5ae454f8559fc9cf6e5c137eaec63dabcb0f4",
+    "voice": "Aoede",
+    "text": "ਗਿਰਝਾਂ ਵੀ ਉੱਥੋਂ ਉੱਡ ਗਈਆਂ। ਸ਼ੇਰ ਅਤੇ ਸੂਰ ਨੇ ਸਮਝ ਲਿਆ ਕਿ ਮਿਲ ਕੇ ਰਹਿਣ ਵਿੱਚ ਹੀ ਦੋਵਾਂ ਦੀ ਭਲਾਈ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "1fe2599352a97f38e7e044510be66da286d290ab53bdd78bc46fc6f52d4c32cc",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਕਿਸੇ ਛੋਟੀ ਜਿਹੀ ਗੱਲ ਪਿੱਛੇ ਲੜਾਈ ਕਰਨ ਨਾਲ ਕਿਸੇ ਦਾ ਵੀ ਭਲਾ ਨਹੀਂ ਹੁੰਦਾ। ਗੱਲਬਾਤ ਕਰ ਕੇ ਮਸਲਾ ਹੱਲ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "698c7d16696e0e0375f501f2fa4d24185f3316f04c8dcff7219d0d860ff04258",
+    "voice": "Aoede",
+    "text": "ਜਦੋਂ ਅਸੀਂ ਚੀਜ਼ਾਂ ਵੰਡਦੇ ਹਾਂ ਅਤੇ ਇੱਕ ਦੂਜੇ ਦਾ ਸਤਿਕਾਰ ਕਰਦੇ ਹਾਂ ਤਾਂ ਸਾਰੇ ਖੁਸ਼ ਰਹਿੰਦੇ ਹਨ। ਮਿਲਵਰਤਣ ਵਿੱਚ ਹੀ ਸਿਆਣਪ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
