@@ -1,0 +1,157 @@
+{
+  "mission": 43,
+  "title": "ਮੋਰ ਤੇ ਸਾਰਸ",
+  "englishTitle": "The Peacock and the Crane",
+  "score": "orchard",
+  "source": {
+    "title": "The Peacock and the Crane",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling emphasizing usefulness, gratitude and respecting others' strengths."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "peacock": "Peacock",
+    "stork": "Crane"
+  },
+  "scenes": [
+    {
+      "id": "morning",
+      "title": "A beautiful morning by the lake",
+      "review": "A peaceful lakeside meadow. The peacock walks into the sunlight while a crane approaches from the opposite bank.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "display",
+      "title": "The peacock spreads his feathers",
+      "review": "The peacock fans out the full train gradually and proudly shakes the individual feathers. The crane watches from a comfortable distance.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "reply",
+      "title": "The crane answers",
+      "review": "Balanced two-shot, then a gentle move closer to the crane as he answers. The peacock keeps his fan visible without blocking the crane.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "flight",
+      "title": "The crane takes flight",
+      "review": "Crane takes several steps, opens its wings, lifts off and flies above the lake. Camera tracks upward with the bird; peacock folds its train and watches.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "understand",
+      "title": "Everyone has a strength",
+      "review": "Camera returns to the thoughtful peacock in the meadow while the crane remains a small distant flying silhouette.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Respect everyone's abilities",
+      "review": "Peacock strolls away with folded feathers; crane glides into the distance. Hold the wide quiet landscape for the moral.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਇੱਕ ਮੋਰ ਝੀਲ ਦੇ ਕੰਢੇ ਟਹਿਲ ਰਿਹਾ ਸੀ। ਸਵੇਰ ਦਾ ਸਮਾਂ ਸੀ ਅਤੇ ਚਾਰੇ ਪਾਸੇ ਹਰੇ ਭਰੇ ਦਰੱਖਤ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਸੇ ਵੇਲੇ ਇੱਕ ਸਾਰਸ ਵੀ ਉੱਥੇ ਆ ਪਹੁੰਚਿਆ। ਦੋਵੇਂ ਪੰਛੀ ਇੱਕ ਦੂਜੇ ਦੇ ਨੇੜੇ ਆ ਕੇ ਰੁਕ ਗਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਮੋਰ ਨੇ ਆਪਣੇ ਰੰਗ ਬਿਰੰਗੇ ਖੰਭ ਖੋਲ੍ਹ ਲਏ। ਸੂਰਜ ਦੀ ਰੌਸ਼ਨੀ ਵਿੱਚ ਉਸ ਦੇ ਖੰਭਾਂ ਦੇ ਸੋਹਣੇ ਰੰਗ ਚਮਕਣ ਲੱਗ ਪਏ।"
+    },
+    "s2-2": {
+      "speaker": "peacock",
+      "pa": "ਵੇਖ ਸਾਰਸ ਭਰਾ, ਮੇਰੇ ਖੰਭ ਕਿੰਨੇ ਸੋਹਣੇ ਹਨ! ਤੇਰੇ ਖੰਭ ਤਾਂ ਸਾਦੇ ਜਿਹੇ ਹਨ। ਕੀ ਤੇਰੇ ਕੋਲ ਮੇਰੇ ਵਰਗੀ ਸੁੰਦਰਤਾ ਹੈ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਸਾਰਸ ਨੇ ਮੋਰ ਦੀ ਗੱਲ ਸੁਣੀ। ਉਸ ਨੇ ਗੁੱਸਾ ਨਹੀਂ ਕੀਤਾ, ਸਗੋਂ ਮੁਸਕਰਾ ਕੇ ਬੜੇ ਪਿਆਰ ਨਾਲ ਜਵਾਬ ਦਿੱਤਾ।"
+    },
+    "s3-2": {
+      "speaker": "stork",
+      "pa": "ਤੇਰੇ ਖੰਭ ਸੱਚਮੁੱਚ ਬਹੁਤ ਸੋਹਣੇ ਹਨ, ਮੋਰ ਭਰਾ। ਪਰ ਮੇਰੇ ਖੰਭ ਮੈਨੂੰ ਦੂਰ ਦੂਰ ਤੱਕ ਉੱਡਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਇਹ ਕਹਿ ਕੇ ਸਾਰਸ ਨੇ ਆਪਣੇ ਵੱਡੇ ਖੰਭ ਖੋਲ੍ਹੇ ਅਤੇ ਅਸਮਾਨ ਵੱਲ ਉੱਡ ਪਿਆ। ਮੋਰ ਉਸ ਨੂੰ ਬੜੀ ਹੈਰਾਨੀ ਨਾਲ ਵੇਖਦਾ ਰਿਹਾ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਸਾਰਸ ਝੀਲ ਦੇ ਉੱਪਰੋਂ ਉੱਡਦਾ ਹੋਇਆ ਦੂਰ ਪਹਾੜੀਆਂ ਵੱਲ ਚਲਾ ਗਿਆ। ਉਸ ਦੇ ਸਾਦੇ ਖੰਭ ਉਸ ਲਈ ਬਹੁਤ ਕੀਮਤੀ ਸਨ।"
+    },
+    "s5-1": {
+      "speaker": "peacock",
+      "pa": "ਹੁਣ ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ। ਹਰ ਕਿਸੇ ਵਿੱਚ ਕੋਈ ਨਾ ਕੋਈ ਖ਼ਾਸ ਗੁਣ ਹੁੰਦਾ ਹੈ। ਸਿਰਫ਼ ਸੁੰਦਰਤਾ ਉੱਤੇ ਮਾਣ ਨਹੀਂ ਕਰਨਾ ਚਾਹੀਦਾ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਮੋਰ ਨੇ ਸਾਰਸ ਦੀ ਗੱਲ ਯਾਦ ਰੱਖੀ। ਉਸ ਨੇ ਆਪਣੇ ਸੋਹਣੇ ਖੰਭਾਂ ਦੀ ਕਦਰ ਕੀਤੀ ਅਤੇ ਦੂਜਿਆਂ ਦੇ ਗੁਣਾਂ ਦਾ ਸਤਿਕਾਰ ਕਰਨਾ ਸਿੱਖ ਲਿਆ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਹਰ ਕੋਈ ਆਪਣੇ ਆਪ ਵਿੱਚ ਖ਼ਾਸ ਹੁੰਦਾ ਹੈ। ਕਿਸੇ ਦਾ ਮਜ਼ਾਕ ਉਡਾਉਣ ਦੀ ਥਾਂ ਉਸ ਦੇ ਚੰਗੇ ਗੁਣਾਂ ਨੂੰ ਪਛਾਣੋ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਆਪਣੇ ਗੁਣਾਂ ਲਈ ਸ਼ੁਕਰਗੁਜ਼ਾਰ ਰਹੋ ਅਤੇ ਦੂਜਿਆਂ ਦਾ ਸਤਿਕਾਰ ਕਰੋ। ਅਸਲ ਸੁੰਦਰਤਾ ਸਾਡੇ ਚੰਗੇ ਕੰਮਾਂ ਅਤੇ ਸਾਡੇ ਚੰਗੇ ਸੁਭਾਅ ਵਿੱਚ ਹੁੰਦੀ ਹੈ।"
+    }
+  }
+}
