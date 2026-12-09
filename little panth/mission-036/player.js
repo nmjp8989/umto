@@ -5,6 +5,9 @@
   const book = $('book');
   const movie = $('movie');
   const readingLine = $('reading');
+  const listenButton = $('listen-story');
+  const audioVersion = 'b5250bdf';
+  const audioURL = url => { const u = new URL(url, location.href); u.searchParams.set('v', audioVersion); return u.href; };
   const params = new URLSearchParams(location.search);
   const reviewing = params.get('review') === '1';
   // Explicit compilation mode preserves normal tap-to-listen playback.
@@ -40,7 +43,7 @@
   let voicesReady = false;
   let resumeAfterVisibility = false;
   // Keep an earlier cached 404 from a freshly published story from suppressing recorded voices.
-  sound.decode = async url => { const r = await fetch(url, { cache: 'no-cache' }); return r.ok ? sound.context.decodeAudioData(await r.arrayBuffer()) : null; };
+  sound.decode = async url => { const r = await fetch(audioURL(url), { cache: 'no-cache' }); return r.ok ? sound.context.decodeAudioData(await r.arrayBuffer()) : null; };
 
   async function read(url, type = 'json') {
     const response = await fetch(url, { cache: 'no-cache' });
@@ -158,7 +161,8 @@
     if (!scenes.length) return;
     const request = ++playRequest;
     if (restart) select(reviewing ? selected : 0);
-    if (!voicesReady && !sound.context) { play(); return; }
+    if (!sound.context) { play(); return; }
+    if (sound.clips.size === 0 && !reviewing) { listenButton.hidden = false; listenButton.textContent = '↻ Reload Punjabi audio'; return; }
     let unlocked = false;
     try { unlocked = await sound.unlock(); } catch {}
     if (request !== playRequest) return;
@@ -169,6 +173,7 @@
     }
     $('loading').hidden = true;
     activated = unlocked;
+    listenButton.hidden = true;
     play();
   }
 
@@ -184,8 +189,8 @@
     const [data, drawing, manifest, timings] = await Promise.all([
       read('dialogue.json'),
       read('art/stage.svg?v=bear-bees-library-2', 'text'),
-      read('audio/generation-manifest.json').catch(() => ({})),
-      read('audio/word-timings.json').catch(() => ({})),
+      read(audioURL('audio/generation-manifest.json')).catch(() => ({})),
+      read(audioURL('audio/word-timings.json')).catch(() => ({})),
       document.fonts.load('700 48px "Little Panth Gurmukhi"', book.getAttribute('aria-label')).catch(() => {}),
       stageModule.prepare?.()
     ]);
@@ -226,6 +231,8 @@
     const initial = reviewing ? scenes.findIndex(scene => scene.id === params.get('scene')) : 0;
     select(Math.max(0, initial));
     if (!reviewing && !compiling) {
+      listenButton.hidden = false;
+      if (sound.clips.size === 0) listenButton.textContent = '↻ Reload Punjabi audio';
       play();
       if (navigator.getAutoplayPolicy?.('audiocontext') === 'allowed') playWithSound(true);
     }
@@ -276,8 +283,14 @@
     playWithSound(true);
   }
 
+  listenButton.addEventListener('click', event => {
+    event.stopPropagation();
+    if (sound.clips.size === 0) { const u = new URL(location.href); u.searchParams.set('reload', String(Date.now())); location.replace(u.href); return; }
+    hear();
+  });
   movie.addEventListener('click', hear);
   movie.addEventListener('keydown', event => {
+    if (event.target === listenButton) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       hear();
