@@ -1,0 +1,113 @@
+name: Mission 036 audible Punjabi playback verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/little-panth-036-audio-playback.yml'
+      - 'little panth/mission-036/player.js'
+      - 'little panth/mission-036/index.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audio-playback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Verify real audio from all twelve clips and user-activated narration
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lp036-audio-server.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break; sleep 1; done
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try{
+              const page=await browser.newPage({viewport:{width:1280,height:720}});
+              const errors=[];
+              page.on('pageerror', e=>errors.push(e.message));
+              await page.addInitScript(()=>{
+                const Original=window.AudioContext;
+                const original=Original.prototype.createGain;
+                Original.prototype.createGain=function(){
+                  const gain=original.call(this);
+                  const analyser=this.createAnalyser();
+                  analyser.fftSize=1024;
+                  gain.connect(analyser);
+                  (window.__audioProbes ||= []).push({gain,analyser});
+                  return gain;
+                };
+              });
+              await page.goto('http://127.0.0.1:8765/little%20panth/mission-036/?test=1');
+              await page.waitForFunction(()=>window.lp036Test?.state().voicesReady===true,{},{timeout:30000});
+              let state=await page.evaluate(()=>window.lp036Test.state());
+              assert.equal(state.clips,12);
+              assert.equal(state.playing,false);
+              assert.equal(state.audioPlayback,'awaiting-tap');
+              // Decode actual published-format MP3 bytes and reject silent recordings.
+              const clips=await page.evaluate(async()=>{
+                const ctx=new AudioContext();
+                const results=[];
+                for(let s=1;s<=6;s++)for(let l=1;l<=2;l++){
+                  const id='s'+s+'-'+l;
+                  const r=await fetch('audio/'+id+'.mp3');
+                  if(!r.ok)throw Error(id+' HTTP '+r.status);
+                  const b=await ctx.decodeAudioData(await r.arrayBuffer());
+                  const a=b.getChannelData(0);
+                  let power=0,peak=0;
+                  for(let i=0;i<a.length;i++){power+=a[i]*a[i];peak=Math.max(peak,Math.abs(a[i]));}
+                  results.push({id,duration:b.duration,rms:Math.sqrt(power/a.length),peak});
+                }
+                await ctx.close();
+                return results;
+              });
+              for(const clip of clips){assert.ok(clip.duration>0&&clip.rms>.002&&clip.peak>.015,JSON.stringify(clip));}
+              console.log('Decoded non-silent Punjabi recordings:',JSON.stringify(clips));
+              await page.locator('#listen-story').click();
+              await page.waitForFunction(()=>{
+                const p=(window.__audioProbes||[]).find(x=>Math.abs(x.gain.gain.value-.94)<.001);
+                if(!p)return false;
+                const a=new Float32Array(p.analyser.fftSize);
+                p.analyser.getFloatTimeDomainData(a);
+                return Math.sqrt(a.reduce((s,x)=>s+x*x,0)/a.length)>.002;
+              },{},{timeout:15000});
+              state=await page.evaluate(()=>window.lp036Test.state());
+              assert.equal(state.audioContextState,'running');
+              assert.equal(state.audioPlayback,'running');
+              assert.ok(state.audioActive&&state.audioSources>0);
+              assert.deepEqual(errors,[]);
+              console.log('PASS: a real click produced measurable sound on the Punjabi narration bus.',JSON.stringify({clips:state.clips,audioContextState:state.audioContextState,audioSources:state.audioSources}));
+            }finally{await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1);});
+          JS
+  public-pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Verify GitHub Pages serves the latest player and actual MP3
+        run: |
+          root='https://nmjp8989.github.io/umto/little%20panth/mission-036'
+          for n in {1..12}; do
+            if curl -fsSL "$root/?verify=$n-${{ github.sha }}" -o /tmp/lp036-page.html && grep -q 'bear-bees-audio-4' /tmp/lp036-page.html && curl -fsSL "$root/audio/s1-1.mp3?v=b5250bdf" -o /tmp/lp036-test.mp3 && curl -fsSL "$root/audio/generation-manifest.json?v=b5250bdf" -o /tmp/lp036-manifest.json; then
+              python - <<'PY'
+          import json
+          from pathlib import Path
+          assert len(json.loads(Path('/tmp/lp036-manifest.json').read_text()))==12
+          data=Path('/tmp/lp036-test.mp3').read_bytes()
+          assert len(data)>2048 and (data[:3]==b'ID3' or data[0]==255)
+          print('Public Pages serves the new player, all 12 manifest entries and real MP3 bytes.')
+          PY
+              exit $?
+            fi
+            sleep 15
+          done
+          echo 'Public Pages is not yet serving the expected revision or audio.' >&2
+          exit 1
