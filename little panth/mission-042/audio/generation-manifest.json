@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "9740e67f50ee3fc9faf44d598b777b1e57812ad324d791e85add9cada890f402",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਸਵੇਰ ਇੱਕ ਕੁੱਕੜ ਪਿੰਡ ਦੇ ਵਿਹੜੇ ਵਿੱਚ ਦਾਣਿਆਂ ਦੀ ਭਾਲ ਕਰ ਰਿਹਾ ਸੀ। ਉਸ ਨੂੰ ਬਹੁਤ ਭੁੱਖ ਲੱਗੀ ਹੋਈ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "7c211039ca96077d427693d9e7b0c384f0c517975c665966a3b6f8984643e302",
+    "voice": "Aoede",
+    "text": "ਉਹ ਕਦੇ ਇੱਧਰ ਤੁਰਦਾ ਤੇ ਕਦੇ ਉੱਧਰ। ਉਹ ਆਪਣੀ ਚੁੰਝ ਨਾਲ ਸੁੱਕੀ ਪਰਾਲੀ ਹਟਾ ਕੇ ਕਣਕ ਦੇ ਦਾਣੇ ਲੱਭ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "84fcaa56bed763f9afe5657c7bab50d5884c5bbdc5c74f9029f9b06131277fde",
+    "voice": "Aoede",
+    "text": "ਅਚਾਨਕ ਪਰਾਲੀ ਹੇਠੋਂ ਇੱਕ ਚਮਕਦੀ ਹੋਈ ਚੀਜ਼ ਨਜ਼ਰ ਆਈ। ਕੁੱਕੜ ਨੇ ਆਪਣਾ ਸਿਰ ਝੁਕਾਇਆ ਅਤੇ ਉਸ ਚੀਜ਼ ਨੂੰ ਧਿਆਨ ਨਾਲ ਵੇਖਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "df432122b70a9b02f524fc27be77acd2b827fb253ea72e43c4628c64988b4bc8",
+    "voice": "Aoede",
+    "text": "ਉਹ ਇੱਕ ਬਹੁਤ ਕੀਮਤੀ ਲਾਲ ਹੀਰਾ ਸੀ। ਸੂਰਜ ਦੀ ਰੌਸ਼ਨੀ ਉਸ ਉੱਤੇ ਪੈ ਰਹੀ ਸੀ ਅਤੇ ਉਹ ਬੜਾ ਸੋਹਣਾ ਚਮਕ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "955302ec8b264ca8b8ca2f1900856945789305db4e763aba0b70b8edda2788c8",
+    "voice": "Puck",
+    "text": "ਵਾਹ! ਕਿੰਨਾ ਸੋਹਣਾ ਪੱਥਰ ਹੈ! ਜੇ ਕਿਸੇ ਜੌਹਰੀ ਨੂੰ ਇਹ ਮਿਲ ਜਾਂਦਾ ਤਾਂ ਉਹ ਬਹੁਤ ਖੁਸ਼ ਹੁੰਦਾ।",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "cb296b170c0d9e32082e1a4c00ff1d565c60ad7c7207a93887350a80861980c4",
+    "voice": "Puck",
+    "text": "ਪਰ ਮੈਂ ਇਸ ਦਾ ਕੀ ਕਰਾਂ? ਮੈਂ ਤਾਂ ਭੁੱਖਾ ਹਾਂ। ਇਹ ਨਾ ਮੇਰੀ ਭੁੱਖ ਮਿਟਾ ਸਕਦਾ ਹੈ ਅਤੇ ਨਾ ਹੀ ਮੇਰੇ ਕਿਸੇ ਹੋਰ ਕੰਮ ਆ ਸਕਦਾ ਹੈ।",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "0f7d1a01f26f7a0ff01c389fdc5e94f85ecd229a44cf00e5903c8dd36e217645",
+    "voice": "Aoede",
+    "text": "ਏਨੇ ਨੂੰ ਕੁੱਕੜ ਨੂੰ ਥੋੜ੍ਹੀ ਦੂਰ ਕਣਕ ਦੇ ਕੁਝ ਦਾਣੇ ਦਿਖਾਈ ਦਿੱਤੇ। ਉਹ ਹੀਰਾ ਛੱਡ ਕੇ ਛੇਤੀ ਨਾਲ ਦਾਣਿਆਂ ਵੱਲ ਤੁਰ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "24b959760abda4d77319f4718cc0a076f388ba269be4e85faf102f346f37fbc9",
+    "voice": "Aoede",
+    "text": "ਉਸ ਨੇ ਇੱਕ ਇੱਕ ਕਰ ਕੇ ਦਾਣੇ ਚੁਗਣੇ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੇ। ਹੁਣ ਉਸ ਦੀ ਭੁੱਖ ਹੌਲੀ ਹੌਲੀ ਮਿਟਣ ਲੱਗ ਪਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "cd952fb367ee3de370d8a6c88cd97537394fd739a1fcec3f83927bb04a35a965",
+    "voice": "Puck",
+    "text": "ਮੇਰੇ ਲਈ ਇਹ ਥੋੜ੍ਹੇ ਜਿਹੇ ਦਾਣੇ ਉਸ ਕੀਮਤੀ ਹੀਰੇ ਨਾਲੋਂ ਵੱਧ ਚੰਗੇ ਹਨ। ਮੈਨੂੰ ਉਹੀ ਚੀਜ਼ ਚਾਹੀਦੀ ਹੈ ਜੋ ਮੇਰੇ ਕੰਮ ਆਵੇ।",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "5b5af3dddde63a2fb83a1d234f1572c7240741eef7b70c55a58dcafc1eec03f2",
+    "voice": "Aoede",
+    "text": "ਕੁੱਕੜ ਨੇ ਪੇਟ ਭਰ ਕੇ ਦਾਣੇ ਖਾਧੇ ਅਤੇ ਖੁਸ਼ੀ ਨਾਲ ਬਾਂਗ ਦਿੱਤੀ। ਉਸ ਨੇ ਹੀਰੇ ਦੀ ਚਮਕ ਦੇ ਲਾਲਚ ਵਿੱਚ ਆਪਣੀ ਲੋੜ ਨਹੀਂ ਭੁੱਲੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "ae02ea510021f83c6d8427b5728b42fa4f3e7cdd083e4d2fd80f95fc086924c9",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਹਰ ਚਮਕਣ ਵਾਲੀ ਚੀਜ਼ ਸਾਡੇ ਲਈ ਜ਼ਰੂਰੀ ਨਹੀਂ ਹੁੰਦੀ। ਕਿਸੇ ਚੀਜ਼ ਦੀ ਅਸਲ ਕੀਮਤ ਉਸ ਦੀ ਵਰਤੋਂ ਨਾਲ ਪਤਾ ਲੱਗਦੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "e6c74c1507fc177cbc4a2bf829af65808a14f1eb5d9dcb4191adcbad426de15f",
+    "voice": "Aoede",
+    "text": "ਆਪਣੀਆਂ ਲੋੜਾਂ ਨੂੰ ਸਮਝੋ ਅਤੇ ਜੋ ਕੁਝ ਤੁਹਾਡੇ ਕੋਲ ਹੈ ਉਸ ਦੀ ਕਦਰ ਕਰੋ। ਸਿਆਣਪ ਮਹਿੰਗੀਆਂ ਚੀਜ਼ਾਂ ਨਾਲੋਂ ਕਿਤੇ ਵੱਧ ਕੀਮਤੀ ਹੁੰਦੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
