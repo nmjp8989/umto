@@ -25,6 +25,8 @@ ROOT=Path(__file__).resolve().parents[1]
 MODEL="gemini-3.8-flash-tts"
 TTS_MODELS=(MODEL,"gemini-3.8-flash-lite-tts")
 VOICES={
+ "donkey":("Charon","A patient and tired donkey speaking gentle, natural Punjabi. Speak clearly and read exactly the written Gurmukhi words."),
+ "horse":("Iapetus","A confident Punjabi horse, initially dismissive and later sincerely apologetic. Natural conversational Punjabi, clear for children. Read only the written words."),
  "stag":("Puck","Expressive young adult stag in natural conversational Punjabi, proud at first, thoughtful and grateful at the end. Speak the exact written Gurmukhi words clearly."),
  "bear":("Orus","A warm, expressive Punjabi bear in a children’s fable. Natural conversational Gurmukhi, excited then regretful; read exactly the written words without roaring."),
  "dog":("Orus","Friendly Punjabi dog, natural conversational Gurmukhi, read exactly the written words."),
