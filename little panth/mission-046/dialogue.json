@@ -1,0 +1,155 @@
+{
+  "mission": 46,
+  "title": "ਕੇਕੜੀ ਤੇ ਉਸ ਦਾ ਬੱਚਾ",
+  "englishTitle": "The Mother Crab and Her Child",
+  "score": "orchard",
+  "source": {
+    "title": "The Crab and Its Mother",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling emphasizing teaching by example and recognizing one's own limitations."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mother-crab": "Mother Crab",
+    "child-crab": "Young Crab"
+  },
+  "scenes": [
+    {
+      "id": "beach",
+      "title": "A morning on the beach",
+      "review": "Wide shot of a gentle shoreline, seashells and tidal pools. Mother crab and her small child walk sideways across the sand.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "advice",
+      "title": "Why do you walk sideways?",
+      "review": "Mother stops and raises a claw gently while speaking. The child stops at a comfortable distance and listens.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "question",
+      "title": "Please show me",
+      "review": "Close on the younger crab asking politely. Mother waves confidently and prepares to demonstrate.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "try",
+      "title": "Mother tries to demonstrate",
+      "review": "Mother makes two attempts to move toward the foreground, but her eight legs carry her sideways instead. Camera follows her steps; the child watches.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "understand",
+      "title": "Teach by example",
+      "review": "The mother returns to her child, lowers her claws and speaks kindly. The child answers with a small happy wave.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Set a good example",
+      "review": "The two crabs walk together beside the gentle surf, with their shadows and tiny footprints following their steps. End on the peaceful beach.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਸਮੁੰਦਰ ਦੇ ਕੰਢੇ ਇੱਕ ਕੇਕੜੀ ਆਪਣੇ ਛੋਟੇ ਬੱਚੇ ਨਾਲ ਰਹਿੰਦੀ ਸੀ। ਸਵੇਰ ਵੇਲੇ ਦੋਵੇਂ ਰੇਤ ਉੱਤੇ ਭੋਜਨ ਲੱਭਣ ਲਈ ਨਿਕਲ ਪਏ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਛੋਟਾ ਕੇਕੜਾ ਆਪਣੇ ਪੈਰਾਂ ਨਾਲ ਇੱਧਰ ਉੱਧਰ ਤੁਰ ਰਿਹਾ ਸੀ। ਉਹ ਬਾਕੀ ਕੇਕੜਿਆਂ ਵਾਂਗ ਪਾਸੇ ਵੱਲ ਤੁਰਦਾ ਹੋਇਆ ਬਹੁਤ ਖੁਸ਼ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "mother-crab",
+      "pa": "ਪੁੱਤਰ, ਤੂੰ ਹਰ ਵੇਲੇ ਪਾਸੇ ਵੱਲ ਕਿਉਂ ਤੁਰਦਾ ਰਹਿੰਦਾ ਹੈਂ? ਤੈਨੂੰ ਸਿੱਧਾ ਤੁਰਨਾ ਸਿੱਖਣਾ ਚਾਹੀਦਾ ਹੈ। ਇੰਜ ਤੁਰਨਾ ਠੀਕ ਨਹੀਂ ਹੈ।"
+    },
+    "s2-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚੇ ਨੇ ਆਪਣੀ ਮਾਂ ਦੀ ਗੱਲ ਬੜੇ ਧਿਆਨ ਨਾਲ ਸੁਣੀ। ਉਹ ਸਿੱਖਣਾ ਚਾਹੁੰਦਾ ਸੀ, ਪਰ ਉਸ ਨੂੰ ਸਮਝ ਨਹੀਂ ਆਈ ਕਿ ਸਿੱਧਾ ਕਿਵੇਂ ਤੁਰਿਆ ਜਾਂਦਾ ਹੈ।"
+    },
+    "s3-1": {
+      "speaker": "child-crab",
+      "pa": "ਮਾਂ ਜੀ, ਤੁਸੀਂ ਮੈਨੂੰ ਸਿੱਧਾ ਤੁਰ ਕੇ ਵਿਖਾ ਦਿਓ। ਮੈਂ ਤੁਹਾਨੂੰ ਵੇਖ ਕੇ ਸਿੱਖ ਲਵਾਂਗਾ। ਫਿਰ ਮੈਂ ਵੀ ਉਸੇ ਤਰ੍ਹਾਂ ਤੁਰਾਂਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "mother-crab",
+      "pa": "ਹਾਂ ਪੁੱਤਰ, ਇਹ ਤਾਂ ਬਹੁਤ ਸੌਖਾ ਕੰਮ ਹੈ। ਹੁਣ ਤੂੰ ਮੇਰੇ ਵੱਲ ਧਿਆਨ ਨਾਲ ਵੇਖੀਂ। ਮੈਂ ਤੈਨੂੰ ਸਿੱਧਾ ਤੁਰ ਕੇ ਵਿਖਾਉਂਦੀ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਕੇਕੜੀ ਨੇ ਸਿੱਧਾ ਤੁਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ। ਪਰ ਉਸ ਦੇ ਪੈਰ ਵੀ ਪਾਸੇ ਵੱਲ ਹੀ ਚੱਲਣ ਲੱਗ ਪਏ। ਉਹ ਰੁਕ ਗਈ ਅਤੇ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਇਸ ਵਾਰ ਵੀ ਉਹ ਸਿੱਧਾ ਨਹੀਂ ਤੁਰ ਸਕੀ। ਉਸ ਨੂੰ ਅਹਿਸਾਸ ਹੋਇਆ ਕਿ ਉਸ ਦੇ ਆਪਣੇ ਪੈਰ ਵੀ ਬੱਚੇ ਦੇ ਪੈਰਾਂ ਵਾਂਗ ਹੀ ਹਨ।"
+    },
+    "s5-1": {
+      "speaker": "mother-crab",
+      "pa": "ਪੁੱਤਰ, ਹੁਣ ਮੈਨੂੰ ਆਪਣੀ ਗ਼ਲਤੀ ਸਮਝ ਆ ਗਈ ਹੈ। ਮੈਂ ਆਪ ਜੋ ਕੰਮ ਨਹੀਂ ਕਰ ਸਕਦੀ, ਉਹ ਤੈਨੂੰ ਕਿਵੇਂ ਸਿਖਾ ਸਕਦੀ ਹਾਂ?"
+    },
+    "s5-2": {
+      "speaker": "child-crab",
+      "pa": "ਕੋਈ ਗੱਲ ਨਹੀਂ ਮਾਂ ਜੀ। ਆਪਾਂ ਦੋਵੇਂ ਆਪਣੇ ਪੈਰਾਂ ਨਾਲ ਜਿਵੇਂ ਤੁਰ ਸਕਦੇ ਹਾਂ, ਉਵੇਂ ਹੀ ਤੁਰਦੇ ਹਾਂ। ਆਓ ਆਪਾਂ ਖੇਡੀਏ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਦੋਵੇਂ ਖੁਸ਼ੀ ਖੁਸ਼ੀ ਸਮੁੰਦਰ ਦੇ ਕੰਢੇ ਪਾਸੇ ਵੱਲ ਤੁਰਨ ਲੱਗ ਪਏ। ਮਾਂ ਨੇ ਫ਼ੈਸਲਾ ਕੀਤਾ ਕਿ ਉਹ ਪਹਿਲਾਂ ਆਪ ਚੰਗੀ ਮਿਸਾਲ ਬਣੇਗੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਦੂਜਿਆਂ ਨੂੰ ਕੋਈ ਚੰਗੀ ਆਦਤ ਸਿਖਾਉਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹ ਆਦਤ ਆਪਣੇ ਜੀਵਨ ਵਿੱਚ ਅਪਣਾਓ। ਸਾਡੇ ਚੰਗੇ ਕੰਮ ਸਾਡੀਆਂ ਗੱਲਾਂ ਨਾਲੋਂ ਵੱਧ ਅਸਰ ਕਰਦੇ ਹਨ।"
+    }
+  }
+}
