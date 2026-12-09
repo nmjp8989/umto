@@ -1,0 +1,84 @@
+name: Mission 039 owner and loading regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/little-panth-039-owner-browser.yml'
+      - 'little panth/mission-039/**'
+      - 'index.html'
+      - 'missions/character-bridge.js'
+      - 'missions/native-character-player.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Confirm native owner, animated walking and failure isolation
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lp039-owner.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break; sleep 1; done
+          mkdir -p screenshots/lp039-owner
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              const url='http://127.0.0.1:8765/little%20panth/mission-039/?review=1&test=1';
+              const page=await browser.newPage({viewport:{width:1280,height:800}});
+              page.on('pageerror',e=>console.log('Browser error:',e.message));
+              page.on('console',m=>{if(m.type()==='warn'||m.type()==='error')console.log(m.text());});
+              await page.goto(url,{waitUntil:'domcontentloaded'});
+              await page.waitForFunction(()=>window.lp039Test?.state().scenes.length===6,{},{timeout:45000});
+              await page.waitForFunction(()=>window.lp039Test.stage.svg.dataset.ownerStatus==='ready',{},{timeout:25000});
+              const state=await page.evaluate(()=>window.lp039Test.state());
+              assert.equal(state.clips,12);
+              assert.equal(state.voicesReady,true);
+              let walked=false;
+              for(let i=0;i<6;i++){
+                for(const f of [.1,.3,.5,.7,.9]){
+                  const s=await page.evaluate(([i,f])=>{
+                    const t=window.lp039Test;
+                    t.seek(i,t.state().scenes[i].duration*f);
+                    const n=t.stage.svg.querySelector('#owner');
+                    return {status:t.stage.svg.dataset.ownerStatus,preset:n.dataset.studioPreset,motion:n.dataset.studioMotion,box:n.getBBox().height,frame:t.stage.state()};
+                  },[i,f]);
+                  assert.equal(s.status,'ready');
+                  assert.equal(s.preset,'elder-baldev');
+                  assert.ok(s.box>200);
+                  walked||=s.motion==='walk';
+                }
+                await page.screenshot({path:'screenshots/lp039-owner/scene-'+i+'.png'});
+              }
+              assert.ok(walked,'Owner never walked');
+              console.log('PASS: existing Baldev character mounted and walked; 12 Punjabi clips loaded.');
+              await page.close();
+              const fallback=await browser.newPage();
+              await fallback.route('**/missions/character-bridge.js*',route=>route.abort());
+              await fallback.goto(url,{waitUntil:'domcontentloaded'});
+              await fallback.waitForFunction(()=>window.lp039Test?.state().scenes.length===6,{},{timeout:20000});
+              assert.equal(await fallback.locator('#loading').isHidden(),true);
+              const alive=await fallback.evaluate(()=>Boolean(window.lp039Test.stage.svg.querySelector('#horse-trunk')&&window.lp039Test.stage.svg.querySelector('#donkey-trunk')));
+              assert.ok(alive,'Animal story did not render without owner');
+              console.log('PASS: missing human renderer does not prevent the story loading.');
+              await fallback.close();
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1);});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mission-039-owner-browser
+          path: screenshots/lp039-owner
+          if-no-files-found: ignore
+          retention-days: 7
