@@ -52,6 +52,7 @@ jobs:
               assert.equal(state.clips,12);
               assert.equal(state.playing,false);
               assert.equal(state.audioPlayback,'awaiting-tap');
+              assert.equal(await page.locator('#listen-story').count(),0);
               // Decode actual published-format MP3 bytes and reject silent recordings.
               const clips=await page.evaluate(async()=>{
                 const ctx=new AudioContext();
@@ -71,7 +72,7 @@ jobs:
               });
               for(const clip of clips){assert.ok(clip.duration>0&&clip.rms>.002&&clip.peak>.015,JSON.stringify(clip));}
               console.log('Decoded non-silent Punjabi recordings:',JSON.stringify(clips));
-              await page.locator('#listen-story').click();
+              await page.locator('#movie').click();
               await page.waitForFunction(()=>{
                 const p=(window.__audioProbes||[]).find(x=>Math.abs(x.gain.gain.value-.94)<.001);
                 if(!p)return false;
@@ -96,7 +97,7 @@ jobs:
         run: |
           root='https://nmjp8989.github.io/umto/little%20panth/mission-036'
           for n in {1..12}; do
-            if curl -fsSL "$root/?verify=$n-${{ github.sha }}" -o /tmp/lp036-page.html && grep -q 'bear-bees-audio-4' /tmp/lp036-page.html && curl -fsSL "$root/audio/s1-1.mp3?v=b5250bdf" -o /tmp/lp036-test.mp3 && curl -fsSL "$root/audio/generation-manifest.json?v=b5250bdf" -o /tmp/lp036-manifest.json; then
+            if curl -fsSL "$root/?verify=$n-${{ github.sha }}" -o /tmp/lp036-page.html && grep -q 'bear-bees-camera-5' /tmp/lp036-page.html && curl -fsSL "$root/audio/s1-1.mp3?v=b5250bdf" -o /tmp/lp036-test.mp3 && curl -fsSL "$root/audio/generation-manifest.json?v=b5250bdf" -o /tmp/lp036-manifest.json; then
               python - <<'PY'
           import json
           from pathlib import Path
