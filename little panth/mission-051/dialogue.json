@@ -1,0 +1,155 @@
+{
+  "mission": 51,
+  "title": "ਬਾਜ਼ ਤੇ ਨਿੱਕਾ ਭੂੰਡ",
+  "englishTitle": "The Eagle and the Beetle",
+  "score": "orchard",
+  "source": {
+    "title": "The Eagle and the Beetle",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Child-friendly Aesop-inspired retelling. The rabbit escapes unharmed and the beetle saves a threatened egg rather than destroying the eagle's eggs in retaliation. The lesson is respect for every creature."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "beetle": "Beetle",
+    "eagle": "Eagle"
+  },
+  "scenes": [
+    {
+      "id": "meadow",
+      "title": "A tiny friend",
+      "review": "A sunny hillside with a burrow, wildflowers and a low rocky outcrop. A rabbit runs toward the beetle, who stands beside its home. An eagle glides overhead.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "plea",
+      "title": "Respect the little ones",
+      "review": "The eagle descends to the meadow. The beetle steps between the rabbit and eagle and speaks. The eagle looks down and dismisses the tiny beetle's request.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "escape",
+      "title": "A safe hiding place",
+      "review": "The beetle gestures toward the burrow. The rabbit hops into the shelter, while the eagle flies back toward its nest. The beetle follows from a distance.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "wind",
+      "title": "Trouble at the nest",
+      "review": "The beetle lands on the rocky ledge. A gust of wind pushes loose twigs aside. One egg rolls gently toward the shallow edge of the nest but remains on the ledge.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "help",
+      "title": "Small but helpful",
+      "review": "The beetle calls out beside the rolling egg. The eagle lands, blocks its movement with a foot and gently nudges it back into the nest. The two exchange words at a safe distance.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Everyone deserves respect",
+      "review": "The eagle watches the safe nest. The beetle unfolds its wings and flies down to the meadow, where the rabbit emerges from its shelter. Widen to a peaceful hillside.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਪਹਾੜੀ ਮੈਦਾਨ ਵਿੱਚ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਭੂੰਡ ਰਹਿੰਦਾ ਸੀ। ਉਹ ਆਪਣੇ ਘਰ ਦੇ ਆਲੇ ਦੁਆਲੇ ਘੁੰਮਦਾ ਅਤੇ ਹਰ ਜੀਵ ਨਾਲ ਪਿਆਰ ਕਰਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਇੱਕ ਖ਼ਰਗੋਸ਼ ਘਬਰਾਇਆ ਹੋਇਆ ਉਸ ਵੱਲ ਭੱਜਦਾ ਆਇਆ। ਅਸਮਾਨ ਵਿੱਚ ਇੱਕ ਬਾਜ਼ ਉੱਡ ਰਿਹਾ ਸੀ। ਖ਼ਰਗੋਸ਼ ਨੂੰ ਡਰ ਸੀ ਕਿ ਬਾਜ਼ ਉਸ ਨੂੰ ਫੜ ਲਵੇਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "beetle",
+      "pa": "ਬਾਜ਼ ਭਰਾ, ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਖ਼ਰਗੋਸ਼ ਨੂੰ ਜਾਣ ਦਿਓ। ਇਹ ਬਹੁਤ ਡਰਿਆ ਹੋਇਆ ਹੈ। ਅਸੀਂ ਸਾਰੇ ਇੱਥੇ ਸ਼ਾਂਤੀ ਨਾਲ ਰਹਿਣਾ ਚਾਹੁੰਦੇ ਹਾਂ।"
+    },
+    "s2-2": {
+      "speaker": "eagle",
+      "pa": "ਤੂੰ ਤਾਂ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਭੂੰਡ ਹੈਂ। ਤੂੰ ਮੇਰੇ ਵਰਗੇ ਤਾਕਤਵਰ ਬਾਜ਼ ਨੂੰ ਕੀ ਸਮਝਾਵੇਂਗਾ? ਮੈਨੂੰ ਤੇਰੀ ਗੱਲ ਸੁਣਨ ਦੀ ਕੋਈ ਲੋੜ ਨਹੀਂ ਹੈ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਭੂੰਡ ਨੇ ਖ਼ਰਗੋਸ਼ ਨੂੰ ਨੇੜੇ ਦੀਆਂ ਝਾੜੀਆਂ ਪਿੱਛੇ ਬਣੇ ਉਸ ਦੇ ਘਰ ਵੱਲ ਜਾਣ ਦਾ ਇਸ਼ਾਰਾ ਕੀਤਾ। ਖ਼ਰਗੋਸ਼ ਛੇਤੀ ਨਾਲ ਉੱਥੇ ਪਹੁੰਚ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਬਾਜ਼ ਖ਼ਾਲੀ ਹੱਥ ਆਪਣੇ ਆਲ੍ਹਣੇ ਵੱਲ ਉੱਡ ਗਿਆ। ਭੂੰਡ ਨੇ ਸੋਚਿਆ ਕਿ ਕਿਸੇ ਜੀਵ ਨੂੰ ਛੋਟਾ ਸਮਝਣਾ ਠੀਕ ਨਹੀਂ ਹੈ ਅਤੇ ਉਹ ਵੀ ਉਸ ਪਾਸੇ ਉੱਡ ਗਿਆ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਪਹਾੜੀ ਉੱਤੇ ਬਾਜ਼ ਦਾ ਆਲ੍ਹਣਾ ਸੀ। ਅਚਾਨਕ ਤੇਜ਼ ਹਵਾ ਚੱਲਣ ਲੱਗੀ ਅਤੇ ਆਲ੍ਹਣੇ ਦੀਆਂ ਕੁਝ ਸੁੱਕੀਆਂ ਟਾਹਣੀਆਂ ਹਿੱਲਣ ਲੱਗ ਪਈਆਂ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਆਲ੍ਹਣੇ ਵਿੱਚੋਂ ਇੱਕ ਅੰਡਾ ਹੌਲੀ ਹੌਲੀ ਬਾਹਰ ਵੱਲ ਰਿੜ੍ਹਨ ਲੱਗਾ। ਭੂੰਡ ਨੇ ਇਹ ਵੇਖ ਲਿਆ ਅਤੇ ਉਸ ਨੇ ਤੁਰੰਤ ਬਾਜ਼ ਨੂੰ ਆਵਾਜ਼ ਮਾਰੀ।"
+    },
+    "s5-1": {
+      "speaker": "beetle",
+      "pa": "ਬਾਜ਼ ਭਰਾ, ਛੇਤੀ ਇੱਧਰ ਆਓ! ਤੁਹਾਡਾ ਅੰਡਾ ਆਲ੍ਹਣੇ ਦੇ ਕਿਨਾਰੇ ਵੱਲ ਜਾ ਰਿਹਾ ਹੈ। ਇਸ ਨੂੰ ਸੁਰੱਖਿਅਤ ਥਾਂ ਉੱਤੇ ਵਾਪਸ ਰੱਖ ਦਿਓ।"
+    },
+    "s5-2": {
+      "speaker": "eagle",
+      "pa": "ਨਿੱਕੇ ਮਿੱਤਰ, ਤੇਰਾ ਬਹੁਤ ਧੰਨਵਾਦ। ਅੱਜ ਤੂੰ ਮੇਰੀ ਬਹੁਤ ਵੱਡੀ ਮਦਦ ਕੀਤੀ ਹੈ। ਮੈਨੂੰ ਤੇਰੀ ਗੱਲ ਸੁਣਨੀ ਚਾਹੀਦੀ ਸੀ ਅਤੇ ਤੇਰਾ ਸਤਿਕਾਰ ਕਰਨਾ ਚਾਹੀਦਾ ਸੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਦਿਨ ਤੋਂ ਬਾਜ਼ ਨੇ ਕਿਸੇ ਵੀ ਛੋਟੇ ਜੀਵ ਨੂੰ ਕਮਜ਼ੋਰ ਸਮਝ ਕੇ ਉਸ ਦਾ ਮਜ਼ਾਕ ਨਹੀਂ ਉਡਾਇਆ। ਭੂੰਡ ਅਤੇ ਖ਼ਰਗੋਸ਼ ਵੀ ਆਪਣੇ ਘਰਾਂ ਵਿੱਚ ਖ਼ੁਸ਼ ਰਹਿਣ ਲੱਗੇ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਸਿਰਫ਼ ਵੱਡਾ ਜਾਂ ਤਾਕਤਵਰ ਹੋਣ ਨਾਲ ਕੋਈ ਮਹਾਨ ਨਹੀਂ ਬਣ ਜਾਂਦਾ। ਹਰ ਜੀਵ ਦੇ ਆਪਣੇ ਗੁਣ ਹੁੰਦੇ ਹਨ। ਸਾਨੂੰ ਸਾਰਿਆਂ ਦਾ ਸਤਿਕਾਰ ਕਰਨਾ ਅਤੇ ਲੋੜ ਵੇਲੇ ਮਦਦ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।"
+    }
+  }
+}
