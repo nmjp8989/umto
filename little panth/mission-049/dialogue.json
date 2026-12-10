@@ -18,7 +18,7 @@
     {
       "id": "forest",
       "title": "Meeting in the forest",
-      "review": "Establish the green woodland and a muddy forest pond. A leopard walks in from the right and a fox walks in from the left. They stop with a clear gap between their faces.",
+      "review": "Establish the pond, its muddy near bank and the dry approach. The fox arrives from the left; the leopard stops on the dry ground before the bank.",
       "framing": "wide",
       "focus": {
         "x": 640,
@@ -46,7 +46,7 @@
     {
       "id": "mud",
       "title": "The muddy bank",
-      "review": "Frame the rim and brown water first. The leopard takes cautious steps and a front paw lands in the mud, making a small splash. It stops; the fox stays dry.",
+      "review": "Begin wide enough to connect the muddy patch to the pond. The leopard steps toward the water from dry ground, plants a paw in the mud at the edge and stops.",
       "framing": "wide",
       "focus": {
         "x": 640,
@@ -74,7 +74,7 @@
     {
       "id": "follow",
       "title": "Wisdom in action",
-      "review": "Watch the paws lift, swing and land as the leopard steps out onto the near dry rim. The fox scouts ahead on the dry path and the leopard follows with a clear gap.",
+      "review": "The fox takes the dry path. The leopard steps out of the muddy edge, loops around it on firm ground and follows at a distance.",
       "framing": "wide",
       "focus": {
         "x": 640,

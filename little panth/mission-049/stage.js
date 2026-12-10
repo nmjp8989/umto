@@ -17,10 +17,10 @@ function trail(points){
  }};
 }
 const routes={
- forestFox:trail([[-180,638],[245,625]]),forestLeo:trail([[1475,608],[910,603]]),
- mudLeo:trail([[910,603],[889,632],[858,657]]),pathFox:trail([[245,625],[274,591],[311,551]]),
+ forestFox:trail([[-180,638],[245,625]]),forestLeo:trail([[1475,660],[929,644]]),
+ mudLeo:trail([[929,644],[896,628],[857,609]]),pathFox:trail([[245,625],[274,591],[311,551]]),
  followFox:trail([[311,551],[243,522],[170,513]]),
- followLeo:trail([[858,657],[806,688],[697,680],[549,649],[489,624],[474,606]])
+ followLeo:trail([[857,609],[817,647],[697,674],[549,649],[489,624],[474,606]])
 };
 const invertEase=v=>{let a=0,b=1;for(let i=0;i<16;i++){const m=(a+b)/2;if(ease(m)<v)a=m;else b=m;}return (a+b)/2;};
 function grounded(route,t,start,end,facing,scale,legs,stride){
@@ -51,7 +51,7 @@ class Stage{
  draw(t,speech){
  const s=this.scene,p=this.p,[a,b]=s.lines,c=cues(s),z=t/1000,still=this.reduced.matches;
  const speaking=id=>speech?.speaker===id&&t>=speech.start&&t<speech.end;
- let x=245,y=625,k=.88,ff=1,fm='idle',fxhead=0,lx=910,ly=603,lk=1.03,lf=-1,lm='idle',lhead=0,highlight=0,focus={x:640,y:360},width=1280,preset='wide',motion='static',fg,lg;
+ let x=245,y=625,k=.88,ff=1,fm='idle',fxhead=0,lx=929,ly=644,lk=1.03,lf=-1,lm='idle',lhead=0,highlight=0,focus={x:640,y:360},width=1280,preset='wide',motion='static',fg,lg;
  const fox=(route,start,end)=>{fg=grounded(routes[route],t,start,end,ff,k,FOX,57);x=fg.x;y=fg.y;fm=fg.moving?'walk':speaking('fox')?'talk':'idle';};
  const cat=(route,start,end)=>{lg=grounded(routes[route],t,start,end,lf,lk,LEO,60);lx=lg.x;ly=lg.y;lm=lg.moving?'walk':speaking('leopard')?'talk':'idle';};
  switch(s.id){
@@ -63,10 +63,10 @@ class Stage{
  case 'mud':{
   cat('mudLeo',a.start+220,Math.min(a.end-550,c.mud+1700));lhead=11*ease(phase(t,c.mud-250,c.mud+680));fxhead=6;
   // Low-angle framing makes the wet edge and paw contact readable, then lifts for dialogue.
-  const q=ease(phase(t,b.start-270,b.start+1000));focus={x:mix(846,868,q),y:mix(570,516,q)};width=mix(660,870,q);preset=q>.55?'medium':'detail';motion='tracking';break;
+  const q=ease(phase(t,b.start-270,b.start+1000)),r=ease(phase(t,a.start,c.mud+400));focus={x:mix(mix(800,839,r),857,q),y:mix(mix(495,536,r),509,q)};width=mix(mix(970,705,r),890,q);preset=q>.55?'medium':r>.45?'detail':'wide';motion='tracking';break;
  }
  case 'path':{
-  lx=858;ly=657;lhead=7;
+  lx=857;ly=609;lhead=7;
   fox('pathFox',a.start,c.find+800);fxhead=7*(1-ease(phase(t,a.start,c.find+650)));
   highlight=ease(phase(t,c.find-250,c.find+750))*.8;const q=ease(phase(t,b.start-300,b.start+850));focus={x:mix(360,558,q),y:mix(510,510,q)};width=mix(680,1190,q);preset=q>.5?'two-shot':'medium';motion='pan';break;
  }
