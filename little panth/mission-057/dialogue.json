@@ -1,0 +1,165 @@
+{
+  "mission": 57,
+  "title": "ਬਘਿਆੜ ਤੇ ਕੁੱਤਾ",
+  "englishTitle": "The Wolf and the Dog",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Dog",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Punjabi retelling emphasizing the value of freedom, responsibility and choosing a suitable way of life. Both animals part as friends; the dog's home and care are not portrayed as inherently bad."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "wolf": "Wolf",
+    "dog": "Dog"
+  },
+  "scenes": [
+    {
+      "id": "meeting",
+      "title": "Meeting on the forest path",
+      "review": "Begin with a sweeping view of the forest and farmhouse. Track the wolf walking along the path and the friendly dog approaching from the farmhouse. Both stop with comfortable space between their faces.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "comfort",
+      "title": "The comforts of home",
+      "review": "Alternate conversational shots. The dog wags its tail and gestures toward the farmhouse. The wolf listens and takes a curious step forward.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "walk",
+      "title": "A walk toward the house",
+      "review": "The dog leads and the wolf follows at a clear distance. Use side tracking shots, a wider view of the farmhouse and a gentle push-in as the wolf notices the collar.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "collar",
+      "title": "A question about freedom",
+      "review": "Show a collar close-up, then the two speakers' reactions. The wolf tilts its head thoughtfully. The dog turns back to explain the house rules.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "choice",
+      "title": "Two different choices",
+      "review": "The wolf turns toward the forest, pauses to say goodbye, and walks along the woodland path. The dog wags its tail and heads toward the farmhouse. Track each separately and reveal both paths.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Think about what matters",
+      "review": "Show the wolf walking under the trees, and the dog resting beside its home. Finish with a panoramic view of both habitats and soft moving clouds.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਜੰਗਲ ਦੇ ਨੇੜੇ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਪਿੰਡ ਸੀ। ਇੱਕ ਦਿਨ ਇੱਕ ਬਘਿਆੜ ਭੋਜਨ ਦੀ ਭਾਲ ਵਿੱਚ ਜੰਗਲ ਤੋਂ ਨਿਕਲ ਕੇ ਪਿੰਡ ਦੇ ਰਾਹ ਵੱਲ ਆ ਗਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉੱਥੇ ਉਸ ਨੂੰ ਇੱਕ ਤੰਦਰੁਸਤ ਕੁੱਤਾ ਮਿਲਿਆ। ਕੁੱਤਾ ਆਪਣੇ ਘਰ ਵੱਲੋਂ ਆ ਰਿਹਾ ਸੀ। ਬਘਿਆੜ ਨੇ ਉਸ ਨੂੰ ਵੇਖ ਕੇ ਹੈਰਾਨੀ ਨਾਲ ਉਸ ਦਾ ਹਾਲ ਚਾਲ ਪੁੱਛਿਆ।"
+    },
+    "s2-1": {
+      "speaker": "wolf",
+      "pa": "ਕੁੱਤੇ ਭਰਾ, ਤੁਸੀਂ ਬਹੁਤ ਤੰਦਰੁਸਤ ਲੱਗਦੇ ਹੋ। ਮੈਂ ਤਾਂ ਹਰ ਰੋਜ਼ ਭੋਜਨ ਲੱਭਣ ਲਈ ਦੂਰ ਦੂਰ ਤੱਕ ਜਾਂਦਾ ਹਾਂ। ਤੁਹਾਨੂੰ ਇੰਨਾ ਚੰਗਾ ਭੋਜਨ ਕਿੱਥੋਂ ਮਿਲਦਾ ਹੈ?"
+    },
+    "s2-2": {
+      "speaker": "dog",
+      "pa": "ਮੇਰੇ ਮਾਲਕ ਮੇਰੀ ਚੰਗੀ ਦੇਖਭਾਲ ਕਰਦੇ ਹਨ। ਮੈਨੂੰ ਸਮੇਂ ਸਿਰ ਭੋਜਨ ਮਿਲਦਾ ਹੈ ਅਤੇ ਸੌਣ ਲਈ ਵੀ ਆਰਾਮਦਾਇਕ ਥਾਂ ਹੈ। ਮੈਂ ਉਨ੍ਹਾਂ ਦੇ ਘਰ ਦੀ ਰਾਖੀ ਕਰਦਾ ਹਾਂ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਕੁੱਤੇ ਨੇ ਬਘਿਆੜ ਨੂੰ ਆਪਣਾ ਘਰ ਵਿਖਾਉਣ ਲਈ ਨਾਲ ਤੁਰਨ ਨੂੰ ਕਿਹਾ। ਦੋਵੇਂ ਹੌਲੀ ਹੌਲੀ ਪਿੰਡ ਵੱਲ ਤੁਰ ਪਏ। ਬਘਿਆੜ ਨੂੰ ਇਹ ਜ਼ਿੰਦਗੀ ਬਹੁਤ ਸੌਖੀ ਲੱਗ ਰਹੀ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਤੁਰਦਿਆਂ ਤੁਰਦਿਆਂ ਬਘਿਆੜ ਦੀ ਨਜ਼ਰ ਕੁੱਤੇ ਦੇ ਗਲ ਵਿੱਚ ਪਏ ਪਟੇ ਉੱਤੇ ਪਈ। ਉਹ ਰੁਕ ਗਿਆ ਅਤੇ ਉਸ ਨੇ ਕੁੱਤੇ ਨੂੰ ਇਸ ਬਾਰੇ ਪੁੱਛਣ ਦਾ ਫ਼ੈਸਲਾ ਕੀਤਾ।"
+    },
+    "s4-1": {
+      "speaker": "wolf",
+      "pa": "ਮਿੱਤਰਾ, ਤੁਹਾਡੇ ਗਲ ਵਿੱਚ ਇਹ ਪਟਾ ਕਿਉਂ ਪਿਆ ਹੋਇਆ ਹੈ? ਕੀ ਤੁਸੀਂ ਜਦੋਂ ਚਾਹੋ ਜੰਗਲ ਵਿੱਚ ਘੁੰਮਣ ਜਾ ਸਕਦੇ ਹੋ ਅਤੇ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਵਾਪਸ ਆ ਸਕਦੇ ਹੋ?"
+    },
+    "s4-2": {
+      "speaker": "dog",
+      "pa": "ਨਹੀਂ ਭਰਾ, ਕਈ ਵਾਰ ਮੈਨੂੰ ਘਰ ਦੇ ਨੇੜੇ ਹੀ ਰਹਿਣਾ ਪੈਂਦਾ ਹੈ। ਮੇਰਾ ਮਾਲਕ ਮੇਰੀ ਸੁਰੱਖਿਆ ਲਈ ਕੁਝ ਨਿਯਮ ਰੱਖਦਾ ਹੈ। ਮੈਨੂੰ ਇੱਥੇ ਰਹਿਣਾ ਚੰਗਾ ਲੱਗਦਾ ਹੈ।"
+    },
+    "s5-1": {
+      "speaker": "wolf",
+      "pa": "ਤੁਹਾਡਾ ਬਹੁਤ ਧੰਨਵਾਦ, ਕੁੱਤੇ ਭਰਾ। ਤੁਹਾਡੇ ਲਈ ਇਹ ਘਰ ਬਹੁਤ ਚੰਗਾ ਹੈ, ਪਰ ਮੈਨੂੰ ਖੁੱਲ੍ਹੇ ਜੰਗਲ ਵਿੱਚ ਰਹਿਣਾ ਪਸੰਦ ਹੈ। ਮੈਂ ਆਪਣੀ ਜ਼ਿੰਦਗੀ ਤੋਂ ਖ਼ੁਸ਼ ਹਾਂ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਦੋਵਾਂ ਨੇ ਇੱਕ ਦੂਜੇ ਨੂੰ ਅਲਵਿਦਾ ਆਖੀ। ਕੁੱਤਾ ਆਪਣੇ ਘਰ ਵੱਲ ਚਲਾ ਗਿਆ ਅਤੇ ਬਘਿਆੜ ਵਾਪਸ ਜੰਗਲ ਵੱਲ ਤੁਰ ਪਿਆ। ਦੋਵਾਂ ਨੇ ਆਪਣੀ ਪਸੰਦ ਦਾ ਰਸਤਾ ਚੁਣਿਆ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੂੰ ਸਮਝ ਆਈ ਕਿ ਹਰ ਕਿਸੇ ਦੀਆਂ ਲੋੜਾਂ ਇੱਕੋ ਜਿਹੀਆਂ ਨਹੀਂ ਹੁੰਦੀਆਂ। ਕੁੱਤਾ ਆਪਣੇ ਘਰ ਵਿੱਚ ਖ਼ੁਸ਼ ਸੀ ਅਤੇ ਬਘਿਆੜ ਆਪਣੀ ਕੁਦਰਤੀ ਰਿਹਾਇਸ਼ ਵਿੱਚ ਰਹਿਣਾ ਚਾਹੁੰਦਾ ਸੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਕਿਸੇ ਹੋਰ ਦੀ ਜ਼ਿੰਦਗੀ ਵੇਖ ਕੇ ਆਪਣੀ ਜ਼ਿੰਦਗੀ ਨੂੰ ਘੱਟ ਨਾ ਸਮਝੋ। ਸਹੂਲਤਾਂ ਦੇ ਨਾਲ ਆਪਣੀਆਂ ਲੋੜਾਂ ਅਤੇ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਨੂੰ ਵੀ ਸਮਝੋ। ਸੋਚ ਸਮਝ ਕੇ ਚੰਗੇ ਫ਼ੈਸਲੇ ਕਰੋ।"
+    }
+  }
+}
