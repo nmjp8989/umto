@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "f582ca01dabd937276b60f66264f61651eea2a5555cffc3fe43cf47f1373b959",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਸੋਹਣੇ ਛੱਪੜ ਦੇ ਕੰਢੇ ਇੱਕ ਚੂਹਾ ਅਤੇ ਇੱਕ ਡੱਡੂ ਰਹਿੰਦੇ ਸਨ। ਦੋਵੇਂ ਚੰਗੇ ਮਿੱਤਰ ਸਨ ਅਤੇ ਹਰ ਰੋਜ਼ ਇਕੱਠੇ ਖੇਡਿਆ ਕਰਦੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "ab7af3738a16a4fcfb3d22d17b18b8da7cea3f5f3318bba3c3d8d86f4ab96ae2",
+    "voice": "Aoede",
+    "text": "ਡੱਡੂ ਨੂੰ ਪਾਣੀ ਵਿੱਚ ਤੈਰਨਾ ਬਹੁਤ ਪਸੰਦ ਸੀ, ਪਰ ਚੂਹਾ ਪਾਣੀ ਤੋਂ ਡਰਦਾ ਸੀ। ਉਹ ਹਮੇਸ਼ਾ ਸੁੱਕੀ ਜ਼ਮੀਨ ਉੱਤੇ ਹੀ ਖੇਡਣਾ ਚਾਹੁੰਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "8bd3e71076f6628d2a4fa0ea8a8951bb857519b0caa209cbe79e03944d850421",
+    "voice": "Puck",
+    "text": "ਚੂਹੇ ਭਰਾ, ਇਹ ਵੱਡਾ ਪੱਤਾ ਵੇਖੋ। ਤੂੰ ਇਸ ਉੱਤੇ ਬੈਠ ਸਕਦਾ ਹੈਂ। ਮੈਂ ਤੈਨੂੰ ਕੰਢੇ ਦੇ ਨੇੜੇ ਹੀ ਥੋੜ੍ਹੀ ਜਿਹੀ ਸੈਰ ਕਰਾਵਾਂਗਾ।",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "459031b9c42ad784fc25173d86afd345ff971c1e3b73386a2727dad11ac99362",
+    "voice": "Leda",
+    "text": "ਠੀਕ ਹੈ ਮਿੱਤਰਾ, ਪਰ ਮੈਨੂੰ ਡੂੰਘੇ ਪਾਣੀ ਵਿੱਚ ਨਾ ਲੈ ਕੇ ਜਾਣਾ। ਮੈਨੂੰ ਤੈਰਨਾ ਨਹੀਂ ਆਉਂਦਾ ਅਤੇ ਮੈਂ ਕੰਢੇ ਤੋਂ ਦੂਰ ਨਹੀਂ ਜਾਣਾ ਚਾਹੁੰਦਾ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "aa194fa7d0cc566d072e50ccf1762ae9d22be7d62e7145bfee6219b7c2f0b07f",
+    "voice": "Aoede",
+    "text": "ਚੂਹਾ ਹੌਲੀ ਜਿਹੇ ਪੱਤੇ ਉੱਤੇ ਚੜ੍ਹ ਗਿਆ। ਡੱਡੂ ਨੇ ਪੱਤੇ ਨੂੰ ਧੱਕਾ ਦਿੱਤਾ ਅਤੇ ਦੋਵੇਂ ਪਾਣੀ ਉੱਤੇ ਤੈਰਨ ਲੱਗ ਪਏ। ਪਹਿਲਾਂ ਚੂਹਾ ਬਹੁਤ ਖ਼ੁਸ਼ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "28793cd54af1c13a386b6ffd6c49b37c71f1479deee6acafe908f5e6c73da17c",
+    "voice": "Aoede",
+    "text": "ਫਿਰ ਡੱਡੂ ਨੂੰ ਇੱਕ ਸ਼ਰਾਰਤ ਸੁੱਝੀ। ਉਹ ਪੱਤੇ ਨੂੰ ਕੰਢੇ ਤੋਂ ਦੂਰ ਖਿੱਚਣ ਲੱਗ ਪਿਆ। ਚੂਹੇ ਨੇ ਜਦੋਂ ਆਪਣੇ ਆਲੇ ਦੁਆਲੇ ਪਾਣੀ ਵੇਖਿਆ ਤਾਂ ਉਹ ਘਬਰਾ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "5fe71b63969eef3df312251f580fded55b9c70bfafec44808422c6831a764c2c",
+    "voice": "Leda",
+    "text": "ਡੱਡੂ ਭਰਾ, ਮੈਨੂੰ ਇੱਥੇ ਬਹੁਤ ਡਰ ਲੱਗ ਰਿਹਾ ਹੈ। ਮੈਨੂੰ ਵਾਪਸ ਕੰਢੇ ਉੱਤੇ ਲੈ ਚੱਲੋ। ਇਹ ਖੇਡ ਮੇਰੇ ਲਈ ਮਜ਼ੇਦਾਰ ਨਹੀਂ ਰਹੀ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "cca2cac0bcc9cabfdff3ef528d73b18d872b22070861fc799bbd6b4b94063cc8",
+    "voice": "Puck",
+    "text": "ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦੇ ਮਿੱਤਰਾ। ਮੈਂ ਤਾਂ ਮਜ਼ਾਕ ਕਰ ਰਿਹਾ ਸੀ, ਪਰ ਹੁਣ ਸਮਝ ਗਿਆ ਹਾਂ ਕਿ ਮੇਰੀ ਸ਼ਰਾਰਤ ਨਾਲ ਤੈਨੂੰ ਮੁਸੀਬਤ ਹੋ ਸਕਦੀ ਸੀ।",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "01f34d3e57b35905357c448ed9241015ca7cea471bd55d76a4191938e3cf0478",
+    "voice": "Aoede",
+    "text": "ਡੱਡੂ ਨੇ ਤੁਰੰਤ ਪੱਤੇ ਨੂੰ ਵਾਪਸ ਕੰਢੇ ਵੱਲ ਲਿਜਾਣਾ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤਾ। ਜਦੋਂ ਪੱਤਾ ਕੰਢੇ ਦੇ ਨੇੜੇ ਆ ਗਿਆ ਤਾਂ ਚੂਹਾ ਸੁਰੱਖਿਅਤ ਜ਼ਮੀਨ ਉੱਤੇ ਉਤਰ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "ed8b596da7a559de72da9a659cf1e6d4458a2b9af6ce6b4bd0b1728738e5c253",
+    "voice": "Puck",
+    "text": "ਅੱਗੇ ਤੋਂ ਮੈਂ ਤੇਰੀ ਗੱਲ ਜ਼ਰੂਰ ਸੁਣਾਂਗਾ। ਮੈਂ ਕੋਈ ਅਜਿਹੀ ਸ਼ਰਾਰਤ ਨਹੀਂ ਕਰਾਂਗਾ ਜਿਸ ਨਾਲ ਤੈਨੂੰ ਡਰ ਜਾਂ ਮੁਸੀਬਤ ਹੋਵੇ। ਤੇਰੀ ਸੁਰੱਖਿਆ ਮੇਰੇ ਲਈ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹੈ।",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "9be2f9f1e55ba93eaeaeec3e7d975dfb92bc39349e30619cd91e61ec8e10fd8c",
+    "voice": "Aoede",
+    "text": "ਚੂਹੇ ਨੇ ਡੱਡੂ ਨੂੰ ਮਾਫ਼ ਕਰ ਦਿੱਤਾ। ਫਿਰ ਦੋਵੇਂ ਕੰਢੇ ਉੱਤੇ ਬੈਠ ਕੇ ਗੱਲਾਂ ਕਰਨ ਲੱਗੇ ਅਤੇ ਅਜਿਹੀਆਂ ਖੇਡਾਂ ਚੁਣੀਆਂ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਦੋਵੇਂ ਖ਼ੁਸ਼ ਰਹਿ ਸਕਣ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "6c9e96ef2d4491bfe76022006ed4d0f1ac5a5fa6ef54fc45fa5b6bdc6cc39cc5",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਸੱਚੇ ਮਿੱਤਰ ਇੱਕ ਦੂਜੇ ਦੀਆਂ ਭਾਵਨਾਵਾਂ ਦਾ ਸਤਿਕਾਰ ਕਰਦੇ ਹਨ। ਕਦੇ ਵੀ ਅਜਿਹਾ ਮਜ਼ਾਕ ਨਾ ਕਰੋ ਜਿਸ ਨਾਲ ਕਿਸੇ ਨੂੰ ਡਰ ਲੱਗੇ ਜਾਂ ਉਸ ਦੀ ਸੁਰੱਖਿਆ ਨੂੰ ਖ਼ਤਰਾ ਹੋਵੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
