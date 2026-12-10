@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "699027d361a1b78b77f6830d09326550bc966d5aa7a41730795031e6043d2759",
+    "voice": "Aoede",
+    "text": "ਵਪਾਰੀ ਲੂਣ ਦੀਆਂ ਦੋ ਭਰੀਆਂ ਬੋਰੀਆਂ ਗਧੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਲੱਦ ਕੇ ਘਰ ਮੁੜ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "d81c986e22a2954be234849378bbda06aebe2475315b3f863c974ddd5cfe6bc3",
+    "voice": "Aoede",
+    "text": "ਰਾਹ ਵਿੱਚ ਇੱਕ ਨਦੀ ਸੀ। ਪਾਣੀ ਘੱਟ ਸੀ, ਇਸ ਲਈ ਉਹ ਅਕਸਰ ਇੱਥੋਂ ਪਾਰ ਲੰਘਦੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "686bff375419ade3d70a667d140a04ce9d5533fd0674ddcb150764923f7c03cb",
+    "voice": "Aoede",
+    "text": "ਨਦੀ ਵਿੱਚ ਚਿਕਣੇ ਪੱਥਰ ਉੱਤੇ ਗਧੇ ਦਾ ਖੁਰ ਤਿਲਕਿਆ ਤੇ ਉਹ ਪਾਣੀ ਵਿੱਚ ਡਿੱਗ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "6597bf521d3abf3bcb191fdcb80b1ac923990f62dae70e7d0830dadc16b99f04",
+    "voice": "Charon",
+    "text": "ਬੋਰੀਆਂ ਹੁਣ ਬਹੁਤ ਹਲਕੀਆਂ ਹਨ! ਲੱਗਦਾ ਹੈ ਪਾਣੀ ਨੇ ਮੇਰਾ ਅੱਧਾ ਭਾਰ ਹੀ ਲਾਹ ਦਿੱਤਾ ਹੈ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "99cff0a42ed633369606eed8e0e1c3df9d478db84cfc326bafd0752bb6ccfab5",
+    "voice": "Aoede",
+    "text": "ਅਗਲੇ ਦਿਨ ਫਿਰ ਲੂਣ ਲੈ ਕੇ ਆਏ। ਗਧਾ ਇਸ ਵਾਰ ਜਾਣ ਬੁੱਝ ਕੇ ਪਾਣੀ ਵਿੱਚ ਬੈਠ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "dccdc47f4f7d431ff40ddf08d7138c829f6a26467cc86c813bcaf95aad773d0d",
+    "voice": "Aoede",
+    "text": "ਲੂਣ ਫਿਰ ਘੁਲ ਗਿਆ। ਗਧਾ ਖ਼ੁਸ਼ ਹੋਇਆ, ਪਰ ਵਪਾਰੀ ਨੇ ਵੇਖਿਆ ਕਿ ਉਸ ਦਾ ਖੁਰ ਨਹੀਂ ਤਿਲਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "e4e8b0724859e62aba04f51f4fe2db9873b32ebc1bc8b76dbcd469ff56214068",
+    "voice": "Aoede",
+    "text": "ਵਪਾਰੀ ਉਸ ਨੂੰ ਦੁਕਾਨ ਲੈ ਗਿਆ ਤੇ ਬੋਰੀਆਂ ਦੀ ਥਾਂ ਦੋ ਟੋਕਰੀਆਂ ਵਿੱਚ ਸੁੱਕੇ ਸਪੰਜ ਲੱਦੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "b72c0dd8847dcfb3ffed4fb404947730ba079511422d895ca585f2efae4597a9",
+    "voice": "Charon",
+    "text": "ਇਹ ਤਾਂ ਪਹਿਲਾਂ ਹੀ ਹਲਕੇ ਹਨ। ਨਦੀ ਵਿੱਚ ਬੈਠਾਂਗਾ ਤਾਂ ਸ਼ਾਇਦ ਭਾਰ ਹੋਰ ਵੀ ਘਟ ਜਾਵੇਗਾ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "a0a67b655c4888c91f77bee114401fb8fa69bc9ae962bfed1171d238796da450",
+    "voice": "Aoede",
+    "text": "ਗਧਾ ਫਿਰ ਪਾਣੀ ਵਿੱਚ ਬੈਠਿਆ। ਇਸ ਵਾਰ ਸਪੰਜਾਂ ਨੇ ਪਾਣੀ ਸੋਖ ਲਿਆ ਤੇ ਟੋਕਰੀਆਂ ਭਾਰੀਆਂ ਹੋ ਗਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "86df3d186dbb43e301247fa389e74b03e06fd55869883558c2952a9e77909520",
+    "voice": "Charon",
+    "text": "ਹਾਏ! ਜਿਸ ਤਰੀਕੇ ਨਾਲ ਲੂਣ ਦਾ ਭਾਰ ਘਟਿਆ ਸੀ, ਉਸੇ ਨੇ ਅੱਜ ਮੇਰਾ ਭਾਰ ਵਧਾ ਦਿੱਤਾ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "1759cb5da97d4e6ee459ec60053094e6d4f10369c3811f8d27860c28f60770f1",
+    "voice": "Aoede",
+    "text": "ਕੰਢੇ ਉੱਤੇ ਵਪਾਰੀ ਨੇ ਸਪੰਜ ਨਿਚੋੜਿਆ। ਗਧੇ ਨੂੰ ਸਮਝ ਆਈ ਕਿ ਸਪੰਜ ਤੇ ਲੂਣ ਇੱਕੋ ਜਿਹੇ ਨਹੀਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "d13c55ae78818d95c8d3869a6ba6118ee2db24d5bf491577998f3778979c5397",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਇੱਕ ਤਰੀਕਾ ਹਰ ਕੰਮ ਲਈ ਠੀਕ ਨਹੀਂ ਹੁੰਦਾ। ਵੇਖੋ ਕੀ ਬਦਲਿਆ ਹੈ, ਫਿਰ ਸੋਚ ਕੇ ਕੰਮ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
