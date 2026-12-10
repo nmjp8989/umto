@@ -1,0 +1,165 @@
+{
+  "mission": 54,
+  "title": "ਬਘਿਆੜ ਤੇ ਬੱਕਰਾ",
+  "englishTitle": "The Wolf and the Goat",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Goat",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Punjabi retelling of the classic wolf attempting to lure a goat down from a safe rock. The goat recognizes the wolf's motive and stays safe."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "wolf": "Wolf",
+    "goat": "Goat"
+  },
+  "scenes": [
+    {
+      "id": "climb",
+      "title": "High above the valley",
+      "review": "Wide sweep across the mountain valley, tracking a wild goat climbing onto a rocky shelf and leaping to a higher ledge. Close view of its steady hooves and a reveal of the wolf below.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "notice",
+      "title": "The wolf looks up",
+      "review": "Track the wolf along the valley path. It stops at the foot of the cliff and looks up. Cut from its face to the goat grazing safely, then reveal their difference in height.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "tempt",
+      "title": "A tempting invitation",
+      "review": "The wolf walks a short distance and gestures toward the green grass. The goat turns its head toward the valley, takes a cautious step on the ledge, and looks down.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ],
+      "layout": "cinema",
+      "caption": "bottom"
+    },
+    {
+      "id": "reply",
+      "title": "A clever answer",
+      "review": "Alternate a close view of the goat's expressive face with the wolf's reaction. The goat steps back from the edge and answers with confidence.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ],
+      "layout": "cinema",
+      "caption": "bottom"
+    },
+    {
+      "id": "depart",
+      "title": "The safe choice",
+      "review": "The goat walks farther along its safe ledge. The wolf waits briefly and then walks off along the valley path. Follow the retreating wolf, then return to the goat.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "moral",
+      "title": "Think before you trust",
+      "review": "Begin close on the goat eating mountain grass. It raises its head and climbs along the summit path; pull back smoothly to reveal the entire peaceful landscape.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "bottom"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਉੱਚੇ ਪਹਾੜ ਉੱਤੇ ਇੱਕ ਜੰਗਲੀ ਬੱਕਰਾ ਰਹਿੰਦਾ ਸੀ। ਉਹ ਹਰ ਰੋਜ਼ ਚੱਟਾਨਾਂ ਉੱਤੇ ਚੜ੍ਹਦਾ ਅਤੇ ਉੱਚੀਆਂ ਥਾਵਾਂ ਉੱਤੇ ਉੱਗਿਆ ਘਾਹ ਖਾਂਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਉਹ ਛਾਲ ਮਾਰ ਕੇ ਇੱਕ ਉੱਚੀ ਚੱਟਾਨ ਉੱਤੇ ਪਹੁੰਚ ਗਿਆ। ਹੇਠਾਂ ਵਾਦੀ ਵਿੱਚ ਇੱਕ ਬਘਿਆੜ ਘੁੰਮ ਰਿਹਾ ਸੀ। ਉਸ ਦੀ ਨਜ਼ਰ ਬੱਕਰੇ ਉੱਤੇ ਪਈ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੇ ਬੱਕਰੇ ਨੂੰ ਹੇਠਾਂ ਬੁਲਾਉਣ ਦੀ ਇੱਕ ਚਾਲ ਸੋਚੀ। ਉਹ ਚੱਟਾਨ ਦੇ ਹੇਠਾਂ ਆ ਕੇ ਰੁਕ ਗਿਆ ਅਤੇ ਉੱਪਰ ਵੱਲ ਵੇਖਣ ਲੱਗਾ।"
+    },
+    "s2-2": {
+      "speaker": "wolf",
+      "pa": "ਬੱਕਰੇ ਭਰਾ, ਤੂੰ ਇੰਨੀ ਉੱਚੀ ਚੱਟਾਨ ਉੱਤੇ ਕਿਉਂ ਖੜ੍ਹਾ ਹੈਂ? ਤੈਨੂੰ ਉੱਥੇ ਸੱਟ ਲੱਗ ਸਕਦੀ ਹੈ। ਹੇਠਾਂ ਆ ਜਾ, ਇੱਥੇ ਬਹੁਤ ਸੋਹਣਾ ਘਾਹ ਹੈ।"
+    },
+    "s3-1": {
+      "speaker": "wolf",
+      "pa": "ਵੇਖ, ਇੱਥੇ ਕਿੰਨਾ ਨਰਮ ਹਰਾ ਘਾਹ ਉੱਗਿਆ ਹੋਇਆ ਹੈ। ਤੂੰ ਮੇਰੇ ਕੋਲ ਆ ਜਾਵੇਂ ਤਾਂ ਤੈਨੂੰ ਭੋਜਨ ਦੀ ਭਾਲ ਵਿੱਚ ਚੱਟਾਨਾਂ ਉੱਤੇ ਨਹੀਂ ਚੜ੍ਹਨਾ ਪਵੇਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਕਰੇ ਨੇ ਹੇਠਾਂ ਵੱਲ ਧਿਆਨ ਨਾਲ ਵੇਖਿਆ। ਉਸ ਨੇ ਬਘਿਆੜ ਨੂੰ ਪਛਾਣ ਲਿਆ ਅਤੇ ਸਮਝ ਗਿਆ ਕਿ ਉਸ ਦੀਆਂ ਮਿੱਠੀਆਂ ਗੱਲਾਂ ਵਿੱਚ ਕੋਈ ਚਾਲ ਲੁਕੀ ਹੋਈ ਹੈ।"
+    },
+    "s4-1": {
+      "speaker": "goat",
+      "pa": "ਬਘਿਆੜ ਭਰਾ, ਤੈਨੂੰ ਮੇਰੀ ਸੁਰੱਖਿਆ ਦੀ ਇੰਨੀ ਚਿੰਤਾ ਕਿਉਂ ਹੋ ਰਹੀ ਹੈ? ਮੈਂ ਤਾਂ ਇੱਥੇ ਬਿਲਕੁਲ ਠੀਕ ਹਾਂ ਅਤੇ ਮੇਰੇ ਕੋਲ ਖਾਣ ਲਈ ਕਾਫ਼ੀ ਘਾਹ ਵੀ ਹੈ।"
+    },
+    "s4-2": {
+      "speaker": "goat",
+      "pa": "ਮੈਂ ਸਮਝ ਗਿਆ ਹਾਂ ਕਿ ਤੂੰ ਮੇਰੇ ਭੋਜਨ ਦੀ ਚਿੰਤਾ ਨਹੀਂ ਕਰ ਰਿਹਾ। ਤੂੰ ਤਾਂ ਆਪਣੇ ਭੋਜਨ ਬਾਰੇ ਸੋਚ ਰਿਹਾ ਹੈਂ। ਮੈਂ ਹੇਠਾਂ ਨਹੀਂ ਆਵਾਂਗਾ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਕਰਾ ਚੱਟਾਨ ਦੇ ਕਿਨਾਰੇ ਤੋਂ ਪਿੱਛੇ ਹਟ ਗਿਆ ਅਤੇ ਸੁਰੱਖਿਅਤ ਥਾਂ ਉੱਤੇ ਚਲਾ ਗਿਆ। ਬਘਿਆੜ ਨੇ ਕੁਝ ਦੇਰ ਉਡੀਕ ਕੀਤੀ, ਪਰ ਬੱਕਰਾ ਹੇਠਾਂ ਨਾ ਆਇਆ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਅਖ਼ੀਰ ਬਘਿਆੜ ਨਿਰਾਸ਼ ਹੋ ਕੇ ਆਪਣੀ ਰਾਹ ਤੁਰ ਪਿਆ। ਬੱਕਰੇ ਨੇ ਆਪਣੀ ਸਿਆਣਪ ਨਾਲ ਆਪਣੇ ਆਪ ਨੂੰ ਬਚਾ ਲਿਆ ਅਤੇ ਆਰਾਮ ਨਾਲ ਘਾਹ ਖਾਣ ਲੱਗ ਪਿਆ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਦਿਨ ਬੱਕਰੇ ਨੇ ਸਾਬਤ ਕਰ ਦਿੱਤਾ ਕਿ ਮਿੱਠੀਆਂ ਗੱਲਾਂ ਨਾਲੋਂ ਸਹੀ ਸੋਚ ਅਤੇ ਸਾਵਧਾਨੀ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹਨ। ਉਸ ਨੇ ਆਪਣਾ ਸੁਰੱਖਿਅਤ ਰਸਤਾ ਚੁਣਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਹਰ ਮਿੱਠੀ ਗੱਲ ਉੱਤੇ ਤੁਰੰਤ ਵਿਸ਼ਵਾਸ ਨਾ ਕਰੋ। ਜੇ ਕੋਈ ਤੁਹਾਨੂੰ ਅਜਿਹਾ ਕੰਮ ਕਰਨ ਲਈ ਕਹੇ ਜੋ ਸੁਰੱਖਿਅਤ ਨਹੀਂ ਲੱਗਦਾ, ਤਾਂ ਸੋਚ ਸਮਝ ਕੇ ਫ਼ੈਸਲਾ ਕਰੋ ਅਤੇ ਕਿਸੇ ਭਰੋਸੇਯੋਗ ਵੱਡੇ ਦੀ ਸਲਾਹ ਲਵੋ।"
+    }
+  }
+}
