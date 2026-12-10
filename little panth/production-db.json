@@ -118,6 +118,38 @@
         "updatedAt": "2026-12-09T04:12:29.295Z",
         "videoFingerprint": "e45dfaec44f4a49d0faaeb9b135ff9d862b21a53fd822a2b8f497ed01e82669e"
       }
+    },
+    {
+      "artifactId": "16467004849",
+      "createdAt": "2026-12-10T23:22:51.628Z",
+      "episodes": [
+        "047",
+        "048",
+        "049",
+        "050",
+        "051",
+        "052",
+        "053",
+        "054",
+        "055",
+        "056"
+      ],
+      "filename": "vol3aesops.mp4",
+      "format": "mp4",
+      "id": "github-48670323293",
+      "kind": "github",
+      "name": "vol3aesops",
+      "runId": "48670323293",
+      "seconds": 1325,
+      "sourceCommit": "3a5190064d1ba0b7c90695d7a9a299c41d5c01b1",
+      "watermark": true,
+      "youtubeDescription": "Enjoy 10 animated Punjabi stories from Little Panth. Listen to the narration and follow the Gurmukhi text.\n\nStories in this collection:\nThe Eagle and the Jackdaw (ਬਾਜ਼ ਤੇ ਛੋਟਾ ਕਾਂ)\nThe Fox and the Rooster (ਲੂੰਬੜੀ ਤੇ ਕੁੱਕੜ)\nThe Fox and the Leopard (ਲੂੰਬੜੀ ਤੇ ਚੀਤਾ)\nThe Eagle and the Tortoise (ਬਾਜ਼ ਤੇ ਕੱਛੂਆ)\nThe Eagle and the Beetle (ਬਾਜ਼ ਤੇ ਨਿੱਕਾ ਭੂੰਡ)\nThe Mouse and the Frog (ਚੂਹਾ ਤੇ ਡੱਡੂ)\nThe Gnat and the Lion (ਨਿੱਕਾ ਮੱਛਰ ਤੇ ਸ਼ੇਰ)\nThe Wolf and the Goat (ਬਘਿਆੜ ਤੇ ਬੱਕਰਾ)\nThe Swallow and the Crow (ਅਬਾਬੀਲ ਤੇ ਕਾਂ)\nThe Ant and the Fly (ਕੀੜੀ ਤੇ ਮੱਖੀ)\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਅਤੇ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਬੱਚਿਆਂ ਲਈ ਮਨੋਰੰਜਕ ਅਤੇ ਸਿੱਖਿਆਦਾਇਕ ਕਹਾਣੀਆਂ।\n\nPerfect for families practising Punjabi listening and Gurmukhi reading.\n\n#PunjabiStories #ReadAlongPunjabi #LittlePanth",
+      "youtubeRequested": true,
+      "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, The Eagle and the Jackdaw, ਬਾਜ਼ ਤੇ ਛੋਟਾ ਕਾਂ, The Fox and the Rooster, ਲੂੰਬੜੀ ਤੇ ਕੁੱਕੜ, The Fox and the Leopard, ਲੂੰਬੜੀ ਤੇ ਚੀਤਾ, The Eagle and the Tortoise, ਬਾਜ਼ ਤੇ ਕੱਛੂਆ, The Eagle and the Beetle, ਬਾਜ਼ ਤੇ ਨਿੱਕਾ ਭੂੰਡ, The Mouse and the Frog, ਚੂਹਾ ਤੇ ਡੱਡੂ, ਬਘਿਆੜ ਤੇ ਬੱਕਰਾ",
+      "youtubeTitle": "10 Read Along Punjabi Stories | Animated Stories for Kids | Little Panth - Part 3",
+      "youtubeUpload": {
+        "status": "pending"
+      }
     }
   ],
   "reviews": {
@@ -333,5 +365,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T23:14:22.093Z"
+  "updatedAt": "2026-12-10T23:22:51.628Z"
 }
