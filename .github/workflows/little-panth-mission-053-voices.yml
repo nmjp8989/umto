@@ -1,0 +1,167 @@
+name: Little Panth Mission 53 Punjabi voices and preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/little-panth-mission-053-voices.yml'
+      - 'little panth/mission-053/dialogue.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: little-panth-053-voices
+  cancel-in-progress: false
+jobs:
+  voices:
+    name: Record Mission ${{ matrix.mission }} Punjabi narration
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        mission: ['053']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate the 12 Punjabi dialogue lines
+        run: |
+          python -m py_compile tools/build_little_panth_audio.py
+          python - <<'PY'
+          import json, runpy
+          from pathlib import Path
+          data=json.loads(Path('little panth/mission-${{ matrix.mission }}/dialogue.json').read_text())
+          ids=[x for scene in data['scenes'] for x in scene['lines']]
+          assert len(data['scenes'])==6 and len(ids)==len(set(ids))==12
+          assert set(ids)==set(data['lines'])
+          assert all(data['lines'][i]['speaker'] in data['speakers'] for i in ids)
+          voices=runpy.run_path('tools/build_little_panth_audio.py')['VOICES']
+          assert all(data['lines'][i]['speaker'] in voices for i in ids)
+          PY
+          python tools/build_little_panth_audio.py --mission mission-${{ matrix.mission }} --dry-run
+      - name: Install audio and alignment tools
+        run: python -m pip install --disable-pip-version-check imageio-ffmpeg numpy sherpa-onnx==1.13.0
+      - name: Record only missing Gemini Punjabi clips
+        env:
+          GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+          GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if python tools/build_little_panth_audio.py --mission mission-${{ matrix.mission }} --model gemini-3.8-flash-lite-tts ||
+              python tools/build_little_panth_audio.py --mission mission-${{ matrix.mission }}; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 5 ]; then sleep "$((60 * attempt))"; fi
+          done
+          exit 1
+      - name: Align recorded Punjabi words
+        run: |
+          base=https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main
+          curl -fL --retry 3 "$base/pa/model.int8.onnx" -o /tmp/lp${{ matrix.mission }}-pa.onnx
+          curl -fL --retry 3 "$base/tokens.txt" -o /tmp/lp${{ matrix.mission }}-tokens.txt
+          python tools/little-panth-004-align.py /tmp/lp${{ matrix.mission }}-pa.onnx /tmp/lp${{ matrix.mission }}-tokens.txt --mission mission-${{ matrix.mission }}
+      - name: Verify all 12 recorded clips and aligned words
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('little panth/mission-${{ matrix.mission }}')
+          lines=json.loads((root/'dialogue.json').read_text())['lines']
+          m=json.loads((root/'audio/generation-manifest.json').read_text())
+          t=json.loads((root/'audio/word-timings.json').read_text())
+          for i,line in lines.items():
+              assert (root/'audio'/f'{i}.mp3').stat().st_size>2053,i
+              assert m[i]['text']==line['pa'],i
+              assert t[i]['dialogueHash']==m[i]['hash'],i
+              assert len(t[i]['words'])==len(line['pa'].split()),i
+          print('All 12 recorded and word-aligned Punjabi clips verified.')
+          PY
+      - name: Save only Mission ${{ matrix.mission }} audio cache
+        if: always()
+        run: |
+          test -d 'little panth/mission-${{ matrix.mission }}/audio' || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'little panth/mission-${{ matrix.mission }}/audio/'
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record and align Punjabi voices for Little Panth Mission ${{ matrix.mission }}'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate scripts and source SVG
+        run: |
+          node --check 'little panth/mission-053/stage.js'
+          node --check 'little panth/mission-053/player.js'
+          python - <<'PY'
+          from xml.etree import ElementTree as ET
+          root=ET.parse('little panth/mission-053/art/stage.svg').getroot()
+          markers=[e.attrib['data-animal-src'] for e in root.iter() if 'data-animal-src' in e.attrib]
+          assert sorted(markers)==['../../animals/gnat/character.svg','../../animals/lion/mission-006.svg','../../animals/spider/character.svg']
+          print('Canonical gnat, lion and spider source markers verified.')
+          PY
+      - name: Install Chromium test tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Review each scene in Chromium
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lp053-server.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:8765/ -o /dev/null && break; sleep 1; done
+          mkdir -p screenshots/little-panth-053
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              for(const size of [{width:1280,height:720},{width:390,height:844}]){
+                const page=await browser.newPage({viewport:size});
+                const errors=[];
+                page.on('pageerror',err=>errors.push(err.message));
+                await page.goto('http://127.0.0.1:8765/little%20panth/mission-053/?review=1&test=1');
+                await page.waitForFunction(()=>window.lp053Test?.state().scenes.length===6,{},{timeout:30000});
+                const state=await page.evaluate(()=>window.lp053Test.state());
+                for(let i=0;i<6;i++){
+                  for(const fraction of [.05,.25,.5,.75,.95]){
+                    const snapshot=await page.evaluate(([i,ms])=>{
+                      window.lp053Test.seek(i,ms);
+                      const stage=window.lp053Test.stage;
+                      const s=stage.state();
+                      return {s,library:stage.svg.dataset.animalRig,markers:stage.svg.querySelectorAll('[data-animal-src]').length,gnat:!!stage.svg.querySelector('#gnat-head'),lion:!!stage.svg.querySelector('#lion-face'),spider:!!stage.svg.querySelector('#spider-face'),web:!!stage.svg.querySelector('#web-world'),unique:new Set([...stage.svg.querySelectorAll('[id]')].map(n=>n.id)).size===stage.svg.querySelectorAll('[id]').length};
+                    },[i,state.scenes[i].duration*fraction]);
+                    assert.equal(snapshot.library,'umto-library');assert.equal(snapshot.markers,0);
+                    assert.ok(snapshot.gnat&&snapshot.lion&&snapshot.spider&&snapshot.web&&snapshot.unique); assert.ok(Number.isFinite(snapshot.s.lionY)); assert.ok(snapshot.s.snare>=0&&snapshot.s.snare<=1); assert.ok(snapshot.s.webContact<5);
+                    assert.ok(Number.isFinite(snapshot.s.x)&&Number.isFinite(snapshot.s.y));
+                  }
+                  await page.screenshot({path:'screenshots/little-panth-053/'+size.width+'-scene-'+(i+1)+'.png'});
+                }
+                assert.deepEqual(errors,[]);
+                await page.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exit(1);});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: little-panth-053-preview
+          path: screenshots/little-panth-053/
+          if-no-files-found: warn
+          retention-days: 7
