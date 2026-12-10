@@ -1,0 +1,156 @@
+{
+  "mission": 53,
+  "title": "ਨਿੱਕਾ ਮੱਛਰ ਤੇ ਸ਼ੇਰ",
+  "englishTitle": "The Gnat and the Lion",
+  "score": "orchard",
+  "source": {
+    "title": "The Gnat and the Lion",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Child-friendly Aesop-inspired retelling. A harmless buzzing challenge replaces biting; the lion walks away and a helpful spider frees the gnat from its web rather than eating it. Teaches humility and care."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "gnat": "Gnat",
+    "lion": "Lion",
+    "spider": "Spider"
+  },
+  "scenes": [
+    {
+      "id": "clearing",
+      "title": "The lion and a tiny visitor",
+      "review": "A sunny grassland clearing with a spreading acacia tree, distant hills and a spiderweb between the branches. A lion walks slowly into the clearing. A tiny gnat flutters nearby.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "challenge",
+      "title": "A little boast",
+      "review": "The gnat hovers a comfortable distance in front of the lion. It boasts about its speed. The lion calmly answers, then the gnat starts weaving through the air.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "buzzing",
+      "title": "A tiresome game",
+      "review": "The gnat darts and buzzes in front of the lion's mane, always avoiding the paw. The lion raises and lowers a forepaw and shakes its head. It walks away rather than chasing the insect.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "web",
+      "title": "The unexpected web",
+      "review": "The proud gnat flies left toward a tree without looking. It reaches the spiderweb and becomes gently entangled. The radial threads flex slightly with its movements.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "rescue",
+      "title": "A helpful spider",
+      "review": "The spider crawls along a branch to the edge of the web. It speaks kindly and loosens the strands around the gnat. The freed insect flutters away from the web and settles on a leaf.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Stay humble",
+      "review": "The gnat rests on a leaf below the tree and later flies gently away. In the distance the lion walks peacefully through the meadow. The camera widens.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਖੁੱਲ੍ਹੇ ਘਾਹ ਵਾਲੇ ਮੈਦਾਨ ਵਿੱਚ ਇੱਕ ਸ਼ੇਰ ਰਹਿੰਦਾ ਸੀ। ਸਾਰੇ ਜਾਨਵਰ ਉਸ ਦੀ ਤਾਕਤ ਨੂੰ ਜਾਣਦੇ ਸਨ। ਨੇੜੇ ਇੱਕ ਰੁੱਖ ਉੱਤੇ ਇੱਕ ਨਿੱਕਾ ਮੱਛਰ ਵੀ ਰਹਿੰਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਮੱਛਰ ਸ਼ੇਰ ਦੇ ਨੇੜੇ ਉੱਡਦਾ ਆਇਆ। ਉਸ ਨੂੰ ਆਪਣੇ ਤੇਜ਼ ਖੰਭਾਂ ਉੱਤੇ ਬਹੁਤ ਮਾਣ ਸੀ ਅਤੇ ਉਹ ਸ਼ੇਰ ਨੂੰ ਆਪਣੀ ਤਾਕਤ ਵਿਖਾਉਣਾ ਚਾਹੁੰਦਾ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "gnat",
+      "pa": "ਸ਼ੇਰ ਭਰਾ, ਤੂੰ ਭਾਵੇਂ ਬਹੁਤ ਵੱਡਾ ਤੇ ਤਾਕਤਵਰ ਹੈਂ, ਪਰ ਤੂੰ ਮੈਨੂੰ ਫੜ ਨਹੀਂ ਸਕਦਾ। ਵੇਖੀਂ, ਮੈਂ ਕਿੰਨੀ ਛੇਤੀ ਤੇਰੇ ਆਲੇ ਦੁਆਲੇ ਉੱਡ ਸਕਦਾ ਹਾਂ।"
+    },
+    "s2-2": {
+      "speaker": "lion",
+      "pa": "ਨਿੱਕੇ ਮਿੱਤਰ, ਤੇਰੇ ਖੰਭ ਬਹੁਤ ਤੇਜ਼ ਹਨ। ਪਰ ਆਪਣੀ ਤਾਕਤ ਦਾ ਵਿਖਾਵਾ ਕਰਨ ਦੀ ਕੀ ਲੋੜ ਹੈ? ਤੂੰ ਆਪਣੀ ਖੇਡ ਕਿਸੇ ਹੋਰ ਥਾਂ ਖੇਡ ਲੈ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਮੱਛਰ ਸ਼ੇਰ ਦੇ ਮੂੰਹ ਦੇ ਨੇੜੇ ਭਿਣ ਭਿਣ ਕਰਦਾ ਉੱਡਣ ਲੱਗਾ। ਸ਼ੇਰ ਨੇ ਆਪਣਾ ਸਿਰ ਹਿਲਾਇਆ ਅਤੇ ਪੰਜਾ ਚੁੱਕਿਆ, ਪਰ ਮੱਛਰ ਹਰ ਵਾਰ ਪਾਸੇ ਹੋ ਜਾਂਦਾ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਅਖ਼ੀਰ ਸ਼ੇਰ ਤੰਗ ਆ ਕੇ ਦੂਰ ਚਲਾ ਗਿਆ। ਮੱਛਰ ਨੂੰ ਲੱਗਿਆ ਕਿ ਉਸ ਨੇ ਜੰਗਲ ਦੇ ਸਭ ਤੋਂ ਤਾਕਤਵਰ ਜਾਨਵਰ ਨੂੰ ਹਰਾ ਦਿੱਤਾ ਹੈ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਮੱਛਰ ਖ਼ੁਸ਼ੀ ਵਿੱਚ ਆਪਣੀ ਜਿੱਤ ਦਾ ਜਸ਼ਨ ਮਨਾਉਂਦਾ ਹੋਇਆ ਰੁੱਖ ਵੱਲ ਉੱਡ ਗਿਆ। ਉਸ ਨੇ ਆਪਣੇ ਸਾਹਮਣੇ ਬਣੇ ਮੱਕੜੀ ਦੇ ਜਾਲ ਨੂੰ ਧਿਆਨ ਨਾਲ ਨਹੀਂ ਵੇਖਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "gnat",
+      "pa": "ਓਹ! ਮੇਰੇ ਖੰਭ ਜਾਲ ਵਿੱਚ ਫਸ ਗਏ ਹਨ। ਮੈਂ ਭਾਵੇਂ ਸ਼ੇਰ ਤੋਂ ਬਚ ਗਿਆ ਸੀ, ਪਰ ਹੁਣ ਇਸ ਨਿੱਕੀ ਜਿਹੀ ਮੁਸੀਬਤ ਵਿੱਚੋਂ ਵੀ ਨਹੀਂ ਨਿਕਲ ਸਕਦਾ।"
+    },
+    "s5-1": {
+      "speaker": "spider",
+      "pa": "ਘਬਰਾ ਨਾ ਮਿੱਤਰਾ, ਆਪਣੇ ਖੰਭ ਹਿਲਾਉਣੇ ਬੰਦ ਕਰ ਦੇ। ਮੈਂ ਇਹ ਧਾਗੇ ਢਿੱਲੇ ਕਰ ਦਿੰਦੀ ਹਾਂ। ਅੱਗੇ ਤੋਂ ਉੱਡਦਿਆਂ ਆਪਣੇ ਆਲੇ ਦੁਆਲੇ ਧਿਆਨ ਰੱਖੀਂ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਮੱਕੜੀ ਨੇ ਮੱਛਰ ਦੇ ਖੰਭਾਂ ਕੋਲੋਂ ਜਾਲ ਦੇ ਧਾਗੇ ਹਟਾ ਦਿੱਤੇ। ਮੱਛਰ ਸੁਰੱਖਿਅਤ ਬਾਹਰ ਨਿਕਲ ਆਇਆ ਅਤੇ ਉਸ ਨੇ ਮੱਕੜੀ ਦਾ ਬਹੁਤ ਧੰਨਵਾਦ ਕੀਤਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਦਿਨ ਮੱਛਰ ਨੂੰ ਸਮਝ ਆ ਗਈ ਕਿ ਕਿਸੇ ਇੱਕ ਕੰਮ ਵਿੱਚ ਚੰਗਾ ਹੋਣਾ ਇਹ ਨਹੀਂ ਦੱਸਦਾ ਕਿ ਅਸੀਂ ਹਰ ਕੰਮ ਵਿੱਚ ਸਭ ਤੋਂ ਵਧੀਆ ਹਾਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਆਪਣੀ ਕਾਬਲੀਅਤ ਉੱਤੇ ਖ਼ੁਸ਼ ਹੋਣਾ ਚੰਗੀ ਗੱਲ ਹੈ, ਪਰ ਹੰਕਾਰ ਨਹੀਂ ਕਰਨਾ ਚਾਹੀਦਾ। ਹਮੇਸ਼ਾ ਨਿਮਰ ਰਹੋ, ਸਾਵਧਾਨ ਰਹੋ ਅਤੇ ਦੂਜਿਆਂ ਦੇ ਗੁਣਾਂ ਦਾ ਸਤਿਕਾਰ ਕਰੋ।"
+    }
+  }
+}
