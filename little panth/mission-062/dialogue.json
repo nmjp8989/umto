@@ -1,0 +1,165 @@
+{
+  "mission": 62,
+  "title": "ਬਗਲਾ",
+  "englishTitle": "The Heron",
+  "score": "orchard",
+  "source": {
+    "title": "The Heron",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/015.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "heron": "Heron"
+  },
+  "scenes": [
+    {
+      "id": "dawn",
+      "title": "Morning at the stream",
+      "review": "Wide and slow track: show the shallow bank, fish and a snail at the same shore before the heron enters.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "small",
+      "title": "The little fish",
+      "review": "Book view follows little fish sweeping left to right; clear gap between beak and fish.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "perch",
+      "title": "A good chance",
+      "review": "A bigger fish rises to the surface. Push in, pause on the bill, then show the fish swimming away unharmed.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "depth",
+      "title": "Into deep water",
+      "review": "Book view with sun lifting and shadows shrinking; fish school leaves shallow water for the cooler center.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "snail",
+      "title": "A tiny breakfast",
+      "review": "Return to earlier shore; snail on a wet stone. Bill lowers in silhouette, then cut to a quiet reaction.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Take the good chance",
+      "review": "Book view pulls back on stream. Fish stay visibly in deep water; no magical return.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਸਵੇਰੇ ਇੱਕ ਬਗਲਾ ਨਦੀ ਦੇ ਕੰਢੇ ਹੌਲੀ ਹੌਲੀ ਤੁਰ ਰਿਹਾ ਸੀ। ਪਾਣੀ ਬਿਲਕੁਲ ਸਾਫ਼ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਨੇ ਆਪਣੀ ਲੰਮੀ ਗਰਦਨ ਝੁਕਾਈ। ਨਿੱਕੀਆਂ ਮੱਛੀਆਂ ਉਸ ਦੀ ਚੁੰਝ ਕੋਲ ਤੈਰ ਰਹੀਆਂ ਸਨ।"
+    },
+    "s2-1": {
+      "speaker": "heron",
+      "pa": "ਆਹ ਨਿੱਕੀਆਂ ਮੱਛੀਆਂ? ਇਨ੍ਹਾਂ ਨਾਲ ਮੇਰਾ ਢਿੱਡ ਕਿੱਥੇ ਭਰਨਾ ਹੈ! ਮੈਂ ਤਾਂ ਕੋਈ ਵੱਡੀ ਮੱਛੀ ਲਵਾਂਗਾ।"
+    },
+    "s2-2": {
+      "speaker": "narrator",
+      "pa": "ਬਗਲਾ ਚੁੱਪਚਾਪ ਖੜ੍ਹਾ ਰਿਹਾ। ਮੱਛੀਆਂ ਉਸ ਦੇ ਪੈਰਾਂ ਕੋਲੋਂ ਲੰਘ ਗਈਆਂ ਅਤੇ ਉਹ ਵੇਖਦਾ ਰਿਹਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਮੋਟੀ ਮੱਛੀ ਕੰਢੇ ਵੱਲ ਆਈ। ਇਸ ਵਾਰੀ ਬਗਲੇ ਨੂੰ ਚੁੰਝ ਖੋਲ੍ਹਣ ਦੀ ਹੀ ਲੋੜ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "heron",
+      "pa": "ਇਹ ਵੀ ਮੇਰੇ ਲਈ ਕਾਫ਼ੀ ਵੱਡੀ ਨਹੀਂ। ਥੋੜ੍ਹੀ ਦੇਰ ਹੋਰ ਰੁਕਾਂਗਾ ਤਾਂ ਇਸ ਤੋਂ ਚੰਗੀ ਮੱਛੀ ਆਵੇਗੀ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਸੂਰਜ ਉੱਪਰ ਚੜ੍ਹਿਆ। ਕੰਢੇ ਦਾ ਪਾਣੀ ਗਰਮ ਹੋਇਆ ਤਾਂ ਮੱਛੀਆਂ ਨਦੀ ਦੇ ਵਿਚਕਾਰ ਡੂੰਘੇ ਪਾਣੀ ਵਿੱਚ ਚਲੀਆਂ ਗਈਆਂ।"
+    },
+    "s4-2": {
+      "speaker": "heron",
+      "pa": "ਹੁਣ ਨਾ ਛੋਟੀ ਮੱਛੀ ਦਿਸਦੀ ਹੈ, ਨਾ ਵੱਡੀ। ਜੇ ਪਹਿਲਾਂ ਜੋ ਮਿਲਿਆ ਸੀ ਲੈ ਲੈਂਦਾ, ਤਾਂ ਹੁਣ ਭੁੱਖਾ ਨਾ ਹੁੰਦਾ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਬਗਲੇ ਨੂੰ ਪਾਣੀ ਕੋਲ ਇੱਕ ਨਿੱਕਾ ਘੋਗਾ ਦਿੱਸਿਆ। ਆਖ਼ਰ ਉਸੇ ਨਾਲ ਉਸ ਨੇ ਭੁੱਖ ਮਿਟਾਈ।"
+    },
+    "s5-2": {
+      "speaker": "heron",
+      "pa": "ਮੈਂ ਵੱਡੀ ਮੱਛੀ ਦੀ ਉਡੀਕ ਵਿੱਚ ਚੰਗੇ ਮੌਕੇ ਵੀ ਗੁਆ ਬੈਠਾ। ਹੁਣ ਇਹ ਨਿੱਕਾ ਜਿਹਾ ਨਾਸ਼ਤਾ ਹੀ ਠੀਕ ਹੈ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਜਦੋਂ ਕੋਈ ਚੰਗਾ ਮੌਕਾ ਸਾਹਮਣੇ ਹੋਵੇ, ਤਾਂ ਉਸ ਦੀ ਕਦਰ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਹਰ ਵਾਰ ਉਸ ਤੋਂ ਵੀ ਚੰਗੀ ਚੀਜ਼ ਦੀ ਉਡੀਕ ਕਰੋਗੇ, ਤਾਂ ਕਦੇ ਕਦੇ ਹੱਥ ਵਿੱਚ ਕੁਝ ਵੀ ਨਹੀਂ ਰਹੇਗਾ।"
+    }
+  }
+}
