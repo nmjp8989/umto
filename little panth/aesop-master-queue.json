@@ -1,0 +1,1279 @@
+{
+  "schemaVersion": 1,
+  "collection": "Little Panth",
+  "inventorySource": {
+    "title": "The Æsop for Children (Milo Winter illustrated edition)",
+    "url": "https://read.gov/aesop/001.html",
+    "scope": "146 entries in the Library of Congress online contents; one defined baseline, not every fable attributed to Aesop in every edition."
+  },
+  "nextMission": "057",
+  "selectionRule": "On 'next one', select the pending entry with the lowest queueOrder. Never choose an excluded, hold, in-progress or produced entry. Check source plot and aliases against full current catalogue and removed history before starting. Reserve the entry as in-progress with its mission number before generating assets. Change to produced only when the mission and catalogue are committed; track narration/review separately. If rejected, record excluded and reason, reuse mission number only after removing the old files. Keep queue order and stable IDs; do not insert or reorder pending entries without explicit owner instruction.",
+  "productionStandard": "Approximately 50% cinema and 50% book view by playback time; expressive native Umto animation and motivated cinematic movements in both. Child-friendly Punjabi narration and word highlights. Do not equate produced with reviewed/approved or audio complete.",
+  "entries": [
+    {
+      "id": "loc-002",
+      "title": "The Frogs and the Ox",
+      "sourceUrl": "https://read.gov/aesop/002.html",
+      "status": "produced",
+      "mission": "045",
+      "existingTitle": "The Frog and the Ox",
+      "aliases": [
+        "The Frog and the Ox"
+      ]
+    },
+    {
+      "id": "loc-003",
+      "title": "Belling the Cat",
+      "sourceUrl": "https://read.gov/aesop/003.html",
+      "status": "produced",
+      "mission": "035",
+      "existingTitle": "Belling the Cat"
+    },
+    {
+      "id": "loc-004",
+      "title": "The Town Mouse and the Country Mouse",
+      "sourceUrl": "https://read.gov/aesop/004.html",
+      "status": "produced",
+      "mission": "018",
+      "existingTitle": "The Town Mouse and the Country Mouse"
+    },
+    {
+      "id": "loc-005",
+      "title": "The Fox and the Grapes",
+      "sourceUrl": "https://read.gov/aesop/005.html",
+      "status": "produced",
+      "mission": "009",
+      "existingTitle": "The Fox and the Grapes"
+    },
+    {
+      "id": "loc-006",
+      "title": "The Wolf and the Crane",
+      "sourceUrl": "https://read.gov/aesop/006.html",
+      "status": "produced",
+      "mission": "038",
+      "existingTitle": "The Wolf and the Crane"
+    },
+    {
+      "id": "loc-007",
+      "title": "The Lion and the Mouse",
+      "sourceUrl": "https://read.gov/aesop/007.html",
+      "status": "produced",
+      "mission": "006",
+      "existingTitle": "The Lion and the Mouse"
+    },
+    {
+      "id": "loc-008",
+      "title": "The Gnat and the Bull",
+      "sourceUrl": "https://read.gov/aesop/008.html",
+      "status": "pending",
+      "queueOrder": 31,
+      "note": "The gnat rests on a bull's horn; unlike Mission 053, no contest or spiderweb."
+    },
+    {
+      "id": "loc-009",
+      "title": "The Plane Tree",
+      "sourceUrl": "https://read.gov/aesop/009.html",
+      "status": "pending",
+      "queueOrder": 68
+    },
+    {
+      "id": "loc-010",
+      "title": "The Owl and the Grasshopper",
+      "sourceUrl": "https://read.gov/aesop/010.html",
+      "status": "pending",
+      "queueOrder": 32
+    },
+    {
+      "id": "loc-011",
+      "title": "The Oak and the Reeds",
+      "sourceUrl": "https://read.gov/aesop/011.html",
+      "status": "produced",
+      "mission": "034",
+      "existingTitle": "The Oak and the Reeds"
+    },
+    {
+      "id": "loc-012",
+      "title": "The Crow and the Pitcher",
+      "sourceUrl": "https://read.gov/aesop/012.html",
+      "status": "produced",
+      "mission": "005",
+      "existingTitle": "The Thirsty Crow",
+      "aliases": [
+        "The Thirsty Crow"
+      ]
+    },
+    {
+      "id": "loc-013",
+      "title": "The Two Goats",
+      "sourceUrl": "https://read.gov/aesop/013.html",
+      "status": "produced",
+      "mission": "015",
+      "existingTitle": "The Two Goats and the Bridge",
+      "aliases": [
+        "The Two Goats and the Bridge"
+      ]
+    },
+    {
+      "id": "loc-014",
+      "title": "The Wild Boar and the Fox",
+      "sourceUrl": "https://read.gov/aesop/014.html",
+      "status": "produced",
+      "mission": "040",
+      "existingTitle": "The Wild Boar and the Fox"
+    },
+    {
+      "id": "loc-015",
+      "title": "The Heron",
+      "sourceUrl": "https://read.gov/aesop/015.html",
+      "status": "pending",
+      "queueOrder": 6
+    },
+    {
+      "id": "loc-016",
+      "title": "The Fox and the Stork",
+      "sourceUrl": "https://read.gov/aesop/016.html",
+      "status": "produced",
+      "mission": "016",
+      "existingTitle": "The Fox and the Stork"
+    },
+    {
+      "id": "loc-017",
+      "title": "The Stag and His Reflection",
+      "sourceUrl": "https://read.gov/aesop/017.html",
+      "status": "produced",
+      "mission": "037",
+      "existingTitle": "The Stag and His Reflection"
+    },
+    {
+      "id": "loc-018",
+      "title": "The Cock and the Fox",
+      "sourceUrl": "https://read.gov/aesop/018.html",
+      "status": "produced",
+      "mission": "048",
+      "existingTitle": "The Fox and the Rooster",
+      "aliases": [
+        "The Fox and the Rooster",
+        "The Fox and the Cock"
+      ]
+    },
+    {
+      "id": "loc-019",
+      "title": "The Fox and the Goat",
+      "sourceUrl": "https://read.gov/aesop/019.html",
+      "status": "produced",
+      "mission": "031",
+      "existingTitle": "The Fox and the Goat"
+    },
+    {
+      "id": "loc-020",
+      "title": "The Fox and the Leopard",
+      "sourceUrl": "https://read.gov/aesop/020.html",
+      "status": "produced",
+      "mission": "049",
+      "existingTitle": "The Fox and the Leopard"
+    },
+    {
+      "id": "loc-021",
+      "title": "The Frog and the Mouse",
+      "sourceUrl": "https://read.gov/aesop/021.html",
+      "status": "produced",
+      "mission": "052",
+      "existingTitle": "The Mouse and the Frog",
+      "aliases": [
+        "The Mouse and the Frog"
+      ]
+    },
+    {
+      "id": "loc-022",
+      "title": "The Wolf in Sheep's Clothing",
+      "sourceUrl": "https://read.gov/aesop/022.html",
+      "status": "pending",
+      "queueOrder": 46
+    },
+    {
+      "id": "loc-023",
+      "title": "The Eagle and the Beetle",
+      "sourceUrl": "https://read.gov/aesop/023.html",
+      "status": "produced",
+      "mission": "051",
+      "existingTitle": "The Eagle and the Beetle"
+    },
+    {
+      "id": "loc-024",
+      "title": "The Mother and the Wolf",
+      "sourceUrl": "https://read.gov/aesop/024.html",
+      "status": "pending",
+      "queueOrder": 69
+    },
+    {
+      "id": "loc-025",
+      "title": "The Hare and the Tortoise",
+      "sourceUrl": "https://read.gov/aesop/025.html",
+      "status": "produced",
+      "mission": "007",
+      "existingTitle": "The Tortoise and the Hare",
+      "aliases": [
+        "The Tortoise and the Hare"
+      ]
+    },
+    {
+      "id": "loc-026",
+      "title": "The Dog and His Reflection",
+      "sourceUrl": "https://read.gov/aesop/026.html",
+      "status": "produced",
+      "mission": "017",
+      "existingTitle": "The Dog and His Reflection"
+    },
+    {
+      "id": "loc-027",
+      "title": "The Fox and the Crow",
+      "sourceUrl": "https://read.gov/aesop/027.html",
+      "status": "produced",
+      "mission": "019",
+      "existingTitle": "The Crow and the Fox",
+      "aliases": [
+        "The Crow and the Fox"
+      ]
+    },
+    {
+      "id": "loc-028",
+      "title": "The Ant and the Dove",
+      "sourceUrl": "https://read.gov/aesop/028.html",
+      "status": "produced",
+      "mission": "010",
+      "existingTitle": "The Ant and the Dove"
+    },
+    {
+      "id": "loc-029",
+      "title": "The Man and the Satyr",
+      "sourceUrl": "https://read.gov/aesop/029.html",
+      "status": "pending",
+      "queueOrder": 70
+    },
+    {
+      "id": "loc-030",
+      "title": "The Hare and His Ears",
+      "sourceUrl": "https://read.gov/aesop/030.html",
+      "status": "pending",
+      "queueOrder": 71
+    },
+    {
+      "id": "loc-031",
+      "title": "The Fisherman and the Little Fish",
+      "sourceUrl": "https://read.gov/aesop/031.html",
+      "status": "pending",
+      "queueOrder": 72
+    },
+    {
+      "id": "loc-032",
+      "title": "The Wolf and the Kid",
+      "sourceUrl": "https://read.gov/aesop/032.html",
+      "status": "pending",
+      "queueOrder": 36
+    },
+    {
+      "id": "loc-033",
+      "title": "The Tortoise and the Ducks",
+      "sourceUrl": "https://read.gov/aesop/033.html",
+      "status": "produced",
+      "mission": "026",
+      "existingTitle": "The Tortoise and the Two Geese",
+      "aliases": [
+        "The Tortoise and the Two Geese"
+      ]
+    },
+    {
+      "id": "loc-034",
+      "title": "The Young Crab and His Mother",
+      "sourceUrl": "https://read.gov/aesop/034.html",
+      "status": "produced",
+      "mission": "046",
+      "existingTitle": "The Mother Crab and Her Child",
+      "aliases": [
+        "The Mother Crab and Her Child"
+      ]
+    },
+    {
+      "id": "loc-035",
+      "title": "The Dog, the Cock, and the Fox",
+      "sourceUrl": "https://read.gov/aesop/035.html",
+      "status": "pending",
+      "queueOrder": 35
+    },
+    {
+      "id": "loc-036",
+      "title": "The Eagle and the Jackdaw",
+      "sourceUrl": "https://read.gov/aesop/036.html",
+      "status": "produced",
+      "mission": "047",
+      "existingTitle": "The Eagle and the Jackdaw"
+    },
+    {
+      "id": "loc-037",
+      "title": "The Boy and the Filberts",
+      "sourceUrl": "https://read.gov/aesop/037.html",
+      "status": "produced",
+      "mission": "023",
+      "existingTitle": "Mehar and the Almond Jar",
+      "aliases": [
+        "Mehar and the Almond Jar",
+        "The Boy and the Nuts"
+      ]
+    },
+    {
+      "id": "loc-038",
+      "title": "Hercules and the Wagoner",
+      "sourceUrl": "https://read.gov/aesop/038.html",
+      "status": "pending",
+      "queueOrder": 73
+    },
+    {
+      "id": "loc-039",
+      "title": "The Kid and the Wolf",
+      "sourceUrl": "https://read.gov/aesop/039.html",
+      "status": "hold",
+      "note": "Same wolf/kid pairing and reversed title as entry 31; hold to avoid confusing alternate versions."
+    },
+    {
+      "id": "loc-040",
+      "title": "The Bundle of Sticks",
+      "sourceUrl": "https://read.gov/aesop/040.html",
+      "status": "produced",
+      "mission": "011",
+      "existingTitle": "The Bundle of Sticks"
+    },
+    {
+      "id": "loc-041",
+      "title": "The Ass and His Driver",
+      "sourceUrl": "https://read.gov/aesop/041.html",
+      "status": "pending",
+      "queueOrder": 74
+    },
+    {
+      "id": "loc-042",
+      "title": "The Oxen and the Wheels",
+      "sourceUrl": "https://read.gov/aesop/042.html",
+      "status": "pending",
+      "queueOrder": 75
+    },
+    {
+      "id": "loc-043",
+      "title": "The Shepherd Boy and the Wolf",
+      "sourceUrl": "https://read.gov/aesop/043.html",
+      "status": "produced",
+      "mission": "013",
+      "existingTitle": "The Boy Who Cried Wolf",
+      "aliases": [
+        "The Boy Who Cried Wolf"
+      ]
+    },
+    {
+      "id": "loc-044",
+      "title": "The Farmer and the Stork",
+      "sourceUrl": "https://read.gov/aesop/044.html",
+      "status": "pending",
+      "queueOrder": 76
+    },
+    {
+      "id": "loc-045",
+      "title": "The Sheep and the Pig",
+      "sourceUrl": "https://read.gov/aesop/045.html",
+      "status": "pending",
+      "queueOrder": 77
+    },
+    {
+      "id": "loc-046",
+      "title": "The Travelers and the Purse",
+      "sourceUrl": "https://read.gov/aesop/046.html",
+      "status": "pending",
+      "queueOrder": 78
+    },
+    {
+      "id": "loc-047",
+      "title": "The Lion and the Ass",
+      "sourceUrl": "https://read.gov/aesop/047.html",
+      "status": "pending",
+      "queueOrder": 47
+    },
+    {
+      "id": "loc-048",
+      "title": "The Frogs Who Wished for a King",
+      "sourceUrl": "https://read.gov/aesop/048.html",
+      "status": "pending",
+      "queueOrder": 48
+    },
+    {
+      "id": "loc-049",
+      "title": "The Wolf and His Shadow",
+      "sourceUrl": "https://read.gov/aesop/049.html",
+      "status": "pending",
+      "queueOrder": 49
+    },
+    {
+      "id": "loc-050",
+      "title": "The Rat and the Elephant",
+      "sourceUrl": "https://read.gov/aesop/050.html",
+      "status": "pending",
+      "queueOrder": 23
+    },
+    {
+      "id": "loc-051",
+      "title": "The Boys and the Frogs",
+      "sourceUrl": "https://read.gov/aesop/051.html",
+      "status": "pending",
+      "queueOrder": 79
+    },
+    {
+      "id": "loc-052",
+      "title": "The Ants and the Grasshopper",
+      "sourceUrl": "https://read.gov/aesop/052.html",
+      "status": "produced",
+      "mission": "033",
+      "existingTitle": "The Ant and the Grasshopper",
+      "aliases": [
+        "The Ant and the Grasshopper",
+        "The Ant and the Cricket"
+      ]
+    },
+    {
+      "id": "loc-053",
+      "title": "The Ass Carrying the Image",
+      "sourceUrl": "https://read.gov/aesop/053.html",
+      "status": "pending",
+      "queueOrder": 80
+    },
+    {
+      "id": "loc-054",
+      "title": "A Raven and a Swan",
+      "sourceUrl": "https://read.gov/aesop/054.html",
+      "status": "pending",
+      "queueOrder": 16
+    },
+    {
+      "id": "loc-055",
+      "title": "The Ass and the Load of Salt",
+      "sourceUrl": "https://read.gov/aesop/055.html",
+      "status": "pending",
+      "queueOrder": 1,
+      "aliases": [
+        "The Donkey and the Load of Salt",
+        "The Salt Merchant and His Donkey",
+        "The Ass and the Salt"
+      ],
+      "note": "Salt dissolves at a ford; a later load absorbs water. Distinct from Mission 039's refusal to share a burden."
+    },
+    {
+      "id": "loc-056",
+      "title": "The Lion and the Gnat",
+      "sourceUrl": "https://read.gov/aesop/056.html",
+      "status": "produced",
+      "mission": "053",
+      "existingTitle": "The Gnat and the Lion",
+      "aliases": [
+        "The Gnat and the Lion"
+      ]
+    },
+    {
+      "id": "loc-057",
+      "title": "The Leap at Rhodes",
+      "sourceUrl": "https://read.gov/aesop/057.html",
+      "status": "pending",
+      "queueOrder": 81
+    },
+    {
+      "id": "loc-058",
+      "title": "The Cock and the Jewel",
+      "sourceUrl": "https://read.gov/aesop/058.html",
+      "status": "produced",
+      "mission": "042",
+      "existingTitle": "The Rooster and the Jewel",
+      "aliases": [
+        "The Rooster and the Jewel"
+      ]
+    },
+    {
+      "id": "loc-059",
+      "title": "The Monkey and the Camel",
+      "sourceUrl": "https://read.gov/aesop/059.html",
+      "status": "pending",
+      "queueOrder": 7
+    },
+    {
+      "id": "loc-060",
+      "title": "The Ass, the Fox, and the Lion",
+      "sourceUrl": "https://read.gov/aesop/060.html",
+      "status": "pending",
+      "queueOrder": 65,
+      "note": "A fox betrays a donkey in an encounter with a lion; distinct from an unfair division of shared food."
+    },
+    {
+      "id": "loc-061",
+      "title": "The Birds, the Beasts, and the Bat",
+      "sourceUrl": "https://read.gov/aesop/061.html",
+      "status": "pending",
+      "queueOrder": 19
+    },
+    {
+      "id": "loc-062",
+      "title": "The Lion, the Bear, and the Fox",
+      "sourceUrl": "https://read.gov/aesop/062.html",
+      "status": "pending",
+      "queueOrder": 66
+    },
+    {
+      "id": "loc-063",
+      "title": "The Wolf and the Lamb",
+      "sourceUrl": "https://read.gov/aesop/063.html",
+      "status": "pending",
+      "queueOrder": 62
+    },
+    {
+      "id": "loc-064",
+      "title": "The Wolf and the Sheep",
+      "sourceUrl": "https://read.gov/aesop/064.html",
+      "status": "pending",
+      "queueOrder": 63
+    },
+    {
+      "id": "loc-065",
+      "title": "The Hares and the Frogs",
+      "sourceUrl": "https://read.gov/aesop/065.html",
+      "status": "excluded",
+      "note": "Former mission 040; removed at owner direction."
+    },
+    {
+      "id": "loc-066",
+      "title": "The Travelers and the Sea",
+      "sourceUrl": "https://read.gov/aesop/066.html",
+      "status": "pending",
+      "queueOrder": 82
+    },
+    {
+      "id": "loc-067",
+      "title": "The Wolf and the Lion",
+      "sourceUrl": "https://read.gov/aesop/067.html",
+      "status": "pending",
+      "queueOrder": 64
+    },
+    {
+      "id": "loc-068",
+      "title": "The Peacock",
+      "sourceUrl": "https://read.gov/aesop/068.html",
+      "status": "pending",
+      "queueOrder": 13
+    },
+    {
+      "id": "loc-069",
+      "title": "The Mice and the Weasels",
+      "sourceUrl": "https://read.gov/aesop/069.html",
+      "status": "pending",
+      "queueOrder": 50
+    },
+    {
+      "id": "loc-070",
+      "title": "The Wolf and the Lean Dog",
+      "sourceUrl": "https://read.gov/aesop/070.html",
+      "status": "pending",
+      "queueOrder": 51
+    },
+    {
+      "id": "loc-071",
+      "title": "The Fox and the Lion",
+      "sourceUrl": "https://read.gov/aesop/071.html",
+      "status": "excluded",
+      "note": "Former mission 037; removed at owner direction."
+    },
+    {
+      "id": "loc-072",
+      "title": "The Dog and His Master's Dinner",
+      "sourceUrl": "https://read.gov/aesop/072.html",
+      "status": "pending",
+      "queueOrder": 52
+    },
+    {
+      "id": "loc-073",
+      "title": "The Vain Jackdaw and His Borrowed Feathers",
+      "sourceUrl": "https://read.gov/aesop/073.html",
+      "status": "pending",
+      "queueOrder": 5,
+      "aliases": [
+        "The Vain Jackdaw",
+        "The Jackdaw and the Peacock Feathers",
+        "The Jackdaw and the Birds"
+      ]
+    },
+    {
+      "id": "loc-074",
+      "title": "The Monkey and the Dolphin",
+      "sourceUrl": "https://read.gov/aesop/074.html",
+      "status": "pending",
+      "queueOrder": 2,
+      "note": "A monkey is rescued by a dolphin and caught exaggerating its knowledge."
+    },
+    {
+      "id": "loc-075",
+      "title": "The Wolf and the Ass",
+      "sourceUrl": "https://read.gov/aesop/075.html",
+      "status": "pending",
+      "queueOrder": 53
+    },
+    {
+      "id": "loc-076",
+      "title": "The Monkey and the Cat",
+      "sourceUrl": "https://read.gov/aesop/076.html",
+      "status": "pending",
+      "queueOrder": 26
+    },
+    {
+      "id": "loc-077",
+      "title": "The Dogs and the Fox",
+      "sourceUrl": "https://read.gov/aesop/077.html",
+      "status": "pending",
+      "queueOrder": 54
+    },
+    {
+      "id": "loc-078",
+      "title": "The Dogs and the Hides",
+      "sourceUrl": "https://read.gov/aesop/078.html",
+      "status": "pending",
+      "queueOrder": 55
+    },
+    {
+      "id": "loc-079",
+      "title": "The Rabbit, the Weasel, and the Cat",
+      "sourceUrl": "https://read.gov/aesop/079.html",
+      "status": "pending",
+      "queueOrder": 34
+    },
+    {
+      "id": "loc-080",
+      "title": "The Bear and the Bees",
+      "sourceUrl": "https://read.gov/aesop/080.html",
+      "status": "produced",
+      "mission": "036",
+      "existingTitle": "The Bear and the Bees"
+    },
+    {
+      "id": "loc-081",
+      "title": "The Dog in the Manger",
+      "sourceUrl": "https://read.gov/aesop/081.html",
+      "status": "excluded",
+      "note": "Former mission 039; removed at owner direction."
+    },
+    {
+      "id": "loc-082",
+      "title": "The Wolf and the Goat",
+      "sourceUrl": "https://read.gov/aesop/082.html",
+      "status": "produced",
+      "mission": "054",
+      "existingTitle": "The Wolf and the Goat"
+    },
+    {
+      "id": "loc-083",
+      "title": "The Ass and the Grasshoppers",
+      "sourceUrl": "https://read.gov/aesop/083.html",
+      "status": "pending",
+      "queueOrder": 33
+    },
+    {
+      "id": "loc-084",
+      "title": "The Mule",
+      "sourceUrl": "https://read.gov/aesop/084.html",
+      "status": "pending",
+      "queueOrder": 14
+    },
+    {
+      "id": "loc-085",
+      "title": "The Cat, the Cock, and the Young Mouse",
+      "sourceUrl": "https://read.gov/aesop/085.html",
+      "status": "pending",
+      "queueOrder": 18
+    },
+    {
+      "id": "loc-086",
+      "title": "The Wolf and the Shepherd",
+      "sourceUrl": "https://read.gov/aesop/086.html",
+      "status": "pending",
+      "queueOrder": 83
+    },
+    {
+      "id": "loc-087",
+      "title": "The Peacock and the Crane",
+      "sourceUrl": "https://read.gov/aesop/087.html",
+      "status": "produced",
+      "mission": "043",
+      "existingTitle": "The Peacock and the Crane"
+    },
+    {
+      "id": "loc-088",
+      "title": "The Farmer and the Cranes",
+      "sourceUrl": "https://read.gov/aesop/088.html",
+      "status": "pending",
+      "queueOrder": 84
+    },
+    {
+      "id": "loc-089",
+      "title": "The Farmer and His Sons",
+      "sourceUrl": "https://read.gov/aesop/089.html",
+      "status": "pending",
+      "queueOrder": 85
+    },
+    {
+      "id": "loc-090",
+      "title": "The Two Pots",
+      "sourceUrl": "https://read.gov/aesop/090.html",
+      "status": "pending",
+      "queueOrder": 21
+    },
+    {
+      "id": "loc-091",
+      "title": "The Goose and the Golden Egg",
+      "sourceUrl": "https://read.gov/aesop/091.html",
+      "status": "pending",
+      "queueOrder": 3,
+      "aliases": [
+        "The Goose That Laid the Golden Eggs",
+        "The Goose That Laid the Golden Egg"
+      ],
+      "note": "Greed for immediate rewards; use a nonfatal adaptation that protects the goose."
+    },
+    {
+      "id": "loc-092",
+      "title": "The Fighting Bulls and the Frog",
+      "sourceUrl": "https://read.gov/aesop/092.html",
+      "status": "pending",
+      "queueOrder": 38,
+      "note": "Fighting bulls threaten frogs in the marsh; distinct from Mission 045's inflated frog."
+    },
+    {
+      "id": "loc-093",
+      "title": "The Mouse and the Weasel",
+      "sourceUrl": "https://read.gov/aesop/093.html",
+      "status": "pending",
+      "queueOrder": 30
+    },
+    {
+      "id": "loc-094",
+      "title": "The Farmer and the Snake",
+      "sourceUrl": "https://read.gov/aesop/094.html",
+      "status": "pending",
+      "queueOrder": 86
+    },
+    {
+      "id": "loc-095",
+      "title": "The Sick Stag",
+      "sourceUrl": "https://read.gov/aesop/095.html",
+      "status": "pending",
+      "queueOrder": 87
+    },
+    {
+      "id": "loc-096",
+      "title": "The Goatherd and the Wild Goats",
+      "sourceUrl": "https://read.gov/aesop/096.html",
+      "status": "pending",
+      "queueOrder": 88
+    },
+    {
+      "id": "loc-097",
+      "title": "The Spendthrift and the Swallow",
+      "sourceUrl": "https://read.gov/aesop/097.html",
+      "status": "pending",
+      "queueOrder": 22
+    },
+    {
+      "id": "loc-098",
+      "title": "The Cat and the Birds",
+      "sourceUrl": "https://read.gov/aesop/098.html",
+      "status": "pending",
+      "queueOrder": 56
+    },
+    {
+      "id": "loc-099",
+      "title": "The Dog and the Oyster",
+      "sourceUrl": "https://read.gov/aesop/099.html",
+      "status": "pending",
+      "queueOrder": 15
+    },
+    {
+      "id": "loc-100",
+      "title": "The Astrologer",
+      "sourceUrl": "https://read.gov/aesop/100.html",
+      "status": "pending",
+      "queueOrder": 89
+    },
+    {
+      "id": "loc-101",
+      "title": "Three Bullocks and a Lion",
+      "sourceUrl": "https://read.gov/aesop/101.html",
+      "status": "pending",
+      "queueOrder": 39
+    },
+    {
+      "id": "loc-102",
+      "title": "Mercury and the Woodman",
+      "sourceUrl": "https://read.gov/aesop/102.html",
+      "status": "produced",
+      "mission": "021",
+      "existingTitle": "The Honest Woodcutter",
+      "aliases": [
+        "The Honest Woodcutter",
+        "Mercury and the Woodcutter"
+      ]
+    },
+    {
+      "id": "loc-103",
+      "title": "The Fox and the Crab",
+      "sourceUrl": "https://read.gov/aesop/103.html",
+      "status": "pending",
+      "queueOrder": 11
+    },
+    {
+      "id": "loc-104",
+      "title": "The Serpent and the Eagle",
+      "sourceUrl": "https://read.gov/aesop/104.html",
+      "status": "pending",
+      "queueOrder": 12
+    },
+    {
+      "id": "loc-105",
+      "title": "The Bull and the Goat",
+      "sourceUrl": "https://read.gov/aesop/105.html",
+      "status": "pending",
+      "queueOrder": 27
+    },
+    {
+      "id": "loc-106",
+      "title": "The Old Lion and the Fox",
+      "sourceUrl": "https://read.gov/aesop/106.html",
+      "status": "produced",
+      "mission": "044",
+      "existingTitle": "The Sick Lion and the Fox",
+      "aliases": [
+        "The Sick Lion and the Fox"
+      ]
+    },
+    {
+      "id": "loc-107",
+      "title": "The Man and the Lion",
+      "sourceUrl": "https://read.gov/aesop/107.html",
+      "status": "pending",
+      "queueOrder": 90
+    },
+    {
+      "id": "loc-108",
+      "title": "The Ass and the Lap Dog",
+      "sourceUrl": "https://read.gov/aesop/108.html",
+      "status": "pending",
+      "queueOrder": 91
+    },
+    {
+      "id": "loc-109",
+      "title": "The Milkmaid and Her Pail",
+      "sourceUrl": "https://read.gov/aesop/109.html",
+      "status": "produced",
+      "mission": "014",
+      "existingTitle": "The Milkmaid and Her Pail"
+    },
+    {
+      "id": "loc-110",
+      "title": "The Wolf and the Shepherd",
+      "sourceUrl": "https://read.gov/aesop/110.html",
+      "status": "hold",
+      "note": "Second same-title Wolf and Shepherd story. Different plot, but held to prevent confusing near-duplicates."
+    },
+    {
+      "id": "loc-111",
+      "title": "The Goatherd and the Goat",
+      "sourceUrl": "https://read.gov/aesop/111.html",
+      "status": "pending",
+      "queueOrder": 92
+    },
+    {
+      "id": "loc-112",
+      "title": "The Miser",
+      "sourceUrl": "https://read.gov/aesop/112.html",
+      "status": "pending",
+      "queueOrder": 93
+    },
+    {
+      "id": "loc-113",
+      "title": "The Wolf and the House Dog",
+      "sourceUrl": "https://read.gov/aesop/113.html",
+      "status": "excluded",
+      "aliases": [
+        "The Dog and the Wolf",
+        "The Wolf and the Dog",
+        "The Wolf and the House Dog"
+      ],
+      "note": "Former mission 036; duplicate mission 057 removed. Also called The Dog and the Wolf, The Wolf and the Dog."
+    },
+    {
+      "id": "loc-114",
+      "title": "The Fox and the Hedgehog",
+      "sourceUrl": "https://read.gov/aesop/114.html",
+      "status": "pending",
+      "queueOrder": 8
+    },
+    {
+      "id": "loc-115",
+      "title": "The Bat and the Weasels",
+      "sourceUrl": "https://read.gov/aesop/115.html",
+      "status": "pending",
+      "queueOrder": 29
+    },
+    {
+      "id": "loc-116",
+      "title": "The Quack Toad",
+      "sourceUrl": "https://read.gov/aesop/116.html",
+      "status": "pending",
+      "queueOrder": 57
+    },
+    {
+      "id": "loc-117",
+      "title": "The Fox Without a Tail",
+      "sourceUrl": "https://read.gov/aesop/117.html",
+      "status": "pending",
+      "queueOrder": 4,
+      "note": "A tailless fox tries to persuade other foxes to lose their tails."
+    },
+    {
+      "id": "loc-118",
+      "title": "The Mischievous Dog",
+      "sourceUrl": "https://read.gov/aesop/118.html",
+      "status": "pending",
+      "queueOrder": 40
+    },
+    {
+      "id": "loc-119",
+      "title": "The Rose and the Butterfly",
+      "sourceUrl": "https://read.gov/aesop/119.html",
+      "status": "pending",
+      "queueOrder": 41
+    },
+    {
+      "id": "loc-120",
+      "title": "The Cat and the Fox",
+      "sourceUrl": "https://read.gov/aesop/120.html",
+      "status": "produced",
+      "mission": "032",
+      "existingTitle": "The Fox and the Cat",
+      "aliases": [
+        "The Fox and the Cat"
+      ]
+    },
+    {
+      "id": "loc-121",
+      "title": "The Boy and the Nettles",
+      "sourceUrl": "https://read.gov/aesop/121.html",
+      "status": "pending",
+      "queueOrder": 94
+    },
+    {
+      "id": "loc-122",
+      "title": "The Old Lion",
+      "sourceUrl": "https://read.gov/aesop/122.html",
+      "status": "pending",
+      "queueOrder": 58
+    },
+    {
+      "id": "loc-123",
+      "title": "The Fox and the Pheasants",
+      "sourceUrl": "https://read.gov/aesop/123.html",
+      "status": "pending",
+      "queueOrder": 43
+    },
+    {
+      "id": "loc-124",
+      "title": "Two Travelers and a Bear",
+      "sourceUrl": "https://read.gov/aesop/124.html",
+      "status": "pending",
+      "queueOrder": 95
+    },
+    {
+      "id": "loc-125",
+      "title": "The Porcupine and the Snakes",
+      "sourceUrl": "https://read.gov/aesop/125.html",
+      "status": "pending",
+      "queueOrder": 9
+    },
+    {
+      "id": "loc-126",
+      "title": "The Fox and the Monkey",
+      "sourceUrl": "https://read.gov/aesop/126.html",
+      "status": "pending",
+      "queueOrder": 44
+    },
+    {
+      "id": "loc-127",
+      "title": "The Flies and the Honey",
+      "sourceUrl": "https://read.gov/aesop/127.html",
+      "status": "pending",
+      "queueOrder": 20
+    },
+    {
+      "id": "loc-128",
+      "title": "The Eagle and the Kite",
+      "sourceUrl": "https://read.gov/aesop/128.html",
+      "status": "pending",
+      "queueOrder": 28
+    },
+    {
+      "id": "loc-129",
+      "title": "The Stag, the Sheep, and the Wolf",
+      "sourceUrl": "https://read.gov/aesop/129.html",
+      "status": "pending",
+      "queueOrder": 59
+    },
+    {
+      "id": "loc-130",
+      "title": "The Animals and the Plague",
+      "sourceUrl": "https://read.gov/aesop/130.html",
+      "status": "pending",
+      "queueOrder": 60
+    },
+    {
+      "id": "loc-131",
+      "title": "The Shepherd and the Lion",
+      "sourceUrl": "https://read.gov/aesop/131.html",
+      "status": "pending",
+      "queueOrder": 96
+    },
+    {
+      "id": "loc-132",
+      "title": "The Bees, Wasps, and the Hornet",
+      "sourceUrl": "https://read.gov/aesop/132.html",
+      "status": "pending",
+      "queueOrder": 25
+    },
+    {
+      "id": "loc-133",
+      "title": "The Lark and Her Young Ones",
+      "sourceUrl": "https://read.gov/aesop/133.html",
+      "status": "pending",
+      "queueOrder": 24
+    },
+    {
+      "id": "loc-134",
+      "title": "The Cat and the Old Rat",
+      "sourceUrl": "https://read.gov/aesop/134.html",
+      "status": "pending",
+      "queueOrder": 45
+    },
+    {
+      "id": "loc-135",
+      "title": "The Ass and His Shadow",
+      "sourceUrl": "https://read.gov/aesop/135.html",
+      "status": "pending",
+      "queueOrder": 97
+    },
+    {
+      "id": "loc-136",
+      "title": "The Miller, His Son, and the Ass",
+      "sourceUrl": "https://read.gov/aesop/136.html",
+      "status": "pending",
+      "queueOrder": 98
+    },
+    {
+      "id": "loc-137",
+      "title": "The Wolf, the Kid, and the Goat",
+      "sourceUrl": "https://read.gov/aesop/137.html",
+      "status": "pending",
+      "queueOrder": 37
+    },
+    {
+      "id": "loc-138",
+      "title": "The Swallow and the Crow",
+      "sourceUrl": "https://read.gov/aesop/138.html",
+      "status": "produced",
+      "mission": "055",
+      "existingTitle": "The Swallow and the Crow"
+    },
+    {
+      "id": "loc-139",
+      "title": "Jupiter and the Monkey",
+      "sourceUrl": "https://read.gov/aesop/139.html",
+      "status": "pending",
+      "queueOrder": 99
+    },
+    {
+      "id": "loc-140",
+      "title": "The Lion, the Ass, and the Fox",
+      "sourceUrl": "https://read.gov/aesop/140.html",
+      "status": "hold",
+      "note": "Same three animals and reversed title as entry 59; different division-of-spoils plot; hold to avoid overlap with The Lion's Share."
+    },
+    {
+      "id": "loc-141",
+      "title": "The Lion's Share",
+      "sourceUrl": "https://read.gov/aesop/141.html",
+      "status": "pending",
+      "queueOrder": 67,
+      "note": "The lion claims every share of a joint undertaking; keep the plot distinct from entry 59."
+    },
+    {
+      "id": "loc-142",
+      "title": "The Mole and His Mother",
+      "sourceUrl": "https://read.gov/aesop/142.html",
+      "status": "pending",
+      "queueOrder": 10
+    },
+    {
+      "id": "loc-143",
+      "title": "The North Wind and the Sun",
+      "sourceUrl": "https://read.gov/aesop/143.html",
+      "status": "produced",
+      "mission": "008",
+      "existingTitle": "The North Wind and the Sun"
+    },
+    {
+      "id": "loc-144",
+      "title": "The Wolves and the Sheep",
+      "sourceUrl": "https://read.gov/aesop/144.html",
+      "status": "pending",
+      "queueOrder": 61
+    },
+    {
+      "id": "loc-145",
+      "title": "The Cock and the Fox",
+      "sourceUrl": "https://read.gov/aesop/145.html",
+      "status": "hold",
+      "note": "Same printed title as entry 17 (Mission 048), different trapped-fox plot. Exclude from automatic queue unless owner specifically approves a distinct title and adaptation."
+    },
+    {
+      "id": "loc-146",
+      "title": "The Ass in the Lion's Skin",
+      "sourceUrl": "https://read.gov/aesop/146.html",
+      "status": "pending",
+      "queueOrder": 17,
+      "aliases": [
+        "The Donkey in the Lion's Skin"
+      ]
+    },
+    {
+      "id": "loc-147",
+      "title": "The Fighting Cocks and the Eagle",
+      "sourceUrl": "https://read.gov/aesop/147.html",
+      "status": "pending",
+      "queueOrder": 42
+    }
+  ],
+  "otherCreated": [
+    {
+      "mission": "001",
+      "title": "The Cart That Was Never Full",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "002",
+      "title": "Mehar and the Silent Sitar",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "003",
+      "title": "The Kite in the Banyan",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "004",
+      "title": "A Little Seva, a Big Heart",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "012",
+      "title": "The Empty Pot",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "020",
+      "title": "The Little Red Hen",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "022",
+      "title": "The Cap Seller and the Monkeys",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "024",
+      "title": "The Jackal and the Drum",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "025",
+      "title": "The Elephant and the Tailor",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "027",
+      "title": "The Moon's Reflection",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "028",
+      "title": "The Paper Boat",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "029",
+      "title": "The Missing Jutti",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "030",
+      "title": "The Pinwheel and the Wind",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "039",
+      "title": "The Horse and the Donkey",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "041",
+      "title": "The Lion and the Wild Boar",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "050",
+      "title": "The Eagle and the Tortoise",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    },
+    {
+      "mission": "056",
+      "title": "The Ant and the Fly",
+      "status": "produced",
+      "note": "Existing catalogue entry outside the matched reference inventory; always excluded from repeat production."
+    }
+  ],
+  "additionalExclusions": [
+    {
+      "title": "The Fox and the Mask",
+      "aliases": [
+        "The Fox and the Actor's Mask",
+        "The Fox and the Mask of the Actor"
+      ],
+      "status": "excluded",
+      "note": "Former Mission 038, deleted with missions 036–040."
+    }
+  ],
+  "historyReferences": [
+    "https://github.com/nmjp8989/umto/commit/d5e832b26072b81f298746e163ad295b3e4965a7",
+    "https://github.com/nmjp8989/umto/commit/bed25c7df4c1b225a78a198a89f38422edf5aeb5"
+  ]
+}
