@@ -1,0 +1,165 @@
+{
+  "mission": 56,
+  "title": "ਕੀੜੀ ਤੇ ਮੱਖੀ",
+  "englishTitle": "The Ant and the Fly",
+  "score": "orchard",
+  "source": {
+    "title": "The Ant and the Fly",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Aesop-inspired Punjabi retelling of the contrast between the boastful fly and the industrious ant, with a rainy-day challenge and a kind resolution."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "ant": "Ant",
+    "fly": "Fly"
+  },
+  "scenes": [
+    {
+      "id": "garden",
+      "title": "A busy morning",
+      "review": "Wide garden reveal and low tracking shot of the ant carrying a grain along a winding path. Follow the fly swooping toward a ripe pear.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "boast",
+      "title": "The fly boasts",
+      "review": "Frame the fly landing near the ant, with reaction close-ups and gentle pans between speakers. The ant puts its grain down and gestures as it answers.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "work",
+      "title": "Planning for tomorrow",
+      "review": "Track the ant carrying its grain to the entrance of its home. Show the fly making an energetic circuit over the fruit, then follow the ant returning for another grain.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "rain",
+      "title": "A change of weather",
+      "review": "Rain begins outside the sheltered garden. The fly lands beneath a broad leaf, then moves toward the ant's dry entrance. Use close views of raindrops and the worried fly.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "help",
+      "title": "A kind neighbor",
+      "review": "Track the fly under the leaf shelter toward the dry ground. The ant emerges, brings a grain and slides it toward the fly. Camera follows their hands and faces.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Work and kindness",
+      "review": "Warm sunshine returns. The fly helps the ant find grains. They move along the garden path together as the camera widens to show their peaceful home.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਸੋਹਣੇ ਬਾਗ਼ ਵਿੱਚ ਇੱਕ ਕੀੜੀ ਅਤੇ ਇੱਕ ਮੱਖੀ ਰਹਿੰਦੀਆਂ ਸਨ। ਕੀੜੀ ਹਰ ਰੋਜ਼ ਆਪਣੇ ਘਰ ਲਈ ਭੋਜਨ ਇਕੱਠਾ ਕਰਨ ਵਿੱਚ ਰੁੱਝੀ ਰਹਿੰਦੀ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਮੱਖੀ ਇੱਧਰ ਉੱਧਰ ਉੱਡਦੀ ਰਹਿੰਦੀ ਅਤੇ ਰੁੱਖਾਂ ਉੱਤੇ ਲੱਗੇ ਮਿੱਠੇ ਫਲਾਂ ਦਾ ਆਨੰਦ ਲੈਂਦੀ ਸੀ। ਉਸ ਨੂੰ ਆਪਣੀ ਆਰਾਮ ਵਾਲੀ ਜ਼ਿੰਦਗੀ ਉੱਤੇ ਬਹੁਤ ਮਾਣ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "fly",
+      "pa": "ਕੀੜੀ ਭੈਣੇ, ਤੂੰ ਸਾਰਾ ਦਿਨ ਇੰਨੀ ਮਿਹਨਤ ਕਿਉਂ ਕਰਦੀ ਹੈਂ? ਵੇਖ, ਮੈਨੂੰ ਤਾਂ ਬਿਨਾਂ ਮਿਹਨਤ ਕੀਤੇ ਹੀ ਸੁਆਦਲੇ ਫਲ ਖਾਣ ਨੂੰ ਮਿਲ ਜਾਂਦੇ ਹਨ।"
+    },
+    "s2-2": {
+      "speaker": "ant",
+      "pa": "ਅੱਜ ਭੋਜਨ ਮਿਲਣਾ ਸੌਖਾ ਹੈ, ਪਰ ਹਰ ਦਿਨ ਇੱਕੋ ਜਿਹਾ ਨਹੀਂ ਹੁੰਦਾ। ਮੈਂ ਅੱਜ ਮਿਹਨਤ ਕਰ ਰਹੀ ਹਾਂ ਤਾਂ ਜੋ ਆਉਣ ਵਾਲੇ ਦਿਨਾਂ ਵਿੱਚ ਮੁਸ਼ਕਲ ਨਾ ਹੋਵੇ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਕੀੜੀ ਨੇ ਆਪਣਾ ਦਾਣਾ ਚੁੱਕਿਆ ਅਤੇ ਘਰ ਵੱਲ ਤੁਰ ਪਈ। ਉਸ ਨੇ ਦਾਣਾ ਸੁਰੱਖਿਅਤ ਥਾਂ ਰੱਖਿਆ ਅਤੇ ਫਿਰ ਇੱਕ ਹੋਰ ਦਾਣਾ ਲੈਣ ਲਈ ਵਾਪਸ ਆ ਗਈ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਮੱਖੀ ਨੇ ਕੀੜੀ ਦੀ ਗੱਲ ਵੱਲ ਧਿਆਨ ਨਹੀਂ ਦਿੱਤਾ। ਉਹ ਸਾਰਾ ਦਿਨ ਫਲਾਂ ਦੇ ਨੇੜੇ ਉੱਡਦੀ ਰਹੀ ਅਤੇ ਆਉਣ ਵਾਲੇ ਸਮੇਂ ਬਾਰੇ ਕੁਝ ਨਾ ਸੋਚਿਆ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਕੁਝ ਦਿਨਾਂ ਬਾਅਦ ਜ਼ੋਰ ਦੀ ਵਰਖਾ ਹੋਣ ਲੱਗੀ। ਹਵਾ ਨਾਲ ਰੁੱਖਾਂ ਦੇ ਬਹੁਤ ਸਾਰੇ ਫਲ ਡਿੱਗ ਗਏ ਅਤੇ ਮੱਖੀ ਨੂੰ ਭੋਜਨ ਲੱਭਣਾ ਔਖਾ ਹੋ ਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "fly",
+      "pa": "ਹੁਣ ਮੈਨੂੰ ਕੀੜੀ ਦੀ ਗੱਲ ਯਾਦ ਆ ਰਹੀ ਹੈ। ਕਾਸ਼ ਮੈਂ ਵੀ ਪਹਿਲਾਂ ਤੋਂ ਕੁਝ ਤਿਆਰੀ ਕਰ ਲਈ ਹੁੰਦੀ! ਮੈਨੂੰ ਹੁਣ ਕਿਸੇ ਸੁਰੱਖਿਅਤ ਥਾਂ ਦੀ ਲੋੜ ਹੈ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਮੱਖੀ ਕੀੜੀ ਦੇ ਘਰ ਦੇ ਨੇੜੇ ਆ ਗਈ। ਕੀੜੀ ਨੇ ਆਪਣੀ ਗੁਆਂਢਣ ਨੂੰ ਮੁਸੀਬਤ ਵਿੱਚ ਵੇਖਿਆ ਅਤੇ ਉਸ ਲਈ ਥੋੜ੍ਹਾ ਜਿਹਾ ਭੋਜਨ ਲੈ ਕੇ ਬਾਹਰ ਆਈ।"
+    },
+    "s5-2": {
+      "speaker": "ant",
+      "pa": "ਆਓ ਭੈਣੇ, ਇੱਥੇ ਸੁੱਕੀ ਥਾਂ ਉੱਤੇ ਬੈਠੋ। ਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਮਦਦ ਕਰਾਂਗੀ। ਜਦੋਂ ਮੌਸਮ ਠੀਕ ਹੋ ਜਾਵੇ, ਆਪਾਂ ਮਿਲ ਕੇ ਅੱਗੇ ਲਈ ਤਿਆਰੀ ਕਰਾਂਗੀਆਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਵਰਖਾ ਰੁਕਣ ਤੋਂ ਬਾਅਦ ਮੱਖੀ ਨੇ ਕੀੜੀ ਦਾ ਧੰਨਵਾਦ ਕੀਤਾ। ਉਸ ਨੇ ਭੋਜਨ ਲੱਭਣ ਵਿੱਚ ਕੀੜੀ ਦੀ ਮਦਦ ਕਰਨੀ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੀ ਅਤੇ ਆਪਣੀਆਂ ਆਦਤਾਂ ਬਦਲ ਲਈਆਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਅੱਜ ਦੀ ਮਿਹਨਤ ਕੱਲ੍ਹ ਦੀਆਂ ਮੁਸ਼ਕਲਾਂ ਘਟਾਉਂਦੀ ਹੈ। ਆਪਣੇ ਸਮੇਂ ਦੀ ਕਦਰ ਕਰੋ, ਭਵਿੱਖ ਲਈ ਤਿਆਰੀ ਕਰੋ ਅਤੇ ਲੋੜ ਵੇਲੇ ਦੂਜਿਆਂ ਦੀ ਮਦਦ ਵੀ ਕਰੋ।"
+    }
+  }
+}
