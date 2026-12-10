@@ -1,0 +1,157 @@
+{
+  "mission": 47,
+  "title": "ਬਾਜ਼ ਤੇ ਛੋਟਾ ਕਾਂ",
+  "englishTitle": "The Eagle and the Jackdaw",
+  "score": "orchard",
+  "source": {
+    "title": "The Eagle and the Jackdaw",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Gentle Punjabi adaptation: the eagle lifts a branch rather than carrying off a lamb, and the lamb helps the jackdaw escape unharmed. Encourages thoughtful imitation and self-awareness."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "jackdaw": "Jackdaw",
+    "lamb": "Lamb"
+  },
+  "scenes": [
+    {
+      "id": "hills",
+      "title": "Above the green hills",
+      "review": "Establishing view of a mountain pasture. An eagle glides high over a rocky ledge while a jackdaw watches from a lower perch.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "eagle",
+      "title": "The eagle carries a branch",
+      "review": "The eagle swoops toward a fallen branch, grips it, and carries it up to its rocky nesting ledge. The jackdaw watches in amazement.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "attempt",
+      "title": "An ambitious little bird",
+      "review": "The jackdaw launches from the ledge and flies down toward a grazing lamb. It lands gently on the woolly back and tries to lift itself with spread wings.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "stuck",
+      "title": "A difficult lesson",
+      "review": "The jackdaw's feet catch in the fleece. It flutters in place while the lamb calmly looks back. A close view shows the feet tangled in wool, without injury.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "free",
+      "title": "A little patience",
+      "review": "The lamb remains still. The jackdaw stops flapping, carefully withdraws one foot and then the other, and flies to a nearby low boulder.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Know your own strengths",
+      "review": "The jackdaw carries a tiny twig successfully toward its own perch. The eagle glides far above, and the lamb continues grazing in peace.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਪਹਾੜੀ ਇਲਾਕੇ ਵਿੱਚ ਇੱਕ ਬਾਜ਼ ਅਤੇ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਕਾਂ ਰਹਿੰਦੇ ਸਨ। ਹੇਠਾਂ ਹਰੇ ਮੈਦਾਨਾਂ ਵਿੱਚ ਭੇਡਾਂ ਘਾਹ ਖਾਂਦੀਆਂ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਕਾਂ ਨੇ ਬਾਜ਼ ਨੂੰ ਉੱਚੇ ਅਸਮਾਨ ਵਿੱਚ ਉੱਡਦਿਆਂ ਵੇਖਿਆ। ਬਾਜ਼ ਹਵਾ ਵਿੱਚ ਬੜੀ ਆਸਾਨੀ ਨਾਲ ਆਪਣੇ ਵੱਡੇ ਖੰਭ ਫੈਲਾ ਕੇ ਉੱਡ ਰਿਹਾ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਬਾਜ਼ ਨੇ ਹੇਠਾਂ ਉਤਰ ਕੇ ਇੱਕ ਭਾਰੀ ਟਾਹਣੀ ਆਪਣੇ ਪੰਜਿਆਂ ਵਿੱਚ ਫੜ ਲਈ। ਉਹ ਉਸ ਨੂੰ ਆਪਣੇ ਆਲ੍ਹਣੇ ਵੱਲ ਲੈ ਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "jackdaw",
+      "pa": "ਵਾਹ! ਇਹ ਤਾਂ ਬਹੁਤ ਸੌਖਾ ਲੱਗਦਾ ਹੈ। ਜੇ ਬਾਜ਼ ਇੰਨਾ ਭਾਰ ਚੁੱਕ ਸਕਦਾ ਹੈ ਤਾਂ ਮੈਂ ਵੀ ਕੋਈ ਵੱਡੀ ਚੀਜ਼ ਚੁੱਕ ਕੇ ਵਿਖਾ ਸਕਦਾ ਹਾਂ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਕਾਂ ਨੇ ਮੈਦਾਨ ਵਿੱਚ ਇੱਕ ਮੇਮਣਾ ਵੇਖਿਆ। ਉਸ ਨੇ ਸੋਚਿਆ ਕਿ ਉਹ ਉਸ ਨੂੰ ਚੁੱਕ ਕੇ ਬਾਜ਼ ਨਾਲੋਂ ਵੀ ਵੱਡਾ ਕਾਰਨਾਮਾ ਕਰੇਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਉੱਡ ਕੇ ਮੇਮਣੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਬੈਠ ਗਿਆ। ਉਸ ਨੇ ਆਪਣੇ ਖੰਭ ਜ਼ੋਰ ਨਾਲ ਹਿਲਾਏ ਪਰ ਮੇਮਣਾ ਆਪਣੀ ਥਾਂ ਤੋਂ ਨਹੀਂ ਹਿੱਲਿਆ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਕਾਂ ਦੇ ਪੰਜੇ ਮੇਮਣੇ ਦੀ ਸੰਘਣੀ ਉੱਨ ਵਿੱਚ ਫਸ ਗਏ। ਹੁਣ ਉਹ ਨਾ ਮੇਮਣੇ ਨੂੰ ਚੁੱਕ ਸਕਦਾ ਸੀ ਅਤੇ ਨਾ ਹੀ ਆਪ ਉੱਡ ਸਕਦਾ ਸੀ।"
+    },
+    "s4-2": {
+      "speaker": "jackdaw",
+      "pa": "ਓਹ! ਮੈਂ ਬਿਨਾਂ ਸੋਚੇ ਇਹ ਕੰਮ ਕਰ ਬੈਠਾ। ਮੈਨੂੰ ਆਪਣੀ ਤਾਕਤ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਉਣਾ ਚਾਹੀਦਾ ਸੀ। ਹੁਣ ਮੈਂ ਇੱਥੋਂ ਕਿਵੇਂ ਨਿਕਲਾਂ?"
+    },
+    "s5-1": {
+      "speaker": "lamb",
+      "pa": "ਘਬਰਾਉ ਨਾ, ਕਾਂ ਭਰਾ। ਖੰਭ ਹਿਲਾਉਣੇ ਬੰਦ ਕਰ ਦਿਓ ਅਤੇ ਹੌਲੀ ਹੌਲੀ ਆਪਣੇ ਪੰਜੇ ਉੱਨ ਵਿੱਚੋਂ ਕੱਢ ਲਵੋ। ਮੈਂ ਇੱਥੇ ਹੀ ਖੜ੍ਹਾ ਰਹਾਂਗਾ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਕਾਂ ਨੇ ਮੇਮਣੇ ਦੀ ਗੱਲ ਮੰਨੀ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਉਸ ਦੇ ਪੰਜੇ ਖੁੱਲ੍ਹ ਗਏ। ਉਸ ਨੇ ਮੇਮਣੇ ਦਾ ਧੰਨਵਾਦ ਕੀਤਾ ਅਤੇ ਉੱਡ ਗਿਆ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਦਿਨ ਕਾਂ ਨੇ ਇੱਕ ਚੰਗੀ ਗੱਲ ਸਿੱਖੀ। ਉਸ ਨੇ ਆਪਣੇ ਲਈ ਛੋਟੀਆਂ ਟਾਹਣੀਆਂ ਚੁਣੀਆਂ ਅਤੇ ਬੜੀ ਮਿਹਨਤ ਨਾਲ ਆਪਣਾ ਆਲ੍ਹਣਾ ਬਣਾਉਣਾ ਸ਼ੁਰੂ ਕੀਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਦੂਜਿਆਂ ਤੋਂ ਚੰਗੀਆਂ ਗੱਲਾਂ ਸਿੱਖੋ, ਪਰ ਬਿਨਾਂ ਸੋਚੇ ਉਨ੍ਹਾਂ ਦੀ ਨਕਲ ਨਾ ਕਰੋ। ਆਪਣੀ ਸਮਰੱਥਾ ਨੂੰ ਸਮਝ ਕੇ ਕੰਮ ਕਰੋ ਅਤੇ ਹੌਲੀ ਹੌਲੀ ਅੱਗੇ ਵਧੋ।"
+    }
+  }
+}
