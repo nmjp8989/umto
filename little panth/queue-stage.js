@@ -30,6 +30,11 @@ async function prepare(){
  const r=await fetch('blocking.json?v=reader-1',{cache:'no-cache'});
  if(!r.ok)throw Error('Missing authored blocking');
  window.lpBatchData=await r.json();
+ if(window.lpBatchData.actors.some(a=>a.species==='human')){
+  const frame=document.getElementById('queue-studio');
+  if(!frame||!window.UmtoNativeCharacterPlayer)throw Error('Missing shared Umto character bridge');
+  window.lpBatchStudio=await window.UmtoNativeCharacterPlayer.open(frame);
+ }
 }
 class Stage{
  constructor(svg){
@@ -53,24 +58,28 @@ class Stage{
        if(next!==a.value)el.setAttribute(a.name,next);
      }
    }
-   this.actors[spec.id]={...spec,root,world,shadow:svg.querySelector('#shade-'+spec.id),p:parts};
+   const native=spec.species==='human'?new window.UmtoNativeCharacterPlayer.Character(window.lpBatchStudio,svg,root,svg.querySelector('#held-'+spec.id),{...spec.studio,view:'right'}):null;
+   this.actors[spec.id]={...spec,root,world,shadow:svg.querySelector('#shade-'+spec.id),p:parts,native};
   }
  }
  select(s){this.scene=s;this.block=this.data.scenes[s.id];this.key='';}
- draw(t,sp){
+ draw(t,sp,wordIndex){
   const block=this.block, u=C(t/this.scene.duration),still=this.rm.matches, data=this.data, now=t/1000;
   if(!block)throw Error('Missing scene blocking '+this.scene.id);
   for(const bg of this.svg.querySelectorAll('[data-scene-set]'))attr(bg,'display',bg.dataset.sceneSet===(block.set||'default')?'inline':'none');
   const active=sp?.speaker&&t>=sp.start&&t<sp.end?sp.speaker:'';
   const z=(n,a,b)=>S(At(n,a,b));
-  let sample={};
+  let sample={},fordFrame=null,donkeyPose=null;
   for(const [id,a] of Object.entries(this.actors)){
-   const k=block.a[id];attr(a.world,'display',k?'inline':'none');attr(a.shadow,'display',k?'inline':'none');if(!k)continue;
+   const k=block.a[id],win=block.windows?.[id];const visible=k&&(!win||(u>=win[0]&&u<=win[1]));attr(a.world,'display',visible?'inline':'none');attr(a.shadow,'display',visible?'inline':'none');if(!visible)continue;
    const [start,end,f0,f1,action='idle',sign=0,arc=0]=k;
-   const r=z(u,f0,f1),moving=r>0&&r<1, face=sign||Math.sign(end[0]-start[0])||1;
+   const r=z(u,f0,f1);let moving=r>0&&r<1;const face=sign||Math.sign(end[0]-start[0])||1;
    let x=L(start[0],end[0],r),y=L(start[1],end[1],r)-arc*Math.sin(r*Math.PI),scale=a.k;
    if(action==='swim'||action==='carry'){y+=still?0:Math.sin(now*2.2)*3;}
-   const dip=action==='slip'&&moving?Math.sin(Math.PI*At(u,.29,.59))**2:0;if(dip)y+=38*dip;
+   let dip=action==='slip'&&moving?Math.sin(Math.PI*At(u,.29,.59))**2:0;if(dip)y+=38*dip;
+   const ford=a.species==='donkey'?window.LittlePanthFord?.motion(this.scene,t):null;
+   if(ford){x=ford.x;y=ford.y;dip=ford.drop;moving=ford.moving;fordFrame=ford;}
+   const dance=block.dance?.[id];if(dance&&moving&&!still)y-=27*Math.abs(Math.sin(r*dance*Math.PI));
    const linked=block.attach?.[id];
    if(linked){const target=sample[linked[0]];if(!target)throw Error('Rider must follow carrier in actor order');
      const q=z(u,linked[3]??0,linked[4]??.001);x=L(x,target.x+linked[1]*target.face,q);y=L(y,target.y+linked[2],q); }
@@ -79,15 +88,20 @@ class Stage{
    if(mode==='walk'&&a.species==='snake')mode='slither';
    const cycle=r*abs(start,end)/48, opening=talk?(still?.24:Math.max(0,.67*Math.sin(t/89)+.33*Math.sin(t/41))**1.2):0;
    if(a.species==='human'){
-    const q=feet(start,end,r,scale,face,[['f',16,0,0],['r',-12,0,.50]],49);
-    for(const [id,leg] of [['f',a.p[a.id+'-front']],['r',a.p[a.id+'-rear']]]){
-     const f=q[id]||{x:id==='f'?16:-12,y:0};attr(leg,'d','M'+(id==='f'?12:-13)+' -77 Q '+(f.x-7)+' -38 '+f.x+' '+(f.y-3)+' l 12 0');
+    const upset=a.id==='merchant'?['slip','trick','soak'].includes(this.scene.id):['escape','empty'].includes(this.scene.id);
+    const expression=upset?'concern':talk?'explain':'neutral';
+    const grips=[];
+    if(a.id==='merchant'&&this.scene.id==='lesson'&&u>.06&&u<.55){
+      const weight=z(u,.06,.17)*(1-z(u,.43,.55));
+      grips[1]={target:{x:x+54*face,y:y-103},weight,hand:'fist'};
     }
-    tx(a.p[a.id+'-arm'],'rotate('+(moving?18*Math.sin(cycle*Math.PI*2):talk?12:0)+' 9 -117)');
-    attr(a.p[a.id+'-mouth'],'ry',1.2+opening*4);
+    const walk=moving?r*abs(start,end)*.018:null;
+    tx(a.world,face<0?'translate('+(2*x)+' 0) scale(-1 1)':'');
+    const word=talk&&Number.isInteger(wordIndex)?window.UmtoNativeCharacterPlayer.voiceFrame(sp,wordIndex,t):null;
+    a.native.paint({x,y,lean:0,walk,expression,grips,quietHands:false},t,word,still);
    }else if(a.species==='monkey'){
     const m=window.UmtoMacaque;
-    m.view(a.root,true);m.frontPose(a.root,linked?'sit':action==='wave'?'wave':talk?'talk':'idle',still?0:t);
+    m.view(a.root,true);m.frontPose(a.root,linked?'sit':(action==='wave'||action==='swim'||dance)&&moving?'wave':talk?'talk':'idle',still?0:t);
     if(linked&&a.root.querySelector('[data-front-mouth]'))attr(a.root.querySelector('[data-front-mouth]'),'opacity',opening>.06?1:0);
    }else if(a.species==='goose'){
     const qs=(v)=>a.root.querySelector(v), flap=mode==='fly'&&!still?Math.sin(t/96):0;
@@ -104,26 +118,38 @@ class Stage{
       attr(legs[i],'d','M'+(rest-6)+' -45 Q'+(f.x-4)+' -17 '+(f.x-4)+' '+(f.y-7)+' L'+(f.x+18)+' '+(f.y-3)+' Q'+(f.x+20)+' '+f.y+' '+(f.x+9)+' '+f.y+' H'+(f.x-8)+' L'+(rest-12)+' -44Z');
     }
    }else if(a.species==='donkey'){
-    const f=mode==='walk'?feet(start,end,r,scale,face,donkey):null;
-    window.UmtoDonkeyRig.apply(a.p,a.root,mode,t,{feet:f,opening,cycle});
+    let f=mode==='walk'?feet(start,end,r,scale,face,donkey):null;
+    if(ford){
+      if(ford.step<1)f=feet([462,609],[ford.approach,609],ford.step,scale,face,donkey);
+      else if(ford.leave>0)f=feet([ford.approach+ford.slide,609],[ford.bank,609],ford.leave,scale,face,donkey);
+      else if(ford.drop>.02)f=Object.fromEntries(donkey.map(([id,px,py])=>[id,{x:px+(id.startsWith('front')?-14:13)*ford.drop,y:py-32*ford.drop,lift:32*ford.drop}]));
+      if(ford.accident&&t>=ford.reach&&t<ford.start+240){
+        f??={};
+        f['front-near']={x:44+18*C((t-ford.reach)/380),y:0,lift:0};
+      }
+    }
+    const o={feet:f,opening,cycle};window.UmtoDonkeyRig.apply(a.p,a.root,mode,t,o);
+    donkeyPose=window.UmtoDonkeyRig.pose(mode,t,o);
    }else if(a.species==='fox'){
     window.UmtoAnimalRigs.fox(a.p,a.root,mode,t,{feet:mode==='walk'?feet(start,end,r,scale,face,fox,48):null,cycle,still});
     const hidden=block.tail===false&&a.id==='fox'&&(this.scene.id!=='hedge'||u>.58);attr(a.p['fox-tail'],'opacity',hidden?0:1);
    }else if(globals[a.species]&&window[globals[a.species]]){
     const g=window[globals[a.species]];
-    if(g.pose)g.pose(a.p,mode,t,{still,cycle,opening,air:action==='fly'?Math.sin(Math.PI*C(r*.9+.05))**.25:undefined});
+    if(g.pose)g.pose(a.p,block.strike&&a.species==='heron'?'fish':mode,t,{still,cycle,opening,...(block.strike&&a.species==='heron'?{fish:z(u,block.strike[0],block.strike[1])*(1-z(u,block.strike[1],block.strike[2]))}:{}),air:action==='fly'?Math.sin(Math.PI*C(r*.9+.05))**.25:undefined});
     else if(g.apply)g.apply(a.p,a.root,mode,t);
     else throw Error('No rig method '+a.species);
    }else if(window.UmtoAnimalRigs[a.species]){
     window.UmtoAnimalRigs[a.species](a.p,a.root,mode,(['walk','fly','slither'].includes(mode)?cycle*1450:t));
    }else throw Error('Unknown stage rig '+a.species);
-   let angle=0;if(action==='slip')angle=face*19*dip;if(action==='dive')angle=face*10*Math.sin(Math.PI*r);
-   tx(a.world,'translate('+x+' '+y+') rotate('+angle+') scale('+(face*scale)+' '+scale+')');
+   if(a.species==='fox'&&mode==='rest'){y+=5;tx(a.root,'scale(1 .73)');}else if(a.species==='fox')tx(a.root,'translate(0 0)');
+   let angle=0;const rear=block.rear?.[id];if(rear){angle=rear[3]*z(u,rear[0],rear[1])*(1-z(u,rear[1],rear[2]));y+=Math.abs(angle)*.75;}if(action==='slip')angle=ford?.angle??face*19*dip;if(action==='dive')angle=face*10*Math.sin(Math.PI*r);
+   if(!a.native)tx(a.world,'translate('+x+' '+y+') rotate('+angle+') scale('+(face*scale)+' '+scale+')');
    if(a.shadow){attr(a.shadow,'cx',x);attr(a.shadow,'cy',L(start[1],end[1],r)+3);attr(a.shadow,'opacity',air?.21:.48);}
-   sample[id]={x,y,mode,face,scale,angle};
+   sample[id]={x,y,mode,face,scale,angle,...(a.native?{studioPreset:a.root.dataset.studioPreset}:{})};
   }
+  if(window.LittlePanthFord)window.LittlePanthFord.paint(this.svg,this.scene,t,sample.donkey,donkeyPose);
   for(const prop of data.props){
-   const g=this.svg.querySelector('#prop-'+prop.id),kv=block.p?.[prop.id];attr(g,'display',kv?'inline':'none');if(!kv)continue;
+   const g=this.svg.querySelector('#prop-'+prop.id),kv=block.p?.[prop.id];if(window.LittlePanthFord&&['salt','sponges','burst'].includes(prop.id)){attr(g,'display','none');continue;}attr(g,'display',kv?'inline':'none');if(!kv)continue;
    const [a,b,f0=.0,f1=1,baseScale=1,action='',glue]=kv, q=z(u,f0,f1);
    let x=L(a[0],b[0],q),y=L(a[1],b[1],q),scale=baseScale,angle=L(a[2]||0,b[2]||0,q),opacity=L(a[3]??1,b[3]??1,q);
    if(glue&&sample[glue]){const m=sample[glue];x=m.x+x*m.face*m.scale;y=m.y+y*m.scale;scale*=m.scale;angle+=m.angle;}
@@ -137,9 +163,10 @@ class Stage{
   const sky=this.svg.querySelector('#mood');if(sky)attr(sky,'opacity',block.mood||0);
   const set=block.shots;let i=0;while(i+1<set.length&&u>=set[i+1][0])i++;
   const [at,cx,cy,w]=set[i],prev=set[Math.max(0,i-1)],q=i?z(u,at,at+.13):1;
-  const shot=still?{focus:{x:640,y:360},width:1280,preset:'wide',cut:true}:{focus:{x:L(prev[1],cx,q),y:L(prev[2],cy,q)},width:L(prev[3],w,q),preset:i===0?'establishing':i%2?'follow':'two-shot',cut:true};
+  let shot=still?{focus:{x:640,y:360},width:1280,preset:'wide',cut:true}:{focus:{x:L(prev[1],cx,q),y:L(prev[2],cy,q)},width:L(prev[3],w,q),preset:i===0?'establishing':i%2?'follow':'two-shot',cut:true};
+  if(fordFrame&&!still){const reveal=z(t,fordFrame.reach-1100,fordFrame.start),wide=z(t,fordFrame.rise,fordFrame.rise+1100);const closeness=reveal*(1-wide);shot={focus:{x:L(590,611,closeness),y:L(438,522,closeness)},width:L(1240,673,closeness),preset:'follow',cut:true};}
   const key=JSON.stringify(shot);if(key!==this.key){this.camera.cue(shot);this.key=key;}
-  this.last={scene:this.scene.id,shotIndex:i,actors:sample,camera:{...shot,viewBox:[...this.camera.current]},animalLibrary:true};
+  this.last={scene:this.scene.id,shotIndex:i,actors:sample,ford:fordFrame,camera:{...shot,viewBox:[...this.camera.current]},animalLibrary:true};
   Object.assign(this.svg.dataset,{scene:this.scene.id,animalRig:'umto-library',shot:String(i)});
  }
  state(){return this.last;}
