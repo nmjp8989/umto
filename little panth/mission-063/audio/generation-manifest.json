@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "41a8ce8e139c23645df92e4b4b57adbcfbcbf5dd34f40e0ebcd62864884c6a69",
+    "voice": "Aoede",
+    "text": "ਜੰਗਲ ਦੇ ਜਾਨਵਰ ਸ਼ੇਰ ਰਾਜੇ ਦੇ ਜਸ਼ਨ ਲਈ ਇਕੱਠੇ ਹੋਏ। ਵਿਚਕਾਰ ਨੱਚਣ ਲਈ ਥਾਂ ਛੱਡੀ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "d0a0a52a9ec3b3aa12903a746f3b5550b212f6c4e3023f97650fa6522dcc97af",
+    "voice": "Charon",
+    "text": "ਬਾਂਦਰ ਭਰਾ, ਆਪਣਾ ਨਾਚ ਸਾਨੂੰ ਵੀ ਵਿਖਾ। ਅੱਜ ਸਭ ਖ਼ੁਸ਼ੀ ਮਨਾਉਣ ਆਏ ਹਨ।",
+    "speaker": "lion",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "b29d204f491ac7744185ae998b6aae2bd631f59047bd52c27dee56d980e35686",
+    "voice": "Aoede",
+    "text": "ਬਾਂਦਰ ਨੇ ਛਾਲ ਮਾਰੀ, ਘੁੰਮਿਆ ਤੇ ਨੱਚਿਆ। ਜਾਨਵਰਾਂ ਨੇ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਤਾੜੀਆਂ ਮਾਰੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "a114c3908e94bbfa111526d0f87289fdd0919b0bd1dd3c821b57d6d3659e96d6",
+    "voice": "Orus",
+    "text": "ਇੰਨੀਆਂ ਤਾੜੀਆਂ ਸਿਰਫ਼ ਇਸ ਦੇ ਲਈ? ਮੈਂ ਵੀ ਇਸ ਵਰਗਾ ਨੱਚ ਸਕਦਾ ਹਾਂ। ਸ਼ਾਇਦ ਇਸ ਤੋਂ ਵੀ ਚੰਗਾ!",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "fa28a3e0d9a5df0526d5eb77fc3987419aa8a0fe2c448d8bc5232a248cb1a04f",
+    "voice": "Aoede",
+    "text": "ਊਠ ਵਾਰੀ ਦੀ ਉਡੀਕ ਕੀਤੇ ਬਿਨਾਂ ਵਿਚਕਾਰ ਆ ਗਿਆ। ਉਸ ਨੇ ਬਾਂਦਰ ਵਾਂਗ ਪਿਛਲੀਆਂ ਲੱਤਾਂ ਉੱਤੇ ਖੜ੍ਹਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "41b23bebd7d34cb7239dd6ccaa8026cf712ab1ffaf90f5d910d27bd96ba5fea8",
+    "voice": "Orus",
+    "text": "ਹਟੋ ਭਈ, ਮੇਰਾ ਨਾਚ ਵੇਖੋ! ਜਿਹੜੀ ਛਾਲ ਬਾਂਦਰ ਨੇ ਮਾਰੀ, ਉਹ ਤਾਂ ਮੈਂ ਵੀ ਮਾਰ ਦਿਆਂਗਾ।",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "cd3c5c17ed6d1240ed96791034b76d1b84bc69ce3cf5934672767647f095417f",
+    "voice": "Aoede",
+    "text": "ਊਠ ਦਾ ਸੰਤੁਲਨ ਵਿਗੜ ਗਿਆ। ਸਾਰੇ ਪਿੱਛੇ ਹੋਏ। ਉਸ ਦਾ ਇੱਕ ਖੁਰ ਸ਼ੇਰ ਰਾਜੇ ਦੇ ਮੂੰਹ ਕੋਲੋਂ ਲੰਘਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "7f0caebb74c03d41a863fdd89b337dd3ec46bf1ebb514550ad4e9415b6cbe714",
+    "voice": "Charon",
+    "text": "ਬੱਸ, ਊਠ ਭਰਾ! ਕਿਸੇ ਨੂੰ ਸੱਟ ਲੱਗ ਸਕਦੀ ਸੀ। ਨਾਚ ਰੋਕ ਤੇ ਸਾਨੂੰ ਥੋੜ੍ਹੀ ਜਗ੍ਹਾ ਦੇ।",
+    "speaker": "lion",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "74d7ba9299d6af9db752fe0f1a0a07785c61f07da140e055ca10bfd6b9aa7245",
+    "voice": "Aoede",
+    "text": "ਊਠ ਨੇ ਚਾਰੇ ਖੁਰ ਧਰਤੀ ਉੱਤੇ ਰੱਖੇ। ਜਾਨਵਰ ਨਾਰਾਜ਼ ਸਨ, ਇਸ ਲਈ ਉਹ ਜਸ਼ਨ ਤੋਂ ਚਲਾ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "b07fae29f19c7da4c19656517ef4c3e2ee7e3e6dc817c5cbc5ea9354bf34b2bc",
+    "voice": "Orus",
+    "text": "ਮੈਂ ਤਾੜੀਆਂ ਸੁਣਨ ਲਈ ਬਾਂਦਰ ਦੀ ਨਕਲ ਕੀਤੀ। ਮੈਨੂੰ ਪਹਿਲਾਂ ਪੁੱਛਣਾ ਅਤੇ ਹੋਰਨਾਂ ਦਾ ਧਿਆਨ ਰੱਖਣਾ ਚਾਹੀਦਾ ਸੀ।",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "75f99eb4eac52c71112ff996b95e729819e7ffa93fe5684df4b3ae75bdb36de0",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਕਿਸੇ ਤੋਂ ਸਿੱਖਣਾ ਚੰਗੀ ਗੱਲ ਹੈ, ਪਰ ਉਸ ਦੀ ਹਰ ਚੀਜ਼ ਦੀ ਨਕਲ ਕਰਨੀ ਜ਼ਰੂਰੀ ਨਹੀਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "2bc814881ce0a3214b5b11a04ed6f87d596a290398ca3b7c89c6ca65641e9d84",
+    "voice": "Aoede",
+    "text": "ਆਪਣੀ ਖ਼ੂਬੀ ਲੱਭੋ ਅਤੇ ਮਿਹਨਤ ਨਾਲ ਨਿਖਾਰੋ। ਤਾੜੀਆਂ ਦੀ ਖ਼ਾਤਰ ਕਿਸੇ ਨੂੰ ਖ਼ਤਰੇ ਵਿੱਚ ਨਾ ਪਾਓ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
