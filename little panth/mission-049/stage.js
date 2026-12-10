@@ -24,10 +24,10 @@ class Stage{
  const f=ease(phase(t,a.start,c.follow+1200)),g=ease(phase(t,c.follow-300,a.end+950));
  // Follow the left dry shore. Keep the fox in front and keep both
  // ground-plane anchors clear of the water and mud silhouettes.
- x=mix(299,258,f);y=mix(545,491,f);k=mix(.75,.70,f);ff=f>.02?-1:1;fm=f>0&&f<1?'walk':'idle';
- lx=mix(855,523,g);ly=mix(660,598,g);lk=mix(1.03,.92,g);lf=-1;lm=g>0&&g<1?'walk':speaking('leopard')?'talk':'idle';lhead=3;highlight=.55*(1-g);
+ x=mix(299,210,f);y=mix(545,491,f);k=mix(.75,.70,f);ff=f>.02?-1:1;fm=f>0&&f<1?'walk':'idle';
+ lx=mix(855,580,g);ly=mix(660,598,g);lk=mix(1.03,.92,g);lf=-1;lm=g>0&&g<1?'walk':speaking('leopard')?'talk':'idle';lhead=3;highlight=.55*(1-g);
  const q=ease(phase(t,a.start,a.end));focus={x:mix(617,434,q),y:mix(495,470,q)};width=mix(1130,920,q);preset='follow';motion='tracking';break;}
- case 'moral':{x=258;y=491;k=.70;ff=1;lx=523;ly=598;lk=.92;lf=-1;fxhead=6;lhead=2;const f=ease(phase(t,a.start,b.end));focus={x:mix(438,640,f),y:mix(460,360,f)};width=mix(940,1280,f);preset='establishing';motion='zoom';break;}
+ case 'moral':{x=210;y=491;k=.70;ff=1;lx=580;ly=598;lk=.92;lf=-1;fxhead=6;lhead=2;const f=ease(phase(t,a.start,b.end));focus={x:mix(438,640,f),y:mix(460,360,f)};width=mix(940,1280,f);preset='establishing';motion='zoom';break;}
  }
  const ft=still?0:fm==='walk'?Math.abs(x)*11+Math.abs(y)*9:t;
  window.UmtoAnimalRigs.fox(p,p.fox,fm,ft);if(fxhead)tx(p['fox-head'],'translate(42 -124) rotate('+fxhead+')');tx(p['fox-world'],'translate('+x+' '+y+') scale('+(ff*k)+' '+k+')');
