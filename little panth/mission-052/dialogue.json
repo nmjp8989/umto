@@ -1,0 +1,155 @@
+{
+  "mission": 52,
+  "title": "ਚੂਹਾ ਤੇ ਡੱਡੂ",
+  "englishTitle": "The Mouse and the Frog",
+  "score": "orchard",
+  "source": {
+    "title": "The Mouse and the Frog",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Aesop-inspired, nonfatal Punjabi retelling. The frog takes the mouse farther out on a floating leaf than promised, then brings him safely back. The original tether and predation ending are replaced with a lesson about trust, boundaries and safe play."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mouse": "Mouse",
+    "frog": "Frog"
+  },
+  "scenes": [
+    {
+      "id": "bank",
+      "title": "Friends by the pond",
+      "review": "A quiet woodland pond. The mouse walks along the near bank and the frog hops beside him. Both settle on the grass, with the pond and water lilies behind them.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "offer",
+      "title": "A playful invitation",
+      "review": "The frog points out a large floating leaf by the bank. The mouse looks at the leaf and listens cautiously.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "ride",
+      "title": "A ride goes too far",
+      "review": "The mouse steps onto the broad leaf, which gently rocks under him. The frog enters the water and mischievously pulls the leaf away from shore. The frog's feet are beneath the surface.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "worry",
+      "title": "A joke is no longer fun",
+      "review": "Close view of the leaf bobbing on the pond. The mouse asks to go back. The frog stops moving and listens as ripples settle.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Back to safety",
+      "review": "The frog guides the leaf back toward the near bank. The mouse steps onto the dry grass. The frog hops out beside him and apologizes.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Be a considerate friend",
+      "review": "The two friends sit on dry grass beside the water. A gentle breeze moves reeds and lily pads. The camera pulls back to show the peaceful pond.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਸੋਹਣੇ ਛੱਪੜ ਦੇ ਕੰਢੇ ਇੱਕ ਚੂਹਾ ਅਤੇ ਇੱਕ ਡੱਡੂ ਰਹਿੰਦੇ ਸਨ। ਦੋਵੇਂ ਚੰਗੇ ਮਿੱਤਰ ਸਨ ਅਤੇ ਹਰ ਰੋਜ਼ ਇਕੱਠੇ ਖੇਡਿਆ ਕਰਦੇ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਡੱਡੂ ਨੂੰ ਪਾਣੀ ਵਿੱਚ ਤੈਰਨਾ ਬਹੁਤ ਪਸੰਦ ਸੀ, ਪਰ ਚੂਹਾ ਪਾਣੀ ਤੋਂ ਡਰਦਾ ਸੀ। ਉਹ ਹਮੇਸ਼ਾ ਸੁੱਕੀ ਜ਼ਮੀਨ ਉੱਤੇ ਹੀ ਖੇਡਣਾ ਚਾਹੁੰਦਾ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "frog",
+      "pa": "ਚੂਹੇ ਭਰਾ, ਇਹ ਵੱਡਾ ਪੱਤਾ ਵੇਖੋ। ਤੂੰ ਇਸ ਉੱਤੇ ਬੈਠ ਸਕਦਾ ਹੈਂ। ਮੈਂ ਤੈਨੂੰ ਕੰਢੇ ਦੇ ਨੇੜੇ ਹੀ ਥੋੜ੍ਹੀ ਜਿਹੀ ਸੈਰ ਕਰਾਵਾਂਗਾ।"
+    },
+    "s2-2": {
+      "speaker": "mouse",
+      "pa": "ਠੀਕ ਹੈ ਮਿੱਤਰਾ, ਪਰ ਮੈਨੂੰ ਡੂੰਘੇ ਪਾਣੀ ਵਿੱਚ ਨਾ ਲੈ ਕੇ ਜਾਣਾ। ਮੈਨੂੰ ਤੈਰਨਾ ਨਹੀਂ ਆਉਂਦਾ ਅਤੇ ਮੈਂ ਕੰਢੇ ਤੋਂ ਦੂਰ ਨਹੀਂ ਜਾਣਾ ਚਾਹੁੰਦਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਚੂਹਾ ਹੌਲੀ ਜਿਹੇ ਪੱਤੇ ਉੱਤੇ ਚੜ੍ਹ ਗਿਆ। ਡੱਡੂ ਨੇ ਪੱਤੇ ਨੂੰ ਧੱਕਾ ਦਿੱਤਾ ਅਤੇ ਦੋਵੇਂ ਪਾਣੀ ਉੱਤੇ ਤੈਰਨ ਲੱਗ ਪਏ। ਪਹਿਲਾਂ ਚੂਹਾ ਬਹੁਤ ਖ਼ੁਸ਼ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਫਿਰ ਡੱਡੂ ਨੂੰ ਇੱਕ ਸ਼ਰਾਰਤ ਸੁੱਝੀ। ਉਹ ਪੱਤੇ ਨੂੰ ਕੰਢੇ ਤੋਂ ਦੂਰ ਖਿੱਚਣ ਲੱਗ ਪਿਆ। ਚੂਹੇ ਨੇ ਜਦੋਂ ਆਪਣੇ ਆਲੇ ਦੁਆਲੇ ਪਾਣੀ ਵੇਖਿਆ ਤਾਂ ਉਹ ਘਬਰਾ ਗਿਆ।"
+    },
+    "s4-1": {
+      "speaker": "mouse",
+      "pa": "ਡੱਡੂ ਭਰਾ, ਮੈਨੂੰ ਇੱਥੇ ਬਹੁਤ ਡਰ ਲੱਗ ਰਿਹਾ ਹੈ। ਮੈਨੂੰ ਵਾਪਸ ਕੰਢੇ ਉੱਤੇ ਲੈ ਚੱਲੋ। ਇਹ ਖੇਡ ਮੇਰੇ ਲਈ ਮਜ਼ੇਦਾਰ ਨਹੀਂ ਰਹੀ।"
+    },
+    "s4-2": {
+      "speaker": "frog",
+      "pa": "ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦੇ ਮਿੱਤਰਾ। ਮੈਂ ਤਾਂ ਮਜ਼ਾਕ ਕਰ ਰਿਹਾ ਸੀ, ਪਰ ਹੁਣ ਸਮਝ ਗਿਆ ਹਾਂ ਕਿ ਮੇਰੀ ਸ਼ਰਾਰਤ ਨਾਲ ਤੈਨੂੰ ਮੁਸੀਬਤ ਹੋ ਸਕਦੀ ਸੀ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਡੱਡੂ ਨੇ ਤੁਰੰਤ ਪੱਤੇ ਨੂੰ ਵਾਪਸ ਕੰਢੇ ਵੱਲ ਲਿਜਾਣਾ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤਾ। ਜਦੋਂ ਪੱਤਾ ਕੰਢੇ ਦੇ ਨੇੜੇ ਆ ਗਿਆ ਤਾਂ ਚੂਹਾ ਸੁਰੱਖਿਅਤ ਜ਼ਮੀਨ ਉੱਤੇ ਉਤਰ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "frog",
+      "pa": "ਅੱਗੇ ਤੋਂ ਮੈਂ ਤੇਰੀ ਗੱਲ ਜ਼ਰੂਰ ਸੁਣਾਂਗਾ। ਮੈਂ ਕੋਈ ਅਜਿਹੀ ਸ਼ਰਾਰਤ ਨਹੀਂ ਕਰਾਂਗਾ ਜਿਸ ਨਾਲ ਤੈਨੂੰ ਡਰ ਜਾਂ ਮੁਸੀਬਤ ਹੋਵੇ। ਤੇਰੀ ਸੁਰੱਖਿਆ ਮੇਰੇ ਲਈ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹੈ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਚੂਹੇ ਨੇ ਡੱਡੂ ਨੂੰ ਮਾਫ਼ ਕਰ ਦਿੱਤਾ। ਫਿਰ ਦੋਵੇਂ ਕੰਢੇ ਉੱਤੇ ਬੈਠ ਕੇ ਗੱਲਾਂ ਕਰਨ ਲੱਗੇ ਅਤੇ ਅਜਿਹੀਆਂ ਖੇਡਾਂ ਚੁਣੀਆਂ ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਦੋਵੇਂ ਖ਼ੁਸ਼ ਰਹਿ ਸਕਣ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਸੱਚੇ ਮਿੱਤਰ ਇੱਕ ਦੂਜੇ ਦੀਆਂ ਭਾਵਨਾਵਾਂ ਦਾ ਸਤਿਕਾਰ ਕਰਦੇ ਹਨ। ਕਦੇ ਵੀ ਅਜਿਹਾ ਮਜ਼ਾਕ ਨਾ ਕਰੋ ਜਿਸ ਨਾਲ ਕਿਸੇ ਨੂੰ ਡਰ ਲੱਗੇ ਜਾਂ ਉਸ ਦੀ ਸੁਰੱਖਿਆ ਨੂੰ ਖ਼ਤਰਾ ਹੋਵੇ।"
+    }
+  }
+}
