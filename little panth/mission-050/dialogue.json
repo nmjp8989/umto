@@ -1,0 +1,157 @@
+{
+  "mission": 50,
+  "title": "ਬਾਜ਼ ਤੇ ਕੱਛੂਆ",
+  "englishTitle": "The Eagle and the Tortoise",
+  "score": "orchard",
+  "source": {
+    "title": "The Eagle and the Tortoise",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Gentle Punjabi retelling. Unlike the traditional fatal fall, the eagle keeps the flight low and safely lands the tortoise; the lesson remains appreciating one's own abilities and listening to wise advice."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "eagle": "Eagle",
+    "tortoise": "Tortoise"
+  },
+  "scenes": [
+    {
+      "id": "hills",
+      "title": "A wish to fly",
+      "review": "Establish a sunny valley, flowering meadow and river below. An eagle glides across the sky while a tortoise slowly walks along the grass and looks up.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "request",
+      "title": "The tortoise asks for help",
+      "review": "The eagle lands on a flat grassy rock, facing the tortoise. The tortoise approaches and asks the eagle to teach him to fly.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "advice",
+      "title": "Listen to good advice",
+      "review": "The eagle gently explains while spreading and folding its wings. The tortoise listens but insists on experiencing flight.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "flight",
+      "title": "A short flight",
+      "review": "The eagle launches from the rock and gently grips the top of the tortoise's shell. Both rise a short distance above the meadow. Their shadows remain directly beneath them.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "landing",
+      "title": "Back on solid ground",
+      "review": "The tortoise asks to return. The eagle descends gradually, sets the tortoise on the soft grass, and lands nearby. The tortoise relaxes and blinks.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Appreciate your own gifts",
+      "review": "The tortoise walks peacefully along a flower-lined path while the eagle glides back toward the mountains. End with a gentle panoramic view.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਹਰੀ ਭਰੀ ਵਾਦੀ ਵਿੱਚ ਇੱਕ ਕੱਛੂਆ ਰਹਿੰਦਾ ਸੀ। ਉਹ ਹਰ ਰੋਜ਼ ਘਾਹ ਵਿੱਚ ਹੌਲੀ ਹੌਲੀ ਤੁਰਦਾ ਅਤੇ ਅਸਮਾਨ ਵਿੱਚ ਉੱਡਦੇ ਪੰਛੀਆਂ ਨੂੰ ਵੇਖਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਉਸ ਨੇ ਇੱਕ ਬਾਜ਼ ਨੂੰ ਉੱਚੇ ਅਸਮਾਨ ਵਿੱਚ ਖੰਭ ਫੈਲਾ ਕੇ ਉੱਡਦਿਆਂ ਵੇਖਿਆ। ਕੱਛੂਏ ਦੇ ਮਨ ਵਿੱਚ ਵੀ ਉੱਡਣ ਦੀ ਇੱਛਾ ਜਾਗ ਪਈ।"
+    },
+    "s2-1": {
+      "speaker": "tortoise",
+      "pa": "ਬਾਜ਼ ਭਰਾ, ਤੁਸੀਂ ਕਿੰਨੀ ਆਸਾਨੀ ਨਾਲ ਅਸਮਾਨ ਵਿੱਚ ਉੱਡਦੇ ਹੋ। ਮੇਰੀ ਵੀ ਬਹੁਤ ਇੱਛਾ ਹੈ ਕਿ ਮੈਂ ਉੱਡ ਸਕਾਂ। ਕੀ ਤੁਸੀਂ ਮੈਨੂੰ ਉੱਡਣਾ ਸਿਖਾ ਸਕਦੇ ਹੋ?"
+    },
+    "s2-2": {
+      "speaker": "eagle",
+      "pa": "ਪਿਆਰੇ ਮਿੱਤਰ, ਮੇਰੇ ਕੋਲ ਉੱਡਣ ਲਈ ਖੰਭ ਹਨ, ਪਰ ਤੇਰੇ ਕੋਲ ਖੰਭ ਨਹੀਂ ਹਨ। ਤੇਰੇ ਪੈਰ ਅਤੇ ਮਜ਼ਬੂਤ ਖੋਲ ਤੈਨੂੰ ਧਰਤੀ ਉੱਤੇ ਸੁਰੱਖਿਅਤ ਰੱਖਦੇ ਹਨ।"
+    },
+    "s3-1": {
+      "speaker": "eagle",
+      "pa": "ਹਰ ਜੀਵ ਦੀ ਆਪਣੀ ਇੱਕ ਖ਼ਾਸੀਅਤ ਹੁੰਦੀ ਹੈ। ਜੇ ਤੂੰ ਬਿਨਾਂ ਖੰਭਾਂ ਦੇ ਉੱਡਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੇਂਗਾ ਤਾਂ ਤੈਨੂੰ ਸੱਟ ਲੱਗ ਸਕਦੀ ਹੈ।"
+    },
+    "s3-2": {
+      "speaker": "tortoise",
+      "pa": "ਮੈਂ ਤੁਹਾਡੀ ਗੱਲ ਸਮਝਦਾ ਹਾਂ, ਪਰ ਮੈਨੂੰ ਇੱਕ ਵਾਰ ਅਸਮਾਨ ਵਿੱਚ ਜਾਣ ਦਾ ਅਨੁਭਵ ਕਰਨਾ ਹੈ। ਤੁਸੀਂ ਮੈਨੂੰ ਥੋੜ੍ਹਾ ਜਿਹਾ ਉੱਪਰ ਲੈ ਚੱਲੋ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਬਾਜ਼ ਨੇ ਕਿਹਾ ਕਿ ਉਹ ਕੱਛੂਏ ਨੂੰ ਸਿਰਫ਼ ਥੋੜ੍ਹੀ ਉਚਾਈ ਤੱਕ ਲੈ ਜਾਵੇਗਾ। ਉਸ ਨੇ ਕੱਛੂਏ ਦੇ ਖੋਲ ਨੂੰ ਧਿਆਨ ਨਾਲ ਫੜਿਆ ਅਤੇ ਉੱਡਣ ਲੱਗ ਪਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਪਹਿਲਾਂ ਕੱਛੂਆ ਬਹੁਤ ਖ਼ੁਸ਼ ਹੋਇਆ। ਪਰ ਜਦੋਂ ਉਸ ਦੇ ਪੈਰ ਧਰਤੀ ਤੋਂ ਉੱਪਰ ਉੱਠੇ ਅਤੇ ਉਸ ਨੇ ਹੇਠਾਂ ਵੇਖਿਆ ਤਾਂ ਉਸ ਨੂੰ ਡਰ ਲੱਗਣ ਲੱਗ ਪਿਆ।"
+    },
+    "s5-1": {
+      "speaker": "tortoise",
+      "pa": "ਬਾਜ਼ ਭਰਾ, ਮੈਨੂੰ ਹੁਣ ਹੇਠਾਂ ਉਤਾਰ ਦਿਓ ਜੀ। ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ ਕਿ ਉੱਡਣਾ ਮੇਰੇ ਲਈ ਸੌਖਾ ਨਹੀਂ ਹੈ। ਧਰਤੀ ਉੱਤੇ ਤੁਰਨਾ ਹੀ ਚੰਗਾ ਹੈ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "pa": "ਬਾਜ਼ ਨੇ ਕੱਛੂਏ ਨੂੰ ਹੌਲੀ ਹੌਲੀ ਹੇਠਾਂ ਉਤਾਰ ਦਿੱਤਾ। ਕੱਛੂਏ ਨੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ ਅਤੇ ਬਾਜ਼ ਦਾ ਬਹੁਤ ਧੰਨਵਾਦ ਕੀਤਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਦਿਨ ਤੋਂ ਕੱਛੂਆ ਆਪਣੀ ਹੌਲੀ ਚਾਲ ਤੋਂ ਕਦੇ ਉਦਾਸ ਨਹੀਂ ਹੋਇਆ। ਉਸ ਨੇ ਆਪਣੀ ਮਜ਼ਬੂਤ ਢਾਲ ਵਰਗੇ ਖੋਲ ਅਤੇ ਆਪਣੇ ਪੈਰਾਂ ਦੀ ਕਦਰ ਕਰਨੀ ਸਿੱਖ ਲਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਨਵੀਆਂ ਗੱਲਾਂ ਸਿੱਖਣ ਦੀ ਇੱਛਾ ਰੱਖਣਾ ਚੰਗੀ ਗੱਲ ਹੈ। ਪਰ ਆਪਣੀ ਸਮਰੱਥਾ ਨੂੰ ਸਮਝੋ, ਖ਼ਤਰੇ ਤੋਂ ਬਚੋ ਅਤੇ ਸਿਆਣੇ ਮਿੱਤਰਾਂ ਦੀ ਚੰਗੀ ਸਲਾਹ ਨੂੰ ਧਿਆਨ ਨਾਲ ਸੁਣੋ।"
+    }
+  }
+}
