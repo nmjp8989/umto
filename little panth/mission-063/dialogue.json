@@ -1,0 +1,166 @@
+{
+  "mission": 63,
+  "title": "ਬਾਂਦਰ ਤੇ ਊਠ",
+  "englishTitle": "The Monkey and the Camel",
+  "score": "orchard",
+  "source": {
+    "title": "The Monkey and the Camel",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/059.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "lion": "Lion",
+    "camel": "Camel"
+  },
+  "scenes": [
+    {
+      "id": "feast",
+      "title": "The lion's celebration",
+      "review": "Wide 1280×720 clearing. Lion x980 outside the open dance circle; monkey enters from x385, camel watches x280, animal audience behind.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "monkey",
+      "title": "The monkey's dance",
+      "review": "Book view, medium on x600. Two planted hops, a light turn, then bow; audience claps only at end.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "camel",
+      "title": "The camel cuts in",
+      "review": "Follow camel x280→590, while monkey exits x605→740 upstage to clear limbs. Hooves alternate; plant hind hooves before rear-up.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "stumble",
+      "title": "Too close to the audience",
+      "review": "Book wide: small wobble, no running slide. Hoof arcs to x866, lion's face at x930. Lion recoils, no contact. Crowd backs away.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "leave",
+      "title": "The camel leaves the circle",
+      "review": "Track camel walking out x590→280; quiet stop and look back. The monkey waits before returning to center.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Choose your own way",
+      "review": "Book view pulls back. Camel on a dry path, walks steadily with own quadruped gait; crowd and circle separate in distance.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਜੰਗਲ ਦੇ ਜਾਨਵਰ ਸ਼ੇਰ ਰਾਜੇ ਦੇ ਜਸ਼ਨ ਲਈ ਇਕੱਠੇ ਹੋਏ। ਵਿਚਕਾਰ ਨੱਚਣ ਲਈ ਥਾਂ ਛੱਡੀ ਗਈ।"
+    },
+    "s1-2": {
+      "speaker": "lion",
+      "pa": "ਬਾਂਦਰ ਭਰਾ, ਆਪਣਾ ਨਾਚ ਸਾਨੂੰ ਵੀ ਵਿਖਾ। ਅੱਜ ਸਭ ਖ਼ੁਸ਼ੀ ਮਨਾਉਣ ਆਏ ਹਨ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਬਾਂਦਰ ਨੇ ਛਾਲ ਮਾਰੀ, ਘੁੰਮਿਆ ਤੇ ਨੱਚਿਆ। ਜਾਨਵਰਾਂ ਨੇ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਤਾੜੀਆਂ ਮਾਰੀਆਂ।"
+    },
+    "s2-2": {
+      "speaker": "camel",
+      "pa": "ਇੰਨੀਆਂ ਤਾੜੀਆਂ ਸਿਰਫ਼ ਇਸ ਦੇ ਲਈ? ਮੈਂ ਵੀ ਇਸ ਵਰਗਾ ਨੱਚ ਸਕਦਾ ਹਾਂ। ਸ਼ਾਇਦ ਇਸ ਤੋਂ ਵੀ ਚੰਗਾ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਊਠ ਵਾਰੀ ਦੀ ਉਡੀਕ ਕੀਤੇ ਬਿਨਾਂ ਵਿਚਕਾਰ ਆ ਗਿਆ। ਉਸ ਨੇ ਬਾਂਦਰ ਵਾਂਗ ਪਿਛਲੀਆਂ ਲੱਤਾਂ ਉੱਤੇ ਖੜ੍ਹਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ।"
+    },
+    "s3-2": {
+      "speaker": "camel",
+      "pa": "ਹਟੋ ਭਈ, ਮੇਰਾ ਨਾਚ ਵੇਖੋ! ਜਿਹੜੀ ਛਾਲ ਬਾਂਦਰ ਨੇ ਮਾਰੀ, ਉਹ ਤਾਂ ਮੈਂ ਵੀ ਮਾਰ ਦਿਆਂਗਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਊਠ ਦਾ ਸੰਤੁਲਨ ਵਿਗੜ ਗਿਆ। ਸਾਰੇ ਪਿੱਛੇ ਹੋਏ। ਉਸ ਦਾ ਇੱਕ ਖੁਰ ਸ਼ੇਰ ਰਾਜੇ ਦੇ ਮੂੰਹ ਕੋਲੋਂ ਲੰਘਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "lion",
+      "pa": "ਬੱਸ, ਊਠ ਭਰਾ! ਕਿਸੇ ਨੂੰ ਸੱਟ ਲੱਗ ਸਕਦੀ ਸੀ। ਨਾਚ ਰੋਕ ਤੇ ਸਾਨੂੰ ਥੋੜ੍ਹੀ ਜਗ੍ਹਾ ਦੇ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਊਠ ਨੇ ਚਾਰੇ ਖੁਰ ਧਰਤੀ ਉੱਤੇ ਰੱਖੇ। ਜਾਨਵਰ ਨਾਰਾਜ਼ ਸਨ, ਇਸ ਲਈ ਉਹ ਜਸ਼ਨ ਤੋਂ ਚਲਾ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "camel",
+      "pa": "ਮੈਂ ਤਾੜੀਆਂ ਸੁਣਨ ਲਈ ਬਾਂਦਰ ਦੀ ਨਕਲ ਕੀਤੀ। ਮੈਨੂੰ ਪਹਿਲਾਂ ਪੁੱਛਣਾ ਅਤੇ ਹੋਰਨਾਂ ਦਾ ਧਿਆਨ ਰੱਖਣਾ ਚਾਹੀਦਾ ਸੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਕਿਸੇ ਤੋਂ ਸਿੱਖਣਾ ਚੰਗੀ ਗੱਲ ਹੈ, ਪਰ ਉਸ ਦੀ ਹਰ ਚੀਜ਼ ਦੀ ਨਕਲ ਕਰਨੀ ਜ਼ਰੂਰੀ ਨਹੀਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਆਪਣੀ ਖ਼ੂਬੀ ਲੱਭੋ ਅਤੇ ਮਿਹਨਤ ਨਾਲ ਨਿਖਾਰੋ। ਤਾੜੀਆਂ ਦੀ ਖ਼ਾਤਰ ਕਿਸੇ ਨੂੰ ਖ਼ਤਰੇ ਵਿੱਚ ਨਾ ਪਾਓ।"
+    }
+  }
+}
