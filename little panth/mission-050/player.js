@@ -43,6 +43,28 @@
     return type === 'text' ? response.text() : response.json();
   }
 
+  // Precompute a deterministic 10ms speech envelope from the decoded narration.
+  // This stays in sync during normal playback, scrubbing and video export.
+  function eagleEnvelope(buffer) {
+    if (!buffer || !buffer.length || !buffer.sampleRate) return null;
+    const step = 10, samples = Math.max(1, Math.round(buffer.sampleRate * step / 1000));
+    const channels = Array.from({length:buffer.numberOfChannels}, (_,i)=>buffer.getChannelData(i));
+    const rms = [];
+    for (let start=0; start<buffer.length; start+=samples) {
+      let sum=0, count=0;
+      for (const ch of channels) {
+        for (let j=start; j<Math.min(start+samples,ch.length); j+=4) { sum+=ch[j]*ch[j]; count++; }
+      }
+      rms.push(Math.sqrt(sum/Math.max(1,count)));
+    }
+    const sorted=rms.filter(v=>v>.002).sort((a,b)=>a-b);
+    const reference=Math.max(.012,sorted[Math.floor((sorted.length-1)*.88)]||0);
+    const floor=Math.max(.003,reference*.075);
+    const shape=rms.map(v=>Math.pow(Math.max(0,Math.min(1,(v-floor)/(reference-floor))),.65));
+    const values=shape.map((v,i)=>.58*v+.21*(shape[i-1]||0)+.21*(shape[i+1]||0));
+    return {step,values};
+  }
+
   function compile(data, voiceManifest, timings) {
     let episodeStart = 0;
     return data.scenes.map((entry, sceneIndex) => {
@@ -57,6 +79,7 @@
         const duration = buffer ? Math.round(buffer.duration * 1000) : Math.max(1550, line.pa.trim().split(/\s+/u).length * 455);
         const reading = makeReading(line.pa, duration, aligned ? timing.words : null);
         const record = { id, ...line, reading, duration, start, end: start + duration, aligned };
+        if (line.speaker === 'eagle') record.eagleEnvelope = eagleEnvelope(buffer);
         start = record.end + 185;
         return record;
       });
