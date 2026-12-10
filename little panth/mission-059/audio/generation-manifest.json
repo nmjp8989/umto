@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "1f6fd18736c8f7b617888430c3f0574a58212756e43720631a78d737f4b19f91",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਕਿਸਾਨ ਕੋਲ ਇੱਕ ਹੰਸਣੀ ਸੀ। ਹਰ ਸਵੇਰ ਉਹ ਆਲ੍ਹਣੇ ਵਿੱਚ ਇੱਕ ਚਮਕਦਾ ਸੋਨੇ ਦਾ ਆਂਡਾ ਦਿੰਦੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "40547e251da58671d185be30330187f94074374e6f0b2785a2ce3abefe3dc30d",
+    "voice": "Fenrir",
+    "text": "ਐਨਾ ਸੋਹਣਾ ਆਂਡਾ ਕਦੇ ਨਹੀਂ ਵੇਖਿਆ! ਇਸ ਨੂੰ ਵੇਚ ਕੇ ਘਰ ਲਈ ਸਮਾਨ ਲੈ ਆਵਾਂਗਾ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "6e24b303f26cd787e7caebee24ffabd6c723e37865dcf39cb517f814f7cad4a3",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਆਂਡਾ ਮੰਡੀ ਵਿੱਚ ਵੇਚਦਾ ਸੀ। ਘਰ ਦਾ ਖ਼ਰਚ ਚੱਲਣ ਲੱਗਾ ਤੇ ਕੁਝ ਪੈਸੇ ਬਚਣ ਲੱਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "14654461a600b2408976b86da585090abff97a6f448f5823cd3215667d3c3788",
+    "voice": "Fenrir",
+    "text": "ਪਹਿਲਾਂ ਮੈਂ ਇੱਕ ਆਂਡੇ ਨਾਲ ਖ਼ੁਸ਼ ਸੀ। ਹੁਣ ਮੈਨੂੰ ਇੱਕ ਦੀ ਥਾਂ ਕਈ ਆਂਡੇ ਚਾਹੀਦੇ ਹਨ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "232bad747039fdd2e3f8024817f2f014dfd478013cdc97100c746f9c74b02c20",
+    "voice": "Aoede",
+    "text": "ਆਪਣੇ ਸਾਰੇ ਪੈਸੇ ਗਿਣਦਿਆਂ ਕਿਸਾਨ ਨੇ ਸੋਚਿਆ ਕਿ ਹੰਸਣੀ ਕੋਲ ਜ਼ਰੂਰ ਬਹੁਤ ਸਾਰੇ ਆਂਡੇ ਲੁਕੇ ਹੋਏ ਹੋਣਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "1c51477b01d2f42df664bd250e9892351edc9ee9ebfd948738e816913f6b15b7",
+    "voice": "Fenrir",
+    "text": "ਜੇ ਮੈਂ ਸਾਰੇ ਆਂਡੇ ਅੱਜ ਹੀ ਲੈ ਲਵਾਂ, ਤਾਂ ਮੈਨੂੰ ਕੱਲ੍ਹ ਦੀ ਉਡੀਕ ਨਹੀਂ ਕਰਨੀ ਪਵੇਗੀ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "ddcac167b4f4ab2bc8e67b0152b418d966725c8e69d5e0546eb51e9ffb153b64",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਹੰਸਣੀ ਨੂੰ ਫੜਨ ਵਧਿਆ। ਉਹ ਡਰ ਗਈ, ਖੁੱਲ੍ਹੇ ਫਾਟਕ ਵਿੱਚੋਂ ਨਿਕਲੀ ਤੇ ਛੱਪੜ ਵੱਲ ਉੱਡ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "50e39279161cb138823cd03e01f8edc34aeb996b6f14cc9cc419578efec7d148",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਪਿੱਛੇ ਭੱਜਿਆ, ਪਰ ਉਹ ਦੂਜੇ ਕੰਢੇ ਬੈਠ ਗਈ। ਉਸ ਨੇ ਪਿੱਛੇ ਵੇਖਿਆ, ਪਰ ਵਾਪਸ ਨਹੀਂ ਆਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "d53d41ab9419fc9079793e2d106b405a40b66b141e63a0af68b88262578223d2",
+    "voice": "Aoede",
+    "text": "ਅਗਲੀ ਸਵੇਰ ਕਿਸਾਨ ਨੇ ਆਲ੍ਹਣਾ ਵੇਖਿਆ। ਨਾ ਹੰਸਣੀ ਸੀ, ਨਾ ਉਹ ਆਂਡਾ ਜੋ ਰੋਜ਼ ਮਿਲਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "cb9fdfc1ae42c180427d7d853b58a0641f652601e69ccb89afd0c1e601da984c",
+    "voice": "Fenrir",
+    "text": "ਮੈਂ ਹੋਰ ਲੈਣ ਦੇ ਚੱਕਰ ਵਿੱਚ ਉਸ ਨੂੰ ਡਰਾ ਦਿੱਤਾ। ਕਾਸ਼ ਮੈਂ ਉਸ ਦਾ ਖ਼ਿਆਲ ਰੱਖਿਆ ਹੁੰਦਾ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "ac187284e8c5eeb60a7576cb21019e46c1469cb8906edb09c70a58ab9468d40b",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਛੱਪੜ ਕੰਢੇ ਦਾਣੇ ਰੱਖ ਕੇ ਘਰ ਪਰਤਿਆ। ਉਸ ਨੇ ਹੰਸਣੀ ਨੂੰ ਤੰਗ ਨਹੀਂ ਕੀਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "ad77b0de8e02008cc06e00fe9f957c3b4b520ebf4bcbf0477cecd7e6bb044089",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਜੋ ਮਿਲਦਾ ਹੈ ਉਸ ਦੀ ਕਦਰ ਕਰੋ। ਹੋਰ ਲੈਣ ਦੇ ਲਾਲਚ ਵਿੱਚ ਆਪਣਾ ਹਾਸਲ ਵੀ ਗੁਆ ਸਕਦੇ ਹੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
