@@ -1,0 +1,166 @@
+{
+  "mission": 66,
+  "title": "ਨਿੱਕੀ ਛਛੂੰਦਰ ਤੇ ਉਸ ਦੀ ਮਾਂ",
+  "englishTitle": "The Mole and His Mother",
+  "score": "orchard",
+  "source": {
+    "title": "The Mole and His Mother",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/142.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mole": "Mole",
+    "mother": "Mother"
+  },
+  "scenes": [
+    {
+      "id": "burrow",
+      "title": "At home underground",
+      "review": "Wide cutaway of cozy dirt burrow. Mama x810, small mole x410 at edge of lamplight; big shovel-like forepaws, discreet tiny eyes.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Mother proposes a test",
+      "review": "Book two-shot, tray centered x620, eyes and hands separated; keep real pebble on distant shelf, not on tray.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "guess",
+      "title": "A quick guess",
+      "review": "Insert at x630: pale amber resin on tray versus real gray pebble on a shelf. Small mole leans in but no sniff yet.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "smell",
+      "title": "Try another way",
+      "review": "Book view, mama points to tray; little mole approaches resin nose first, paws planted clear of tray; brief scent curl, not smoke.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "admit",
+      "title": "It's okay to say you don't know",
+      "review": "Close on face changing from smug to surprised to warm smile. Mother maintains neutral respectful expression, not mockery.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Test before you boast",
+      "review": "Book pullback. Small mole independently sniffs tray and touches safe stone, then compares. Both labels optional only after reveal.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਨਿੱਕੀ ਛਛੂੰਦਰ ਧਰਤੀ ਹੇਠ ਆਪਣੀ ਮਾਂ ਨਾਲ ਰਹਿੰਦੀ ਸੀ। ਉਸ ਨੂੰ ਘੱਟ ਦਿਸਦਾ ਸੀ, ਪਰ ਉਹ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸੁੰਘ ਲੈਂਦੀ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "mole",
+      "pa": "ਮਾਂ, ਮੈਨੂੰ ਤਾਂ ਸਭ ਕੁਝ ਦਿਸਦਾ ਹੈ! ਚੀਜ਼ਾਂ ਨੇੜਿਓਂ ਪਛਾਣਨ ਦੀ ਮੈਨੂੰ ਕੋਈ ਲੋੜ ਨਹੀਂ।"
+    },
+    "s2-1": {
+      "speaker": "mother",
+      "pa": "ਚੰਗਾ ਧੀਏ, ਇੱਕ ਖੇਡ ਖੇਡੀਏ। ਮੈਂ ਤੇਰੇ ਅੱਗੇ ਕੁਝ ਰੱਖਾਂਗੀ। ਧਿਆਨ ਨਾਲ ਦੱਸੀਂ ਕਿ ਇਹ ਕੀ ਹੈ।"
+    },
+    "s2-2": {
+      "speaker": "narrator",
+      "pa": "ਮਾਂ ਨੇ ਲੋਬਾਨ ਦਾ ਇੱਕ ਟੁਕੜਾ ਲਿਆ। ਲੋਬਾਨ ਵਿੱਚੋਂ ਮਿੱਠੀ ਜਿਹੀ ਖ਼ੁਸ਼ਬੂ ਆਉਂਦੀ ਸੀ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਨਿੱਕੀ ਛਛੂੰਦਰ ਨੇ ਅੱਖਾਂ ਸੁੰਗੇੜ ਕੇ ਝਾਤੀ ਮਾਰੀ। ਫਿਰ ਬਿਨਾਂ ਸੁੰਘੇ ਹੀ ਛੇਤੀ ਨਾਲ ਜਵਾਬ ਦਿੱਤਾ।"
+    },
+    "s3-2": {
+      "speaker": "mole",
+      "pa": "ਇਹ ਤਾਂ ਨਿੱਕਾ ਜਿਹਾ ਪੱਥਰ ਹੈ! ਵੇਖਿਆ ਮਾਂ, ਮੈਂ ਇਸ ਨੂੰ ਦੂਰੋਂ ਹੀ ਪਛਾਣ ਲਿਆ।"
+    },
+    "s4-1": {
+      "speaker": "mother",
+      "pa": "ਨਹੀਂ ਧੀਏ, ਇਹ ਪੱਥਰ ਨਹੀਂ, ਲੋਬਾਨ ਹੈ। ਅੱਖਾਂ ਦੇ ਨਾਲ ਆਪਣੀ ਨੱਕ ਦੀ ਮਦਦ ਵੀ ਲੈ ਕੇ ਵੇਖ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਇਸ ਵਾਰੀ ਉਸ ਨੇ ਟੁਕੜਾ ਸੁੰਘਿਆ। ਲੋਬਾਨ ਦੀ ਖ਼ੁਸ਼ਬੂ ਉਸ ਨੂੰ ਝੱਟ ਆ ਗਈ।"
+    },
+    "s5-1": {
+      "speaker": "mole",
+      "pa": "ਹਾਂ ਮਾਂ, ਪੱਥਰ ਵਿੱਚੋਂ ਇਹੋ ਜਿਹੀ ਖ਼ੁਸ਼ਬੂ ਨਹੀਂ ਆਉਂਦੀ। ਮੈਂ ਆਪਣੀ ਗੱਲ ਸਹੀ ਸਾਬਤ ਕਰਨੀ ਚਾਹੁੰਦੀ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "mother",
+      "pa": "ਧੀਏ, ਹਰ ਵਾਰੀ ਸਹੀ ਹੋਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਆਪਣੀ ਗ਼ਲਤੀ ਮੰਨ ਲੈਣਾ ਅਤੇ ਫਿਰ ਸਿੱਖਣਾ ਚੰਗੀ ਗੱਲ ਹੈ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਜੇ ਕਿਸੇ ਚੀਜ਼ ਬਾਰੇ ਪਤਾ ਨਾ ਹੋਵੇ, ਤਾਂ ਹੰਕਾਰ ਕਰਨ ਦੀ ਥਾਂ ਉਸ ਨੂੰ ਧਿਆਨ ਨਾਲ ਪਰਖੋ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਜਦੋਂ ਅਸੀਂ ਪੁੱਛਦੇ ਹਾਂ ਤੇ ਧਿਆਨ ਦਿੰਦੇ ਹਾਂ, ਸਾਨੂੰ ਨਵੀਂ ਗੱਲ ਸਿੱਖਣ ਦਾ ਮੌਕਾ ਮਿਲਦਾ ਹੈ।"
+    }
+  }
+}
