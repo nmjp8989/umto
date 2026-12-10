@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "0f21a319efb27d418df722c18cec95cabe8b5767d6285c2eca05353d56003fac",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਲੂੰਬੜ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਲੰਘ ਰਿਹਾ ਸੀ। ਅਚਾਨਕ ਉਸ ਦੀ ਪੂਛ ਇੱਕ ਪੁਰਾਣੇ ਫੰਦੇ ਵਿੱਚ ਫਸ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "c538e7ca2f8f93a7ccea4240749eec95db3771fa084c58e713d6acc76d887b2e",
+    "voice": "Aoede",
+    "text": "ਉਹ ਬੜੀ ਮੁਸ਼ਕਲ ਨਾਲ ਬਾਹਰ ਨਿਕਲਿਆ, ਪਰ ਉਸ ਨੂੰ ਆਪਣੀ ਸੋਹਣੀ ਪੂਛ ਪਿੱਛੇ ਛੱਡਣੀ ਪਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "cb4dec84cf60379b4b18aee0c4a7931be1478b0809757a5a113124b3049b24eb",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜ ਕਈ ਦਿਨ ਸਾਥੀਆਂ ਤੋਂ ਦੂਰ ਰਿਹਾ। ਉਸ ਨੂੰ ਡਰ ਸੀ ਕਿ ਸਾਰੇ ਉਸ ਉੱਤੇ ਹੱਸਣਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "33a5150ab85cf636ba7f8ee5a6c92efc0acb5fb0fa5008fe15bf4ca9be8fa1c1",
+    "voice": "Kore",
+    "text": "ਜੇ ਕਿਸੇ ਦੀ ਪੂਛ ਨਾ ਹੋਵੇ, ਤਾਂ ਮੇਰੇ ਵੱਲ ਕੌਣ ਵੇਖੇਗਾ? ਮੈਨੂੰ ਸਭ ਨੂੰ ਮਨਾਉਣਾ ਪਵੇਗਾ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "1cddc512c2f299a9da4e7969cfa9673d8ba807385f5b0f0a1b1cb70eda5d01fe",
+    "voice": "Aoede",
+    "text": "ਉਸ ਨੇ ਲੂੰਬੜਾਂ ਨੂੰ ਮੈਦਾਨ ਵਿੱਚ ਸੱਦਿਆ ਤੇ ਕਿਹਾ ਕਿ ਉਸ ਨੂੰ ਜ਼ਰੂਰੀ ਗੱਲ ਦੱਸਣੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "8e081a76ad829e4796baed7efa260ce878e8c1c950d08d42cf2ef128aebea9f5",
+    "voice": "Kore",
+    "text": "ਪੂਛ ਦਾ ਕੀ ਫ਼ਾਇਦਾ? ਇਹ ਝਾੜੀਆਂ ਵਿੱਚ ਅਟਕ ਜਾਂਦੀ ਹੈ। ਮੇਰੀ ਸਲਾਹ ਹੈ ਕਿ ਤੁਸੀਂ ਵੀ ਪੂਛਾਂ ਛੱਡੋ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "072379329e820fc54e1a754f0eba0d1660c5ee3aa25e0409b428967cb17b2249",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਬਜ਼ੁਰਗ ਲੂੰਬੜ ਨੇ ਗੱਲ ਧਿਆਨ ਨਾਲ ਸੁਣੀ। ਕੁਝ ਚਿਰ ਬਾਅਦ ਉਹ ਅੱਗੇ ਆਇਆ ਤੇ ਪਿਆਰ ਨਾਲ ਬੋਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "16af2775e36f9700d0c449d48bd13a2047058e8b73f93690c58373165c4f7d4b",
+    "voice": "Charon",
+    "text": "ਦੋਸਤ, ਇੱਕ ਵਾਰੀ ਪਾਸਾ ਮੋੜ ਕੇ ਦੱਸੀਂ। ਤੂੰ ਸਾਡੀ ਭਲਾਈ ਲਈ ਕਹਿ ਰਿਹਾ ਹੈਂ ਜਾਂ ਆਪਣੇ ਲਈ?",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "c0cb7b69e34f6fd7f8a336ca206024ac034ecb9302601a6f934300fc6e2f6861",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜ ਨੇ ਪਾਸਾ ਮੋੜਿਆ। ਸਾਰਿਆਂ ਨੂੰ ਪਤਾ ਲੱਗ ਗਿਆ ਕਿ ਉਹ ਕਈ ਦਿਨਾਂ ਤੋਂ ਕਿਉਂ ਲੁਕਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "4b2fe58c2baa258c94ac5e7c84f8d01d2c8573cfd1d046f678415cf5da1bd7a8",
+    "voice": "Kore",
+    "text": "ਮੇਰੀ ਪੂਛ ਫੰਦੇ ਵਿੱਚ ਰਹਿ ਗਈ। ਮੈਨੂੰ ਡਰ ਸੀ ਤੁਸੀਂ ਹੱਸੋਗੇ। ਮੈਂ ਤੁਹਾਨੂੰ ਮਨਾਉਣ ਲੱਗ ਪਿਆ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "6e91a1e50724caae69c397f7b67b5ebb3ecae200bd5812a99642c45d2bc5076a",
+    "voice": "Charon",
+    "text": "ਪੂਛ ਹੋਵੇ ਜਾਂ ਨਾ ਹੋਵੇ, ਤੂੰ ਸਾਡਾ ਸਾਥੀ ਹੈਂ। ਸਾਨੂੰ ਤੇਰੇ ਵਰਗਾ ਬਣਨ ਦੀ ਲੋੜ ਨਹੀਂ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "28588adb3ed8045ca7c44c8061c8fa9208104d7c4eccf41254ee6c7791c44c16",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਸੋਚੋ ਕਿ ਸਲਾਹ ਕਿਸ ਦੇ ਭਲੇ ਲਈ ਹੈ। ਆਪਣੀ ਝਿਜਕ ਲੁਕਾਉਣ ਲਈ ਦੂਜਿਆਂ ਨੂੰ ਨਾ ਬਦਲੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
