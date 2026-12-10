@@ -1,0 +1,165 @@
+{
+  "mission": 57,
+  "title": "ਗਧਾ ਤੇ ਲੂਣ ਦੀਆਂ ਬੋਰੀਆਂ",
+  "englishTitle": "The Donkey and the Load of Salt",
+  "score": "orchard",
+  "source": {
+    "title": "The Donkey and the Load of Salt",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/055.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "donkey": "Donkey"
+  },
+  "scenes": [
+    {
+      "id": "ford",
+      "title": "Ford",
+      "review": "Dry approach, shallow ford and far bank in one view; merchant and donkey approach with full salt sacks.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "slip",
+      "title": "Slip",
+      "review": "Hoof slips on slick rock; splash at contact; donkey stands on far bank with slackened sacks.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "trick",
+      "title": "Trick",
+      "review": "Next morning same route; donkey checks the merchant and deliberately lowers sacks; salt clouds water.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "switch",
+      "title": "Switch",
+      "review": "At shop merchant swaps sacks for two open woven baskets with visibly dry sponges.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "soak",
+      "title": "Soak",
+      "review": "Donkey dips baskets; show sponges darkening and water dripping on recovery, before slower steps.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Lesson",
+      "review": "On far bank merchant wrings one sponge over stream; donkey compares the loads and calmly walks home.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਵਪਾਰੀ ਲੂਣ ਦੀਆਂ ਦੋ ਭਰੀਆਂ ਬੋਰੀਆਂ ਗਧੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਲੱਦ ਕੇ ਘਰ ਮੁੜ ਰਿਹਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਰਾਹ ਵਿੱਚ ਇੱਕ ਨਦੀ ਸੀ। ਪਾਣੀ ਘੱਟ ਸੀ, ਇਸ ਲਈ ਉਹ ਅਕਸਰ ਇੱਥੋਂ ਪਾਰ ਲੰਘਦੇ ਸਨ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਨਦੀ ਵਿੱਚ ਚਿਕਣੇ ਪੱਥਰ ਉੱਤੇ ਗਧੇ ਦਾ ਖੁਰ ਤਿਲਕਿਆ ਤੇ ਉਹ ਪਾਣੀ ਵਿੱਚ ਡਿੱਗ ਪਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "donkey",
+      "pa": "ਬੋਰੀਆਂ ਹੁਣ ਬਹੁਤ ਹਲਕੀਆਂ ਹਨ! ਲੱਗਦਾ ਹੈ ਪਾਣੀ ਨੇ ਮੇਰਾ ਅੱਧਾ ਭਾਰ ਹੀ ਲਾਹ ਦਿੱਤਾ ਹੈ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਅਗਲੇ ਦਿਨ ਫਿਰ ਲੂਣ ਲੈ ਕੇ ਆਏ। ਗਧਾ ਇਸ ਵਾਰ ਜਾਣ ਬੁੱਝ ਕੇ ਪਾਣੀ ਵਿੱਚ ਬੈਠ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "narrator",
+      "pa": "ਲੂਣ ਫਿਰ ਘੁਲ ਗਿਆ। ਗਧਾ ਖ਼ੁਸ਼ ਹੋਇਆ, ਪਰ ਵਪਾਰੀ ਨੇ ਵੇਖਿਆ ਕਿ ਉਸ ਦਾ ਖੁਰ ਨਹੀਂ ਤਿਲਕਿਆ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਵਪਾਰੀ ਉਸ ਨੂੰ ਦੁਕਾਨ ਲੈ ਗਿਆ ਤੇ ਬੋਰੀਆਂ ਦੀ ਥਾਂ ਦੋ ਟੋਕਰੀਆਂ ਵਿੱਚ ਸੁੱਕੇ ਸਪੰਜ ਲੱਦੇ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "pa": "ਇਹ ਤਾਂ ਪਹਿਲਾਂ ਹੀ ਹਲਕੇ ਹਨ। ਨਦੀ ਵਿੱਚ ਬੈਠਾਂਗਾ ਤਾਂ ਸ਼ਾਇਦ ਭਾਰ ਹੋਰ ਵੀ ਘਟ ਜਾਵੇਗਾ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਗਧਾ ਫਿਰ ਪਾਣੀ ਵਿੱਚ ਬੈਠਿਆ। ਇਸ ਵਾਰ ਸਪੰਜਾਂ ਨੇ ਪਾਣੀ ਸੋਖ ਲਿਆ ਤੇ ਟੋਕਰੀਆਂ ਭਾਰੀਆਂ ਹੋ ਗਈਆਂ।"
+    },
+    "s5-2": {
+      "speaker": "donkey",
+      "pa": "ਹਾਏ! ਜਿਸ ਤਰੀਕੇ ਨਾਲ ਲੂਣ ਦਾ ਭਾਰ ਘਟਿਆ ਸੀ, ਉਸੇ ਨੇ ਅੱਜ ਮੇਰਾ ਭਾਰ ਵਧਾ ਦਿੱਤਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਕੰਢੇ ਉੱਤੇ ਵਪਾਰੀ ਨੇ ਸਪੰਜ ਨਿਚੋੜਿਆ। ਗਧੇ ਨੂੰ ਸਮਝ ਆਈ ਕਿ ਸਪੰਜ ਤੇ ਲੂਣ ਇੱਕੋ ਜਿਹੇ ਨਹੀਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਇੱਕ ਤਰੀਕਾ ਹਰ ਕੰਮ ਲਈ ਠੀਕ ਨਹੀਂ ਹੁੰਦਾ। ਵੇਖੋ ਕੀ ਬਦਲਿਆ ਹੈ, ਫਿਰ ਸੋਚ ਕੇ ਕੰਮ ਕਰੋ।"
+    }
+  }
+}
