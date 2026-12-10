@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "0dd9da1e8ccbe8b79aa1c9a4bdfb7ffb25a447a1562037f973ff2595af97d0ba",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਹਰੀ ਭਰੀ ਵਾਦੀ ਵਿੱਚ ਇੱਕ ਕੱਛੂਆ ਰਹਿੰਦਾ ਸੀ। ਉਹ ਹਰ ਰੋਜ਼ ਘਾਹ ਵਿੱਚ ਹੌਲੀ ਹੌਲੀ ਤੁਰਦਾ ਅਤੇ ਅਸਮਾਨ ਵਿੱਚ ਉੱਡਦੇ ਪੰਛੀਆਂ ਨੂੰ ਵੇਖਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "dcbe83295aee4f5d136ff2a312a22789a40567d967c113f2353967ddfb656f34",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਉਸ ਨੇ ਇੱਕ ਬਾਜ਼ ਨੂੰ ਉੱਚੇ ਅਸਮਾਨ ਵਿੱਚ ਖੰਭ ਫੈਲਾ ਕੇ ਉੱਡਦਿਆਂ ਵੇਖਿਆ। ਕੱਛੂਏ ਦੇ ਮਨ ਵਿੱਚ ਵੀ ਉੱਡਣ ਦੀ ਇੱਛਾ ਜਾਗ ਪਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "46d5a656889968da5f765ec6a0f6fe57c113a8bd67cdc51ec17e919c27ee1a15",
+    "voice": "Orus",
+    "text": "ਬਾਜ਼ ਭਰਾ, ਤੁਸੀਂ ਕਿੰਨੀ ਆਸਾਨੀ ਨਾਲ ਅਸਮਾਨ ਵਿੱਚ ਉੱਡਦੇ ਹੋ। ਮੇਰੀ ਵੀ ਬਹੁਤ ਇੱਛਾ ਹੈ ਕਿ ਮੈਂ ਉੱਡ ਸਕਾਂ। ਕੀ ਤੁਸੀਂ ਮੈਨੂੰ ਉੱਡਣਾ ਸਿਖਾ ਸਕਦੇ ਹੋ?",
+    "speaker": "tortoise",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "71576aff734ac85a35c7caeb66164d2cba9e943575ef55530d3ff9fdadcc8d75",
+    "voice": "Charon",
+    "text": "ਪਿਆਰੇ ਮਿੱਤਰ, ਮੇਰੇ ਕੋਲ ਉੱਡਣ ਲਈ ਖੰਭ ਹਨ, ਪਰ ਤੇਰੇ ਕੋਲ ਖੰਭ ਨਹੀਂ ਹਨ। ਤੇਰੇ ਪੈਰ ਅਤੇ ਮਜ਼ਬੂਤ ਖੋਲ ਤੈਨੂੰ ਧਰਤੀ ਉੱਤੇ ਸੁਰੱਖਿਅਤ ਰੱਖਦੇ ਹਨ।",
+    "speaker": "eagle",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "53b744a4b8a879979bb9704a79406b49777c9f174b1b34b9687190b57ce3b262",
+    "voice": "Charon",
+    "text": "ਹਰ ਜੀਵ ਦੀ ਆਪਣੀ ਇੱਕ ਖ਼ਾਸੀਅਤ ਹੁੰਦੀ ਹੈ। ਜੇ ਤੂੰ ਬਿਨਾਂ ਖੰਭਾਂ ਦੇ ਉੱਡਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੇਂਗਾ ਤਾਂ ਤੈਨੂੰ ਸੱਟ ਲੱਗ ਸਕਦੀ ਹੈ।",
+    "speaker": "eagle",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "09f1c310c69ae285d60eef3a47c661db17f73aa366aa16b50a4b08afb1880bef",
+    "voice": "Orus",
+    "text": "ਮੈਂ ਤੁਹਾਡੀ ਗੱਲ ਸਮਝਦਾ ਹਾਂ, ਪਰ ਮੈਨੂੰ ਇੱਕ ਵਾਰ ਅਸਮਾਨ ਵਿੱਚ ਜਾਣ ਦਾ ਅਨੁਭਵ ਕਰਨਾ ਹੈ। ਤੁਸੀਂ ਮੈਨੂੰ ਥੋੜ੍ਹਾ ਜਿਹਾ ਉੱਪਰ ਲੈ ਚੱਲੋ।",
+    "speaker": "tortoise",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "f339eaf49ced26f8ae841e05417fbe2489e21d4d18d3ce6495b96d121a569478",
+    "voice": "Aoede",
+    "text": "ਬਾਜ਼ ਨੇ ਕਿਹਾ ਕਿ ਉਹ ਕੱਛੂਏ ਨੂੰ ਸਿਰਫ਼ ਥੋੜ੍ਹੀ ਉਚਾਈ ਤੱਕ ਲੈ ਜਾਵੇਗਾ। ਉਸ ਨੇ ਕੱਛੂਏ ਦੇ ਖੋਲ ਨੂੰ ਧਿਆਨ ਨਾਲ ਫੜਿਆ ਅਤੇ ਉੱਡਣ ਲੱਗ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "8fe57c180e8ecf00bed8477b02744093e9a89e9d15198c157e6fcbb3b31734e6",
+    "voice": "Aoede",
+    "text": "ਪਹਿਲਾਂ ਕੱਛੂਆ ਬਹੁਤ ਖ਼ੁਸ਼ ਹੋਇਆ। ਪਰ ਜਦੋਂ ਉਸ ਦੇ ਪੈਰ ਧਰਤੀ ਤੋਂ ਉੱਪਰ ਉੱਠੇ ਅਤੇ ਉਸ ਨੇ ਹੇਠਾਂ ਵੇਖਿਆ ਤਾਂ ਉਸ ਨੂੰ ਡਰ ਲੱਗਣ ਲੱਗ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "a7a1ff0edaf76ae194dc2ab23dbffccfa9d8fd55c3b083e362cbb91188b3d3a0",
+    "voice": "Orus",
+    "text": "ਬਾਜ਼ ਭਰਾ, ਮੈਨੂੰ ਹੁਣ ਹੇਠਾਂ ਉਤਾਰ ਦਿਓ ਜੀ। ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ ਕਿ ਉੱਡਣਾ ਮੇਰੇ ਲਈ ਸੌਖਾ ਨਹੀਂ ਹੈ। ਧਰਤੀ ਉੱਤੇ ਤੁਰਨਾ ਹੀ ਚੰਗਾ ਹੈ।",
+    "speaker": "tortoise",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "df66c70b00a42612e7f82412cbe208e402ea6bf57e15c6a7e19be0156cef26b9",
+    "voice": "Aoede",
+    "text": "ਬਾਜ਼ ਨੇ ਕੱਛੂਏ ਨੂੰ ਹੌਲੀ ਹੌਲੀ ਹੇਠਾਂ ਉਤਾਰ ਦਿੱਤਾ। ਕੱਛੂਏ ਨੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ ਅਤੇ ਬਾਜ਼ ਦਾ ਬਹੁਤ ਧੰਨਵਾਦ ਕੀਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "e4022472f0b8c3702138749ffbc8e5c59e5d28c1bc8e4802c8bcf19c6938b9c1",
+    "voice": "Aoede",
+    "text": "ਉਸ ਦਿਨ ਤੋਂ ਕੱਛੂਆ ਆਪਣੀ ਹੌਲੀ ਚਾਲ ਤੋਂ ਕਦੇ ਉਦਾਸ ਨਹੀਂ ਹੋਇਆ। ਉਸ ਨੇ ਆਪਣੀ ਮਜ਼ਬੂਤ ਢਾਲ ਵਰਗੇ ਖੋਲ ਅਤੇ ਆਪਣੇ ਪੈਰਾਂ ਦੀ ਕਦਰ ਕਰਨੀ ਸਿੱਖ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "c5549f11315b5e2f7939cb928eb270afeed540dfdd9544e323efe724e0403a4e",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਨਵੀਆਂ ਗੱਲਾਂ ਸਿੱਖਣ ਦੀ ਇੱਛਾ ਰੱਖਣਾ ਚੰਗੀ ਗੱਲ ਹੈ। ਪਰ ਆਪਣੀ ਸਮਰੱਥਾ ਨੂੰ ਸਮਝੋ, ਖ਼ਤਰੇ ਤੋਂ ਬਚੋ ਅਤੇ ਸਿਆਣੇ ਮਿੱਤਰਾਂ ਦੀ ਚੰਗੀ ਸਲਾਹ ਨੂੰ ਧਿਆਨ ਨਾਲ ਸੁਣੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
