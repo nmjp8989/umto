@@ -1,0 +1,165 @@
+{
+  "mission": 55,
+  "title": "ਅਬਾਬੀਲ ਤੇ ਕਾਂ",
+  "englishTitle": "The Swallow and the Crow",
+  "score": "orchard",
+  "source": {
+    "title": "The Swallow and the Crow",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Punjabi expansion of the classic fable about beauty and winter hardiness. The swallow's migration and crow's winter survival illustrate different strengths without making either bird inferior."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "swallow": "Swallow",
+    "crow": "Crow"
+  },
+  "scenes": [
+    {
+      "id": "spring",
+      "title": "A bright spring morning",
+      "review": "Establish the orchard, distant barn and river. Follow a swallow sweeping over the water, then landing on the right branch opposite a crow. Both birds look around and blink.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "boast",
+      "title": "The swallow shows her wings",
+      "review": "Medium shot of the swallow speaking, followed by a short flight display. The crow watches calmly. Show the distinctive swallow tail and wing movements.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ],
+      "layout": "cinema",
+      "caption": "bottom"
+    },
+    {
+      "id": "autumn",
+      "title": "The weather changes",
+      "review": "Warm colors replace green leaves as autumn arrives. Follow drifting leaves, the crow hopping along its branch, and the swallow looking toward the open sky.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ],
+      "layout": "cinema",
+      "caption": "bottom"
+    },
+    {
+      "id": "winter",
+      "title": "Different ways of surviving",
+      "review": "The swallow flies away across the valley as the crow remains. Snow settles on the orchard. The crow flaps onto a sheltered lower branch and finds food nearby.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    },
+    {
+      "id": "return",
+      "title": "The friends meet again",
+      "review": "Snow melts and spring foliage returns. The swallow glides into the orchard, banks and lands. Cut between the two birds as the swallow acknowledges their different strengths.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ],
+      "layout": "cinema",
+      "caption": "bottom"
+    },
+    {
+      "id": "moral",
+      "title": "Every bird has a gift",
+      "review": "Both birds take flight together over the orchard, with their different wingbeats. A smooth pullback shows the valley in spring.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਬਸੰਤ ਰੁੱਤ ਵਿੱਚ ਇੱਕ ਸੋਹਣੇ ਬਾਗ਼ ਦੇ ਰੁੱਖ ਉੱਤੇ ਇੱਕ ਕਾਂ ਰਹਿੰਦਾ ਸੀ। ਇੱਕ ਦਿਨ ਇੱਕ ਅਬਾਬੀਲ ਪੰਛੀ ਉੱਡਦੀ ਹੋਈ ਉੱਥੇ ਆਈ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਦੇ ਖੰਭ ਬਹੁਤ ਸੋਹਣੇ ਸਨ ਅਤੇ ਉਸ ਦੀ ਪੂਛ ਦੋ ਹਿੱਸਿਆਂ ਵਿੱਚ ਵੰਡੀ ਹੋਈ ਸੀ। ਉਹ ਹਵਾ ਵਿੱਚ ਚੱਕਰ ਲਾ ਕੇ ਕਾਂ ਦੇ ਨੇੜੇ ਟਾਹਣੀ ਉੱਤੇ ਬੈਠ ਗਈ।"
+    },
+    "s2-1": {
+      "speaker": "swallow",
+      "pa": "ਕਾਂ ਭਰਾ, ਮੇਰੇ ਸੋਹਣੇ ਖੰਭ ਅਤੇ ਮੇਰੀ ਪੂਛ ਵੇਖੋ! ਮੈਂ ਹਵਾ ਵਿੱਚ ਕਿੰਨੀ ਛੇਤੀ ਉੱਡ ਸਕਦੀ ਹਾਂ। ਕੀ ਤੁਹਾਨੂੰ ਨਹੀਂ ਲੱਗਦਾ ਕਿ ਮੈਂ ਤੁਹਾਡੇ ਨਾਲੋਂ ਵੱਧ ਸੋਹਣੀ ਹਾਂ?"
+    },
+    "s2-2": {
+      "speaker": "crow",
+      "pa": "ਤੇਰੇ ਖੰਭ ਸੱਚਮੁੱਚ ਸੋਹਣੇ ਹਨ, ਭੈਣੇ। ਪਰ ਕਿਸੇ ਪੰਛੀ ਦੀ ਕਦਰ ਸਿਰਫ਼ ਉਸ ਦੀ ਸੁੰਦਰਤਾ ਨਾਲ ਨਹੀਂ ਕਰਨੀ ਚਾਹੀਦੀ। ਹਰ ਪੰਛੀ ਦੀ ਆਪਣੀ ਇੱਕ ਖ਼ਾਸੀਅਤ ਹੈ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਸਮਾਂ ਬੀਤਦਾ ਗਿਆ ਅਤੇ ਪਤਝੜ ਆ ਗਈ। ਰੁੱਖਾਂ ਦੇ ਪੱਤੇ ਪੀਲੇ ਹੋ ਕੇ ਝੜਨ ਲੱਗੇ। ਹਵਾ ਠੰਢੀ ਹੋ ਗਈ ਅਤੇ ਕੀੜੇ ਵੀ ਘੱਟ ਦਿਸਣ ਲੱਗੇ।"
+    },
+    "s3-2": {
+      "speaker": "swallow",
+      "pa": "ਹੁਣ ਇੱਥੇ ਠੰਢ ਵਧ ਰਹੀ ਹੈ ਅਤੇ ਮੈਨੂੰ ਭੋਜਨ ਲੱਭਣਾ ਔਖਾ ਹੋ ਰਿਹਾ ਹੈ। ਮੈਂ ਗਰਮ ਇਲਾਕੇ ਵੱਲ ਉੱਡ ਜਾਵਾਂਗੀ ਅਤੇ ਬਸੰਤ ਵਿੱਚ ਵਾਪਸ ਆਵਾਂਗੀ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਅਬਾਬੀਲ ਨੇ ਆਪਣੇ ਖੰਭ ਫੈਲਾਏ ਅਤੇ ਗਰਮ ਇਲਾਕੇ ਵੱਲ ਉੱਡ ਗਈ। ਸਰਦੀ ਆਈ ਤਾਂ ਬਾਗ਼ ਵਿੱਚ ਬਰਫ਼ ਪੈਣ ਲੱਗੀ, ਪਰ ਕਾਂ ਉੱਥੇ ਹੀ ਰਿਹਾ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਕਾਂ ਨੇ ਹਵਾ ਤੋਂ ਬਚਣ ਲਈ ਇੱਕ ਸੁਰੱਖਿਅਤ ਥਾਂ ਚੁਣੀ। ਉਹ ਆਪਣੇ ਲਈ ਭੋਜਨ ਲੱਭਦਾ ਰਿਹਾ ਅਤੇ ਠੰਢੀ ਰੁੱਤ ਵਿੱਚ ਵੀ ਆਪਣੇ ਆਪ ਨੂੰ ਸੰਭਾਲਦਾ ਰਿਹਾ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਜਦੋਂ ਬਸੰਤ ਮੁੜ ਆਈ ਤਾਂ ਅਬਾਬੀਲ ਵੀ ਵਾਪਸ ਆ ਗਈ। ਉਸ ਨੇ ਕਾਂ ਨੂੰ ਉਸੇ ਬਾਗ਼ ਵਿੱਚ ਵੇਖਿਆ ਅਤੇ ਖ਼ੁਸ਼ੀ ਨਾਲ ਉਸ ਦੇ ਨੇੜੇ ਜਾ ਬੈਠੀ।"
+    },
+    "s5-2": {
+      "speaker": "swallow",
+      "pa": "ਕਾਂ ਭਰਾ, ਹੁਣ ਮੈਨੂੰ ਤੁਹਾਡੀ ਗੱਲ ਸਮਝ ਆ ਗਈ ਹੈ। ਤੁਸੀਂ ਸਰਦੀ ਵਿੱਚ ਵੀ ਇੱਥੇ ਰਹਿ ਸਕਦੇ ਹੋ ਅਤੇ ਮੈਂ ਦੂਰ ਉੱਡ ਕੇ ਆਪਣਾ ਭੋਜਨ ਲੱਭ ਸਕਦੀ ਹਾਂ।"
+    },
+    "s6-1": {
+      "speaker": "crow",
+      "pa": "ਬਿਲਕੁਲ ਭੈਣੇ! ਸਾਨੂੰ ਇੱਕ ਦੂਜੇ ਨਾਲ ਮੁਕਾਬਲਾ ਕਰਨ ਦੀ ਥਾਂ ਆਪਣੇ ਗੁਣਾਂ ਦੀ ਕਦਰ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ। ਸਾਡੀਆਂ ਵੱਖਰੀਆਂ ਖ਼ਾਸੀਅਤਾਂ ਹੀ ਸਾਨੂੰ ਖ਼ਾਸ ਬਣਾਉਂਦੀਆਂ ਹਨ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਕਿਸੇ ਨੂੰ ਉਸ ਦੇ ਰੂਪ ਰੰਗ ਤੋਂ ਘੱਟ ਨਾ ਸਮਝੋ। ਹਰ ਕਿਸੇ ਕੋਲ ਕੋਈ ਨਾ ਕੋਈ ਗੁਣ ਹੁੰਦਾ ਹੈ। ਆਪਣੇ ਗੁਣਾਂ ਉੱਤੇ ਖ਼ੁਸ਼ ਰਹੋ ਅਤੇ ਦੂਜਿਆਂ ਦੇ ਗੁਣਾਂ ਦਾ ਵੀ ਸਤਿਕਾਰ ਕਰੋ।"
+    }
+  }
+}
