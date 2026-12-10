@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "8bbdc49ed3542f115f77a7973cb4f4ba752980533cc0f3c05b13748ac3848d80",
+    "voice": "Aoede",
+    "text": "ਸਵੇਰੇ ਇੱਕ ਬਗਲਾ ਨਦੀ ਦੇ ਕੰਢੇ ਹੌਲੀ ਹੌਲੀ ਤੁਰ ਰਿਹਾ ਸੀ। ਪਾਣੀ ਬਿਲਕੁਲ ਸਾਫ਼ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "54d9de4a7578ad8b6e59b4bfdc95c8e470b3d97e53702ff5c732b5d63ee42ed1",
+    "voice": "Aoede",
+    "text": "ਉਸ ਨੇ ਆਪਣੀ ਲੰਮੀ ਗਰਦਨ ਝੁਕਾਈ। ਨਿੱਕੀਆਂ ਮੱਛੀਆਂ ਉਸ ਦੀ ਚੁੰਝ ਕੋਲ ਤੈਰ ਰਹੀਆਂ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "e568d2848a8e59824e56491fc31e467bf19ec096e466cb8a7f7d6b0e1c894614",
+    "voice": "Iapetus",
+    "text": "ਆਹ ਨਿੱਕੀਆਂ ਮੱਛੀਆਂ? ਇਨ੍ਹਾਂ ਨਾਲ ਮੇਰਾ ਢਿੱਡ ਕਿੱਥੇ ਭਰਨਾ ਹੈ! ਮੈਂ ਤਾਂ ਕੋਈ ਵੱਡੀ ਮੱਛੀ ਲਵਾਂਗਾ।",
+    "speaker": "heron",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "17998bcc6dc06854254e28c15e4d9d2b9059ab948cee5756a56ead7a6a204d68",
+    "voice": "Aoede",
+    "text": "ਬਗਲਾ ਚੁੱਪਚਾਪ ਖੜ੍ਹਾ ਰਿਹਾ। ਮੱਛੀਆਂ ਉਸ ਦੇ ਪੈਰਾਂ ਕੋਲੋਂ ਲੰਘ ਗਈਆਂ ਅਤੇ ਉਹ ਵੇਖਦਾ ਰਿਹਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "6b1019f3f25eba2d8e12b7002b912cbe15c5e3c522088492fa9e01fc7e2b3dae",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਮੋਟੀ ਮੱਛੀ ਕੰਢੇ ਵੱਲ ਆਈ। ਇਸ ਵਾਰੀ ਬਗਲੇ ਨੂੰ ਚੁੰਝ ਖੋਲ੍ਹਣ ਦੀ ਹੀ ਲੋੜ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "2225225fffc6362c4ba0bbecbaa9e6ff6e32c13335ea20d92f647ea92f0e1264",
+    "voice": "Iapetus",
+    "text": "ਇਹ ਵੀ ਮੇਰੇ ਲਈ ਕਾਫ਼ੀ ਵੱਡੀ ਨਹੀਂ। ਥੋੜ੍ਹੀ ਦੇਰ ਹੋਰ ਰੁਕਾਂਗਾ ਤਾਂ ਇਸ ਤੋਂ ਚੰਗੀ ਮੱਛੀ ਆਵੇਗੀ।",
+    "speaker": "heron",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "39d60612fad6bf52cd2343a4edb628c62737bd10ce4c08ba51a9036b85e29064",
+    "voice": "Aoede",
+    "text": "ਸੂਰਜ ਉੱਪਰ ਚੜ੍ਹਿਆ। ਕੰਢੇ ਦਾ ਪਾਣੀ ਗਰਮ ਹੋਇਆ ਤਾਂ ਮੱਛੀਆਂ ਨਦੀ ਦੇ ਵਿਚਕਾਰ ਡੂੰਘੇ ਪਾਣੀ ਵਿੱਚ ਚਲੀਆਂ ਗਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "d08b1ce5fa23af95e6c7a94359a08b2d7ed4d89a5d5b0671d0199ab30b0c3234",
+    "voice": "Iapetus",
+    "text": "ਹੁਣ ਨਾ ਛੋਟੀ ਮੱਛੀ ਦਿਸਦੀ ਹੈ, ਨਾ ਵੱਡੀ। ਜੇ ਪਹਿਲਾਂ ਜੋ ਮਿਲਿਆ ਸੀ ਲੈ ਲੈਂਦਾ, ਤਾਂ ਹੁਣ ਭੁੱਖਾ ਨਾ ਹੁੰਦਾ।",
+    "speaker": "heron",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "4417ee48dffa333ba6a9c0fd0dec7cee0cfe55c6799be076523a08e86ba67505",
+    "voice": "Aoede",
+    "text": "ਬਗਲੇ ਨੂੰ ਪਾਣੀ ਕੋਲ ਇੱਕ ਨਿੱਕਾ ਘੋਗਾ ਦਿੱਸਿਆ। ਆਖ਼ਰ ਉਸੇ ਨਾਲ ਉਸ ਨੇ ਭੁੱਖ ਮਿਟਾਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "fff2731ff53470e7c2a5467730a90064f453c76215844d73c48addf1ede8b66c",
+    "voice": "Iapetus",
+    "text": "ਮੈਂ ਵੱਡੀ ਮੱਛੀ ਦੀ ਉਡੀਕ ਵਿੱਚ ਚੰਗੇ ਮੌਕੇ ਵੀ ਗੁਆ ਬੈਠਾ। ਹੁਣ ਇਹ ਨਿੱਕਾ ਜਿਹਾ ਨਾਸ਼ਤਾ ਹੀ ਠੀਕ ਹੈ।",
+    "speaker": "heron",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "2e32f2bc3a411e65420c1138587cdc6bf1c6b339f39a3213a40985c3fb487e68",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਜਦੋਂ ਕੋਈ ਚੰਗਾ ਮੌਕਾ ਸਾਹਮਣੇ ਹੋਵੇ, ਤਾਂ ਉਸ ਦੀ ਕਦਰ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "22d5b1f144bfb58e88b298a28ccbbac7f71be74f1bf9463040a5a5334a5ce744",
+    "voice": "Aoede",
+    "text": "ਹਰ ਵਾਰ ਉਸ ਤੋਂ ਵੀ ਚੰਗੀ ਚੀਜ਼ ਦੀ ਉਡੀਕ ਕਰੋਗੇ, ਤਾਂ ਕਦੇ ਕਦੇ ਹੱਥ ਵਿੱਚ ਕੁਝ ਵੀ ਨਹੀਂ ਰਹੇਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
