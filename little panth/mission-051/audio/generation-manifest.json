@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "6947807a6169d042a75ad3b8fe0dd0118a431b31a10debc90cb37c0c75c7b791",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਪਹਾੜੀ ਮੈਦਾਨ ਵਿੱਚ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਭੂੰਡ ਰਹਿੰਦਾ ਸੀ। ਉਹ ਆਪਣੇ ਘਰ ਦੇ ਆਲੇ ਦੁਆਲੇ ਘੁੰਮਦਾ ਅਤੇ ਹਰ ਜੀਵ ਨਾਲ ਪਿਆਰ ਕਰਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "5782488b35fbc7af071f64225c2577579dbedaa8490d4140282d697d024905c1",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਇੱਕ ਖ਼ਰਗੋਸ਼ ਘਬਰਾਇਆ ਹੋਇਆ ਉਸ ਵੱਲ ਭੱਜਦਾ ਆਇਆ। ਅਸਮਾਨ ਵਿੱਚ ਇੱਕ ਬਾਜ਼ ਉੱਡ ਰਿਹਾ ਸੀ। ਖ਼ਰਗੋਸ਼ ਨੂੰ ਡਰ ਸੀ ਕਿ ਬਾਜ਼ ਉਸ ਨੂੰ ਫੜ ਲਵੇਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "dcba21ef3da37c6853bdee6a42739b3e0313f975113d62d70dfadd13a9b32845",
+    "voice": "Puck",
+    "text": "ਬਾਜ਼ ਭਰਾ, ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਖ਼ਰਗੋਸ਼ ਨੂੰ ਜਾਣ ਦਿਓ। ਇਹ ਬਹੁਤ ਡਰਿਆ ਹੋਇਆ ਹੈ। ਅਸੀਂ ਸਾਰੇ ਇੱਥੇ ਸ਼ਾਂਤੀ ਨਾਲ ਰਹਿਣਾ ਚਾਹੁੰਦੇ ਹਾਂ।",
+    "speaker": "beetle",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "81af5d295544721bd98cae6f0773b72937692f0389402a69f08185d2bed12188",
+    "voice": "Charon",
+    "text": "ਤੂੰ ਤਾਂ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਭੂੰਡ ਹੈਂ। ਤੂੰ ਮੇਰੇ ਵਰਗੇ ਤਾਕਤਵਰ ਬਾਜ਼ ਨੂੰ ਕੀ ਸਮਝਾਵੇਂਗਾ? ਮੈਨੂੰ ਤੇਰੀ ਗੱਲ ਸੁਣਨ ਦੀ ਕੋਈ ਲੋੜ ਨਹੀਂ ਹੈ।",
+    "speaker": "eagle",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "2f82b8cb9b390fcc9bc4cc60bf7075db1aa012aed547ef60c81857c02efc5b73",
+    "voice": "Aoede",
+    "text": "ਭੂੰਡ ਨੇ ਖ਼ਰਗੋਸ਼ ਨੂੰ ਨੇੜੇ ਦੀਆਂ ਝਾੜੀਆਂ ਪਿੱਛੇ ਬਣੇ ਉਸ ਦੇ ਘਰ ਵੱਲ ਜਾਣ ਦਾ ਇਸ਼ਾਰਾ ਕੀਤਾ। ਖ਼ਰਗੋਸ਼ ਛੇਤੀ ਨਾਲ ਉੱਥੇ ਪਹੁੰਚ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "0d277c7d5b36eff4376cefc8444bff5f554d34e76e959919efb261d6564ad67c",
+    "voice": "Aoede",
+    "text": "ਬਾਜ਼ ਖ਼ਾਲੀ ਹੱਥ ਆਪਣੇ ਆਲ੍ਹਣੇ ਵੱਲ ਉੱਡ ਗਿਆ। ਭੂੰਡ ਨੇ ਸੋਚਿਆ ਕਿ ਕਿਸੇ ਜੀਵ ਨੂੰ ਛੋਟਾ ਸਮਝਣਾ ਠੀਕ ਨਹੀਂ ਹੈ ਅਤੇ ਉਹ ਵੀ ਉਸ ਪਾਸੇ ਉੱਡ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "92a8b90d176c7ab1fcfa030819fe7931936bb5adc8ffadf349ac453745df311a",
+    "voice": "Aoede",
+    "text": "ਪਹਾੜੀ ਉੱਤੇ ਬਾਜ਼ ਦਾ ਆਲ੍ਹਣਾ ਸੀ। ਅਚਾਨਕ ਤੇਜ਼ ਹਵਾ ਚੱਲਣ ਲੱਗੀ ਅਤੇ ਆਲ੍ਹਣੇ ਦੀਆਂ ਕੁਝ ਸੁੱਕੀਆਂ ਟਾਹਣੀਆਂ ਹਿੱਲਣ ਲੱਗ ਪਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "add6ced005bdc97b392d02d1c569e6cf97dc7565cc9f7f9c1c821ee6b82217a2",
+    "voice": "Aoede",
+    "text": "ਆਲ੍ਹਣੇ ਵਿੱਚੋਂ ਇੱਕ ਅੰਡਾ ਹੌਲੀ ਹੌਲੀ ਬਾਹਰ ਵੱਲ ਰਿੜ੍ਹਨ ਲੱਗਾ। ਭੂੰਡ ਨੇ ਇਹ ਵੇਖ ਲਿਆ ਅਤੇ ਉਸ ਨੇ ਤੁਰੰਤ ਬਾਜ਼ ਨੂੰ ਆਵਾਜ਼ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "380d8ea246b80e1bda824fc0928964d381d5c97325446642d53b6d1eba79bb01",
+    "voice": "Puck",
+    "text": "ਬਾਜ਼ ਭਰਾ, ਛੇਤੀ ਇੱਧਰ ਆਓ! ਤੁਹਾਡਾ ਅੰਡਾ ਆਲ੍ਹਣੇ ਦੇ ਕਿਨਾਰੇ ਵੱਲ ਜਾ ਰਿਹਾ ਹੈ। ਇਸ ਨੂੰ ਸੁਰੱਖਿਅਤ ਥਾਂ ਉੱਤੇ ਵਾਪਸ ਰੱਖ ਦਿਓ।",
+    "speaker": "beetle",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "583f59fe99f3bc17e02d6ba8036783aff35df771efd9a1cb257f8607a15ac054",
+    "voice": "Charon",
+    "text": "ਨਿੱਕੇ ਮਿੱਤਰ, ਤੇਰਾ ਬਹੁਤ ਧੰਨਵਾਦ। ਅੱਜ ਤੂੰ ਮੇਰੀ ਬਹੁਤ ਵੱਡੀ ਮਦਦ ਕੀਤੀ ਹੈ। ਮੈਨੂੰ ਤੇਰੀ ਗੱਲ ਸੁਣਨੀ ਚਾਹੀਦੀ ਸੀ ਅਤੇ ਤੇਰਾ ਸਤਿਕਾਰ ਕਰਨਾ ਚਾਹੀਦਾ ਸੀ।",
+    "speaker": "eagle",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "7bf500cf69f3788fa1de89b726f552b3a201e2b526321ee322dc6a9fac54e9df",
+    "voice": "Aoede",
+    "text": "ਉਸ ਦਿਨ ਤੋਂ ਬਾਜ਼ ਨੇ ਕਿਸੇ ਵੀ ਛੋਟੇ ਜੀਵ ਨੂੰ ਕਮਜ਼ੋਰ ਸਮਝ ਕੇ ਉਸ ਦਾ ਮਜ਼ਾਕ ਨਹੀਂ ਉਡਾਇਆ। ਭੂੰਡ ਅਤੇ ਖ਼ਰਗੋਸ਼ ਵੀ ਆਪਣੇ ਘਰਾਂ ਵਿੱਚ ਖ਼ੁਸ਼ ਰਹਿਣ ਲੱਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "90ce3512e1fed23b1152ca94bd2ec1437cef7d030cc49968fc3fd730a3d3afe8",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਸਿਰਫ਼ ਵੱਡਾ ਜਾਂ ਤਾਕਤਵਰ ਹੋਣ ਨਾਲ ਕੋਈ ਮਹਾਨ ਨਹੀਂ ਬਣ ਜਾਂਦਾ। ਹਰ ਜੀਵ ਦੇ ਆਪਣੇ ਗੁਣ ਹੁੰਦੇ ਹਨ। ਸਾਨੂੰ ਸਾਰਿਆਂ ਦਾ ਸਤਿਕਾਰ ਕਰਨਾ ਅਤੇ ਲੋੜ ਵੇਲੇ ਮਦਦ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
