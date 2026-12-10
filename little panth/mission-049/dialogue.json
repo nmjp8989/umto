@@ -1,0 +1,155 @@
+{
+  "mission": 49,
+  "title": "ਲੂੰਬੜੀ ਤੇ ਚੀਤਾ",
+  "englishTitle": "The Fox and the Leopard",
+  "score": "orchard",
+  "source": {
+    "title": "The Fox and the Leopard",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi expansion of the beauty-versus-wisdom fable, demonstrating practical wisdom through a safe route to a forest pond."
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "fox": "Fox",
+    "leopard": "Leopard"
+  },
+  "scenes": [
+    {
+      "id": "forest",
+      "title": "Meeting in the forest",
+      "review": "Establish the green woodland and a muddy forest pond. A leopard walks in from the right and a fox walks in from the left. They stop with a clear gap between their faces.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "beauty",
+      "title": "A beautiful coat",
+      "review": "The leopard raises its head proudly. Camera eases toward its spotted coat, then returns to a balanced two-shot as the fox listens.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "mud",
+      "title": "The muddy bank",
+      "review": "The leopard walks cautiously toward the water and stops just short of the soft mud. Camera follows its paws and reveals a muddy patch. The fox observes from the dry path.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "path",
+      "title": "A clever discovery",
+      "review": "The fox walks along the firm ground and discovers a dry route around the left edge of the muddy bank. A close view reveals the exposed stones and clear water.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "follow",
+      "title": "Wisdom in action",
+      "review": "The fox leads along the dry side of the pond. The leopard follows at a comfortable distance, using the same safe path. Both pause on the firm shore.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "moral",
+      "title": "Beauty and wisdom",
+      "review": "The two animals rest near the clean water beneath the shade of a tree. Ripples and reeds move softly while the camera widens.",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "layout": "cinema",
+      "caption": "top"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਹਰੇ ਭਰੇ ਜੰਗਲ ਵਿੱਚ ਇੱਕ ਚੀਤਾ ਅਤੇ ਇੱਕ ਲੂੰਬੜੀ ਰਹਿੰਦੇ ਸਨ। ਇੱਕ ਦਿਨ ਦੋਵੇਂ ਪਾਣੀ ਦੀ ਭਾਲ ਕਰਦੇ ਹੋਏ ਇੱਕ ਛੱਪੜ ਦੇ ਨੇੜੇ ਆ ਮਿਲੇ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਚੀਤੇ ਦੇ ਸਰੀਰ ਉੱਤੇ ਬਹੁਤ ਸੋਹਣੇ ਚਟਾਕ ਸਨ। ਉਸ ਨੂੰ ਆਪਣੀ ਸੁੰਦਰਤਾ ਉੱਤੇ ਬੜਾ ਮਾਣ ਸੀ। ਉਹ ਅਕਸਰ ਆਪਣੇ ਆਪ ਦੀ ਤਾਰੀਫ਼ ਕਰਦਾ ਰਹਿੰਦਾ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "leopard",
+      "pa": "ਲੂੰਬੜੀ ਭੈਣੇ, ਮੇਰੀ ਖੱਲ ਵੱਲ ਵੇਖ! ਕਿੰਨੇ ਸੋਹਣੇ ਚਟਾਕ ਹਨ ਮੇਰੇ ਸਰੀਰ ਉੱਤੇ। ਤੇਰੇ ਕੋਲ ਤਾਂ ਮੇਰੇ ਵਰਗੀ ਸੁੰਦਰ ਖੱਲ ਵੀ ਨਹੀਂ ਹੈ।"
+    },
+    "s2-2": {
+      "speaker": "fox",
+      "pa": "ਤੇਰੀ ਖੱਲ ਸੱਚਮੁੱਚ ਬਹੁਤ ਸੋਹਣੀ ਹੈ, ਚੀਤੇ ਭਰਾ। ਪਰ ਸਿਰਫ਼ ਸੋਹਣਾ ਦਿਸਣਾ ਹੀ ਸਭ ਤੋਂ ਵੱਡੀ ਗੱਲ ਨਹੀਂ ਹੁੰਦੀ। ਸਿਆਣਪ ਵੀ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹੈ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਚੀਤਾ ਪਾਣੀ ਪੀਣ ਲਈ ਛੱਪੜ ਵੱਲ ਵਧਿਆ। ਪਰ ਉਸ ਦੇ ਸਾਹਮਣੇ ਗਿੱਲੀ ਅਤੇ ਤਿਲਕਣ ਵਾਲੀ ਮਿੱਟੀ ਸੀ। ਉਹ ਉੱਥੇ ਹੀ ਰੁਕ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "leopard",
+      "pa": "ਇੱਥੇ ਤਾਂ ਬਹੁਤ ਚਿੱਕੜ ਹੈ। ਮੈਂ ਇਸ ਰਸਤੇ ਪਾਣੀ ਤੱਕ ਕਿਵੇਂ ਪਹੁੰਚਾਂ? ਮੇਰੇ ਸੁੰਦਰ ਚਟਾਕ ਵੀ ਇਸ ਮੁਸੀਬਤ ਵਿੱਚ ਮੇਰੀ ਮਦਦ ਨਹੀਂ ਕਰ ਸਕਦੇ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਨੇ ਆਲੇ ਦੁਆਲੇ ਧਿਆਨ ਨਾਲ ਵੇਖਿਆ। ਉਸ ਨੂੰ ਛੱਪੜ ਦੇ ਇੱਕ ਪਾਸੇ ਸੁੱਕੀ ਜ਼ਮੀਨ ਅਤੇ ਪੱਥਰਾਂ ਵਾਲਾ ਇੱਕ ਸੁਰੱਖਿਅਤ ਰਸਤਾ ਦਿਸ ਪਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "fox",
+      "pa": "ਚੀਤੇ ਭਰਾ, ਇੱਧਰ ਆਓ। ਇਸ ਪਾਸੇ ਜ਼ਮੀਨ ਸੁੱਕੀ ਹੈ। ਆਪਾਂ ਚਿੱਕੜ ਵਿੱਚ ਪੈਰ ਰੱਖਣ ਦੀ ਥਾਂ ਇਸ ਰਸਤੇ ਪਾਣੀ ਦੇ ਕੋਲ ਪਹੁੰਚ ਸਕਦੇ ਹਾਂ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਚੀਤੇ ਨੇ ਲੂੰਬੜੀ ਦੀ ਗੱਲ ਮੰਨ ਲਈ। ਲੂੰਬੜੀ ਅੱਗੇ ਅੱਗੇ ਤੁਰੀ ਅਤੇ ਚੀਤਾ ਉਸ ਦੇ ਪਿੱਛੇ ਪਿੱਛੇ ਸੁਰੱਖਿਅਤ ਥਾਂ ਤੱਕ ਪਹੁੰਚ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "leopard",
+      "pa": "ਅੱਜ ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ ਕਿ ਸੋਹਣੀ ਖੱਲ ਨਾਲੋਂ ਸਿਆਣਾ ਦਿਮਾਗ਼ ਜ਼ਿਆਦਾ ਕੰਮ ਆਉਂਦਾ ਹੈ। ਤੇਰੀ ਸਿਆਣਪ ਨੇ ਸਾਡੀ ਮੁਸ਼ਕਲ ਹੱਲ ਕਰ ਦਿੱਤੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਚੀਤੇ ਨੇ ਉਸ ਦਿਨ ਤੋਂ ਆਪਣੀ ਸੁੰਦਰਤਾ ਦਾ ਹੰਕਾਰ ਕਰਨਾ ਛੱਡ ਦਿੱਤਾ। ਉਸ ਨੇ ਲੂੰਬੜੀ ਦੀ ਸਿਆਣਪ ਦੀ ਕਦਰ ਕੀਤੀ ਅਤੇ ਦੋਵੇਂ ਚੰਗੇ ਮਿੱਤਰ ਬਣ ਗਏ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਬਾਹਰਲੀ ਸੁੰਦਰਤਾ ਨਾਲੋਂ ਸਾਡੇ ਚੰਗੇ ਵਿਚਾਰ, ਸਿਆਣਪ ਅਤੇ ਚੰਗੇ ਕੰਮ ਵੱਧ ਮਹੱਤਵ ਰੱਖਦੇ ਹਨ। ਸਾਨੂੰ ਹਰ ਕਿਸੇ ਦੇ ਗੁਣਾਂ ਦੀ ਕਦਰ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।"
+    }
+  }
+}
