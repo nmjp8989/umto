@@ -1,0 +1,166 @@
+{
+  "mission": 58,
+  "title": "ਬਾਂਦਰ ਤੇ ਡੌਲਫ਼ਿਨ",
+  "englishTitle": "The Monkey and the Dolphin",
+  "score": "orchard",
+  "source": {
+    "title": "The Monkey and the Dolphin",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/074.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "dolphin": "Dolphin",
+    "monkey": "Monkey"
+  },
+  "scenes": [
+    {
+      "id": "storm",
+      "title": "Storm",
+      "review": "Greek coast and distant harbor; ship strikes rock; a plank drifts near monkey.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "rescue",
+      "title": "Rescue",
+      "review": "Dolphin surfaces; monkey grasps fin and sits supported on her back.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "boast",
+      "title": "Boast",
+      "review": "They ride toward lighthouse; monkey puffs up and tightens his grip.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "mistake",
+      "title": "Mistake",
+      "review": "Dolphin points toward the harbor; monkey is sure it is a friend.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "truth",
+      "title": "Truth",
+      "review": "Dolphin turns her head; monkey drops his proud pose and admits the lie.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "harbor",
+      "title": "Harbor",
+      "review": "Release only after feet touch low dry landing rock.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਜਹਾਜ਼ ਏਥਨਜ਼ ਵੱਲ ਜਾ ਰਿਹਾ ਸੀ। ਤੇਜ਼ ਲਹਿਰਾਂ ਉੱਠੀਆਂ ਤੇ ਜਹਾਜ਼ ਚੱਟਾਨ ਨਾਲ ਟਕਰਾ ਗਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਕਈ ਡੌਲਫ਼ਿਨਾਂ ਲੋਕਾਂ ਦੀ ਮਦਦ ਲਈ ਆਈਆਂ। ਇੱਕ ਬਾਂਦਰ ਵੀ ਪਾਣੀ ਵਿੱਚ ਹੱਥ ਪੈਰ ਮਾਰ ਰਿਹਾ ਸੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਡੌਲਫ਼ਿਨ ਨੇ ਬਾਂਦਰ ਨੂੰ ਆਦਮੀ ਸਮਝਿਆ। ਉਹ ਕੋਲ ਆਈ ਤੇ ਉਸ ਨੂੰ ਆਪਣੀ ਪਿੱਠ ਪੇਸ਼ ਕੀਤੀ।"
+    },
+    "s2-2": {
+      "speaker": "dolphin",
+      "pa": "ਮੇਰੀ ਪਿੱਠ ਉੱਤੇ ਚੜ੍ਹ ਤੇ ਘੁੱਟ ਕੇ ਫੜ ਲੈ। ਮੈਂ ਤੈਨੂੰ ਸੁਰੱਖਿਅਤ ਥਾਂ ਲੈ ਚੱਲਦੀ ਹਾਂ।"
+    },
+    "s3-1": {
+      "speaker": "dolphin",
+      "pa": "ਕੀ ਤੂੰ ਏਥਨਜ਼ ਸ਼ਹਿਰ ਵਿੱਚ ਰਹਿੰਦਾ ਹੈਂ? ਅੱਗੇ ਰੌਸ਼ਨੀ ਦਿਸਦੀ ਹੈ। ਅਸੀਂ ਕੰਢੇ ਦੇ ਨੇੜੇ ਹਾਂ।"
+    },
+    "s3-2": {
+      "speaker": "monkey",
+      "pa": "ਹਾਂ ਜੀ, ਮੈਂ ਉੱਥੇ ਹੀ ਰਹਿੰਦਾ ਹਾਂ। ਸ਼ਹਿਰ ਵਿੱਚ ਮੇਰੇ ਪਰਿਵਾਰ ਨੂੰ ਤਾਂ ਹਰ ਕੋਈ ਜਾਣਦਾ ਹੈ।"
+    },
+    "s4-1": {
+      "speaker": "dolphin",
+      "pa": "ਫਿਰ ਤੂੰ ਪਿਰਾਏਅਸ ਜ਼ਰੂਰ ਜਾਂਦਾ ਹੋਵੇਂਗਾ। ਦੱਸ, ਕੀ ਤੂੰ ਉੱਥੇ ਅਕਸਰ ਜਾਂਦਾ ਹੈਂ ਜਾਂ ਕਦੇ ਕਦਾਈਂ?"
+    },
+    "s4-2": {
+      "speaker": "monkey",
+      "pa": "ਪਿਰਾਏਅਸ ਤਾਂ ਮੇਰਾ ਪੱਕਾ ਦੋਸਤ ਹੈ! ਮੈਂ ਉਸ ਨੂੰ ਹਰ ਰੋਜ਼ ਮਿਲਦਾ ਹਾਂ ਤੇ ਨਾਲ ਖੇਡਦਾ ਹਾਂ।"
+    },
+    "s5-1": {
+      "speaker": "dolphin",
+      "pa": "ਪਿਰਾਏਅਸ ਕੋਈ ਬੰਦਾ ਨਹੀਂ। ਇਹ ਸਾਹਮਣੇ ਵਾਲੀ ਬੰਦਰਗਾਹ ਦਾ ਨਾਮ ਹੈ। ਤੇਰੀ ਅਸਲੀ ਕਹਾਣੀ ਕੀ ਹੈ?"
+    },
+    "s5-2": {
+      "speaker": "monkey",
+      "pa": "ਮੈਂ ਏਥਨਜ਼ ਦਾ ਨਹੀਂ ਹਾਂ। ਮੈਂ ਤੁਹਾਨੂੰ ਪ੍ਰਭਾਵਿਤ ਕਰਨਾ ਚਾਹੁੰਦਾ ਸੀ। ਮੈਨੂੰ ਝੂਠ ਨਹੀਂ ਬੋਲਣਾ ਚਾਹੀਦਾ ਸੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਡੌਲਫ਼ਿਨ ਨੇ ਉਸ ਨੂੰ ਸੁਰੱਖਿਅਤ ਕੰਢੇ ਉਤਾਰਿਆ। ਬਾਂਦਰ ਨੇ ਬਿਨਾਂ ਸ਼ੇਖੀ ਮਾਰੇ ਉਸ ਦਾ ਧੰਨਵਾਦ ਕੀਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਇੱਕ ਝੂਠ ਨੂੰ ਢੱਕਣ ਲਈ ਦੂਜਾ ਝੂਠ ਬੋਲਣਾ ਪੈਂਦਾ ਹੈ। ਸੱਚ ਨਾਲ ਗੱਲ ਸੌਖੀ ਰਹਿੰਦੀ ਹੈ।"
+    }
+  }
+}

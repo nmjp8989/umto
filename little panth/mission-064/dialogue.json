@@ -1,0 +1,166 @@
+{
+  "mission": 64,
+  "title": "ਲੂੰਬੜੀ ਤੇ ਹੇਜਹੌਗ",
+  "englishTitle": "The Fox and the Hedgehog",
+  "score": "orchard",
+  "source": {
+    "title": "The Fox and the Hedgehog",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/114.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "fox": "Fox",
+    "hedgehog": "Hedgehog"
+  },
+  "scenes": [
+    {
+      "id": "current",
+      "title": "The swift river",
+      "review": "Wide shore and current. Fox swims right-to-left from x1020,y490 to x545,y547; keep lower legs hidden in water. No sliding on dry land.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "flies",
+      "title": "The flies arrive",
+      "review": "Book view with fox flank x520. Five or six tiny flies land on fur away from eyes; no wounds, blood or magnified bites.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "offer",
+      "title": "Help on the shore",
+      "review": "Hedgehog ambles x185→340, stops beyond nose reach; push in on kind expression, no overlap of quills or fox.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "think",
+      "title": "Think it through",
+      "review": "Book two-shot. The hedgehog leans toward flies then stops in mid-gesture before touching the fox. Show distant airborne flies as possibility.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "wait",
+      "title": "A little patience",
+      "review": "Fox breathing slows; hedgehog stays with her. Fed flies lift one at a time; finish with dry retreat available, no new swarm.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Look before acting",
+      "review": "Book pullback: two friends on dry bank, river behind. Show safe body stances, no wildlife-injury detail.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਲੂੰਬੜੀ ਨਦੀ ਪਾਰ ਕਰ ਰਹੀ ਸੀ। ਵਿਚਕਾਰ ਪਾਣੀ ਦਾ ਤੇਜ਼ ਵਹਾਅ ਉਸ ਨੂੰ ਰੋੜ੍ਹਨ ਲੱਗਾ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਪੈਰ ਮਾਰਦੀ ਹੋਈ ਕੰਢੇ ਤੱਕ ਪਹੁੰਚੀ। ਬਾਹਰ ਨਿਕਲ ਕੇ ਥੱਕੀ ਹੋਈ ਰੇਤ ਉੱਤੇ ਲੇਟ ਗਈ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਕੁਝ ਮੱਖੀਆਂ ਆਈਆਂ ਤੇ ਉਸ ਦੀ ਪਿੱਠ ਉੱਤੇ ਬੈਠ ਗਈਆਂ। ਲੂੰਬੜੀ ਵਿੱਚ ਉੱਠਣ ਦੀ ਤਾਕਤ ਨਹੀਂ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "fox",
+      "pa": "ਕੀ ਮੁਸੀਬਤ ਹੈ! ਪਰ ਹੁਣ ਮੱਖੀਆਂ ਘੱਟ ਤੰਗ ਕਰ ਰਹੀਆਂ ਹਨ। ਲੱਗਦਾ ਹੈ ਇਨ੍ਹਾਂ ਦਾ ਢਿੱਡ ਭਰ ਗਿਆ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਉੱਧਰ ਇੱਕ ਕੰਡਿਆਂ ਵਾਲਾ ਹੇਜਹੌਗ ਲੰਘ ਰਿਹਾ ਸੀ। ਲੂੰਬੜੀ ਨੂੰ ਵੇਖ ਕੇ ਉਹ ਕੋਲ ਰੁਕ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "hedgehog",
+      "pa": "ਕੀ ਮੈਂ ਇਹ ਮੱਖੀਆਂ ਉਡਾ ਦਿਆਂ? ਤੂੰ ਆਰਾਮ ਕਰ। ਮੈਨੂੰ ਇਨ੍ਹਾਂ ਨੂੰ ਹਟਾਉਣ ਵਿੱਚ ਦੇਰ ਨਹੀਂ ਲੱਗਣੀ।"
+    },
+    "s4-1": {
+      "speaker": "fox",
+      "pa": "ਨਹੀਂ ਭਰਾ, ਜ਼ਰਾ ਰੁਕ। ਇਹ ਮੱਖੀਆਂ ਹੁਣ ਰੱਜ ਗਈਆਂ ਹਨ। ਜੇ ਤੂੰ ਇਨ੍ਹਾਂ ਨੂੰ ਉਡਾਇਆ ਤਾਂ ਹੋਰ ਭੁੱਖੀਆਂ ਆ ਜਾਣਗੀਆਂ।"
+    },
+    "s4-2": {
+      "speaker": "hedgehog",
+      "pa": "ਅੱਛਾ, ਪਹਿਲਾਂ ਸੋਚ ਲਈਏ। ਜੇ ਇੱਕ ਮੁਸੀਬਤ ਹਟਾਉਂਦਿਆਂ ਵੱਡੀ ਮੁਸੀਬਤ ਆ ਜਾਵੇ, ਤਾਂ ਮਦਦ ਦਾ ਕੀ ਫ਼ਾਇਦਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਹੇਜਹੌਗ ਨੇ ਮੱਖੀਆਂ ਨਹੀਂ ਛੇੜੀਆਂ। ਉਹ ਲੂੰਬੜੀ ਕੋਲ ਬੈਠਾ ਰਿਹਾ। ਕੁਝ ਚਿਰ ਬਾਅਦ ਮੱਖੀਆਂ ਆਪੇ ਉੱਡ ਗਈਆਂ।"
+    },
+    "s5-2": {
+      "speaker": "fox",
+      "pa": "ਮੇਰੀ ਗੱਲ ਸੁਣਨ ਤੇ ਕੋਲ ਬੈਠਣ ਲਈ ਧੰਨਵਾਦ। ਹੁਣ ਮੈਂ ਠੀਕ ਮਹਿਸੂਸ ਕਰਦੀ ਹਾਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਮਦਦ ਕਰੋ, ਪਰ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਤੁਹਾਡੇ ਕੰਮ ਦਾ ਨਤੀਜਾ ਕੀ ਹੋ ਸਕਦਾ ਹੈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਕਦੇ ਕਦੇ ਥੋੜ੍ਹੀ ਉਡੀਕ ਕਰਨੀ ਚੰਗੀ ਹੁੰਦੀ ਹੈ। ਜਲਦਬਾਜ਼ੀ ਨਾਲ ਛੋਟੀ ਮੁਸੀਬਤ ਵੀ ਵੱਡੀ ਬਣ ਸਕਦੀ ਹੈ।"
+    }
+  }
+}

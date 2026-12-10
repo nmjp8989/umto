@@ -1,0 +1,68 @@
+name: Little Panth 057–066 sequential Punjabi recording
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/little-panth-057-066-voices.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: little-panth-057-066-record
+  cancel-in-progress: false
+jobs:
+  record:
+    name: Record and verify 057 through 066 in order
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install and prepare Punjabi alignment
+        run: |
+          python -m pip install --disable-pip-version-check imageio-ffmpeg numpy sherpa-onnx==1.13.0
+          base=https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main
+          curl -fsSL --retry 4 "$base/pa/model.int8.onnx" -o /tmp/lpb-pa.onnx
+          curl -fsSL --retry 4 "$base/tokens.txt" -o /tmp/lpb-pa-tokens.txt
+      - name: Generate missing voices and verify each story before advancing
+        env:
+          GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+          GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for id in 057 058 059 060 061 062 063 064 065 066; do
+            echo "::group::Mission $id"
+            root="little panth/mission-$id"
+            if python tools/verify_little_panth_queue_audio.py "$root"; then
+              echo "Mission $id already complete; unchanged voices are reused"
+              echo "::endgroup::"
+              continue
+            fi
+            ready=0
+            for attempt in 1 2 3 4; do
+              if python tools/build_little_panth_audio.py --mission "mission-$id" --model gemini-3.8-flash-lite-tts; then ready=1; break; fi
+              if [ "$attempt" -lt 4 ]; then sleep "$((45 * attempt))"; fi
+            done
+            if [ "$ready" = 0 ]; then exit 1; fi
+            python tools/little-panth-004-align.py /tmp/lpb-pa.onnx /tmp/lpb-pa-tokens.txt --mission "mission-$id"
+            python tools/verify_little_panth_queue_audio.py "$root"
+            git add "$root/audio/"
+            if ! git diff --cached --quiet; then
+              git commit -m "Record and align Little Panth Mission $id"
+              for p in 1 2 3; do
+                git pull --rebase origin main
+                if git push origin HEAD:main; then break; fi
+                if [ "$p" = 3 ]; then exit 1; fi
+                sleep 5
+              done
+            fi
+            echo "::endgroup::"
+          done
+          python tools/verify_little_panth_queue_audio.py --batch

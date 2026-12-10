@@ -6,7 +6,7 @@
     "url": "https://read.gov/aesop/001.html",
     "scope": "146 entries in the Library of Congress online contents; one defined baseline, not every fable attributed to Aesop in every edition."
   },
-  "nextMission": "057",
+  "nextMission": "067",
   "selectionRule": "On 'next one', select the pending entry with the lowest queueOrder. Never choose an excluded, hold, in-progress or produced entry. Check source plot and aliases against full current catalogue and removed history before starting. Reserve the entry as in-progress with its mission number before generating assets. Change to produced only when the mission and catalogue are committed; track narration/review separately. If rejected, record excluded and reason, reuse mission number only after removing the old files. Keep queue order and stable IDs; do not insert or reorder pending entries without explicit owner instruction.",
   "productionStandard": "Approximately 50% cinema and 50% book view by playback time; expressive native Umto animation and motivated cinematic movements in both. Child-friendly Punjabi narration and word highlights. Do not equate produced with reviewed/approved or audio complete.",
   "entries": [
@@ -125,8 +125,11 @@
       "id": "loc-015",
       "title": "The Heron",
       "sourceUrl": "https://read.gov/aesop/015.html",
-      "status": "pending",
-      "queueOrder": 6
+      "status": "produced",
+      "queueOrder": 6,
+      "mission": "062",
+      "existingTitle": "The Heron",
+      "productionReview": "To review"
     },
     {
       "id": "loc-016",
@@ -453,7 +456,7 @@
       "id": "loc-055",
       "title": "The Ass and the Load of Salt",
       "sourceUrl": "https://read.gov/aesop/055.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 1,
       "aliases": [
         "The Donkey and the Load of Salt",
@@ -461,7 +464,9 @@
         "The Ass and the Salt"
       ],
       "note": "Salt dissolves at a ford; a later load absorbs water. Distinct from Mission 039's refusal to share a burden.",
-      "mission": "057"
+      "mission": "057",
+      "existingTitle": "The Donkey and the Load of Salt",
+      "productionReview": "To review"
     },
     {
       "id": "loc-056",
@@ -496,8 +501,11 @@
       "id": "loc-059",
       "title": "The Monkey and the Camel",
       "sourceUrl": "https://read.gov/aesop/059.html",
-      "status": "pending",
-      "queueOrder": 7
+      "status": "produced",
+      "queueOrder": 7,
+      "mission": "063",
+      "existingTitle": "The Monkey and the Camel",
+      "productionReview": "To review"
     },
     {
       "id": "loc-060",
@@ -595,21 +603,27 @@
       "id": "loc-073",
       "title": "The Vain Jackdaw and His Borrowed Feathers",
       "sourceUrl": "https://read.gov/aesop/073.html",
-      "status": "pending",
+      "status": "produced",
       "queueOrder": 5,
       "aliases": [
         "The Vain Jackdaw",
         "The Jackdaw and the Peacock Feathers",
         "The Jackdaw and the Birds"
-      ]
+      ],
+      "mission": "061",
+      "existingTitle": "The Vain Jackdaw and His Borrowed Feathers",
+      "productionReview": "To review"
     },
     {
       "id": "loc-074",
       "title": "The Monkey and the Dolphin",
       "sourceUrl": "https://read.gov/aesop/074.html",
-      "status": "pending",
+      "status": "produced",
       "queueOrder": 2,
-      "note": "A monkey is rescued by a dolphin and caught exaggerating its knowledge."
+      "note": "A monkey is rescued by a dolphin and caught exaggerating its knowledge.",
+      "mission": "058",
+      "existingTitle": "The Monkey and the Dolphin",
+      "productionReview": "To review"
     },
     {
       "id": "loc-075",
@@ -730,13 +744,16 @@
       "id": "loc-091",
       "title": "The Goose and the Golden Egg",
       "sourceUrl": "https://read.gov/aesop/091.html",
-      "status": "pending",
+      "status": "produced",
       "queueOrder": 3,
       "aliases": [
         "The Goose That Laid the Golden Eggs",
         "The Goose That Laid the Golden Egg"
       ],
-      "note": "Greed for immediate rewards; use a nonfatal adaptation that protects the goose."
+      "note": "Greed for immediate rewards; use a nonfatal adaptation that protects the goose.",
+      "mission": "059",
+      "existingTitle": "The Goose and the Golden Egg",
+      "productionReview": "To review"
     },
     {
       "id": "loc-092",
@@ -912,8 +929,11 @@
       "id": "loc-114",
       "title": "The Fox and the Hedgehog",
       "sourceUrl": "https://read.gov/aesop/114.html",
-      "status": "pending",
-      "queueOrder": 8
+      "status": "produced",
+      "queueOrder": 8,
+      "mission": "064",
+      "existingTitle": "The Fox and the Hedgehog",
+      "productionReview": "To review"
     },
     {
       "id": "loc-115",
@@ -933,9 +953,12 @@
       "id": "loc-117",
       "title": "The Fox Without a Tail",
       "sourceUrl": "https://read.gov/aesop/117.html",
-      "status": "pending",
+      "status": "produced",
       "queueOrder": 4,
-      "note": "A tailless fox tries to persuade other foxes to lose their tails."
+      "note": "A tailless fox tries to persuade other foxes to lose their tails.",
+      "mission": "060",
+      "existingTitle": "The Fox Without a Tail",
+      "productionReview": "To review"
     },
     {
       "id": "loc-118",
@@ -994,8 +1017,11 @@
       "id": "loc-125",
       "title": "The Porcupine and the Snakes",
       "sourceUrl": "https://read.gov/aesop/125.html",
-      "status": "pending",
-      "queueOrder": 9
+      "status": "produced",
+      "queueOrder": 9,
+      "mission": "065",
+      "existingTitle": "The Porcupine and the Snakes",
+      "productionReview": "To review"
     },
     {
       "id": "loc-126",
@@ -1115,8 +1141,11 @@
       "id": "loc-142",
       "title": "The Mole and His Mother",
       "sourceUrl": "https://read.gov/aesop/142.html",
-      "status": "pending",
-      "queueOrder": 10
+      "status": "produced",
+      "queueOrder": 10,
+      "mission": "066",
+      "existingTitle": "The Mole and His Mother",
+      "productionReview": "To review"
     },
     {
       "id": "loc-143",

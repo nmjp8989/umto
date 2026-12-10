@@ -26,6 +26,17 @@ ROOT=Path(__file__).resolve().parents[1]
 MODEL="gemini-3.8-flash-tts"
 TTS_MODELS=(MODEL,"gemini-3.8-flash-lite-tts")
 VOICES={
+ "dolphin":("Kore","A clear and reassuring character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "monkey":("Puck","A quick and playful without rushing character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "elder":("Charon","A patient and fair character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "heron":("Iapetus","A measured and thoughtful character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "camel":("Orus","A warm and self-conscious but dignified character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "hedgehog":("Leda","A gentle and practically minded character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "snake":("Iapetus","A composed and hospitable character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "porcupine":("Orus","A dry, conversational, never aggressive character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "mole":("Puck","A young, curious, and conversational character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "mother":("Kore","A kind, patient, and matter-of-fact character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
+ "host":("Fenrir","A calm and courteous character in a Punjabi children’s fable. Speak natural, clear conversational Punjabi in Gurmukhi and read only the written words."),
  "fly":("Kore","A lively female housefly, playful and proud at first, later worried and grateful. Speak natural clear conversational Punjabi in Gurmukhi for children. Read only the written words."),
 
  "swallow":("Kore","A lively young female swallow, proud at first and later appreciative. Speak natural, expressive conversational Punjabi in clear Gurmukhi, reading only the written words."),

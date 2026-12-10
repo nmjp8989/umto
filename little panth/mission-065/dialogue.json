@@ -1,0 +1,166 @@
+{
+  "mission": 65,
+  "title": "ਸਾਹੀ ਤੇ ਸੱਪ",
+  "englishTitle": "The Porcupine and the Snakes",
+  "score": "orchard",
+  "source": {
+    "title": "The Porcupine and the Snakes",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/125.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "porcupine": "Porcupine",
+    "snake": "Snake"
+  },
+  "scenes": [
+    {
+      "id": "rain",
+      "title": "Shelter from the rain",
+      "review": "Wide with rain outdoors, warm dry cave interior. Porcupine x245→430 at entrance; cave snakes x650/770 already inside.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "welcome",
+      "title": "A kind invitation",
+      "review": "Book at the mouth of cave; a snake lifts its head, coils kept behind edge. Porcupine only crosses after consent.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "cramped",
+      "title": "Not enough room",
+      "review": "Side camera moves x550–750. Porcupine reverses a quarter turn; tips approach snakes before they recoil. No graphic injury.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "request",
+      "title": "A fair boundary",
+      "review": "Book two-shot. Rain has stopped; show dry path outside. Snake head x780, porcupine at x545 with quills behind x460.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "leave",
+      "title": "The snakes choose safety",
+      "review": "A second dry exit is visible. Snakes slither x790→1060 with lateral wave; porcupine stays put, no physical shoving.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Kindness goes both ways",
+      "review": "Book split in depth, not literal panel: old cave left, snakes discovering a larger dry shelter right; no forced reconciliation.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਸਾਹੀ ਮੀਂਹ ਤੋਂ ਬਚਣ ਲਈ ਥਾਂ ਲੱਭ ਰਹੀ ਸੀ। ਪਹਾੜੀ ਹੇਠ ਉਸ ਨੂੰ ਇੱਕ ਗੁਫ਼ਾ ਦਿੱਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "porcupine",
+      "pa": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਕੀ ਮੈਂ ਇੱਥੇ ਰਹਿ ਸਕਦੀ ਹਾਂ? ਬਾਹਰ ਮੀਂਹ ਹੈ ਤੇ ਮੇਰਾ ਕੋਈ ਘਰ ਨਹੀਂ।"
+    },
+    "s2-1": {
+      "speaker": "snake",
+      "pa": "ਆ ਜਾ ਭੈਣੇ। ਅਸੀਂ ਇੱਥੇ ਰਹਿੰਦੇ ਹਾਂ। ਤੂੰ ਅੱਜ ਸਾਡੇ ਨਾਲ ਸੁੱਕੀ ਥਾਂ ਉੱਤੇ ਬੈਠ ਜਾ।"
+    },
+    "s2-2": {
+      "speaker": "narrator",
+      "pa": "ਸਾਹੀ ਨੇ ਧੰਨਵਾਦ ਕੀਤਾ ਅਤੇ ਅੰਦਰ ਗਈ। ਗੁਫ਼ਾ ਸੁੱਕੀ ਸੀ, ਪਰ ਜਗ੍ਹਾ ਬਹੁਤ ਘੱਟ ਸੀ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਜਦੋਂ ਸਾਹੀ ਮੁੜਦੀ, ਉਸ ਦੇ ਕੰਡੇ ਸੱਪਾਂ ਨੂੰ ਚੁੱਭਦੇ। ਜਦੋਂ ਸੱਪ ਲੰਘਦੇ, ਉਨ੍ਹਾਂ ਨੂੰ ਪਿੱਛੇ ਹਟਣਾ ਪੈਂਦਾ।"
+    },
+    "s3-2": {
+      "speaker": "snake",
+      "pa": "ਅਸੀਂ ਮਦਦ ਕਰਨੀ ਚਾਹੁੰਦੇ ਹਾਂ, ਪਰ ਆਪਣੇ ਘਰ ਵਿੱਚ ਸਾਡੇ ਲਈ ਥਾਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।"
+    },
+    "s4-1": {
+      "speaker": "snake",
+      "pa": "ਭੈਣੇ, ਮੀਂਹ ਰੁਕ ਗਿਆ ਹੈ। ਕੀ ਤੂੰ ਹੋਰ ਥਾਂ ਲੱਭੇਂਗੀ? ਸਾਡੇ ਲਈ ਇੱਥੇ ਤੁਰਨਾ ਵੀ ਔਖਾ ਹੈ।"
+    },
+    "s4-2": {
+      "speaker": "porcupine",
+      "pa": "ਨਹੀਂ, ਮੈਨੂੰ ਇਹ ਗੁਫ਼ਾ ਪਸੰਦ ਹੈ। ਮੈਂ ਇੱਥੇ ਰਹਾਂਗੀ। ਜੇ ਤੁਹਾਨੂੰ ਥਾਂ ਘੱਟ ਲੱਗਦੀ ਹੈ, ਤੁਸੀਂ ਜਾਓ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਸੱਪਾਂ ਨੇ ਝਗੜਾ ਨਹੀਂ ਕੀਤਾ। ਉਹ ਸੁਰੱਖਿਅਤ ਥਾਂ ਲੱਭਣ ਨਿਕਲ ਗਏ। ਸਾਹੀ ਨੇ ਸਾਰੀ ਗੁਫ਼ਾ ਰੱਖ ਲਈ।"
+    },
+    "s5-2": {
+      "speaker": "snake",
+      "pa": "ਅਸੀਂ ਤਾਂ ਮਹਿਮਾਨ ਦੀ ਮਦਦ ਕੀਤੀ ਸੀ। ਉਸ ਨੂੰ ਸਾਡੀ ਗੱਲ ਦਾ ਆਦਰ ਕਰਨਾ ਚਾਹੀਦਾ ਸੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਮਦਦ ਕਰਨ ਵਾਲੇ ਦੀ ਮਿਹਰਬਾਨੀ ਦਾ ਫ਼ਾਇਦਾ ਨਾ ਚੁੱਕੋ। ਕਿਸੇ ਦੇ ਘਰ ਉਸ ਦੀ ਹੱਦ ਦਾ ਆਦਰ ਕਰੋ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਦਿਆਲੂ ਰਹੋ, ਪਰ ਆਪਣੀਆਂ ਲੋੜਾਂ ਬਾਰੇ ਵੀ ਸਾਫ਼ ਗੱਲ ਕਰੋ। ਦਿਆਲਤਾ ਦੋਵੇਂ ਪਾਸਿਆਂ ਤੋਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।"
+    }
+  }
+}
