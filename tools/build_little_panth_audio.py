@@ -26,6 +26,8 @@ ROOT=Path(__file__).resolve().parents[1]
 MODEL="gemini-3.8-flash-tts"
 TTS_MODELS=(MODEL,"gemini-3.8-flash-lite-tts")
 VOICES={
+ "eagle":("Charon","A kind, experienced eagle explaining wise advice to a young friend. Speak natural clear Gurmukhi Punjabi with a calm and caring tone. Read only the written words."),
+
  "leopard":("Iapetus","A confident adult leopard in a Punjabi children’s fable; proud initially, then thoughtful and appreciative. Speak warm, natural Gurmukhi Punjabi and read only the written words."),
 
  "jackdaw":("Puck","An eager young jackdaw, expressive, curious and then humble, speaking clear natural Gurmukhi Punjabi. Read only the written words."),
