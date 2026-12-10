@@ -46,7 +46,7 @@
     {
       "id": "mud",
       "title": "The muddy bank",
-      "review": "The leopard walks cautiously toward the water and stops just short of the soft mud. Camera follows its paws and reveals a muddy patch. The fox observes from the dry path.",
+      "review": "Frame the rim and brown water first. The leopard takes cautious steps and a front paw lands in the mud, making a small splash. It stops; the fox stays dry.",
       "framing": "wide",
       "focus": {
         "x": 640,
@@ -74,7 +74,7 @@
     {
       "id": "follow",
       "title": "Wisdom in action",
-      "review": "The fox leads along the dry side of the pond. The leopard follows at a comfortable distance, using the same safe path. Both pause on the firm shore.",
+      "review": "Watch the paws lift, swing and land as the leopard steps out onto the near dry rim. The fox scouts ahead on the dry path and the leopard follows with a clear gap.",
       "framing": "wide",
       "focus": {
         "x": 640,
@@ -99,7 +99,7 @@
         "s6-2"
       ],
       "layout": "cinema",
-      "caption": "top"
+      "caption": "bottom"
     }
   ],
   "lines": {

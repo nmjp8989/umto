@@ -19,12 +19,12 @@ function limb(p,startX,startY,front,goat,far){
 }
 function boot(p,w,h){return 'M'+xy(p.x-w*1.7,p.y-h)+' Q'+xy(p.x,p.y-h*.52)+' '+xy(p.x+w*1.7,p.y-h)+' L'+xy(p.x+w*2,p.y+3)+' H'+round(p.x-w*2)+' Z';}
 function bendHead(angle,px,py,x,y){const t=angle*Math.PI/180;return {x:px+x*Math.cos(t)-y*Math.sin(t),y:py+x*Math.sin(t)+y*Math.cos(t)};}
-function drawFox(p,f,ms,still,ft,opening){
+function drawFox(p,f,ms,still,ft,opening,feet){
  const set=(id,d)=>p[id].setAttribute('d',d);
  const fw=f.walk,fr=f.reach||0;
  const fH=f.head-fr*7+(ft&&!still?Math.sin(ms/300)*2:0);
- const fn=foot(58,fw,fr,true,false,false),rn=foot(-77,fw,fr,false,false,false);
- const ff=foot(34,fw,fr,true,true,false),rf=foot(-53,fw,fr,false,true,false);
+ const fn=feet?.['front-near']??foot(58,fw,fr,true,false,false),rn=feet?.['hind-near']??foot(-77,fw,fr,false,false,false);
+ const ff=feet?.['front-far']??foot(34,fw,fr,true,true,false),rf=feet?.['hind-far']??foot(-53,fw,fr,false,true,false);
  const fh=bendHead(fH,42,-124,-17,8),fc=bendHead(fH,42,-124,33,22);
  const fd='M-103 -90 C-108 -121 -85 -139 -52 -136 C-19 -132 0 -132 '+xy(fh.x-8,fh.y-12)+' Q'+xy(fh.x,fh.y-18)+' '+xy(fh.x+9,fh.y-11)+' C'+xy(fc.x+4,fc.y-20)+' '+xy(fc.x+12,fc.y-7)+' '+xy(fc.x+1,fc.y+4)+' C'+xy(80,-83)+' '+xy(fn.x+12,fn.y-40)+' '+xy(fn.x+8,fn.y-13)+' Q'+xy(fn.x+23,fn.y-5)+' '+xy(fn.x+16,fn.y)+' L'+xy(fn.x-8,fn.y)+' Q'+xy(fn.x-13,fn.y-2)+' '+xy(fn.x-12,fn.y-14)+' C'+xy(fn.x-9,fn.y-34)+' 36 -50 30 -68 C6 -58 -24 -59 -49 -70 C-52 -52 '+xy(rn.x-4,rn.y-37)+' '+xy(rn.x-8,rn.y-15)+' Q'+xy(rn.x+9,rn.y-7)+' '+xy(rn.x+12,rn.y)+' L'+xy(rn.x-12,rn.y)+' Q'+xy(rn.x-20,rn.y-4)+' '+xy(rn.x-20,rn.y-15)+' C'+xy(rn.x-19,rn.y-35)+' -79 -60 -83 -71 Q-104 -76 -103 -90Z';
  set('fox-body',fd);set('fox-clip-shape',fd);
@@ -61,7 +61,7 @@ function drawCat(p,c,ms,still,talking,opening){
  op(p['cat-eye'],blink?0:1);op(p['cat-lids'],blink?1:0);
  p['cat-mouth'].setAttribute('ry',talking?String(1+opening*3.5):'1');op(p['cat-mouth'],talking?1:0);
 }
-rigs.fox=(p,r,m,t)=>drawFox(p,pose(m,t),t,false,talk(m),opening(m,t));
+rigs.fox=(p,r,m,t,{feet,still=false,cycle=0}={})=>{const f=pose(m,t);if(feet)f.walk=still?0:12*Math.sin(cycle*Math.PI*2);drawFox(p,f,t,still,talk(m),opening(m,t),feet);};
 rigs.sharedFox=(p,r,m,t)=>window.LittlePanthFox.draw(p,pose(m,t),t,false,talk(m),opening(m,t));
 rigs.cat=(p,r,m,t)=>drawCat(p,pose(m,t),t,false,talk(m),opening(m,t));
 rigs.goat=(p,r,m,t)=>window.UmtoGoat.preview(p,r,m,t);

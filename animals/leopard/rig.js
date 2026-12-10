@@ -93,6 +93,8 @@ function pose(p,mode,t,options={}){
    const step=g.UmtoMotion.stride(cycle+(run?l.run:l.walk),run?.31:stalk?.77:.68,run?24:stalk?9:13,run?18:stalk?3.8:7.5);
    x+=(options.direction??1)*step.x*weight;y-=step.lift*weight;
   }
+  // Scene-authored contact points are optional; previews retain the shared gait.
+  if(options.feet?.[l.id])({x,y}=options.feet[l.id]);
   const q=limb(l,x,y,drop,sleep,stretch),id='leopard-'+l.id;
   for(const k of ['skin','toes','light','crease','paw'])set(p,id+'-'+k,'d',q[k]);
   set(p,id+'-clip-path','d',q.skin);
