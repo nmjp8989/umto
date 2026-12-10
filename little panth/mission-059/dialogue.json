@@ -1,0 +1,165 @@
+{
+  "mission": 59,
+  "title": "ਹੰਸਣੀ ਤੇ ਸੋਨੇ ਦਾ ਆਂਡਾ",
+  "englishTitle": "The Goose and the Golden Egg",
+  "score": "orchard",
+  "source": {
+    "title": "The Goose and the Golden Egg",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/091.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "farmer": "Farmer"
+  },
+  "scenes": [
+    {
+      "id": "nest",
+      "title": "Nest",
+      "review": "Sunrise on farm nest, feed and bowl; goose stands and reveals one gold egg.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "market",
+      "title": "Market",
+      "review": "Sell one egg at a time; put modest coins in jar; sunrises mark days.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "greed",
+      "title": "Greed",
+      "review": "Farmer counts coins; thought bubble holds many eggs, none in the real nest.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "escape",
+      "title": "Escape",
+      "review": "Farmer tries to catch goose; she backs away through gate and flies to far pond.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "empty",
+      "title": "Empty",
+      "review": "Match first sunrise shot, but no goose and no egg; farmer sets out feed.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Lesson",
+      "review": "Goose safe on far bank; farmer leaves her alone, no new golden eggs.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਕਿਸਾਨ ਕੋਲ ਇੱਕ ਹੰਸਣੀ ਸੀ। ਹਰ ਸਵੇਰ ਉਹ ਆਲ੍ਹਣੇ ਵਿੱਚ ਇੱਕ ਚਮਕਦਾ ਸੋਨੇ ਦਾ ਆਂਡਾ ਦਿੰਦੀ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "farmer",
+      "pa": "ਐਨਾ ਸੋਹਣਾ ਆਂਡਾ ਕਦੇ ਨਹੀਂ ਵੇਖਿਆ! ਇਸ ਨੂੰ ਵੇਚ ਕੇ ਘਰ ਲਈ ਸਮਾਨ ਲੈ ਆਵਾਂਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਕਿਸਾਨ ਆਂਡਾ ਮੰਡੀ ਵਿੱਚ ਵੇਚਦਾ ਸੀ। ਘਰ ਦਾ ਖ਼ਰਚ ਚੱਲਣ ਲੱਗਾ ਤੇ ਕੁਝ ਪੈਸੇ ਬਚਣ ਲੱਗੇ।"
+    },
+    "s2-2": {
+      "speaker": "farmer",
+      "pa": "ਪਹਿਲਾਂ ਮੈਂ ਇੱਕ ਆਂਡੇ ਨਾਲ ਖ਼ੁਸ਼ ਸੀ। ਹੁਣ ਮੈਨੂੰ ਇੱਕ ਦੀ ਥਾਂ ਕਈ ਆਂਡੇ ਚਾਹੀਦੇ ਹਨ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਆਪਣੇ ਸਾਰੇ ਪੈਸੇ ਗਿਣਦਿਆਂ ਕਿਸਾਨ ਨੇ ਸੋਚਿਆ ਕਿ ਹੰਸਣੀ ਕੋਲ ਜ਼ਰੂਰ ਬਹੁਤ ਸਾਰੇ ਆਂਡੇ ਲੁਕੇ ਹੋਏ ਹੋਣਗੇ।"
+    },
+    "s3-2": {
+      "speaker": "farmer",
+      "pa": "ਜੇ ਮੈਂ ਸਾਰੇ ਆਂਡੇ ਅੱਜ ਹੀ ਲੈ ਲਵਾਂ, ਤਾਂ ਮੈਨੂੰ ਕੱਲ੍ਹ ਦੀ ਉਡੀਕ ਨਹੀਂ ਕਰਨੀ ਪਵੇਗੀ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਕਿਸਾਨ ਹੰਸਣੀ ਨੂੰ ਫੜਨ ਵਧਿਆ। ਉਹ ਡਰ ਗਈ, ਖੁੱਲ੍ਹੇ ਫਾਟਕ ਵਿੱਚੋਂ ਨਿਕਲੀ ਤੇ ਛੱਪੜ ਵੱਲ ਉੱਡ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "narrator",
+      "pa": "ਕਿਸਾਨ ਪਿੱਛੇ ਭੱਜਿਆ, ਪਰ ਉਹ ਦੂਜੇ ਕੰਢੇ ਬੈਠ ਗਈ। ਉਸ ਨੇ ਪਿੱਛੇ ਵੇਖਿਆ, ਪਰ ਵਾਪਸ ਨਹੀਂ ਆਈ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਅਗਲੀ ਸਵੇਰ ਕਿਸਾਨ ਨੇ ਆਲ੍ਹਣਾ ਵੇਖਿਆ। ਨਾ ਹੰਸਣੀ ਸੀ, ਨਾ ਉਹ ਆਂਡਾ ਜੋ ਰੋਜ਼ ਮਿਲਦਾ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "farmer",
+      "pa": "ਮੈਂ ਹੋਰ ਲੈਣ ਦੇ ਚੱਕਰ ਵਿੱਚ ਉਸ ਨੂੰ ਡਰਾ ਦਿੱਤਾ। ਕਾਸ਼ ਮੈਂ ਉਸ ਦਾ ਖ਼ਿਆਲ ਰੱਖਿਆ ਹੁੰਦਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਕਿਸਾਨ ਛੱਪੜ ਕੰਢੇ ਦਾਣੇ ਰੱਖ ਕੇ ਘਰ ਪਰਤਿਆ। ਉਸ ਨੇ ਹੰਸਣੀ ਨੂੰ ਤੰਗ ਨਹੀਂ ਕੀਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਜੋ ਮਿਲਦਾ ਹੈ ਉਸ ਦੀ ਕਦਰ ਕਰੋ। ਹੋਰ ਲੈਣ ਦੇ ਲਾਲਚ ਵਿੱਚ ਆਪਣਾ ਹਾਸਲ ਵੀ ਗੁਆ ਸਕਦੇ ਹੋ।"
+    }
+  }
+}
