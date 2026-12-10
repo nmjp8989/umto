@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "3e595f93fbface59c1918147c214e8e0eda82dcf360ea9376c4d4eba93bb471d",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਜੈਕਡੌ, ਯਾਨੀ ਕਾਂ ਵਰਗਾ ਨਿੱਕਾ ਪੰਛੀ, ਮਹਿਲ ਦੇ ਬਾਗ਼ ਕੋਲ ਆਪਣੇ ਸਾਥੀਆਂ ਨਾਲ ਉੱਡ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "d582d24268a61c3f628b44d211abac71b6e67d8056efa18192f0935213ef1cc2",
+    "voice": "Aoede",
+    "text": "ਥੱਲੇ ਮੋਰ ਰੰਗੀਲੇ ਖੰਭ ਖੋਲ੍ਹ ਕੇ ਤੁਰ ਰਹੇ ਸਨ। ਜੈਕਡੌ ਟਾਹਣੀ ਉੱਤੇ ਬੈਠ ਕੇ ਵੇਖਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "875501c02ec726a331d09232f854621937e91f8c9d6ffaba059be67e0cde7392",
+    "voice": "Aoede",
+    "text": "ਘਾਹ ਉੱਤੇ ਮੋਰਾਂ ਦੇ ਡਿੱਗੇ ਖੰਭ ਪਏ ਸਨ। ਜੈਕਡੌ ਨੇ ਉਹ ਚੁੱਕ ਕੇ ਆਪਣੇ ਖੰਭਾਂ ਵਿੱਚ ਲਾਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "f91c5df4844603055d8063292352b53b9bf8a4805b13d9e4307ca99ac3334922",
+    "voice": "Puck",
+    "text": "ਹੁਣ ਮੈਂ ਮੋਰਾਂ ਵਰਗਾ ਦਿੱਸਦਾ ਹਾਂ। ਜਦੋਂ ਬਾਗ਼ ਵਿੱਚ ਜਾਵਾਂਗਾ, ਉਹ ਮੈਨੂੰ ਆਪਣੇ ਵਿੱਚ ਰਲਾ ਲੈਣਗੇ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "335a7b5476bb06659497339c34348b9ca68a2629f551b1bec73da35cfe14f8e0",
+    "voice": "Aoede",
+    "text": "ਬਾਗ਼ ਵਿੱਚ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹ ਆਪਣੇ ਸਾਥੀਆਂ ਕੋਲ ਗਿਆ ਤੇ ਸਿਰ ਉੱਚਾ ਕਰ ਕੇ ਲੰਘਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "e283ee970bc074f98d32cc0cfea1c458e3e99711dbe8d6331961e49dc13dec0c",
+    "voice": "Puck",
+    "text": "ਮੈਂ ਹੁਣ ਤੁਹਾਡੇ ਨਾਲ ਨਹੀਂ ਬੈਠਾਂਗਾ। ਮੇਰੇ ਨਵੇਂ ਖੰਭ ਵੇਖੋ, ਮੈਂ ਤਾਂ ਮੋਰਾਂ ਨਾਲ ਰਹਿਣ ਜੋਗਾ ਹਾਂ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "ffcd4a29a42f967f55806ffb32eb267db05861fd67f2d9e68bd20ff7907c095a",
+    "voice": "Aoede",
+    "text": "ਉਹ ਮੋਰਾਂ ਦੇ ਵਿਚਕਾਰ ਖੜ੍ਹਾ ਹੋਇਆ। ਜਦੋਂ ਉਸ ਨੇ ਖੰਭ ਖੋਲ੍ਹੇ, ਉਧਾਰੇ ਖੰਭ ਹੇਠਾਂ ਡਿੱਗਣ ਲੱਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "e2b9dbc74d30360661e493dc2c74b9c650c3852e0a0e45c81d120040f02ea749",
+    "voice": "Puck",
+    "text": "ਇਹ ਸਾਡੇ ਝੜੇ ਖੰਭ ਹਨ। ਤੂੰ ਆਪਣੇ ਖੰਭਾਂ ਨਾਲ ਇੱਥੇ ਆ ਸਕਦਾ ਸੀ। ਇਹ ਦਿਖਾਵਾ ਕਾਹਦਾ?",
+    "speaker": "peacock",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "38cbf1ebf70c610069cfad61dc95613afb8331ad708c9f66e4b39d1dce565ee7",
+    "voice": "Aoede",
+    "text": "ਜੈਕਡੌ ਸਿਰ ਝੁਕਾ ਕੇ ਆਪਣੇ ਸਾਥੀਆਂ ਕੋਲ ਮੁੜਿਆ। ਉਨ੍ਹਾਂ ਨੂੰ ਉਸ ਦੀਆਂ ਹੰਕਾਰ ਵਾਲੀਆਂ ਗੱਲਾਂ ਯਾਦ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "afc0631b099669b5a79e3bbd8c79c118b65dc557d6869df0f25bcb0e2e976626",
+    "voice": "Puck",
+    "text": "ਮੈਂ ਤੁਹਾਨੂੰ ਆਪਣੇ ਤੋਂ ਘੱਟ ਸਮਝਿਆ ਤੇ ਆਪਣੇ ਆਪ ਨੂੰ ਵੀ ਨਹੀਂ ਮੰਨਿਆ। ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦਿਓ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "845c412fce929526981dad46d9c6ea625f7bc2b4f740ef3406ec6d20f6be88ef",
+    "voice": "Aoede",
+    "text": "ਉਹ ਚੁੱਪ ਕਰ ਕੇ ਆਲ੍ਹਣੇ ਲਈ ਟਾਹਣੀਆਂ ਲਿਆਉਣ ਲੱਗਾ। ਹੁਣ ਉਸ ਨੂੰ ਦਿਖਾਵੇ ਦੀ ਲੋੜ ਨਹੀਂ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "dd5298a35498064d34abe88472cd95fe06671aa65292ddce12882bc66ec09e2b",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਉਧਾਰੇ ਖੰਭ ਪਾ ਕੇ ਅਸੀਂ ਕੋਈ ਹੋਰ ਨਹੀਂ ਬਣ ਜਾਂਦੇ। ਆਪਣੇ ਤੇ ਆਪਣੇ ਸਾਥੀਆਂ ਦੀ ਕਦਰ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
