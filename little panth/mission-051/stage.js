@@ -32,7 +32,7 @@ class Stage{
  case 'help':{
  rv=0;x=930;y=346;k=.42;bm=speaking('beetle')?'talk':'idle';wind=1-ease(phase(t,a.start,a.start+1000));
  const u=phase(t,c.help-200,c.help+1400),f=ease(u);ex=mix(1170,1110,f);ey=mix(240,342,f)-30*Math.sin(Math.PI*u);ek=mix(.76,1.06,f);ef=-1;em=u<1?'fly':speaking('eagle')?'talk':'idle';
- const g=ease(phase(t,Math.max(c.help+1400,c.safe-200),Math.max(c.help+1900,c.safe+1100)));eggX=mix(1081,1040,g);eggY=mix(326,301,g);eggAngle=128*(1-g);
+ const g=ease(phase(t,Math.max(c.help+1400,c.safe-200),Math.max(c.help+1900,c.safe+1100)));eggX=mix(1081,1040,g);eggY=mix(326,301,g);eggAngle=128*(1-g); if(g>0&&g<1){ex=eggX+21;ey=eggY+14;em='idle';} else if(g>=1){ex=1110;ey=342;}
  const q=ease(phase(t,b.start-300,b.start+900));focus={x:mix(1050,1020,q),y:mix(306,303,q)};width=mix(500,570,q);preset='medium-close';motion='pan';break;}
  case 'moral':{
  ex=1110;ey=342;ek=1.06;ef=-1;const start=a.start+300,end=a.end+250,u=phase(t,start,end),f=ease(u);x=mix(930,505,f);y=mix(346,607,f)-65*Math.sin(Math.PI*u);k=mix(.42,.34,f);bf=-1;air=ease(phase(t,start,start+400))*(1-ease(phase(t,end-450,end)));bm=air>.02?'fly':'idle';
