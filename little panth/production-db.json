@@ -148,8 +148,10 @@
       "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, The Eagle and the Jackdaw, ਬਾਜ਼ ਤੇ ਛੋਟਾ ਕਾਂ, The Fox and the Rooster, ਲੂੰਬੜੀ ਤੇ ਕੁੱਕੜ, The Fox and the Leopard, ਲੂੰਬੜੀ ਤੇ ਚੀਤਾ, The Eagle and the Tortoise, ਬਾਜ਼ ਤੇ ਕੱਛੂਆ, The Eagle and the Beetle, ਬਾਜ਼ ਤੇ ਨਿੱਕਾ ਭੂੰਡ, The Mouse and the Frog, ਚੂਹਾ ਤੇ ਡੱਡੂ, ਬਘਿਆੜ ਤੇ ਬੱਕਰਾ",
       "youtubeTitle": "10 Read Along Punjabi Stories | Animated Stories for Kids | Little Panth - Part 3",
       "youtubeUpload": {
-        "status": "uploading",
-        "updatedAt": "2026-12-10T23:23:15.974Z"
+        "status": "private",
+        "thumbnail": true,
+        "updatedAt": "2026-12-10T23:23:28.494Z",
+        "videoFingerprint": "8c9d5b5db044dccee1c18ff5a1248a9d1dbb39ae2e3812b1f580c903133f8fc0"
       }
     }
   ],
@@ -366,5 +368,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T23:23:15.974Z"
+  "updatedAt": "2026-12-10T23:23:28.494Z"
 }
