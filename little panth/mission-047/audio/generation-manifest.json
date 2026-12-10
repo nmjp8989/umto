@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "770587d491bc1be72be4a8650276bf7a409a714a7b92aa6a823285e04f179388",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਪਹਾੜੀ ਇਲਾਕੇ ਵਿੱਚ ਇੱਕ ਬਾਜ਼ ਅਤੇ ਇੱਕ ਛੋਟਾ ਜਿਹਾ ਕਾਂ ਰਹਿੰਦੇ ਸਨ। ਹੇਠਾਂ ਹਰੇ ਮੈਦਾਨਾਂ ਵਿੱਚ ਭੇਡਾਂ ਘਾਹ ਖਾਂਦੀਆਂ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "5ad6409cad7b253ecfa80823618ab5bbd25958273579d0946948aeaf3795761e",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਕਾਂ ਨੇ ਬਾਜ਼ ਨੂੰ ਉੱਚੇ ਅਸਮਾਨ ਵਿੱਚ ਉੱਡਦਿਆਂ ਵੇਖਿਆ। ਬਾਜ਼ ਹਵਾ ਵਿੱਚ ਬੜੀ ਆਸਾਨੀ ਨਾਲ ਆਪਣੇ ਵੱਡੇ ਖੰਭ ਫੈਲਾ ਕੇ ਉੱਡ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "935ac2503b97bab4f47bf0a7f371d8f1ee8ce8d36bb77df10e6b96312ce2fd35",
+    "voice": "Aoede",
+    "text": "ਬਾਜ਼ ਨੇ ਹੇਠਾਂ ਉਤਰ ਕੇ ਇੱਕ ਭਾਰੀ ਟਾਹਣੀ ਆਪਣੇ ਪੰਜਿਆਂ ਵਿੱਚ ਫੜ ਲਈ। ਉਹ ਉਸ ਨੂੰ ਆਪਣੇ ਆਲ੍ਹਣੇ ਵੱਲ ਲੈ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "f73ce4bcb042ba280f5e164c8027382a22425bb2f7f62ff905a9c444c0d2efd2",
+    "voice": "Puck",
+    "text": "ਵਾਹ! ਇਹ ਤਾਂ ਬਹੁਤ ਸੌਖਾ ਲੱਗਦਾ ਹੈ। ਜੇ ਬਾਜ਼ ਇੰਨਾ ਭਾਰ ਚੁੱਕ ਸਕਦਾ ਹੈ ਤਾਂ ਮੈਂ ਵੀ ਕੋਈ ਵੱਡੀ ਚੀਜ਼ ਚੁੱਕ ਕੇ ਵਿਖਾ ਸਕਦਾ ਹਾਂ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "07969204ed7f6ae8f6d67d00c889396fc86ff3df4fb12ab443e90bf5068c0247",
+    "voice": "Aoede",
+    "text": "ਕਾਂ ਨੇ ਮੈਦਾਨ ਵਿੱਚ ਇੱਕ ਮੇਮਣਾ ਵੇਖਿਆ। ਉਸ ਨੇ ਸੋਚਿਆ ਕਿ ਉਹ ਉਸ ਨੂੰ ਚੁੱਕ ਕੇ ਬਾਜ਼ ਨਾਲੋਂ ਵੀ ਵੱਡਾ ਕਾਰਨਾਮਾ ਕਰੇਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "f226936cf2e96c459f1b3a042d8fee8e333f7e83b21729e21e2bdb76e367745c",
+    "voice": "Aoede",
+    "text": "ਉਹ ਉੱਡ ਕੇ ਮੇਮਣੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਬੈਠ ਗਿਆ। ਉਸ ਨੇ ਆਪਣੇ ਖੰਭ ਜ਼ੋਰ ਨਾਲ ਹਿਲਾਏ ਪਰ ਮੇਮਣਾ ਆਪਣੀ ਥਾਂ ਤੋਂ ਨਹੀਂ ਹਿੱਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "b46932469b4fb29e89843d54c60b9415e36bc42b01e421b654ddd2c49a57947f",
+    "voice": "Aoede",
+    "text": "ਕਾਂ ਦੇ ਪੰਜੇ ਮੇਮਣੇ ਦੀ ਸੰਘਣੀ ਉੱਨ ਵਿੱਚ ਫਸ ਗਏ। ਹੁਣ ਉਹ ਨਾ ਮੇਮਣੇ ਨੂੰ ਚੁੱਕ ਸਕਦਾ ਸੀ ਅਤੇ ਨਾ ਹੀ ਆਪ ਉੱਡ ਸਕਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "52edd1b38e21f03091d00546acb20707e0c27e07a87b55c0445bffafa6979e32",
+    "voice": "Puck",
+    "text": "ਓਹ! ਮੈਂ ਬਿਨਾਂ ਸੋਚੇ ਇਹ ਕੰਮ ਕਰ ਬੈਠਾ। ਮੈਨੂੰ ਆਪਣੀ ਤਾਕਤ ਦਾ ਅੰਦਾਜ਼ਾ ਲਾਉਣਾ ਚਾਹੀਦਾ ਸੀ। ਹੁਣ ਮੈਂ ਇੱਥੋਂ ਕਿਵੇਂ ਨਿਕਲਾਂ?",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "b5db1c124f63d5319fc07a67c1f80dbf335538c3cb7cbb1a331fef5bfd70833d",
+    "voice": "Leda",
+    "text": "ਘਬਰਾਉ ਨਾ, ਕਾਂ ਭਰਾ। ਖੰਭ ਹਿਲਾਉਣੇ ਬੰਦ ਕਰ ਦਿਓ ਅਤੇ ਹੌਲੀ ਹੌਲੀ ਆਪਣੇ ਪੰਜੇ ਉੱਨ ਵਿੱਚੋਂ ਕੱਢ ਲਵੋ। ਮੈਂ ਇੱਥੇ ਹੀ ਖੜ੍ਹਾ ਰਹਾਂਗਾ।",
+    "speaker": "lamb",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "59beac00aff9433d69c3dda753bfee63a0d0f2fae9a62d76eed9e068d489e90a",
+    "voice": "Aoede",
+    "text": "ਕਾਂ ਨੇ ਮੇਮਣੇ ਦੀ ਗੱਲ ਮੰਨੀ। ਕੁਝ ਦੇਰ ਬਾਅਦ ਉਸ ਦੇ ਪੰਜੇ ਖੁੱਲ੍ਹ ਗਏ। ਉਸ ਨੇ ਮੇਮਣੇ ਦਾ ਧੰਨਵਾਦ ਕੀਤਾ ਅਤੇ ਉੱਡ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "cc360497b6aef5fd3b2b61c120b754ad1a30f6a114453269ddd6f9d83f04de88",
+    "voice": "Aoede",
+    "text": "ਉਸ ਦਿਨ ਕਾਂ ਨੇ ਇੱਕ ਚੰਗੀ ਗੱਲ ਸਿੱਖੀ। ਉਸ ਨੇ ਆਪਣੇ ਲਈ ਛੋਟੀਆਂ ਟਾਹਣੀਆਂ ਚੁਣੀਆਂ ਅਤੇ ਬੜੀ ਮਿਹਨਤ ਨਾਲ ਆਪਣਾ ਆਲ੍ਹਣਾ ਬਣਾਉਣਾ ਸ਼ੁਰੂ ਕੀਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "2f86c8ae9383af69dd2b894f40d4e1c4c79fb50aac13d014e0394ada52858ba6",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਦੂਜਿਆਂ ਤੋਂ ਚੰਗੀਆਂ ਗੱਲਾਂ ਸਿੱਖੋ, ਪਰ ਬਿਨਾਂ ਸੋਚੇ ਉਨ੍ਹਾਂ ਦੀ ਨਕਲ ਨਾ ਕਰੋ। ਆਪਣੀ ਸਮਰੱਥਾ ਨੂੰ ਸਮਝ ਕੇ ਕੰਮ ਕਰੋ ਅਤੇ ਹੌਲੀ ਹੌਲੀ ਅੱਗੇ ਵਧੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
