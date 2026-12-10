@@ -1,0 +1,166 @@
+{
+  "mission": 60,
+  "title": "ਬਿਨਾਂ ਪੂਛ ਵਾਲਾ ਲੂੰਬੜ",
+  "englishTitle": "The Fox Without a Tail",
+  "score": "orchard",
+  "source": {
+    "title": "The Fox Without a Tail",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/117.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "fox": "Fox",
+    "elder": "Elder"
+  },
+  "scenes": [
+    {
+      "id": "hedge",
+      "title": "Hedge",
+      "review": "Tail snags behind hedge in forgotten trap; fox re-emerges with short tail, no wound shown.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "hiding",
+      "title": "Hiding",
+      "review": "Fox keeps behind tree trunk while friends play; eyes down and short tail visible.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "meeting",
+      "title": "Meeting",
+      "review": "Fox group in semicircle; protagonist faces them with short tail hidden behind stump.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "question",
+      "title": "Question",
+      "review": "Elder steps forward calmly, face visible, no pointing or mockery.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "honesty",
+      "title": "Honesty",
+      "review": "Fox turns on planted paws and reveals short tail; other foxes listen quietly and make room.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Lesson",
+      "review": "Elder welcomes protagonist; group exits together; only protagonist's tail remains short.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਲੂੰਬੜ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਲੰਘ ਰਿਹਾ ਸੀ। ਅਚਾਨਕ ਉਸ ਦੀ ਪੂਛ ਇੱਕ ਪੁਰਾਣੇ ਫੰਦੇ ਵਿੱਚ ਫਸ ਗਈ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਬੜੀ ਮੁਸ਼ਕਲ ਨਾਲ ਬਾਹਰ ਨਿਕਲਿਆ, ਪਰ ਉਸ ਨੂੰ ਆਪਣੀ ਸੋਹਣੀ ਪੂਛ ਪਿੱਛੇ ਛੱਡਣੀ ਪਈ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਲੂੰਬੜ ਕਈ ਦਿਨ ਸਾਥੀਆਂ ਤੋਂ ਦੂਰ ਰਿਹਾ। ਉਸ ਨੂੰ ਡਰ ਸੀ ਕਿ ਸਾਰੇ ਉਸ ਉੱਤੇ ਹੱਸਣਗੇ।"
+    },
+    "s2-2": {
+      "speaker": "fox",
+      "pa": "ਜੇ ਕਿਸੇ ਦੀ ਪੂਛ ਨਾ ਹੋਵੇ, ਤਾਂ ਮੇਰੇ ਵੱਲ ਕੌਣ ਵੇਖੇਗਾ? ਮੈਨੂੰ ਸਭ ਨੂੰ ਮਨਾਉਣਾ ਪਵੇਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਉਸ ਨੇ ਲੂੰਬੜਾਂ ਨੂੰ ਮੈਦਾਨ ਵਿੱਚ ਸੱਦਿਆ ਤੇ ਕਿਹਾ ਕਿ ਉਸ ਨੂੰ ਜ਼ਰੂਰੀ ਗੱਲ ਦੱਸਣੀ ਹੈ।"
+    },
+    "s3-2": {
+      "speaker": "fox",
+      "pa": "ਪੂਛ ਦਾ ਕੀ ਫ਼ਾਇਦਾ? ਇਹ ਝਾੜੀਆਂ ਵਿੱਚ ਅਟਕ ਜਾਂਦੀ ਹੈ। ਮੇਰੀ ਸਲਾਹ ਹੈ ਕਿ ਤੁਸੀਂ ਵੀ ਪੂਛਾਂ ਛੱਡੋ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਬਜ਼ੁਰਗ ਲੂੰਬੜ ਨੇ ਗੱਲ ਧਿਆਨ ਨਾਲ ਸੁਣੀ। ਕੁਝ ਚਿਰ ਬਾਅਦ ਉਹ ਅੱਗੇ ਆਇਆ ਤੇ ਪਿਆਰ ਨਾਲ ਬੋਲਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "elder",
+      "pa": "ਦੋਸਤ, ਇੱਕ ਵਾਰੀ ਪਾਸਾ ਮੋੜ ਕੇ ਦੱਸੀਂ। ਤੂੰ ਸਾਡੀ ਭਲਾਈ ਲਈ ਕਹਿ ਰਿਹਾ ਹੈਂ ਜਾਂ ਆਪਣੇ ਲਈ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਲੂੰਬੜ ਨੇ ਪਾਸਾ ਮੋੜਿਆ। ਸਾਰਿਆਂ ਨੂੰ ਪਤਾ ਲੱਗ ਗਿਆ ਕਿ ਉਹ ਕਈ ਦਿਨਾਂ ਤੋਂ ਕਿਉਂ ਲੁਕਦਾ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "fox",
+      "pa": "ਮੇਰੀ ਪੂਛ ਫੰਦੇ ਵਿੱਚ ਰਹਿ ਗਈ। ਮੈਨੂੰ ਡਰ ਸੀ ਤੁਸੀਂ ਹੱਸੋਗੇ। ਮੈਂ ਤੁਹਾਨੂੰ ਮਨਾਉਣ ਲੱਗ ਪਿਆ।"
+    },
+    "s6-1": {
+      "speaker": "elder",
+      "pa": "ਪੂਛ ਹੋਵੇ ਜਾਂ ਨਾ ਹੋਵੇ, ਤੂੰ ਸਾਡਾ ਸਾਥੀ ਹੈਂ। ਸਾਨੂੰ ਤੇਰੇ ਵਰਗਾ ਬਣਨ ਦੀ ਲੋੜ ਨਹੀਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਸੋਚੋ ਕਿ ਸਲਾਹ ਕਿਸ ਦੇ ਭਲੇ ਲਈ ਹੈ। ਆਪਣੀ ਝਿਜਕ ਲੁਕਾਉਣ ਲਈ ਦੂਜਿਆਂ ਨੂੰ ਨਾ ਬਦਲੋ।"
+    }
+  }
+}
