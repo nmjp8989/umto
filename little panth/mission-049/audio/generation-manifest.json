@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "28abff36fbfa24c145751381ca4108a736f7f4ed96505720a8c248f0610f293a",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਹਰੇ ਭਰੇ ਜੰਗਲ ਵਿੱਚ ਇੱਕ ਚੀਤਾ ਅਤੇ ਇੱਕ ਲੂੰਬੜੀ ਰਹਿੰਦੇ ਸਨ। ਇੱਕ ਦਿਨ ਦੋਵੇਂ ਪਾਣੀ ਦੀ ਭਾਲ ਕਰਦੇ ਹੋਏ ਇੱਕ ਛੱਪੜ ਦੇ ਨੇੜੇ ਆ ਮਿਲੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "6b7e0bf5584786e9ec0483b82e96e491da3afb93ab34fb555b5484c9cf9c91d3",
+    "voice": "Aoede",
+    "text": "ਚੀਤੇ ਦੇ ਸਰੀਰ ਉੱਤੇ ਬਹੁਤ ਸੋਹਣੇ ਚਟਾਕ ਸਨ। ਉਸ ਨੂੰ ਆਪਣੀ ਸੁੰਦਰਤਾ ਉੱਤੇ ਬੜਾ ਮਾਣ ਸੀ। ਉਹ ਅਕਸਰ ਆਪਣੇ ਆਪ ਦੀ ਤਾਰੀਫ਼ ਕਰਦਾ ਰਹਿੰਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "ea896ee75ec2cb1484e2f0f624304b41f7836a4fd4487ccc4248dbb36e4cb533",
+    "voice": "Iapetus",
+    "text": "ਲੂੰਬੜੀ ਭੈਣੇ, ਮੇਰੀ ਖੱਲ ਵੱਲ ਵੇਖ! ਕਿੰਨੇ ਸੋਹਣੇ ਚਟਾਕ ਹਨ ਮੇਰੇ ਸਰੀਰ ਉੱਤੇ। ਤੇਰੇ ਕੋਲ ਤਾਂ ਮੇਰੇ ਵਰਗੀ ਸੁੰਦਰ ਖੱਲ ਵੀ ਨਹੀਂ ਹੈ।",
+    "speaker": "leopard",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "3d6ad3a117122da9e01a08d523cda4c65dc44cf4de83639609a775b45fb9fdaf",
+    "voice": "Kore",
+    "text": "ਤੇਰੀ ਖੱਲ ਸੱਚਮੁੱਚ ਬਹੁਤ ਸੋਹਣੀ ਹੈ, ਚੀਤੇ ਭਰਾ। ਪਰ ਸਿਰਫ਼ ਸੋਹਣਾ ਦਿਸਣਾ ਹੀ ਸਭ ਤੋਂ ਵੱਡੀ ਗੱਲ ਨਹੀਂ ਹੁੰਦੀ। ਸਿਆਣਪ ਵੀ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹੈ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "a7da2c4cfded40124c37b908bd66223dfdad6c72fc87d96d2a5886b88eee3db6",
+    "voice": "Aoede",
+    "text": "ਚੀਤਾ ਪਾਣੀ ਪੀਣ ਲਈ ਛੱਪੜ ਵੱਲ ਵਧਿਆ। ਪਰ ਉਸ ਦੇ ਸਾਹਮਣੇ ਗਿੱਲੀ ਅਤੇ ਤਿਲਕਣ ਵਾਲੀ ਮਿੱਟੀ ਸੀ। ਉਹ ਉੱਥੇ ਹੀ ਰੁਕ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "7901e29388449e4ec3e2487d4628b81ed0fff3dbfbde3e263d0f293e8c506e1b",
+    "voice": "Iapetus",
+    "text": "ਇੱਥੇ ਤਾਂ ਬਹੁਤ ਚਿੱਕੜ ਹੈ। ਮੈਂ ਇਸ ਰਸਤੇ ਪਾਣੀ ਤੱਕ ਕਿਵੇਂ ਪਹੁੰਚਾਂ? ਮੇਰੇ ਸੁੰਦਰ ਚਟਾਕ ਵੀ ਇਸ ਮੁਸੀਬਤ ਵਿੱਚ ਮੇਰੀ ਮਦਦ ਨਹੀਂ ਕਰ ਸਕਦੇ।",
+    "speaker": "leopard",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "e0965395de3d0174332decffc95d9667679b2961eb363b704c1d7fe72dca06ee",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜੀ ਨੇ ਆਲੇ ਦੁਆਲੇ ਧਿਆਨ ਨਾਲ ਵੇਖਿਆ। ਉਸ ਨੂੰ ਛੱਪੜ ਦੇ ਇੱਕ ਪਾਸੇ ਸੁੱਕੀ ਜ਼ਮੀਨ ਅਤੇ ਪੱਥਰਾਂ ਵਾਲਾ ਇੱਕ ਸੁਰੱਖਿਅਤ ਰਸਤਾ ਦਿਸ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "f49a8a69991e0567686c8e1505c95077832d345860bdc5ec61c783497525717a",
+    "voice": "Kore",
+    "text": "ਚੀਤੇ ਭਰਾ, ਇੱਧਰ ਆਓ। ਇਸ ਪਾਸੇ ਜ਼ਮੀਨ ਸੁੱਕੀ ਹੈ। ਆਪਾਂ ਚਿੱਕੜ ਵਿੱਚ ਪੈਰ ਰੱਖਣ ਦੀ ਥਾਂ ਇਸ ਰਸਤੇ ਪਾਣੀ ਦੇ ਕੋਲ ਪਹੁੰਚ ਸਕਦੇ ਹਾਂ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "fe25d6e208bd60b463c03c5127a25f15d9bf7123f63f65c21348fa8b7f297c74",
+    "voice": "Aoede",
+    "text": "ਚੀਤੇ ਨੇ ਲੂੰਬੜੀ ਦੀ ਗੱਲ ਮੰਨ ਲਈ। ਲੂੰਬੜੀ ਅੱਗੇ ਅੱਗੇ ਤੁਰੀ ਅਤੇ ਚੀਤਾ ਉਸ ਦੇ ਪਿੱਛੇ ਪਿੱਛੇ ਸੁਰੱਖਿਅਤ ਥਾਂ ਤੱਕ ਪਹੁੰਚ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "93bec68931ab8768d7713f26a2c591252604cedd211fea5169fe6d69f62b44ba",
+    "voice": "Iapetus",
+    "text": "ਅੱਜ ਮੈਨੂੰ ਸਮਝ ਆ ਗਈ ਹੈ ਕਿ ਸੋਹਣੀ ਖੱਲ ਨਾਲੋਂ ਸਿਆਣਾ ਦਿਮਾਗ਼ ਜ਼ਿਆਦਾ ਕੰਮ ਆਉਂਦਾ ਹੈ। ਤੇਰੀ ਸਿਆਣਪ ਨੇ ਸਾਡੀ ਮੁਸ਼ਕਲ ਹੱਲ ਕਰ ਦਿੱਤੀ।",
+    "speaker": "leopard",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "53f1551c3a1fbfea8f9281c64388f57775f27b0616cba1a85dca6af17c1d5d54",
+    "voice": "Aoede",
+    "text": "ਚੀਤੇ ਨੇ ਉਸ ਦਿਨ ਤੋਂ ਆਪਣੀ ਸੁੰਦਰਤਾ ਦਾ ਹੰਕਾਰ ਕਰਨਾ ਛੱਡ ਦਿੱਤਾ। ਉਸ ਨੇ ਲੂੰਬੜੀ ਦੀ ਸਿਆਣਪ ਦੀ ਕਦਰ ਕੀਤੀ ਅਤੇ ਦੋਵੇਂ ਚੰਗੇ ਮਿੱਤਰ ਬਣ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "45a411af111b8eaadf1bfbeaead45aebe23bb16e760c180fb4e7a6023e94081a",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਬਾਹਰਲੀ ਸੁੰਦਰਤਾ ਨਾਲੋਂ ਸਾਡੇ ਚੰਗੇ ਵਿਚਾਰ, ਸਿਆਣਪ ਅਤੇ ਚੰਗੇ ਕੰਮ ਵੱਧ ਮਹੱਤਵ ਰੱਖਦੇ ਹਨ। ਸਾਨੂੰ ਹਰ ਕਿਸੇ ਦੇ ਗੁਣਾਂ ਦੀ ਕਦਰ ਕਰਨੀ ਚਾਹੀਦੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
