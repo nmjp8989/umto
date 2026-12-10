@@ -1,0 +1,166 @@
+{
+  "mission": 61,
+  "title": "ਜੈਕਡੌ ਦੇ ਉਧਾਰੇ ਖੰਭ",
+  "englishTitle": "The Vain Jackdaw and His Borrowed Feathers",
+  "score": "orchard",
+  "source": {
+    "title": "The Vain Jackdaw and His Borrowed Feathers",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Adapted Punjabi read-along",
+    "url": "https://read.gov/aesop/073.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "jackdaw": "Jackdaw",
+    "peacock": "Peacock"
+  },
+  "scenes": [
+    {
+      "id": "garden",
+      "title": "Garden",
+      "review": "Royal garden; dark jackdaw perched on branch, larger peacocks fan tails below, one shed feather on lawn.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "feathers",
+      "title": "Feathers",
+      "review": "Bird lands and tucks already shed feathers into black plumage; no plucking.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "strut",
+      "title": "Strut",
+      "review": "Jackdaw struts past flock on wall; chin lifted; feather tips sway; peers silent.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "disguise",
+      "title": "Disguise",
+      "review": "Among larger peacocks, fake tail fans briefly then drops feathers; a peacock turns to address him.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "return",
+      "title": "Return",
+      "review": "He returns without borrowed feathers; flock stands aside and listens to apology.",
+      "layout": "cinema",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "lesson",
+      "title": "Lesson",
+      "review": "Jackdaw repairs nest with twig; a flockmate nods, no instant celebration; green plumes stay on garden floor.",
+      "layout": "spread",
+      "caption": "bottom",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "pa": "ਇੱਕ ਜੈਕਡੌ, ਯਾਨੀ ਕਾਂ ਵਰਗਾ ਨਿੱਕਾ ਪੰਛੀ, ਮਹਿਲ ਦੇ ਬਾਗ਼ ਕੋਲ ਆਪਣੇ ਸਾਥੀਆਂ ਨਾਲ ਉੱਡ ਰਿਹਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "pa": "ਥੱਲੇ ਮੋਰ ਰੰਗੀਲੇ ਖੰਭ ਖੋਲ੍ਹ ਕੇ ਤੁਰ ਰਹੇ ਸਨ। ਜੈਕਡੌ ਟਾਹਣੀ ਉੱਤੇ ਬੈਠ ਕੇ ਵੇਖਣ ਲੱਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "pa": "ਘਾਹ ਉੱਤੇ ਮੋਰਾਂ ਦੇ ਡਿੱਗੇ ਖੰਭ ਪਏ ਸਨ। ਜੈਕਡੌ ਨੇ ਉਹ ਚੁੱਕ ਕੇ ਆਪਣੇ ਖੰਭਾਂ ਵਿੱਚ ਲਾਏ।"
+    },
+    "s2-2": {
+      "speaker": "jackdaw",
+      "pa": "ਹੁਣ ਮੈਂ ਮੋਰਾਂ ਵਰਗਾ ਦਿੱਸਦਾ ਹਾਂ। ਜਦੋਂ ਬਾਗ਼ ਵਿੱਚ ਜਾਵਾਂਗਾ, ਉਹ ਮੈਨੂੰ ਆਪਣੇ ਵਿੱਚ ਰਲਾ ਲੈਣਗੇ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "pa": "ਬਾਗ਼ ਵਿੱਚ ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹ ਆਪਣੇ ਸਾਥੀਆਂ ਕੋਲ ਗਿਆ ਤੇ ਸਿਰ ਉੱਚਾ ਕਰ ਕੇ ਲੰਘਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "jackdaw",
+      "pa": "ਮੈਂ ਹੁਣ ਤੁਹਾਡੇ ਨਾਲ ਨਹੀਂ ਬੈਠਾਂਗਾ। ਮੇਰੇ ਨਵੇਂ ਖੰਭ ਵੇਖੋ, ਮੈਂ ਤਾਂ ਮੋਰਾਂ ਨਾਲ ਰਹਿਣ ਜੋਗਾ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਮੋਰਾਂ ਦੇ ਵਿਚਕਾਰ ਖੜ੍ਹਾ ਹੋਇਆ। ਜਦੋਂ ਉਸ ਨੇ ਖੰਭ ਖੋਲ੍ਹੇ, ਉਧਾਰੇ ਖੰਭ ਹੇਠਾਂ ਡਿੱਗਣ ਲੱਗੇ।"
+    },
+    "s4-2": {
+      "speaker": "peacock",
+      "pa": "ਇਹ ਸਾਡੇ ਝੜੇ ਖੰਭ ਹਨ। ਤੂੰ ਆਪਣੇ ਖੰਭਾਂ ਨਾਲ ਇੱਥੇ ਆ ਸਕਦਾ ਸੀ। ਇਹ ਦਿਖਾਵਾ ਕਾਹਦਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "pa": "ਜੈਕਡੌ ਸਿਰ ਝੁਕਾ ਕੇ ਆਪਣੇ ਸਾਥੀਆਂ ਕੋਲ ਮੁੜਿਆ। ਉਨ੍ਹਾਂ ਨੂੰ ਉਸ ਦੀਆਂ ਹੰਕਾਰ ਵਾਲੀਆਂ ਗੱਲਾਂ ਯਾਦ ਸਨ।"
+    },
+    "s5-2": {
+      "speaker": "jackdaw",
+      "pa": "ਮੈਂ ਤੁਹਾਨੂੰ ਆਪਣੇ ਤੋਂ ਘੱਟ ਸਮਝਿਆ ਤੇ ਆਪਣੇ ਆਪ ਨੂੰ ਵੀ ਨਹੀਂ ਮੰਨਿਆ। ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦਿਓ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "pa": "ਉਹ ਚੁੱਪ ਕਰ ਕੇ ਆਲ੍ਹਣੇ ਲਈ ਟਾਹਣੀਆਂ ਲਿਆਉਣ ਲੱਗਾ। ਹੁਣ ਉਸ ਨੂੰ ਦਿਖਾਵੇ ਦੀ ਲੋੜ ਨਹੀਂ ਸੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "pa": "ਬੱਚਿਓ, ਉਧਾਰੇ ਖੰਭ ਪਾ ਕੇ ਅਸੀਂ ਕੋਈ ਹੋਰ ਨਹੀਂ ਬਣ ਜਾਂਦੇ। ਆਪਣੇ ਤੇ ਆਪਣੇ ਸਾਥੀਆਂ ਦੀ ਕਦਰ ਕਰੋ।"
+    }
+  }
+}
