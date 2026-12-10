@@ -453,14 +453,15 @@
       "id": "loc-055",
       "title": "The Ass and the Load of Salt",
       "sourceUrl": "https://read.gov/aesop/055.html",
-      "status": "pending",
+      "status": "in-progress",
       "queueOrder": 1,
       "aliases": [
         "The Donkey and the Load of Salt",
         "The Salt Merchant and His Donkey",
         "The Ass and the Salt"
       ],
-      "note": "Salt dissolves at a ford; a later load absorbs water. Distinct from Mission 039's refusal to share a burden."
+      "note": "Salt dissolves at a ford; a later load absorbs water. Distinct from Mission 039's refusal to share a burden.",
+      "mission": "057"
     },
     {
       "id": "loc-056",
