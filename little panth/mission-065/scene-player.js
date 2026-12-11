@@ -219,6 +219,15 @@
       timings[id] = {...timing, durationMs: Math.round(clipped.duration*1000), words: timing.words.slice(trim.words).map(([a,b])=>[Math.max(0,a-trim.startMs),Math.max(0,b-trim.startMs)])};
     }
     scenes = compile(data, manifest, timings);
+    // Reuse the story's audio context and transport rather than opening a second context.
+    // A weather preparation failure must not block the existing Punjabi voices.
+    try {
+      const ready = await window.LP065Storm?.prepareAudio(sound, scenes);
+      movie.dataset.weatherAudio = ready ? 'umto-thunder-rain' : 'unavailable';
+    } catch (error) {
+      console.warn('Mission 065 weather audio unavailable', error);
+      movie.dataset.weatherAudio = 'unavailable';
+    }
     voicesReady = voiceIds.length === Object.keys(data.lines).length && sound.clips.size === voiceIds.length && scenes.every(s => s.lines.every(l => l.aligned));
     movie.dataset.voiceStatus = voicesReady ? 'ready' : 'incomplete';
     if (reviewing) {
