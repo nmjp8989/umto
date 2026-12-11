@@ -1,0 +1,48 @@
+name: Record Little Panth 067–076 (audio artifacts only)
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency:
+  group: little-panth-067-076-record-only
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 22035571ac54923e2ef8ca047f12db41ea50d1d2
+          persist-credentials: false
+      - name: Prepare recorder and Punjabi alignment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lp-venv"
+          "$RUNNER_TEMP/lp-venv/bin/python" -m pip install --disable-pip-version-check imageio-ffmpeg==0.6.0 numpy==2.2.6 sherpa-onnx==1.13.0
+          base=https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main
+          curl -fsSL --retry 3 "$base/pa/model.int8.onnx" -o "$RUNNER_TEMP/pa.onnx"
+          curl -fsSL --retry 3 "$base/tokens.txt" -o "$RUNNER_TEMP/pa-tokens.txt"
+      - name: Record, align, and verify each story in order
+        env:
+          GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+        run: |
+          test -n "$GEMINI_API_KEY4" || { echo 'The existing recording key is unavailable to this workflow.'; exit 1; }
+          py="$RUNNER_TEMP/lp-venv/bin/python"
+          mkdir -p "$RUNNER_TEMP/lp-verified-audio"
+          for id in 067 068 069 070 071 072 073 074 075 076; do
+            root="little panth/mission-$id"
+            echo "::group::Mission $id"
+            "$py" tools/build_little_panth_audio.py --mission "mission-$id" --model gemini-3.8-flash-lite-tts
+            env -u GEMINI_API_KEY4 "$py" tools/little-panth-004-align.py "$RUNNER_TEMP/pa.onnx" "$RUNNER_TEMP/pa-tokens.txt" --mission "mission-$id"
+            env -u GEMINI_API_KEY4 "$py" tools/verify_little_panth_queue_audio.py "$root"
+            mkdir -p "$RUNNER_TEMP/lp-verified-audio/mission-$id"
+            cp "$root"/audio/s[1-6]-[12].mp3 "$root"/audio/generation-manifest.json "$root"/audio/word-timings.json "$RUNNER_TEMP/lp-verified-audio/mission-$id/"
+            echo "::endgroup::"
+          done
+      - name: Save verified audio as a workflow artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: little-panth-067-076-verified-audio
+          path: ${{ runner.temp }}/lp-verified-audio/
+          retention-days: 5
+          if-no-files-found: ignore
