@@ -153,6 +153,37 @@
         "updatedAt": "2026-12-10T23:23:28.494Z",
         "videoFingerprint": "8c9d5b5db044dccee1c18ff5a1248a9d1dbb39ae2e3812b1f580c903133f8fc0"
       }
+    },
+    {
+      "artifactId": "16581702590",
+      "createdAt": "2026-12-11T23:35:54.060Z",
+      "episodes": [
+        "057",
+        "059",
+        "060",
+        "061",
+        "062",
+        "063",
+        "064",
+        "065",
+        "066"
+      ],
+      "filename": "vol4aesops.mp4",
+      "format": "mp4",
+      "id": "github-48898029082",
+      "kind": "github",
+      "name": "vol4aesops",
+      "runId": "48898029082",
+      "seconds": 844,
+      "sourceCommit": "5aa813972605fee467e123e129316dbf24f0c6d8",
+      "watermark": true,
+      "youtubeDescription": "Enjoy 9 animated Punjabi stories from Little Panth. Listen to the narration and follow the Gurmukhi text.\n\nStories in this collection:\nThe Donkey and the Load of Salt (ਗਧਾ ਤੇ ਲੂਣ ਦੀਆਂ ਬੋਰੀਆਂ)\nThe Goose and the Golden Egg (ਹੰਸਣੀ ਤੇ ਸੋਨੇ ਦਾ ਆਂਡਾ)\nThe Fox Without a Tail (ਬਿਨਾਂ ਪੂਛ ਵਾਲਾ ਲੂੰਬੜ)\nThe Vain Jackdaw and His Borrowed Feathers (ਜੈਕਡੌ ਦੇ ਉਧਾਰੇ ਖੰਭ)\nThe Heron (ਬਗਲਾ)\nThe Monkey and the Camel (ਬਾਂਦਰ ਤੇ ਊਠ)\nThe Fox and the Hedgehog (ਲੂੰਬੜੀ ਤੇ ਹੇਜਹੌਗ)\nThe Porcupine and the Snakes (ਸਾਹੀ ਤੇ ਸੱਪ)\nThe Mole and His Mother (ਨਿੱਕੀ ਛਛੂੰਦਰ ਤੇ ਉਸ ਦੀ ਮਾਂ)\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਅਤੇ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਬੱਚਿਆਂ ਲਈ ਮਨੋਰੰਜਕ ਅਤੇ ਸਿੱਖਿਆਦਾਇਕ ਕਹਾਣੀਆਂ।\n\nPerfect for families practising Punjabi listening and Gurmukhi reading.\n\n#PunjabiStories #ReadAlongPunjabi #LittlePanth",
+      "youtubeRequested": true,
+      "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, Aesop's fables in Punjabi, Aesop fables, The Donkey and the Load of Salt, ਗਧਾ ਤੇ ਲੂਣ ਦੀਆਂ ਬੋਰੀਆਂ, The Goose and the Golden Egg, ਹੰਸਣੀ ਤੇ ਸੋਨੇ ਦਾ ਆਂਡਾ, The Fox Without a Tail, ਬਿਨਾਂ ਪੂਛ ਵਾਲਾ ਲੂੰਬੜ, The Vain Jackdaw and His Borrowed Feathers, ਜੈਕਡੌ ਦੇ ਉਧਾਰੇ ਖੰਭ, The Heron",
+      "youtubeTitle": "9 Read Along Punjabi Stories | Aesop's Fables | Little Panth",
+      "youtubeUpload": {
+        "status": "pending"
+      }
     }
   ],
   "reviews": {
@@ -418,5 +449,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T23:28:13.184Z"
+  "updatedAt": "2026-12-11T23:35:54.060Z"
 }
