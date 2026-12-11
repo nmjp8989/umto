@@ -429,7 +429,7 @@
       "hold": {},
       "attach": {},
       "tail": true,
-      "set": "store"
+      "set": "home"
     },
     "escape": {
       "a": {
