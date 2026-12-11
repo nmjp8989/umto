@@ -342,7 +342,7 @@ function cavePerformance(s,t,still){
  const snake={x:348,y:639,face:1,walk:false,distance:0,raise:0,recoil:0,width:1};
  const second={x:205,y:611,face:1,walk:false,distance:0,raise:0,recoil:0,width:1};
  const gp=(A,B,p,face=-1)=>Object.assign(guest,{x:L(A[0],B[0],p),y:L(A[1],B[1],p),face,walk:p>0&&p<1,feet:caveFeet(A,B,p,.91,face),distance:abs(A,B)*p});
- const sp=(o,A,B,p,face=1)=>Object.assign(o,{x:L(A[0],B[0],p),y:L(A[1],B[1],p),face,walk:p>0&&p<1,distance:abs(A,B)*p});
+ const sp=(o,A,B,p,face=1)=>Object.assign(o,{x:L(A[0],B[0],p),y:L(A[1],B[1],p),face,walk:p>0&&p<1,distance:abs(A,B)*p,waveTravel:Math.abs(B[0]-A[0])>1?(B[0]-A[0])*face*p:abs(A,B)*p,motionWeight:Math.sin(Math.PI*p)**.55});
  const turn=(o,p,a,b)=>{o.face=p<.5?a:b;o.width=1-.62*Math.sin(Math.PI*p);};
  let rain=0;
  if(id==='rain'){
@@ -370,8 +370,8 @@ function cavePerformance(s,t,still){
  }else if(id==='leave'){
   guest.x=535;guest.y=609;guest.face=-1;guest.rest=.24*q(0,.62,.95);
   const a=q(0,.06,.23),b=q(0,.23,.94),c=q(0,.09,.31),d=q(0,.31,.99);
-  if(b===0)sp(snake,[272,640],[272,666],a);else sp(snake,[272,666],[1045,650],b);
-  if(d===0)sp(second,[158,610],[158,676],c);else sp(second,[158,676],[916,663],d);
+  if(b===0)sp(snake,[272,640],[272,666],a);else{sp(snake,[272,666],[1045,650],b);snake.waveTravel+=26;}
+  if(d===0)sp(second,[158,610],[158,676],c);else{sp(second,[158,676],[916,663],d);second.waveTravel+=66;}
   snake.raise=.25*q(1,.08,.39);second.raise=.20*q(1,.23,.56);
  }else if(id==='lesson'){
   guest.x=535;guest.y=609;guest.face=-1;guest.rest=.42;
@@ -379,8 +379,8 @@ function cavePerformance(s,t,still){
   snake.raise=.24*q(0,.54,.82);second.raise=.19*q(1,.08,.56);
  }
  for(const a of [snake,second]){
-  a.phase=a.distance/(a===snake?19:16)+(still?0:t/950)*(a.walk?.1:1);
-  a.amplitude=a.walk?11:2.6;
+  a.phase=(a.waveTravel??0)/(a===snake?19:16)+(still?0:t/950);
+  a.amplitude=2.6+8.4*(a.motionWeight??0);
  }
  return {guest,snake,second,rain,refuge:id==='leave'||id==='lesson'};
 }
