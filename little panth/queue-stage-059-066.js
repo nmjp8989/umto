@@ -77,39 +77,37 @@ function polish(d){
  }else if(mission===61){
   scales({jackdaw:.61,friend:.57,peacock:1.02});
   A('garden','jackdaw',164,260,350,374,.10,.40,'fly',1,35);I('garden','friend',205,381,1);I('garden','peacock',803,610,-1);
-  D.garden.hold.jackdaw='perch';D.garden.hold.friend='perch';D.garden.p.feather0=[[805,480,0,0],[733,602,-27,1],.39,.73,.43,'drift',null];
+  D.garden.hold.jackdaw='perch';D.garden.hold.friend='perch';D.garden.p.feather0=[[805,480,-38,0],[710,605,-110,1],.46,.79,.66,'drift',null];
   K('garden',[.12,409,407,1020],[.43,794,480,840],[.79,620,459,1150]);
   A('feathers','jackdaw',350,374,670,608,.09,.40,'fly',1,36);I('feathers','friend',205,381,1);D.feathers.hold.friend='perch';
-  D.feathers.p.feather0=[[724,604,-27,1],[724,604,-27,0],.43,.55,.43,'',null];
-  D.feathers.p.feather1=[[-34,-47,-24,0],[-34,-47,-24,1],.47,.59,.56,'','jackdaw'];
-  K('feathers',[.12,492,437,1050],[.43,682,548,620],[.79,682,548,620]);
+  delete D.feathers.p.feather0;delete D.feathers.p.feather1;
+  A('feathers','jackdaw',350,374,670,608,.06,.24,'fly',1,36);
+  K('feathers',[.10,492,437,1050],[.31,654,511,720],[.76,625,499,740]);
   A('strut','jackdaw',475,610,665,610,.11,.79,'walk',1);I('strut','friend',263,610,1);
-  D.strut.p.feather1=[[-34,-47,-24,1],[-34,-47,-24,1],0,1,.56,'','jackdaw'];D.strut.p.feather2=[[-18,-45,-10,1],[-18,-45,-10,1],0,1,.47,'','jackdaw'];
-  K('strut',[.12,474,536,880],[.45,570,546,710],[.79,640,540,800]);
+  delete D.strut.p.feather1;delete D.strut.p.feather2;
+  K('strut',[.12,470,504,900],[.45,565,498,740],[.79,635,500,800]);
   I('disguise','jackdaw',553,611,1);I('disguise','peacock',838,611,-1);D.disguise.hold.peacock='display';
-  D.disguise.p.feather1=[[-34,-47,-24,1],[-34,-47,-24,0],.30,.43,.56,'','jackdaw'];
-  D.disguise.p.feather2=[[542,583,-10,1],[475,605,-65,1],.31,.66,.30,'drift',null];
-  K('disguise',[.13,692,513,920],[.43,695,520,800],[.79,695,520,800]);
+  delete D.disguise.p.feather1;delete D.disguise.p.feather2;
+  K('disguise',[.12,677,480,930],[.38,675,485,880],[.76,680,510,900]);
   A('return','jackdaw',760,611,508,611,.12,.64,'walk',-1);I('return','friend',320,611,1);delete D.return.p.branch;
   K('return',[.13,585,536,960],[.44,478,549,700],[.81,438,550,690]);
   A('lesson','jackdaw',587,610,456,610,.11,.42,'fly',-1,38);I('lesson','friend',279,610,1);
   P('lesson','nest',391,610,.64);delete D.lesson.p.branch;D.lesson.p.twig=[[31,-93,0,1],[31,-93,0,0],.46,.61,.57,'','jackdaw'];
   K('lesson',[.12,478,530,860],[.45,407,552,650],[.80,420,543,780]);
  }else if(mission===62){
-  scales({heron:.94,little:.24,large:.43,snail:.25});
-  A('dawn','heron',244,636,410,636,.10,.56,'walk',1);A('dawn','little',495,552,670,550,.10,.78,'swim',1);I('dawn','snail',472,626,1);
-  K('dawn',[.13,464,470,1010],[.48,548,486,940]);
-  I('small','heron',410,636,1);A('small','little',530,557,884,555,.08,.86,'swim',1);
-  K('small',[.12,535,486,1020],[.42,683,524,880],[.80,756,536,840]);
-  I('perch','heron',410,636,1);A('perch','large',570,551,907,525,.10,.81,'swim',1);delete D.perch.hold.heron;D.perch.strike=[.23,.39,.57];
-  D.perch.p.ring=[[613,536,0,1],[613,536,0,1],.19,.39,.52,'splash',null];
-  K('perch',[.12,550,470,950],[.36,579,509,820],[.75,734,490,930]);
-  I('depth','heron',410,636,1);A('depth','little',596,551,985,511,.13,.74,'swim',1);A('depth','large',700,559,1025,521,.17,.83,'swim',1);delete D.depth.windows;
-  K('depth',[.12,613,480,1140],[.43,763,506,1000],[.81,830,500,1020]);
-  A('snail','heron',402,636,438,636,.07,.22,'walk',1);I('snail','snail',620,632,-1);P('snail','shore',620,650,.43);delete D.snail.windows;D.snail.strike=[.29,.48,.68];
-  K('snail',[.12,510,488,940],[.40,570,548,620],[.75,520,481,910]);
-  I('lesson','heron',440,636,1);I('lesson','little',913,519,1);I('lesson','large',1004,542,-1);
-  K('lesson',[.14,650,476,1190],[.52,775,490,1140],[.85,640,410,1240]);
+  scales({heron:.94,little:.24,large:.40,snail:.25});
+  A('dawn','heron',265,623,410,586,.04,.44,'walk',1);I('dawn','little',660,568,1);I('dawn','snail',628,618,-1);
+  P('dawn','shore',628,636,.50);K('dawn',[.12,459,461,1050],[.48,535,472,900],[.77,574,482,940]);
+  I('small','heron',410,586,1);I('small','little',520,568,1);delete D.small.p.shore;
+  K('small',[.12,515,465,960],[.46,552,487,900],[.82,699,510,940]);
+  I('perch','heron',410,586,1);I('perch','large',885,556,-1);delete D.perch.hold.heron;delete D.perch.strike;delete D.perch.p.ring;
+  K('perch',[.12,584,464,1040],[.34,594,485,830],[.75,681,481,1000]);
+  I('depth','heron',410,586,1);I('depth','little',680,555,1);I('depth','large',755,572,1);delete D.depth.windows;
+  K('depth',[.12,620,466,1150],[.44,755,492,1000],[.82,690,467,1180]);
+  A('snail','heron',410,586,440,635,.04,.17,'walk',1);I('snail','snail',628,618,-1);P('snail','shore',628,636,.50);delete D.snail.windows;delete D.snail.strike;delete D.snail.hold.heron;
+  K('snail',[.12,506,477,950],[.32,565,515,750],[.62,560,490,850]);
+  I('lesson','heron',440,635,1);I('lesson','little',913,519,1);I('lesson','large',1004,542,-1);P('lesson','shore',628,636,.50);
+  K('lesson',[.14,650,476,1190],[.52,775,490,1140],[.85,640,410,1280]);
  }else if(mission===63){
   scales({monkey:.94,camel:1.04,host:.91});
   I('feast','camel',235,615,1);I('feast','host',1000,618,-1);I('feast','monkey',615,585,1);P('feast','stage',615,616,1.65);P('feast','table',1075,635,.91);P('feast','plate',1075,576,.86);
@@ -221,6 +219,93 @@ function foxSnagFrame(scene,t,k,still){
   camera,times:{walkIn,catchAt,pullAt,releaseAt,walkOut}};
 }
 
+
+/* Mission-local narration cues; deterministic when seeking, replaying or rendering. */
+const lineCue=(s,i,q)=>{const l=s.lines?.[i];return l?l.start+l.duration*q:s.duration*(i===0?.025+.48*q:.53+.44*q);};
+const cue=(s,t,i,a,b)=>S(At(t,lineCue(s,i,a),lineCue(s,i,b)));
+const bell=(p)=>Math.sin(Math.PI*C(p))**2;
+const borrowedAngles=[-81,-63,-46,-29,-12],borrowedSizes=[.81,.91,1.04,.98,.86];
+const groundFeathers=[[707,606,-98],[728,605,78],[701,599,-80],[743,611,105],[716,613,-111]];
+function jackdawPerformance(s,t,still){
+ let peck=0,proud=0,display=0;
+ if(s.id==='feathers'){
+  const a=lineCue(s,0,.53),b=lineCue(s,0,.99),step=(b-a)/5;
+  for(let i=0;i<5;i++){const p=At(t,a+step*i,a+step*(i+1));if(p>0&&p<1)peck=Math.max(peck,bell(At(p,0,.70)));}
+  proud=cue(s,t,1,.00,.16)*.9;
+ }else if(s.id==='strut'){proud=.95;display=.14*bell(cue(s,t,1,.15,.66));}
+ else if(s.id==='disguise'){display=cue(s,t,0,.39,.64)*(1-cue(s,t,0,.91,1))*.88;proud=1-cue(s,t,0,.71,.98);}
+ return {peck,proud,display};
+}
+function borrowedFrame(s,t,m,still){
+ if(!m||!['feathers','strut','disguise','return','lesson'].includes(s.id))return [];
+ // Every quill is rooted at the anatomical tail pivot, behind the dark body.
+ const baseX=m.x-43*m.face*m.scale,baseY=m.y-43*m.scale;
+ const perf=jackdawPerformance(s,t,still);
+ return borrowedAngles.map((angle,i)=>{
+  const fanAngle=angle+(still?0:Math.sin(t/270+i*.67)*2.4)+perf.display*(i-2)*3;
+  const fan={x:baseX+(i-2)*2.2*m.scale,y:baseY+(i-2)*1.15*m.scale,angle:m.face===1?fanAngle:-fanAngle,k:borrowedSizes[i]*m.scale,opacity:1,state:'attached'};
+  const [gx,gy,ga]=groundFeathers[i],ground={x:gx,y:gy,angle:ga,k:.37+i%2*.025,opacity:1,state:'ground'};
+  const mixPose=(a,b,p)=>({x:L(a.x,b.x,p),y:L(a.y,b.y,p),angle:L(a.angle,b.angle,p),k:L(a.k,b.k,p),opacity:1,state:'transfer'});
+  if(s.id==='feathers'){
+   const begin=lineCue(s,0,.53),end=lineCue(s,0,.99),step=(end-begin)/5;
+   const p=At(t,begin+i*step,begin+(i+1)*step);
+   if(p===0)return ground;if(p===1)return fan;
+   const bill={x:m.x+67*m.scale,y:m.y-9*m.scale,angle:ga,k:ground.k,opacity:1,state:'bill'};
+   const q=p<.40?mixPose(ground,bill,S(p/.40)):mixPose(bill,fan,S((p-.40)/.60));
+   if(p>.40)q.y-=23*bell((p-.40)/.60);return q;
+  }
+  if(s.id==='strut')return fan;
+  // The same five feathers drift away independently, no pop or fade.
+  const landed={x:418+i*30,y:607+(i%3)*4,angle:[-98,-75,80,-104,98][i],k:borrowedSizes[i]*.61,opacity:1,state:'ground'};
+  if(s.id==='disguise'){
+   const start=lineCue(s,0,.69+i*.042),end=lineCue(s,0,.89+i*.044);
+   const p=At(t,start,end);if(p===0)return fan;if(p===1)return landed;
+   const q=mixPose(fan,landed,p*p);q.x+=still?0:Math.sin(p*Math.PI*2+i)*15*Math.sin(p*Math.PI);q.y-=still?0:15*bell(p);q.angle=L(fan.angle,landed.angle,p)+(still?0:Math.sin(p*Math.PI*2)*24);q.state='falling';return q;
+  }
+  // They remain on the garden floor, not on the apologetic jackdaw.
+  return s.id==='return'?{...landed,opacity:0}:{...landed,x:862+i*35,y:613+(i%2)*6,k:landed.k*.72,opacity:1};
+ });
+}
+const heronFeet=[['far',-15,-4,.50],['near',14,0,0]];
+function pondPerformance(s,t,still){
+ const u=C(t/s.duration),id=s.id;
+ const q=(i,a,b)=>cue(s,t,i,a,b),w=(i,a,b,c,d)=>q(i,a,b)*(1-q(i,c,d));
+ let hx=410,hy=586,wet=1,walk=false,step=0,footMap={},neck=0,pitch=undefined,open=0,capture=0;
+ let fish={};
+ const swim=(name,x,y,heading,k,strength,depth=0)=>fish[name]={x,y,heading,k,strength,depth,tilt:still?0:Math.sin(t/330+(name==='large'?1.5:0))*1.2};
+ const drift=(freq,amp)=>still?0:Math.sin(t/freq)*amp;
+ if(id==='dawn'){
+  step=q(0,.04,.64);hx=L(265,410,step);hy=L(623,586,step);walk=step>0&&step<1;wet=S(At(step,.44,.92));
+  if(walk)footMap=feet([265,623],[410,586],step,.94,1,heronFeet,44);
+  neck=w(1,.00,.35,.79,1)*.84;pitch=neck*58;
+  const a=q(1,.02,.40),b=q(1,.52,1);swim('little',L(735,625,a)+135*b,569+drift(440,2),Math.PI*(1-q(1,.37,.56)),.24,.7+.45*(a>0&&a<1||b>0&&b<1?1:0));
+ }else if(id==='small'){
+  neck=.55*(1-q(0,.03,.22))+.72*w(1,.04,.27,.78,.99);pitch=neck*56;
+  const p=q(1,.03,.89);swim('little',L(510,907,p)+drift(970,4),571+drift(420,2),0,.24,.65+.62*bell(p));
+ }else if(id==='perch'){
+  const a=q(0,.02,.48),b=q(1,.18,.78);
+  neck=.88*q(0,.23,.60)*(1-q(1,0,.28));pitch=neck*57;
+  open=.40*w(0,.64,.79,.92,1);
+  swim('large',L(895,653,a)+267*b,558+drift(470,2),Math.PI*(1-q(1,.08,.25)),.40,.62+.70*bell(a)+.55*bell(b));
+ }else if(id==='depth'){
+  const a=q(0,.48,.98),b=q(0,.43,.96);
+  neck=.26*w(0,.48,.67,.91,1);pitch=neck*50;
+  swim('little',L(662,936,a)+drift(1020,4),L(565,512,a)+drift(490,2),0,L(.24,.21,a),.82+.48*bell(a),a);
+  swim('large',L(759,1002,b)+drift(1150,3),L(579,541,b)+drift(510,2),0,L(.40,.34,b),.82+.50*bell(b),b);
+ }else if(id==='snail'){
+  step=q(0,.02,.28);hx=L(410,440,step);hy=L(586,635,step);walk=step>0&&step<1;wet=1-S(At(step,.15,.64));
+  if(walk)footMap=feet([410,586],[440,635],step,.94,1,heronFeet,40);
+  const reach=q(0,.38,.73),lift=q(0,.81,.99);
+  neck=.91*reach*(1-lift);pitch=L(neck*54,50,reach*(1-lift));
+  open=.88*w(0,.64,.73,.76,.84);capture=q(0,.755,.795);
+ }else if(id==='lesson'){
+  hx=440;hy=635;wet=0;
+  swim('little',913+drift(1250,10),519+drift(560,2),0,.21,.65,1);
+  swim('large',1004+drift(1350,7),542+drift(650,2),Math.PI,.34,.68,1);
+ }
+ return {heron:{x:hx,y:hy,walk,feet:footMap,neck,pitch,open,wet,capture,step},fish,u};
+}
+
 function eventsFor(){return [];}
 async function prepare(){
  // Select one storyboard per mission, not one generic scene repeated six times.
@@ -269,7 +354,8 @@ class Stage{
   for(const bg of this.svg.querySelectorAll('[data-scene-set]'))attr(bg,'display',bg.dataset.sceneSet===(block.set||'default')?'inline':'none');
   const active=sp?.speaker&&t>=sp.start&&t<sp.end?sp.speaker:'';
   const z=(n,a,b)=>S(At(n,a,b));
-  let sample={},fordFrame=null,donkeyPose=null,eggHand=null,snagFrame=null;
+  let sample={},fordFrame=null,donkeyPose=null,eggHand=null,snagFrame=null,heronPose=null;
+  const pond=mission===62?pondPerformance(this.scene,t,still):null,jack=mission===61?jackdawPerformance(this.scene,t,still):null;
   for(const [id,a] of Object.entries(this.actors)){
    const k=block.a[id],win=block.windows?.[id];const visible=k&&(!win||(u>=win[0]&&u<=win[1]));attr(a.world,'display',visible?'inline':'none');attr(a.shadow,'display',visible?'inline':'none');if(!visible)continue;
    const [start,end,f0,f1,action='idle',sign=0,arc=0]=k;
@@ -277,11 +363,14 @@ class Stage{
    let x=L(start[0],end[0],r),y=L(start[1],end[1],r)-arc*Math.sin(r*Math.PI),scale=a.k;
    const snag=mission===60&&this.scene.id==='hedge'&&a.id==='fox'?foxSnagFrame(this.scene,t,scale,still):null;
    if(snag){x=snag.x;y=snag.y;face=1;moving=snag.walk;snagFrame=snag;}
-   if(action==='swim'||action==='carry'){y+=still?0:Math.sin(now*2.2)*2;}
+   const waterFish=pond?.fish[id],wader=pond&&id==='heron'?pond.heron:null;
+   if(wader){x=wader.x;y=wader.y;face=1;moving=wader.walk;}
+   if(waterFish){x=waterFish.x;y=waterFish.y;scale=waterFish.k;face=1;moving=true;}
+   if(!waterFish&&(action==='swim'||action==='carry')){y+=still?0:Math.sin(now*2.2)*2;}
    if(mission===59&&a.id==='goose'&&['lesson'].includes(this.scene.id))scale*=.78;
    if(mission===59&&a.id==='goose'&&this.scene.id==='escape')scale*=L(1,.78,r);
    const inWater=mission===64&&a.id==='fox'&&this.scene.id==='current'?1-z(r,.64,.91):0;
-   if(mission===62&&a.species==='fish'&&this.scene.id==='depth')scale*=L(1,.68,r);
+
    if(inWater)y+=52*scale*inWater;
    let dip=action==='slip'&&moving?Math.sin(Math.PI*At(u,.29,.59))**2:0;if(dip)y+=38*dip;
    const ford=a.species==='donkey'?window.LittlePanthFord?.motion(this.scene,t):null;
@@ -293,7 +382,8 @@ class Stage{
    const talk=active===(a.voice??a.id),air=['fly','jump','swim','carry','slip'].includes(action)&&moving;
    let mode=moving?({jump:'run',carry:'swim',slip:'walk'}[action]||action):(talk?'talk':(block.hold?.[id]||'idle'));
    if(mode==='walk'&&a.species==='snake')mode='slither';
-   if(mission===61&&a.id==='jackdaw'&&this.scene.id==='feathers'&&!moving&&u>.40&&u<.60)mode='peck';
+   if(jack&&a.id==='jackdaw'&&!moving&&jack.peck>.02)mode='peck';
+   if(waterFish)mode='swim';if(wader&&wader.walk)mode='walk';
    if(mission===64&&a.id==='fox'&&block.hold?.fox==='rest'&&!moving)mode='rest';
    if(mission===63&&a.id==='monkey'&&this.scene.id==='monkey'&&u>.80)mode='idle';
    if(mission===62&&a.species==='fish'&&['lesson','depth'].includes(this.scene.id)&&!moving)mode='swim';
@@ -388,7 +478,14 @@ class Stage{
     if(talk&&mode!=='talk'){tx(a.p['fox-jaw'],'rotate('+(opening*6)+' 33 12)');tx(a.p['fox-mouth'],'translate(0 12) scale(1 '+(.22+opening*.8)+') translate(0 -12)');attr(a.p['fox-mouth'],'opacity',1);}
    }else if(globals[a.species]&&window[globals[a.species]]){
     const g=window[globals[a.species]];
-    if(g.pose){const clock=mode==='walk'&&a.species==='jackdaw'?cycle*960:t;g.pose(a.p,block.strike&&a.species==='heron'?'fish':mode,clock,{still,cycle,opening:talk?opening:undefined,...(block.strike&&a.species==='heron'?{fish:z(u,block.strike[0],block.strike[1])*(1-z(u,block.strike[1],block.strike[2]))}:{}),air:action==='fly'?windowed(r,0,.15,.82,1):undefined});
+    if(g.pose){
+     const clock=mode==='walk'&&a.species==='jackdaw'?cycle*960:t;
+     const options={still,cycle,opening:talk?opening:undefined,...(block.strike&&a.species==='heron'?{fish:z(u,block.strike[0],block.strike[1])*(1-z(u,block.strike[1],block.strike[2]))}:{}),air:action==='fly'?windowed(r,0,.15,.82,1):undefined};
+     if(jack&&a.id==='jackdaw')Object.assign(options,jack);
+     if(wader)Object.assign(options,{fish:wader.neck,pitch:wader.pitch,feet:wader.feet,opening:Math.max(talk?opening:0,wader.open)});
+     if(waterFish)Object.assign(options,{heading:waterFish.heading,strength:waterFish.strength,phase:t/760*Math.PI*2,opening:undefined});
+     const rigPose=g.pose(a.p,wader&&!wader.walk&&!talk&&wader.neck>.02?'fish':block.strike&&a.species==='heron'?'fish':mode,clock,options);
+     if(wader)heronPose=rigPose;
      if(mission===66&&a.id==='mole'&&['guess','smell','admit'].includes(this.scene.id)){const w=windowed(u,.34,.46,.74,.88);if(w>.01){const h=a.p['mole-head'];const nod=this.scene.id==='smell'?11:5;tx(h,'translate(53 -46) rotate('+(w*nod)+' -10 4)');if(this.scene.id==='smell')tx(a.p['mole-nose'],'translate('+(1.2*w*Math.sin(t/135))+' 0)');}}}
     else if(g.apply)g.apply(a.p,a.root,mode,t);
     else throw Error('No rig method '+a.species);
@@ -396,10 +493,10 @@ class Stage{
     window.UmtoAnimalRigs[a.species](a.p,a.root,mode,(['walk','slither'].includes(mode)?cycle*(a.species==='snake'?680:930):t));
    }else throw Error('Unknown stage rig '+a.species);
    if(a.species==='fox'&&mode==='rest'){tx(a.root,'scale(1 .73)');}else if(a.species==='fox')tx(a.root,'translate(0 0)');
-   let angle=0;const rear=block.rear?.[id];if(rear){angle=rear[3]*z(u,rear[0],rear[1])*(1-z(u,rear[1],rear[2]));if(a.species==='camel'){const h=-76*face*scale,rad=angle*Math.PI/180;x+=h*(1-Math.cos(rad));y-=h*Math.sin(rad);}else y+=Math.abs(angle)*.75;}if(action==='slip')angle=ford?.angle??face*19*dip;if(action==='dive')angle=face*10*Math.sin(Math.PI*r);
+   let angle=0;const rear=block.rear?.[id];if(rear){angle=rear[3]*z(u,rear[0],rear[1])*(1-z(u,rear[1],rear[2]));if(a.species==='camel'){const h=-76*face*scale,rad=angle*Math.PI/180;x+=h*(1-Math.cos(rad));y-=h*Math.sin(rad);}else y+=Math.abs(angle)*.75;}if(action==='slip')angle=ford?.angle??face*19*dip;if(action==='dive')angle=face*10*Math.sin(Math.PI*r);if(waterFish)angle=waterFish.tilt;
    if(!a.native)tx(a.world,'translate('+x+' '+y+') rotate('+angle+') scale('+(face*scale)+' '+scale+')');
-   if(a.shadow){const w={goose:72,jackdaw:54,peacock:76,heron:43,camel:105,monkey:55,fox:100,hedgehog:67,porcupine:84,snake:105,mole:68,snail:42,human:49,lion:103,fish:0}[a.species]||45;const flight=action==='fly'?windowed(r,0,.12,.80,1):0;attr(a.shadow,'cx',x);attr(a.shadow,'cy',L(start[1],end[1],r)+2);attr(a.shadow,'rx',w*scale*(1+flight*.34));attr(a.shadow,'ry',Math.max(3,9*scale));attr(a.shadow,'opacity',a.species==='fish'||inWater>.4?0:L(.38,.04,flight));}
-   if(mission===62&&a.species==='fish')attr(a.world,'opacity',this.scene.id==='depth'?L(.92,.42,r):.90);else if(mission===62&&a.id==='snail'&&this.scene.id==='snail')attr(a.world,'opacity',1-z(u,.48,.57));else attr(a.world,'opacity',1);
+   if(a.shadow){const w={goose:72,jackdaw:54,peacock:76,heron:43,camel:105,monkey:55,fox:100,hedgehog:67,porcupine:84,snake:105,mole:68,snail:42,human:49,lion:103,fish:0}[a.species]||45;const flight=action==='fly'?windowed(r,0,.12,.80,1):0;attr(a.shadow,'cx',x);attr(a.shadow,'cy',L(start[1],end[1],r)+2);attr(a.shadow,'rx',w*scale*(1+flight*.34));attr(a.shadow,'ry',Math.max(3,9*scale));attr(a.shadow,'opacity',a.species==='fish'||inWater>.4?0:wader?.wet>.01?.26*(1-wader.wet):L(.38,.04,flight));}
+   if(waterFish)attr(a.world,'opacity',L(.94,.76,waterFish.depth));else if(pond&&a.id==='snail'&&this.scene.id==='snail')attr(a.world,'opacity',1-pond.heron.capture);else attr(a.world,'opacity',1);
    sample[id]={x,y,mode,face,scale,angle,...(a.native?{studioPreset:a.root.dataset.studioPreset}:{})};
   }
   if(window.LittlePanthFord)window.LittlePanthFord.paint(this.svg,this.scene,t,sample.donkey,donkeyPose);
@@ -418,6 +515,18 @@ class Stage{
    if(action==='drift'&&!still){x+=Math.sin(now)*5;y+=Math.sin(now*2)*5;}
    tx(g,'translate('+x+' '+y+') rotate('+angle+') scale('+scale+')');attr(g,'opacity',opacity);
   }
+  if(jack){
+   const fan=borrowedFrame(this.scene,t,sample.jackdaw,still),layer=this.svg.querySelector('#lp061-borrowed-fan');
+   attr(layer,'display',fan.length?'inline':'none');
+   for(let i=0;i<5;i++){const el=this.svg.querySelector('#lp061-borrowed-'+i),v=fan[i];attr(el,'opacity',v?.opacity??0);if(v){tx(el,'translate('+v.x+' '+v.y+') rotate('+v.angle+') scale('+v.k+')');attr(el,'data-feather-state',v.state);}}
+  }
+  if(pond){
+   const h=pond.heron,el=this.svg.querySelector('#lp062-wade');tx(el,'translate('+h.x+' '+(h.y-10)+') scale('+(1+(still?0:.10*Math.sin(t/220))*Number(h.walk))+')');attr(el,'opacity',h.wet*.93);
+   for(const id of ['little','large']){const f=pond.fish[id],wake=this.svg.querySelector('#lp062-wake-'+id);attr(wake,'opacity',f?L(.65,.12,f.depth):0);if(f)tx(wake,'translate('+f.x+' '+(f.y-10)+') rotate('+(f.heading*180/Math.PI)+') scale('+Math.max(.58,f.k*2.4)+')');}
+   const ring=this.svg.querySelector('#lp062-bill-ring');const tip=heronPose?.tip;
+   attr(ring,'opacity',tip&&h.wet>.5&&h.neck>.70?Math.max(0,1-Math.abs(h.y+.94*tip.y-(h.y-10))/25)*.42:0);
+   if(tip)tx(ring,'translate('+(h.x+.94*tip.x)+' '+(h.y+.94*tip.y)+')');
+  }
   if(mission===60){
    const bg=this.svg.querySelector('#lp060-snag-back'),fg=this.svg.querySelector('#lp060-snag-front');
    attr(bg,'display',snagFrame?'inline':'none');attr(fg,'display',snagFrame?'inline':'none');
@@ -435,8 +544,8 @@ class Stage{
   if(fordFrame&&!still){const reveal=z(t,fordFrame.reach-1100,fordFrame.start),wide=z(t,fordFrame.rise,fordFrame.rise+1100);const closeness=reveal*(1-wide);shot={focus:{x:L(590,611,closeness),y:L(438,522,closeness)},width:L(1240,673,closeness),preset:'follow',cut:true};}
   if(snagFrame&&!still)shot=snagFrame.camera;
   const key=JSON.stringify(shot);if(key!==this.key){this.camera.cue(shot);this.key=key;}
-  this.last={scene:this.scene.id,shotIndex:i,actors:sample,ford:fordFrame,...(snagFrame?{snag:snagFrame}:{}),camera:{...shot,viewBox:[...this.camera.current]},animalLibrary:true};
-  Object.assign(this.svg.dataset,{scene:this.scene.id,animalRig:'umto-library',shot:String(i),qualityPass:mission===60?'060-tail-contact-v2':'059-066-v1',...(mission===60?{snagPhase:snagFrame?.phase||'none'}:{})});
+  this.last={scene:this.scene.id,shotIndex:i,actors:sample,ford:fordFrame,...(snagFrame?{snag:snagFrame}:{}),...(pond?{pond,heronPose}:{}),...(jack?{borrowed:borrowedFrame(this.scene,t,sample.jackdaw,still)}:{}),camera:{...shot,viewBox:[...this.camera.current]},animalLibrary:true};
+  Object.assign(this.svg.dataset,{scene:this.scene.id,animalRig:'umto-library',shot:String(i),qualityPass:mission===60?'060-tail-contact-v2':mission===61?'061-feather-fan-v3':mission===62?'062-wading-bill-v3':'059-066-v1',...(mission===60?{snagPhase:snagFrame?.phase||'none'}:{})});
  }
  state(){return this.last;}
 }
