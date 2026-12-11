@@ -110,7 +110,7 @@ function dancePose(root,f,t,still=false){
   limbAt('arm','far',[[-14,-60+dy],[-29,-38-14*arm+dy],[-36,-11-51*arm+dy]]);
   limbAt('arm','near',[[18,-60+dy],[31,-37-15*arm2+dy],[39,-11-51*arm2+dy]]);
   finish(profile,false,false);tail(profile,still?0:Math.sin(t/140)*3);
-  const head=profile.querySelector('[data-monkey-head]');if(head)head.setAttribute('transform','translate('+n(dx)+' '+n(dy)+') rotate('+n(bow*15)+' 0 -65)');
+  const head=profile.querySelector('[data-monkey-crown]')?.parentElement;if(head)head.setAttribute('transform','translate('+n(dx)+' '+n(dy)+') rotate('+n(bow*15)+' 0 -65)');
   mouth(profile,0);root.setAttribute('transform','scale('+(side<0?-1:1)+' 1)');return;
  }
  view(root,true);root.setAttribute('transform','translate(0 0)');
