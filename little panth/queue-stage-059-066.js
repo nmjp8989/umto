@@ -60,8 +60,10 @@ function polish(d){
   K('lesson',[.12,693,480,1230],[.38,710,482,1170],[.68,988,421,710],[.87,690,420,1280]);
  }else if(mission===60){
   scales({fox:.88,elder:.98});
-  A('hedge','fox',300,610,719,610,.09,.82,'walk',1);
-  K('hedge',[.12,492,508,860],[.40,543,529,690],[.76,675,524,760]);
+  A('hedge','fox',250,610,856,610,.03,.90,'walk',1);
+  // This one scene has its own layered hedge and narration-locked blocking.
+  for(const id of ['hedge','snare','cover'])delete D.hedge.p[id];
+  K('hedge',[.16,470,484,1080],[.43,565,504,810],[.74,735,510,870]);
   A('hiding','fox',330,613,389,613,.11,.40,'walk',1);A('hiding','elder',935,613,711,613,.28,.72,'walk',-1);
   K('hiding',[.12,524,515,930],[.44,540,525,800],[.80,540,525,800]);
   A('meeting','fox',400,613,480,613,.12,.44,'walk',1);I('meeting','elder',793,613,-1);
@@ -170,6 +172,55 @@ function polish(d){
 function windowed(u,a,b,c,d){return S(At(u,a,b))*(1-S(At(u,c,d)));}
 function gait(spec,distance,scale,action){const strides={jackdaw:26,heron:59,camel:68,hedgehog:18,porcupine:29,mole:21,lion:66};return distance/Math.max(10,(strides[spec]||48)*scale*(action==='run'?1.6:1));}
 
+
+/* Mission 060 only: seek-safe movement with an explicit contact point.
+   Cues follow the two narration lines, not a generic percentage tail toggle. */
+function foxSnagFrame(scene,t,k,still){
+ const a=scene.lines?.[0],b=scene.lines?.[1],dur=scene.duration||14960;
+ const line1=a?.start??dur*.021, len1=a?.duration??dur*.507;
+ const line2=b?.start??dur*.541, len2=b?.duration??dur*.416;
+ const ease=(x,a,b)=>S(At(x,a,b));
+ const walkIn=line1+len1*.025,catchAt=line1+len1*.88;
+ const pullAt=line2+len2*.34,releaseAt=line2+len2*.415,walkOut=line2+len2*.81;
+ const p=ease(t,walkIn,catchAt),q=ease(t,pullAt,walkOut),y=610;
+ const caught=t>=catchAt&&t<releaseAt,shortTail=t>=releaseAt;
+ const strainEnvelope=ease(t,catchAt,catchAt+260)*(1-ease(t,pullAt-230,pullAt));
+ const pulse=still?0:Math.sin(Math.PI*C((t-catchAt)/Math.max(1,pullAt-catchAt))*3)**2;
+ const tug=(still?0:22)*strainEnvelope*pulse;
+ let x,walk=false,grounded={},distance=0;
+ const lockX=650,exitX=856;
+ if(t<catchAt){
+  x=L(250,lockX,p);walk=p>0&&p<1;distance=x-250;
+  if(walk)grounded=feet([250,y],[lockX,y],p,k,1,fox,46);
+ }else if(t<pullAt){
+  x=lockX+tug;
+  // Both sets of paws keep their world contact while the torso strains.
+  for(const [id,px,py] of fox)grounded[id]={x:px-tug/k,y:py,lift:0};
+  distance=400;
+ }else{
+  x=L(lockX,exitX,q);walk=q>0&&q<1;distance=400+x-lockX;
+  if(walk)grounded=feet([lockX,y],[exitX,y],q,k,1,fox,43);
+ }
+ const anchorX=lockX-198*k,anchorY=y-177*k;
+ const tailStretch=caught?(anchorX-(x-83*k))/(-115*k):1;
+ const settle=ease(t,releaseAt,releaseAt+600);
+ const reaction=ease(t,catchAt,catchAt+250);
+ const shock=reaction*(1-ease(t,catchAt+430,catchAt+800));
+ const tailAngle=(still?0:Math.sin(t/430)*4)*(1-ease(t,catchAt-550,catchAt));
+ const phase=t<catchAt?'approach':t<pullAt?'caught-struggle':t<releaseAt?'release':t<walkOut?'escape':'short-tail-reveal';
+ const close=ease(t,line1+len1*.25,catchAt),follow=ease(t,releaseAt,walkOut);
+ const camera={focus:{x:L(L(640,565,close),744,follow),y:L(390,501,close)},width:L(L(1280,795,close),860,follow),preset:'follow',cut:true};
+ return {x,y,walk,distance,feet:grounded,caught,shortTail,tailStretch,tailAngle,anchorX,anchorY,phase,
+  head:shortTail?L(-6,8,settle):caught?-5-5*strainEnvelope*pulse:-5*shock,
+  ears:shortTail?-9:-(9*reaction+5*strainEnvelope*pulse),
+  gasp:shortTail?0:shock*.5+strainEnvelope*pulse*.20,
+  loop:ease(t,catchAt-420,catchAt+160),
+  leftTail:shortTail?ease(t,releaseAt,releaseAt+140):0,
+  rustle:still?0:Math.sin(t/69)*(strainEnvelope*pulse*2.3+shock*2.4),
+  dust:still?0:Math.sin(Math.PI*At(t,releaseAt,releaseAt+440))*.48,
+  camera,times:{walkIn,catchAt,pullAt,releaseAt,walkOut}};
+}
+
 function eventsFor(){return [];}
 async function prepare(){
  // Select one storyboard per mission, not one generic scene repeated six times.
@@ -218,12 +269,14 @@ class Stage{
   for(const bg of this.svg.querySelectorAll('[data-scene-set]'))attr(bg,'display',bg.dataset.sceneSet===(block.set||'default')?'inline':'none');
   const active=sp?.speaker&&t>=sp.start&&t<sp.end?sp.speaker:'';
   const z=(n,a,b)=>S(At(n,a,b));
-  let sample={},fordFrame=null,donkeyPose=null,eggHand=null;
+  let sample={},fordFrame=null,donkeyPose=null,eggHand=null,snagFrame=null;
   for(const [id,a] of Object.entries(this.actors)){
    const k=block.a[id],win=block.windows?.[id];const visible=k&&(!win||(u>=win[0]&&u<=win[1]));attr(a.world,'display',visible?'inline':'none');attr(a.shadow,'display',visible?'inline':'none');if(!visible)continue;
    const [start,end,f0,f1,action='idle',sign=0,arc=0]=k;
    const r=z(u,f0,f1);let moving=r>0&&r<1;let face=sign||Math.sign(end[0]-start[0])||1;
    let x=L(start[0],end[0],r),y=L(start[1],end[1],r)-arc*Math.sin(r*Math.PI),scale=a.k;
+   const snag=mission===60&&this.scene.id==='hedge'&&a.id==='fox'?foxSnagFrame(this.scene,t,scale,still):null;
+   if(snag){x=snag.x;y=snag.y;face=1;moving=snag.walk;snagFrame=snag;}
    if(action==='swim'||action==='carry'){y+=still?0:Math.sin(now*2.2)*2;}
    if(mission===59&&a.id==='goose'&&['lesson'].includes(this.scene.id))scale*=.78;
    if(mission===59&&a.id==='goose'&&this.scene.id==='escape')scale*=L(1,.78,r);
@@ -244,7 +297,7 @@ class Stage{
    if(mission===64&&a.id==='fox'&&block.hold?.fox==='rest'&&!moving)mode='rest';
    if(mission===63&&a.id==='monkey'&&this.scene.id==='monkey'&&u>.80)mode='idle';
    if(mission===62&&a.species==='fish'&&['lesson','depth'].includes(this.scene.id)&&!moving)mode='swim';
-   const cycle=gait(a.species,r*abs(start,end),scale,action), opening=talk?(still?.24:Math.max(0,.67*Math.sin(t/89)+.33*Math.sin(t/41))**1.2):0;
+   const cycle=gait(a.species,snag?snag.distance:r*abs(start,end),scale,action), opening=talk?(still?.24:Math.max(0,.67*Math.sin(t/89)+.33*Math.sin(t/41))**1.2):0;
    if(a.species==='human'){
     const upset=a.id==='merchant'?['slip','trick','soak'].includes(this.scene.id):['escape','empty'].includes(this.scene.id);
     const expression=upset||this.scene.id==='empty'?'concern':talk?'explain':'neutral';
@@ -313,9 +366,24 @@ class Stage{
     const o={feet:f,opening,cycle};window.UmtoDonkeyRig.apply(a.p,a.root,mode,t,o);
     donkeyPose=window.UmtoDonkeyRig.pose(mode,t,o);
    }else if(a.species==='fox'){
-    window.UmtoAnimalRigs.fox(a.p,a.root,mode,t,{feet:mode==='walk'?feet(start,end,r,scale,face,fox,48):null,cycle,still});
-    const hidden=block.tail===false&&a.id==='fox'&&(this.scene.id!=='hedge'||u>.52);attr(a.p['fox-tail'],'opacity',hidden?0:1);
-    if(mission===60&&a.id==='fox'){if(!a.stump){a.stump=document.createElementNS(this.svg.namespaceURI,'path');a.stump.setAttribute('d','M-91-94Q-110-105-120-95Q-119-83-101-82Z');a.stump.setAttribute('fill','#b97145');a.stump.setAttribute('stroke','#72513d');a.stump.setAttribute('stroke-width','3');a.root.prepend(a.stump);}attr(a.stump,'opacity',hidden?1:0);if(hidden&&['hiding','honesty','hedge'].includes(this.scene.id)){tx(a.p['fox-head'],'translate(42 -124) rotate(7)');tx(a.p['fox-ears'],'rotate(-8 -6 -44)');}}
+    window.UmtoAnimalRigs.fox(a.p,a.root,mode,t,{feet:snag?snag.feet:mode==='walk'?feet(start,end,r,scale,face,fox,48):null,cycle,still});
+    const hidden=snag?snag.shortTail:block.tail===false&&a.id==='fox'&&(this.scene.id!=='hedge'||u>.52);attr(a.p['fox-tail'],'opacity',hidden?0:1);
+    if(mission===60&&a.id==='fox'){
+     if(!a.stump){a.stump=document.createElementNS(this.svg.namespaceURI,'path');a.stump.setAttribute('d','M-85-104Q-106-112-120-101Q-129-91-116-82Q-106-77-94-83L-81-91Z');a.stump.setAttribute('fill',a.p['fox-tail'].querySelector('path')?.getAttribute('fill')||'#c8844c');a.stump.setAttribute('stroke','#a45f39');a.stump.setAttribute('stroke-width','2.5');a.root.prepend(a.stump);}
+     attr(a.stump,'opacity',hidden?1:0);
+     if(snag){
+      // The tail tip is fixed in world coordinates throughout the tugging.
+      tx(a.p['fox-tail'],snag.caught?'translate(-83 -90) scale('+snag.tailStretch+' 1) translate(83 90)':'rotate('+snag.tailAngle+' -83 -89)');
+      tx(a.p['fox-head'],'translate(42 -124) rotate('+snag.head+')');
+      tx(a.p['fox-ears'],'rotate('+snag.ears+' -6 -44)');
+      tx(a.p['fox-brow'],'rotate('+(snag.caught?11:snag.shortTail?7:0)+' 39 -31)');
+      tx(a.p['fox-jaw'],'rotate('+(snag.gasp*9)+' 33 12)');
+      tx(a.p['fox-mouth'],'translate(0 12) scale(1 '+(.22+snag.gasp*.8)+') translate(0 -12)');
+      attr(a.p['fox-mouth'],'opacity',snag.gasp>.03?1:0);
+     }else if(hidden&&['hiding','honesty'].includes(this.scene.id)){
+      tx(a.p['fox-head'],'translate(42 -124) rotate(7)');tx(a.p['fox-ears'],'rotate(-8 -6 -44)');
+     }
+    }
     if(mission===64&&a.id==='fox'){if(inWater>0.01){attr(a.root,'clip-path','url(#lp064-swim-cut)');attr(this.swimClip,'height',400-52*inWater);}else a.root.removeAttribute('clip-path');}
     if(talk&&mode!=='talk'){tx(a.p['fox-jaw'],'rotate('+(opening*6)+' 33 12)');tx(a.p['fox-mouth'],'translate(0 12) scale(1 '+(.22+opening*.8)+') translate(0 -12)');attr(a.p['fox-mouth'],'opacity',1);}
    }else if(globals[a.species]&&window[globals[a.species]]){
@@ -350,14 +418,25 @@ class Stage{
    if(action==='drift'&&!still){x+=Math.sin(now)*5;y+=Math.sin(now*2)*5;}
    tx(g,'translate('+x+' '+y+') rotate('+angle+') scale('+scale+')');attr(g,'opacity',opacity);
   }
+  if(mission===60){
+   const bg=this.svg.querySelector('#lp060-snag-back'),fg=this.svg.querySelector('#lp060-snag-front');
+   attr(bg,'display',snagFrame?'inline':'none');attr(fg,'display',snagFrame?'inline':'none');
+   if(snagFrame){
+    attr(this.svg.querySelector('#lp060-snag-loop'),'opacity',snagFrame.loop);
+    attr(this.svg.querySelector('#lp060-tail-left'),'opacity',snagFrame.leftTail);
+    tx(this.svg.querySelector('#lp060-snag-leaves'),'translate('+snagFrame.rustle+' 0)');
+    attr(this.svg.querySelector('#lp060-snag-dust'),'opacity',snagFrame.dust);
+   }
+  }
   const sky=this.svg.querySelector('#mood');if(sky)attr(sky,'opacity',block.mood||0);
   const set=block.shots;let i=0;while(i+1<set.length&&u>=set[i+1][0])i++;
   const [at,cx,cy,w]=set[i],prev=set[Math.max(0,i-1)],q=i?z(u,at,Math.min(at+.16,set[i+1]?.[0]??1)):1;
   let shot=still?{focus:{x:640,y:360},width:1280,preset:'wide',cut:true}:{focus:{x:L(prev[1],cx,q),y:L(prev[2],cy,q)},width:L(prev[3],w,q),preset:i===0?'establishing':i%2?'follow':'two-shot',cut:true};
   if(fordFrame&&!still){const reveal=z(t,fordFrame.reach-1100,fordFrame.start),wide=z(t,fordFrame.rise,fordFrame.rise+1100);const closeness=reveal*(1-wide);shot={focus:{x:L(590,611,closeness),y:L(438,522,closeness)},width:L(1240,673,closeness),preset:'follow',cut:true};}
+  if(snagFrame&&!still)shot=snagFrame.camera;
   const key=JSON.stringify(shot);if(key!==this.key){this.camera.cue(shot);this.key=key;}
-  this.last={scene:this.scene.id,shotIndex:i,actors:sample,ford:fordFrame,camera:{...shot,viewBox:[...this.camera.current]},animalLibrary:true};
-  Object.assign(this.svg.dataset,{scene:this.scene.id,animalRig:'umto-library',shot:String(i),qualityPass:'059-066-v1'});
+  this.last={scene:this.scene.id,shotIndex:i,actors:sample,ford:fordFrame,...(snagFrame?{snag:snagFrame}:{}),camera:{...shot,viewBox:[...this.camera.current]},animalLibrary:true};
+  Object.assign(this.svg.dataset,{scene:this.scene.id,animalRig:'umto-library',shot:String(i),qualityPass:mission===60?'060-tail-contact-v2':'059-066-v1',...(mission===60?{snagPhase:snagFrame?.phase||'none'}:{})});
  }
  state(){return this.last;}
 }
