@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "11d5c343b8a5e34f7da2eaa1cf616ebb72c30e49f4c3cd5aceca824ecb795356",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਸਾਹੀ ਮੀਂਹ ਤੋਂ ਬਚਣ ਲਈ ਥਾਂ ਲੱਭ ਰਹੀ ਸੀ। ਪਹਾੜੀ ਹੇਠ ਉਸ ਨੂੰ ਇੱਕ ਗੁਫ਼ਾ ਦਿੱਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "ceaeb384fdf8dfa878cdba8a4a654c49a14f7847b010f364d850d534712b821a",
+    "voice": "Orus",
+    "text": "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ! ਕੀ ਮੈਂ ਇੱਥੇ ਰਹਿ ਸਕਦੀ ਹਾਂ? ਬਾਹਰ ਮੀਂਹ ਹੈ ਤੇ ਮੇਰਾ ਕੋਈ ਘਰ ਨਹੀਂ।",
+    "speaker": "porcupine",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "a9f834d9f51fde57a112c4eb1c2eff25ef61e79ed2430a1093f5ab416f65136e",
+    "voice": "Iapetus",
+    "text": "ਆ ਜਾ ਭੈਣੇ। ਅਸੀਂ ਇੱਥੇ ਰਹਿੰਦੇ ਹਾਂ। ਤੂੰ ਅੱਜ ਸਾਡੇ ਨਾਲ ਸੁੱਕੀ ਥਾਂ ਉੱਤੇ ਬੈਠ ਜਾ।",
+    "speaker": "snake",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "a71767c1f431aaee116e2dff4c69822241efb72de583a55b62167d21fc0caf6c",
+    "voice": "Aoede",
+    "text": "ਸਾਹੀ ਨੇ ਧੰਨਵਾਦ ਕੀਤਾ ਅਤੇ ਅੰਦਰ ਗਈ। ਗੁਫ਼ਾ ਸੁੱਕੀ ਸੀ, ਪਰ ਜਗ੍ਹਾ ਬਹੁਤ ਘੱਟ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "8201d9eda4b567776e2dc71acb130b179bc0c4821c5fad923169ca124294d524",
+    "voice": "Aoede",
+    "text": "ਜਦੋਂ ਸਾਹੀ ਮੁੜਦੀ, ਉਸ ਦੇ ਕੰਡੇ ਸੱਪਾਂ ਨੂੰ ਚੁੱਭਦੇ। ਜਦੋਂ ਸੱਪ ਲੰਘਦੇ, ਉਨ੍ਹਾਂ ਨੂੰ ਪਿੱਛੇ ਹਟਣਾ ਪੈਂਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "992f16aa9c0331a234811fe7ce70d060826cf00ed293bd8df12a9ace90a6c7fb",
+    "voice": "Iapetus",
+    "text": "ਅਸੀਂ ਮਦਦ ਕਰਨੀ ਚਾਹੁੰਦੇ ਹਾਂ, ਪਰ ਆਪਣੇ ਘਰ ਵਿੱਚ ਸਾਡੇ ਲਈ ਥਾਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+    "speaker": "snake",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "2039efb97d72f87600e0f3db65e745a3c2da567841328fc16a46bcb0769c3837",
+    "voice": "Iapetus",
+    "text": "ਭੈਣੇ, ਮੀਂਹ ਰੁਕ ਗਿਆ ਹੈ। ਕੀ ਤੂੰ ਹੋਰ ਥਾਂ ਲੱਭੇਂਗੀ? ਸਾਡੇ ਲਈ ਇੱਥੇ ਤੁਰਨਾ ਵੀ ਔਖਾ ਹੈ।",
+    "speaker": "snake",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "b27cf1baa32a4ef85573e0a4f9429b665b44ddc42404c18cebd254fac01fe3a2",
+    "voice": "Orus",
+    "text": "ਨਹੀਂ, ਮੈਨੂੰ ਇਹ ਗੁਫ਼ਾ ਪਸੰਦ ਹੈ। ਮੈਂ ਇੱਥੇ ਰਹਾਂਗੀ। ਜੇ ਤੁਹਾਨੂੰ ਥਾਂ ਘੱਟ ਲੱਗਦੀ ਹੈ, ਤੁਸੀਂ ਜਾਓ।",
+    "speaker": "porcupine",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "8c774d1f2af88f2687f898ca1497058cbec6777cef32b1ad9c7386f9a268114b",
+    "voice": "Aoede",
+    "text": "ਸੱਪਾਂ ਨੇ ਝਗੜਾ ਨਹੀਂ ਕੀਤਾ। ਉਹ ਸੁਰੱਖਿਅਤ ਥਾਂ ਲੱਭਣ ਨਿਕਲ ਗਏ। ਸਾਹੀ ਨੇ ਸਾਰੀ ਗੁਫ਼ਾ ਰੱਖ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "2ecb54bbabdf2a3a09aafb0dded12addc455a1df52c492f78396a9f81777a32d",
+    "voice": "Iapetus",
+    "text": "ਅਸੀਂ ਤਾਂ ਮਹਿਮਾਨ ਦੀ ਮਦਦ ਕੀਤੀ ਸੀ। ਉਸ ਨੂੰ ਸਾਡੀ ਗੱਲ ਦਾ ਆਦਰ ਕਰਨਾ ਚਾਹੀਦਾ ਸੀ।",
+    "speaker": "snake",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "4982ee80acd5960a1ed0ecb112c7377549bbe6835c47bd37520f1726e8365bae",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਮਦਦ ਕਰਨ ਵਾਲੇ ਦੀ ਮਿਹਰਬਾਨੀ ਦਾ ਫ਼ਾਇਦਾ ਨਾ ਚੁੱਕੋ। ਕਿਸੇ ਦੇ ਘਰ ਉਸ ਦੀ ਹੱਦ ਦਾ ਆਦਰ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "c9774bb79f1de21ef6295e46b454089f9b79b44d7582af058bba39d14f24dfb0",
+    "voice": "Aoede",
+    "text": "ਦਿਆਲੂ ਰਹੋ, ਪਰ ਆਪਣੀਆਂ ਲੋੜਾਂ ਬਾਰੇ ਵੀ ਸਾਫ਼ ਗੱਲ ਕਰੋ। ਦਿਆਲਤਾ ਦੋਵੇਂ ਪਾਸਿਆਂ ਤੋਂ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
