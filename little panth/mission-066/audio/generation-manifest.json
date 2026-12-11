@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "896f73aa17e299591f6fc127c4dae0008dd5fbc30d962413ed27c30d5d5ea2c2",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਨਿੱਕੀ ਛਛੂੰਦਰ ਧਰਤੀ ਹੇਠ ਆਪਣੀ ਮਾਂ ਨਾਲ ਰਹਿੰਦੀ ਸੀ। ਉਸ ਨੂੰ ਘੱਟ ਦਿਸਦਾ ਸੀ, ਪਰ ਉਹ ਚੰਗੀ ਤਰ੍ਹਾਂ ਸੁੰਘ ਲੈਂਦੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "7eb1ef205e3ce9e85d6896a4e0d2c6d43bdda01228d50b45f697e1f2e421fb0a",
+    "voice": "Puck",
+    "text": "ਮਾਂ, ਮੈਨੂੰ ਤਾਂ ਸਭ ਕੁਝ ਦਿਸਦਾ ਹੈ! ਚੀਜ਼ਾਂ ਨੇੜਿਓਂ ਪਛਾਣਨ ਦੀ ਮੈਨੂੰ ਕੋਈ ਲੋੜ ਨਹੀਂ।",
+    "speaker": "mole",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "3e01251775387d04b1f1937b8339f64da9666c9373b5466ba11a831be498077a",
+    "voice": "Kore",
+    "text": "ਚੰਗਾ ਧੀਏ, ਇੱਕ ਖੇਡ ਖੇਡੀਏ। ਮੈਂ ਤੇਰੇ ਅੱਗੇ ਕੁਝ ਰੱਖਾਂਗੀ। ਧਿਆਨ ਨਾਲ ਦੱਸੀਂ ਕਿ ਇਹ ਕੀ ਹੈ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "f752ea4b26e576d74396da16eb33a1042cd9f8fc1ebbbf85622133745cca8bb0",
+    "voice": "Aoede",
+    "text": "ਮਾਂ ਨੇ ਲੋਬਾਨ ਦਾ ਇੱਕ ਟੁਕੜਾ ਲਿਆ। ਲੋਬਾਨ ਵਿੱਚੋਂ ਮਿੱਠੀ ਜਿਹੀ ਖ਼ੁਸ਼ਬੂ ਆਉਂਦੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "b71fa7cee7a35513cd3b34ba42550e4c7bb23f2ccf9dfd21a4f5a0da07598c68",
+    "voice": "Aoede",
+    "text": "ਨਿੱਕੀ ਛਛੂੰਦਰ ਨੇ ਅੱਖਾਂ ਸੁੰਗੇੜ ਕੇ ਝਾਤੀ ਮਾਰੀ। ਫਿਰ ਬਿਨਾਂ ਸੁੰਘੇ ਹੀ ਛੇਤੀ ਨਾਲ ਜਵਾਬ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "7255c238a188de4234fdb83fc584b608027b75acb96e1225cc48cf0817c827c6",
+    "voice": "Puck",
+    "text": "ਇਹ ਤਾਂ ਨਿੱਕਾ ਜਿਹਾ ਪੱਥਰ ਹੈ! ਵੇਖਿਆ ਮਾਂ, ਮੈਂ ਇਸ ਨੂੰ ਦੂਰੋਂ ਹੀ ਪਛਾਣ ਲਿਆ।",
+    "speaker": "mole",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "abf7ded41950f681cf15343a0f9599aa60915febb44f6888b1440e01e1fc01f0",
+    "voice": "Kore",
+    "text": "ਨਹੀਂ ਧੀਏ, ਇਹ ਪੱਥਰ ਨਹੀਂ, ਲੋਬਾਨ ਹੈ। ਅੱਖਾਂ ਦੇ ਨਾਲ ਆਪਣੀ ਨੱਕ ਦੀ ਮਦਦ ਵੀ ਲੈ ਕੇ ਵੇਖ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "be1c6ddc72b5881bfaddb7f59cab44768eb4cbdc7b0cbe696f17d0a2620f5dc9",
+    "voice": "Aoede",
+    "text": "ਇਸ ਵਾਰੀ ਉਸ ਨੇ ਟੁਕੜਾ ਸੁੰਘਿਆ। ਲੋਬਾਨ ਦੀ ਖ਼ੁਸ਼ਬੂ ਉਸ ਨੂੰ ਝੱਟ ਆ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "5bca9c0395f416b57bec9dcefa6480e1b72ae12b491e19390caecc1b3177370d",
+    "voice": "Puck",
+    "text": "ਹਾਂ ਮਾਂ, ਪੱਥਰ ਵਿੱਚੋਂ ਇਹੋ ਜਿਹੀ ਖ਼ੁਸ਼ਬੂ ਨਹੀਂ ਆਉਂਦੀ। ਮੈਂ ਆਪਣੀ ਗੱਲ ਸਹੀ ਸਾਬਤ ਕਰਨੀ ਚਾਹੁੰਦੀ ਸੀ।",
+    "speaker": "mole",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "b7b5c2a00fb7c52d1743e127fb07b7ceceea96e465fa70ce6b5e08eee7a4ea2a",
+    "voice": "Kore",
+    "text": "ਧੀਏ, ਹਰ ਵਾਰੀ ਸਹੀ ਹੋਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਆਪਣੀ ਗ਼ਲਤੀ ਮੰਨ ਲੈਣਾ ਅਤੇ ਫਿਰ ਸਿੱਖਣਾ ਚੰਗੀ ਗੱਲ ਹੈ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "ad24e1dbf1a22dbc907a53777987dcf67382d2a29f0451ffcb8615f0f3d4f832",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਜੇ ਕਿਸੇ ਚੀਜ਼ ਬਾਰੇ ਪਤਾ ਨਾ ਹੋਵੇ, ਤਾਂ ਹੰਕਾਰ ਕਰਨ ਦੀ ਥਾਂ ਉਸ ਨੂੰ ਧਿਆਨ ਨਾਲ ਪਰਖੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "d29b5d13bd577ef6ad4112913bb084f1d0b3c3350d22047bd8b0aad845cf12b8",
+    "voice": "Aoede",
+    "text": "ਜਦੋਂ ਅਸੀਂ ਪੁੱਛਦੇ ਹਾਂ ਤੇ ਧਿਆਨ ਦਿੰਦੇ ਹਾਂ, ਸਾਨੂੰ ਨਵੀਂ ਗੱਲ ਸਿੱਖਣ ਦਾ ਮੌਕਾ ਮਿਲਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
