@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "static": [
+    {
+      "id": "village-home-exterior",
+      "title": "Village home exterior",
+      "setting": "village",
+      "path": "village/village-home-exterior.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "village-home-interior",
+      "title": "Village home interior",
+      "setting": "village",
+      "path": "village/village-home-interior.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "village-kitchen",
+      "title": "Village home kitchen",
+      "setting": "village",
+      "path": "village/village-kitchen.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "village-classroom",
+      "title": "Village school classroom",
+      "setting": "village",
+      "path": "village/village-classroom.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "village-schoolyard",
+      "title": "Village school courtyard",
+      "setting": "village",
+      "path": "village/village-schoolyard.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "village-field-path",
+      "title": "Village field path",
+      "setting": "village",
+      "path": "village/village-field-path.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "city-home-exterior",
+      "title": "City home exterior",
+      "setting": "city",
+      "path": "city/city-home-exterior.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "city-home-interior",
+      "title": "City home interior",
+      "setting": "city",
+      "path": "city/city-home-interior.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "city-kitchen",
+      "title": "City home kitchen",
+      "setting": "city",
+      "path": "city/city-kitchen.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "city-classroom",
+      "title": "City school classroom",
+      "setting": "city",
+      "path": "city/city-classroom.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "city-schoolyard",
+      "title": "City school courtyard",
+      "setting": "city",
+      "path": "city/city-schoolyard.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "city-park",
+      "title": "City neighbourhood park",
+      "setting": "city",
+      "path": "city/city-park.webp",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "id": "city-grocery-interior",
+      "title": "City grocery interior",
+      "setting": "city",
+      "path": "city/city-grocery-interior.webp",
+      "width": 1672,
+      "height": 941
+    }
+  ],
+  "scrolling": [
+    {
+      "id": "village-bazaar",
+      "title": "Village bazaar",
+      "setting": "village",
+      "path": "scrolling/village-bazaar-loop.webp",
+      "width": 2020,
+      "height": 724,
+      "repeat": "x",
+      "periodPixels": 2020,
+      "suggestedFeetYRatio": 0.84
+    },
+    {
+      "id": "city-shopping-street",
+      "title": "City shopping street",
+      "setting": "city",
+      "path": "scrolling/city-shopping-street-loop.webp",
+      "width": 2020,
+      "height": 724,
+      "repeat": "x",
+      "periodPixels": 2020,
+      "suggestedFeetYRatio": 0.81
+    },
+    {
+      "id": "city-covered-market",
+      "title": "City covered market",
+      "setting": "city",
+      "path": "scrolling/city-covered-market-loop.webp",
+      "width": 2020,
+      "height": 724,
+      "repeat": "x",
+      "periodPixels": 2020,
+      "suggestedFeetYRatio": 0.85
+    },
+    {
+      "id": "city-high-street",
+      "title": "Modern city high street",
+      "setting": "city",
+      "path": "scrolling/city-high-street-loop.webp",
+      "width": 2020,
+      "height": 724,
+      "repeat": "x",
+      "periodPixels": 2020,
+      "suggestedFeetYRatio": 0.87
+    }
+  ]
+}

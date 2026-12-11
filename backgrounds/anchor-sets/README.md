@@ -13,3 +13,7 @@ All six are 1672 × 941 WebP plates, approximately 16:9; the existing vector anc
 ## Artwork generation
 
 Generated with built-in ImageGen using the existing vector anchor art as the layout reference and the Little Panth Biji courtyard as a style reference. Matching angles referenced their corresponding generated wide. Then encoded to WebP without upscaling. Prompt set: [generation-prompts.md](generation-prompts.md).
+
+## More episode locations
+
+[Village and city episode pack](episode-pack/README.md): homes, classrooms, school courtyards, kitchens, a field path, a park, a grocery interior, and four horizontal market loops.
