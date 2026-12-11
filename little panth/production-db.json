@@ -182,7 +182,8 @@
       "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, Aesop's fables in Punjabi, Aesop fables, The Donkey and the Load of Salt, ਗਧਾ ਤੇ ਲੂਣ ਦੀਆਂ ਬੋਰੀਆਂ, The Goose and the Golden Egg, ਹੰਸਣੀ ਤੇ ਸੋਨੇ ਦਾ ਆਂਡਾ, The Fox Without a Tail, ਬਿਨਾਂ ਪੂਛ ਵਾਲਾ ਲੂੰਬੜ, The Vain Jackdaw and His Borrowed Feathers, ਜੈਕਡੌ ਦੇ ਉਧਾਰੇ ਖੰਭ, The Heron",
       "youtubeTitle": "9 Read Along Punjabi Stories | Aesop's Fables | Little Panth",
       "youtubeUpload": {
-        "status": "pending"
+        "status": "uploading",
+        "updatedAt": "2026-12-11T23:36:18.679Z"
       }
     }
   ],
@@ -449,5 +450,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T23:35:54.060Z"
+  "updatedAt": "2026-12-11T23:36:18.679Z"
 }
