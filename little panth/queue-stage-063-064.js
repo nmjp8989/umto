@@ -331,16 +331,20 @@ function monkeyDance(s,t,still){
   f.left=.90*h1+.40*h2+.54*q(.62,.68)*(1-q(.76,.83));
   f.right=.45*h1+.93*h2+.54*q(.62,.68)*(1-q(.76,.83));
   f.lean=.55*h1-.55*h2;f.leftLift=still?0:8*h2;f.rightLift=still?0:8*h1;
-  f.turn=still?0:q(.59,.76);f.bow=q(.79,.87)*(1-q(.94,.99));
-  f.leftFoot=-18-5*f.crouch;f.rightFoot=18+5*f.crouch;
+  f.turn=still?0:.27*Math.sin(Math.PI*q(.59,.76));f.bow=q(.79,.87)*(1-q(.94,.99));
+  f.leftFoot=-18-4*(h1+h2);f.rightFoot=18+4*(h1+h2);
   f.distance=44*S(p1)+26*S(p2);return f;
  }
  if(s.id==='feast'){f.x=590;f.right=.40*cue(s,t,1,.18,.40)*(1-cue(s,t,1,.60,.90));f.bow=.2*cue(s,t,1,.60,.84);}
- else{f.y=f.groundY=618;f.x=s.id==='camel'?L(600,788,q(.00,.39)):s.id==='stumble'?L(788,826,q(.08,.42)):826;
-  const A=s.id==='camel'?600:788,B=s.id==='camel'?788:826,p=s.id==='camel'?q(.00,.39):s.id==='stumble'?q(.08,.42):0;
-  f.walk=p>0&&p<1&&['camel','stumble'].includes(s.id);f.distance=Math.abs(B-A)*p;
-  if(f.walk){const ft=planted([A,618],[B,618],p,1.25,1,[['left',-18,0,.04],['right',18,0,.53]],37,9);
-   f.leftFoot=ft.left.x;f.rightFoot=ft.right.x;f.leftLift=ft.left.lift;f.rightLift=ft.right.lift;f.lean=.21*Math.sin(p*8*Math.PI);f.left=.18+.18*Math.sin(p*8*Math.PI);f.right=.18-.18*Math.sin(p*8*Math.PI);}
+ else{
+  // The monkey clears the dance circle upstage instead of sharing the camel's path.
+  const A=s.id==='camel'?[600,585]:s.id==='leave'?[385,530]:s.id==='lesson'?[610,618]:[385,530];
+  const B=s.id==='camel'?[385,530]:s.id==='leave'?[610,618]:A;
+  const p=s.id==='camel'?q(.00,.40):s.id==='leave'?q(.72,.99):0;
+  f.x=L(A[0],B[0],p);f.y=f.groundY=L(A[1],B[1],p);
+  f.walk=p>0&&p<1&&abs(A,B)>0;f.distance=abs(A,B)*p;
+  if(f.walk){const ft=planted(A,B,p,1.25,1,[['left',-18,0,.04],['right',18,0,.53]],37,9);
+   f.leftFoot=ft.left.x;f.rightFoot=ft.right.x;f.leftLift=-ft.left.y;f.rightLift=-ft.right.y;f.lean=.21*Math.sin(p*8*Math.PI);f.left=.18+.18*Math.sin(p*8*Math.PI);f.right=.18-.18*Math.sin(p*8*Math.PI);}
   if(s.id==='stumble'){const alarm=q(.25,.44)*(1-q(.62,.85));f.left=Math.max(f.left,alarm*.7);f.right=Math.max(f.right,alarm*.86);f.crouch=alarm*.55;}
  }
  return f;
@@ -353,19 +357,20 @@ function celebration(s,t,still){
  const moveCamel=(A,B,p,face=1)=>Object.assign(camel,track(A,B,p,1.02,face,camelLegs,60,15));
  if(id==='camel'){
   moveCamel([235,618],[610,618],q(0,.04,.53));
-  camel.rear=q(0,.58,.91)*.90;camel.headTilt=camel.rear*8;
+  const danceWeight=q(1,.06,.22)*(1-q(1,.82,.99)),beat=still?0:Math.sin((t-lineCue(s,1,0))/390);camel.danceSwing=danceWeight*beat;
+  camel.rear=q(0,.58,.91)*(.90-.12*danceWeight*(.5+.5*beat));camel.headTilt=camel.rear*8+camel.danceSwing*4;
  }else if(id==='stumble'){
-  moveCamel([610,618],[690,618],q(0,.13,.44));
+  moveCamel([610,618],[768,618],q(0,.13,.44));
   camel.rear=.90*(1-q(0,.03,.14))+.78*q(0,.43,.59)*(1-q(0,.66,.86));
   camel.reach=q(0,.43,.59)*(1-q(0,.66,.82));
   camel.headTilt=camel.rear*8;
-  const p=q(0,.46,.74);Object.assign(host,track([1025,618-28*.76],[1090,618-28*.76],p,.76,1,lionLegs,48,8));
+  const p=q(0,.57,.84);Object.assign(host,track([1025,618-28*.76],[1110,618-28*.76],p,.76,1,lionLegs,48,8));
   host.headTilt=-9*q(0,.44,.57)*(1-q(1,.05,.29))+4*q(1,.12,.30)*(1-q(1,.58,.83));
  }else if(id==='leave'){
-  moveCamel([690,618],[350,618],q(0,.15,.92),-1);camel.headTilt=5*q(1,.18,.39)*(1-q(1,.73,.99));
-  host.x=1090;
+  moveCamel([768,618],[350,618],q(0,.15,.92),-1);camel.headTilt=5*q(1,.18,.39)*(1-q(1,.73,.99));
+  host.x=1110;
  }else if(id==='lesson'){
-  moveCamel([350,618],[225,618],q(0,.16,.88),-1);host.x=1090;
+  moveCamel([350,618],[225,618],q(0,.16,.88),-1);host.x=1110;
  }else{host.headTilt=2*q(1,.15,.30)*(1-q(1,.60,.87));camel.headTilt=id==='monkey'?(-5*q(1,.08,.32)):0;}
  if(camel.rear>.001){
   // Rotate about the planted hind hoof; solve both hind leg endpoints
@@ -378,8 +383,8 @@ function celebration(s,t,still){
     const wx=base+px*k*camel.face-camel.x,wy=618+py*k-camel.y;
     out[key]={x:(co*wx+si*wy)/(k*camel.face),y:(-si*wx+co*wy)/k};
    }else{
-    const reach=camel.reach||0,near=key==='front-near';
-    out[key]={x:px+(near?86:16)*reach-8*camel.rear,y:py-56*camel.rear-(near?32:5)*reach};
+    const reach=camel.reach||0,near=key==='front-near',dance=(camel.danceSwing||0)*(near?1:-1);
+    out[key]={x:px+(near?94:16)*reach-8*camel.rear+16*dance,y:py-56*camel.rear-(near?32:5)*reach-12*dance};
    }
   }
   camel.feet=out;
