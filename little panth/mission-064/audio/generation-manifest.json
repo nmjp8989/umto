@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "e9d15263346ca7823a14b9158c26d2645adfee7740c8bdf20146587bb9fed4ef",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਲੂੰਬੜੀ ਨਦੀ ਪਾਰ ਕਰ ਰਹੀ ਸੀ। ਵਿਚਕਾਰ ਪਾਣੀ ਦਾ ਤੇਜ਼ ਵਹਾਅ ਉਸ ਨੂੰ ਰੋੜ੍ਹਨ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "6b3a00317bd92c5f38a4d39b9386e0e26ec566461132ac093f03e49a9a5a6d0c",
+    "voice": "Aoede",
+    "text": "ਉਹ ਪੈਰ ਮਾਰਦੀ ਹੋਈ ਕੰਢੇ ਤੱਕ ਪਹੁੰਚੀ। ਬਾਹਰ ਨਿਕਲ ਕੇ ਥੱਕੀ ਹੋਈ ਰੇਤ ਉੱਤੇ ਲੇਟ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "c69eeb539b04dcd785446cc8a9a15ba681166974634546cc4ffee03529ca5c00",
+    "voice": "Aoede",
+    "text": "ਕੁਝ ਮੱਖੀਆਂ ਆਈਆਂ ਤੇ ਉਸ ਦੀ ਪਿੱਠ ਉੱਤੇ ਬੈਠ ਗਈਆਂ। ਲੂੰਬੜੀ ਵਿੱਚ ਉੱਠਣ ਦੀ ਤਾਕਤ ਨਹੀਂ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "c732a6fc6fc3c7947b988add71306236e71f8ad191652c1965febd75ebc21a4a",
+    "voice": "Kore",
+    "text": "ਕੀ ਮੁਸੀਬਤ ਹੈ! ਪਰ ਹੁਣ ਮੱਖੀਆਂ ਘੱਟ ਤੰਗ ਕਰ ਰਹੀਆਂ ਹਨ। ਲੱਗਦਾ ਹੈ ਇਨ੍ਹਾਂ ਦਾ ਢਿੱਡ ਭਰ ਗਿਆ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "478557413d6beb8b1fdbc7fe38aa73485c0b2ba0146f7452faa1bbba62832759",
+    "voice": "Aoede",
+    "text": "ਉੱਧਰ ਇੱਕ ਕੰਡਿਆਂ ਵਾਲਾ ਹੇਜਹੌਗ ਲੰਘ ਰਿਹਾ ਸੀ। ਲੂੰਬੜੀ ਨੂੰ ਵੇਖ ਕੇ ਉਹ ਕੋਲ ਰੁਕ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "e6288d19a1824ff4782c03126aefb6dfb9bdc636ddb483a99e82fbaf290f0423",
+    "voice": "Leda",
+    "text": "ਕੀ ਮੈਂ ਇਹ ਮੱਖੀਆਂ ਉਡਾ ਦਿਆਂ? ਤੂੰ ਆਰਾਮ ਕਰ। ਮੈਨੂੰ ਇਨ੍ਹਾਂ ਨੂੰ ਹਟਾਉਣ ਵਿੱਚ ਦੇਰ ਨਹੀਂ ਲੱਗਣੀ।",
+    "speaker": "hedgehog",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "5b27574ba32b6de2247586714e4d758a80083c9902b0069eec94aef59bacdd83",
+    "voice": "Kore",
+    "text": "ਨਹੀਂ ਭਰਾ, ਜ਼ਰਾ ਰੁਕ। ਇਹ ਮੱਖੀਆਂ ਹੁਣ ਰੱਜ ਗਈਆਂ ਹਨ। ਜੇ ਤੂੰ ਇਨ੍ਹਾਂ ਨੂੰ ਉਡਾਇਆ ਤਾਂ ਹੋਰ ਭੁੱਖੀਆਂ ਆ ਜਾਣਗੀਆਂ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "77dbe30dfd012d774b382161b5b998686477b3207bb57484311ac7d69c0d5acc",
+    "voice": "Leda",
+    "text": "ਅੱਛਾ, ਪਹਿਲਾਂ ਸੋਚ ਲਈਏ। ਜੇ ਇੱਕ ਮੁਸੀਬਤ ਹਟਾਉਂਦਿਆਂ ਵੱਡੀ ਮੁਸੀਬਤ ਆ ਜਾਵੇ, ਤਾਂ ਮਦਦ ਦਾ ਕੀ ਫ਼ਾਇਦਾ?",
+    "speaker": "hedgehog",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "ae803dbee606347ee5ac8b8f2579b307c8dd77e565cab245c087cc09f6744e0f",
+    "voice": "Aoede",
+    "text": "ਹੇਜਹੌਗ ਨੇ ਮੱਖੀਆਂ ਨਹੀਂ ਛੇੜੀਆਂ। ਉਹ ਲੂੰਬੜੀ ਕੋਲ ਬੈਠਾ ਰਿਹਾ। ਕੁਝ ਚਿਰ ਬਾਅਦ ਮੱਖੀਆਂ ਆਪੇ ਉੱਡ ਗਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "9664df824a458e0e1b93a36c91ebc76415af8df3e81a50fb930617f4f51aa762",
+    "voice": "Kore",
+    "text": "ਮੇਰੀ ਗੱਲ ਸੁਣਨ ਤੇ ਕੋਲ ਬੈਠਣ ਲਈ ਧੰਨਵਾਦ। ਹੁਣ ਮੈਂ ਠੀਕ ਮਹਿਸੂਸ ਕਰਦੀ ਹਾਂ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "ed840ac010e082daef012be7aa11f88ce1f80de7af2338413979875bec013937",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਓ, ਮਦਦ ਕਰੋ, ਪਰ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਤੁਹਾਡੇ ਕੰਮ ਦਾ ਨਤੀਜਾ ਕੀ ਹੋ ਸਕਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "49bb3338fd7a3a526819f8e3dc32e9b7e55b778cdd3d1f17696ebafbf557d8a0",
+    "voice": "Aoede",
+    "text": "ਕਦੇ ਕਦੇ ਥੋੜ੍ਹੀ ਉਡੀਕ ਕਰਨੀ ਚੰਗੀ ਹੁੰਦੀ ਹੈ। ਜਲਦਬਾਜ਼ੀ ਨਾਲ ਛੋਟੀ ਮੁਸੀਬਤ ਵੀ ਵੱਡੀ ਬਣ ਸਕਦੀ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
