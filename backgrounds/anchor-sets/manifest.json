@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "stage": {
+    "coordinateSize": [
+      1280,
+      720
+    ],
+    "imageSize": [
+      1672,
+      941
+    ]
+  },
+  "sets": [
+    {
+      "id": "village-courtyard",
+      "label": "Village courtyard",
+      "reference": "../../little panth/anchor set/village courtyard.svg",
+      "plates": [
+        {
+          "id": "wide",
+          "file": "village-courtyard/wide.webp",
+          "suggestedFeetY": 600,
+          "safeActorX": [
+            320,
+            960
+          ]
+        },
+        {
+          "id": "dialogue-angle",
+          "file": "village-courtyard/dialogue-angle.webp",
+          "suggestedFeetY": 610,
+          "safeActorX": [
+            340,
+            940
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gurdwara-courtyard",
+      "label": "Gurdwara courtyard",
+      "reference": "../../little panth/anchor set/gurudwara courtyard.svg",
+      "plates": [
+        {
+          "id": "wide",
+          "file": "gurdwara-courtyard/wide.webp",
+          "suggestedFeetY": 600,
+          "safeActorX": [
+            320,
+            960
+          ]
+        },
+        {
+          "id": "dialogue-angle",
+          "file": "gurdwara-courtyard/dialogue-angle.webp",
+          "suggestedFeetY": 610,
+          "safeActorX": [
+            340,
+            940
+          ]
+        }
+      ]
+    },
+    {
+      "id": "langar-hall",
+      "label": "Langar hall",
+      "reference": "../../little panth/anchor set/langar area.svg",
+      "plates": [
+        {
+          "id": "wide",
+          "file": "langar-hall/wide.webp",
+          "suggestedFeetY": 600,
+          "safeActorX": [
+            320,
+            960
+          ]
+        },
+        {
+          "id": "dialogue-angle",
+          "file": "langar-hall/dialogue-angle.webp",
+          "suggestedFeetY": 610,
+          "safeActorX": [
+            340,
+            940
+          ]
+        }
+      ]
+    }
+  ]
+}
