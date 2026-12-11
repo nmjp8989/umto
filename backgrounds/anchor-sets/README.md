@@ -17,3 +17,5 @@ Generated with built-in ImageGen using the existing vector anchor art as the lay
 ## More episode locations
 
 [Village and city episode pack](episode-pack/README.md): homes, classrooms, school courtyards, kitchens, a field path, a park, a grocery interior, and four horizontal market loops.
+
+[Connected story locations](story-locations/README.md): six paired sets for rail travel, a clinic, a library, a community hall, canal scenes and an old-town evening.

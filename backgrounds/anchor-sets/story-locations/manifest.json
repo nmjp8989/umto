@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "pixelSize": [
+    1672,
+    941
+  ],
+  "sets": [
+    {
+      "id": "transit",
+      "title": "Rail travel",
+      "use": "Wait at a small-town station, then cut to the carriage. Use a cut or an independent train prop for boarding; keep characters behind the safety line.",
+      "plates": [
+        {
+          "id": "platform",
+          "title": "Small-town railway platform",
+          "file": "transit/platform.webp",
+          "suggestedFeetYRatio": 0.84
+        },
+        {
+          "id": "carriage",
+          "title": "Train carriage interior",
+          "file": "transit/carriage.webp",
+          "suggestedFeetYRatio": 0.85
+        }
+      ]
+    },
+    {
+      "id": "clinic",
+      "title": "Community clinic",
+      "use": "Move from a caregiver’s conversation in the waiting room to the consultation. Reuse sage and blue-green trim for continuity.",
+      "plates": [
+        {
+          "id": "waiting-room",
+          "title": "Clinic waiting room",
+          "file": "clinic/waiting-room.webp",
+          "suggestedFeetYRatio": 0.85
+        },
+        {
+          "id": "consultation-room",
+          "title": "Clinic consultation room",
+          "file": "clinic/consultation-room.webp",
+          "suggestedFeetYRatio": 0.84
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "title": "Public library",
+      "use": "Start in the sunny reading room, then follow a clue into the quieter archive aisle. Add clue objects on their own layers.",
+      "plates": [
+        {
+          "id": "reading-room",
+          "title": "Library reading room",
+          "file": "library/reading-room.webp",
+          "suggestedFeetYRatio": 0.84
+        },
+        {
+          "id": "archive-aisle",
+          "title": "Library archive aisle",
+          "file": "library/archive-aisle.webp",
+          "suggestedFeetYRatio": 0.84
+        }
+      ]
+    },
+    {
+      "id": "community-hall",
+      "title": "Community hall",
+      "use": "Go from backstage nerves to a performance. Keep feet on the raised stage deck or the backstage floor, not on the step face.",
+      "plates": [
+        {
+          "id": "stage",
+          "title": "Community hall stage",
+          "file": "community-hall/stage.webp",
+          "suggestedFeetYRatio": 0.78
+        },
+        {
+          "id": "backstage",
+          "title": "Community hall backstage",
+          "file": "community-hall/backstage.webp",
+          "suggestedFeetYRatio": 0.83
+        }
+      ]
+    },
+    {
+      "id": "canal",
+      "title": "Canal route",
+      "use": "Cross on the dry deck, then follow the bank path. The background distinguishes the water line, railing and dry ground; keep the 2D walk on the intended plane.",
+      "plates": [
+        {
+          "id": "footbridge",
+          "title": "Canal footbridge",
+          "file": "canal/footbridge.webp",
+          "suggestedFeetYRatio": 0.83
+        },
+        {
+          "id": "bank-path",
+          "title": "Canal bank path",
+          "file": "canal/bank-path.webp",
+          "suggestedFeetYRatio": 0.83
+        }
+      ]
+    },
+    {
+      "id": "old-town-evening",
+      "title": "Old town at blue hour",
+      "use": "Introduce the lane, then cut upstairs for a rooftop conversation. Keep screen direction consistent and stay on the open floor away from the parapet.",
+      "plates": [
+        {
+          "id": "lane",
+          "title": "Old-town lane at blue hour",
+          "file": "old-town-evening/lane.webp",
+          "suggestedFeetYRatio": 0.83
+        },
+        {
+          "id": "rooftop",
+          "title": "Old-town rooftop at blue hour",
+          "file": "old-town-evening/rooftop.webp",
+          "suggestedFeetYRatio": 0.84
+        }
+      ]
+    }
+  ]
+}
