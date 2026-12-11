@@ -34,18 +34,20 @@
    if(carry>0&&carry<1){feet=footTrack(800,741,carry);walk=true;cycle=carry*2;}
    if(back>0&&back<1){feet=footTrack(741,800,back,K,1);walk=true;cycle=back*2;}
    // One forepaw carries the resin; the other three support the body.
-   feet['front-near']=grip;
+   if(!(back>0&&back<1))feet['front-near']=grip;
    headTilt=9*reach*(1-withdraw)-4*lift*(1-lower);
    if(t>=at(.18)&&t<at(.59)){resin=heldAt(x,y,grip);state=t<at(.30)?'lifted':t<at(.47)?'carried':'lowering';}
    else if(t>=at(.59)){resin={...TRAY};state='placed';}
    else if(reach>.001)state='reaching';
   }
-  if(scene.id==='lesson')bowlVisible=false;
+  // The empty bowl stays in the same room after the resin is placed.
   return {mother:{x,y,feet,headTilt,walk,cycle},resin,state,bowlVisible};
  }
  const set=(el,k,v)=>el?.setAttribute(k,String(v));
  const put=(el,v)=>set(el,'transform',v);
  function attach(Stage){
+  const select=Stage.prototype.select;
+  Stage.prototype.select=function(scene){const v=select.call(this,scene);if(this.block)this.block.set='inside';return v;};
   const draw=Stage.prototype.draw;
   Stage.prototype.draw=function(t,sp,...args){
    const out=draw.call(this,t,sp,...args),s=this.scene,svg=this.svg;
@@ -59,7 +61,6 @@
    if(actor&&['burrow','test','guess','smell','admit'].includes(s.id)){
     const speak=sp?.speaker==='mother'&&t>=sp.start&&t<=sp.end,opening=speak?(still?.24:Math.max(0,.67*Math.sin(t/89)+.33*Math.sin(t/41))**1.2):0;
     const returning=s.id==='test'&&t>s.lines[1].start+s.lines[1].duration*.71&&t<s.lines[1].start+s.lines[1].duration*.94;
-    const face=returning?1:-1;
     // Keep her facing the tray during the handoff. Walk backward to settle
     // back into the original position without an abrupt whole-body flip.
     if(returning)m.feet=footTrack(741,800,phase(t,s.lines[1].start+s.lines[1].duration*.71,s.lines[1].start+s.lines[1].duration*.94),K,-1);
