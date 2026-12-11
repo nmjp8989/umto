@@ -1,0 +1,178 @@
+{
+  "mission": 70,
+  "title": "ਖੱਚਰ ਦਾ ਘਮੰਡ",
+  "englishTitle": "The Mule",
+  "score": "orchard",
+  "source": {
+    "title": "The Mule",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi read-along adaptation for children",
+    "url": "https://read.gov/aesop/084.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "horse": "Mule",
+    "farmer": "Farmer"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "A rested mule",
+      "review": "Show rest first, then a planted rise and lively steps; establish stable, gate and road.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "A bold claim",
+      "review": "He stops at the fence to boast; the other animal is beyond the fence, not in his path.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Back in harness",
+      "review": "Use a native Umto adult; harness attaches visibly and the cart only rolls when the mule pulls.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "One step up the hill",
+      "review": "Wheels climb with each stride; show the body leaning into the load without sliding.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Water and a thought",
+      "review": "Cart is parked before the drink; water trough rim and muzzle make visible contact.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Honest work",
+      "review": "Return to the same gate near dusk and show the load has reached its destination.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਈ ਦਿਨ ਆਰਾਮ ਮਗਰੋਂ ਖੱਚਰ ਨੇ ਰੱਜ ਕੇ ਚਾਰਾ ਖਾਧਾ। ਤਬੇਲੇ ਤੋਂ ਨਿਕਲ ਕੇ ਵਿਹੜੇ ਦਾ ਚੱਕਰ ਲਾਇਆ।"
+    },
+    "s1-2": {
+      "speaker": "horse",
+      "actor": "mule",
+      "pa": "ਅੱਜ ਮੇਰੀਆਂ ਲੱਤਾਂ ਵਿੱਚ ਤਾਕਤ ਹੈ! ਮੈਂ ਹਵਾ ਨਾਲੋਂ ਤੇਜ਼ ਦੌੜ ਸਕਦਾ ਹਾਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਵਾੜ ਪਿੱਛੇ ਇੱਕ ਬੁੱਢਾ ਘੋੜਾ ਚਾਰਾ ਚੱਬ ਰਿਹਾ ਸੀ। ਖੱਚਰ ਨੇ ਸਿਰ ਉੱਚਾ ਕੀਤਾ ਤੇ ਉਸ ਅੱਗੇ ਅਕੜ ਕੇ ਤੁਰਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "horse",
+      "actor": "mule",
+      "pa": "ਮੇਰਾ ਪਿਉ ਜ਼ਰੂਰ ਮਸ਼ਹੂਰ ਦੌੜਾਕ ਘੋੜਾ ਸੀ। ਮੇਰੀ ਚਾਲ ਹੀ ਵੇਖ ਲਓ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਗਲੀ ਸਵੇਰ ਕਿਸਾਨ ਨੇ ਖੱਚਰ ਨੂੰ ਗੱਡੀ ਨਾਲ ਜੋੜਿਆ। ਗੱਡੀ ਉੱਤੇ ਬੋਰੀਆਂ ਸਨ। ਪਹਿਲੇ ਕਦਮ ਨਾਲ ਪਹੀਏ ਘੁੰਮਣ ਲੱਗੇ।"
+    },
+    "s3-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਬੋਰੀਆਂ ਬੱਝੀਆਂ ਹਨ। ਕਾਹਲੀ ਨਾ ਕਰੀਂ। ਚੜ੍ਹਾਈ ਉੱਤੇ ਇੱਕ ਇੱਕ ਕਦਮ ਰੱਖ ਕੇ ਚੱਲੀਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚੜ੍ਹਾਈ ਉੱਤੇ ਖੱਚਰ ਦੀ ਚਾਲ ਮੱਠੀ ਪੈ ਗਈ। ਕੱਲ੍ਹ ਉਹ ਹਵਾ ਨੂੰ ਪਿੱਛੇ ਛੱਡਣ ਵਾਲਾ ਸੀ, ਅੱਜ ਗੱਡੀ ਖਿੱਚ ਕੇ ਥੱਕ ਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "horse",
+      "actor": "mule",
+      "pa": "ਵਿਹੜੇ ਦਾ ਚੱਕਰ ਸੌਖਾ ਸੀ। ਭਰੀ ਗੱਡੀ ਚੜ੍ਹਾਈ ਉੱਤੇ ਲੈ ਜਾਣੀ ਹੋਰ ਗੱਲ ਹੈ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉੱਪਰ ਕਿਸਾਨ ਨੇ ਉਸ ਨੂੰ ਪਾਣੀ ਪਿਲਾਇਆ। ਖੱਚਰ ਨੇ ਸੋਚਿਆ, ਸ਼ਾਇਦ ਉਸ ਦਾ ਪਿਉ ਗਧਾ ਹੀ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "horse",
+      "actor": "mule",
+      "pa": "ਕੱਲ੍ਹ ਇੱਕ ਦਾਅਵਾ ਕੀਤਾ, ਅੱਜ ਉਲਟ ਸੋਚ ਰਿਹਾ ਹਾਂ। ਮੈਨੂੰ ਅਸਲ ਗੱਲ ਪਤਾ ਹੀ ਨਹੀਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ਾਮ ਨੂੰ ਖੱਚਰ ਤਬੇਲੇ ਮੁੜਿਆ। ਬੋਰੀਆਂ ਸਹੀ ਥਾਂ ਪਹੁੰਚ ਗਈਆਂ ਸਨ। ਇਸ ਵਾਰ ਉਸ ਨੇ ਸ਼ੇਖੀ ਨਾ ਮਾਰੀ।"
+    },
+    "s6-2": {
+      "speaker": "horse",
+      "actor": "mule",
+      "pa": "ਜੋ ਜਾਣਦਾ ਨਹੀਂ, ਉਸ ਦਾ ਘਮੰਡ ਕਿਉਂ ਕਰਾਂ? ਅੱਜ ਮੈਂ ਆਪਣਾ ਕੰਮ ਕੀਤਾ।"
+    }
+  }
+}

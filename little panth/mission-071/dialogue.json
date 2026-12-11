@@ -1,0 +1,177 @@
+{
+  "mission": 71,
+  "title": "ਕੁੱਤਾ ਤੇ ਸਮੁੰਦਰੀ ਸਿੱਪੀ",
+  "englishTitle": "The Dog and the Oyster",
+  "score": "orchard",
+  "source": {
+    "title": "The Dog and the Oyster",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi read-along adaptation for children",
+    "url": "https://read.gov/aesop/099.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "dog": "Dog"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "The henhouse",
+      "review": "Chickens stay clear of the dog's path; show one smooth egg in straw, not a pile of props.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "A greedy habit",
+      "review": "The egg vanishes only after mouth contact; keep the swallow quick and non-graphic.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "At the sea",
+      "review": "Walk from sandy path to tidepool; show object and dog at distinct depths before approach.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "The wrong bite",
+      "review": "Dog stops, mouths and swallows the closed oyster prop once; no prop disappears across a cut.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "A sore belly",
+      "review": "Play mild discomfort, not distress; seat the dog on dry sand above the water line.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Look before you grab",
+      "review": "Another shell remains untouched; show a clear look–pause–step-away sequence.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਕੁੱਤੇ ਨੂੰ ਅੰਡੇ ਬੜੇ ਪਸੰਦ ਸਨ। ਜਦੋਂ ਮੁਰਗੀਆਂ ਦਾਣਾ ਚੁਗਣ ਜਾਂਦੀਆਂ, ਉਹ ਚੁੱਪ ਕਰਕੇ ਦੜਬੇ ਕੋਲ ਆ ਜਾਂਦਾ।"
+    },
+    "s1-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਇੱਕ ਹੋਰ ਗੋਲ ਅੰਡਾ! ਮੈਨੂੰ ਤਾਂ ਇਹ ਵੇਖ ਕੇ ਹੀ ਭੁੱਖ ਲੱਗ ਗਈ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਹਿਲਾਂ ਕੁੱਤਾ ਅੰਡਾ ਸੁੰਘਦਾ ਸੀ। ਫਿਰ ਉਹ ਇੰਨਾ ਕਾਹਲਾ ਹੋ ਗਿਆ ਕਿ ਬਿਨਾਂ ਠਹਿਰੇ ਸਾਰਾ ਅੰਡਾ ਨਿਗਲ ਜਾਂਦਾ।"
+    },
+    "s2-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਛੇਤੀ ਕਰਾਂਗਾ ਤਾਂ ਕੋਈ ਵੇਖੇਗਾ ਵੀ ਨਹੀਂ। ਹੁਣ ਸੁੰਘਣ ਵਿੱਚ ਸਮਾਂ ਨਹੀਂ ਲਾਉਣਾ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਕੁੱਤਾ ਸਮੁੰਦਰ ਕੰਢੇ ਪਹੁੰਚਿਆ। ਲਹਿਰ ਮੁੜੀ ਤਾਂ ਪੱਥਰ ਕੋਲ ਗੋਲ ਜਿਹੀ ਸਿੱਪੀ ਧੁੱਪ ਵਿੱਚ ਚਮਕੀ।"
+    },
+    "s3-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਇੱਥੇ ਵੀ ਅੰਡਾ! ਸਮੁੰਦਰ ਕੋਲ ਕਿਹੜੀ ਮੁਰਗੀ ਆਈ ਹੋਵੇਗੀ? ਛੱਡੋ, ਪਹਿਲਾਂ ਖਾ ਲੈਂਦਾ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਤੇ ਨੇ ਨਾ ਸੁੰਘਿਆ, ਨਾ ਧਿਆਨ ਨਾਲ ਵੇਖਿਆ। ਉਸ ਨੇ ਝੱਟ ਸਿੱਪੀ ਚੁੱਕੀ ਤੇ ਖੋਲ ਸਮੇਤ ਨਿਗਲ ਲਈ।"
+    },
+    "s4-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਇਹ ਤਾਂ ਅੰਡੇ ਨਾਲੋਂ ਸਖ਼ਤ ਸੀ। ਇੱਕ ਵਾਰੀ ਵੇਖਦਾ ਤਾਂ ਇੱਥੇ ਹੀ ਛੱਡ ਦਿੰਦਾ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁਝ ਪਲਾਂ ਮਗਰੋਂ ਕੁੱਤੇ ਦੇ ਢਿੱਡ ਵਿੱਚ ਦਰਦ ਹੋਇਆ। ਉਹ ਪਾਣੀ ਤੋਂ ਪਿੱਛੇ ਸੁੱਕੀ ਰੇਤ ਉੱਤੇ ਬੈਠ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਮੇਰੀ ਕਾਹਲੀ ਨੇ ਮੈਨੂੰ ਔਖਾ ਕਰ ਦਿੱਤਾ। ਹੁਣ ਸੋਚਣ ਦਾ ਕੀ ਫ਼ਾਇਦਾ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਹੋਰ ਲਹਿਰ ਪਿੱਛੇ ਹਟੀ। ਰੇਤ ਉੱਤੇ ਦੂਜੀ ਸਿੱਪੀ ਰਹਿ ਗਈ। ਕੁੱਤਾ ਰੁਕਿਆ, ਉਸ ਨੂੰ ਵੇਖਿਆ, ਤੇ ਬਿਨਾਂ ਛੋਹੇ ਤੁਰ ਪਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਹਰ ਗੋਲ ਚੀਜ਼ ਅੰਡਾ ਨਹੀਂ ਹੁੰਦੀ। ਜਿਹੜੀ ਚੀਜ਼ ਪਛਾਣ ਨਾ ਆਵੇ, ਉਹ ਮੂੰਹ ਵਿੱਚ ਨਹੀਂ ਪਾਉਣੀ।"
+    }
+  }
+}

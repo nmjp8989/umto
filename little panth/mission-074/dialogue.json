@@ -1,0 +1,178 @@
+{
+  "mission": 74,
+  "title": "ਬਿੱਲੀ, ਮੁਰਗਾ ਤੇ ਨਿੱਕਾ ਚੂਹਾ",
+  "englishTitle": "The Cat, the Cock, and the Young Mouse",
+  "score": "orchard",
+  "source": {
+    "title": "The Cat, the Cock, and the Young Mouse",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi read-along adaptation for children",
+    "url": "https://read.gov/aesop/085.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mouse": "Young Mouse",
+    "elder-mouse": "Mother Mouse"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "First steps beyond home",
+      "review": "Start in the wall opening and follow the young mouse’s feet as it peeks around the bend into the yard.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Quiet on the sill",
+      "review": "Show cat already seated, tail tip moving; mouse remains at the wall and does not touch the cat.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "A rooster calls",
+      "review": "Keep a clear gap. Rooster scratches soil, plants both feet, flaps and crows; mouse turns only when it hears the call.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "The dash home",
+      "review": "Mouse runs behind a foreground pot then returns through the same wall opening. Cat watches but does not give chase.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Mother names the two",
+      "review": "Cut between mother’s explanation and the two yard figures, without implying she is physically in the yard.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Look twice",
+      "review": "End with both mice at the safe wall opening, a clear distance from the cat and rooster.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਨਿੱਕਾ ਚੂਹਾ ਪਹਿਲੀ ਵਾਰ ਬਿਲ ਵਿੱਚੋਂ ਇਕੱਲਾ ਬਾਹਰ ਨਿਕਲਿਆ। ਮੋੜ ਤੋਂ ਝਾਤ ਮਾਰੀ।"
+    },
+    "s1-2": {
+      "speaker": "mouse",
+      "actor": "young-mouse",
+      "pa": "ਵੱਡਾ ਵਿਹੜਾ! ਮਾਂ ਨੇੜੇ ਰਹਿਣ ਨੂੰ ਕਹਿੰਦੀ ਸੀ। ਕੰਧ ਨਾਲ ਤੁਰਾਂਗਾ ਤਾਂ ਘਰ ਦਾ ਰਾਹ ਦਿੱਸੇਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੂੰਡੇਰ ਉੱਤੇ ਬਿੱਲੀ ਬੈਠੀ ਸੀ। ਚੂਹੇ ਨੂੰ ਵੇਖ ਕੇ ਹੌਲੀ ਪੂਛ ਹਿਲਾਈ।"
+    },
+    "s2-2": {
+      "speaker": "mouse",
+      "actor": "young-mouse",
+      "pa": "ਇਸ ਦੇ ਵਾਲ ਕਿੰਨੇ ਮੁਲਾਇਮ ਹਨ। ਇਹ ਰੌਲਾ ਨਹੀਂ ਪਾਉਂਦੀ। ਸ਼ਾਇਦ ਇਹ ਮੇਰੇ ਨਾਲ ਦੋਸਤੀ ਕਰ ਲਵੇ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੂਜੇ ਪਾਸੇ ਲਾਲ ਕਲਗੀ ਵਾਲੇ ਮੁਰਗੇ ਨੇ ਮਿੱਟੀ ਖੁਰਚੀ। ਫਿਰ ਖੰਭ ਫੜਫੜਾਏ ਤੇ ਉੱਚੀ ਬਾਂਗ ਦਿੱਤੀ।"
+    },
+    "s3-2": {
+      "speaker": "mouse",
+      "actor": "young-mouse",
+      "pa": "ਹਾਏ, ਕਿੰਨੀ ਉੱਚੀ ਆਵਾਜ਼! ਚੁੰਝ ਵੀ ਤਿੱਖੀ ਹੈ। ਘਰ ਜਾ ਕੇ ਮਾਂ ਨੂੰ ਦੱਸਾਂਗਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚੂਹਾ ਗਮਲੇ ਪਿੱਛੋਂ ਦੀ ਭੱਜ ਕੇ ਬਿਲ ਵਿੱਚ ਵੜ ਗਿਆ। ਬਿੱਲੀ ਦੀ ਨਿਗਾਹ ਅਜੇ ਵੀ ਉਸ ਉੱਤੇ ਸੀ।"
+    },
+    "s4-2": {
+      "speaker": "mouse",
+      "actor": "young-mouse",
+      "pa": "ਮਾਂ, ਡਰਾਉਣਾ ਜਾਨਵਰ ਚੀਖਿਆ। ਉਸ ਨੇ ਮੈਨੂੰ ਚੁੱਪ ਬੈਠੇ ਜਾਨਵਰ ਨਾਲ ਗੱਲ ਵੀ ਨਹੀਂ ਕਰਨ ਦਿੱਤੀ।"
+    },
+    "s5-1": {
+      "speaker": "elder-mouse",
+      "actor": "mother-mouse",
+      "pa": "ਪੁੱਤ, ਲਾਲ ਕਲਗੀ ਵਾਲਾ ਮੁਰਗਾ ਦਾਣੇ ਲੱਭਦਾ ਹੈ। ਉਸ ਨੇ ਤੈਨੂੰ ਕੁਝ ਨਹੀਂ ਕਰਨਾ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "elder-mouse",
+      "actor": "mother-mouse",
+      "pa": "ਮੁਲਾਇਮ ਵਾਲਾਂ ਤੇ ਲੰਮੀ ਪੂਛ ਵਾਲੀ ਬਿੱਲੀ ਹੈ। ਉਹ ਚੁੱਪ ਬੈਠ ਕੇ ਚੂਹਿਆਂ ਨੂੰ ਤੱਕਦੀ ਹੈ। ਉਸ ਤੋਂ ਦੂਰ ਰਹੀਂ।"
+    },
+    "s6-1": {
+      "speaker": "mouse",
+      "actor": "young-mouse",
+      "pa": "ਮੈਂ ਆਵਾਜ਼ ਸੁਣ ਕੇ ਗ਼ਲਤ ਜਾਨਵਰ ਤੋਂ ਡਰਿਆ। ਅਗਲੀ ਵਾਰ ਫ਼ੈਸਲੇ ਤੋਂ ਪਹਿਲਾਂ ਤੈਨੂੰ ਪੁੱਛਾਂਗਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰੂਪ ਜਾਂ ਆਵਾਜ਼ ਤੋਂ ਹੀ ਫ਼ੈਸਲਾ ਨਾ ਕਰੋ। ਵੇਖੋ ਉਹ ਕੀ ਕਰਦਾ ਹੈ ਅਤੇ ਸੋਚ ਸਮਝ ਕੇ ਅੱਗੇ ਵਧੋ।"
+    }
+  }
+}

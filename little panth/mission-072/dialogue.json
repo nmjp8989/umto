@@ -1,0 +1,178 @@
+{
+  "mission": 72,
+  "title": "ਕਾਂ ਤੇ ਹੰਸ",
+  "englishTitle": "A Raven and a Swan",
+  "score": "orchard",
+  "source": {
+    "title": "A Raven and a Swan",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi read-along adaptation for children",
+    "url": "https://read.gov/aesop/054.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "crow": "Raven",
+    "goose": "Swan"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "A flash of white",
+      "review": "Track from raven’s branch to the swan’s clean reflection. Keep both birds visible before the close-up.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "A rash decision",
+      "review": "Raven leaves woodland food behind and lands on a dry rock beside the lake, not on the swan.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Splash and reflection",
+      "review": "Raven splashes in ankle-deep water beside the rock. Show water rings and dark reflection only after the water settles.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "A poor lunch",
+      "review": "Swan calmly grazes in the background; raven samples one strand, drops it, and droops visibly on the dry rock.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Back on dry land",
+      "review": "Raven puts one foot toward deeper water, slips at the edge, then climbs out beside the rock. Keep it gentle.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Black feathers in sunlight",
+      "review": "Track raven’s flight back to the original branch, then hold on feathers with a soft sheen.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਾਂ ਟਾਹਣੀ ਉੱਤੇ ਬੈਠਾ ਸੀ। ਹੇਠਾਂ ਚਿੱਟਾ ਹੰਸ ਝੀਲ ਉੱਤੇ ਤੈਰ ਰਿਹਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "crow",
+      "actor": "raven",
+      "pa": "ਉਸ ਦੇ ਖੰਭ ਬਰਫ਼ ਵਾਂਗ ਚਮਕਦੇ ਹਨ! ਜੇ ਮੈਂ ਉਸ ਵਾਂਗ ਰਹਾਂ ਤਾਂ ਮੇਰੇ ਖੰਭ ਬਦਲ ਜਾਣਗੇ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਾਂ ਦਾਣੇ ਛੱਡ ਕੇ ਝੀਲ ਕਿਨਾਰੇ ਆ ਗਿਆ। ਹੰਸ ਨੇ ਉਸ ਨੂੰ ਦੇਖਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "goose",
+      "actor": "swan",
+      "pa": "ਜੇ ਤੂੰ ਨਹਾਉਣਾ ਚਾਹੁੰਦਾ ਹੈਂ ਤਾਂ ਕਿਨਾਰੇ ਕੋਲ ਰਹੀਂ। ਅੱਗੇ ਪਾਣੀ ਬਹੁਤ ਡੂੰਘਾ ਹੈ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਾਂ ਨੇ ਥੋੜ੍ਹੇ ਪਾਣੀ ਵਿੱਚ ਖੰਭ ਫੜਫੜਾਏ। ਲਹਿਰਾਂ ਰੁਕੀਆਂ ਤਾਂ ਉਸ ਨੇ ਪਾਣੀ ਵਿੱਚ ਆਪਣਾ ਮੂੰਹ ਵੇਖਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "crow",
+      "actor": "raven",
+      "pa": "ਖੰਭ ਤਾਂ ਅਜੇ ਵੀ ਕਾਲੇ ਹਨ। ਸ਼ਾਇਦ ਹੰਸ ਵਾਲਾ ਖਾਣਾ ਖਾ ਕੇ ਕੋਈ ਫ਼ਰਕ ਪੈ ਜਾਵੇ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹੰਸ ਨੇ ਪਾਣੀ ਵਿੱਚੋਂ ਨਰਮ ਪੱਤੇ ਖਾਧੇ। ਕਾਂ ਨੇ ਇੱਕ ਤੰਦ ਚੱਖੀ, ਪਰ ਉਸ ਤੋਂ ਖਾਧੀ ਨਾ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "crow",
+      "actor": "raven",
+      "pa": "ਇਹ ਮੇਰੇ ਦਾਣਿਆਂ ਵਰਗਾ ਨਹੀਂ। ਢਿੱਡ ਅਜੇ ਵੀ ਖ਼ਾਲੀ ਹੈ ਤੇ ਛਿੱਟੇ ਮਾਰ ਕੇ ਮੈਂ ਥੱਕ ਗਿਆ ਹਾਂ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਾਂ ਅੱਗੇ ਪੈਰ ਰੱਖਦਿਆਂ ਤਿਲਕ ਗਿਆ। ਉਸ ਨੇ ਝੱਟ ਖੰਭ ਮਾਰੇ ਤੇ ਸੁੱਕੇ ਪੱਥਰ ਉੱਤੇ ਚੜ੍ਹ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "goose",
+      "actor": "swan",
+      "pa": "ਤੇਰੇ ਖੰਭ ਤੈਨੂੰ ਬੜੀ ਚੰਗੀ ਤਰ੍ਹਾਂ ਉਡਾਉਂਦੇ ਹਨ। ਪਹਿਲਾਂ ਧੁੱਪ ਵਿੱਚ ਬੈਠ ਕੇ ਸੁੱਕ ਜਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਾਂ ਸੁੱਕ ਕੇ ਟਾਹਣੀ ਉੱਤੇ ਮੁੜਿਆ। ਦਾਣੇ ਚੁਗਦਿਆਂ ਵੇਖਿਆ ਕਿ ਧੁੱਪ ਵਿੱਚ ਉਸ ਦੇ ਕਾਲੇ ਖੰਭ ਵੀ ਚਮਕਦੇ ਸਨ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਿਸੇ ਦੀ ਨਕਲ ਨਾਲ ਅਸੀਂ ਉਹ ਨਹੀਂ ਬਣ ਜਾਂਦੇ। ਆਪਣੀ ਖ਼ੂਬੀ ਪਛਾਣਨੀ ਵੀ ਸਿਆਣਪ ਹੈ।"
+    }
+  }
+}

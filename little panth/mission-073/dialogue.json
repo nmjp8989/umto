@@ -1,0 +1,179 @@
+{
+  "mission": 73,
+  "title": "ਸ਼ੇਰ ਦੀ ਖੱਲ ਵਿੱਚ ਗਧਾ",
+  "englishTitle": "The Ass in the Lion's Skin",
+  "score": "orchard",
+  "source": {
+    "title": "The Ass in the Lion's Skin",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi read-along adaptation for children",
+    "url": "https://read.gov/aesop/146.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "donkey": "Donkey",
+    "hare": "Hare",
+    "fox": "Fox"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "A disguise on a branch",
+      "review": "Show abandoned skin draped on a low branch as a costume, with no hunter or animal harm visible.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Into the thicket",
+      "review": "Align skin to donkey’s back and head; it follows his steps into bushes with ears partly hidden.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "A sudden entrance",
+      "review": "Hare visibly reacts then runs down an unobstructed path after donkey takes two planted steps out of cover.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "The voice gives him away",
+      "review": "Fox starts to leave, stops at the bray, and turns only after hearing it. Donkey’s mouth visibly opens on cue.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "The fox looks closer",
+      "review": "Fox stops a safe distance away; donkey lowers his head and one ear appears from under the costume.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "The costume comes off",
+      "review": "Donkey sets costume back on branch, then walks away as himself. Make handoff/prop release legible.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜੰਗਲ ਵਿੱਚ ਤੁਰਦਿਆਂ ਗਧੇ ਨੂੰ ਨੀਵੀਂ ਟਾਹਣੀ ਉੱਤੇ ਸ਼ੇਰ ਦੀ ਖੱਲ ਟੰਗੀ ਦਿਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਜੇ ਇਹ ਖੱਲ ਪਾ ਲਵਾਂ ਤਾਂ ਕੌਣ ਪਛਾਣੇਗਾ? ਵੇਖਾਂ, ਸ਼ੇਰ ਬਣਨਾ ਕਿਹੋ ਜਿਹਾ ਲੱਗਦਾ ਹੈ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਸ ਨੇ ਖੱਲ ਪਿੱਠ ਉੱਤੇ ਪਾਈ, ਸਿਰ ਢੱਕ ਲਿਆ ਤੇ ਝਾੜੀਆਂ ਪਿੱਛੇ ਲੁਕ ਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਪੱਤਿਆਂ ਨੇ ਮੇਰੇ ਕੰਨ ਲੁਕਾ ਦਿੱਤੇ ਹਨ। ਜਦੋਂ ਕੋਈ ਨੇੜੇ ਆਵੇਗਾ, ਮੈਂ ਇੱਕਦਮ ਸਾਹਮਣੇ ਆ ਜਾਵਾਂਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜਿਉਂ ਹੀ ਖ਼ਰਗੋਸ਼ ਲੰਘਿਆ, ਗਧਾ ਦੋ ਕਦਮ ਪੁੱਟ ਕੇ ਝਾੜੀ ਵਿੱਚੋਂ ਬਾਹਰ ਆਇਆ। ਖ਼ਰਗੋਸ਼ ਪਿੱਛੇ ਹਟਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "hare",
+      "actor": "hare",
+      "pa": "ਓਹ, ਸ਼ੇਰ! ਮੈਂ ਖੁੱਲ੍ਹੇ ਰਾਹ ਵੱਲ ਦੌੜਦਾ ਹਾਂ। ਬਾਕੀਆਂ ਨੂੰ ਵੀ ਦੱਸਾਂਗਾ ਕਿ ਇਸ ਝਾੜੀ ਕੋਲ ਨਾ ਆਉਣ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਵੀ ਮੁੜਨ ਲੱਗੀ। ਇਹ ਵੇਖ ਗਧੇ ਨੂੰ ਇੰਨੀ ਖ਼ੁਸ਼ੀ ਹੋਈ ਕਿ ਉਸ ਤੋਂ ਚੁੱਪ ਨਾ ਰਿਹਾ ਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਢੀਂਚੂ! ਅਰੇ, ਮੇਰੀ ਆਪਣੀ ਆਵਾਜ਼ ਨਿਕਲ ਗਈ। ਕੀ ਲੂੰਬੜੀ ਨੇ ਮੇਰੀ ਆਵਾਜ਼ ਸੁਣ ਲਈ ਹੋਵੇਗੀ?"
+    },
+    "s5-1": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਮੈਂ ਖੱਲ ਵੇਖ ਕੇ ਡਰ ਗਈ ਸੀ। ਪਰ ਸ਼ੇਰ ਕਦੇ ਢੀਂਚੂ ਨਹੀਂ ਕਰਦਾ। ਹੁਣ ਤੇਰਾ ਕੰਨ ਵੀ ਦਿੱਸਦਾ ਹੈ।"
+    },
+    "s5-2": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗਧੇ ਨੇ ਸਿਰ ਝੁਕਾਇਆ ਤੇ ਖੱਲ ਸਰਕ ਗਈ। ਲੂੰਬੜੀ ਮੁਸਕਰਾਈ ਅਤੇ ਬੱਸ ਜ਼ਰਾ ਪਿੱਛੇ ਹਟੀ।"
+    },
+    "s6-1": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਸਭ ਨੂੰ ਡਰਾਉਣਾ ਮਜ਼ਾਕ ਨਹੀਂ। ਚੰਗਾ ਹੈ ਖੱਲ ਇੱਥੇ ਹੀ ਛੱਡ ਦਿਆਂ ਤੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਵਾਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੇਸ ਕੁਝ ਚਿਰ ਲਈ ਧੋਖਾ ਦੇ ਸਕਦਾ ਹੈ। ਸਾਡੀਆਂ ਗੱਲਾਂ ਤੇ ਕੰਮ ਦੱਸਦੇ ਹਨ ਕਿ ਅਸੀਂ ਕੌਣ ਹਾਂ।"
+    }
+  }
+}

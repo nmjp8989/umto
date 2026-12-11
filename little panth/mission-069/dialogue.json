@@ -1,0 +1,178 @@
+{
+  "mission": 69,
+  "title": "ਮੋਰ ਦੀ ਚਮਕਦਾਰ ਪੂਛ",
+  "englishTitle": "The Peacock",
+  "score": "orchard",
+  "source": {
+    "title": "The Peacock",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi read-along adaptation for children",
+    "url": "https://read.gov/aesop/068.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "peacock": "Peacock",
+    "friend": "Pheasant"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Morning flight",
+      "review": "Open with a grounded push-off and true upward flight; keep the initial tail noticeably short.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "A wish by the water",
+      "review": "The peacock addresses its wish beside still water; keep the reflection aligned to its feet.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "The fan opens",
+      "review": "Reveal from behind and then front; feather fan stays attached, matching shadow and reflection.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "All eyes on the peacock",
+      "review": "Let him step into the clearing, stop, then fan out; keep the onlookers far enough apart.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "The heavy takeoff",
+      "review": "Show scrape and failed lift against the earlier flight composition; no teleporting upward.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Sunset on the ground",
+      "review": "Return to the morning angle in sunset colours, now with peacock grounded and fan folded.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਹੁਤ ਚਿਰ ਪਹਿਲਾਂ ਮੋਰ ਦੀ ਪੂਛ ਛੋਟੀ ਸੀ। ਹਰ ਸਵੇਰ ਉਹ ਟਾਹਣੀ ਤੋਂ ਉੱਡਦਾ ਤੇ ਪਹਿਲੀ ਧੁੱਪ ਵੱਲ ਨਿਕਲ ਜਾਂਦਾ।"
+    },
+    "s1-2": {
+      "speaker": "peacock",
+      "actor": "peacock",
+      "pa": "ਉੱਡਣਾ ਮੈਨੂੰ ਚੰਗਾ ਲੱਗਦਾ ਹੈ। ਕਾਸ਼ ਮੇਰੇ ਖੰਭ ਹੋਰ ਰੰਗੀਨ ਹੁੰਦੇ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਮੋਰ ਤਲਾਬ ਕੋਲ ਗਿਆ। ਪੁਰਾਣੀ ਕਹਾਣੀ ਮੁਤਾਬਕ ਉਸ ਨੇ ਜੂਨੋ ਨਾਂ ਦੀ ਦੇਵੀ ਨੂੰ ਆਪਣੀ ਇੱਛਾ ਦੱਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "peacock",
+      "actor": "peacock",
+      "pa": "ਮੈਨੂੰ ਲੰਮੀ ਰੰਗੀਨ ਪੂਛ ਦਿਓ। ਜਦੋਂ ਖੋਲ੍ਹਾਂ ਤਾਂ ਸਾਰੇ ਮੇਰੇ ਵੱਲ ਵੇਖਣ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੋਰ ਦੇ ਪਿੱਛੇ ਨੀਲੇ, ਹਰੇ ਤੇ ਸੁਨਹਿਰੀ ਖੰਭ ਉੱਗ ਆਏ। ਉਸ ਨੇ ਪੂਛ ਖੋਲ੍ਹੀ ਤਾਂ ਧੁੱਪ ਵਿੱਚ ਵੱਡਾ ਪੱਖਾ ਚਮਕਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "peacock",
+      "actor": "peacock",
+      "pa": "ਹਰ ਖੰਭ ਉੱਤੇ ਨਿੱਕੀ ਅੱਖ ਵਰਗਾ ਨਿਸ਼ਾਨ ਹੈ। ਕਿੰਨੇ ਸੋਹਣੇ ਰੰਗ ਹਨ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੋਰ ਛਾਤੀ ਤਾਣ ਕੇ ਪੰਛੀਆਂ ਵਿਚਕਾਰ ਤੁਰਿਆ। ਸਾਰੇ ਰੁਕ ਕੇ ਵੇਖਣ ਲੱਗੇ। ਮੋਰ ਆਪਣੇ ਰੰਗਾਂ ਵਿੱਚ ਮਸਤ ਸੀ।"
+    },
+    "s4-2": {
+      "speaker": "friend",
+      "actor": "bird-one",
+      "pa": "ਤੇਰੇ ਖੰਭ ਬੜੇ ਸੋਹਣੇ ਹਨ। ਕੀ ਤੂੰ ਅੱਜ ਵੀ ਸ਼ਾਮ ਨੂੰ ਉੱਡੇਂਗਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਸੇ ਵੇਲੇ ਉੱਪਰ ਇੱਕ ਉਕਾਬ ਲੰਘਿਆ। ਮੋਰ ਨੇ ਦੌੜ ਕੇ ਖੰਭ ਮਾਰੇ। ਭਾਰੀ ਪੂਛ ਧਰਤੀ ਉੱਤੇ ਘਿਸਦੀ ਰਹੀ ਤੇ ਮੋਰ ਉੱਡ ਨਾ ਸਕਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "peacock",
+      "actor": "peacock",
+      "pa": "ਪਹਿਲਾਂ ਮੈਂ ਸੌਖਾ ਹੀ ਉੱਡ ਜਾਂਦਾ ਸੀ। ਅੱਜ ਅਸਮਾਨ ਕਿੰਨਾ ਦੂਰ ਲੱਗਦਾ ਹੈ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੋਰ ਨੇ ਪੂਛ ਸਮੇਟੀ ਤੇ ਤਲਾਬ ਵੱਲ ਮੁੜਿਆ। ਡੁੱਬਦੀ ਧੁੱਪ ਵਿੱਚ ਉਸ ਨੂੰ ਆਪਣੇ ਪੁਰਾਣੇ ਖੰਭਾਂ ਦੀ ਕੀਮਤ ਸਮਝ ਆਈ।"
+    },
+    "s6-2": {
+      "speaker": "peacock",
+      "actor": "peacock",
+      "pa": "ਸੋਹਣਾ ਦਿਸਣ ਲਈ ਉੱਡਣ ਦੀ ਖੁੱਲ੍ਹ ਗੁਆ ਬੈਠਾ। ਕਾਸ਼ ਮੈਂ ਪਹਿਲਾਂ ਸੋਚਿਆ ਹੁੰਦਾ!"
+    }
+  }
+}

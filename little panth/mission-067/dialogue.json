@@ -1,0 +1,178 @@
+{
+  "mission": 67,
+  "title": "ਲੂੰਬੜੀ ਤੇ ਕੇਕੜਾ",
+  "englishTitle": "The Fox and the Crab",
+  "score": "orchard",
+  "source": {
+    "title": "The Fox and the Crab",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi read-along adaptation for children",
+    "url": "https://read.gov/aesop/103.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "child-crab": "Crab",
+    "fox": "Fox"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "The tide pool",
+      "review": "The crab's feet meet wet sand; keep ripples behind it, not on top of it.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Past the dune",
+      "review": "Show the route from shore to grass in a wide shot; the crab crosses the dune on foot.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Something in the grass",
+      "review": "Keep the fox behind the grass with separate silhouettes and eyelines before either moves.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "The fox blocks the way",
+      "review": "The fox plants paws first; leave the crab's escape lane visible to the side, with no actor overlap.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Down the channel",
+      "review": "The side-step escape follows the established channel, with a footfall at the wet edge and fox stopping short.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Home at the shore",
+      "review": "Return to the opening tide-pool composition; show the crab out of danger before the closing line.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲਹਿਰਾਂ ਪਿੱਛੇ ਹਟੀਆਂ ਤਾਂ ਰੇਤ ਵਿੱਚ ਨਿੱਕੇ ਛੱਪੜ ਰਹਿ ਗਏ। ਇੱਕ ਕੇਕੜਾ ਉਨ੍ਹਾਂ ਵਿਚਕਾਰ ਆਪਣੀ ਟੇਢੀ ਚਾਲ ਤੁਰਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "child-crab",
+      "actor": "crab",
+      "pa": "ਹਰ ਰੋਜ਼ ਉਹੀ ਖਾਰਾ ਪਾਣੀ, ਉਹੀ ਰੇਤ! ਅੱਜ ਮੈਂ ਹਰੇ ਮੈਦਾਨ ਵਿੱਚ ਜਾਵਾਂਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੇਕੜਾ ਸਿੱਲ੍ਹੀ ਰੇਤ ਤੋਂ ਸੁੱਕੇ ਟਿੱਬੇ ਉੱਤੇ ਚੜ੍ਹਿਆ। ਉੱਪਰੋਂ ਉਸ ਨੇ ਪਹਿਲਾਂ ਸਮੁੰਦਰ ਵੱਲ ਵੇਖਿਆ, ਫਿਰ ਹਰੇ ਮੈਦਾਨ ਵੱਲ।"
+    },
+    "s2-2": {
+      "speaker": "child-crab",
+      "actor": "crab",
+      "pa": "ਬਸ ਥੋੜ੍ਹਾ ਹੋਰ ਅੱਗੇ। ਘਾਹ ਵਿੱਚ ਜ਼ਰੂਰ ਰੇਤ ਨਾਲੋਂ ਵਧੀਆ ਖਾਣਾ ਹੋਵੇਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਘਾਹ ਇੰਨਾ ਉੱਚਾ ਸੀ ਕਿ ਕੇਕੜੇ ਨੂੰ ਅੱਗੇ ਕੁਝ ਦਿੱਸਦਾ ਨਹੀਂ ਸੀ। ਪਰ ਝਾੜੀ ਪਿੱਛੇ ਭੁੱਖੀ ਲੂੰਬੜੀ ਉਸ ਨੂੰ ਵੇਖ ਰਹੀ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਘਾਹ ਦੀਆਂ ਤੀਲੀਆਂ ਕੌਣ ਹਿਲਾਉਂਦਾ ਆ ਰਿਹਾ ਹੈ? ਮੈਂ ਇੱਥੇ ਚੁੱਪ ਕਰਕੇ ਬੈਠਦੀ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੇਕੜੇ ਨੇ ਪੱਤਾ ਚੁੱਕਿਆ ਹੀ ਸੀ ਕਿ ਲੂੰਬੜੀ ਬਾਹਰ ਨਿਕਲੀ। ਉਸ ਨੇ ਰੇਤ ਵੱਲ ਜਾਂਦੀ ਪਗਡੰਡੀ ਰੋਕ ਲਈ।"
+    },
+    "s4-2": {
+      "speaker": "child-crab",
+      "actor": "crab",
+      "pa": "ਸਿੱਧਾ ਰਾਹ ਬੰਦ ਹੈ। ਪਰ ਸੱਜੇ ਪਾਸੇ ਵਾਲੀ ਨਾਲੀ ਸਮੁੰਦਰ ਵੱਲ ਜਾਂਦੀ ਹੈ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੇਕੜਾ ਪਾਸੇ ਵੱਲ ਤੇਜ਼ੀ ਨਾਲ ਤੁਰਿਆ ਤੇ ਨਾਲੀ ਵਿੱਚ ਉਤਰ ਗਿਆ। ਲੂੰਬੜੀ ਸੁੱਕੇ ਕੰਢੇ ਉੱਤੇ ਰੁਕ ਗਈ।"
+    },
+    "s5-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਮੈਂ ਪਗਡੰਡੀ ਰੋਕੀ ਸੀ, ਪਰ ਇਹ ਤਾਂ ਪਾਸੇ ਵੱਲ ਤੁਰ ਕੇ ਨਿਕਲ ਗਿਆ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਨਾਲੀ ਦੇ ਨਾਲ ਨਾਲ ਕੇਕੜਾ ਮੁੜ ਸਮੁੰਦਰ ਤੱਕ ਪਹੁੰਚ ਗਿਆ। ਉੱਥੇ ਰੇਤ ਹੇਠ ਉਸ ਨੂੰ ਆਪਣੀ ਜਾਣੀ ਪਛਾਣੀ ਓਟ ਮਿਲ ਗਈ।"
+    },
+    "s6-2": {
+      "speaker": "child-crab",
+      "actor": "crab",
+      "pa": "ਨਵੀਂ ਥਾਂ ਫੇਰ ਵੇਖਾਂਗਾ। ਪਰ ਇਸ ਵਾਰੀ ਪਹਿਲਾਂ ਵਾਪਸੀ ਦਾ ਰਾਹ ਲੱਭਾਂਗਾ।"
+    }
+  }
+}

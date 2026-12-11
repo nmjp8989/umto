@@ -1,0 +1,178 @@
+{
+  "mission": 76,
+  "title": "ਮੱਖੀਆਂ ਤੇ ਸ਼ਹਿਦ",
+  "englishTitle": "The Flies and the Honey",
+  "score": "orchard",
+  "source": {
+    "title": "The Flies and the Honey",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi read-along adaptation for children",
+    "url": "https://read.gov/aesop/127.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "fly": "First Fly",
+    "gnat": "Second Fly"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "A slow spill",
+      "review": "Jar is tipped before flies enter; amber stream creeps with gravity to a visibly widening patch, distinct from table grain.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "The dry rim",
+      "review": "One fly lands on dry tabletop and points toward honey from outside; two others hover, never intersecting.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "One foot, then more",
+      "review": "Make the impatient fly land feet-first inside the honey patch; the safer fly stays outside the amber edge.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Too sticky to lift",
+      "review": "In a close shot feet meet visible amber strands. Show wings sticking together, without any injury or identical movement on every fly.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "A dry escape route",
+      "review": "A dry fallen leaf touches honey edge and table rim. Show flies walking up it before any takeoff; no teleport.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Leave it behind",
+      "review": "They reach the dry rim before flying back out. End wide with the sticky pool still on the table.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੇਜ਼ ਉੱਤੇ ਸ਼ਹਿਦ ਦੀ ਬਰਨੀ ਉਲਟੀ ਪਈ ਸੀ। ਉਸ ਵਿੱਚੋਂ ਸ਼ਹਿਦ ਹੌਲੀ ਹੌਲੀ ਫੈਲਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਿੱਠੀ ਮਹਿਕ ਖਿੜਕੀ ਤੱਕ ਪਹੁੰਚੀ। ਮੱਖੀਆਂ ਚੱਕਰ ਲਾ ਕੇ ਭਿਣ ਭਿਣ ਕਰਦੀਆਂ ਮੇਜ਼ ਵੱਲ ਆਈਆਂ।"
+    },
+    "s2-1": {
+      "speaker": "fly",
+      "actor": "first-fly",
+      "pa": "ਸ਼ਹਿਦ ਕਿੰਨਾ ਮਿੱਠਾ ਮਹਿਕਦਾ ਹੈ! ਮੈਂ ਸੁੱਕੀ ਥਾਂ ਬੈਠ ਕੇ ਵੇਖਾਂਗੀ। ਅੰਦਰ ਪੈਰ ਪਾਉਣਾ ਠੀਕ ਨਹੀਂ ਲੱਗਦਾ।"
+    },
+    "s2-2": {
+      "speaker": "gnat",
+      "actor": "second-fly",
+      "pa": "ਐਨਾ ਸ਼ਹਿਦ ਪਿਆ ਹੈ! ਮੈਂ ਵਿਚਕਾਰ ਜਾ ਬੈਠਾਂਗੀ, ਰੱਜ ਕੇ ਖਾਵਾਂਗੀ ਤੇ ਫਿਰ ਉੱਡ ਜਾਵਾਂਗੀ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੂਜੀ ਮੱਖੀ ਸਿੱਧੀ ਸ਼ਹਿਦ ਵਿੱਚ ਉੱਤਰੀ। ਇੱਕ ਪੈਰ ਰੱਖਿਆ, ਫਿਰ ਦੂਜਾ। ਬਾਕੀ ਮੱਖੀਆਂ ਪਿੱਛੇ ਆ ਗਈਆਂ।"
+    },
+    "s3-2": {
+      "speaker": "fly",
+      "actor": "first-fly",
+      "pa": "ਪੈਰ ਵੇਖੋ! ਸ਼ਹਿਦ ਚਿਪਕ ਰਿਹਾ ਹੈ। ਅਜੇ ਕੰਢਾ ਨੇੜੇ ਹੈ, ਹੌਲੀ ਸੁੱਕੀ ਥਾਂ ਵੱਲ ਆਓ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੱਖੀਆਂ ਨੇ ਉੱਡਣਾ ਚਾਹਿਆ ਤਾਂ ਪੈਰਾਂ ਨਾਲ ਸ਼ਹਿਦ ਦੀਆਂ ਤੰਦਾਂ ਖਿੱਚੀਆਂ। ਇੱਕ ਮੱਖੀ ਦੇ ਖੰਭ ਚਿਪਕ ਗਏ।"
+    },
+    "s4-2": {
+      "speaker": "gnat",
+      "actor": "second-fly",
+      "pa": "ਮੇਰਾ ਪੈਰ ਉੱਠਦਾ ਹੀ ਨਹੀਂ! ਜ਼ੋਰ ਲਾਵਾਂ ਤਾਂ ਹੋਰ ਚਿਪਕ ਜਾਂਦਾ ਹੈ। ਕਾਸ਼ ਮੈਂ ਕੰਢੇ ਉੱਤੇ ਰੁਕ ਜਾਂਦੀ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖਿੜਕੀ ਤੋਂ ਸੁੱਕਾ ਪੱਤਾ ਡਿੱਗਿਆ। ਇੱਕ ਸਿਰਾ ਸ਼ਹਿਦ ਕੋਲ ਸੀ ਤੇ ਦੂਜਾ ਸੁੱਕੀ ਮੇਜ਼ ਉੱਤੇ ਟਿਕਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "fly",
+      "actor": "first-fly",
+      "pa": "ਮੇਰੀ ਆਵਾਜ਼ ਵੱਲ ਆਓ। ਪਹਿਲਾਂ ਪੱਤੇ ਉੱਤੇ ਪੈਰ ਰੱਖੋ, ਫਿਰ ਉਸ ਉੱਤੇ ਤੁਰ ਕੇ ਮੇਰੇ ਕੋਲ ਆਓ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੱਖੀਆਂ ਪੱਤੇ ਉੱਤੇ ਚੜ੍ਹ ਕੇ ਬਾਹਰ ਆ ਗਈਆਂ। ਉਹ ਸ਼ਹਿਦ ਵੱਲ ਮੁੜੀਆਂ ਨਹੀਂ ਤੇ ਖਿੜਕੀ ਰਾਹੀਂ ਨਿਕਲੀਆਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਥੋੜ੍ਹੀ ਦੇਰ ਦੇ ਸੁਆਦ ਲਈ ਜੋਖ਼ਮ ਨਾ ਚੁੱਕੋ। ਕੋਈ ਚੀਜ਼ ਬਹੁਤ ਲੁਭਾਵੇ ਤਾਂ ਵੀ ਪਹਿਲਾਂ ਰੁਕ ਕੇ ਸੋਚੋ।"
+    }
+  }
+}

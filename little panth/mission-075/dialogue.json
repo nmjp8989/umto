@@ -1,0 +1,179 @@
+{
+  "mission": 75,
+  "title": "ਪੰਛੀ, ਜਾਨਵਰ ਤੇ ਚਮਗਿੱਦੜ",
+  "englishTitle": "The Birds, the Beasts, and the Bat",
+  "score": "orchard",
+  "source": {
+    "title": "The Birds, the Beasts, and the Bat",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi read-along adaptation for children",
+    "url": "https://read.gov/aesop/061.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "jackdaw": "Bat",
+    "goose": "Goose",
+    "hare": "Hare"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Two sides of the clearing",
+      "review": "Establish both groups on opposite sides with a stump between them; bat watches overhead, out of the birds’ flight paths.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Claiming feathers’ side",
+      "review": "Show birds gaining the clearing with a wingbeat gust; no strikes. Bat visibly flies down and lands before speaking.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Changing sides",
+      "review": "A branch shifts boundary as beasts regain ground; bat crosses behind stump, ending on clearly different side.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "A truce",
+      "review": "Goose and hare approach the stump one at a time; keep the rest behind their sides. Both settle before speaking.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "What was said",
+      "review": "Alternate reaction shots of each side and bat. Their issue is the contradictory promises, not the bat’s species.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "The dusk flight",
+      "review": "Dissolve sunset to blue dusk. Bat leaves for a distant arch without threatening or shunning shots.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜੰਗਲ ਦੇ ਮੈਦਾਨ ਵਿੱਚ ਪੰਛੀਆਂ ਤੇ ਜਾਨਵਰਾਂ ਦੀ ਤਕਰਾਰ ਹੋਈ। ਦੋਵੇਂ ਟੋਲੀਆਂ ਵੱਖਰੇ ਪਾਸੇ ਖੜ੍ਹ ਗਈਆਂ।"
+    },
+    "s1-2": {
+      "speaker": "jackdaw",
+      "actor": "bat",
+      "pa": "ਮੈਂ ਹੁਣੇ ਪਾਸਾ ਨਹੀਂ ਲੈਂਦਾ। ਟਾਹਣੀ ਤੋਂ ਵੇਖਾਂਗਾ ਕਿ ਕਿਸ ਦਾ ਪੱਲਾ ਭਾਰੀ ਹੁੰਦਾ ਹੈ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪੰਛੀਆਂ ਨੇ ਖੰਭ ਫੜਫੜਾਏ ਤੇ ਧੂੜ ਉੱਡੀ। ਜਾਨਵਰ ਪਿੱਛੇ ਹਟੇ ਤਾਂ ਚਮਗਿੱਦੜ ਪੰਛੀਆਂ ਕੋਲ ਉਤਰਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "jackdaw",
+      "actor": "bat",
+      "pa": "ਦੇਖੋ, ਮੇਰੇ ਵੀ ਖੰਭ ਹਨ! ਮੈਂ ਤੁਹਾਡੇ ਵਿੱਚੋਂ ਹਾਂ। ਜਿੱਧਰ ਤੁਸੀਂ ਉੱਡੋਗੇ, ਮੈਂ ਨਾਲ ਉੱਡਾਂਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜਾਨਵਰਾਂ ਨੇ ਰਾਹ ਵਿੱਚੋਂ ਟਾਹਣੀ ਹਟਾ ਕੇ ਅੱਗੇ ਆਏ। ਚਮਗਿੱਦੜ ਠੁੱਠ ਪਿੱਛੋਂ ਦੀ ਪਾਸਾ ਬਦਲ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "jackdaw",
+      "actor": "bat",
+      "pa": "ਮੇਰੇ ਵੀ ਤੁਹਾਡੇ ਵਾਂਗ ਦੰਦ ਹਨ। ਪੰਛੀਆਂ ਕੋਲ ਥੋੜ੍ਹੀ ਦੇਰ ਖੜ੍ਹਾ ਸੀ। ਅਸਲ ਵਿੱਚ ਮੈਂ ਤੁਹਾਡੇ ਨਾਲ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "goose",
+      "actor": "goose",
+      "pa": "ਇਸ ਤਕਰਾਰ ਨਾਲ ਕਿਸੇ ਦਾ ਭਲਾ ਨਹੀਂ ਹੋਇਆ। ਆਓ, ਰੁਕੀਏ। ਮੈਂ ਇੱਥੇ ਬੈਠ ਕੇ ਤੁਹਾਡੀ ਗੱਲ ਸੁਣਦੀ ਹਾਂ।"
+    },
+    "s4-2": {
+      "speaker": "hare",
+      "actor": "hare",
+      "pa": "ਮੈਨੂੰ ਵੀ ਝਗੜਾ ਨਹੀਂ ਚਾਹੀਦਾ। ਪਹਿਲਾਂ ਦੱਸੀਏ ਕਿ ਚਮਗਿੱਦੜ ਨੇ ਸਾਡੇ ਦੋਵਾਂ ਨਾਲ ਕੀ ਵਾਅਦਾ ਕੀਤਾ ਸੀ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੱਲ ਖੁੱਲ੍ਹ ਗਈ। ਚਮਗਿੱਦੜ ਨੇ ਹਰ ਵਾਰ ਜਿੱਤਦੇ ਪਾਸੇ ਦਾ ਸਾਥ ਦਿੱਤਾ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "goose",
+      "actor": "goose",
+      "pa": "ਕਿਸੇ ਪਾਸੇ ਨਾ ਖੜ੍ਹਦਾ ਤਾਂ ਗੱਲ ਹੋਰ ਸੀ। ਤੂੰ ਦੋਹਾਂ ਨੂੰ ਵੱਖ ਗੱਲ ਦੱਸੀ। ਹੁਣ ਕਿਵੇਂ ਭਰੋਸਾ ਕਰੀਏ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਹਾਂ ਟੋਲੀਆਂ ਨੇ ਸੁਲ੍ਹਾ ਕਰ ਲਈ। ਚਮਗਿੱਦੜ ਸ਼ਾਮ ਨੂੰ ਪੁਰਾਣੀ ਇਮਾਰਤ ਦੀ ਛਾਂ ਵੱਲ ਉੱਡ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਸਤੀ ਸੱਚ ਨਾਲ ਟਿਕਦੀ ਹੈ। ਜੇ ਸਿਰਫ਼ ਫ਼ਾਇਦੇ ਲਈ ਵਾਅਦੇ ਬਦਲੋ ਤਾਂ ਲੋਕ ਤੁਹਾਡੀ ਗੱਲ ਨਹੀਂ ਮੰਨਦੇ।"
+    }
+  }
+}
