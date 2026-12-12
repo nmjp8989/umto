@@ -30,25 +30,25 @@ function sheet(parent,name,color,rows=5){
 }
 
 export function mouth(head,skin,female=false){
-  const lip=new T.Color(skin).lerp(new T.Color(female?'#a6344c':'#b9574f'),female?.74:.53);
+  const lip=new T.Color(skin).lerp(new T.Color(female?'#ac4142':'#b9574f'),female?.74:.53);
   const upper=sheet(head,'upper lip',shade(lip,.76)),lower=sheet(head,'lower lip',lip);
   const cavity=sheet(head,'oral cavity','#411521');
   const teeth=sheet(head,'teeth','#fff3da'),tongue=sheet(head,'tongue','#d4666a');
   const gum=sheet(head,'chin transition',skin);
   const philtrum=sheet(head,'philtrum',skin);
   return f=>{
-    const half=(female?.302:.321)*f.width;
+    const half=(female?.345:.321)*f.width;
     for(let i=0;i<=48;i++){
       const u=i/24-1,x=u*half,a=Math.abs(u);
       const arch=Math.pow(Math.max(0,1-u*u),.76-.27*f.round);
       const corner=f.sides[u<0?0:1].smile;
-      const center=-.538+.079*corner*u*u-.042*f.open*u*u;
-      const gap=(.012+.268*f.open)*arch;
+      const center=(female?-.567:-.538)+(female?.132:.079)*corner*u*u-.042*f.open*u*u;
+      const gap=((female?.005:.012)+.268*f.open)*arch;
       const top=center+.015*arch*f.open-.004*arch*Math.cos(2*Math.PI*u);
       const bottom=top-gap;
-      const depth=.996-.535*x*x+.056*arch+.075*f.round*arch;
+      const depth=(female?1.012:.996)-.535*x*x+(female?.029:.056)*arch+.075*f.round*arch;
       const lowDepth=depth-.045*f.open*arch;
-      const thickness=.049*arch;
+      const thickness=(female?.061:.049)*arch;
       const upperEdge=top+thickness*(.78+.16*Math.sin(a*9));
       const lowerEdge=bottom-thickness;
       const z=depth-.019*arch;
@@ -117,25 +117,25 @@ export function eyePair(head,c){
     const brow=sheet(head,'eyebrow',c.female?c.hairColour:c.beardColour,7);
     return f=>{
       const side=f.sides[index];
-      const mid=s*(.418+(c.eyeSpacing||0)*.067);
+      const mid=s*((c.female?.439:.418)+(c.eyeSpacing||0)*.067);
       const iris={x:mid-s*.018+f.look*.116,y:.114+f.up*.074};
       for(let i=0;i<=48;i++){
-        const u=i/24-1,x=mid+u*.307;
+        const u=i/24-1,x=mid+u*(c.female?.285:.307);
         const shape=Math.pow(Math.max(0,1-u*u),.79);
         const socket=.985-.542*x*x-.093*x**4;
         const seam=.083+s*u*(c.female?.029:.011)+shape*(.042*side.cheek-.015-.033*side.closed);
-        const bottom=seam-.121*side.aperture*shape;
-        const top=seam+(c.female?.19:.161)*side.aperture*shape;
-        const z=socket+.018+.04*shape;
+        const bottom=seam-(c.female?.092:.121)*side.aperture*shape;
+        const top=seam+(c.female?.146:.161)*side.aperture*shape;
+        const z=socket+(c.female?.013:.018)+(c.female?.007:.04)*shape;
         const lo=z+.018*shape,hi=z+.026*shape;
         white.column(i,x,bottom,top,lo,hi,.044*shape,iris);
-        lash.column(i,x,top-.006*shape,top+(c.female?.045:.026)*shape,hi+.003,hi+.004,.005*shape);
+        lash.column(i,x,top-.006*shape,top+(c.female?.038:.026)*shape,hi+.003,hi+.004,.005*shape);
         line.column(i,x,bottom-.013*shape,bottom+.003*shape,lo+.004,lo+.002,.003*shape);
         upper.column(i,x,top+.022*shape,top+.127*shape,hi,z-.057*shape,.009*shape);
         lower.column(i,x,bottom-.107*shape,bottom-.009*shape,z-.058*shape,lo,.01*shape);
         fold.column(i,x,top+.063*shape,top+.072*shape,z+.009*shape,z+.003*shape,.002);
-        const bx=mid+u*.358;
-        const by=.362+.142*side.brow+.097*f.tilt*(-s*u)+.086*shape-.027*s*u;
+        const bx=mid+u*(c.female?.325:.358);
+        const by=(c.female?.324:.362)+.142*side.brow+.097*f.tilt*(-s*u)+(c.female?.108:.086)*shape+(c.female?.018:-.027)*s*u;
         const bz=1.008-.505*bx*bx-.116*bx**4;
         const thick=(c.female?.042:.074)*shape*(1-.4*s*u);
         brow.column(i,bx,by-thick,by+thick,bz-.006,bz-.012,.048*shape);

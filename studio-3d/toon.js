@@ -2,18 +2,20 @@ import * as T from './vendor/three.module.min.js';
 
 // Keep lighting attached to the same studio key light through an orbit.
 // The soft bands give the model painted shadows without flattening its shape.
-export function shadeCharacter(root){
+export function shadeCharacter(root,soft=false){
   root.traverse(item=>{
     if(!item.isMesh)return;
     const name=item.parent.name;
     const fabric=item.name!=='arm skin'&&['kameez','chunni','parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(name);
     const material=item.material;
     const skin=item.geometry.hasAttribute('skinRest');
-    material.customProgramCacheKey=()=>skin?'skin':fabric?'fabric':'paint';
+    const stitched=item.geometry.hasAttribute('woven');
+    material.customProgramCacheKey=()=>(soft?'portrait-':'')+(skin?'skin':stitched?'embroidery':fabric?'fabric':'paint');
     material.onBeforeCompile=shader=>{
-      const source=skin?'skinRest':'position';
-      shader.vertexShader=(skin?'attribute vec3 skinRest;\n':'')+'varying vec3 localPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlocalPos='+source+';');
-      shader.fragmentShader='varying vec3 localPos;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      if(stitched)shader.uniforms.thread={value:material.userData.thread};
+      const source=skin?'skinRest':stitched?'woven':'position';
+      shader.vertexShader=(skin?'attribute vec3 skinRest;\n':stitched?'attribute vec3 woven;\n':'')+'varying vec3 localPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlocalPos='+source+';');
+      shader.fragmentShader=(stitched?'uniform vec3 thread;\n':'')+'varying vec3 localPos;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
         vec3 key=normalize(mat3(viewMatrix)*vec3(-.58,.86,.68));
         float lightness=dot(normal,key);
         float shadowBand=smoothstep(-.08,.035,lightness);
@@ -24,6 +26,13 @@ export function shadeCharacter(root){
         float rim=1.-smoothstep(.035,.255,abs(dot(normal,normalize(vViewPosition))));
         painted*=1.-rim*.31;
         outgoingLight=mix(painted,outgoingLight,.21);
+        ${soft?`
+          float keyLight=smoothstep(-.84,.98,lightness);
+          vec3 fill=mix(vec3(.46,.32,.35),vec3(1.37,1.24,1.17),keyLight);
+          float edge=pow(1.-max(0.,dot(normal,normalize(vViewPosition))),3.);
+          vec3 silk=diffuseColor.rgb*fill*(1.-.14*rim);
+          silk+=vec3(.075,.043,.024)*edge*smoothstep(-.6,.2,lightness);
+          outgoingLight=mix(silk,outgoingLight,.135);`:''}
         ${skin?`
           // Soft flecks of pigment, filtered away at full-body distances.
           vec3 q=localPos*vec3(167.,184.,153.);
@@ -37,6 +46,24 @@ export function shadeCharacter(root){
           vec2 wave=sin(uv*freq)*exp(-.24*pow(fwidth(uv)*freq,vec2(2.)));
           float brush=sin(uv.y*43.+sin(uv.x*9.)*.64);
           outgoingLight*=1.+.052*(wave.x+wave.y)+.027*brush;`:''}
+        ${stitched?`
+          // Repeating diamond chain, stepped flower border and scattered sprigs.
+          float turn=atan(localPos.x,localPos.z)/6.2831853;
+          float h=localPos.y;
+          float band=abs(fract(turn*48.+.5)-.5);
+          float diamond=abs(band+abs(h-.098)*6.-.31);
+          float x=abs(fract(turn*20.+.5)-.5);
+          float y=abs(h-.345)*2.34;
+          float flower=min(abs(x+y-.31),abs(x-y)+max(x+y-.21,0.));
+          float row=floor(h*1.76);
+          float a=abs(fract(turn*10.+row*.5+.5)-.5);
+          float d=abs(fract(h*1.76)-.5);
+          float sprig=abs(a+d*.61-.058);
+          float aa=clamp(fwidth(h),.003,.06);
+          float mask=1.-smoothstep(.034,.052+aa*2.,diamond);
+          mask=max(mask,1.-smoothstep(.019,.038+aa,flower));
+          if(h>.55&&h<2.1)mask=max(mask,1.-smoothstep(.009,.021+aa*.32,sprig));
+          outgoingLight=mix(outgoingLight,thread*tint,mask*.96);`:''}
         #include <opaque_fragment>
       `);
     };

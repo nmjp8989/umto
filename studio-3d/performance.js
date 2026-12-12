@@ -8,11 +8,13 @@ export function facialControls(onSpeech,female=false){
   const sound=el('voice'),mood=el('expression'),shape=el('articulation');
   for(const name of Object.keys(expressions))mood.add(new Option(name,name));
   for(const name of Object.keys(shapes))shape.add(new Option(name,name));
-  mood.value='Smile';
+  const initial=female?'Gentle smile':'Smile';
+  mood.value=initial;
+  el('smile').setAttribute('aria-pressed',String(!female));
   el('line').textContent=female?demo.line:line;
   sound.src=female?demo.recording:recording;
   const manual={};
-  let from=expression('Smile'),target=from,changed=0,following=false;
+  let from=expression(initial),target=from,changed=0,following=false;
   function weights(t){
     const a=clamp((t-changed)/230),mix=a*a*(3-2*a);
     if(mix===1)return target;
@@ -65,7 +67,7 @@ export function facialControls(onSpeech,female=false){
     sound.play().catch(()=>el('note').textContent='Use the audio player to start the dialogue.');
   };
   return {
-    reset(){stop();clear();select('Smile')},
+    reset(){stop();clear();select(initial)},
     get name(){return mood.value},
     sample(now){
       const speech=following?sample(sound.currentTime):shapes[shape.value];

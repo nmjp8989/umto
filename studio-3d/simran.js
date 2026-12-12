@@ -1,9 +1,9 @@
 export const simran={
   id:'sikh-young-woman',name:'Simran Kaur',
-  changes:{female:true,skinColour:'#c98b62',headwear:'chunni',headwearColour:'#b53e63',
+  changes:{female:true,skinColour:'#ce8c63',headwear:'chunni',headwearColour:'#ad3954',
     hair:'braid',hairColour:'#281d24',keskiColour:'#26475c',trimColour:'#f4bd65',
     eyeColour:'#3b2419',headSize:97,faceWidth:.93,noseWidth:.8,noseBridge:-.28,
-    cheekbones:.28,shirtColour:'#167472',trouserColour:'#1b585e',shoeColour:'#9b503e',
+    cheekbones:.28,shirtColour:'#236360',trouserColour:'#204947',shoeColour:'#9b503e',
     bodyType:'classic',suit:'salwar',watch:false}
 };
 export const femaleBuilds={
@@ -18,7 +18,7 @@ export const femaleBuilds={
 };
 
 export const colourways=[
-  ['Peacock','#167472','#1b585e','#b53e63','#26475c','#f4bd65'],
+  ['Peacock','#236360','#204947','#ad3954','#26475c','#f4bd65'],
   ['Marigold','#e69429','#8d2948','#a52545','#702444','#ffe5a2'],
   ['Indigo','#35418c','#222958','#c44886','#301952','#ffd493'],
   ['Rose','#a72c53','#6f2136','#e88971','#65273e','#ffe2ad'],

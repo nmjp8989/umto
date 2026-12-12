@@ -1,9 +1,9 @@
-import {simran,femaleBuilds,colourways} from './simran.js';
-import {builds} from './builds.js?v=6';
-import {facialControls} from './performance.js?v=6';
-import {inkPass} from './toon.js?v=6';
+import {simran,femaleBuilds,colourways} from './simran.js?v=7';
+import {builds} from './builds.js?v=7';
+import {facialControls} from './performance.js?v=7';
+import {inkPass} from './toon.js?v=7';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=6';
+import {character} from './body.js?v=7';
 import {dispose} from './geometry.js?v=3';
 
 const el=id=>document.getElementById(id);
@@ -21,6 +21,8 @@ el('character').onchange=e=>{
 };
 if(female){
   el('wardrobe').hidden=false;
+  el('folded').hidden=false;
+  el('movement').children[1].textContent='Walk';
   for(const [name,shirtColour,trouserColour,headwearColour,keskiColour,trimColour] of colourways){
     const tile=document.createElement('button');
     tile.title=name;
@@ -90,7 +92,7 @@ fade.addColorStop(0,'#19302892');fade.addColorStop(.5,'#1f372956');fade.addColor
 ctx.fillStyle=fade;ctx.fillRect(0,0,256,256);
 const shadow=new T.Mesh(new T.PlaneGeometry(5,3.5),new T.MeshBasicMaterial({map:new T.CanvasTexture(tile),transparent:true,depthWrite:false}));
 shadow.rotation.x=-Math.PI/2;scene.add(shadow);
-let ink,model,angle=-34,tilt=.016,zoom=1,portrait=true,hands=false,spin=false,dirty=true;
+let ink,model,angle=female?-28:-34,tilt=.016,zoom=1,portrait=true,hands=false,spin=false,dirty=true;
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const controls={};
 function update(){
@@ -151,10 +153,11 @@ function choose(id,handler){
     handler(i,button.textContent);
   });
 }
-let walk=false;
+let walk=false,folded=false;
 choose('movement',i=>{
   walk=i===1;
-  if(walk)el('framing').children[0].click();
+  folded=i===2;
+  if(walk||folded)el('framing').children[0].click();
 });
 const acting=facialControls(()=>{if(hands)el('framing').children[1].click()},female);
 choose('framing',i=>{portrait=i===1;hands=i===2;zoom=1;tilt=portrait||hands?.016:.079;if(hands){angle=54;rotate(false)}});
@@ -183,13 +186,13 @@ function draw(now){
     if(model)dispose(model.root);
     model=character(scene,config);dirty=false;el('loading').hidden=true;
   }
-  model.pose(now/1000,acting.name,motion||walk,{...acting.sample(now),walk});
+  model.pose(now/1000,acting.name,motion||walk,{...acting.sample(now),walk,folded:folded&&!hands});
   const b=model.dimensions;
   if(angle>180||angle< -180)angle=T.MathUtils.euclideanModulo(angle+180,360)-180;
-  const y=hands?b.wristY-.31:portrait?(female?7.565:7.86)+b.rise:4.92+b.rise*.5;
+  const y=hands?b.wristY-.31:portrait?(female?7.056:7.86)+b.rise:4.92+b.rise*.5;
   const x=hands?-b.wristX:0;
   const z=hands?.32:0;
-  const distance=(hands?5.6*Math.max(1,b.arm):portrait?13.4:26.8+2.5*b.rise)*Math.max(1,(hands?.58:portrait?.665:.48)/camera.aspect)/zoom;
+  const distance=(hands?5.6*Math.max(1,b.arm):portrait?(female?11.54:13.4):26.8+2.5*b.rise)*Math.max(1,(hands?.58:portrait?.665:.48)/camera.aspect)/zoom;
   const a=-angle*Math.PI/180;
   camera.position.set(x+distance*Math.sin(a)*Math.cos(tilt),y+distance*Math.sin(tilt),z+distance*Math.cos(a)*Math.cos(tilt));
   camera.lookAt(x,y,z);

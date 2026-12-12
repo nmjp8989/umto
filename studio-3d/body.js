@@ -1,10 +1,12 @@
-import {kameez,salwar,jutti,sleeves} from './suits.js';
-import {proportions,fitVest} from './builds.js?v=6';
-import {shadeCharacter} from './toon.js?v=6';
+import {bindElbow} from './elbow.js';
+import {shoulderDrape} from './folds.js';
+import {kameez,salwar,jutti,sleeves} from './suits.js?v=7';
+import {proportions,fitVest} from './builds.js?v=7';
+import {shadeCharacter} from './toon.js?v=7';
 import * as T from './vendor/three.module.min.js';
-import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js';
+import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=7';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=6';
+import {createHead} from './head.js?v=7';
 
 function lowerBody(parent,c,b){
   const root=group(parent,'lower body');
@@ -105,13 +107,25 @@ function arm(parent,s,c,b){
       p[0]+=(v.x-p[0])*blend;p[1]+=(v.y-p[1])*blend;p[2]+=(v.z-p[2])*blend;
     });
   sleeve.name='arm skin';
+  if(c.female){
+    // Tuck the covered part into the sleeve, leaving the exposed wrist unchanged.
+    const p=sleeve.geometry.attributes.position,cuff=c.suit==='patiala'?-.88:-1.78;
+    for(let i=0;i<p.count;i++){
+      const y=p.getY(i),w=.48*T.MathUtils.smoothstep(y,cuff-.015,cuff+.14);
+      const center=s*Math.min(.23,.22*Math.abs(y));
+      p.setX(i,p.getX(i)*(1-w)+center*w);
+      p.setZ(i,p.getZ(i)*(1-w));
+    }
+    sleeve.geometry.computeVertexNormals();
+  }
   if(c.female)sleeves(shoulder,c,s);
   else{
     loft(shoulder,'#36463f',[[-.475,.352,.383,s*.152],[-.391,.38,.4,s*.145],[-.028,.398,.45,s*.038],[.247,.31,.367,-s*.049],[.32,.185,.227,-s*.068],[.339,.029,.04,-s*.07]]);
     loft(shoulder,'#263b34',[[-.506,.362,.389,s*.157],[-.47,.37,.401,s*.157],[-.413,.383,.409,s*.148]]);
   }
   if(s===-1&&c.watch)addWatch(forearm,s);
-  return {shoulder,wrist:relaxedHand(forearm,s,skin)};
+  const wrist=relaxedHand(forearm,s,skin);
+  return {shoulder,elbow:c.female?bindElbow(shoulder,forearm,s,b):null,wrist};
 }
 
 export function character(scene,c){
@@ -119,11 +133,12 @@ export function character(scene,c){
   const b=proportions(c),legs=lowerBody(root,c,b);
   const upper=group(root,'chest');
   const dress=c.female?kameez(upper,c,b):vest(upper,c,b);
+  const scarf=c.female&&['chunni','layered'].includes(c.headwear)?shoulderDrape(upper,c,b):null;
   const arms=[arm(upper,-1,c,b),arm(upper,1,c,b)];
   const face=createHead(root,c,b);
   const head=root.getObjectByName('head');
   head.position.y+=b.rise;
-  if(c.finish==="toon")shadeCharacter(root);
+  if(c.finish==="toon")shadeCharacter(root,c.female);
   else root.traverse(item=>{
     if(!item.isMesh)return;
     const part=item.parent.name;
@@ -146,13 +161,18 @@ export function character(scene,c){
     const stride=phase===null?0:Math.sin(phase);
     legs(phase);
     dress?.(stride);
+    scarf?.(time,stride,active);
     const bob=.045*stride*stride;
     upper.position.y=.021*breath-bob;
     upper.rotation.y=.045*stride;
-    head.position.y=8.12+b.rise-bob-(c.female?.295:0);
-    for(const [i,{shoulder,wrist}] of arms.entries()){
+    head.position.y=8.12+b.rise-bob-(c.female?.529:0);
+    for(const [i,{shoulder,wrist,elbow}] of arms.entries()){
+      const close=c.female&&options?.folded&&!options.walk?1:0;
+      elbow?.(close);
+      if(close){wrist.pose(null);continue}
       shoulder.rotation.z=(i*2-1)*(b.angle+.006*breath);
       shoulder.rotation.x=(i*2-1)*stride*.24;
+      shoulder.rotation.y=0;
       wrist.pose(.20+.016*breath,(i*2-1)*(.037+.008*breath));
     }
     face(time,mood,active,{...options,stride});

@@ -81,7 +81,7 @@ export function relaxedHand(forearm,side,skin){
   palm.updateMatrix();
   rest.copy(palm.matrix);
   return {pose(pitch,roll){
-    wrist.rotation.set(pitch,0,roll);
+    if(pitch!==null)wrist.rotation.set(pitch,0,roll);
     wrist.updateMatrix();
     inverse.multiplyMatrices(wrist.matrix,palm.matrix).invert().multiply(rest);
     for(let i=0;i<pos.count;i++){

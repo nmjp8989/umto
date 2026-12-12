@@ -9,20 +9,21 @@ export function chunni(head,c,b){
   const span=b.span/sx;
   const crown=layered?2.052:1.69;
   const radius=layered?1.256:1.172;
-  const collar=-1.615/sy;
+  const collar=-1.35/sy;
   const rows=[
     [crown,.001,.001,Math.PI,-.12],[crown-.047,.462,.455,Math.PI,-.115],
-    [crown-.24,.894,.867,Math.PI,-.098],[crown-.477,1.142,1.096,Math.PI,-.085],
-    [layered?1.235:1.047,radius,1.188,Math.PI,-.066],
-    [layered?1.11:.922,radius+.01,1.217,2.63,-.054],
-    [.618,radius+.023,1.194,2.27,-.041],[.125,1.314,1.165,2.135,-.043],
-    [-.451,1.329,1.128,2.177,-.017],[-1.042,1.242,1.081,2.29,.007],
-    [collar+.35,Math.max(1.15,span*1.31),1.015,2.534,.042],
-    [collar-.21,span*1.71,1.045*b.depth,2.729,.04],
-    [collar-.69,span*1.73,1.119*b.depth,2.81,.018],
-    [collar-1.22*b.trunk,span*1.59,1.107*b.depth,2.77,.021],
-    [collar-1.86*b.trunk,span*1.55,1.195*b.belly,2.735,.018],
-    [collar-2.31*b.trunk,span*1.6,1.18*b.belly,2.667,.021]
+    [crown-.24,.894,.867,Math.PI,-.098],
+    [crown-.477,1.142,1.096,layered?Math.PI:2.462,-.085],
+    [layered?1.235:1.047,radius,1.188,layered?Math.PI:2.265,-.066],
+    [layered?1.11:.922,radius+.01,1.217,layered?2.63:2.146,-.054],
+    [.618,radius+.023,1.194,layered?2.14:1.847,-.041],[.125,1.314,1.165,1.656,-.043],
+    [-.451,1.329,1.21,1.593,-.113],[-1.042,1.306,1.18,1.766,-.072],
+    [collar+.29,Math.max(1.23,span*1.16),1.224,1.784,.018],
+    [collar-.21,span*1.41,1.314*b.depth,1.61,-.059],
+    [collar-.73,span*1.39,1.232*b.depth,1.084,-.19],
+    [collar-1.39*b.trunk,span*1.31,1.217*b.depth,1.014,-.267],
+    [collar-2.26*b.trunk,span*1.28,1.195*b.belly,1.06,-.299],
+    [collar-3.47*b.trunk,span*1.37,1.18*b.belly,1.09,-.306]
   ];
   const curves=rows[0].map((_,j)=>new T.CatmullRomCurve3(rows.map(r=>new T.Vector3(0,r[j],0)),false,'catmullrom',.42));
   const points=[],indices=[],colors=[],weights=[];
@@ -38,12 +39,12 @@ export function chunni(head,c,b){
       const side=Math.abs(a)===Math.PI?0:Math.sin(a);
       const x=(w+fold)*side;
       const shoulder=Math.sin(a)**4;
-      const height=y+fall*(1.78*shoulder+.15*(1-edge)+.246*u+.046*Math.cos(a*8));
+      const height=y+(layered?0:.086*Math.sin(a)**2*Math.exp(-(((j-18)/10)**2)))+fall*(1.26*shoulder+.11*(1-edge)-.284*u+.046*Math.cos(a*8));
       const back=z-(d+fold)*Math.cos(a)-fall*.15*Math.cos(a);
       points.push(j===0?0:x,height,j===0?-.12:back);
       weights.push(loose);
       const margin=Math.min(i,n-i);
-      const trim=(j>=24&&(margin<=1||margin===3))||j>=m-1||j===m-4;
+      const trim=(j>=(layered?24:12)&&(margin<=1||margin===3))||j>=m-1||j===m-4;
       const motif=j>37&&margin===5&&j%4===0;
       const color=(trim||motif?gold:cloth).clone().multiplyScalar(.93+.10*Math.cos(15*a+j*.025));
       color.toArray(colors,colors.length);
@@ -92,6 +93,16 @@ export function coiffure(head,c){
         [s*.92,-.17+k*.368,-.524],[s*.502,-.365+k*.31,-.916]],.093,.14);
     }
     stroke(cap,color,[[s*.971,.521,.401],[s*1.023,.217,.266],[s*1.044,-.11,.258],[s*1.022,-.365,.34]],.057,.03);
+  }
+  for(const s of [-1,1]){
+    stroke(cap,shade(color,1.4),[[s*.76,.736,.72],[s*.867,.402,.614],[s*.913,.114,.534],[s*.99,-.132,.375],[s*.914,-.439,.497],[s*.942,-.688,.421]],.041,.014);
+    for(let i=0;i<4;i++){
+      const rise=i*.073;
+      stroke(cap,shade(color,1.26+.29*Math.sin(i*4)),[[s*.009,.749+rise,.965-rise*.418],
+        [s*.205,.861+rise,.934-rise*.47],[s*.509,.856+rise*.947,.839-rise*.531],
+        [s*.767,.662+rise,.727-rise*.49],[s*.937,.412+rise,.476-rise*.385],
+        [s*1.038,.124+rise,.234-rise*.36]],.052,.045);
+    }
   }
   if(c.headwear!=='none')return;
   const fall=group(head,'hair lengths',0,-.316,-.812);

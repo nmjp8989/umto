@@ -1,18 +1,18 @@
 import * as T from './vendor/three.module.min.js';
 import {group,loft,oval,stroke,shade} from './geometry.js?v=3';
-import {fitVest} from './builds.js?v=6';
+import {fitVest} from './builds.js?v=7';
 
 export function salwar(leg,c,s){
   const patiala=c.suit==='patiala',loose=patiala||c.suit==='salwar';
   const width=patiala?.587:loose?.493:c.suit==='straight'?.39:.3;
   const cloth=c.trouserColour;
-  const pants=loft(leg,cloth,[[.29,.212,.25,s*.1],[.46,loose?.26:width,.31,s*.1],
+  const pants=loft(leg,cloth,[[.29,.212,.25,s*.1],[.46,loose?.275:width,.31,s*.1],
     [.65,loose?width*.87:width,width*.92,s*.097],[.88,width,width,s*.086],
-    [1.22,width*.98,width*.99,s*.079],[1.84,width,width*1.07,s*.057,.03],
+    [1.22,width*1.04,width*.99,s*.079],[1.84,width,width*1.07,s*.057,.03],
     [2.09,width*.99,width*1.09,s*.04,.065],[2.42,width,width,s*.03],
     [3.31,.505,.54],[3.81,.48,.52]],(p,u,t)=>{
-      const fold=loose?(.036+.017*Math.sin(8*t))*Math.sin(10*u+4*t*s)+
-        .045*Math.sin(42*t+2.2*Math.cos(u+s)):.012*Math.sin(8*u);
+      const fold=loose?(.049+.017*Math.sin(8*t))*Math.sin(11*u+3*t*s)+
+        .023*Math.sin(35*t+2.2*Math.cos(u+s)):.012*Math.sin(8*u);
       const amt=fold*Math.min(1,t*7);
       const tucked=1-(patiala?.43:.24)*T.MathUtils.smoothstep(p[1],patiala?2.36:1.94,patiala?3.22:2.78);
       p[0]*=tucked;
@@ -29,17 +29,20 @@ export function jutti(foot,c){
   oval(foot,c.trimColour,0,.276,.71,.065,.05,.071);
 }
 export function sleeves(parent,c,s){
-  const short=c.suit==='patiala',y=short?-.73:-1.48;
-  const rows=[[y,.322,.326,s*.23],[y+.16,.345,.353,s*.23],[-.42,.359,.391,s*.136],
+  const short=c.suit==='patiala',y=short?-.88:-1.78;
+  const rows=[[y,.322,.326,s*.249,short?0:.124],[y+.09,.322,.327,s*.25,short?0:.105],[y+.17,.349,.364,s*.251,short?0:.083],...short?[]:[[-1.51,.334,.35,s*.237,.04],[-1.31,.34,.349,s*.235,-.027],[-1.22,.331,.336,s*.22,-.029],[-1.14,.345,.351,s*.208,-.029],[-.97,.316,.322,s*.18,-.034],[-.83,.323,.335,s*.17,-.017]],[-.42,.359,.391,s*.136],
     [-.08,.391,.421,s*.048],[.15,.339,.352,-s*.013],[.29,.221,.26,-s*.082],[.342,.07,.08,-s*.08]];
   loft(parent,c.shirtColour,rows);
-  loft(parent,c.trimColour,[[y-.022,.325,.335,s*.23],[y+.027,.337,.346,s*.23],[y+.064,.338,.35,s*.23]]);
+  for(const h of [0,.138]){
+    const z=short?0:.123-.21*h;
+    loft(parent,c.trimColour,[[y+h-.014,.327+h*.171,.337+h*.164,s*.249,z],[y+h+.016,.33+h*.174,.34+h*.163,s*.249,z]]);
+  }
 }
 export function kameez(parent,c,b){
   const top=group(parent,'kameez'),cloth=c.shirtColour,gold=c.trimColour;
   const flare=c.suit==='anarkali',short=c.suit==='patiala';
-  const hem=flare?1.29:short?3.01:c.suit==='straight'?2.13:2.41;
-  const w=flare?1.68:short?1.29:1.29,d=flare?1.41:short?.977:1.05;
+  const hem=flare?1.29:short?3.01:c.suit==='straight'?2.13:2.57;
+  const w=flare?1.68:short?1.29:1.477,d=flare?1.41:short?.977:1.05;
   function pleat(p,u){
     const k=1-T.MathUtils.smoothstep(p[1],hem,4.61);
     const wave=k*((flare?.064:.035)*Math.cos(16*u)+.021*Math.sin(9*u));
@@ -49,11 +52,19 @@ export function kameez(parent,c,b){
   const skirt=loft(top,cloth,[[hem,w,d],[hem+.25,w-.021,d-.042],[3.58,1.193,.789],
     [4,1.164,.732],[4.71,1.045,.659],[5.17,1.105,.707,0,.047],[5.52,1.23,.774,0,.064],
     [5.84,1.27,.647],[6.04,1.111,.565],[6.22,.65,.46],[6.254,.408,.368]],pleat,96);
+  // Carry the embroidery on the rest surface through all skirt poses.
+  const rest=skirt.geometry.attributes.position.clone();
+  for(let i=0;i<rest.count;i++){
+    const u=Math.atan2(rest.getX(i),rest.getZ(i));
+    rest.setY(i,rest.getY(i)-hem-.042*Math.sin(6*u));
+  }
+  skirt.geometry.setAttribute('woven',rest);
+  skirt.material.userData.thread=new T.Color(gold);
   const borders=[];
-  for(const [h,height] of [[.008,.096],[.158,.031]]){
+  for(const [h,height] of [[.008,.042],[.163,.025]]){
     borders.push(loft(top,gold,[[hem+h,w+.014,d+.018],[hem+h+height,w+.015,d+.014]],pleat,96));
   }
-  if(flare||short){
+  if(short){
     // Stitch a repeated diamond band into the hem so it deforms with the fabric.
     const band=loft(top,gold,[[hem+.203,w+.009,d+.006],[hem+.318,w+.009,d+.006]],
       (p,u)=>{
@@ -62,8 +73,9 @@ export function kameez(parent,c,b){
       },432);
     borders.push(band);
   }
-  loft(top,c.skinColour,[[5.95,.404,.37],[6.31,.343,.339],[7.38,.422,.422]]);
-  loft(top,shade(cloth,.79),[[6.083,.694,.557,0,.049],[6.229,.526,.471],[6.282,.374,.36]]);
+  loft(top,c.skinColour,[[5.94,.396,.348],[6.138,.696,.453],[6.269,.477,.385],
+    [6.436,.333,.319],[6.684,.311,.292],[7.15,.345,.351]]);
+  loft(top,shade(cloth,.79),[[6.059,.716,.55,0,.046],[6.154,.693,.484],[6.209,.617,.419]]);
   for(const s of [-1,1]){
     stroke(top,gold,[[s*.49,6.231,.325],[s*.315,6.096,.57],[s*.158,5.927,.647],[0,5.79,.752]],.038,.72);
     stroke(top,gold,[[s*.061,5.804,.752],[s*.066,5.54,.849],[s*.059,5.334,.829],[0,5.201,.775]],.02,.7);

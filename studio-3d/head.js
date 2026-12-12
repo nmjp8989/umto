@@ -1,7 +1,8 @@
-import {coiffure,chunni} from './drape.js';
+import {portrait,jhumka} from './portrait.js';
+import {coiffure,chunni} from './drape.js?v=7';
 import {beardLayers,moustacheLayers} from './hair.js';
 import * as T from './vendor/three.module.min.js';
-import {mouth,eyePair} from './features.js?v=6';
+import {mouth,eyePair} from './features.js?v=7';
 import {solveFace,clamp} from './acting.js';
 import {group,oval,loft,stroke,shade} from './geometry.js?v=3';
 
@@ -84,7 +85,7 @@ function deformation(mesh,weights){
 
 function skinMotion(face,c){
   const colors=new Float32Array(face.geometry.attributes.position.count*3);
-  const base=new T.Color(c.skinColour),warm=new T.Color('#b24739');
+  const base=new T.Color(c.skinColour),warm=new T.Color(c.female?'#d05949':'#b24739');
   const move=deformation(face,(x,y,z,i)=>{
     const front=clamp(z*3);
     const cheek=front*Math.exp(-(((Math.abs(x)-.61)/.3)**2+((y+.175)/.205)**2));
@@ -94,14 +95,16 @@ function skinMotion(face,c){
     const side=x>0?1:0;
     const temple=front*Math.exp(-(((Math.abs(x)-.88)/.27)**2+((y-.23)/.49)**2));
     const browShadow=T.MathUtils.smoothstep(y,.39,.88);
-    base.clone().lerp(warm,cheek*.34+bridge*.11+temple*.08)
-      .multiplyScalar(1-.14*browShadow-.06*temple).toArray(colors,3*i);
+    const socket=c.female?front*Math.exp(-(((Math.abs(x)-.452)/.34)**2+((y-.19)/.188)**2)):0;
+    const underNose=c.female?front*Math.exp(-((x/.189)**2+((y+.335)/.052)**2)):0;
+    base.clone().lerp(warm,cheek*(c.female?.43:.34)+bridge*.11+temple*.08)
+      .multiplyScalar(1-.14*browShadow-.06*temple-.32*socket-.25*underNose).toArray(colors,3*i);
     if(z<0)return;
     return (f,p,i,x,y,z)=>{
       const lift=f.sides[side].cheek;
       p.setXYZ(i,x*(1+cheek*(.036*lift+.078*(c.cheekbones||0))),
-        y+.089*cheek*lift-.155*chin*f.open,
-        z+.047*cheek*lift-.046*chin*f.open+.049*muzzle);
+        y+(c.female?.042:.089)*cheek*lift-.155*chin*f.open,
+        z+(c.female?.021:.047)*cheek*lift-.046*chin*f.open+(c.female?.022:.049)*muzzle);
     };
   });
   face.geometry.setAttribute('color',new T.BufferAttribute(colors,3));
@@ -181,12 +184,8 @@ export function createHead(parent,c,b){
   const head=group(parent,'head',0,8.12,0);
   head.scale.set(c.faceWidth*c.headSize/98,c.headSize/98,c.headSize/98);
   const skin=c.skinColour;
-  const face=loft(head,skin,[[-1.1,.12,.19,0,.18],[-.98,.578,.65,0,.11],[-.75,.862,.849,0,.063],[-.43,1.004,.98,0,.014],[-.19,1.065,1.002],[.122,1.039,.978],[.61,1.044,.995],[1.03,.93,.826],[1.36,.54,.55],[1.46,.05,.05]],c.female?(p,u)=>{
-    const jaw=1-T.MathUtils.smoothstep(p[1],-1.04,-.207);
-    p[0]*=1-.095*jaw;
-    p[1]+=.049*jaw;
-    p[2]+=.05*jaw*Math.max(0,Math.cos(u));
-  }:null,100);
+  if(c.female)head.scale.multiplyScalar(.78);
+  const face=c.female?portrait(head,c):loft(head,skin,[[-1.1,.12,.19,0,.18],[-.98,.578,.65,0,.11],[-.75,.862,.849,0,.063],[-.43,1.004,.98,0,.014],[-.19,1.065,1.002],[.122,1.039,.978],[.61,1.044,.995],[1.03,.93,.826],[1.36,.54,.55],[1.46,.05,.05]],null,100);
   const skinPose=skinMotion(face,c);
   const eyes=eyePair(head,c);
   for(const side of [-1,1]){
@@ -197,22 +196,19 @@ export function createHead(parent,c,b){
     oval(ear,skin,-side*.04,-.06,.143,.083,.111,.038);
     stroke(ear,shade(skin,1.05),[[side*.02,-.153,.173],[side*.1,-.024,.171],[side*.105,.113,.159],[side*.023,.189,.151],[-side*.054,.12,.153]],.022);
   }
-  const nose=group(head,'broad nose',0,0,.904);
-  nose.scale.x=c.noseWidth;
-  nose.scale.z=1+.22*(c.noseBridge||0);
-  loft(nose,skin,[[-.343,.089,.1,0,.205],[-.28,.19,.169,0,.196],[-.181,.179,.176,0,.16],[.025,.118,.117,0,.062],[.28,.137,.071,-.002,.006],[.378,.07,.031,0,-.013]]);
-  for(const s of [-1,1]){
-    oval(nose,skin,s*.148,-.254,.132,.112,.084,.114);
-    oval(nose,shade(skin,.33),s*.138,-.31,.192,.056,.022,.044);
+  if(!c.female){
+    const nose=group(head,'broad nose',0,0,.904);
+    nose.scale.x=c.noseWidth;
+    nose.scale.z=1+.22*(c.noseBridge||0);
+    loft(nose,skin,[[-.343,.089,.1,0,.205],[-.28,.19,.169,0,.196],[-.181,.179,.176,0,.16],[.025,.118,.117,0,.062],[.28,.137,.071,-.002,.006],[.378,.07,.031,0,-.013]]);
+    for(const s of [-1,1]){
+      oval(nose,skin,s*.148,-.254,.132,.112,.084,.114);
+      oval(nose,shade(skin,.33),s*.138,-.31,.192,.056,.022,.044);
+    }
   }
   let hair,cloth;
   if(c.female){
-    for(const s of [-1,1]){
-      const ear=group(head,'earring',s*1.115,-.403,.19);
-      oval(ear,c.trimColour,0,0,0,.066,.078,.052);
-      loft(ear,c.trimColour,[[-.196,.124,.124],[-.141,.107,.107],[-.068,.041,.041]]);
-      oval(ear,'#fff0cc',0,-.216,0,.051,.056,.051);
-    }
+    for(const s of [-1,1])jhumka(head,c,s);
     if(['keski','layered'].includes(c.headwear)){
       keski(head,c.keskiColour);
       const cap=head.getObjectByName('keski');

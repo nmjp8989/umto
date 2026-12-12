@@ -71,3 +71,26 @@ test('uncovered hairstyles, separate headwear, speech pauses and dynamic mouth',
   assert.equal(root.getObjectByName('parted hair'),undefined);
   dispose(root);
 });
+
+for(const bodyType of Object.keys(femaleBuilds)){
+  test(bodyType+' rests both hands in front of the waist and releases them for walking',()=>{
+    const {root,pose,dimensions:b}=make({bodyType,watch:true});
+    const arms=root.getObjectsByProperty('name','arm skin');
+    const hands=root.getObjectsByProperty('name','hand');
+    const mesh=root.getObjectByName('folded neckline');
+    assert.ok(mesh.geometry.attributes.position.array.every(Number.isFinite));
+    pose(0,'Gentle smile',false);
+    const start=arms.map(o=>o.geometry.attributes.position.array.slice());
+    pose(0,'Gentle smile',false,{folded:true});
+    root.updateMatrixWorld(true);
+    for(const hand of hands){
+      const box=new T.Box3().setFromObject(hand,true);
+      assert.ok(box.min.x<0&&box.max.x>0);
+      assert.ok(box.min.z>.775*b.belly+.28*Math.max(0,b.belly-1));
+    }
+    assert.ok(arms.every((o,i)=>o.geometry.attributes.position.array.some((x,k)=>Math.abs(x-start[i][k])>.2)));
+    pose(.38,'Smile',true,{walk:true});
+    for(const [i,o] of arms.entries())assert.deepEqual(o.geometry.attributes.position.array,start[i]);
+    dispose(root);
+  });
+}

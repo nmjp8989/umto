@@ -28,7 +28,7 @@ const assert=require('node:assert/strict');
     });
     assert.equal(await p.locator('#bodyType option').count(),8);
     await p.selectOption('#bodyType','athletic');
-    await p.click('#movement button:last-child');
+    await p.click('#movement button:nth-child(2)');
     assert.equal(await p.getAttribute('#framing button:first-child','aria-pressed'),'true');
     await p.click('#movement button:first-child');
     await p.fill('#eyeSpacing','15');
