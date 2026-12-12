@@ -210,11 +210,17 @@ function supportMathaHands(torso,p){
   const shoulderAngle=UmtoMotion.mix(rest[0],angles[0],lead)+side*prepare*7;
   const bend=UmtoMotion.mix(rest[1],angles[1],weight)+side*prepare*17;
   const wrist=UmtoMotion.mix(rest[2],angles[2],weight*weight);
-  poseRigArm(arm,[shoulderAngle,bend,wrist],
-   {pose:weight>.58?'open':'relaxed',view:'edge'},-1,false);
   // A small amount of foreshortening is released as the palm takes
   // weight. The shoulder remains fixed even on narrow projected builds.
   const extension=1+(reach-1)*UmtoMotion.smooth((p.matha.deep-.49)/.42);
+  // Convert the remaining wrist clearance to palm-local coordinates.
+  // The two sides have opposite handedness and different depth scales.
+  const angle=palm*toRadians;
+  const down=Math.abs(matrix.b*Math.cos(angle)+matrix.d*Math.sin(angle));
+  const width=.78*extension*(garmentDesign().wovenSuit?1.13:1);
+  const plane=weight>.58?UmtoMotion.clamp(20/(width*down),18,43):0;
+  poseRigArm(arm,[shoulderAngle,bend,wrist],
+   {pose:plane?'open':'relaxed',view:'edge',plane},-1,false);
   if(extension!==1){
    const shoulderJoint=arm.querySelector('[data-rig-shoulder]');
    shoulderJoint.setAttribute('transform',`translate(0 48) scale(${extension}) translate(0 -48) `+shoulderJoint.getAttribute('transform'));

@@ -321,6 +321,13 @@ const result=await p.evaluate(async()=>{
     if(time>=4&&time<4.6){
      for(const wrist of node.svg.querySelectorAll('[data-rig-wrist]')){
       const point=new DOMPoint(0,0).matrixTransform(rigLocalMatrix(wrist,node.svg));
+      const palm=wrist.querySelector('[data-arm-skin]');
+      const plane=palm.getAttribute('d').match(/L([\d.]+) 39 Q/);
+      if(!plane)throw Error('Missing supporting palm '+type);
+      for(const along of [39,126]){
+       const contact=new DOMPoint(+plane[1],along).matrixTransform(rigLocalMatrix(palm,node.svg));
+       if(Math.abs(contact.y-(mathaGround-3))>5)throw Error('Palm plane '+type+' '+contact.y);
+      }
       if(Math.abs(point.y-(mathaGround-23))>3)throw Error('Unplanted palm '+type+' '+point.y);
      }
     }

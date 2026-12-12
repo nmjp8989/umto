@@ -38,9 +38,19 @@ const PROFILE_CLAP_EDGE={
  edge:'C-25 16 -32 34 -36 48 Q-39 60 -32 66 Q-26 69 -21 61 L-15 48 L-13 124 C-13 142 1 143 4 128 Q12 137 19 125 L23 112 Q33 117 37 104 L41 91 Q49 94 52 81 Q59 58 49 34 Q40 13 26 0',
  lines:'M-15 48 Q-10 55 -8 66 M4 128 L7 79 M23 112 L23 77 M41 91 L37 68'
 };
-function handSurface(pose,view,bend,depth=1,sleeved=false,profileSide=0){
+// The four fingers overlap in side view. The thumb rests along the
+// metacarpals and the underside shares one plane with the fingertips.
+function supportedPalm(plane){
+ return {
+  edge:`C-25 12 -32 21 -30 39 Q-29 56 -16 68 C-9 79 -7 105 -4 118
+   Q-3 130 6 131 Q9 141 17 137 Q${plane} 135 ${plane} 126
+   L${plane} 39 Q${plane} 24 26 0`,
+  lines:`M-23 36 Q-12 49 -10 67 Q-6 81 2 73 Q6 70 2 57 M6 131 Q6 111 5 97 M15 126 L15 100`
+ };
+}
+function handSurface(pose,view,bend,depth=1,sleeved=false,profileSide=0,plane=0){
  const key=Object.hasOwn(HAND_POSES,pose)?pose:'relaxed';
- const profile=profileSide&&(key==='open'&&view==='edge'?PROFILE_CLAP_EDGE:PROFILE_HANDS[key]);
+ const profile=plane?supportedPalm(plane):profileSide&&(key==='open'&&view==='edge'?PROFILE_CLAP_EDGE:PROFILE_HANDS[key]);
  const drawing=profile||(key==='relaxed'&&view==='edge'?RELAXED_EDGE:HAND_POSES[key]);
  const palm=view==='palm'||view==='up';
  const width=(profile?profileSide:palm?-1:1)*(view==='edge'?.78:depth);

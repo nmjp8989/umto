@@ -122,11 +122,11 @@ function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  const pose=arm.dataset.previewHandPose||spec.pose,view=arm.dataset.previewHandView||spec.view||'palm';
  const side=+arm.dataset.rigArm,woven=garmentDesign().wovenSuit,styleKey=normalizeVisualStyle(state.visualStyle);
  const hand=arm.querySelector('[data-action-hand]'),depth=turn?(side===turn?.86:.96):1;
- const profileSide=profileGesture?side:0;
+ const profileSide=profileGesture||spec.plane?side:0;
  const accKey=[state.handProp||'none',state.gestureSide||-1,state.wristAccessory||'none',state.accessoryColour||''].join(',');
- const signature=[pose,view,roll,depth,profileSide,woven,styleKey,accKey].join(':');
+ const signature=[pose,view,roll,depth,profileSide,spec.plane,woven,styleKey,accKey].join(':');
  if(hand.dataset.signature===signature)return;
- const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'),profileSide);
+ const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'),profileSide,spec.plane);
  const style=characterStyle(),handInk=style.ink||'#261d19',handWidth=style.outline.handDetail??3.8;
  const accent=handStyleAccent(styleKey,handInk);
  hand.dataset.signature=signature;hand.dataset.actionHand=shape.key;hand.dataset.handSurface=view;
