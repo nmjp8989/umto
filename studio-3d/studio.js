@@ -1,11 +1,12 @@
+import {inkPass} from './toon.js';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js';
+import {character} from './body.js?v=2';
 import {dispose} from './geometry.js';
 
 const el=id=>document.getElementById(id);
 const preset=globalThis.UmtoMalkiat,keys=globalThis.UmtoPaletteKeys;
 const storage='umto.3d.'+preset.id+'.1';
-const defaults={...preset.changes,id:preset.id,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true};
+const defaults={...preset.changes,id:preset.id,finish:"toon",build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true};
 const config={...defaults};
 const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
 const params=new URLSearchParams(location.search);
@@ -16,7 +17,7 @@ try{
     if(Number.isFinite(n)&&v>=min&&v<=max)config[key]=n;
   }
   for(const key of keys)if(/^#[0-9a-f]{6}$/i.test(saved[key]))config[key]=saved[key];
-  for(const key of ['headwear','beard']){
+  for(const key of ['headwear','beard','finish']){
     if([...el(key).options].some(o=>o.value===saved[key]))config[key]=saved[key];
   }
   if(typeof saved.watch==='boolean')config.watch=saved.watch;
@@ -54,7 +55,7 @@ fade.addColorStop(0,'#19302892');fade.addColorStop(.5,'#1f372956');fade.addColor
 ctx.fillStyle=fade;ctx.fillRect(0,0,256,256);
 const shadow=new T.Mesh(new T.PlaneGeometry(5,3.5),new T.MeshBasicMaterial({map:new T.CanvasTexture(tile),transparent:true,depthWrite:false}));
 shadow.rotation.x=-Math.PI/2;scene.add(shadow);
-let model,angle=-34,tilt=.079,zoom=1,mood='Smile',portrait=false,spin=false,dirty=true;
+let ink,model,angle=-34,tilt=.079,zoom=1,mood='Smile',portrait=false,hands=false,spin=false,dirty=true;
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const controls={};
 function update(){
@@ -88,7 +89,7 @@ for(const [i,key] of keys.entries()){
   input.oninput=()=>{config[key]=input.value;update()};
   el('colors').append(row);controls[key]=input;
 }
-for(const key of ['headwear','beard']){
+for(const key of ['headwear','beard','finish']){
   controls[key]=el(key);
   el(key).onchange=event=>{config[key]=event.target.value;update()};
 }
@@ -107,8 +108,8 @@ function choose(id,handler){
   });
 }
 choose('mood',(_,label)=>mood=label);
-choose('framing',i=>{portrait=Boolean(i);zoom=1;tilt=portrait?.016:.079});
-choose('view',i=>{rotate(false);angle=[0,-45,-90,180][i];tilt=portrait?.016:.079});
+choose('framing',i=>{portrait=i===1;hands=i===2;zoom=1;tilt=portrait||hands?.016:.079;if(hands){angle=54;rotate(false)}});
+choose('view',i=>{rotate(false);angle=[0,-45,-90,180][i];tilt=portrait||hands?.016:.079});
 function rotate(active){spin=active;el('spin').setAttribute('aria-pressed',active)}
 el('spin').onclick=()=>rotate(!spin);
 el('angle').oninput=e=>{rotate(false);angle=+e.target.value};
@@ -135,12 +136,17 @@ function draw(now){
   }
   model.pose(now/1000,mood,motion);
   if(angle>180||angle< -180)angle=T.MathUtils.euclideanModulo(angle+180,360)-180;
-  const y=portrait?7.86:4.75;
-  const distance=(portrait?13.4:26.8)*Math.max(1,(portrait?.665:.48)/camera.aspect)/zoom;
+  const y=hands?3.14:portrait?7.86:4.75;
+  const x=hands?-1.6*config.build:0;
+  const z=hands?.32:0;
+  const distance=(hands?5.6:portrait?13.4:26.8)*Math.max(1,(hands?.58:portrait?.665:.48)/camera.aspect)/zoom;
   const a=-angle*Math.PI/180;
-  camera.position.set(distance*Math.sin(a)*Math.cos(tilt),y+distance*Math.sin(tilt),distance*Math.cos(a)*Math.cos(tilt));
-  camera.lookAt(0,y,0);
-  renderer.render(scene,camera);
+  camera.position.set(x+distance*Math.sin(a)*Math.cos(tilt),y+distance*Math.sin(tilt),z+distance*Math.cos(a)*Math.cos(tilt));
+  camera.lookAt(x,y,z);
+  if(config.finish==='toon'){
+    ink??=inkPass(renderer);
+    ink(scene,camera);
+  }else renderer.render(scene,camera);
   for(const [i,b] of [...el('view').children].entries()){
     const match=Math.abs(Math.abs(angle)-[0,45,90,180][i])<.5;
     if(b.getAttribute('aria-pressed')!==String(match))b.setAttribute('aria-pressed',match);

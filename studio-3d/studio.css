@@ -49,3 +49,7 @@ select{display:block;margin-top:8px;border:1px solid #dce4df;border-radius:8px;b
 aside{padding:18px 21px}aside section{margin-top:12px;padding-top:12px}
 h2{margin-bottom:8px}#shape label{margin-bottom:8px}.watch{margin:10px 0}#colors{gap:6px}
 }
+
+.finish{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:14px;font-weight:600}
+.finish select{margin:0;width:63%}
+@media(max-width:420px){.tools button,.tools .switch button{padding:8px 6px}.tools{left:6px;right:6px}}

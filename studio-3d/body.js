@@ -1,3 +1,6 @@
+import {shadeCharacter} from './toon.js';
+import * as T from './vendor/three.module.min.js';
+import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js';
 import {createHead} from './head.js';
 
@@ -46,37 +49,23 @@ function vest(parent,c){
 function arm(parent,s,c){
   const skin=c.skinColour;
   const shoulder=group(parent,'shoulder',s*1.304,5.76,0);
-  // One continuous surface across the bend. The hand pivots independently.
-  loft(shoulder,skin,[[-2.39,.183,.194,s*.185,.318],[-2.08,.213,.228,s*.247,.209],
-    [-1.68,.278,.298,s*.271,.068],[-1.42,.283,.293,s*.253,-.025],
+  const forearm=wristFrame(shoulder,s);
+  const v=new T.Vector3();
+  const sleeve=loft(shoulder,skin,[[-2.144,.19,.19,s*.24,.261],[-2.08,.201,.201,s*.247,.237],
+    [-1.68,.256,.278,s*.271,.101],[-1.42,.283,.293,s*.253,-.025],
     [-1.18,.269,.277,s*.229,-.06],[-.83,.314,.322,s*.184,-.041],
-    [-.54,.335,.343,s*.144,-.02],[0,.327,.351],[.14,.227,.233]]);
+    [-.54,.335,.343,s*.144,-.02],[0,.327,.351],[.14,.227,.233]],
+    (p,u)=>{
+      const h=p[1]+2.31,r=radiusAt(h);
+      const blend=1-T.MathUtils.smoothstep(h,.45,.88);
+      v.set(r*Math.sin(u),h,r*Math.cos(u)).applyMatrix4(forearm.matrix);
+      p[0]+=(v.x-p[0])*blend;p[1]+=(v.y-p[1])*blend;p[2]+=(v.z-p[2])*blend;
+    });
+  sleeve.name='arm skin';
   loft(shoulder,'#36463f',[[-.475,.352,.383,s*.152],[-.391,.38,.4,s*.145],[-.028,.398,.45,s*.038],[.247,.31,.367,-s*.049],[.32,.185,.227,-s*.068],[.339,.029,.04,-s*.07]]);
   loft(shoulder,'#263b34',[[-.506,.362,.389,s*.157],[-.47,.37,.401,s*.157],[-.413,.383,.409,s*.148]]);
-  const elbow=group(shoulder,'elbow',s*.225,-1.14,-.042);
-
-  const wrist=group(elbow,'wrist',-s*.041,-1.165,.271);
-  wrist.rotation.z=-s*.112;
-  const palm=group(wrist,'hand',0,-.193,.02);
-  palm.rotation.y=s*.51;
-  oval(palm,skin,0,-.049,.014,.254,.347,.176);
-  for(let i=0;i<4;i++){
-    const len=[.186,.218,.205,.16][i];
-    const finger=group(palm,'finger',s*(i-1.5)*.116,-.179,.039);
-    finger.rotation.x=-.29;
-    oval(finger,skin,0,-len*.75,0,.069,len,.089);
-    oval(finger,skin,0,-len*1.53,.046,.066,.098,.087);
-  }
-  oval(palm,skin,-s*.222,-.061,.126,.104,.223,.117).rotation.z=-s*.523;
-  if(s===-1&&c.watch){
-    const watch=group(wrist,'watch',0,.166,-.024);
-    watch.rotation.x=-.29;
-    loft(watch,'#422f25',[[-.091,.22,.238],[0,.225,.241],[.094,.228,.244]]);
-    oval(watch,'#c69b61',0,0,.233,.17,.168,.056);
-    oval(watch,'#202e32',0,0,.261,.14,.139,.048);
-    stroke(watch,'#ffe7bb',[[-.081,.042,.311],[0,0,.315],[.041,.087,.31]],.012,.72);
-  }
-  return {shoulder,elbow};
+  if(s===-1&&c.watch)addWatch(forearm,s);
+  return {shoulder,wrist:relaxedHand(forearm,s,skin)};
 }
 
 export function character(scene,c){
@@ -87,10 +76,11 @@ export function character(scene,c){
   vest(upper,c);
   const arms=[arm(upper,-1,c),arm(upper,1,c)];
   const face=createHead(root,c);
-  root.traverse(item=>{
+  if(c.finish==="toon")shadeCharacter(root);
+  else root.traverse(item=>{
     if(!item.isMesh)return;
     const part=item.parent.name;
-    if(['parna','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(part)){
+    if(item.name!=='arm skin'&&['parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(part)){
       item.material.roughness=1;
       // Fine cotton weave in object space so the texture turns with the mesh.
       item.material.onBeforeCompile=shader=>{
@@ -106,9 +96,9 @@ export function character(scene,c){
   return {root,pose(time,mood,active){
     const breath=active?Math.sin(time*2.1):0;
     upper.position.y=.021*breath;
-    for(const [i,{shoulder,elbow}] of arms.entries()){
-      shoulder.rotation.z=(i*2-1)*(.018+.013*breath);
-      elbow.rotation.x=-.063+.021*breath;
+    for(const [i,{shoulder,wrist}] of arms.entries()){
+      shoulder.rotation.z=(i*2-1)*(.009+.006*breath+Math.max(0,1-c.build)*.45);
+      wrist.pose(.20+.016*breath,(i*2-1)*(.037+.008*breath));
     }
     face(time,mood,active);
   }};
