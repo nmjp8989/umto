@@ -1,14 +1,16 @@
 import {expression,expressions,shapes,sampleSpeech,clamp} from './acting.js';
+import {demo} from './simran-voice.js';
 import {line,recording} from './punjabi.js';
 
 const el=id=>document.getElementById(id);
-export function facialControls(onSpeech){
+export function facialControls(onSpeech,female=false){
+  const sample=t=>sampleSpeech(t,female?demo.track:undefined);
   const sound=el('voice'),mood=el('expression'),shape=el('articulation');
   for(const name of Object.keys(expressions))mood.add(new Option(name,name));
   for(const name of Object.keys(shapes))shape.add(new Option(name,name));
   mood.value='Smile';
-  el('line').textContent=line;
-  sound.src=recording;
+  el('line').textContent=female?demo.line:line;
+  sound.src=female?demo.recording:recording;
   const manual={};
   let from=expression('Smile'),target=from,changed=0,following=false;
   function weights(t){
@@ -66,9 +68,9 @@ export function facialControls(onSpeech){
     reset(){stop();clear();select('Smile')},
     get name(){return mood.value},
     sample(now){
-      const speech=following?sampleSpeech(sound.currentTime):shapes[shape.value];
+      const speech=following?sample(sound.currentTime):shapes[shape.value];
       const pose=weights(now);
-      return {expression:pose,speech,manual,previousOpen:following?sampleSpeech(Math.max(0,sound.currentTime-.085))[0]:undefined};
+      return {expression:pose,speech,manual,previousOpen:following?sample(Math.max(0,sound.currentTime-.085))[0]:undefined};
     }
   };
 }

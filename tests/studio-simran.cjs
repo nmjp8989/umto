@@ -1,0 +1,53 @@
+// Serve repository root on port 8199 or set UMTO_URL.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox','--enable-unsafe-swiftshader']});
+  try{
+    const p=await browser.newPage({viewport:{width:1010,height:740},reducedMotion:'reduce'});
+    p.setDefaultTimeout(90000);
+    const errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    const root=process.env.UMTO_URL||'http://127.0.0.1:8199';
+    const ready=()=>p.waitForSelector('#loading',{state:'hidden'});
+    await p.goto(root+'/studio-3d/');
+    await ready();
+    await Promise.all([p.waitForURL(/sikh-young-woman/),p.selectOption('#character','sikh-young-woman')]);
+    await ready();
+    assert.equal(await p.inputValue('#headwear'),'chunni');
+    assert.equal(await p.locator('#bodyType option').count(),8);
+    assert.equal(await p.locator('#suit option').count(),4);
+    assert.equal(await p.isVisible('#beard'),false);
+    await p.selectOption('#hair','waves');
+    assert.equal(await p.inputValue('#headwear'),'none');
+    await p.selectOption('#headwear','layered');
+    await p.selectOption('#bodyType','curvy');
+    await p.selectOption('#suit','patiala');
+    await p.click('button[aria-label="Indigo"]');
+    await p.click('#save');
+    await p.reload();
+    await ready();
+    assert.equal(await p.inputValue('#headwear'),'layered');
+    assert.equal(await p.inputValue('#bodyType'),'curvy');
+    assert.equal(await p.inputValue('#suit'),'patiala');
+    assert.equal(await p.inputValue('#shirtColour'),'#35418c');
+    await p.click('#talk');
+    await p.waitForFunction(()=>document.querySelector('#voice').currentTime>.1);
+    await p.click('#movement button:last-child');
+    await p.setViewportSize({width:390,height:844});
+    await p.waitForTimeout(750);
+    await p.screenshot({path:'/tmp/simran-mobile.png'});
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390);
+    assert.equal(await p.evaluate(()=>document.querySelector('canvas').getContext('webgl2').getError()),0);
+    await p.click('#flat');
+    await p.waitForSelector('#open3d');
+    assert.equal(await p.evaluate(()=>selectedCharacterId),'sikh-young-woman');
+    assert.equal(await p.evaluate(()=>state.shirtColour),'#35418c');
+    await p.click('#open3d');
+    await ready();
+    assert.match(p.url(),/sikh-young-woman/);
+    assert.equal(await p.inputValue('#shirtColour'),'#35418c');
+    assert.deepEqual(errors,[]);
+    console.log('PASS Simran switching, saved look, speech, walk, mobile, palette round trip');
+  }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -29,15 +29,15 @@ function sheet(parent,name,color,rows=5){
   };
 }
 
-export function mouth(head,skin){
-  const lip=new T.Color(skin).lerp(new T.Color('#b9574f'),.53);
+export function mouth(head,skin,female=false){
+  const lip=new T.Color(skin).lerp(new T.Color(female?'#a6344c':'#b9574f'),female?.74:.53);
   const upper=sheet(head,'upper lip',shade(lip,.76)),lower=sheet(head,'lower lip',lip);
   const cavity=sheet(head,'oral cavity','#411521');
   const teeth=sheet(head,'teeth','#fff3da'),tongue=sheet(head,'tongue','#d4666a');
   const gum=sheet(head,'chin transition',skin);
   const philtrum=sheet(head,'philtrum',skin);
   return f=>{
-    const half=.321*f.width;
+    const half=(female?.302:.321)*f.width;
     for(let i=0;i<=48;i++){
       const u=i/24-1,x=u*half,a=Math.abs(u);
       const arch=Math.pow(Math.max(0,1-u*u),.76-.27*f.round);
@@ -114,7 +114,7 @@ export function eyePair(head,c){
     const lash=sheet(head,'lash','#341d1b',2);
     const line=sheet(head,'lower lash',shade(c.skinColour,.44),2);
     const fold=sheet(head,'lid crease',shade(c.skinColour,.64),2);
-    const brow=sheet(head,'eyebrow',c.beardColour,7);
+    const brow=sheet(head,'eyebrow',c.female?c.hairColour:c.beardColour,7);
     return f=>{
       const side=f.sides[index];
       const mid=s*(.418+(c.eyeSpacing||0)*.067);
@@ -123,13 +123,13 @@ export function eyePair(head,c){
         const u=i/24-1,x=mid+u*.307;
         const shape=Math.pow(Math.max(0,1-u*u),.79);
         const socket=.985-.542*x*x-.093*x**4;
-        const seam=.083+s*u*.011+shape*(.042*side.cheek-.015-.033*side.closed);
+        const seam=.083+s*u*(c.female?.029:.011)+shape*(.042*side.cheek-.015-.033*side.closed);
         const bottom=seam-.121*side.aperture*shape;
-        const top=seam+.161*side.aperture*shape;
+        const top=seam+(c.female?.19:.161)*side.aperture*shape;
         const z=socket+.018+.04*shape;
         const lo=z+.018*shape,hi=z+.026*shape;
         white.column(i,x,bottom,top,lo,hi,.044*shape,iris);
-        lash.column(i,x,top-.006*shape,top+.026*shape,hi+.003,hi+.004,.005*shape);
+        lash.column(i,x,top-.006*shape,top+(c.female?.045:.026)*shape,hi+.003,hi+.004,.005*shape);
         line.column(i,x,bottom-.013*shape,bottom+.003*shape,lo+.004,lo+.002,.003*shape);
         upper.column(i,x,top+.022*shape,top+.127*shape,hi,z-.057*shape,.009*shape);
         lower.column(i,x,bottom-.107*shape,bottom-.009*shape,z-.058*shape,lo,.01*shape);
@@ -137,7 +137,7 @@ export function eyePair(head,c){
         const bx=mid+u*.358;
         const by=.362+.142*side.brow+.097*f.tilt*(-s*u)+.086*shape-.027*s*u;
         const bz=1.008-.505*bx*bx-.116*bx**4;
-        const thick=.074*shape*(1-.4*s*u);
+        const thick=(c.female?.042:.074)*shape*(1-.4*s*u);
         brow.column(i,bx,by-thick,by+thick,bz-.006,bz-.012,.048*shape);
       }
       white.surface.visible=side.aperture>.022;

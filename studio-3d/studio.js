@@ -1,18 +1,50 @@
-import {builds} from './builds.js';
-import {facialControls} from './performance.js?v=5';
-import {inkPass} from './toon.js?v=4';
+import {simran,femaleBuilds,colourways} from './simran.js';
+import {builds} from './builds.js?v=6';
+import {facialControls} from './performance.js?v=6';
+import {inkPass} from './toon.js?v=6';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=5';
+import {character} from './body.js?v=6';
 import {dispose} from './geometry.js?v=3';
 
 const el=id=>document.getElementById(id);
-const preset=globalThis.UmtoMalkiat,keys=globalThis.UmtoPaletteKeys;
+const params=new URLSearchParams(location.search);
+const female=params.get('character')===simran.id;
+const preset=female?simran:globalThis.UmtoMalkiat;
+const types=female?femaleBuilds:builds;
+const keys=female?['skinColour','headwearColour','hairColour','shirtColour','trouserColour','shoeColour','keskiColour','trimColour']:globalThis.UmtoPaletteKeys;
+const selectors=['headwear','finish','bodyType',...(female?['suit','hair']:['beard'])];
+el('character').value=preset.id;
+el('character').onchange=e=>{
+  const next=new URL(location.href);
+  next.search=new URLSearchParams({character:e.target.value});
+  location.assign(next);
+};
+if(female){
+  el('wardrobe').hidden=false;
+  for(const [name,shirtColour,trouserColour,headwearColour,keskiColour,trimColour] of colourways){
+    const tile=document.createElement('button');
+    tile.title=name;
+    tile.setAttribute('aria-label',name);
+    tile.style.background='linear-gradient(115deg,'+shirtColour+' 48%,'+trimColour+' 48% 55%,'+headwearColour+' 55%)';
+    tile.onclick=()=>{
+      Object.assign(config,{shirtColour,trouserColour,headwearColour,keskiColour,trimColour});
+      sync();
+    };
+    el('colourways').append(tile);
+  }
+  el('beardRow').hidden=true;
+  const covering=el('headwear');
+  covering.replaceChildren();
+  for(const [id,label] of [['none','Hair only'],['chunni','Chunni'],['keski','Keski'],['layered','Keski + chunni']])covering.add(new Option(label,id));
+  el('wardrobe').prepend(covering.parentElement);
+  el('beardRow').parentElement.hidden=true;
+}
 const storage='umto.3d.'+preset.id+'.1';
-const defaults={...preset.changes,id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true};
+const defaults={id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
 const config={...defaults};
 const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],eyeSpacing:['Eye spacing',-100,100],noseBridge:['Nose bridge',-100,100],cheekbones:['Cheekbones',-100,100],asymmetry:['Asymmetry',-100,100],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
-for(const [id,b] of Object.entries(builds))el('bodyType').add(new Option(b.label,id));
-const params=new URLSearchParams(location.search);
+if(female)delete ranges.beardLength;
+for(const [id,b] of Object.entries(types))el('bodyType').add(new Option(b.label,id));
 try{
   const saved=JSON.parse(localStorage.getItem(storage)||'{}');
   for(const [key,[,min,max]] of Object.entries(ranges)){
@@ -20,8 +52,8 @@ try{
     if(Number.isFinite(n)&&v>=min&&v<=max)config[key]=n;
   }
   for(const key of keys)if(/^#[0-9a-f]{6}$/i.test(saved[key]))config[key]=saved[key];
-  for(const key of ['headwear','beard','finish','bodyType']){
-    if([...el(key).options].some(o=>o.value===saved[key]))config[key]=saved[key];
+  for(const key of selectors){
+    if(saved[key]&&[...el(key).options].some(o=>o.value===saved[key]))config[key]=saved[key];
   }
   if(typeof saved.watch==='boolean')config.watch=saved.watch;
 }catch{}
@@ -40,7 +72,7 @@ try{
 }
 const canvas=renderer.domElement;
 view.append(canvas);
-canvas.setAttribute('aria-label','Malkiat Singh in 3D. Drag to orbit or use the rotation slider.');
+canvas.setAttribute('aria-label',preset.name+' in 3D. Drag to orbit or use the rotation slider.');
 const scene=new T.Scene(),camera=new T.PerspectiveCamera(28,1,.1,100);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 scene.add(new T.HemisphereLight(0xfff7ed,0xe1d5d1,1.42));
@@ -63,7 +95,11 @@ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const controls={};
 function update(){
   dirty=true;
-  el('buildName').textContent=builds[config.bodyType].label;
+  el('buildName').textContent=types[config.bodyType].label;
+  if(female){
+    el('outfit').textContent=el('suit').selectedOptions[0].textContent;
+    el('hair').value=config.headwear==='none'?config.hair:'';
+  }
   const link=new URL('../',location.href);
   link.searchParams.set('character',preset.id);
   for(const key of keys)link.searchParams.set(key,config[key].slice(1));
@@ -89,14 +125,16 @@ for(const [key,[label,min,max]] of Object.entries(ranges)){
 for(const [i,key] of keys.entries()){
   const row=document.createElement('label'),input=document.createElement('input');
   Object.assign(input,{type:'color',id:key});
-  row.append(input,['Skin','Headwear','Beard','Vest','Trousers','Boots'][i]);
+  row.append(input,(female?['Skin','Chunni','Hair','Kameez','Bottoms','Jutti','Keski','Embroidery']:['Skin','Headwear','Beard','Vest','Trousers','Boots'])[i]);
   input.oninput=()=>{config[key]=input.value;update()};
   el('colors').append(row);controls[key]=input;
 }
-for(const key of ['headwear','beard','finish','bodyType']){
+for(const key of selectors){
   controls[key]=el(key);
   el(key).onchange=event=>{config[key]=event.target.value;
-    if(key==='bodyType')el('framing').children[0].click();
+    if(key==='hair'){config.headwear='none';el('headwear').value='none'}
+    if(key==='bodyType'||key==='suit')el('framing').children[0].click();
+    if(key==='hair'||key==='headwear')el('framing').children[1].click();
     update()};
 }
 controls.watch=el('watch');
@@ -118,7 +156,7 @@ choose('movement',i=>{
   walk=i===1;
   if(walk)el('framing').children[0].click();
 });
-const acting=facialControls(()=>{if(hands)el('framing').children[1].click()});
+const acting=facialControls(()=>{if(hands)el('framing').children[1].click()},female);
 choose('framing',i=>{portrait=i===1;hands=i===2;zoom=1;tilt=portrait||hands?.016:.079;if(hands){angle=54;rotate(false)}});
 choose('view',i=>{rotate(false);angle=[0,-45,-90,180][i];tilt=portrait||hands?.016:.079});
 function rotate(active){spin=active;el('spin').setAttribute('aria-pressed',active)}
@@ -148,7 +186,7 @@ function draw(now){
   model.pose(now/1000,acting.name,motion||walk,{...acting.sample(now),walk});
   const b=model.dimensions;
   if(angle>180||angle< -180)angle=T.MathUtils.euclideanModulo(angle+180,360)-180;
-  const y=hands?b.wristY-.31:portrait?7.86+b.rise:4.92+b.rise*.5;
+  const y=hands?b.wristY-.31:portrait?(female?7.565:7.86)+b.rise:4.92+b.rise*.5;
   const x=hands?-b.wristX:0;
   const z=hands?.32:0;
   const distance=(hands?5.6*Math.max(1,b.arm):portrait?13.4:26.8+2.5*b.rise)*Math.max(1,(hands?.58:portrait?.665:.48)/camera.aspect)/zoom;
@@ -174,6 +212,6 @@ renderer.setAnimationLoop(now=>{
 el('photo').onclick=()=>{
   draw(performance.now());
   const link=document.createElement('a');
-  link.download='Malkiat-Singh-3D.png';link.href=canvas.toDataURL('image/png');link.click();
+  link.download=preset.name.replaceAll(' ','-')+'-3D.png';link.href=canvas.toDataURL('image/png');link.click();
 };
 sync();

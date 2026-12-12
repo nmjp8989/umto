@@ -1,6 +1,7 @@
+import {coiffure,chunni} from './drape.js';
 import {beardLayers,moustacheLayers} from './hair.js';
 import * as T from './vendor/three.module.min.js';
-import {mouth,eyePair} from './features.js';
+import {mouth,eyePair} from './features.js?v=6';
 import {solveFace,clamp} from './acting.js';
 import {group,oval,loft,stroke,shade} from './geometry.js?v=3';
 
@@ -176,11 +177,16 @@ function facialHair(head,c){
   return f=>movements.forEach(move=>move(f));
 }
 
-export function createHead(parent,c){
+export function createHead(parent,c,b){
   const head=group(parent,'head',0,8.12,0);
   head.scale.set(c.faceWidth*c.headSize/98,c.headSize/98,c.headSize/98);
   const skin=c.skinColour;
-  const face=loft(head,skin,[[-1.1,.12,.19,0,.18],[-.98,.578,.65,0,.11],[-.75,.862,.849,0,.063],[-.43,1.004,.98,0,.014],[-.19,1.065,1.002],[.122,1.039,.978],[.61,1.044,.995],[1.03,.93,.826],[1.36,.54,.55],[1.46,.05,.05]],null,100);
+  const face=loft(head,skin,[[-1.1,.12,.19,0,.18],[-.98,.578,.65,0,.11],[-.75,.862,.849,0,.063],[-.43,1.004,.98,0,.014],[-.19,1.065,1.002],[.122,1.039,.978],[.61,1.044,.995],[1.03,.93,.826],[1.36,.54,.55],[1.46,.05,.05]],c.female?(p,u)=>{
+    const jaw=1-T.MathUtils.smoothstep(p[1],-1.04,-.207);
+    p[0]*=1-.095*jaw;
+    p[1]+=.049*jaw;
+    p[2]+=.05*jaw*Math.max(0,Math.cos(u));
+  }:null,100);
   const skinPose=skinMotion(face,c);
   const eyes=eyePair(head,c);
   for(const side of [-1,1]){
@@ -199,10 +205,28 @@ export function createHead(parent,c){
     oval(nose,skin,s*.148,-.254,.132,.112,.084,.114);
     oval(nose,shade(skin,.33),s*.138,-.31,.192,.056,.022,.044);
   }
-  const wrap=c.headwear==='keski'?keski:parna;
-  wrap(head,c.headwearColour);
-  fitWrap(head.getObjectByName(c.headwear),c.headwearColour);
-  const hair=facialHair(head,c),lips=mouth(head,skin);
+  let hair,cloth;
+  if(c.female){
+    for(const s of [-1,1]){
+      const ear=group(head,'earring',s*1.115,-.403,.19);
+      oval(ear,c.trimColour,0,0,0,.066,.078,.052);
+      loft(ear,c.trimColour,[[-.196,.124,.124],[-.141,.107,.107],[-.068,.041,.041]]);
+      oval(ear,'#fff0cc',0,-.216,0,.051,.056,.051);
+    }
+    if(['keski','layered'].includes(c.headwear)){
+      keski(head,c.keskiColour);
+      const cap=head.getObjectByName('keski');
+      fitWrap(cap,c.keskiColour);
+      if(c.headwear==='layered')cap.scale.set(.973,.934,.954);
+    }else cloth=coiffure(head,c);
+    if(['layered','chunni'].includes(c.headwear))cloth=chunni(head,c,b);
+  }else{
+    const wrap=c.headwear==='keski'?keski:parna;
+    wrap(head,c.headwearColour);
+    fitWrap(head.getObjectByName(c.headwear),c.headwearColour);
+    hair=facialHair(head,c);
+  }
+  const lips=mouth(head,skin,c.female);
   return (time,mood,active,options)=>{
     const f=solveFace(time,mood,active,options);
     for(const [index,side] of f.sides.entries()){
@@ -220,8 +244,9 @@ export function createHead(parent,c){
     const step=options?.stride??0;
     f.sway=active?.018*Math.sin(time*1.86)+.046*step:0;
     f.lag=active?.085*(f.open-delayed)+.011*Math.sin(time*2.1)+.034*step*step:0;
-    hair(f);
+    hair?.(f);
     head.rotation.set(f.nod+(active?.012*Math.sin(time*2.3):0),
       .048*f.look+(active?.031*Math.sin(time*.89):0),f.lean);
+    cloth?.(time,step,active);
   };
 }

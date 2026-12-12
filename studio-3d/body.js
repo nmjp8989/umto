@@ -1,25 +1,28 @@
-import {proportions,fitVest} from './builds.js';
-import {shadeCharacter} from './toon.js?v=4';
+import {kameez,salwar,jutti,sleeves} from './suits.js';
+import {proportions,fitVest} from './builds.js?v=6';
+import {shadeCharacter} from './toon.js?v=6';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=5';
+import {createHead} from './head.js?v=6';
 
 function lowerBody(parent,c,b){
   const root=group(parent,'lower body');
   root.scale.set(b.hips,b.legs,b.hips);
   const legs=[];
   const pants=c.trouserColour,boot=c.shoeColour;
-  loft(root,pants,[[3.26,.73,.393],[3.5,1.046,.634],[3.88,1.115,.657],[4.29,1.035,.609]]);
+  if(!c.female)loft(root,pants,[[3.26,.73,.393],[3.5,1.046,.634],[3.88,1.115,.657],[4.29,1.035,.609]]);
   for(const s of [-1,1]){
     const pivot=group(root,'hip',s*.555,3.57,0);
     const leg=group(pivot,'cargo',0,-3.57,0);
-    const thigh=loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
-    const pocket=group(leg,'cargo pocket',s*.31,2.7,.38);
-    pocket.rotation.y=s*.62;
-    patch(pocket,shade(pants,.92),0,0,0,.43,.48,.061);
-    patch(pocket,shade(pants,1.16),0,.184,.061,.449,.138,.033);
-    oval(pocket,'#b49565',0,.17,.102,.035,.035,.015);
+    const thigh=c.female?salwar(leg,c,s):loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
+    if(!c.female){
+      const pocket=group(leg,'cargo pocket',s*.31,2.7,.38);
+      pocket.rotation.y=s*.62;
+      patch(pocket,shade(pants,.92),0,0,0,.43,.48,.061);
+      patch(pocket,shade(pants,1.16),0,.184,.061,.449,.138,.033);
+      oval(pocket,'#b49565',0,.17,.102,.035,.035,.015);
+    }
     const foot=group(leg,'boot',s*.097,0,.017);
     foot.rotation.y=s*.145;
     foot.scale.set(1/b.hips,1/b.legs,1/b.hips);
@@ -46,6 +49,7 @@ function lowerBody(parent,c,b){
       pos.needsUpdate=true;
       thigh.geometry.computeVertexNormals();
     });
+    if(c.female){jutti(foot,c);continue}
     loft(foot,'#32282a',[[.03,.399,.638,0,.19],[.089,.46,.72,0,.206],[.174,.46,.721,0,.204],[.203,.437,.686,0,.204]]);
     loft(foot,boot,[[.168,.444,.693,0,.199],[.31,.451,.683,0,.201],[.415,.422,.605,0,.131],[.52,.368,.424],[.683,.344,.371]]);
     for(let j=0;j<3;j++){
@@ -101,8 +105,11 @@ function arm(parent,s,c,b){
       p[0]+=(v.x-p[0])*blend;p[1]+=(v.y-p[1])*blend;p[2]+=(v.z-p[2])*blend;
     });
   sleeve.name='arm skin';
-  loft(shoulder,'#36463f',[[-.475,.352,.383,s*.152],[-.391,.38,.4,s*.145],[-.028,.398,.45,s*.038],[.247,.31,.367,-s*.049],[.32,.185,.227,-s*.068],[.339,.029,.04,-s*.07]]);
-  loft(shoulder,'#263b34',[[-.506,.362,.389,s*.157],[-.47,.37,.401,s*.157],[-.413,.383,.409,s*.148]]);
+  if(c.female)sleeves(shoulder,c,s);
+  else{
+    loft(shoulder,'#36463f',[[-.475,.352,.383,s*.152],[-.391,.38,.4,s*.145],[-.028,.398,.45,s*.038],[.247,.31,.367,-s*.049],[.32,.185,.227,-s*.068],[.339,.029,.04,-s*.07]]);
+    loft(shoulder,'#263b34',[[-.506,.362,.389,s*.157],[-.47,.37,.401,s*.157],[-.413,.383,.409,s*.148]]);
+  }
   if(s===-1&&c.watch)addWatch(forearm,s);
   return {shoulder,wrist:relaxedHand(forearm,s,skin)};
 }
@@ -111,16 +118,16 @@ export function character(scene,c){
   const root=group(scene,c.id);
   const b=proportions(c),legs=lowerBody(root,c,b);
   const upper=group(root,'chest');
-  vest(upper,c,b);
+  const dress=c.female?kameez(upper,c,b):vest(upper,c,b);
   const arms=[arm(upper,-1,c,b),arm(upper,1,c,b)];
-  const face=createHead(root,c);
+  const face=createHead(root,c,b);
   const head=root.getObjectByName('head');
   head.position.y+=b.rise;
   if(c.finish==="toon")shadeCharacter(root);
   else root.traverse(item=>{
     if(!item.isMesh)return;
     const part=item.parent.name;
-    if(item.name!=='arm skin'&&['parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(part)){
+    if(item.name!=='arm skin'&&['kameez','chunni','parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(part)){
       item.material.roughness=1;
       // Fine cotton weave in object space so the texture turns with the mesh.
       item.material.onBeforeCompile=shader=>{
@@ -138,10 +145,11 @@ export function character(scene,c){
     const phase=active&&options?.walk?time*5.55:null;
     const stride=phase===null?0:Math.sin(phase);
     legs(phase);
+    dress?.(stride);
     const bob=.045*stride*stride;
     upper.position.y=.021*breath-bob;
     upper.rotation.y=.045*stride;
-    head.position.y=8.12+b.rise-bob;
+    head.position.y=8.12+b.rise-bob-(c.female?.295:0);
     for(const [i,{shoulder,wrist}] of arms.entries()){
       shoulder.rotation.z=(i*2-1)*(b.angle+.006*breath);
       shoulder.rotation.x=(i*2-1)*stride*.24;

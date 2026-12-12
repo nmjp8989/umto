@@ -61,3 +61,8 @@ h2{margin-bottom:8px}#shape label{margin-bottom:8px}.watch{margin:10px 0}#colors
 .line{margin-top:12px;padding:12px 13px 6px;background:#f6f7f4;border-radius:12px}
 .line audio{width:100%;height:34px;margin-top:5px}
 #line{font-size:15px;line-height:1.52;color:#284339}
+aside [hidden]{display:none}
+#wardrobe{margin:13px 0;padding:0;border:0}
+#wardrobe label:first-child{grid-column:1/-1}
+#colourways{grid-column:1/-1;display:flex;gap:9px}
+#colourways button{padding:0;flex:1;height:29px;border-radius:6px;border:1px solid #22332618}

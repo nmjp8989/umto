@@ -6,7 +6,7 @@ export function shadeCharacter(root){
   root.traverse(item=>{
     if(!item.isMesh)return;
     const name=item.parent.name;
-    const fabric=item.name!=='arm skin'&&['parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(name);
+    const fabric=item.name!=='arm skin'&&['kameez','chunni','parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(name);
     const material=item.material;
     const skin=item.geometry.hasAttribute('skinRest');
     material.customProgramCacheKey=()=>skin?'skin':fabric?'fabric':'paint';

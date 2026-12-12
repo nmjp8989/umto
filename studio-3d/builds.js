@@ -1,3 +1,4 @@
+import {femaleBuilds} from './simran.js';
 import * as T from './vendor/three.module.min.js';
 
 // Lengths pivot at the hips and shoulders. Widths are independent so a
@@ -14,13 +15,13 @@ export const builds={
 };
 
 export function proportions(c){
-  const b=builds[c.bodyType]||builds.broad;
+  const b=c.female?(femaleBuilds[c.bodyType]||femaleBuilds.classic):(builds[c.bodyType]||builds.broad);
   const hip=4*b.legs,shoulder=hip+1.76*b.trunk;
   const span=b.chest*c.build;
   const reach=(b.trunk*.66+b.legs*.34);
-  const spread=Math.max(0,b.hips*1.28+.24*b.arm-1.49*span,b.waist*1.14+.31*b.arm-1.46*span);
+  const spread=Math.max(0,b.hips*(c.female?1.34:1.28)+.24*b.arm-1.49*span,b.waist*1.14+.31*b.arm-1.46*span);
   const angle=.009+spread/1.58;
-  return {...b,span,hip,shoulder,reach,angle,
+  return {...b,female:c.female,span,hip,shoulder,reach,angle,
     rise:hip-4+2.3*(b.trunk-1),
     wristX:1.304*span+.222*b.arm+2.31*reach*Math.sin(angle),
     wristY:shoulder-2.31*reach*Math.cos(angle)};
@@ -51,7 +52,7 @@ export function fitVest(torso,b){
       if(pocket)point.x-=Math.sign(point.x)*Math.max(0,width-1)*.18;
       point.z*=blend(depth,1,neck);
       point.z+=Math.max(0,b.belly-1)*.23*fullness*(1-neck);
-      point.y=b.hip+(Math.min(6.3,y)-4)*b.trunk+Math.max(0,y-6.3);
+      point.y=b.hip+(Math.min(6.3,y)-4)*(y<4?b.legs:b.trunk)+Math.max(0,y-6.3);
       point.applyMatrix4(inverse);
       p.setXYZ(i,point.x,point.y,point.z);
     }

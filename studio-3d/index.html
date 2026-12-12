@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Umto · 3D Character Studio</title>
-<link rel="stylesheet" href="studio.css?v=3">
+<link rel="stylesheet" href="studio.css?v=6">
 <script src="../characters/malkiat.js"></script>
-<script type="module" src="studio.js?v=5"></script>
+<script type="module" src="studio.js?v=6"></script>
 </head>
 <body>
 <header><strong>umto<span>.</span></strong><nav><a id="flat" href="../">2D Studio</a><a aria-current="page" href="./">3D Studio</a><a href="../timeline/">Timeline</a></nav><button id="save">Save look</button></header>
@@ -19,9 +19,15 @@
 </div>
 </section>
 <aside>
-<div class="identity"><small>CHARACTER 01 &nbsp; / &nbsp; 3D PREVIEW</small>
-<h1 id="name"></h1><p><span id="buildName">Broad</span> build · Utility vest · Cargo trousers</p></div>
+<label class="finish">Character<select id="character"><option value="sikh-parna-builder">Malkiat Singh</option><option value="sikh-young-woman">Simran Kaur</option></select></label>
+<div class="identity"><small>3D PREVIEW</small>
+<h1 id="name"></h1><p><span id="buildName">Broad</span> build · <span id="outfit">Utility vest · Cargo trousers</span></p></div>
 <label class="finish">Body type<select id="bodyType"></select></label>
+<section class="parts" id="wardrobe" hidden>
+<label>Punjabi suit<select id="suit"><option value="salwar">Salwar kameez</option><option value="patiala">Patiala</option><option value="anarkali">Anarkali</option><option value="straight">Straight pants</option></select></label>
+<label>Hairstyle<select id="hair"><option value="" disabled>Covered</option><option value="braid">Long braid</option><option value="bun">Low bun</option><option value="waves">Loose waves</option><option value="pony">Ponytail</option><option value="twin">Twin braids</option></select></label>
+<div id="colourways" role="group" aria-label="Suit colour palettes"></div>
+</section>
 <div class="switch" id="movement"><button aria-pressed="true">Idle</button><button>Walk in place</button></div>
 <label class="finish">Finish<select id="finish"><option value="toon">Ink &amp; fabric</option><option value="soft">Soft 3D</option></select></label>
 <section class="acting">
@@ -29,7 +35,7 @@
 <select id="expression"></select>
 <div class="switch" id="mood"><button id="rest">Rest</button><button id="smile" aria-pressed="true">Smile</button><button id="talk">Talk</button></div>
 <div class="line">
-<small>PUNJABI DIALOGUE</small>
+<small>PUNJABI DIALOGUE SAMPLE</small>
 <p id="line" lang="pa"></p>
 <audio id="voice" controls preload="metadata" aria-label="Punjabi dialogue"></audio>
 </div>
@@ -47,7 +53,7 @@
 </section>
 <section class="parts">
 <label>Headwear<select id="headwear"><option value="parna">Parna</option><option value="keski">Round keski</option></select></label>
-<label>Beard<select id="beard"><option value="bushyReference">Bushy full</option><option value="tapered">Tapered</option></select></label>
+<label id="beardRow">Beard<select id="beard"><option value="bushyReference">Bushy full</option><option value="tapered">Tapered</option></select></label>
 </section>
 <section><h2>Proportions</h2><div id="shape"></div></section>
 <section><h2>Palette</h2><div id="colors"></div></section>

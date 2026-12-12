@@ -823,20 +823,24 @@ switchStudioMode(new URLSearchParams(location.search).get('gallery')==='sikh'?'s
 
 // Transfer only the shared palette. The rest of the 2D rig stays in this editor.
 const bridgeParams=new URLSearchParams(location.search);
-if(bridgeParams.get('character')===UmtoMalkiat.id){
- const changes={...UmtoMalkiat.changes};
- for(const key of UmtoPaletteKeys){
+const bridgePreset=characterId=>characterId===UmtoMalkiat.id?UmtoMalkiat:
+ characterId==='sikh-young-woman'?premadeCharacters.find(c=>c.id===characterId):null;
+const bridgeKeys=id=>id===UmtoMalkiat.id?UmtoPaletteKeys:UmtoPaletteKeys.map(k=>k==='beardColour'?'hairColour':k);
+const incoming=bridgePreset(bridgeParams.get('character'));
+if(incoming){
+ const changes={...incoming.changes};
+ for(const key of bridgeKeys(incoming.id)){
   const hex=bridgeParams.get(key);
   if(/^[0-9a-f]{6}$/i.test(hex))changes[key]='#'+hex;
  }
- changes.moustacheColour=changes.beardColour;
- chooseLibraryCharacter({...UmtoMalkiat,changes});
+ if(incoming===UmtoMalkiat)changes.moustacheColour=changes.beardColour;
+ chooseLibraryCharacter({...incoming,changes});
 }
 document.getElementById('open3d').addEventListener('click',event=>{
  const url=new URL('studio-3d/',location.href);
- if(selectedCharacterId===UmtoMalkiat.id){
+ if(bridgePreset(selectedCharacterId)){
   url.searchParams.set('character',selectedCharacterId);
-  for(const key of UmtoPaletteKeys)url.searchParams.set(key,state[key].slice(1));
+  for(const key of bridgeKeys(selectedCharacterId))url.searchParams.set(key,state[key].slice(1));
  }
  event.currentTarget.href=url.href;
 });
