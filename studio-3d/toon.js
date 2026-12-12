@@ -8,9 +8,11 @@ export function shadeCharacter(root){
     const name=item.parent.name;
     const fabric=item.name!=='arm skin'&&['parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(name);
     const material=item.material;
-    material.customProgramCacheKey=()=>fabric?'fabric':'paint';
+    const skin=item.geometry.hasAttribute('skinRest');
+    material.customProgramCacheKey=()=>skin?'skin':fabric?'fabric':'paint';
     material.onBeforeCompile=shader=>{
-      shader.vertexShader='varying vec3 localPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlocalPos=position;');
+      const source=skin?'skinRest':'position';
+      shader.vertexShader=(skin?'attribute vec3 skinRest;\n':'')+'varying vec3 localPos;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlocalPos='+source+';');
       shader.fragmentShader='varying vec3 localPos;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
         vec3 key=normalize(mat3(viewMatrix)*vec3(-.58,.86,.68));
         float lightness=dot(normal,key);
@@ -22,6 +24,13 @@ export function shadeCharacter(root){
         float rim=1.-smoothstep(.035,.255,abs(dot(normal,normalize(vViewPosition))));
         painted*=1.-rim*.31;
         outgoingLight=mix(painted,outgoingLight,.21);
+        ${skin?`
+          // Soft flecks of pigment, filtered away at full-body distances.
+          vec3 q=localPos*vec3(167.,184.,153.);
+          float fade=1.-smoothstep(.75,2.65,length(fwidth(q)));
+          float grain=sin(q.x+q.z)*sin(q.y-q.z*.73)+.53*cos(q.x*.61-q.y*.93+q.z);
+          float wash=sin(localPos.y*29.+sin(localPos.x*16.))*cos(localPos.z*23.);
+          outgoingLight*=1.+fade*.042*grain+.014*wash;`:''}
         ${fabric?`
           vec2 uv=vec2(localPos.x+localPos.z,localPos.y);
           vec2 freq=vec2(98.,130.);

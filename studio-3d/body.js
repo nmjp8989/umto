@@ -1,8 +1,8 @@
-import {shadeCharacter} from './toon.js';
+import {shadeCharacter} from './toon.js?v=4';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=3';
+import {createHead} from './head.js?v=4';
 
 function lowerBody(root,c){
   const pants=c.trouserColour,boot=c.shoeColour;

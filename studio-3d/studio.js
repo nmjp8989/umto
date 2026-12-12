@@ -1,7 +1,7 @@
 import {facialControls} from './performance.js';
-import {inkPass} from './toon.js';
+import {inkPass} from './toon.js?v=4';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=3';
+import {character} from './body.js?v=4';
 import {dispose} from './geometry.js?v=3';
 
 const el=id=>document.getElementById(id);

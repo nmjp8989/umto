@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {expressions,shapes,sampleSpeech,solveFace,punjabi} from '../studio-3d/acting.js';
 import {createHead} from '../studio-3d/head.js';
 import {dispose} from '../studio-3d/geometry.js';
-import {Group} from '../studio-3d/vendor/three.module.min.js';
+import {Group,Raycaster,Vector3} from '../studio-3d/vendor/three.module.min.js';
 import '../characters/malkiat.js';
 
 test('Punjabi playback honors pauses, the M closure and reverse scrubs',()=>{
@@ -51,5 +51,36 @@ for(const beard of ['bushyReference','tapered']){
     assert.deepEqual(lower.array,rest);
     assert.deepEqual(hair.array,chin);
     dispose(scene.children[0]);
+  });
+}
+
+for(const headwear of ['parna','keski']){
+  test(headwear+' covers the back and joins both sideburns to the beard',()=>{
+    const scene=new Group();
+    const pose=createHead(scene,{...UmtoMalkiat.changes,headwear,faceWidth:1,noseWidth:1,beardLength:1});
+    const head=scene.getObjectByName('head');
+    const wrap=head.getObjectByName(headwear);
+    const ray=new Raycaster();
+    for(const speech of [shapes.Closed,shapes.AA]){
+      pose(0,'Rest',false,{speech});
+      scene.updateMatrixWorld(true);
+      function visible(x,y,z){
+        const origin=head.localToWorld(new Vector3(x,y,z));
+        const destination=head.localToWorld(new Vector3(0,y,z>0?z:0));
+        ray.set(origin,destination.sub(origin).normalize());
+        return ray.intersectObject(head)[0].object.parent;
+      }
+      for(const x of [-.5,0,.5]){
+        for(const y of [-.46,-.2,0,.3,.6])assert.equal(visible(x,y,-3).name,wrap.name);
+      }
+      for(const x of [-3,3]){
+        assert.equal(visible(x,.5,.22).name,headwear);
+        for(const y of [.15,0,-.12,-.24,-.36,-.48]){
+          const part=visible(x,y,.22);
+          assert.ok(['sideburn',UmtoMalkiat.changes.beard].includes(part.name),[x,y,part.name].join(','));
+        }
+      }
+    }
+    dispose(head);
   });
 }

@@ -3,6 +3,31 @@ import {mouth,eyePair} from './features.js';
 import {solveFace,clamp} from './acting.js';
 import {group,oval,loft,stroke,shade} from './geometry.js?v=3';
 
+// Fitted turns run above the brow, clear each ear and tuck under the
+// occiput. Work in head coordinates so both wraps follow the same skull.
+function fitWrap(wrap,color){
+  const round=wrap.name==='keski';
+  const count=round?4:3;
+  for(let j=0;j<count;j++){
+    const fold=loft(wrap,shade(color,.75+j*.056),
+      [[-.14,.92,.92],[0,1.004,1.004],[.13,1.028,1.028],[.55,1.034,1.034],[1,1.019,1.019],[1.25,.929,.929]],
+      (p,u)=>{
+        const sin=Math.sin(u),cos=Math.cos(u),back=Math.max(0,-cos);
+        const low=.192+.64*cos-.29*back-.09*Math.sin(Math.PI*back)+.019*Math.sin(3*u);
+        const high=.73+.28*cos;
+        const y=low+(high-low)*(j+p[1]*1.29)/count+
+          sin*(round?.024:.095)*(j%2?-1:1)*back;
+        const tuck=Math.max(0,-y-.29);
+        const radius=1.052-.58*tuck*tuck-.15*tuck+.022*j-.13*T.MathUtils.smoothstep(cos,.31,.86);
+        const offset=Math.hypot(p[0],p[2])-1;
+        p[0]=sin*(radius+offset);
+        p[1]=y-wrap.position.y;
+        p[2]=cos*(radius-.047+offset+.025*back)-wrap.position.z+.075*tuck;
+      },120);
+    fold.name='Nape fold '+j;
+  }
+}
+
 function parna(head,color){
   const wrap=group(head,'parna',0,.84,-.05);
   loft(wrap,shade(color,.74),[[-.33,.95,.83],[.04,1.125,1.026],[.44,1.07,.97],[.75,.86,.78],[.91,.48,.47],[.966,.01,.01]],
@@ -65,7 +90,10 @@ function skinMotion(face,c){
     const chin=clamp((-y-.48)*2.3)*front;
     const muzzle=front*Math.exp(-((x/.35)**2+((y+.64)/.22)**2));
     const side=x>0?1:0;
-    base.clone().lerp(warm,cheek*.27+bridge*.11).toArray(colors,3*i);
+    const temple=front*Math.exp(-(((Math.abs(x)-.88)/.27)**2+((y-.23)/.49)**2));
+    const browShadow=T.MathUtils.smoothstep(y,.39,.88);
+    base.clone().lerp(warm,cheek*.34+bridge*.11+temple*.08)
+      .multiplyScalar(1-.14*browShadow-.06*temple).toArray(colors,3*i);
     if(z<0)return;
     return (f,p,i,x,y,z)=>{
       const lift=f.sides[side].cheek;
@@ -75,6 +103,8 @@ function skinMotion(face,c){
     };
   });
   face.geometry.setAttribute('color',new T.BufferAttribute(colors,3));
+  // Bind the pigment to the resting surface so cheek motion carries it along.
+  if(c.finish==='toon')face.geometry.setAttribute('skinRest',face.geometry.attributes.position.clone());
   face.material.vertexColors=true;
   face.material.color.set(0xffffff);
   return move;
@@ -126,6 +156,15 @@ function facialHair(head,c){
     }));
   });
   for(const side of [-1,1]){
+    // Sideburns are anchored to the temples, independent of jaw motion.
+    const temple=group(head,'sideburn');
+    temple.scale.x=side;
+    loft(temple,color,[[-.49,.055,.104,.974,.258],[-.31,.103,.228,1.002,.258],
+      [-.09,.08,.177,1.009,.227],[.095,.071,.13,1.01,.203],
+      [.28,.069,.139,1.005,.2],[.46,.048,.115,.98,.188]],
+      (p,u,t)=>{
+        p[0]-=.23*(p[2]-.205)+.006*Math.cos(12*u+4*t);
+      },48);
     const m=group(head,'fullParted');
     const locks=[
       stroke(m,color,[[side*.005,-.427,1.084],[side*.122,-.416,1.112],[side*.299,-.456,1.043],[side*.476,-.467,.952],[side*.632,-.402,.83]],.093,.065),
@@ -150,14 +189,6 @@ export function createHead(parent,c){
   const skin=c.skinColour;
   const face=loft(head,skin,[[-1.1,.12,.19,0,.18],[-.98,.578,.65,0,.11],[-.75,.862,.849,0,.063],[-.43,1.004,.98,0,.014],[-.19,1.065,1.002],[.122,1.039,.978],[.61,1.044,.995],[1.03,.93,.826],[1.36,.54,.55],[1.46,.05,.05]],null,100);
   const skinPose=skinMotion(face,c);
-  // A close-cut band of hair follows the occiput and tucks under the wrap.
-  loft(head,shade(c.beardColour,.83),[[-.83,.78,.764],[-.58,.991,.94],[-.22,1.069,1.035],[.29,1.069,1.023],[.85,1.043,.999]],
-    (p,u,t)=>{
-      const back=Math.max(0,-Math.cos(u));
-      p[2]-=.57*Math.max(0,Math.cos(u));
-      p[0]*=.87+.14*Math.min(1,back*2.5);
-      p[1]-=.06*back*(1-t)**3;
-    });
   const eyes=eyePair(head,c);
   for(const side of [-1,1]){
     const ear=group(head,'ear',side*1.077,-.137,-.047);
@@ -177,6 +208,7 @@ export function createHead(parent,c){
   }
   const wrap=c.headwear==='keski'?keski:parna;
   wrap(head,c.headwearColour);
+  fitWrap(head.getObjectByName(c.headwear),c.headwearColour);
   const hair=facialHair(head,c),lips=mouth(head,skin);
   return (time,mood,active,options)=>{
     const f=solveFace(time,mood,active,options);
