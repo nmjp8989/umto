@@ -4,7 +4,7 @@ import {builds} from './builds.js?v=19';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=19';
+import {character} from './body.js?v=20';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys as baseKeys} from './identities.js';
@@ -76,7 +76,7 @@ if(female){
   el('beardRow').parentElement.hidden=true;
 }
 const storage='umto.3d.'+preset.id+'.1';
-const dumallas={dumalla:'Classic dumalla',dumallaSlant:'Slanted dumalla',dumallaTall:'Tall dumalla',dumallaRound:'Round dumalla'};
+const dumallas={dumalla:'Classic dumalla',dumallaSlant:'Side slant',dumallaBack:'Back slant',dumallaTall:'Tall dumalla',dumallaRound:'Round dumalla'};
 const isDumalla=id=>Object.hasOwn(dumallas,id);
 const hats=el('headwear');
 const anchor=[...hats.options].find(o=>o.value===(female?'keski':'parnaCasual'));
@@ -539,7 +539,7 @@ function browse(key,title){
         const [x,h,z,width]=focus;
         const target=head.localToWorld(new T.Vector3(x,h,z));
         const d=width*2.1*Math.max(head.scale.x,head.scale.y);
-        lens.position.copy(target).add(new T.Vector3(key==='ears'?.8:key==='noses'?.52:0,0,1).normalize().multiplyScalar(d));
+        lens.position.copy(target).add(new T.Vector3(key==='headwear'&&value==='dumallaBack'?1.8:key==='ears'?.8:key==='noses'?.52:0,0,1).normalize().multiplyScalar(d));
         lens.lookAt(target);
       }
       previewRenderer.render(stage,lens);

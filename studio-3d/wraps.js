@@ -41,6 +41,7 @@ const cuts={
   vPagg:['punjabiTurban',1.35,1.91,1.04],
   patialaDastaar:['patialaDastaar',1.38,1.95,.78],
   dumallaSlant:['dumalla',1.26,2.24,.62],
+  dumallaBack:['dumalla',1.26,2.24,.62],
   dumallaTall:['dumalla',1.21,2.56,.65],
   dumallaRound:['dumalla',1.34,1.91,.61],
   turban:['dastaar',1.33,1.78,.7],
@@ -51,7 +52,7 @@ const cuts={
 };
 function sculpt(wrap,color,id,look){
   const [source,width,height,rise]=cuts[id],v=id==='vPagg';
-  const royal=id==='patialaDastaar',dum=source==='dumalla',slant=id==='dumallaSlant';
+  const royal=id==='patialaDastaar',dum=source==='dumalla',slant=id==='dumallaSlant',rear=id==='dumallaBack';
   const rows=outlines[source].map(([r,c],i)=>[i/20,r*width,r*1.21,c*width*(royal?.56:v?.2:1)]);
   // Tuck the lower rim inward before closing it. A flat triangle fan across
   // a V-shaped rim otherwise leaves a strip of cloth across the fifty.
@@ -65,9 +66,14 @@ function sculpt(wrap,color,id,look){
     const back=Math.max(0,-Math.cos(u));
     const front=(v||royal)?Math.max(0,1-Math.abs(x)/(v?.56:.75))*f:f*f;
     const edge=rise*front-.32*back;
-    const lean=slant?.29*x*Math.sin(Math.PI*t)**.7:0;
-    const y=.36+height*t+edge*(1-t)+lean;
-    const skew=dum?(slant?.42:id==='dumallaRound'?.045:.16)*x:source==='keskiCross'?.23*x*Math.cos(t*12):.045*x;
+    // Pin the lower wrap to the skull. Above the temples, taper out the
+    // forehead-to-nape slope before tilting the crown about a single axis.
+    const lift=T.MathUtils.smoothstep(t,.11,.93);
+    const axis=slant?x:rear?-Math.cos(u):0;
+    const lean=-.19*axis*Math.sin(Math.PI*t);
+    const level=(slant||rear)?T.MathUtils.smoothstep(t,.07,.64):0;
+    const y=.36+height*t+edge*(1-t)*(1-level)+lean;
+    const skew=dum?(slant?-.28:rear?0:id==='dumallaRound'?.045:.16)*x:source==='keskiCross'?.23*x*Math.cos(t*12):.045*x;
     let phase=(y-.46*front-skew)*(dum?4.65:5.9);
     if(v)phase=(y-1.4+Math.abs(p[0])*(x<0?1.16:.85)*f)*5.1;
     if(royal){
@@ -82,7 +88,8 @@ function sculpt(wrap,color,id,look){
     const tuck=v||royal?Math.min(1,step*21):1;
     const nape=back*back*(1-t)**4;
 
-    p[0]+=ridge*x+(slant?.29*t*t:0);
+    p[0]+=ridge*x+(slant?.56*lift:0);
+    if(rear)p[2]-=.61*lift;
     p[1]=y-wrap.position.y-(1-tuck)*.08-.09*nape;
     p[2]+=(ridge+.075*f*(1-t))*Math.cos(u)+.048*nape;
   },168);

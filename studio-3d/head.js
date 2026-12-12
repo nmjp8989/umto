@@ -1,4 +1,4 @@
-import {hasProfile,wrappedStyle} from './wraps.js?v=19';
+import {hasProfile,wrappedStyle} from './wraps.js?v=20';
 import {haircut,dastar,styledMoustache} from './grooming.js?v=19';
 import {spectacles,earrings} from './accessories.js?v=19';
 import {portrait} from './portrait.js?v=8';

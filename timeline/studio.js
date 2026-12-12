@@ -1754,7 +1754,7 @@ try {
   Object.assign(actions, interactions);
   if(models.size){
     try{
-      ({modelView}=await import('./models.js?v=19'));
+      ({modelView}=await import('./models.js?v=20'));
       if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL 2 required');
     }catch(error){
       console.warn('3D looks unavailable',error);
