@@ -282,16 +282,23 @@ el('photo').onclick=()=>{
 sync();
 
 // Render options on demand in a separate scene so browsing never resets the pose.
-const gallery=document.createElement('dialog');
+const gallery=document.createElement('section');
 gallery.id='assets';
-gallery.innerHTML='<div><h2 id="assetTitle"></h2><button type="button">Close</button></div><section></section>';
-gallery.setAttribute('aria-labelledby','assetTitle');
-document.body.append(gallery);
-gallery.querySelector('button').onclick=()=>gallery.close();
-const grid=gallery.querySelector('section');
-let previewRenderer,previewTask;
-gallery.onclose=()=>cancelAnimationFrame(previewTask);
+gallery.innerHTML='<div id="categories" role="group" aria-label="Asset categories"></div><h2 id="assetTitle"></h2><div id="assetGrid" aria-labelledby="assetTitle"></div>';
+document.querySelector('aside .identity').after(gallery);
+const grid=el('assetGrid');
+el('colors').parentElement.hidden=true;
+gallery.append(el('colors'));
+if(female)gallery.append(el('colourways'));
+let previewRenderer,previewTask,activeAsset;
+function markChoice(){
+  for(const button of grid.children)button.setAttribute('aria-pressed',button.dataset.value===el(activeAsset).value);
+}
 function browse(key,title){
+  cancelAnimationFrame(previewTask);
+  activeAsset=key;
+  for(const tab of el('categories').children)tab.setAttribute('aria-pressed',tab.dataset.key===key);
+  if(female)el('colourways').hidden=key!=='suit';
   const select=el(key);
   el('assetTitle').textContent=title;
   grid.replaceChildren();
@@ -299,25 +306,26 @@ function browse(key,title){
   for(const option of select.options){
     if(option.disabled)continue;
     const button=document.createElement('button'),image=new Image();
+    button.dataset.value=option.value;
     image.alt='';
     button.append(image,option.textContent);
     button.setAttribute('aria-pressed',String(option.selected));
     button.onclick=()=>{
       select.value=option.value;
       select.dispatchEvent(new Event('change',{bubbles:true}));
-      gallery.close();
+      markChoice();
     };
     grid.append(button);
     queue.push([option.value,image]);
   }
-  gallery.showModal();
+
   grid.scrollTop=0;
   previewRenderer??=new T.WebGLRenderer({alpha:true,antialias:true});
   previewRenderer.setSize(200,200,false);
   const stage=new T.Scene(),lens=new T.PerspectiveCamera(28,1,.1,100);
   for(const light of scene.children)if(light.isLight)stage.add(light.clone());
   function next(){
-    if(!gallery.open||!queue.length)return;
+    if(!queue.length)return;
     const [value,image]=queue.shift();
     const look={...config,[key]:value};
     if(key==='cut'||key==='hair')look.headwear='none';
@@ -337,17 +345,27 @@ function browse(key,title){
   }
   previewTask=requestAnimationFrame(next);
 }
-for(const key of selectors){
-  if(key==='finish')continue;
-  const select=el(key),label=select.parentElement;
+const categories=[
+  ['headwear','Wraps','M3 16V11a9 9 0 0 1 18 0v5l-9-4z M4 8l8 4 8-4 M6 5l6 3 6-3'],
+  [female?'hair':'cut','Hair','M3 16V11a9 9 0 0 1 18 0v5l-5-7Q12 14 3 16Z'],
+  ...female?[]:[
+    ['beard','Beard','M4 6l4 5h8l4-5v7q0 6-8 9-8-3-8-9z M10 15h4'],
+    ['moustache','Stache','M12 10C7 4 7 16 2 11Q4 20 12 14Q20 20 22 11C17 16 17 4 12 10Z']
+  ],
+  [female?'suit':'top',female?'Suits':'Tops','M8 3q4 5 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5Z'],
+  ['bodyType','Body','M9 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M4 21v-6q0-5 8-5t8 5v6Z']
+];
+for(const [key,name,path] of categories){
+  const label=el(key).parentElement;
   const title=label.firstChild.textContent.trim();
-  const button=document.createElement('button');
-  button.className='browseAssets';
-  button.textContent='▦ View styles';
-  button.setAttribute('aria-label','Browse '+title);
-  button.onclick=()=>browse(key,title);
-  const cell=document.createElement('div');
-  cell.style.minWidth='0';
-  label.replaceWith(cell);
-  cell.append(label,button);
+  label.hidden=true;
+  if(label.parentElement.classList.contains('parts'))label.parentElement.hidden=true;
+  const tab=document.createElement('button');
+  tab.dataset.key=key;
+  tab.title=title;
+  tab.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'+name;
+  tab.onclick=()=>browse(key,title);
+  el('categories').append(tab);
 }
+el('reset').addEventListener('click',()=>el('categories').firstChild.click());
+el('categories').firstChild.click();

@@ -73,12 +73,16 @@ aside [hidden]{display:none}
 #traits>div{margin:10px 0}
 #traits output{width:38px;text-align:right}
 #traits input[type=checkbox]{width:14px;margin:0;accent-color:#235648}
-.browseAssets{font-size:12px;padding:5px 7px;margin-top:4px;background:#edf3ee;color:#235447}
-#assets{width:min(640px,94vw);padding:16px;border:none;border-radius:18px;color:inherit}
-#assets::backdrop{background:#10271f88}
-#assets>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-#assets h2{margin:0;font-size:18px}
-#assets section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,42%),1fr));gap:9px;max-height:70dvh;overflow:auto;padding:4px}
-#assets section button{padding:5px 4px 9px;white-space:normal;background:#f4f2eb;border:2px solid transparent}
-#assets section button:hover,#assets section [aria-pressed=true]{border-color:#27604e;background:#e3f0e9}
-#assets img{display:block;width:100%;aspect-ratio:1;margin-bottom:5px}
+@media(min-width:781px){main{grid-template-columns:minmax(0,1fr) clamp(350px,32vw,420px)}}
+#categories{display:flex;gap:3px;background:#eff3f0;padding:4px;border-radius:13px;margin-bottom:14px}
+#categories button{flex:1;min-width:0;padding:7px 0;font-size:10px}
+#categories svg{display:block;width:22px;margin:0 auto 4px}
+#categories button[aria-pressed=true]{background:#20493e;color:white}
+#assetGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:36dvh;overflow:auto;padding:3px}
+#assetGrid button{padding:2px 2px 6px;white-space:normal;background:#f7f3eb;border:2px solid transparent;font-size:11px}
+#assetGrid button:hover,#assetGrid button[aria-pressed=true]{border-color:#27604e;background:#e3f0e9}
+#assetGrid img{display:block;width:100%;aspect-ratio:1;margin-bottom:4px}
+#assets #colors{margin:12px 0;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#assets #colors label{padding:4px;gap:4px;font-size:11px;overflow-wrap:anywhere}
+#assets input[type=color]{flex:none;width:21px;height:21px}
+@media(max-width:780px){.stage{height:46dvh;min-height:280px}#assetGrid{max-height:28dvh}}
