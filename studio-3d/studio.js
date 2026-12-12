@@ -4,7 +4,7 @@ import {builds} from './builds.js?v=19';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=20';
+import {character} from './body.js?v=21';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys as baseKeys} from './identities.js';
@@ -328,7 +328,7 @@ function draw(now){
   model.pose(now/1000,acting.name,motion||walk,{...acting.sample(now),walk,action,folded:folded&&!hands});
   const b=model.dimensions;
   if(angle>180||angle< -180)angle=T.MathUtils.euclideanModulo(angle+180,360)-180;
-  const y=hands?b.wristY-.31:portrait?(female?7.056:7.86)+b.rise:4.92+b.rise*.5;
+  const y=hands?b.wristY-.31:portrait?b.headY-(female?.535:.26):4.92+b.rise*.5;
   const x=hands?-b.wristX:0;
   const z=hands?.32:0;
   const distance=(hands?5.6*Math.max(1,b.arm):portrait?(female?11.54:13.4):26.8+2.5*b.rise)*Math.max(1,(hands?.58:portrait?.665:.48)/camera.aspect)/zoom;
@@ -492,7 +492,7 @@ function browse(key,title){
       const sample=character(stage,look);
       try{
         sample.pose(0,'Smile',false);
-        const y=(look.female?7.42:8.06)+sample.dimensions.rise;
+        const y=sample.dimensions.headY-(look.female?.171:.06);
         lens.position.set(1,y,9.6);lens.lookAt(0,y,0);
         previewRenderer.render(stage,lens);
         img.src=previewRenderer.domElement.toDataURL();
@@ -515,7 +515,7 @@ function browse(key,title){
     try{
       sample.pose(0,'Rest',false);
       const full=['suit','bodyType','top','bottom','footwear','kara','necklace'].includes(key);
-      const y=full?4.9+sample.dimensions.rise*.5:(female?7.42:8.06)+sample.dimensions.rise;
+      const y=full?4.9+sample.dimensions.rise*.5:sample.dimensions.headY-(female?.171:.06);
       const distance=key==='beard'?9.3:shapes?6.45:full?24+sample.dimensions.rise*2:9.8;
       lens.position.set(distance*(key==='noses'?.65:.18),y+.15,distance);
       lens.lookAt(0,y,0);

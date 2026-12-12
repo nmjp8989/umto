@@ -1,5 +1,5 @@
 import {jewellery,kara} from './accessories.js?v=19';
-import {fittedTop,topSleeve} from './tops.js?v=19';
+import {fittedTop,topSleeve,neckline} from './tops.js?v=21';
 import {bindElbow} from './elbow.js';
 import {shoulderDrape} from './folds.js?v=8';
 import {kameez,salwar,jutti,sleeves} from './suits.js?v=8';
@@ -99,7 +99,7 @@ function vest(parent,c,b){
       oval(pouch,'#cbab70',0,y+.137,.121,.049,.049,.02);
     }
   }
-  loft(torso,c.skinColour,[[5.89,.445,.396],[6.36,.436,.436],[7.34,.534,.491]]);
+  neckline(torso,c,true);
   loft(torso,'#364438',[[5.955,.709,.597],[6.202,.582,.528],[6.325,.472,.45]]);
   fitVest(torso,b);
 }
@@ -158,7 +158,8 @@ export function character(scene,c){
   jewellery(upper,c,b);
   const face=createHead(root,c,b);
   const head=root.getObjectByName('head');
-  head.position.y+=b.rise;
+  const headY=8.12+b.rise-(c.female?.529:c.youth==='teen'?.46:0);
+  head.position.y=headY;
   if(c.finish==="toon")shadeCharacter(root,c.female);
   else root.traverse(item=>{
     if(!item.isMesh)return;
@@ -176,7 +177,7 @@ export function character(scene,c){
       };
     }
   });
-  return {root,dimensions:b,pose(time,mood,active,options){
+  return {root,dimensions:{...b,headY},pose(time,mood,active,options){
     const breath=active?Math.sin(time*2.1):0;
     const phase=active&&options?.walk?time*5.55:null;
     const stride=phase===null?0:Math.sin(phase);
@@ -188,7 +189,7 @@ export function character(scene,c){
     const bob=.045*stride*stride+(dance?.092*beat*beat:0);
     upper.position.y=.021*breath-bob;
     upper.rotation.y=.045*stride+(dance?.21*beat:0);
-    head.position.y=8.12+b.rise-bob-(c.female?.529:0);
+    head.position.y=headY-bob;
     for(const [i,{shoulder,wrist,elbow}] of arms.entries()){
       const close=c.female&&options?.folded&&!options.walk?1:0;
       elbow?.(close);

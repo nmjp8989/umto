@@ -2,6 +2,18 @@ import {group,loft,oval,shade} from './geometry.js?v=3';
 import {fitVest} from './builds.js?v=8';
 import {sleeves} from './suits.js?v=8';
 
+// Coordinates are relative to the unscaled shirt. fitVest fits the collar
+// to the torso while the upper neck stays aligned with the jaw.
+export function neckline(parent,c,vest=false){
+  const rows=c.youth==='teen'?[
+    [6.05,.45,.398],[6.22,.476,.417],[6.32,.408,.37,0,-.013],
+    [6.48,.342,.332,0,-.045],[6.61,.351,.345,0,-.052],
+    [6.8,.437,.405,0,-.051],[7.07,.493,.45,0,-.034]
+  ]:[[vest?5.89:5.98,.445,.396],[6.36,.436,.436],[7.34,.534,.491]];
+  const skin=loft(parent,c.skinColour,rows);
+  if(!vest||c.youth==='teen')skin.name='neck skin';
+}
+
 export function fittedTop(parent,c,b){
   const top=group(parent,'fitted top'),color=c.shirtColour,kurta=c.top==='kurta';
   const hem=kurta?2.58:3.88;
@@ -13,7 +25,7 @@ export function fittedTop(parent,c,b){
       p[0]+=w*Math.sin(a);p[2]+=w*Math.cos(a);
     });
   shell.name='fitted shell';
-  loft(top,c.skinColour,[[5.98,.445,.396],[6.36,.436,.436],[7.34,.534,.491]]).name='neck skin';
+  neckline(top,c);
   const trim=shade(color,.68);
   loft(top,trim,[[6.145,.66,.55],[6.246,.572,.499],[kurta?6.41:6.29,.483,.475]]);
   if(kurta){
