@@ -6,7 +6,7 @@
 <title>Umto · 3D Character Studio</title>
 <link rel="stylesheet" href="studio.css?v=9">
 <script src="../characters/malkiat.js"></script>
-<script type="module" src="studio.js?v=9"></script>
+<script type="module" src="studio.js?v=10"></script>
 </head>
 <body>
 <header><strong>umto<span>.</span></strong><nav><a id="flat" href="../">2D Studio</a><a aria-current="page" href="./">3D Studio</a><a href="../timeline/">Timeline</a></nav><button id="save">Save look</button></header>
@@ -52,8 +52,13 @@
 </details>
 </section>
 <section class="parts">
-<label>Headwear<select id="headwear"><option value="parna">Parna</option><option value="keski">Round keski</option></select></label>
-<label id="beardRow">Beard<select id="beard"><option value="bushyReference">Bushy full</option><option value="tapered">Tapered</option></select></label>
+<label>Headwear<select id="headwear"><option value="none">Hair only</option><option value="turban">Peaked dastar</option><option value="parna">Parna</option><option value="keski">Round keski</option></select></label>
+<label>Hairstyle<select id="cut"><option value="" disabled>Covered</option><option value="crop">Short crop</option><option value="swept">Side sweep</option><option value="curls">Curls</option><option value="bald">Bald</option></select></label>
+<label id="beardRow">Beard<select id="beard"><option value="none">Clean-shaven</option><option value="stubble">Stubble</option><option value="trimmed">Close trim</option><option value="rounded">Rounded</option><option value="bushyReference">Bushy full</option><option value="tapered">Tapered</option></select></label>
+</section>
+<section id="menswear" class="parts">
+<label>Moustache<select id="moustache"><option value="none">None</option><option value="pencil">Pencil</option><option value="handlebar">Handlebar</option><option value="fullParted">Full parted</option></select></label>
+<label>Top<select id="top"><option value="vest">Utility vest</option><option value="tee">Crew T-shirt</option><option value="kurta">Long kurta</option></select></label>
 </section>
 <section id="designer"><h2>Face designer</h2>
 <label>Preset<select id="identity"></select></label>

@@ -3,7 +3,7 @@ import {builds} from './builds.js?v=8';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=9';
+import {character} from './body.js?v=10';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys} from './identities.js';
@@ -13,7 +13,7 @@ const female=params.get('character')===simran.id;
 const preset=female?simran:globalThis.UmtoMalkiat;
 const types=female?femaleBuilds:builds;
 const keys=female?['skinColour','headwearColour','hairColour','shirtColour','trouserColour','shoeColour','keskiColour','trimColour']:globalThis.UmtoPaletteKeys;
-const selectors=['headwear','finish','bodyType',...(female?['suit','hair']:['beard'])];
+const selectors=['headwear','finish','bodyType',...(female?['suit','hair']:['beard','cut','moustache','top'])];
 el('character').value=preset.id;
 el('character').onchange=e=>{
   const next=new URL(location.href);
@@ -21,6 +21,7 @@ el('character').onchange=e=>{
   location.assign(next);
 };
 if(female){
+  el('menswear').hidden=true;
   el('wardrobe').hidden=false;
   el('folded').hidden=false;
   el('movement').children[1].textContent='Walk';
@@ -38,12 +39,12 @@ if(female){
   el('beardRow').hidden=true;
   const covering=el('headwear');
   covering.replaceChildren();
-  for(const [id,label] of [['none','Hair only'],['chunni','Chunni'],['keski','Keski'],['layered','Keski + chunni']])covering.add(new Option(label,id));
+  for(const [id,label] of [['none','Hair only'],['shoulders','Shoulder chunni'],['chunni','Chunni'],['keski','Keski'],['layered','Keski + chunni']])covering.add(new Option(label,id));
   el('wardrobe').prepend(covering.parentElement);
   el('beardRow').parentElement.hidden=true;
 }
 const storage='umto.3d.'+preset.id+'.1';
-const defaults={...Object.fromEntries(Object.keys(labels).map(k=>[k,0])),id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
+const defaults={cut:'swept',top:'vest',...Object.fromEntries(Object.keys(labels).map(k=>[k,0])),id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
 const config={...defaults};
 const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],eyeSpacing:['Eye spacing',-100,100],noseBridge:['Nose bridge',-100,100],cheekbones:['Cheekbones',-100,100],asymmetry:['Asymmetry',-100,100],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
 for(const [key,label] of Object.entries(labels))ranges[key]=[label,key==='ageDetail'?0:-100,100];
@@ -102,7 +103,10 @@ function update(){
   el('buildName').textContent=types[config.bodyType].label;
   if(female){
     el('outfit').textContent=el('suit').selectedOptions[0].textContent;
-    el('hair').value=config.headwear==='none'?config.hair:'';
+    el('hair').value=['none','shoulders'].includes(config.headwear)?config.hair:'';
+  }else{
+    el('cut').value=config.headwear==='none'?config.cut:'';
+    el('outfit').textContent=el('top').selectedOptions[0].textContent+(config.top==='kurta'?' · Plain trousers':' · Cargo trousers');
   }
   const link=new URL('../',location.href);
   link.searchParams.set('character',preset.id);
@@ -182,16 +186,19 @@ el('storeFace').onclick=()=>{
 for(const [i,key] of keys.entries()){
   const row=document.createElement('label'),input=document.createElement('input');
   Object.assign(input,{type:'color',id:key});
-  row.append(input,(female?['Skin','Chunni','Hair','Kameez','Bottoms','Jutti','Keski','Embroidery']:['Skin','Headwear','Beard','Vest','Trousers','Boots'])[i]);
+  row.append(input,(female?['Skin','Chunni','Hair','Kameez','Bottoms','Jutti','Keski','Embroidery']:['Skin','Headwear','Hair & beard','Top','Trousers','Boots'])[i]);
   input.oninput=()=>{config[key]=input.value;update()};
   el('colors').append(row);controls[key]=input;
 }
 for(const key of selectors){
   controls[key]=el(key);
   el(key).onchange=event=>{config[key]=event.target.value;
-    if(key==='hair'){config.headwear='none';el('headwear').value='none'}
-    if(key==='bodyType'||key==='suit')el('framing').children[0].click();
-    if(key==='hair'||key==='headwear')el('framing').children[1].click();
+    if(key==='cut'||(key==='hair'&&config.headwear!=='shoulders')){config.headwear='none';el('headwear').value='none'}
+    if(key==='bodyType'||key==='suit'||key==='top')el('framing').children[0].click();
+    if(['hair','cut','beard','moustache','headwear'].includes(key))el('framing').children[1].click();
+    if(key==='beard'&&config.beard==='none'){
+      config.moustache='none';el('moustache').value='none';
+    }
     update()};
 }
 controls.watch=el('watch');

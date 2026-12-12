@@ -1,3 +1,4 @@
+import {haircut,dastar,styledMoustache} from './grooming.js';
 import {portrait,jhumka} from './portrait.js?v=8';
 import {coiffure,chunni} from './drape.js?v=8';
 import {beardLayers,moustacheLayers} from './hair.js';
@@ -86,6 +87,8 @@ function deformation(mesh,weights){
 function skinMotion(face,c){
   const colors=new Float32Array(face.geometry.attributes.position.count*3);
   const base=new T.Color(c.skinColour),warm=new T.Color(c.female?'#d05949':'#b24739');
+  const closeCut=!c.female&&['stubble','trimmed'].includes(c.beard);
+  const pigment=new T.Color(c.beardColour||'#211918');
   const move=deformation(face,(x,y,z,i)=>{
     const front=clamp(z*3);
     const cheek=front*Math.exp(-(((Math.abs(x)-.61)/.3)**2+((y+.175)/.205)**2));
@@ -102,8 +105,16 @@ function skinMotion(face,c){
     const underNose=c.female?front*Math.exp(-((x/.189)**2+((y+.335)/.052)**2)):0;
     const age=(c.ageDetail||0)*front;
     const hollow=Math.exp(-(((Math.abs(x)-.46)/.29)**2+((y+.067)/.083)**2));
-    base.clone().lerp(warm,cheek*.34+bridge*.11+temple*.08)
-      .multiplyScalar(1-age*(.24*hollow+.14*temple)-.14*browShadow-.06*temple-.44*socket-.2*underNose).toArray(colors,3*i);
+    const tone=base.clone().lerp(warm,cheek*.34+bridge*.11+temple*.08)
+      .multiplyScalar(1-age*(.24*hollow+.14*temple)-.14*browShadow-.06*temple-.44*socket-.2*underNose);
+    if(closeCut){
+      const a=Math.abs(x),short=c.beard==='trimmed';
+      const line=-.754+.62*a*a+(short?.085:0);
+      const density=clamp((line-y)*14)*clamp((z+.19)*6)*clamp((Math.hypot(x,(y+.59)*2)-.31)*9);
+      const grain=.5+.5*Math.sin(i*271.17+Math.sin(i*3.01)*17);
+      tone.lerp(pigment,density*(short?.95+.05*grain:.415+.27*grain));
+    }
+    tone.toArray(colors,3*i);
     if(z<0)return;
     return (f,p,i,x,y,z)=>{
       const lift=f.sides[side].cheek;
@@ -122,54 +133,60 @@ function skinMotion(face,c){
 
 function facialHair(head,c){
   const jaw=group(head,'jaw',0,-.48,0),color=c.beardColour;
-  const beard=group(jaw,c.beard);
-  const tapered=c.beard==='tapered';
-  // Change length below the mouth. Scaling the whole beard pulls the
-  // upper edge off the cheeks or up over the lower lip on short beards.
-  const length=c.beardLength*(tapered?1.17:1);
-  const profile=[[-1.29,.035,.03,0,.46],[-1.224,.36,.32,0,.438],[-1.05,.685,.597,0,.385],[-.76,.962,.799,0,.264],[-.46,1.068,.887,0,.216],[-.16,1.075,.857,0,.178],[.045,1.027,.811,0,.136],[.155,.981,.788,0,.111]];
-  // The hairline dips below the lip in front and climbs to the ears.
-  const surface=loft(beard,color,profile,(p,u,t)=>{
-    const s=Math.sin(u),co=Math.cos(u);
-    const ripple=.025*Math.sin(19*u+1.8*t)+.018*Math.sin(31*u-2*t)+.01*Math.cos(47*u);
-    const back=Math.max(0,-co);
-    if(tapered)p[0]*=1-.51*(1-t)**1.3;
-    p[0]+=ripple*s*(1-.78*t**4);
-    p[2]+=ripple*co+.48*back**1.6+.082*Math.max(0,co)*t**3;
-    p[1]+=.19*back;
-    p[1]+=t*t*t*(.39*s*s-.437*Math.max(0,co)**4-.09);
-    // Roll the top edge back into the jaw so the cap stays inside the face.
-    if(t>.935)p[2]-=.13*Math.max(0,co)*((t-.935)/.065)**2;
-  },128);
-  beardLayers(beard,surface,color,128);
   const movements=[];
-  beard.traverse(part=>{
-    if(!part.isMesh)return;
-    movements.push(deformation(part,(x,y,z)=>{
-      const free=clamp((-y-.27)*1.05)**2;
-      const extension=(length-1)*Math.min(0,y+.36);
-      const hinge=clamp((z+.04)*.96)*clamp((.22-y)*1.72);
-      const root=clamp(1-Math.abs(y+.19)*2.2)*clamp(z);
-      const side=x>0?1:0;
-      return (f,p,i,x,y,z)=>{
-        const drop=f.open*hinge;
-        p.setXYZ(i,x*(1+.123*(c.jawWidth||0)*clamp(-y*2))+free*f.sway,y+extension-.09*(c.chinLength||0)*free-.213*drop+free*f.lag+.037*root*f.sides[side].smile,
-          z+free*f.lag*.63+drop*(.091*y+.022)-.04*root*drop);
-      };
-    }));
-  });
-  for(const side of [-1,1]){
-    // Sideburns are anchored to the temples, independent of jaw motion.
-    const temple=group(head,'sideburn');
-    temple.scale.x=side;
-    loft(temple,color,[[-.49,.055,.104,.974,.258],[-.31,.103,.228,1.002,.258],
-      [-.09,.08,.177,1.009,.227],[.095,.071,.13,1.01,.203],
-      [.28,.069,.139,1.005,.2],[.46,.048,.115,.98,.188]],
-      (p,u,t)=>{
-        p[0]-=.23*(p[2]-.205)+.006*Math.cos(12*u+4*t);
-      },48);
+  const full=['tapered','bushyReference','rounded'].includes(c.beard);
+  if(full){
+    const beard=group(jaw,c.beard);
+    const tapered=c.beard==='tapered';
+    // Change length below the mouth. Scaling the whole beard pulls the
+    // upper edge off the cheeks or up over the lower lip on short beards.
+    const length=(c.beardLength||1)*(tapered?1.17:c.beard==='rounded'?.62:1);
+    const profile=[[-1.29,.035,.03,0,.46],[-1.224,.36,.32,0,.438],[-1.05,.685,.597,0,.385],[-.76,.962,.799,0,.264],[-.46,1.068,.887,0,.216],[-.16,1.075,.857,0,.178],[.045,1.027,.811,0,.136],[.155,.981,.788,0,.111]];
+    // The hairline dips below the lip in front and climbs to the ears.
+    const surface=loft(beard,color,profile,(p,u,t)=>{
+      const s=Math.sin(u),co=Math.cos(u);
+      const ripple=.025*Math.sin(19*u+1.8*t)+.018*Math.sin(31*u-2*t)+.01*Math.cos(47*u);
+      const back=Math.max(0,-co);
+      if(c.beard==='rounded')p[0]*=1-.23*(1-t)**2;
+      if(tapered)p[0]*=1-.51*(1-t)**1.3;
+      p[0]+=ripple*s*(1-.78*t**4);
+      p[2]+=ripple*co+.48*back**1.6+.082*Math.max(0,co)*t**3;
+      p[1]+=.19*back;
+      p[1]+=t*t*t*(.39*s*s-.437*Math.max(0,co)**4-.09);
+      // Roll the top edge back into the jaw so the cap stays inside the face.
+      if(t>.935)p[2]-=.13*Math.max(0,co)*((t-.935)/.065)**2;
+    },128);
+    beardLayers(beard,surface,color,128);
+    beard.traverse(part=>{
+      if(!part.isMesh)return;
+      movements.push(deformation(part,(x,y,z)=>{
+        const free=clamp((-y-.27)*1.05)**2;
+        const extension=(length-1)*Math.min(0,y+.36);
+        const hinge=clamp((z+.04)*.96)*clamp((.22-y)*1.72);
+        const root=clamp(1-Math.abs(y+.19)*2.2)*clamp(z);
+        const side=x>0?1:0;
+        return (f,p,i,x,y,z)=>{
+          const drop=f.open*hinge;
+          p.setXYZ(i,x*(1+.123*(c.jawWidth||0)*clamp(-y*2))+free*f.sway,y+extension-.09*(c.chinLength||0)*free-.213*drop+free*f.lag+.037*root*f.sides[side].smile,
+            z+free*f.lag*.63+drop*(.091*y+.022)-.04*root*drop);
+        };
+      }));
+    });
+    for(const side of [-1,1]){
+      // Sideburns are anchored to the temples, independent of jaw motion.
+      const temple=group(head,'sideburn');
+      temple.scale.x=side;
+      loft(temple,color,[[-.49,.055,.104,.974,.258],[-.31,.103,.228,1.002,.258],
+        [-.09,.08,.177,1.009,.227],[.095,.071,.13,1.01,.203],
+        [.28,.069,.139,1.005,.2],[.46,.048,.115,.98,.188]],
+        (p,u,t)=>{
+          p[0]-=.23*(p[2]-.205)+.006*Math.cos(12*u+4*t);
+        },48);
+    }
+  }
+  if(c.moustache!=='none')for(const side of [-1,1]){
     const m=group(head,'fullParted');
-    const locks=[
+    const locks=['pencil','handlebar'].includes(c.moustache)?[styledMoustache(m,c,side)]:[
       stroke(m,color,[[side*.005,-.427,1.084],[side*.122,-.416,1.112],[side*.299,-.456,1.043],[side*.476,-.467,.952],[side*.632,-.402,.83]],.093,.065),
       moustacheLayers(m,color,side)
     ];
@@ -190,7 +207,7 @@ export function createHead(parent,c,b){
   head.scale.set(c.faceWidth*c.headSize/98,c.headSize/98,c.headSize/98);
   const skin=c.skinColour;
   if(c.female)head.scale.multiplyScalar(.78);
-  const face=c.female?portrait(head,c):loft(head,skin,[[-1.1,.12,.19,0,.18],[-.98,.578,.65,0,.11],[-.75,.862,.849,0,.063],[-.43,1.004,.98,0,.014],[-.19,1.065,1.002],[.122,1.039,.978],[.61,1.044,.995],[1.03,.93,.826],[1.36,.54,.55],[1.46,.05,.05]],null,100);
+  const face=c.female?portrait(head,c):loft(head,skin,[[-1.1,.12,.22,0,.52],[-.98,.55,.59,0,.286],[-.75,.862,.849,0,.063],[-.43,1.004,.98,0,.014],[-.19,1.065,1.002],[.122,1.039,.978],[.61,1.044,.995],[1.03,.93,.826],[1.36,.54,.55],[1.46,.05,.05]],null,100);
   // Reshape the resting rings before capturing animation weights.
   const points=face.geometry.attributes.position;
   for(let i=0;i<points.count;i++){
@@ -231,12 +248,15 @@ export function createHead(parent,c,b){
       const cap=head.getObjectByName('keski');
       fitWrap(cap,c.keskiColour);
       if(c.headwear==='layered')cap.scale.set(.973,.934,.954);
-    }else cloth=coiffure(head,c);
+    }else cloth=coiffure(head,c.headwear==='shoulders'?{...c,headwear:'none'}:c);
     if(['layered','chunni'].includes(c.headwear))cloth=chunni(head,c,b);
   }else{
-    const wrap=c.headwear==='keski'?keski:parna;
+    if(c.headwear==='none')haircut(head,c);
+    else{
+    const wrap=c.headwear==='turban'?dastar:c.headwear==='keski'?keski:parna;
     wrap(head,c.headwearColour);
     fitWrap(head.getObjectByName(c.headwear),c.headwearColour);
+    }
     hair=facialHair(head,c);
   }
   const lips=mouth(head,skin,c.female,c);

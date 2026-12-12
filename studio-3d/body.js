@@ -1,12 +1,13 @@
+import {fittedTop,topSleeve} from './tops.js';
 import {bindElbow} from './elbow.js';
 import {shoulderDrape} from './folds.js?v=8';
 import {kameez,salwar,jutti,sleeves} from './suits.js?v=8';
 import {proportions,fitVest} from './builds.js?v=8';
-import {shadeCharacter} from './toon.js?v=8';
+import {shadeCharacter} from './toon.js?v=10';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=8';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=9';
+import {createHead} from './head.js?v=10';
 
 function lowerBody(parent,c,b){
   const root=group(parent,'lower body');
@@ -18,7 +19,7 @@ function lowerBody(parent,c,b){
     const pivot=group(root,'hip',s*.555,3.57,0);
     const leg=group(pivot,'cargo',0,-3.57,0);
     const thigh=c.female?salwar(leg,c,s):loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
-    if(!c.female){
+    if(!c.female&&c.top!=='kurta'){
       const pocket=group(leg,'cargo pocket',s*.31,2.7,.38);
       pocket.rotation.y=s*.62;
       patch(pocket,shade(pants,.92),0,0,0,.43,.48,.061);
@@ -107,9 +108,10 @@ function arm(parent,s,c,b){
       p[0]+=(v.x-p[0])*blend;p[1]+=(v.y-p[1])*blend;p[2]+=(v.z-p[2])*blend;
     });
   sleeve.name='arm skin';
-  if(c.female){
+  const fitted=!c.female&&['tee','kurta'].includes(c.top);
+  if(c.female||fitted){
     // Tuck the covered part into the sleeve, leaving the exposed wrist unchanged.
-    const p=sleeve.geometry.attributes.position,cuff=c.suit==='patiala'?-.88:-1.78;
+    const p=sleeve.geometry.attributes.position,cuff=c.suit==='patiala'||c.top==='tee'?-.88:-1.78;
     for(let i=0;i<p.count;i++){
       const y=p.getY(i),w=.48*T.MathUtils.smoothstep(y,cuff-.015,cuff+.14);
       const center=s*Math.min(.23,.22*Math.abs(y));
@@ -119,6 +121,7 @@ function arm(parent,s,c,b){
     sleeve.geometry.computeVertexNormals();
   }
   if(c.female)sleeves(shoulder,c,s);
+  else if(fitted)topSleeve(shoulder,c,s);
   else{
     loft(shoulder,'#36463f',[[-.475,.352,.383,s*.152],[-.391,.38,.4,s*.145],[-.028,.398,.45,s*.038],[.247,.31,.367,-s*.049],[.32,.185,.227,-s*.068],[.339,.029,.04,-s*.07]]);
     loft(shoulder,'#263b34',[[-.506,.362,.389,s*.157],[-.47,.37,.401,s*.157],[-.413,.383,.409,s*.148]]);
@@ -132,8 +135,8 @@ export function character(scene,c){
   const root=group(scene,c.id);
   const b=proportions(c),legs=lowerBody(root,c,b);
   const upper=group(root,'chest');
-  const dress=c.female?kameez(upper,c,b):vest(upper,c,b);
-  const scarf=c.female&&['chunni','layered'].includes(c.headwear)?shoulderDrape(upper,c,b):null;
+  const dress=c.female?kameez(upper,c,b):['tee','kurta'].includes(c.top)?fittedTop(upper,c,b):vest(upper,c,b);
+  const scarf=c.female&&['chunni','layered','shoulders'].includes(c.headwear)?shoulderDrape(upper,c,b):null;
   const arms=[arm(upper,-1,c,b),arm(upper,1,c,b)];
   const face=createHead(root,c,b);
   const head=root.getObjectByName('head');
@@ -142,7 +145,7 @@ export function character(scene,c){
   else root.traverse(item=>{
     if(!item.isMesh)return;
     const part=item.parent.name;
-    if(!item.name.endsWith(' skin')&&['kameez','chunni','parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(part)){
+    if(!item.name.endsWith(' skin')&&['fitted top','turban','kameez','chunni','parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(part)){
       item.material.roughness=1;
       // Fine cotton weave in object space so the texture turns with the mesh.
       item.material.onBeforeCompile=shader=>{
