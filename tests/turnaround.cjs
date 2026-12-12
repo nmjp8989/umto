@@ -11,11 +11,32 @@ const path=require('node:path'),{pathToFileURL}=require('node:url');
   const before=await page.evaluate(()=>JSON.stringify([state,cameraView]));
   await page.click('#turnaroundButton');
   assert.equal(await page.textContent('#turnaround output'),'0° · Front');
+  await page.waitForSelector('#turnaround canvas');
+  const resultPixels=await page.evaluate(()=>{
+   const canvas=document.querySelector('#turnaround canvas'),slider=document.querySelector('#turnaround input');
+   function seek(value){
+    slider.value=value;slider.dispatchEvent(new Event('input'));
+    const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;
+    let hash=0;
+    for(let i=0;i<pixels.length;i+=16)hash=Math.imul(hash^pixels[i],16777619);
+    return hash;
+   }
+   const frames=Array.from({length:32},(_,i)=>seek(Math.round(i*11.25)));
+   return [new Set(frames).size,seek(359)!==frames[0],seek(0)===frames[0]];
+  });
+  assert.deepEqual(resultPixels,[32,true,true]);
   await page.click('#turnaround [data-prev]');
   assert.match(await page.textContent('#turnaround output'),/315°/);
   await page.click('#turnaround [data-play]');
-  await page.waitForFunction(()=>document.querySelector('#turnaround output').textContent.startsWith('0°'));
+  await page.waitForFunction(()=>Number(document.querySelector('#turnaround input').value)<30);
   await page.click('#turnaround [data-play]');
+  const paused=await page.inputValue('#turnaround input');
+  await page.waitForTimeout(100);
+  assert.equal(await page.inputValue('#turnaround input'),paused);
+  const stage=await page.locator('.turn-stage').boundingBox();
+  await page.mouse.move(stage.x+5,stage.y+25);await page.mouse.down();
+  await page.mouse.move(stage.x+stage.width*.25+5,stage.y+25);await page.mouse.up();
+  assert.ok(Math.abs(Number(await page.inputValue('#turnaround input'))-Number(paused)-90)<2);
   await page.keyboard.press('ArrowLeft');
   const file=page.waitForEvent('download');
   await page.click('#turnaround [data-sheet]');

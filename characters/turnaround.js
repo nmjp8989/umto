@@ -160,6 +160,216 @@ async function saveTurnaround(frames){
  saveFile(blob,'Umto-Turnaround.png','image/png');
 }
 
+// Match the ordered boundaries across each pair of vector views. Store a
+// symmetric displacement field at the halfway angle. The same field works
+// in reverse when dragging, including the last sector back to the front.
+function turnField(a,b,width,height){
+ const n=width/3,m=height/3,limit=Math.ceil(n*.34);
+ const field=new Float32Array(n*m),work=new Float32Array(n*m);
+ const costs=new Float32Array(n*n),steps=new Int8Array(n*n);
+ // Work on a low resolution feature map. The extra channel identifies
+ // the outer contour, including pale sleeves on a pale background.
+ function features(data){
+  const pixels=new Float32Array(n*m*4);
+  for(let y=0;y<m;y++){
+   let left=n,right=-1;
+   for(let x=0;x<n;x++){
+    const k=4*(y*n+x);
+    let alpha=0;
+    for(let r=-1;r<=1;r++){
+     const i=4*((3*y+1+r*3)*width+3*x+1);
+     if(i<0||i>=data.length)continue;
+     const w=r?.25:.5;
+     alpha+=data[i+3]*w;
+     for(let c=0;c<3;c++)pixels[k+c]+=data[i+c]*w;
+    }
+    if(alpha>124){left=Math.min(left,x);right=x}
+   }
+   for(let x=left;x<=right;x++)pixels[4*(y*n+x)+3]=1;
+  }
+  return pixels;
+ }
+ const first=features(a),second=features(b);
+ for(let y=0;y<m;y++){
+  for(let x=0;x<n;x++){
+   const i=4*(y*n+x);
+   for(let v=Math.max(0,x-limit);v<=Math.min(n-1,x+limit);v++){
+    const j=4*(y*n+v),k=x*n+v;
+    const difference=Math.abs(first[i]-second[j])+Math.abs(first[i+1]-second[j+1])+Math.abs(first[i+2]-second[j+2]);
+    const diag=x&&v?costs[k-n-1]:k?Infinity:0;
+    const left=v&&v-x>-limit?costs[k-1]+32:Infinity;
+    const above=x&&x-v>-limit?costs[k-n]+32:Infinity;
+    const best=Math.min(diag,left,above);
+    costs[k]=best+Math.min(120,difference)+.009*(x-v)**2+(first[i+3]===second[j+3]?0:2200);
+    steps[k]=best===diag?0:best===left?1:2;
+   }
+  }
+  let x=n-1,v=n-1;
+  while(x||v){
+   const step=steps[x*n+v];
+   field[y*n+((x+v)>>1)]=(v-x)*3;
+   if(step!==1)x--;
+   if(step!==2)v--;
+  }
+ }
+ // Smooth across scanlines while preserving monotonic horizontal mappings.
+ for(let pass=0;pass<21;pass++){
+  for(let k=0;k<field.length;k++){
+   const x=k%n;
+   work[k]=(field[k]*2+field[x?k-1:k]+field[x<n-1?k+1:k])*.25;
+  }
+  for(let k=0;k<field.length;k++){
+   field[k]=(work[k]*2+work[k>=n?k-n:k]+work[k+n<field.length?k+n:k])*.25;
+  }
+ }
+ return field;
+}
+
+async function turnTexture(frame,ctx){
+ const url=URL.createObjectURL(new Blob([toSVGString(frame)],{type:'image/svg+xml'}));
+ try{
+  const image=new Image();image.src=url;await image.decode();
+  const {width,height}=ctx.canvas;
+  ctx.clearRect(0,0,width,height);
+  ctx.drawImage(image,0,0,width,height);
+  const data=ctx.getImageData(0,0,width,height).data;
+  return data;
+ }finally{URL.revokeObjectURL(url)}
+}
+
+function drawTurn(ctx,output,a,b,field,t){
+ const {width,height,data}=output,n=width/3;
+ const mix=Math.max(0,Math.min(1,(t-.41)/.18)),weight=mix*mix*(3-2*mix);
+ for(let y=0;y<height;y++){
+  const row=Math.max(0,(y-1)/3),lo=Math.floor(row)*n,hi=Math.min(lo+n,field.length-n),f=row%1;
+  let left=0,last=0;
+  for(let k=1;k<=n;k++){
+   const d=k===n?0:field[lo+k]*(1-f)+field[hi+k]*f;
+   const right=k===n?width:3*k+1+(t-.5)*d;
+   const slope=(d-last)/(right-left);
+   for(let x=Math.ceil(left);x<right;x++){
+    const delta=last+slope*(x-left);
+    const u=Math.max(0,Math.min(width-1,x-t*delta)),v=Math.max(0,Math.min(width-1,x+(1-t)*delta));
+    const p=(y*width+x)*4,i=(y*width+Math.floor(u))*4,j=(y*width+Math.floor(v))*4;
+    const du=u-Math.floor(u),dv=v-Math.floor(v);
+    for(let c=0;c<4;c++){
+     const s=a[i+c]+du*((a[i+c+4]??a[i+c])-a[i+c]);
+     const e=b[j+c]+dv*((b[j+c+4]??b[j+c])-b[j+c]);
+     data[p+c]=s+(e-s)*weight;
+    }
+
+   }
+   left=right;last=d;
+  }
+ }
+ ctx.putImageData(output,0,0);
+}
+
+// Keep articulated arms separate. Across profile, the same shoulder moves
+// from the left of the chest to the right of the back (and vice versa).
+async function turnLayers(frame,ctx){
+ const body=frame.cloneNode(true);
+ const arms=[...body.querySelectorAll('[data-scapula]')];
+ const shots=arms.map(async arm=>{
+  const layer=frame.cloneNode(true);
+  for(const group of layer.querySelectorAll('[data-scene-layer]')){
+   if(reactionHeadIds.includes(group.dataset.sceneLayer))group.replaceChildren();
+  }
+  const limb=layer.querySelector('[data-scapula="'+arm.dataset.scapula+'"]');
+  for(let el=limb;el!==layer;el=el.parentNode){
+   for(const sibling of el.parentNode.children){
+    if(sibling!==el&&sibling.localName!=='defs')sibling.setAttribute('visibility','hidden');
+   }
+  }
+  const pixels=await turnTexture(layer,ctx);
+  const {width,height}=ctx.canvas;
+  let left=width,right=0,top=height,bottom=0;
+  for(let p=3;p<pixels.length;p+=4){
+   if(!pixels[p])continue;
+   const x=(p>>2)%width,y=Math.floor((p>>2)/width);
+   left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+  }
+  const image=document.createElement('canvas');
+  image.width=Math.max(1,right-left+1);image.height=Math.max(1,bottom-top+1);
+  image.getContext('2d').putImageData(new ImageData(pixels,width,height),-left,-top);
+  return {image,x:left+image.width/2,y:top};
+ });
+ for(const arm of arms)arm.remove();
+ const pixels=await turnTexture(body,ctx);
+ const top=Math.max(0,Math.floor(pixels.findIndex((v,i)=>i%4===3&&v>120)/(4*ctx.canvas.width)));
+ return {pixels,top,arms:await Promise.all(shots)};
+}
+
+function paintTurnLimb(ctx,buffer,a,b,t,behind){
+ const x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;
+ const width=a.image.width+(b.image.width-a.image.width)*t;
+ const height=a.image.height+(b.image.height-a.image.height)*t;
+ buffer.clearRect(0,0,buffer.canvas.width,buffer.canvas.height);
+ buffer.globalCompositeOperation='lighter';
+ const blend=t*t*(3-2*t);
+ buffer.globalAlpha=1-blend;buffer.drawImage(a.image,x-width/2,y,width,height);
+ buffer.globalAlpha=blend;buffer.drawImage(b.image,x-width/2,y,width,height);
+ if(behind){ctx.globalCompositeOperation='destination-over';ctx.drawImage(buffer.canvas,0,0)}
+ if(behind<1){
+  ctx.globalCompositeOperation='source-over';
+  ctx.globalAlpha=1-behind;
+  ctx.drawImage(buffer.canvas,0,0);
+  ctx.globalAlpha=1;
+ }
+}
+
+async function turnPlayer(frames,signal){
+ const canvas=document.createElement('canvas');
+ canvas.width=414;canvas.height=720;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ const buffer=canvas.cloneNode().getContext('2d');
+ const textures=await Promise.all(frames.map(frame=>turnLayers(frame,ctx)));
+ if(signal.aborted)return;
+ const output=ctx.createImageData(canvas.width,canvas.height),fields=[];
+ // Register the crown vertically before matching rows. Heights vary
+ // between front and profile art, especially on tall head coverings.
+ const top=Math.min(...textures.map(t=>t.top));
+ const pivot=Math.max(...textures.map(t=>t.top))+105;
+ const normalized=canvas.cloneNode(),nc=normalized.getContext('2d',{willReadFrequently:true});
+ for(const view of textures){
+  if(view.top===top)continue;
+  ctx.putImageData(new ImageData(view.pixels,canvas.width,canvas.height),0,0);
+  nc.clearRect(0,0,canvas.width,canvas.height);
+  nc.drawImage(canvas,0,view.top,canvas.width,pivot-view.top,0,top,canvas.width,pivot-top);
+  view.pixels.set(nc.getImageData(0,0,canvas.width,pivot).data);
+ }
+ function field(i){
+  return fields[i]??=turnField(textures[i].pixels,textures[(i+1)%8].pixels,canvas.width,canvas.height);
+ }
+ // Warm the next sectors between paints, keeping the initial view responsive.
+ let next=0;
+ function warm(){
+  if(signal.aborted||next===8)return;
+  field(next++);
+  setTimeout(warm,100);
+ }
+ setTimeout(warm,0);
+ return {canvas,paint(angle){
+  const sector=Math.floor(angle/45)%8,t=angle/45%1;
+  const a=textures[sector],b=textures[(sector+1)%8];
+  if(t)drawTurn(ctx,output,a.pixels,b.pixels,field(sector),t);
+  else ctx.putImageData(new ImageData(a.pixels,canvas.width,canvas.height),0,0);
+  const crown=a.top+(b.top-a.top)*t;
+  if(crown>top){
+   nc.clearRect(0,0,canvas.width,pivot);
+   nc.drawImage(canvas,0,top,canvas.width,pivot-top,0,crown,canvas.width,pivot-crown);
+   ctx.clearRect(0,0,canvas.width,pivot);
+   ctx.globalCompositeOperation='source-over';
+   ctx.drawImage(normalized,0,0,canvas.width,pivot,0,0,canvas.width,pivot);
+  }
+  // In three-quarter and profile views the rig emits the far arm first.
+  // At front/back the two arms are ordered by side instead.
+  const farA=0,farB=sector%4===3?1:0;
+  const behind=sector%4===0?Math.min(1,t*2):sector%4===3?Math.min(1,(1-t)*2):1;
+  paintTurnLimb(ctx,buffer,a.arms[farA],b.arms[farB],t,behind);
+  paintTurnLimb(ctx,buffer,a.arms[1-farA],b.arms[1-farB],t,0);
+ }};
+}
 function installTurnaround(){
  const trigger=document.createElement('button');
  trigger.type='button';trigger.id='turnaroundButton';trigger.textContent='↻ 360° view';
@@ -169,46 +379,72 @@ function installTurnaround(){
  dialog.innerHTML=`<header><strong id="turnTitle">Character turnaround</strong><button aria-label="Close" data-close>✕</button></header>
   <div class="turn-stage" aria-label="Drag to rotate"></div>
   <div class="turn-controls"><button data-prev aria-label="Previous angle">←</button><output></output><button data-next aria-label="Next angle">→</button></div>
-  <input type="range" min="0" max="7" step="1" value="0" aria-label="Viewing angle">
+  <input type="range" min="0" max="359" step="1" value="0" aria-label="Viewing angle">
   <footer><button data-play>Play</button><button data-sheet>Save 8 views · PNG</button></footer>
   <small>Rear views are illustrated estimates. Props are hidden.</small>`;
  document.body.append(dialog);
  const find=s=>dialog.querySelector(s),stage=find('.turn-stage'),range=find('input'),play=find('[data-play]');
- let frames=[],index=0,timer=0;
- function pause(){clearInterval(timer);timer=0;play.textContent='Play'}
- function show(i){
-  index=(i%8+8)%8;
-  stage.replaceChildren(frames[index]);
-  range.value=index;
-  const title=index*45+'° · '+turnaroundAngles[index][1];
+ let frames=[],angle=0,timer=0,lastTime=0,player,session;
+ function pause(){cancelAnimationFrame(timer);timer=0;play.textContent='Play'}
+ function show(value){
+  angle=(value%360+360)%360;
+  const degree=Math.floor(angle);
+  if(player)player.paint(angle);
+  else stage.replaceChildren(frames[Math.round(angle/45)%8]);
+  range.value=degree;
+  const title=degree+'°'+(degree%45?'':' · '+turnaroundAngles[degree/45][1]);
   find('output').textContent=title;range.setAttribute('aria-valuetext',title);
  }
- function step(i){pause();show(i)}
+ function step(value){pause();show(value)}
+ function snap(direction){
+  step(45*(direction>0?Math.floor(angle/45)+1:Math.ceil(angle/45)-1));
+ }
+ function tick(now){
+  if(!dialog.open)return pause();
+  const elapsed=Math.min(80,Math.max(0,now-lastTime));
+  lastTime=now;show(angle+elapsed*.05);
+  timer=requestAnimationFrame(tick);
+ }
  function toggle(){
   if(timer)return pause();
-  play.textContent='Pause';timer=setInterval(()=>show(index+1),650);
+  lastTime=performance.now();play.textContent='Pause';timer=requestAnimationFrame(tick);
  }
- trigger.onclick=()=>{
+ trigger.onclick=async()=>{
   if(dialog.open)return;
+  session?.abort();pause();player=null;session=new AbortController();
+  const {signal}=session;
   frames=turnaroundAngles.map((_,i)=>turnaroundFrame(state,i));
   dialog.showModal();show(0);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)toggle();
+  find('small').textContent='Rear views are illustrated estimates. Props are hidden.';
+  const autoplay=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try{
+   const ready=await turnPlayer(frames,signal);
+   if(signal.aborted)return;
+   player=ready;stage.replaceChildren(player.canvas);show(angle);
+   if(autoplay&&!timer&&!session.interacted)toggle();
+  }catch(error){
+   if(signal.aborted)return;
+   find('small').textContent='Smooth playback unavailable. Use the eight illustrated views.';
+   console.error(error);
+  }
  };
+ dialog.onpointerdown=()=>{session.interacted=true};
  find('[data-close]').onclick=()=>dialog.close();
- dialog.onclose=()=>{pause();stage.replaceChildren();frames=[]};
- find('[data-prev]').onclick=()=>step(index-1);
- find('[data-next]').onclick=()=>step(index+1);
- range.oninput=()=>step(+range.value);
+ dialog.onclose=()=>{if(dialog.open)return;session.abort();pause();stage.replaceChildren();frames=[];player=null};
+ find('[data-prev]').onclick=()=>snap(-1);
+ find('[data-next]').onclick=()=>snap(1);
+ range.oninput=()=>{session.interacted=true;step(+range.value)};
  play.onclick=toggle;
  dialog.onkeydown=e=>{
+  session.interacted=true;
   if(e.target!==range&&['ArrowLeft','ArrowRight'].includes(e.key)){
-   e.preventDefault();step(index+(e.key==='ArrowLeft'?-1:1));
+   e.preventDefault();snap(e.key==='ArrowLeft'?-1:1);
   }
  };
  let start,initial;
- stage.onpointerdown=e=>{pause();stage.setPointerCapture(e.pointerId);start=e.clientX;initial=index};
+ stage.onpointerdown=e=>{pause();stage.setPointerCapture(e.pointerId);start=e.clientX;initial=angle};
  stage.onpointermove=e=>{
-  if(stage.hasPointerCapture(e.pointerId))show(initial+Math.round((e.clientX-start)/Math.max(30,stage.clientWidth/8)));
+  if(stage.hasPointerCapture(e.pointerId))step(initial+(e.clientX-start)*360/stage.clientWidth);
  };
  find('[data-sheet]').onclick=async e=>{
   pause();const button=e.currentTarget;button.disabled=true;button.textContent='Preparing…';

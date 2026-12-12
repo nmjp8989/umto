@@ -12,3 +12,4 @@
 #turnaround [data-play]{min-width:92px}
 #turnaround small{font-size:12px;text-align:center;padding:0 10px 14px;color:#566563}
 @media(max-width:540px){.camera-row:has(#turnaroundButton) .camera-label{display:none}#turnaroundButton{padding:10px 7px;font-size:12px}}
+#turnaround .turn-stage canvas{display:block;width:100%;height:100%;object-fit:contain}
