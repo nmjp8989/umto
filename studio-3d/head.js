@@ -1,3 +1,4 @@
+import {beardLayers,moustacheLayers} from './hair.js';
 import * as T from './vendor/three.module.min.js';
 import {mouth,eyePair} from './features.js';
 import {solveFace,clamp} from './acting.js';
@@ -119,39 +120,32 @@ function facialHair(head,c){
   const length=c.beardLength*(tapered?1.17:1);
   const profile=[[-1.29,.035,.03,0,.46],[-1.224,.36,.32,0,.438],[-1.05,.685,.597,0,.385],[-.76,.962,.799,0,.264],[-.46,1.068,.887,0,.216],[-.16,1.075,.857,0,.178],[.045,1.027,.811,0,.136],[.155,.981,.788,0,.111]];
   // The hairline dips below the lip in front and climbs to the ears.
-  loft(beard,color,profile,(p,u,t)=>{
+  const surface=loft(beard,color,profile,(p,u,t)=>{
     const s=Math.sin(u),co=Math.cos(u);
     const ripple=.025*Math.sin(19*u+1.8*t)+.018*Math.sin(31*u-2*t)+.01*Math.cos(47*u);
     const back=Math.max(0,-co);
     if(tapered)p[0]*=1-.51*(1-t)**1.3;
-    p[0]+=ripple*s;
+    p[0]+=ripple*s*(1-.78*t**4);
     p[2]+=ripple*co+.48*back**1.6+.082*Math.max(0,co)*t**3;
     p[1]+=.19*back;
     p[1]+=t*t*t*(.39*s*s-.437*Math.max(0,co)**4-.09);
     // Roll the top edge back into the jaw so the cap stays inside the face.
     if(t>.935)p[2]-=.13*Math.max(0,co)*((t-.935)/.065)**2;
   },128);
-  for(let i=-8;i<=8;i++){
-    const u=i*.163,s=Math.sin(u),co=Math.cos(u);
-    const start=-.49+.42*s*s;
-    const curl=tapered?.73:1;
-    stroke(beard,shade(color,1.08+.17*Math.cos(i*3)),[
-      [(tapered?.93:1.022)*s,start,.2+.87*co],[(tapered?.86:1.024)*s,-.61+.23*s*s,.26+.82*co],
-      [.875*curl*s,-.87+.16*s*s,.302+.735*co],[.63*curl*s,-1.133+.18*s*s+.048*Math.sin(i*3),.393+.56*co]
-    ],.089+.017*Math.sin(i*5),.15);
-  }
+  beardLayers(beard,surface,color,128);
   const movements=[];
   beard.traverse(part=>{
     if(!part.isMesh)return;
     movements.push(deformation(part,(x,y,z)=>{
+      const free=clamp((-y-.27)*1.05)**2;
       const extension=(length-1)*Math.min(0,y+.36);
       const hinge=clamp((z+.04)*.96)*clamp((.22-y)*1.72);
       const root=clamp(1-Math.abs(y+.19)*2.2)*clamp(z);
       const side=x>0?1:0;
       return (f,p,i,x,y,z)=>{
         const drop=f.open*hinge;
-        p.setXYZ(i,x,y+extension-.213*drop+.037*root*f.sides[side].smile,
-          z+drop*(.091*y+.022)-.04*root*drop);
+        p.setXYZ(i,x+free*f.sway,y+extension-.213*drop+free*f.lag+.037*root*f.sides[side].smile,
+          z+free*f.lag*.63+drop*(.091*y+.022)-.04*root*drop);
       };
     }));
   });
@@ -168,8 +162,7 @@ function facialHair(head,c){
     const m=group(head,'fullParted');
     const locks=[
       stroke(m,color,[[side*.005,-.427,1.084],[side*.122,-.416,1.112],[side*.299,-.456,1.043],[side*.476,-.467,.952],[side*.632,-.402,.83]],.093,.065),
-      stroke(m,shade(color,1.69),[[side*.044,-.391,1.139],[side*.198,-.414,1.182],[side*.386,-.467,1.062],[side*.59,-.425,.91]],.012),
-      stroke(m,shade(color,1.26),[[side*.038,-.437,1.138],[side*.16,-.466,1.177],[side*.361,-.504,1.073],[side*.576,-.444,.914]],.02)
+      moustacheLayers(m,color,side)
     ];
     for(const lock of locks)movements.push(deformation(lock,x=>{
       const t=clamp(Math.abs(x)/.41);
@@ -221,6 +214,12 @@ export function createHead(parent,c){
     skinPose(f);
     for(const eye of eyes)eye(f);
     lips(f);
+    // Sample the previous syllable rather than integrating frame deltas.
+    // Seeking or exporting at another frame rate gives the same pose.
+    const delayed=options?.previousOpen??f.open;
+    const step=options?.stride??0;
+    f.sway=active?.018*Math.sin(time*1.86)+.046*step:0;
+    f.lag=active?.085*(f.open-delayed)+.011*Math.sin(time*2.1)+.034*step*step:0;
     hair(f);
     head.rotation.set(f.nod+(active?.012*Math.sin(time*2.3):0),
       .048*f.look+(active?.031*Math.sin(time*.89):0),f.lean);

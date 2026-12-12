@@ -26,12 +26,18 @@ const assert=require('node:assert/strict');
     await p.locator('#headwearColour').evaluate(input=>{
       input.value='#2d548a';input.dispatchEvent(new Event('input'));
     });
+    assert.equal(await p.locator('#bodyType option').count(),8);
+    await p.selectOption('#bodyType','athletic');
+    await p.click('#movement button:last-child');
+    assert.equal(await p.getAttribute('#framing button:first-child','aria-pressed'),'true');
+    await p.click('#movement button:first-child');
     await p.fill('#eyeSpacing','15');
     await p.click('#save');
     await p.goto(base+'/studio-3d/');
     await ready();
     assert.equal(await p.inputValue('#headwear'),'keski');
     assert.equal(await p.inputValue('#eyeSpacing'),'15');
+    assert.equal(await p.inputValue('#bodyType'),'athletic');
     assert.equal(await p.inputValue('#beard'),'tapered');
     assert.equal(await p.inputValue('#headwearColour'),'#2d548a');
     assert.equal(await p.inputValue('#finish'),'soft');

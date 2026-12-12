@@ -1,15 +1,20 @@
+import {proportions,fitVest} from './builds.js';
 import {shadeCharacter} from './toon.js?v=4';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=4';
+import {createHead} from './head.js?v=5';
 
-function lowerBody(root,c){
+function lowerBody(parent,c,b){
+  const root=group(parent,'lower body');
+  root.scale.set(b.hips,b.legs,b.hips);
+  const legs=[];
   const pants=c.trouserColour,boot=c.shoeColour;
   loft(root,pants,[[3.26,.73,.393],[3.5,1.046,.634],[3.88,1.115,.657],[4.29,1.035,.609]]);
   for(const s of [-1,1]){
-    const leg=group(root,'cargo',s*.555,0,0);
-    loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
+    const pivot=group(root,'hip',s*.555,3.57,0);
+    const leg=group(pivot,'cargo',0,-3.57,0);
+    const thigh=loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
     const pocket=group(leg,'cargo pocket',s*.31,2.7,.38);
     pocket.rotation.y=s*.62;
     patch(pocket,shade(pants,.92),0,0,0,.43,.48,.061);
@@ -17,6 +22,30 @@ function lowerBody(root,c){
     oval(pocket,'#b49565',0,.17,.102,.035,.035,.015);
     const foot=group(leg,'boot',s*.097,0,.017);
     foot.rotation.y=s*.145;
+    foot.scale.set(1/b.hips,1/b.legs,1/b.hips);
+    const pos=thigh.geometry.attributes.position;
+    const original=pos.array.slice();
+    let moving=false;
+    legs.push(phase=>{
+      if(phase===null&&!moving)return;
+      moving=phase!==null;
+      const swing=moving?s*Math.sin(phase):0;
+      const lift=moving?Math.max(0,s*Math.cos(phase)):0;
+      const bend=.43*lift;
+      pivot.rotation.x=-.245*swing-.21*lift;
+      pivot.position.y=3.57-.094*swing*swing+.095*lift;
+      foot.rotation.x=-pivot.rotation.x+.11*lift;
+      foot.position.z=.017-1.96*Math.sin(bend);
+      foot.position.y=1.96*(1-Math.cos(bend));
+      for(let i=0;i<pos.count;i++){
+        const y=original[i*3+1],z=original[i*3+2];
+        const a=bend*(1-T.MathUtils.smoothstep(y,1.65,2.25));
+        pos.setY(i,1.96+(y-1.96)*Math.cos(a)-z*Math.sin(a));
+        pos.setZ(i,z*Math.cos(a)+(y-1.96)*Math.sin(a));
+      }
+      pos.needsUpdate=true;
+      thigh.geometry.computeVertexNormals();
+    });
     loft(foot,'#32282a',[[.03,.399,.638,0,.19],[.089,.46,.72,0,.206],[.174,.46,.721,0,.204],[.203,.437,.686,0,.204]]);
     loft(foot,boot,[[.168,.444,.693,0,.199],[.31,.451,.683,0,.201],[.415,.422,.605,0,.131],[.52,.368,.424],[.683,.344,.371]]);
     for(let j=0;j<3;j++){
@@ -24,17 +53,21 @@ function lowerBody(root,c){
       stroke(foot,shade(boot,1.9),[[-.204,y-.036,z-.07],[0,y,z],[.204,y-.036,z-.07]],.022,.65);
     }
   }
+  return phase=>legs.forEach(move=>move(phase));
 }
 
-function vest(parent,c){
+function vest(parent,c,b){
   const cloth=c.shirtColour;
   const torso=group(parent,'utilityVest');
   loft(torso,cloth,[[3.93,1.102,.656],[4,1.167,.712],[4.49,1.125,.703],[4.91,1.106,.717],[5.42,1.207,.757],[5.72,1.304,.721],[5.979,1.297,.649],[6.146,1.023,.548],[6.266,.576,.429],[6.281,.381,.31]]);
   loft(torso,shade(cloth,.66),[[3.946,1.134,.684],[3.99,1.174,.724],[4.046,1.173,.726]]);
-  patch(torso,'#354339',0,5.024,.695,.307,2.052,.06);
-  for(let j=0;j<4;j++)oval(torso,'#c59a5e',0,4.27+.439*j,.763,.038,.038,.016);
+  // Enough horizontal sections to follow both a rounded belly and a V-shaped chest.
+  loft(torso,'#354339',[[3.99,.149,.044,0,.708],[4.46,.156,.044,0,.71],
+    [4.91,.163,.043,0,.726],[5.42,.172,.044,0,.756],[5.72,.179,.04,0,.728],
+    [5.99,.24,.04,0,.639],[6.16,.36,.035,0,.548]],null,32);
+  for(let j=0;j<4;j++)oval(torso,'#c59a5e',0,4.27+.439*j,[.765,.778,.803,.795][j],.038,.038,.016);
   for(const s of [-1,1]){
-    stroke(torso,shade(cloth,1.28),[[s*.156,4,.754],[s*.169,5.02,.757],[s*.183,5.799,.742],[s*.501,6.186,.471]],.044,.83);
+    stroke(torso,shade(cloth,1.28),[[s*.156,4,.754],[s*.169,5.02,.77],[s*.18,5.43,.79],[s*.183,5.799,.742],[s*.501,6.186,.471]],.044,.83);
     const pouch=group(torso,'vest pockets',s*.65,0,.582);
     pouch.rotation.y=s*.378;
     for(const [y,h] of [[4.453,.474],[5.246,.511]]){
@@ -45,11 +78,17 @@ function vest(parent,c){
   }
   loft(torso,c.skinColour,[[5.89,.445,.396],[6.36,.436,.436],[7.34,.534,.491]]);
   loft(torso,'#364438',[[5.955,.709,.597],[6.202,.582,.528],[6.325,.472,.45]]);
+  fitVest(torso,b);
 }
-function arm(parent,s,c){
+function arm(parent,s,c,b){
   const skin=c.skinColour;
-  const shoulder=group(parent,'shoulder',s*1.304,5.76,0);
+  const shoulder=group(parent,'shoulder',s*1.304*b.span,b.shoulder,0);
+  shoulder.scale.set(b.arm,b.reach,b.arm);
   const forearm=wristFrame(shoulder,s);
+  // Retain the wrist/watch relationship while tapering from the biceps.
+  const handSize=1+(b.arm-1)*.34;
+  forearm.scale.set(handSize/b.arm,1,handSize/b.arm);
+  forearm.updateMatrix();
   const v=new T.Vector3();
   const sleeve=loft(shoulder,skin,[[-2.144,.19,.19,s*.24,.261],[-2.08,.201,.201,s*.247,.237],
     [-1.68,.256,.278,s*.271,.101],[-1.42,.283,.293,s*.253,-.025],
@@ -70,12 +109,13 @@ function arm(parent,s,c){
 
 export function character(scene,c){
   const root=group(scene,c.id);
-  lowerBody(root,c);
+  const b=proportions(c),legs=lowerBody(root,c,b);
   const upper=group(root,'chest');
-  upper.scale.x=c.build;
-  vest(upper,c);
-  const arms=[arm(upper,-1,c),arm(upper,1,c)];
+  vest(upper,c,b);
+  const arms=[arm(upper,-1,c,b),arm(upper,1,c,b)];
   const face=createHead(root,c);
+  const head=root.getObjectByName('head');
+  head.position.y+=b.rise;
   if(c.finish==="toon")shadeCharacter(root);
   else root.traverse(item=>{
     if(!item.isMesh)return;
@@ -93,13 +133,20 @@ export function character(scene,c){
       };
     }
   });
-  return {root,pose(time,mood,active,options){
+  return {root,dimensions:b,pose(time,mood,active,options){
     const breath=active?Math.sin(time*2.1):0;
-    upper.position.y=.021*breath;
+    const phase=active&&options?.walk?time*5.55:null;
+    const stride=phase===null?0:Math.sin(phase);
+    legs(phase);
+    const bob=.045*stride*stride;
+    upper.position.y=.021*breath-bob;
+    upper.rotation.y=.045*stride;
+    head.position.y=8.12+b.rise-bob;
     for(const [i,{shoulder,wrist}] of arms.entries()){
-      shoulder.rotation.z=(i*2-1)*(.009+.006*breath+Math.max(0,1-c.build)*.45);
+      shoulder.rotation.z=(i*2-1)*(b.angle+.006*breath);
+      shoulder.rotation.x=(i*2-1)*stride*.24;
       wrist.pose(.20+.016*breath,(i*2-1)*(.037+.008*breath));
     }
-    face(time,mood,active,options);
+    face(time,mood,active,{...options,stride});
   }};
 }

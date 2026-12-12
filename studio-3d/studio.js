@@ -1,7 +1,8 @@
-import {facialControls} from './performance.js';
+import {builds} from './builds.js';
+import {facialControls} from './performance.js?v=5';
 import {inkPass} from './toon.js?v=4';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=4';
+import {character} from './body.js?v=5';
 import {dispose} from './geometry.js?v=3';
 
 const el=id=>document.getElementById(id);
@@ -10,6 +11,7 @@ const storage='umto.3d.'+preset.id+'.1';
 const defaults={...preset.changes,id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true};
 const config={...defaults};
 const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],eyeSpacing:['Eye spacing',-100,100],noseBridge:['Nose bridge',-100,100],cheekbones:['Cheekbones',-100,100],asymmetry:['Asymmetry',-100,100],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
+for(const [id,b] of Object.entries(builds))el('bodyType').add(new Option(b.label,id));
 const params=new URLSearchParams(location.search);
 try{
   const saved=JSON.parse(localStorage.getItem(storage)||'{}');
@@ -18,7 +20,7 @@ try{
     if(Number.isFinite(n)&&v>=min&&v<=max)config[key]=n;
   }
   for(const key of keys)if(/^#[0-9a-f]{6}$/i.test(saved[key]))config[key]=saved[key];
-  for(const key of ['headwear','beard','finish']){
+  for(const key of ['headwear','beard','finish','bodyType']){
     if([...el(key).options].some(o=>o.value===saved[key]))config[key]=saved[key];
   }
   if(typeof saved.watch==='boolean')config.watch=saved.watch;
@@ -61,6 +63,7 @@ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const controls={};
 function update(){
   dirty=true;
+  el('buildName').textContent=builds[config.bodyType].label;
   const link=new URL('../',location.href);
   link.searchParams.set('character',preset.id);
   for(const key of keys)link.searchParams.set(key,config[key].slice(1));
@@ -90,13 +93,15 @@ for(const [i,key] of keys.entries()){
   input.oninput=()=>{config[key]=input.value;update()};
   el('colors').append(row);controls[key]=input;
 }
-for(const key of ['headwear','beard','finish']){
+for(const key of ['headwear','beard','finish','bodyType']){
   controls[key]=el(key);
-  el(key).onchange=event=>{config[key]=event.target.value;update()};
+  el(key).onchange=event=>{config[key]=event.target.value;
+    if(key==='bodyType')el('framing').children[0].click();
+    update()};
 }
 controls.watch=el('watch');
 el('watch').onchange=event=>{config.watch=event.target.checked;update()};
-el('reset').onclick=()=>{acting.reset();Object.assign(config,defaults);sync();el('note').textContent='Original look restored. Save to keep it.'};
+el('reset').onclick=()=>{acting.reset();el("movement").children[0].click();Object.assign(config,defaults);sync();el('note').textContent='Original look restored. Save to keep it.'};
 el('save').onclick=()=>{
   try{localStorage.setItem(storage,JSON.stringify(config));el('note').textContent='3D look saved in this browser.'}
   catch{el('note').textContent='Browser storage is unavailable.'}
@@ -108,6 +113,11 @@ function choose(id,handler){
     handler(i,button.textContent);
   });
 }
+let walk=false;
+choose('movement',i=>{
+  walk=i===1;
+  if(walk)el('framing').children[0].click();
+});
 const acting=facialControls(()=>{if(hands)el('framing').children[1].click()});
 choose('framing',i=>{portrait=i===1;hands=i===2;zoom=1;tilt=portrait||hands?.016:.079;if(hands){angle=54;rotate(false)}});
 choose('view',i=>{rotate(false);angle=[0,-45,-90,180][i];tilt=portrait||hands?.016:.079});
@@ -135,12 +145,13 @@ function draw(now){
     if(model)dispose(model.root);
     model=character(scene,config);dirty=false;el('loading').hidden=true;
   }
-  model.pose(now/1000,acting.name,motion,acting.sample(now));
+  model.pose(now/1000,acting.name,motion||walk,{...acting.sample(now),walk});
+  const b=model.dimensions;
   if(angle>180||angle< -180)angle=T.MathUtils.euclideanModulo(angle+180,360)-180;
-  const y=hands?3.14:portrait?7.86:4.75;
-  const x=hands?-1.6*config.build:0;
+  const y=hands?b.wristY-.31:portrait?7.86+b.rise:4.92+b.rise*.5;
+  const x=hands?-b.wristX:0;
   const z=hands?.32:0;
-  const distance=(hands?5.6:portrait?13.4:26.8)*Math.max(1,(hands?.58:portrait?.665:.48)/camera.aspect)/zoom;
+  const distance=(hands?5.6*Math.max(1,b.arm):portrait?13.4:26.8+2.5*b.rise)*Math.max(1,(hands?.58:portrait?.665:.48)/camera.aspect)/zoom;
   const a=-angle*Math.PI/180;
   camera.position.set(x+distance*Math.sin(a)*Math.cos(tilt),y+distance*Math.sin(tilt),z+distance*Math.cos(a)*Math.cos(tilt));
   camera.lookAt(x,y,z);

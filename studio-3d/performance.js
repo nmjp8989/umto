@@ -68,7 +68,7 @@ export function facialControls(onSpeech){
     sample(now){
       const speech=following?sampleSpeech(sound.currentTime):shapes[shape.value];
       const pose=weights(now);
-      return {expression:pose,speech,manual};
+      return {expression:pose,speech,manual,previousOpen:following?sampleSpeech(Math.max(0,sound.currentTime-.085))[0]:undefined};
     }
   };
 }
