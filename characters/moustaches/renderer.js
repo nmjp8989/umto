@@ -1,5 +1,23 @@
 'use strict';
-const fittedMoustaches=new Set(['sikhFull','sikhCurled','sikhTightCurl','sikhSwept','thick','handlebar','punjabi']);
+const extraMoustaches={
+ sikhWing:{label:'Sikh rising wings',
+  half:'M627 716 C596 687 557 729 516 707 Q489 690 506 666 C472 683 483 727 525 738 Q561 748 602 731 Q622 731 627 722Z',
+  side:'M791 709 Q769 698 730 716 Q670 737 659 684 C644 730 686 757 734 735 Q769 724 792 727Z'},
+ sikhDrape:{label:'Sikh long parted',
+  half:'M627 710 Q598 697 559 712 C506 730 532 797 476 820 Q534 822 553 767 Q563 733 605 733 Q620 732 627 717Z',
+  side:'M792 708 Q726 694 711 751 Q706 786 671 809 Q719 811 734 763 Q743 727 791 728Z'},
+ arc:{label:'Fine curved',
+  half:'M627 720 Q606 708 573 719 Q543 729 529 751 Q568 729 603 731 Q620 731 627 725Z',
+  side:'M792 717 Q752 705 720 744 Q751 727 790 726Z'},
+ sweep:{label:'Split chevron',
+  half:'M622 710 Q594 703 564 715 L520 755 L583 737 L618 732Z',
+  side:'M786 709 L754 709 L704 748 L750 734 L787 729Z'}
+};
+for(const [key,{half}] of Object.entries(extraMoustaches)){
+ const mirrored=half.replace(/(\d+) (\d+)/g,(_,x,y)=>`${1254-x} ${y}`);
+ globalThis.UmtoArtwork.moustache[key]=`<path d="${half} ${mirrored}" fill="#4e362a" stroke="#161011" stroke-width="4" stroke-linejoin="round"/>`;
+}
+const fittedMoustaches=new Set([...Object.keys(extraMoustaches),'sikhFull','sikhCurled','sikhTightCurl','sikhSwept','thick','handlebar','punjabi']);
 let moustacheSerial=0;
 
 function moustacheRise(key){return fittedMoustaches.has(key)?-3:0;}
@@ -108,6 +126,7 @@ function profileMoustacheSvg(key,c=state.moustacheColour,viseme=state.mouth,from
 // Anchor the thick end beneath the nose (x798). In profile the visible
 // tip extends back along the cheek, with the mouth opening beneath it.
 const profileMoustacheContours={
+ ...Object.fromEntries(Object.entries(extraMoustaches).map(([key,art])=>[key,art.side])),
  short:'M787 706 Q793 709 793 721 Q783 725 771 723 Q759 725 750 729 Q755 715 772 710Z',
  natural:'M785 705 Q791 705 793 715 L791 726 Q782 730 771 726 Q754 725 739 733 Q733 737 723 737 Q737 716 754 711 Q772 705 785 705Z',
  thick:'M787 708 Q795 712 792 724 Q785 733 773 731 Q758 731 743 738 Q724 747 705 743 Q718 737 730 725 Q756 708 787 708Z',

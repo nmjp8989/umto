@@ -1,15 +1,39 @@
 'use strict';
-const fittedFullBeards=new Set(['sikhLong','sikhTapered','tied','tiedThatha','khullaNatural','sikhCoiled','sikhRinglets','curly','wavy']);
+const fittedFullBeards=new Set(['sikhRiver','sikhFan','sikhLong','sikhTapered','tied','tiedThatha','khullaNatural','sikhCoiled','sikhRinglets','curly','wavy']);
 let beardSerial=0;
 
 const EXTRA_BEARD_STYLES=Object.freeze({
+ sikhRiver:'Sikh long loose waves',
+ sikhFan:'Sikh full fan',
+ softBox:'Soft square beard',
+ spade:'Sculpted spade',
  tiedThatha:'Tied beard + Thatha band',
  khullaNatural:'Natural khulla darha',
  ducktail:'French / ducktail beard',
  stubbleFade:'Stubble + sharp jawline fade'
 });
 
+// The upper edge leaves space for the lips. Each cut has an independent
+// lower silhouette and grain, with a matching side elevation below.
+function shapedBeard(edge,grain){
+ const top='M439 630 C469 693 496 726 546 748 Q627 786 708 748 C758 726 785 693 825 630';
+ return `<path data-beard-silhouette="" d="${top} ${edge}Z" fill="#4e362a" stroke="#161011" stroke-width="6" stroke-linejoin="round"/>
+ <path d="${grain}" fill="none" stroke="#362821" opacity=".79" stroke-width="6" stroke-linecap="round"/>
+ <path d="${grain}" transform="translate(4 -2)" fill="none" stroke="#fff" opacity=".085" stroke-width="2.5"/>`;
+}
 const EXTRA_BEARD_ART={
+ sikhRiver:shapedBeard(
+  'C838 741 800 795 816 866 C839 964 778 988 788 1050 Q773 1023 772 1010 C763 1121 698 1119 689 1182 Q680 1165 683 1146 Q667 1199 622 1221 Q638 1197 631 1173 Q603 1202 562 1193 Q578 1184 581 1167 C502 1135 545 1062 469 1018 Q491 1023 497 1033 C430 958 473 923 446 848 Q417 777 439 630',
+  'M464 743 C460 845 551 866 517 959 M499 775 C488 889 620 896 563 1034 Q550 1091 595 1138 M571 797 C553 888 662 913 621 1043 Q602 1107 642 1151 M665 811 C636 912 743 966 680 1091 M730 785 C702 875 794 919 731 1007 M784 735 Q757 807 778 867'),
+ sikhFan:shapedBeard(
+  'C830 753 879 858 846 950 L843 925 Q820 993 774 1018 L784 999 Q699 1062 631 1051 Q555 1064 489 1007 L502 1028 Q439 1005 414 925 L413 954 C380 850 436 778 439 630',
+  'M456 760 Q469 794 435 898 M503 774 Q488 911 529 970 M559 793 Q529 896 589 1015 M628 815 Q647 912 624 1027 M686 787 Q722 867 672 1012 M749 767 Q778 828 735 970 M790 751 Q792 841 817 896'),
+ softBox:shapedBeard(
+  'Q832 807 769 885 Q740 913 684 914 L565 914 Q507 914 480 876 Q422 809 439 630',
+  'M477 772 Q487 821 513 841 M532 820 L554 872 M599 817 L609 889 M678 821 L663 889 M734 810 L711 871 M784 767 Q776 822 748 844'),
+ spade:shapedBeard(
+  'Q827 794 758 854 L668 969 Q628 1014 587 968 L494 851 Q425 786 439 630',
+  'M474 765 L526 838 M529 802 Q546 865 599 920 M596 808 Q591 884 627 962 M678 811 Q673 886 645 938 M741 780 Q734 831 688 888'),
  khullaNatural:`  <path data-beard-silhouette="" d="M440 622 C454 654 468 688 493 715 C512 732 528 742 548 750 C571 756 598 765 627 765 C657 765 685 757 708 748 C731 738 747 725 764 709 C788 686 800 652 832 622 C838 669 829 717 836 771 C847 858 830 946 802 1018 Q795 1044 798 1068 Q780 1054 774 1078 Q758 1110 733 1119 Q721 1143 704 1141 Q687 1164 667 1152 Q647 1173 628 1156 Q607 1172 587 1151 Q565 1162 548 1138 Q522 1136 508 1110 Q482 1094 472 1064 Q455 1048 446 1017 C413 941 402 854 418 768 C426 714 440 668 440 622Z" fill="#4e362a" stroke="#231c1b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M422 770 C419 852 431 927 458 991 C483 1051 516 1106 565 1134 Q594 1150 615 1156 Q574 1154 548 1138 Q522 1136 508 1110 Q482 1094 472 1064 C432 987 407 880 422 770Z" fill="#362821" opacity=".68"/>
   <path d="M456 760 C434 831 452 932 498 999 Q515 1029 522 1063 M495 802 C487 891 536 961 545 1030 Q551 1076 575 1114 M556 809 C558 892 604 940 607 1022 Q606 1081 624 1131 M638 836 C649 906 631 974 657 1046 Q664 1078 658 1121 M703 796 C726 882 696 939 683 1002 M772 757 C796 836 783 914 742 982 Q719 1024 715 1084" fill="none" stroke="#362821" stroke-width="5.2" stroke-linecap="round" opacity=".66"/>
@@ -184,13 +208,52 @@ function styleBeardOverlaySvg(key,mainPathD,colour,profile=false){
 
 // Keep the ears, moustache and mouth in face space. Only the free
 // length below the jaw is fitted to the available chest on short builds.
-function fitBeardLength(art){
- if(!art||state.framing!=='full'||!fittedFullBeards.has(state.beard))return art;
- const b=bodyShapeProfile(),style=styleHeadScale(state.visualStyle);
- const height=b.head*style.h*headPresetSpec(state.head).h*(state.headSize||100)/100;
- const length=UmtoMotion.clamp((b.height-(b.headDrop||0)/320)/height,.49,1);
- if(length>=.999)return art;
- const fit=(x,y)=>({x,y:y<=848?y:848+(y-848)*length});
+// Sample the authored jaw once per preset. Custom adjustments are applied
+// separately so dragging a slider never adds another outline to the cache.
+const beardAnchors=new Map();
+function beardAnchor(preset,profile){
+ const key=preset+':'+profile;
+ if(beardAnchors.has(key))return beardAnchors.get(key);
+ const head=headPresetSpec(preset);
+ const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+ path.setAttribute('d',profile?'M783 786 '+head.profileJaw:head.front);
+ const length=path.getTotalLength(),rows=profile?[820]:[650,730,810];
+ const anchor=rows.map(y=>{
+  let lo=0,hi=length;
+  // On the front path the first half traces the crown and right cheek.
+  if(!profile){lo=length*.45;hi=length*.8}
+  for(let i=0;i<13;i++){
+   const mid=(lo+hi)/2;
+   if(path.getPointAtLength(mid).y<y)lo=mid;else hi=mid;
+  }
+  return path.getPointAtLength(hi).x;
+ });
+ beardAnchors.set(key,anchor);
+ return anchor;
+}
+function fitBeardLength(art,profile=false){
+ if(!art||state.beard==='none')return art;
+ let length=1;
+ if(state.framing==='full'&&fittedFullBeards.has(state.beard)){
+  const b=bodyShapeProfile(),style=styleHeadScale(state.visualStyle);
+  const height=b.head*style.h*headPresetSpec(state.head).h*(state.headSize||100)/100;
+  length=UmtoMotion.clamp((b.height-(b.headDrop||0)/320)/height,.49,1);
+ }
+ const warp=faceWarp(state.head,profile);
+ const opening=mouthOpeningFor(liveMouthCue.key,liveMouthCue.from,liveMouthCue.t);
+ if(!opening&&!warp&&length>=.999&&state.head==='balanced')return art;
+ const reference=beardAnchor('balanced',profile);
+ const delta=beardAnchor(state.head,profile).map((v,i)=>v-reference[i]);
+ const ramp=t=>Math.max(0,Math.min(1,t));
+ const fit=(x,y)=>{
+  const contact=ramp((980-y)/145);
+  const offset=profile?delta[0]*ramp((y-780)/40)*ramp((x-660)/110)
+   :(delta[0]+(delta[1]-delta[0])*ramp((y-650)/80)+(delta[2]-delta[1])*ramp((y-730)/80))*Math.max(-1,Math.min(1,(x-627)/150));
+  const point=warp?warp(x,y):{x,y};
+  const fittedX=x+(point.x-x+offset)*contact;
+  const speech=speechPoint(fittedX,y,opening,profile);
+  return {x:speech.x,y:speech.y+(point.y-y)-Math.max(0,y-848)*(1-length)};
+ };
  return art.replace(/ d="([^"]+)"/g,(tag,d)=>/[aA]/.test(d)?tag:' d="'+mapRigPath(d,fit)+'"');
 }
 function beardSvg(key,c=state.beardColour){
@@ -217,7 +280,7 @@ function profileBeardSvg(key,c=state.beardColour,viseme=state.mouth,from=viseme,
  if(!key||key==='none')return '';
  const o=mouthOpeningFor(viseme,from,t);
  if(key==='light'||key==='heavy'||Object.hasOwn(profileJawStyles,key))return fittedProfileJaw(key,c,o);
- const fixed=key==='sideburns'||key==='mutton';
+
  const top='M560 642 Q612 682 664 706 Q706 726 744 748 Q742 764 752 778 Q768 776 780 782 Q786 796 775 812 L762 840';
  let d='';
  if(key==='sideburns')d='M540 620 Q566 630 578 648 L582 700 Q566 710 552 700 L540 660Z';
@@ -232,7 +295,7 @@ function profileBeardSvg(key,c=state.beardColour,viseme=state.mouth,from=viseme,
   // mouth notch shared so every length follows the same animated jaw.
   d=top+(profileBeardContours[key]||profileBeardContours.square);
  }
- const stretch=fixed?0:o*.07;
+
  const marks=profileBeardFolds[key];
  const cfg=characterStyle().beard||{},ink=activeBeardInk('#161011'),scale=cfg.strokeScale??1;
  const detail=marks?`<path d="${marks}" fill="none" stroke="${cfg.sheen||'#fff'}" stroke-opacity="${cfg.sheenOpacity??.14}" stroke-width="3" stroke-linecap="round"/>`:'';
@@ -240,7 +303,7 @@ function profileBeardSvg(key,c=state.beardColour,viseme=state.mouth,from=viseme,
  const greyStreaks=beardGreyStreaksSvg(key,d,c,true);
  const cheekFade=beardCheekFadeSvg(key,c,true);
 
- return `<g transform="translate(0 ${650+o*4}) scale(1 ${1+stretch}) translate(0 -650)"><path d="${d}" fill="${c}" stroke="${ink}" stroke-width="${(5*scale).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>${styleOverlay}${greyStreaks}${detail}${cheekFade}</g>`;
+ return `<g><path d="${d}" fill="${c}" stroke="${ink}" stroke-width="${(5*scale).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round"/>${styleOverlay}${greyStreaks}${detail}${cheekFade}</g>`;
 }
 
 const profileBeardContours={
@@ -262,6 +325,22 @@ const profileBeardFolds={
 const fullProfileCheek='M549 609 Q565 606 578 625 C587 651 600 671 623 686 Q653 705 687 713 Q709 722 728 744';
 const fullProfileEarJoin='Q541 725 541 699 C547 681 548 662 546 645 Q542 626 549 609Z';
 const profileJawStyles={
+ sikhRiver:{
+  edge:'C775 913 824 973 791 1052 Q803 1013 781 1004 C793 1118 743 1120 724 1196 L721 1168 Q698 1210 660 1214 Q681 1182 674 1160 Q653 1183 629 1185 C658 1119 570 1115 575 1024 Q559 1033 566 1057 C517 974 575 925 542 841 Q524 802 550 733',
+  grain:'M561 774 C539 860 632 868 593 993 M600 802 C583 882 677 923 632 1036 Q615 1078 669 1112 M680 815 C648 924 747 963 695 1093 M733 810 Q789 986 748 1045'
+ },
+ sikhFan:{
+  edge:'C786 906 820 973 765 1020 L772 997 Q730 1055 657 1047 Q579 1048 536 961 L543 996 Q479 916 550 733',
+  grain:'M558 784 Q524 849 551 923 M610 788 Q570 941 634 996 M685 816 Q713 892 684 1010 M736 824 Q772 934 739 980'
+ },
+ softBox:{
+  cheek:fullProfileCheek,edge:'Q781 891 750 902 L687 904 Q568 855 544 775 L541 739 '+fullProfileEarJoin,
+  grain:'M574 727 L591 775 M630 789 L658 844 M713 826 L721 879'
+ },
+ spade:{
+  cheek:fullProfileCheek,edge:'L771 944 Q765 987 731 962 L570 837 Q528 794 548 729 '+fullProfileEarJoin,
+  grain:'M591 745 Q596 812 685 885 M661 789 L737 930 M736 815 L753 907'
+ },
  short:{
   cheek:'M561 612 Q572 610 580 632 C581 658 587 685 609 704 C633 726 662 734 690 737 Q708 740 721 745',
   edge:'Q777 848 744 862 Q711 878 673 867 Q630 860 595 833 Q563 807 551 779 C542 752 550 724 555 704 Q566 686 563 666 Q556 643 561 612Z',
@@ -383,7 +462,7 @@ function profileStubbleSvg(heavy,colour,travel){
  return `<g clip-path="url(#anitoonsProfileFace)" fill="none"><path d="${field}" fill="${colour}" opacity="${heavy?.23:.07}"/><g stroke="${colour}" stroke-linecap="round"><path d="${soft.join(' ')}" opacity="${heavy?.43:.30}" stroke-width="${heavy?3.8:2.7}"/><path d="${hairs.join(' ')}" opacity="${heavy?.71:.50}" stroke-width="${heavy?4.1:2.9}"/></g>${greyHairs.length?`<path d="${greyHairs.join(' ')}" stroke="${silver}" stroke-linecap="round" opacity=".72" stroke-width="${heavy?3.8:2.7}"/>`:''}</g>`;
 }
 function fittedProfileJaw(key,colour,opening){
- const travel=Math.max(-15,Math.min(49,(state.position||0)*.8+opening*45));
+ const travel=Math.max(-15,Math.min(49,(state.position||0)*.8+opening*13));
  if(key==='light'||key==='heavy')return profileStubbleSvg(key==='heavy',colour,travel);
  const pStyle=profileJawStyles[key];
  const cfg=characterStyle().beard||{},scale=cfg.strokeScale??1,ink=activeBeardInk('#231c1b');

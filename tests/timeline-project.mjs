@@ -237,3 +237,15 @@ test('auto tempo is a separate movable side-view prop', () => {
   auto.rider = 'meher';
   assert.throws(() => load(project), /not a valid/);
 });
+
+test('speech eases into vowels and fully closes the jaw on bilabials', () => {
+  const line = { audio: 'voice', cues: 'maam_', length: 5 };
+  const start = lipPose(line, 1);
+  assert.equal(start.mouthFrom, 'MBP');
+  assert.equal(start.mouth, 'A');
+  assert.ok(start.mouthMix > 0 && start.mouthMix < 1);
+  assert.equal(lipPose(line, 2).mouthMix, 1);
+  assert.equal(lipPose(line, 3).mouthMix, 1);
+  assert.equal(lipPose(line, 4).mouth, 'closed');
+  assert.deepEqual(lipPose(line, 1), start);
+});

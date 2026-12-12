@@ -95,7 +95,7 @@ const headPresets={
 Object.assign(headPresets,{
  lantern:{...headPresets.broad,label:'Long square',w:.98,h:1.024,cheekFullness:-35,jawWidth:28,chinLength:60,eyeSpacing:-34},
  button:{...headPresets.round,label:'Short & full',w:1.035,h:.915,cheekFullness:58,chinLength:-62,eyeSpacing:44},
- kite:{...headPresets.heart,label:'High cheekbones',w:.99,h:1,cheekFullness:52,jawWidth:-48,chinLength:31,eyeSpacing:28},
+ kite:{...headPresets.heart,label:'Kite taper',w:.99,h:1,cheekFullness:52,jawWidth:-48,chinLength:31,eyeSpacing:28},
  triangle:{...headPresets.pear,label:'Wide lower jaw',w:1.02,h:.98,cheekFullness:-40,jawWidth:60,chinLength:-16,eyeSpacing:-42}
 });
 
@@ -105,17 +105,29 @@ function faceAmount(preset,key){
 }
 
 // Keep crown, temples and lip contact fixed. Move the contour and its ink together.
-function sculptFace(path,preset,profile=false){
+function faceWarp(preset,profile=false){
  const cheek=faceAmount(preset,'cheekFullness'),jaw=faceAmount(preset,'jawWidth'),chin=faceAmount(preset,'chinLength');
- if(!cheek&&!jaw&&!chin)return path;
+ const forehead=faceAmount(preset,'foreheadWidth'),bridge=faceAmount(preset,'noseBridge');
+ const bone=faceAmount(preset,'cheekbones'),bias=faceAmount(preset,'asymmetry');
+ if(!cheek&&!jaw&&!chin&&!forehead&&!bone&&!bias&&!(profile&&bridge))return null;
  const ramp=t=>Math.min(1,Math.max(0,t));
- return mapRigPath(path,(x,y)=>{
+ return (x,y)=>{
+  const crown=forehead*20*ramp(1-Math.abs(y-430)/115);
+  const high=bone*18*ramp(1-Math.abs(y-632)/80);
   const fullness=cheek*24*ramp(1-Math.abs(y-685)/125);
   const width=jaw*30*ramp(1-Math.abs(y-802)/96);
-  const dx=profile ? -fullness*ramp((684-x)/190)+jaw*16*ramp((y-786)/37)*ramp((x-620)/120)
-                   : (fullness+width)*Math.max(-1,Math.min(1,(x-627)/128));
-  return {x:x+dx,y:y+chin*24*ramp((y-786)/(profile?70:104))};
- });
+  const base=ramp((y-786)/(profile?70:104));
+  const side=Math.max(-1,Math.min(1,(x-627)/128));
+  const dx=profile
+   ? (crown+bridge*17*ramp(1-Math.abs(y-620)/60))*ramp((x-690)/90)
+     -(fullness+high)*ramp((684-x)/190)+jaw*16*base*ramp((x-620)/120)
+   : (crown+fullness+high+width)*side+bias*(13*base+7*ramp(1-Math.abs(y-682)/108));
+  return {x:x+dx,y:y+chin*24*base+(profile?0:side*bias*7*ramp(1-Math.abs(y-730)/170))};
+ };
+}
+function sculptFace(path,preset,profile=false){
+ const warp=faceWarp(preset,profile);
+ return warp?mapRigPath(path,warp):path;
 }
 
 function headPresetSpec(preset=typeof state!=='undefined'?state.head:'balanced'){

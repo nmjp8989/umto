@@ -36,6 +36,7 @@ function paintCharacterFrame(node,p,bodyOffset=0){
  update('eyeGroup',eyesKey,()=>animationEyesSvg({eyes:p.eyes,wink:p.wink,gazeX,gazeY,blink}));
  update('eyebrowGroup',p.brows,()=>browSvg(p.brows));
  const step=Math.round((p.mouthMix??1)*12)/12,from=step===1?p.mouth:(p.mouthFrom||p.mouth),mouthKey=[p.mouth,from,step].join(':');
+ poseSpeechJaw(layers.face,p.mouth,from,step);
  update('mouthGroup',mouthKey,()=>mouthGroupMarkup(p.mouth,from,step));
  update('beardGroup',mouthKey,()=>jawBeardSvg(p.mouth,from,step));
  update('moustacheGroup',mouthKey,()=>moustacheSvg(state.moustache,undefined,p.mouth,from,step));

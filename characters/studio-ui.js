@@ -141,6 +141,8 @@ for(const [key,label] of Object.entries(featureNames)){const b=document.createEl
   const facialHairSettings=document.getElementById('facialHairSettings');
   facialHairSettings.hidden=feature!=='facialHair';
   if(feature==='facialHair'){
+   document.getElementById('beardChoice').value=state.beard;
+   document.getElementById('moustacheChoice').value=state.moustache;
    document.getElementById('greyFacialHair').checked=!!state.greyFacialHair;
    document.getElementById('greyFacialHairColour').value=state.greyFacialHairColour||'#d4d6dc';
    document.getElementById('greyColourWrap').hidden=!state.greyFacialHair;
@@ -229,6 +231,21 @@ for(const [id,key] of [['lensColor','lensColour'],['lensOpacity','lensOpacity']]
 const facialHairSettings=document.createElement('div');
 facialHairSettings.id='facialHairSettings';facialHairSettings.className='studio-subpanel';facialHairSettings.hidden=true;
 facialHairSettings.innerHTML='<label><input id="greyFacialHair" type="checkbox"> Salt &amp; pepper grey streaks</label><label id="greyColourWrap" class="colorLabel" hidden>Grey tint <input id="greyFacialHairColour" type="color" aria-label="Grey streak tint"></label><label id="thathaBandWrap" class="colorLabel" hidden>Thatha band <input id="thathaColour" type="color" aria-label="Thatha cloth colour"></label>';
+for(const [key,title] of [['beard','Beard'],['moustache','Moustache']]){
+ const label=document.createElement('label'),select=document.createElement('select');
+ label.textContent=title+' ';
+ select.id=key+'Choice';
+ for(const [value,name] of Object.entries(catalogs[key]))select.add(new Option(name,value));
+ select.onchange=()=>{
+  checkpoint();stopDemo();state[key]=select.value;
+  state.facialHair=Object.keys(facialHairLooks).find(id=>{
+   const look=facialHairLooks[id];
+   return look.beard===state.beard&&look.moustache===state.moustache;
+  })||'custom';
+  updateApp();
+ };
+ label.append(select);facialHairSettings.append(label);
+}
 document.getElementById('designs').before(facialHairSettings);
 document.getElementById('greyFacialHair').onchange=e=>{checkpoint();state.greyFacialHair=e.target.checked;updateApp();};
 for(const key of ['greyFacialHairColour','thathaColour']){
@@ -281,8 +298,11 @@ const bottomSettings=document.createElement('div');bottomSettings.id='bottomSett
 document.getElementById('shoeColor').onpointerdown=checkpoint;document.getElementById('shoeColor').oninput=e=>{state.shoeColour=e.target.value;render();};
 const headSettings=document.createElement('div');headSettings.id='headSettings';headSettings.hidden=true;
 headSettings.innerHTML='<label>Head size <output id="headSizeValue">100%</output><input id="headSize" aria-label="Head size" type="range" min="75" max="103" value="100" style="width:100%;margin:16px 0"></label><p class="hint">Full-body heads are now scaled to match the shoulders. Hair, facial features and headwear stay aligned; use this slider to adjust further.</p>';
+const proportions=document.createElement('div');
+proportions.style='display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-size:13px';
+headSettings.append(proportions);
 for(const [key,label] of Object.entries(faceControls)){
- headSettings.insertAdjacentHTML('beforeend',`<label>${label} <output id="${key}Value">0</output><input type="range" id="${key}" aria-label="${label}" min="-100" max="100" value="0" style="width:100%;margin:8px 0"></label>`);
+ proportions.insertAdjacentHTML('beforeend',`<label>${label} <output id="${key}Value">0</output><input type="range" id="${key}" aria-label="${label}" min="-100" max="100" value="0" style="width:100%;margin:8px 0"></label>`);
  const input=headSettings.querySelector('#'+key);
  input.onpointerdown=checkpoint;
  input.onkeydown=e=>{if(e.key.startsWith('Arrow'))checkpoint()};
@@ -580,14 +600,14 @@ for(const [id,name,source,chunniStyle,chunniKeski,headwearColour,chunniKeskiColo
 // Curated portrait styles: retain distinct character proportions, avoid the
 // old dot-like pupils and oversized/flat eyelid shapes in this collection.
 const portraitShapes={
- 'sikh-sehaj-seva':{head:'button',eyeSpacing:-22},
+ 'sikh-sehaj-seva':{head:'button',asymmetry:22,foreheadHeight:28,eyeSpacing:-22},
  'sikh-kirtan-student':{head:'kite',chinLength:-42},
  'sikh-family-elder':{head:'pear',jawWidth:38,cheekFullness:40,chinLength:-24},
- 'sikh-wedding-guest':{head:'diamond',eyeSpacing:36,chinLength:40},
+ 'sikh-wedding-guest':{head:'diamond',cheekbones:34,noseBridge:42,eyeSpacing:36,chinLength:40},
  'sikh-library-reader':{head:'oval',jawWidth:-28,eyeSpacing:-42},
  'sikh-langar-seva':{head:'round',cheekFullness:38,eyeSpacing:31},
- 'sikh-grandfather':{head:'lantern'},
- 'sikh-young-man':{head:'triangle'}
+ 'sikh-grandfather':{head:'lantern',noseBridge:52,asymmetry:-33,foreheadHeight:24},
+ 'sikh-young-man':{head:'triangle',cheekbones:30,asymmetry:28,noseBridge:-30}
 };
 const sikhPortraitEyeStyles={
   "kid-meher": "naturalYouth",
@@ -790,7 +810,7 @@ function saveCurrentCharacter(){
 document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';switchStudioMode('characters');}};
 
 document.getElementById('saveCharacter').onclick=()=>{try{localStorage.setItem('anitoons-character-v21',JSON.stringify(state));saveCurrentCharacter()}catch{document.getElementById('saveStatus').textContent='Device storage unavailable — use Save rig JSON below'}};
-try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.browStyle=normalizeBrowStyle(saved.browStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(typeof state[k]==='boolean'){state[k]=saved[k]}else if(k==='gestureSide'){if(saved[k]===-1||saved[k]===1)state[k]=saved[k]}else if([...Object.keys(faceControls),'gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='visualStyle'?Object.hasOwn(CHARACTER_VISUAL_STYLES,saved[k]):k==='fabricDrape'?Object.hasOwn(fabricMaterials,saved[k]):k==='chunniStyle'?chunniStyles[saved[k]]:k==='chunniKeski'?Object.hasOwn(chunniKeskiStyles,saved[k]):k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='browStyle'?browStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','chunniKeskiColour','beardColour','moustacheColour','facialHairColour','greyFacialHairColour','thathaColour','fiftyColour','accessoryColour','glassesColour','lensColour','eyeColour','lipColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k])||(k==='lipColour'&&saved[k]===''))state[k]=saved[k]}}catch{}
+try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.browStyle=normalizeBrowStyle(saved.browStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(typeof state[k]==='boolean'){state[k]=saved[k]}else if(k==='gestureSide'){if(saved[k]===-1||saved[k]===1)state[k]=saved[k]}else if([...Object.keys(faceControls),'gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='facialHair'&&saved[k]==='custom')state[k]='custom';else if(k==='visualStyle'?Object.hasOwn(CHARACTER_VISUAL_STYLES,saved[k]):k==='fabricDrape'?Object.hasOwn(fabricMaterials,saved[k]):k==='chunniStyle'?chunniStyles[saved[k]]:k==='chunniKeski'?Object.hasOwn(chunniKeskiStyles,saved[k]):k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='browStyle'?browStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','chunniKeskiColour','beardColour','moustacheColour','facialHairColour','greyFacialHairColour','thathaColour','fiftyColour','accessoryColour','glassesColour','lensColour','eyeColour','lipColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k])||(k==='lipColour'&&saved[k]===''))state[k]=saved[k]}}catch{}
 const requestedStyle=new URLSearchParams(location.search).get('style');
 if(Object.hasOwn(CHARACTER_VISUAL_STYLES,requestedStyle))state.visualStyle=requestedStyle;
 // Migrate existing separately selected facial hair without discarding the saved look.

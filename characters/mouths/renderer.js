@@ -140,6 +140,11 @@ function mouthOpeningFor(viseme,from=viseme,t=1){const k=Math.max(0,Math.min(1,t
 const liveMouthCue={key:'closed',from:'closed',t:1};
 // The mouth is drawn on the near cheek. Its front edge stays at the lip
 // silhouette as the corner pulls back and up into a smile.
+function speechPucker(key,from=key,t=1){
+ const amount=k=>k==='U'?10:k==='O'?7:k==='SH'?5:0;
+ const a=Math.max(0,Math.min(1,t));
+ return amount(from)+(amount(key)-amount(from))*a*a*(3-2*a);
+}
 function profileMouthSvg(key=liveMouthCue.key,from=liveMouthCue.from,t=liveMouthCue.t){
  const style=mouthProfiles[normalizeMouthStyle(state.mouthStyle,'',state.bodyType)];
  const paint=mouthPaint(style),n=mouthNum,cartoon=!!paint.cartoon;
@@ -153,8 +158,8 @@ function profileMouthSvg(key=liveMouthCue.key,from=liveMouthCue.from,t=liveMouth
  const comedy=state.visualStyle==='physicalComedy';
  // The visible side of a smile has a curved wedge of teeth and a
  // relaxed lower lip. Keep speech and beard jaw-drop weights independent.
- const depth=(opening*(54-10*laugh)+smile*15)*style.aperture*(comedy?1.18:1);
- const seam=746+(state.position||0),front=794,corner=742+16*round-(comedy?51:36)*grin-(style.w-65)*.9*grin;
+ const depth=(opening*(60-16*laugh)+smile*15)*style.aperture*(comedy?1.18:1);
+ const seam=746+(state.position||0),front=794+speechPucker(key,from,time),corner=742+16*round-18*opening*(1-round)*(1-grin)-(comedy?51:36)*grin-(style.w-65)*.9*grin;
  const span=front-corner,cornerY=seam-(comedy?22:15)*smile-24*laugh+13*sad;
  const top=seam-2-7*opening-1*grin,low=top+depth;
  const point=(u,y)=>n(corner+span*u)+' '+n(y);

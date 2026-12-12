@@ -40,6 +40,7 @@ catalogs.beard=beardNames;catalogs.moustache=moustacheNames;
 
 // Complete looks share one picker and one colour, while retaining separate animation layers.
 beardNames.bushyReference='Bushy natural';beardNames.connectedReference='Connected rounded';
+for(const [key,art] of Object.entries(extraMoustaches))moustacheNames[key]=art.label;
 moustacheNames.fullParted='Full soft moustache';
 beardNames.sikhLong='Sikh long full';beardNames.sikhTapered='Sikh tapered long';
 beardNames.sikhCoiled='Sikh soft coils';beardNames.sikhRinglets='Sikh long ringlets';
@@ -50,6 +51,10 @@ const facialHairLooks={none:{label:'Clean shaven',beard:'none',moustache:'none'}
 for(const [key,label] of Object.entries(beardNames)){if(['none','bushyReference','connectedReference'].includes(key))continue;const bare=['chinCurtain','chinstrap','sideburns','mutton','soul'].includes(key);const mst=bare?'none':key==='tiedThatha'?'sikhFull':['flowing','wide','extraLong','wavy','curly','khullaNatural'].includes(key)?'thick':'natural';facialHairLooks['beard_'+key]={label:label+(bare?'':' + moustache'),beard:key,moustache:mst}}
 for(const [key,label] of Object.entries(moustacheNames)){if(key==='none'||key==='fullParted')continue;facialHairLooks['moustache_'+key]={label:label+' moustache',beard:'none',moustache:key}}
 Object.assign(facialHairLooks,{
+ beard_sikhRiver:{label:'Sikh long waves + parted moustache',beard:'sikhRiver',moustache:'sikhDrape'},
+ beard_sikhFan:{label:'Sikh full fan + rising wings',beard:'sikhFan',moustache:'sikhWing'},
+ beard_softBox:{label:'Soft square + fine curved',beard:'softBox',moustache:'arc'},
+ beard_spade:{label:'Spade + split chevron',beard:'spade',moustache:'sweep'},
  flowingCurled:{label:'Flowing beard + curled moustache',beard:'flowing',moustache:'punjabi'},
  wideCurled:{label:'Wide beard + handlebar',beard:'wide',moustache:'handlebar'},
  tuckedCurled:{label:'Tucked beard + curled moustache',beard:'rolled',moustache:'punjabi'},
@@ -95,14 +100,16 @@ const extraNoses={
  snub:{label:'Short snub',d:'M-13 -14 Q-22 6 -12 16 Q0 22 12 16 Q22 6 13 -14'}
 };
 Object.assign(catalogs.nose,Object.fromEntries(Object.entries(extraNoses).map(([k,v])=>[k,v.label])));
-const faceControls={cheekFullness:'Cheek fullness',jawWidth:'Jaw width',chinLength:'Chin length',eyeSpacing:'Eye spacing'};
+const faceControls={cheekFullness:'Cheek fullness',jawWidth:'Jaw width',chinLength:'Chin length',eyeSpacing:'Eye spacing',
+ foreheadWidth:'Forehead width',foreheadHeight:'Forehead height',noseBridge:'Nose bridge',cheekbones:'Cheekbone width',asymmetry:'Facial asymmetry'};
 for(const key of Object.keys(faceControls))state[key]=0;
 const adjustableFeatures=['mouth','eyes','brows','nose','ears','glasses'];
 for(const key of adjustableFeatures)Object.assign(state,{[key+'X']:0,[key+'Y']:0,[key+'W']:100,[key+'H']:100});
 function adjustedFeatureSvg(id,art,view){
  const key={glassesGroup:'glasses',mouthGroup:'mouth',eyeGroup:'eyes',eyebrowGroup:'brows',noseGroup:'nose',earLeft:'ears',earRight:'ears'}[id];
  if(!key||!art)return art;
- const x=state[key+'X']||0,y=state[key+'Y']||0,w=(state[key+'W']||100)/100,h=(state[key+'H']||100)/100;
+ const eyeLine=['eyes','brows','glasses'].includes(key)?17*faceAmount(state.head,'foreheadHeight'):0;
+ const x=state[key+'X']||0,y=(state[key+'Y']||0)+eyeLine,w=(state[key+'W']||100)/100,h=(state[key+'H']||100)/100;
  if(!x&&!y&&w===1&&h===1)return art;
  const turn=cameraDirections[view],baseX=id==='earLeft'?412:id==='earRight'?853:627;
  const cx=!turn?baseX:id==='noseGroup'?cameraNoseX(turn):cameraX(baseX,turn)+(id==='mouthGroup'?turn*(wovenThreeQuarter(view)?17:9):0);
@@ -345,7 +352,7 @@ function cameraMarkup(id,original,view=artworkView()){
   const art=id==='headwearFront'?wovenChunniSvg(view):wovenChunniLiningSvg();
   return projectedChunniSvg(headSilhouetteInk(id,art),view);
  }
- if(id==='face'&&(garmentDesign().wovenSuit||characterStyle().outline.face||state.head!=='balanced'||state.cheekFullness||state.jawWidth||state.chinLength)){
+ if(id==='face'&&(garmentDesign().wovenSuit||characterStyle().outline.face||state.head!=='balanced'||faceWarp(state.head))){
   original=inkedFaceSvg(headFaceContour(state.head,garmentDesign().wovenSuit),false,state.head);
  }
  if(view==='profileLeft'){
@@ -361,7 +368,7 @@ function cameraMarkup(id,original,view=artworkView()){
   if(art!==null)return art?fittedHeadSvg(id,adjustedFeatureSvg(id,'<g transform="translate(1254 0) scale(-1 1)">'+headSilhouetteInk(id,art)+'</g>',view),undefined,undefined,view):'';
  }
  if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(headSilhouetteInk(id,original.replaceAll(chunniTrim,scarfBorder())),view);
- if(id==='beardGroup'&&view!=='profileLeft')original=fitBeardLength(original);
+ if(id==='beardGroup'&&view!=='profileLeft')original=fitBeardLength(original,false);
  const source=view==='profileLeft'?original:headSilhouetteInk(id,original);
  const projected=projectCameraMarkup(id,source,view);
  return fittedHeadSvg(id,adjustedFeatureSvg(id,view==='profileLeft'?headSilhouetteInk(id,projected):projected,view),undefined,undefined,view);
@@ -689,7 +696,7 @@ function profileLayer(id,original){
  case 'glassesGroup': return place(750,.65,548,eye(original))+reflect('<path d="M706 600 L548 639" fill="none" stroke="'+(state.glassesColour||'#443b38')+'" stroke-width="'+(8*(characterStyle().glasses?.strokeScale||1)).toFixed(2)+'" stroke-linecap="round"/>');
  case 'mouthGroup': return clipped(profileMouthSvg());
  case 'moustacheGroup': return clipped(profileMoustacheSvg(state.moustache,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t));
- case 'beardGroup': return reflect(fitBeardLength(profileBeardSvg(state.beard,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t)));
+ case 'beardGroup': return reflect(fitBeardLength(profileBeardSvg(state.beard,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t),true));
  default:
   if(id==='frontHair')return place(614,.83,627,`<g transform="translate(0 -45)">${original}</g>`);
   return place(614,.83,627,original);
@@ -704,9 +711,10 @@ function projectCameraMarkup(id,original,view=artworkView()){
  view=artworkView(view);
  const eyes=id==='eyeGroup'||id==='eyebrowGroup';
  const spacing=eyes?14*faceAmount(state.head,'eyeSpacing'):0;
- if(view==='front'&&spacing&&original){
+ const tilt=eyes?faceAmount(state.head,'asymmetry')*(id==='eyeGroup'?5:10):0;
+ if(view==='front'&&(spacing||tilt)&&original){
   const {defs,body}=extractSvgDefs(original);
-  return defs+['Left','Right'].map((side,i)=>`<g transform="translate(${i?spacing:-spacing} 0)"><g clip-path="url(#anitoonsEye${side})">${body}</g></g>`).join('');
+  return defs+['Left','Right'].map((side,i)=>`<g transform="translate(${i?spacing:-spacing} ${i?tilt:-tilt})"><g clip-path="url(#anitoonsEye${side})">${body}</g></g>`).join('');
  }
  if(view==='front'||!original)return original;
  const turn=cameraDirections[view];
@@ -718,7 +726,7 @@ function projectCameraMarkup(id,original,view=artworkView()){
  // far-eye reduction preserves the iris and expression instead of stretching it.
  if(id==='eyeGroup'||id==='eyebrowGroup')return defs+[[548,'Left',-1],[719,'Right',1]].map(([cx,side,sign])=>{
   const near=sign!==turn, scale=near?.98:wovenThreeQuarter(view)?.74:.87;
-  return `<g transform="translate(${cameraX(cx+sign*spacing,turn)} 0) scale(${scale} 1) translate(${-cx} 0)"><g clip-path="url(#anitoonsEye${side})">${body}</g></g>`;
+  return `<g transform="translate(${cameraX(cx+sign*spacing,turn)} ${sign*tilt}) scale(${scale} 1) translate(${-cx} 0)"><g clip-path="url(#anitoonsEye${side})">${body}</g></g>`;
  }).join('');
  // Keep the nose in one piece and just ahead of the rest of the face as it turns.
  if(id==='noseGroup')return `<g transform="translate(${cameraNoseX(turn)} 0) scale(.90 1) translate(-627 0)">${original}</g>`;
@@ -769,16 +777,55 @@ function renderCharacterRig(root,bodyPose=state.pose){
  }
  layers.torso.removeAttribute('transform');
  layers.torso.innerHTML=bodyRigSvg(bodyPose,artworkView(),state.framing==='full');
+ poseSpeechJaw(layers.face,state.mouth);
  poseTalkingArms(0,0,root);
  return layers;
 }
-// Lower jaw movement shares each hard-cut speech cue. Upper attachments stay put.
-function jawBeardSvg(viseme,from=viseme,t=1){
- if(fittedFullBeards.has(state.beard))return beardSvg(state.beard);
- const opening=mouthOpeningFor(viseme,from,t);
- const fixed=['none','light','heavy','sideburns','mutton'].includes(state.beard);
- const stretch=fixed?0:opening*.07;
- return `<g transform="translate(0 ${650+opening*4}) scale(1 ${1+stretch}) translate(0 -650)">${beardSvg(state.beard)}</g>`;
+// Hinge below the ears. The lower lip and chin travel together, while
+// long loose hair follows with less excursion than the hair at the jaw.
+function speechPoint(x,y,opening,profile){
+ const ramp=t=>Math.max(0,Math.min(1,t));
+ const hinge=profile?ramp((x-540)/215):1-.72*ramp(Math.abs(x-627)/205);
+ const drop=opening*hinge*ramp((y-733)/64);
+ const travel=drop*(32-18*ramp((y-865)/110));
+ return {x:x-(profile?drop*8:0),y:y+travel};
+}
+const speechPaths=new WeakMap();
+function poseSpeechJaw(face,key,from=key,t=1){
+ const opening=mouthOpeningFor(key,from,t),pucker=speechPucker(key,from,t);
+ const profile=artworkView()==='profileLeft';
+ let rig=speechPaths.get(face);
+ if(!rig||rig.first!==face.firstChild){
+  const paths=[...face.querySelectorAll('path')].filter(path=>!path.closest('[data-profile-ear]'));
+  const mask=profile&&face.closest('svg')?.querySelector('[id$="anitoonsProfileFace"] path');
+  if(mask)paths.push(mask);
+  const groups=new Map();
+  for(const path of paths){
+   const d=path.dataset.jawRest||path.getAttribute('d');
+   if(!d||/[aA]/.test(d))continue;
+   if(!groups.has(d))groups.set(d,[]);
+   groups.get(d).push(path);
+  }
+  rig={first:face.firstChild,groups};
+  speechPaths.set(face,rig);
+ }
+ if(rig.opening===opening&&rig.pucker===pucker)return;
+ rig.pucker=pucker;
+ rig.opening=opening;
+ for(const [d,paths] of rig.groups){
+  const shape=opening||pucker?mapRigPath(d,(x,y)=>{
+   const point=speechPoint(x,y,opening,profile);
+   if(profile&&x>770)point.x+=pucker*Math.max(0,1-Math.abs(y-746)/46);
+   return point;
+  }):d;
+  for(const path of paths){
+   if(opening&&!path.dataset.jawRest)path.dataset.jawRest=d;
+   UmtoMotion.attr(path,'d',shape);
+  }
+ }
+}
+function jawBeardSvg(){
+ return beardSvg(state.beard);
 }
 // Bearded faces read best when the lips sit in a shaded hollow of the beard,
 // so the mouth never looks pasted on top of flat hair.
@@ -990,6 +1037,7 @@ function calculateTimeline(){
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 // Interpolate one lip shape and synchronize the attached facial hair.
 function composeMouth(viseme,from=viseme,t=1){
+ poseSpeechJaw(cameraFace,viseme,from,t);
  cameraProjectLayer('mouthGroup',mouthGroupMarkup(viseme,from,t));
  cameraProjectLayer('beardGroup',jawBeardSvg(viseme,from,t));
  cameraProjectLayer('moustacheGroup',moustacheSvg(state.moustache,undefined,viseme,from,t));
@@ -1096,6 +1144,8 @@ function updateFour(){
   const clone=svg.cloneNode(true);clone.removeAttribute('id');
   clone.querySelector('#mouthGroup').innerHTML=cameraMarkup('mouthGroup',mouthGroupMarkup(el.dataset.viseme));
   clone.querySelector('#beardGroup').innerHTML=cameraMarkup('beardGroup',jawBeardSvg(el.dataset.viseme));
+  clone.querySelector('#moustacheGroup').innerHTML=cameraMarkup('moustacheGroup',moustacheSvg(state.moustache,undefined,el.dataset.viseme));
+  poseSpeechJaw(clone.querySelector('#face'),el.dataset.viseme);
   const ids=new Map();for(const node of clone.querySelectorAll('[id]')){const id=node.id;ids.set(id,`preview-${index}-${id}`);node.id=ids.get(id)}
   for(const node of [clone,...clone.querySelectorAll('*')])for(const attr of [...node.attributes]){
    let value=attr.value;for(const [id,replacement] of ids){value=value.replaceAll(`url(#${id})`,`url(#${replacement})`);if(value===`#${id}`)value=`#${replacement}`}

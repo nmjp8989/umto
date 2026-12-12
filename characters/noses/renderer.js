@@ -289,6 +289,16 @@ function farsideNoseSvg(key){
   `<path d="${s.line}" fill="none" stroke="${ink}" stroke-width="5.6"/></g>`;
 }
 function noseSvg(key){
+ const art=noseBaseSvg(key);
+ const bridge=(state.noseBridge||0)/100;
+ if(!bridge)return art;
+ const root=637-bridge*29,half=13-bridge*5;
+ const shade=characterStyle().ink||'#392121';
+ return `<path d="M${627-half} ${root} Q${631-half} 656 607 679 Q618 670 620 651Z" fill="${shade}" opacity=".15"/>
+  <path d="M${627+half} ${root} Q${623+half} 658 646 678" fill="none" stroke="${shade}" stroke-width="3" opacity=".36"/>
+  <g transform="translate(627 690) scale(${1-.14*bridge} ${1+.12*bridge}) translate(-627 -690)">${art}</g>`;
+}
+function noseBaseSvg(key){
  const style=globalThis.UmtoCharacterStyles?.normalize(state.visualStyle)||'premium';
  if(style==='storybook')return storybookNoseSvg(key);
  if(style==='farside')return farsideNoseSvg(key);

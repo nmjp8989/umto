@@ -43,7 +43,12 @@ export function lipPose(line, relativeFrame) {
   if (!cues) return { mouth: 'closed', mouthFrom: 'closed', mouthMix: 1 };
   const at = line.audio ? relativeFrame : Math.floor(relativeFrame * cues.length / line.length);
   const mouth = mouths[cues[at]] ?? 'closed';
-  return { mouth, mouthFrom: mouth, mouthMix: 1 };
+  // Blend the first frame of a vowel from its predecessor. Keep silence
+  // and bilabial closures exact, including when scrubbing backwards.
+  const previous = line.audio ? at - 1 : Math.floor((relativeFrame - 1) * cues.length / line.length);
+  const mouthFrom = mouths[cues[previous]] ?? 'closed';
+  const blend = mouth !== 'closed' && mouth !== 'MBP' && mouthFrom !== mouth;
+  return { mouth, mouthFrom: blend ? mouthFrom : mouth, mouthMix: blend ? .67 : 1 };
 }
 
 export function dialogueAudio(fps) {

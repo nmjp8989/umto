@@ -45,9 +45,56 @@ const assert=require('node:assert/strict');
    }
    settings.querySelector('button').click();
    if(Object.keys(faceControls).some(k=>state[k]!==0))throw Error('Reset proportions');
-   return Object.keys(headPresets).length;
+   for(const [key,value] of [['beard','sikhRiver'],['moustache','arc']]){
+    const select=document.getElementById(key+'Choice');
+    select.value=value;select.dispatchEvent(new Event('change'));
+   }
+   if(state.beard!=='sikhRiver'||state.moustache!=='arc')throw Error('Custom pairing');
+   for(const head of Object.keys(headPresets)){
+    state.head=head;
+    for(const beard of Object.keys(beardNames)){
+     if(beard==='none')continue;
+     state.beard=beard;
+     check(fitBeardLength(beardSvg(beard),false));
+     check(fitBeardLength(profileBeardSvg(beard),true));
+    }
+   }
+   for(const key of Object.keys(moustacheNames)){
+    if(key==='none')continue;
+    check(moustacheSvg(key));
+    check(profileMoustacheSvg(key));
+   }
+   for(const style of Object.keys(mouthProfiles)){
+    state.mouthStyle=style;
+    for(const mouth of Object.keys(mouthCues)){
+     check(profileMouthSvg(mouth,'closed',.75));
+     check(mouthSvg(mouth,style,'closed',.75));
+    }
+   }
+   for(const view of ['front','left','right','profileLeft','profileRight']){
+    for(const [i,beard] of ['bushyReference','sikhRiver','sikhFan','short','none','softBox','spade'].entries()){
+     const actor=newSceneActor('sikh-parna-builder',i);
+     actor.view=view;
+     Object.assign(actor.appearance,{beard,head:['broad','kite','petite','bold','balanced','slender','triangle'][i]});
+     const node=createSceneActor(actor,i);
+     document.body.append(node.svg);
+     sceneWithState(actor,()=>{
+      const shape=()=>node.layers.face.querySelector('path[fill="url(#'+node.prefix+'skinFill)"]');
+      const read=mouth=>{
+       paintCharacterFrame(node,{...reactionPose('neutral',0),mouth,mouthFrom:mouth,mouthMix:1});
+       const d=shape().getAttribute('d');
+       if(view.startsWith('profile')&&node.svg.querySelector('[id$="anitoonsProfileFace"] path').getAttribute('d')!==d)throw Error('Lip mask drift');
+       return [shape().getBBox().height,node.layers.beardGroup.querySelector('path')?.getAttribute('d')];
+      };
+      const rest=read('closed'),open=read('A'),closed=read('MBP');
+      if(open[0]<rest[0]+10||closed[0]!==rest[0]||beard!=='none'&&open[1]===rest[1])throw Error('Jaw travel '+beard+' '+view);
+     });
+     node.svg.remove();
+    }
+   }
+   return {heads:Object.keys(headPresets).length,beards:Object.keys(beardNames).length-1,moustaches:Object.keys(moustacheNames).length-1,mouths:Object.keys(mouthProfiles).length};
   });
   assert.deepEqual(errors,[]);
-  console.log(count,'heads, expressions, eye spacing, controls and turbans passed');
+  console.log('PASS face and speech rig',count);
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
