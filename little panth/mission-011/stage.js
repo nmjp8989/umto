@@ -14,7 +14,7 @@
   const cast = {
     dadi: { preset: 'elder-bibi-ji', view: 'left', height: 315, serial: 410, hipHinge: true },
     mehar: { preset: 'kid-meher', view: 'right', height: 290, serial: 411, hipHinge: true },
-    boy: { preset: 'kid-sidak', view: 'left', height: 287, serial: 412, hipHinge: true }
+    boy: { preset: 'kid-sidak', view: 'left', height: 307, serial: 412, hipHinge: true }
   };
   let studio;
 
@@ -204,7 +204,7 @@
         ball = { position: point(mix(366, 435, aside) + (parked.x - 435) * park,
           mix(518, parked.y, releasedBall ** 1.7), -135 * releasedBall - 170 * park), owner: aside < .83 ? 'mehar' : 'floor' };
         grip(mehar, 1, offsetAt(ball.position, -19, -9), 1 - phase(aside, .27, .49), 'fist', 'up');
-        bundle.position = point(589, mix(482, onStool.y, place), mix(3, onStool.angle, place));
+        bundle.position = point(589, mix(489, onStool.y, place), mix(3, onStool.angle, place));
         bundle.owner = place >= 1 ? 'stool' : 'dadi';
         couple(dadi, bundle.position, 42, 1 - finish, 0, ['up', 'up']);
         break;
