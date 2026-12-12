@@ -1,0 +1,9 @@
+# Timeline painted-background integration
+
+35 painted locations: six original anchor plates, 13 fixed village/city plates, four scrolling markets and 12 connected location plates. Only painted entries appear as selectable backgrounds. Legacy SVG IDs remain valid and render unchanged for existing saved projects; no episode JSON is modified. New projects use the painted village courtyard.
+
+Open `timeline/` and choose Scene settings > Background collection. Select a thumbnail or choose a location from the grouped dropdown. New actors use the manifest ground level; fixed village/city plates use a provisional 600/720 baseline. Switching backgrounds shifts existing actor/path Y positions by the baseline difference while preserving horizontal positions (clamped to the stage); manually adjust where needed. All existing camera views share the same SVG stage coordinates.
+
+Market loops tile at an exact 2020 × 720 / 724 period. The first unmounted human with an automatic Walk clip stays at their authored screen position and drives the scrolling plane using the existing 4.2 stage-units-per-frame speed. Pause, seek, direction changes and scene changes are deterministic. Explicit movement paths retain ordinary stage motion and do not drive the background. Other actors retain their authored positions. Rig foot-contact/stride calibration and multi-actor scrolling need visual review; no physical collision map is provided.
+
+Demo: open Timeline Studio > Project > Open project and select `timeline/stories/background-tour.json`. It plays platform → carriage → market, including a loop wrap and reverse direction. Run `node --experimental-default-type=module timeline/backgrounds.test.mjs` for math/catalogue/model checks. Run the normal browser test suite and visually inspect all 35 plates before release.

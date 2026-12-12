@@ -1,12 +1,16 @@
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=15';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=16';
+import { buildBackgrounds, backgroundGround, thumbnail, categories, scrollingLead, walkingDistance, mountBackground, updateBackground, shiftGround } from './backgrounds.js?v=1';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js';
 import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props } from './assets.js?v=5';
 import { mergeStoryVoices } from './story-voices.js?v=1';
 
 const el = id => document.getElementById(id);
-const sets = window.UMTO_SCENES;
+const sets = buildBackgrounds(window.UMTO_SCENES);
+const backgroundGroups = categories(sets);
+const scrollLeader = scene => scrollingLead(scene, sets[scene.set]);
+const scrollsActor = actor => scrollLeader(currentScene())?.id === actor.id;
 const camera = window.UmtoCamera;
 const stories = Object.freeze({
   'hundred-rupee-ride': { title: 'The Hundred-Rupee Ride', file: './stories/hundred-rupee-ride.json?v=2' },
@@ -62,6 +66,8 @@ const actionChoices = (preset, expression) => {
     kind !== propMove && (expression ? expressionKeys.has(kind) : expression === undefined || !expressionKeys.has(kind)));
 };
 let mountedSet;
+let backgroundStrip;
+let backgroundPickerScene;
 let actorSerial = 0;
 let drag;
 let placementEdit;
@@ -182,15 +188,17 @@ function draw() {
   el('time').textContent = timecode(currentFrame);
   Object.assign(stage.dataset, { frame: currentFrame, scene: scene.id });
   for (const track of tracks.values()) track.style.setProperty('--head', 100 * currentFrame / scene.frames + '%');
+  const entry = sets[scene.set];
+  const leader = scrollLeader(scene);
   if (mountedSet !== scene.set) {
-    el('set').innerHTML = sets[scene.set].svg;
-    const backdrop = el('set').querySelector('svg');
-    backdrop.setAttribute('width', '1280');
-    backdrop.setAttribute('height', '800');
+    backgroundStrip = mountBackground(el('set'), entry, label => {
+      if (mountedSet === scene.set) say('Could not load background: ' + label);
+    });
     mountedSet = scene.set;
   }
+  updateBackground(backgroundStrip, entry, walkingDistance(leader, currentFrame));
   const shot = placementEdit ? { kind: 'wide', move: 'cut', box: camera.framing('wide') } :
-    stageDrag?.shot ?? evaluateCamera(scene, currentFrame, camera);
+    stageDrag?.shot ?? evaluateCamera(scene, currentFrame, camera, leader?.id);
   const hint = el('placement-hint');
   hint.hidden = !placementEdit;
   if (placementEdit) hint.textContent = 'Drag the layer on the stage to set the ' + (placementEdit.edge === 'from' ? 'start' : 'end') + ' position.';
@@ -199,7 +207,7 @@ function draw() {
   el('shot').textContent = (placementEdit ? 'Stage placement' : cameraLabels[shot.kind]) + (shot.move === 'cut' ? '' : ' · ' + cameraMoves[shot.move]);
   if (!api) return;
   const samples = scene.actors.map(actor => {
-    const sample = evaluateActor(actor, currentFrame);
+    const sample = evaluateActor(actor, currentFrame, actor.id === leader?.id);
     if (placementEdit?.actor === actor.id) Object.assign(sample, placementEdit.point);
     if (stageDrag?.actor === actor.id) Object.assign(sample, stageDrag.point);
     return sample;
@@ -414,7 +422,7 @@ function renderScenes() {
     image.alt = '';
     image.loading = item.id === sceneId ? 'eager' : 'lazy';
     if (!sceneThumbnails.has(item.set)) {
-      sceneThumbnails.set(item.set, 'data:image/svg+xml,' + encodeURIComponent(sets[item.set].svg));
+      sceneThumbnails.set(item.set, thumbnail(sets[item.set]));
     }
     image.src = sceneThumbnails.get(item.set);
     const name = document.createElement('span');
@@ -426,7 +434,7 @@ function renderScenes() {
     return control;
   }));
   el('scene-name').value = scene.name;
-  el('scene-set').value = scene.set;
+  renderBackgroundPicker(scene);
   el('duration').value = seconds(scene.frames);
   el('preview-name').textContent = scene.name;
   el('remove-scene').disabled = project.scenes.length === 1;
@@ -461,13 +469,66 @@ el('scene-name').onchange = () => {
   if (name && name !== scene.name) change(() => { scene.name = name; }, renderScenes);
   else el('scene-name').value = scene.name;
 };
-el('scene-set').onchange = () => {
-  const set = el('scene-set').value;
-  change(() => { currentScene().set = set; }, () => {
-    renderScenes();
-    draw();
+function chooseBackground(set) {
+  const scene = currentScene();
+  if (!sets[set] || sets[set].legacy || scene.set === set) return;
+  change(() => {
+    shiftGround(scene, sets[scene.set], sets[set], y => stagePoint(640, y).y);
+    scene.set = set;
   });
-};
+}
+function renderBackgroundGallery() {
+  const grid = el('background-gallery');
+  const scene = currentScene();
+  const group = backgroundGroups.get(el('background-category').value) ?? [];
+  grid.replaceChildren(...group.map(([id, entry]) => {
+    const card = button('', () => chooseBackground(id));
+    card.className = 'background-card';
+    card.setAttribute('aria-pressed', String(scene.set === id));
+    card.title = entry.label;
+    const image = new Image();
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.src = thumbnail(entry);
+    const label = document.createElement('span');
+    label.textContent = entry.label + (entry.repeat ? ' · Loop' : '');
+    card.append(image, label);
+    return card;
+  }));
+}
+function renderBackgroundPicker(scene) {
+  const select = el('scene-set');
+  const entry = sets[scene.set];
+  // Keep an existing legacy selection visible as a disabled placeholder, never a selectable location.
+  select.replaceChildren();
+  if (entry.legacy) {
+    const old = new Option(entry.label + ' (existing project)', scene.set);
+    old.disabled = true;
+    old.hidden = true;
+    select.append(old);
+  }
+  for (const [category, entries] of backgroundGroups) {
+    const group = document.createElement('optgroup');
+    group.label = category;
+    for (const [id, background] of entries) group.append(new Option(background.label, id));
+    select.append(group);
+  }
+  select.value = scene.set;
+  const key = scene.id + ':' + scene.set;
+  if (backgroundPickerScene !== key) {
+    el('background-category').value = entry.category ?? 'Courtyards & langar';
+    backgroundPickerScene = key;
+  }
+  el('background-note').textContent = entry.legacy
+    ? 'Existing vector background retained for this project. Choose a painted location to replace it.'
+    : entry.repeat
+      ? 'Add a Walk action without custom endpoints to scroll with the first walking character. Other characters retain their authored positions.'
+      : 'Painted background · actors start at the suggested ground level.';
+  renderBackgroundGallery();
+}
+el('scene-set').onchange = () => chooseBackground(el('scene-set').value);
+el('background-category').onchange = renderBackgroundGallery;
 el('duration').onchange = () => {
   const scene = currentScene();
   const requested = el('duration').valueAsNumber;
@@ -839,7 +900,10 @@ function addActor(preset) {
     const starts = [830, 385, 615, 1025, 185, 725, 495, 1120, 285, 930, 550, 660];
     const x = starts.find(position => scene.actors.every(actor => Math.abs(actor.x - position) >= 70)) ??
       starts[scene.actors.length];
-    const actor = makeActor(preset, x);
+    const entry = sets[scene.set];
+    const safe = entry.safeActorX;
+    const actor = makeActor(preset, safe ? clamp(x, safe[0], safe[1]) : x);
+    if (!entry.legacy) actor.y = backgroundGround(entry);
     if (isAsset(preset)) actor.view = 'profileRight';
     scene.actors.push(actor);
     selection = { lane: actor.id, id: null };
@@ -1015,10 +1079,10 @@ function editPosition(edge) {
     draw();
     return;
   }
-  const from = clip.from ?? actorPosition(actor, clip.start, clip.id);
+  const from = clip.from ?? actorPosition(actor, clip.start, clip.id, scrollsActor(actor));
   const target = edge === 'from' ? from : clip.to ?? actorPosition({
     ...actor, clips: actor.clips.slice(0, actor.clips.indexOf(clip) + 1)
-  }, clip.start + clip.length);
+  }, clip.start + clip.length, undefined, scrollsActor(actor));
   placementEdit = { actor: actor.id, clip: clip.id, edge, point: target };
   el('position-start').setAttribute('aria-pressed', String(edge === 'from'));
   el('position-end').setAttribute('aria-pressed', String(edge === 'to'));
@@ -1033,7 +1097,7 @@ stage.addEventListener('pointerdown', event => {
   const actor = currentScene().actors.find(item => item.id === root.dataset.actor);
   if (placementEdit && placementEdit.actor !== actor.id) return;
   stop();
-  const start = placementEdit?.point ?? actorPosition(actor, currentFrame);
+  const start = placementEdit?.point ?? actorPosition(actor, currentFrame, undefined, scrollsActor(actor));
   const editing = placementEdit;
   if (!editing) {
     selectClip(actor.id, null);
@@ -1042,7 +1106,7 @@ stage.addEventListener('pointerdown', event => {
   const transform = stage.getScreenCTM().inverse();
   const pointer = new DOMPoint(event.clientX, event.clientY).matrixTransform(transform);
   stageDrag = { actor: actor.id, point: start, start, pointer, transform, editing,
-    shot: evaluateCamera(currentScene(), currentFrame, camera), id: event.pointerId };
+    shot: evaluateCamera(currentScene(), currentFrame, camera, scrollLeader(currentScene())?.id), id: event.pointerId };
   stage.setPointerCapture(event.pointerId);
 });
 stage.addEventListener('pointermove', event => {
@@ -1562,7 +1626,7 @@ function bindLibraryDrag(card, kind, expression) {
   };
 }
 
-options(el('scene-set'), Object.entries(sets).map(([id, set]) => [id, set.label]));
+options(el('background-category'), [...backgroundGroups.keys()].map(category => [category, category]));
 options(el('movement'), Object.entries(cameraMoves));
 options(el('facing'), Object.entries(viewLabels));
 options(el('actor-facing'), Object.entries(viewLabels));

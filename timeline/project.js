@@ -1,5 +1,6 @@
 import { maxVoiceBytes, maxProjectVoiceChars } from './dialogue.js';
 import '../characters/visual-styles.js?v=3';
+import { defaultSet, autoScrollWalk, walkUnitsPerFrame } from './backgrounds.js?v=1';
 export const fps = 24;
 export const minimumClip = 6;
 export const maximumFrames = 120 * fps;
@@ -32,7 +33,7 @@ export const stagePoint = (x, y) => ({
 export const newId = () => crypto.randomUUID();
 
 export function makeScene(name, id = newId()) {
-  return { id, name, set: 'village-courtyard', frames: 240, actors: [], camera: [] };
+  return { id, name, set: defaultSet, frames: 240, actors: [], camera: [] };
 }
 export function makeActor(preset, x, id = newId()) {
   return { id, preset, x, view: 'front', clips: [] };
@@ -43,7 +44,7 @@ export function makeCamera(kind, start, length, id = newId()) {
 export function sampleProject() {
   const scene = makeScene('Village courtyard', 'courtyard');
   scene.actors = [{
-    ...makeActor('kid-meher', 365, 'meher'),
+    ...makeActor('kid-meher', 365, 'meher'), y: 600,
     clips: [
       { id: 'walk', kind: 'walk', view: 'right', start: 24, length: 72 },
       { id: 'wave', kind: 'wave', view: 'front', start: 120, length: 86 }
@@ -60,7 +61,7 @@ function positionOnPath(path, frame) {
   const t = clamp((frame - path.start) / path.length, 0, 1);
   return { x: mix(path.from.x, path.to.x, t), y: mix(path.from.y, path.to.y, t) };
 }
-function actorPath(actor, frame, beforeClip) {
+function actorPath(actor, frame, beforeClip, scrollWalk = false) {
   const initial = { x: actor.x, y: actor.y ?? groundY };
   let path;
   let distance = 0;
@@ -73,28 +74,28 @@ function actorPath(actor, frame, beforeClip) {
     if (path) distance += travel(path.from, positionOnPath(path, clip.start));
     const from = clip.from ?? (path ? positionOnPath(path, clip.start) : initial);
     const direction = ['left', 'profileLeft'].includes(clip.view) ? -1 : 1;
-    const to = clip.to ?? (travels ? stagePoint(from.x + direction * clip.length * (clip.kind === 'animal-motion-walk' ? 2.4 : 4.2), from.y) : from);
+    const to = clip.to ?? (travels && !(scrollWalk && autoScrollWalk(clip)) ? stagePoint(from.x + direction * clip.length * (clip.kind === 'animal-motion-walk' ? 2.4 : walkUnitsPerFrame), from.y) : from);
     path = { start: clip.start, length: clip.to ? clip.length - 1 : clip.length, from, to };
   }
   const position = path ? positionOnPath(path, frame) : initial;
   return { position, distance: distance + (path ? travel(path.from, position) : 0) };
 }
-export function actorPosition(actor, frame, beforeClip) {
-  return actorPath(actor, frame, beforeClip).position;
+export function actorPosition(actor, frame, beforeClip, scrollWalk = false) {
+  return actorPath(actor, frame, beforeClip, scrollWalk).position;
 }
-export function evaluateActor(actor, frame) {
+export function evaluateActor(actor, frame, scrollWalk = false) {
   const playing = actor.clips.filter(clip => frame >= clip.start && frame < clip.start + clip.length);
   const motion = playing.findLast(clip => clip.kind !== 'dialogue' && clip.channel !== 'expression');
   const expression = playing.findLast(clip => clip.channel === 'expression');
   const line = playing.findLast(clip => clip.kind === 'dialogue');
-  const { position, distance } = actorPath(actor, frame);
+  const { position, distance } = actorPath(actor, frame, undefined, scrollWalk);
   return { id: actor.id, preset: actor.preset, visualStyle: actor.visualStyle ?? 'premium', distance, motion: motion?.kind ?? (line ? 'talk' : 'neutral'),
     view: motion?.view ?? line?.view ?? actor.view, sceneSeconds: frame / fps,
     seconds: motion ? (frame - motion.start) / fps : line ? (frame - line.start) / fps : 0,
     expression, expressionSeconds: expression ? (frame - expression.start) / fps : 0,
     line, speechFrame: line ? frame - line.start : 0, ...position };
 }
-export function evaluateCamera(scene, frame, camera) {
+export function evaluateCamera(scene, frame, camera, scrollActorId) {
   const clip = activeClip(scene.camera, frame);
   if (!clip) return { kind: 'wide', move: 'cut', box: camera.framing('wide') };
   const { kind, move } = clip;
@@ -104,8 +105,9 @@ export function evaluateCamera(scene, frame, camera) {
   const partner = kind === 'two-shot' ?
     alternatives.find(actor => actor.id === clip.partner) ?? alternatives[0] : undefined;
   const mount = actor => scene.actors.find(item => item.rider === actor.id) ?? actor;
-  const first = subject ? actorPosition(mount(subject), focusFrame) : { x: 640, y: groundY };
-  const second = partner && actorPosition(mount(partner), focusFrame);
+  const position = actor => actorPosition(mount(actor), focusFrame, undefined, mount(actor).id === scrollActorId);
+  const first = subject ? position(subject) : { x: 640, y: groundY };
+  const second = partner && position(partner);
   const averageY = second ? (first.y + second.y) / 2 : first.y;
   const focus = clip.placement === 'manual' ? { x: clip.x, y: clip.y } :
     { x: second ? (first.x + second.x) / 2 : first.x, y: averageY + (kind === 'close-up' ? -209 : -139) };
@@ -159,6 +161,9 @@ function migrate(project) {
   if (project?.version !== 1) return project;
   const base = sampleProject();
   const scene = base.scenes[0];
+  // Version 1 projects were authored against the original vector courtyard.
+  scene.set = 'village-courtyard';
+  delete scene.actors[0].y;
   scene.frames = project.frames;
   scene.actors[0].clips = project.motion;
   scene.camera = Array.isArray(project.camera) ? project.camera.map(clip =>

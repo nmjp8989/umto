@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "scenes": [
+    {
+      "id": "rail-platform",
+      "name": "Railway platform",
+      "set": "raster-transit-platform",
+      "frames": 120,
+      "actors": [
+        {
+          "id": "traveller",
+          "preset": "kid-meher",
+          "x": 450,
+          "y": 605,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "platform-walk",
+              "kind": "walk",
+              "view": "profileRight",
+              "start": 12,
+              "length": 72
+            }
+          ]
+        }
+      ],
+      "camera": []
+    },
+    {
+      "id": "rail-carriage",
+      "name": "Inside the train",
+      "set": "raster-transit-carriage",
+      "frames": 96,
+      "actors": [
+        {
+          "id": "traveller",
+          "preset": "kid-meher",
+          "x": 590,
+          "y": 612,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "carriage-wave",
+              "kind": "wave",
+              "view": "front",
+              "start": 12,
+              "length": 48
+            }
+          ]
+        }
+      ],
+      "camera": []
+    },
+    {
+      "id": "market-walk",
+      "name": "Continuous market walk",
+      "set": "raster-village-bazaar",
+      "frames": 720,
+      "actors": [
+        {
+          "id": "traveller",
+          "preset": "kid-meher",
+          "x": 560,
+          "y": 605,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "walk-right",
+              "kind": "walk",
+              "view": "profileRight",
+              "start": 12,
+              "length": 600
+            },
+            {
+              "id": "walk-left",
+              "kind": "walk",
+              "view": "profileLeft",
+              "start": 636,
+              "length": 72
+            }
+          ]
+        }
+      ],
+      "camera": []
+    }
+  ]
+}
