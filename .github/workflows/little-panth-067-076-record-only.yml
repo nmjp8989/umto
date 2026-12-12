@@ -2,18 +2,50 @@ name: Record Little Panth 067–076 (audio artifacts only)
 on: workflow_dispatch
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: little-panth-067-076-record-only
   cancel-in-progress: false
 jobs:
   record:
     runs-on: ubuntu-24.04
-    timeout-minutes: 140
+    timeout-minutes: 85
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: 22035571ac54923e2ef8ca047f12db41ea50d1d2
           persist-credentials: false
+      - name: Restore 84 previously recorded clips and check archive integrity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive="$RUNNER_TEMP/lp-067-073-checkpoint.zip"
+          curl --fail --silent --show-error --location --max-time 60 --proto '=https' --proto-redir '=https' \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/nmjp8989/umto/actions/artifacts/16589914987/zip -o "$archive"
+          echo "703a7eb84b8f93109d86fa141ee095e51b9fdc582eff9dd819565f618ef91cd6  $archive" | sha256sum --check
+          python3 - "$archive" <<'PY'
+          import json, pathlib, stat, sys, zipfile
+          ids = {f"s{s}-{n}" for s in range(1,7) for n in (1,2)}
+          missions = [f"mission-{i:03d}" for i in range(67,74)]
+          allowed = {f"{m}/audio/{f}" for m in missions for f in ["generation-manifest.json", *(x+".mp3" for x in ids)]}
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              members = z.infolist()
+              if len(members) != len(allowed) or {v.filename for v in members} != allowed or any(stat.S_ISLNK(v.external_attr >> 16) or v.file_size > 1024**2 for v in members):
+                  raise SystemExit("Unexpected recording checkpoint contents.")
+              for mission in missions:
+                  dest = pathlib.Path("little panth") / mission
+                  lines = json.loads((dest/"dialogue.json").read_text(encoding="utf-8"))["lines"]
+                  prefix = mission+"/audio/"
+                  manifest = json.loads(z.read(prefix+"generation-manifest.json"))
+                  if set(lines) != ids or set(manifest) != ids or any(manifest[k]["text"] != lines[k]["pa"] or manifest[k]["speaker"] != lines[k]["speaker"] for k in ids):
+                      raise SystemExit(f"Saved narration does not match {mission}.")
+                  audio = dest/"audio"
+                  audio.mkdir(exist_ok=True)
+                  for name in ["generation-manifest.json", *(x+".mp3" for x in ids)]:
+                      (audio/name).write_bytes(z.read(prefix+name))
+          print("Restored 84 clips; recording is limited to missions 074–076.")
+          PY
       - name: Prepare recorder and Punjabi alignment
         run: |
           python3 -m venv "$RUNNER_TEMP/lp-venv"
@@ -42,13 +74,14 @@ jobs:
           unset GEMINI_API_KEY GEMINI_API_KEY2 GEMINI_API_KEY3 GEMINI_API_KEY4 GEMINI_API_KEY5
           log="$RUNNER_TEMP/lp-recording.log"
           cursor=0
-          for id in 067 068 069 070 071 072 073 074 075 076; do
+          for id in 074 075 076; do
             echo "::group::Mission $id"
             for ((clip=1; clip<=12; clip++)); do
               recorded=false
               for ((tries=0; tries<5; tries++)); do
                 idx=$cursor
                 cursor=$(((cursor+1)%5))
+                echo "Mission $id clip $clip: trying project slot $((idx+1)) of 5."
                 if GEMINI_API_KEY4="${values[idx]}" "$py" tools/build_little_panth_audio.py --mission "mission-$id" --model gemini-3.8-flash-lite-tts --max-new-lines 1 --request-delay 15 > "$log" 2>&1; then
                   cat "$log"
                   recorded=true
@@ -77,7 +110,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: little-panth-067-076-partial-audio
+          name: little-panth-067-076-resume-partial-audio
           path: |
             little panth/mission-06[7-9]/audio/s[1-6]-[12].mp3
             little panth/mission-07[0-6]/audio/s[1-6]-[12].mp3
