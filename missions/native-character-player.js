@@ -139,15 +139,14 @@
       if (arms.length !== 2) throw Error('Missing articulated Studio arms for ' + this.spec.preset);
       const foreground = arms.at(-1);
       // Profile sockets have a placement group outside the animated arm.
-      const coat = this.torso.querySelector('[data-moving-garment]');
-      const armLayer = arm => arm.parentElement === coat.parentElement ? arm : arm.parentElement;
+      const upper = this.torso.querySelector('[data-upper-body]');
+      const armLayer = arm => arm.closest('[data-scapula]') || (arm.parentElement === upper ? arm : arm.parentElement);
       const nearLayer = armLayer(foreground);
       nearLayer.before(this.props);
       if (this.spec.hipHinge) {
-        const firstArm = armLayer(arms[0]);
-        const layers = [...firstArm.parentElement.children];
-        this.upperBody = groupLayers(layers.slice(layers.indexOf(firstArm)));
-        this.upperBody.dataset.upperBody = '';
+        // Keep the legs outside the hinge even when the far arm is behind them.
+        this.upperBody = upper;
+        this.farArm = this.torso.querySelector('[data-far-arm-layer]');
         this.hip = this.torso.querySelector('[data-rig-leg]');
         this.garment = this.upperBody.querySelector('[data-moving-garment]');
         this.garmentPaths = Array.from(this.garment.querySelectorAll('path'));
@@ -176,6 +175,7 @@
       const toRig = DOMMatrix.fromMatrix(this.upperBody.parentElement.getScreenCTM()).inverse().multiply(artwork);
       const rigBend = toRig.multiply(bend).multiply(toRig.inverse());
       transform(this.upperBody, matrixString(rigBend));
+      if (this.farArm) transform(this.farArm, matrixString(rigBend));
       for (const layer of this.headLayers) transform(layer, matrixString(bend));
 
       // The cloth over the hips and thighs follows the legs at the hem, while
