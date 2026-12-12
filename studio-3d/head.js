@@ -2,7 +2,7 @@ import {portrait,jhumka} from './portrait.js?v=8';
 import {coiffure,chunni} from './drape.js?v=8';
 import {beardLayers,moustacheLayers} from './hair.js';
 import * as T from './vendor/three.module.min.js';
-import {mouth,eyePair} from './features.js?v=8';
+import {mouth,eyePair} from './features.js?v=9';
 import {solveFace,clamp} from './acting.js';
 import {group,oval,loft,stroke,shade} from './geometry.js?v=3';
 
@@ -100,8 +100,10 @@ function skinMotion(face,c){
     const browShadow=T.MathUtils.smoothstep(y,.39,.88);
     const socket=c.female?front*Math.exp(-(((Math.abs(x)-.452)/.34)**2+((y-.19)/.188)**2)):0;
     const underNose=c.female?front*Math.exp(-((x/.189)**2+((y+.335)/.052)**2)):0;
+    const age=(c.ageDetail||0)*front;
+    const hollow=Math.exp(-(((Math.abs(x)-.46)/.29)**2+((y+.067)/.083)**2));
     base.clone().lerp(warm,cheek*.34+bridge*.11+temple*.08)
-      .multiplyScalar(1-.14*browShadow-.06*temple-.44*socket-.2*underNose).toArray(colors,3*i);
+      .multiplyScalar(1-age*(.24*hollow+.14*temple)-.14*browShadow-.06*temple-.44*socket-.2*underNose).toArray(colors,3*i);
     if(z<0)return;
     return (f,p,i,x,y,z)=>{
       const lift=f.sides[side].cheek;
@@ -151,7 +153,7 @@ function facialHair(head,c){
       const side=x>0?1:0;
       return (f,p,i,x,y,z)=>{
         const drop=f.open*hinge;
-        p.setXYZ(i,x+free*f.sway,y+extension-.213*drop+free*f.lag+.037*root*f.sides[side].smile,
+        p.setXYZ(i,x*(1+.123*(c.jawWidth||0)*clamp(-y*2))+free*f.sway,y+extension-.09*(c.chinLength||0)*free-.213*drop+free*f.lag+.037*root*f.sides[side].smile,
           z+free*f.lag*.63+drop*(.091*y+.022)-.04*root*drop);
       };
     }));
@@ -189,10 +191,22 @@ export function createHead(parent,c,b){
   const skin=c.skinColour;
   if(c.female)head.scale.multiplyScalar(.78);
   const face=c.female?portrait(head,c):loft(head,skin,[[-1.1,.12,.19,0,.18],[-.98,.578,.65,0,.11],[-.75,.862,.849,0,.063],[-.43,1.004,.98,0,.014],[-.19,1.065,1.002],[.122,1.039,.978],[.61,1.044,.995],[1.03,.93,.826],[1.36,.54,.55],[1.46,.05,.05]],null,100);
+  // Reshape the resting rings before capturing animation weights.
+  const points=face.geometry.attributes.position;
+  for(let i=0;i<points.count;i++){
+    const x=points.getX(i),y=points.getY(i),z=points.getZ(i);
+    const jaw=T.MathUtils.smoothstep(-y,.32,.92);
+    const chin=T.MathUtils.smoothstep(-y,.77,1.06);
+    const slope=T.MathUtils.smoothstep(y,.29,.81)*clamp(z);
+    points.setXYZ(i,x*(1+.17*jaw*(c.jawWidth||0)*clamp(Math.abs(x)*1.7)),
+      y-.105*chin*(c.chinLength||0),z-.083*slope*(c.forehead||0));
+  }
+  face.geometry.computeVertexNormals();
   const skinPose=skinMotion(face,c);
   const eyes=eyePair(head,c);
   for(const side of [-1,1]){
     const ear=group(head,'ear',side*1.077,-.137,-.047);
+    ear.scale.setScalar(1+.14*(c.earSize||0));
     ear.rotation.y=side*.48;
     oval(ear,skin,0,0,0,.223,.345,.156);
     oval(ear,shade(skin,.59),side*.02,.015,.105,.133,.21,.066);
@@ -225,7 +239,7 @@ export function createHead(parent,c,b){
     fitWrap(head.getObjectByName(c.headwear),c.headwearColour);
     hair=facialHair(head,c);
   }
-  const lips=mouth(head,skin,c.female);
+  const lips=mouth(head,skin,c.female,c);
   return (time,mood,active,options)=>{
     const f=solveFace(time,mood,active,options);
     for(const [index,side] of f.sides.entries()){

@@ -66,3 +66,10 @@ aside [hidden]{display:none}
 #wardrobe label:first-child{grid-column:1/-1}
 #colourways{grid-column:1/-1;display:flex;gap:9px}
 #colourways button{padding:0;flex:1;height:29px;border-radius:6px;border:1px solid #22332618}
+.faceActions,#traits>div,#traits label{display:flex;align-items:center;gap:8px}
+.faceActions{margin:10px 0}
+.faceActions button,#traits label,#traits input[type=range]{flex:1;min-width:0}
+#traits label{font-size:12px;margin:0}
+#traits>div{margin:10px 0}
+#traits output{width:38px;text-align:right}
+#traits input[type=checkbox]{width:14px;margin:0;accent-color:#235648}

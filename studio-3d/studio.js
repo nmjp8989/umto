@@ -3,9 +3,10 @@ import {builds} from './builds.js?v=8';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=8';
+import {character} from './body.js?v=9';
 import {dispose} from './geometry.js?v=3';
 
+import {faces,labels,faceKeys} from './identities.js';
 const el=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const female=params.get('character')===simran.id;
@@ -42,9 +43,10 @@ if(female){
   el('beardRow').parentElement.hidden=true;
 }
 const storage='umto.3d.'+preset.id+'.1';
-const defaults={id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
+const defaults={...Object.fromEntries(Object.keys(labels).map(k=>[k,0])),id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
 const config={...defaults};
 const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],eyeSpacing:['Eye spacing',-100,100],noseBridge:['Nose bridge',-100,100],cheekbones:['Cheekbones',-100,100],asymmetry:['Asymmetry',-100,100],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
+for(const [key,label] of Object.entries(labels))ranges[key]=[label,key==='ageDetail'?0:-100,100];
 if(female)delete ranges.beardLength;
 for(const [id,b] of Object.entries(types))el('bodyType').add(new Option(b.label,id));
 try{
@@ -122,8 +124,61 @@ for(const [key,[label,min,max]] of Object.entries(ranges)){
   Object.assign(input,{min,max,type:'range',id:key});
   row.append(label,input,out);
   input.oninput=()=>{config[key]=+input.value/(key==='headSize'?1:100);out.textContent=input.value+'%';update()};
-  el('shape').append(row);controls[key]=input;
+  if(faceKeys.includes(key)){
+    const lock=document.createElement('input');
+    lock.type='checkbox';lock.id='lock-'+key;lock.title='Lock '+label;
+    lock.setAttribute('aria-label',lock.title);
+    row.htmlFor=key;
+    const line=document.createElement('div');
+    line.append(lock,row);el('traits').append(line);
+    input.addEventListener('input',()=>el('identity').value='');
+  }else el('shape').append(row);
+  controls[key]=input;
 }
+const identity=el('identity'),bank=storage+'.faces';
+const presets=new Map(Object.entries(faces(female)));
+const snapshot=source=>Object.fromEntries(faceKeys.map(k=>[k,source[k]]));
+presets.set('Original',snapshot(defaults));
+const personal=new Map();
+try{
+  for(const [name,face] of JSON.parse(localStorage.getItem(bank)||'[]')){
+    if(typeof name==='string'&&faceKeys.every(k=>Number.isFinite(face[k])&&face[k]*100>=ranges[k][1]&&face[k]*100<=ranges[k][2])){
+      personal.set(name,snapshot(face));
+    }
+  }
+}catch{}
+identity.add(new Option('Custom',''));
+for(const name of [...presets.keys(),...personal.keys()])identity.add(new Option(name,name));
+for(const [name,face] of [...presets,...personal]){
+  if(faceKeys.every(k=>face[k]===config[k]))identity.value=name;
+}
+function applyFace(face){
+  if(!face)return;
+  for(const k of faceKeys){
+    if(!el('lock-'+k).checked)config[k]=face[k];
+  }
+  sync();
+  if(faceKeys.some(k=>face[k]!==config[k]))identity.value='';
+}
+identity.onchange=()=>applyFace(presets.get(identity.value)||personal.get(identity.value));
+el('shuffle').onclick=()=>{
+  identity.value='';
+  applyFace(Object.fromEntries(faceKeys.map(k=>{
+    const [,lo,hi]=ranges[k];
+    return [k,Math.round(lo+Math.random()*(hi-lo))/100];
+  })));
+};
+el('storeFace').onclick=()=>{
+  const input=prompt('Name this face');
+  if(!input?.trim())return;
+  const name='Saved · '+input.trim();
+  if(personal.has(name)&&!confirm('Replace '+name+'?'))return;
+  const next=new Map(personal).set(name,snapshot(config));
+  try{localStorage.setItem(bank,JSON.stringify([...next]))}
+  catch{el('note').textContent='Could not save this face.';return}
+  if(!personal.has(name))identity.add(new Option(name,name));
+  personal.set(name,next.get(name));identity.value=name;
+};
 for(const [i,key] of keys.entries()){
   const row=document.createElement('label'),input=document.createElement('input');
   Object.assign(input,{type:'color',id:key});
@@ -141,7 +196,7 @@ for(const key of selectors){
 }
 controls.watch=el('watch');
 el('watch').onchange=event=>{config.watch=event.target.checked;update()};
-el('reset').onclick=()=>{acting.reset();el("movement").children[0].click();Object.assign(config,defaults);sync();el('note').textContent='Original look restored. Save to keep it.'};
+el('reset').onclick=()=>{identity.value='Original';for(const k of faceKeys)el('lock-'+k).checked=false;acting.reset();el("movement").children[0].click();Object.assign(config,defaults);sync();el('note').textContent='Original look restored. Save to keep it.'};
 el('save').onclick=()=>{
   try{localStorage.setItem(storage,JSON.stringify(config));el('note').textContent='3D look saved in this browser.'}
   catch{el('note').textContent='Browser storage is unavailable.'}
