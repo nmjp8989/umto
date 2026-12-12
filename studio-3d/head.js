@@ -1,4 +1,4 @@
-import {hasProfile,wrappedStyle} from './wraps.js?v=16';
+import {hasProfile,wrappedStyle} from './wraps.js?v=18';
 import {haircut,dastar,styledMoustache} from './grooming.js?v=17';
 import {portrait,jhumka} from './portrait.js?v=8';
 import {coiffure,chunni} from './drape.js?v=17';
@@ -309,7 +309,7 @@ export function createHead(parent,c,b){
   let hair,cloth;
   if(c.female){
     for(const s of [-1,1])jhumka(head,c,s);
-    if(hasProfile(c.headwear))fitWrap(wrappedStyle(head,c.keskiColour,c.headwear),c.keskiColour);
+    if(hasProfile(c.headwear))fitWrap(wrappedStyle(head,c.keskiColour,c.headwear,c),c.keskiColour);
     else if(['keski','layered'].includes(c.headwear)){
       keski(head,c.keskiColour);
       const cap=head.getObjectByName('keski');
@@ -319,7 +319,7 @@ export function createHead(parent,c,b){
     if(['layered','chunni'].includes(c.headwear))cloth=chunni(head,c,b);
   }else{
     if(c.headwear==='none')haircut(head,c);
-    else if(hasProfile(c.headwear))fitWrap(wrappedStyle(head,c.headwearColour,c.headwear),c.headwearColour);
+    else if(hasProfile(c.headwear))fitWrap(wrappedStyle(head,c.headwearColour,c.headwear,c),c.headwearColour);
     else{
     const wrap=c.headwear==='turban'?dastar:c.headwear==='keski'?keski:parna;
     wrap(head,c.headwearColour);

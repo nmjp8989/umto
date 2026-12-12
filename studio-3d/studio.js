@@ -3,7 +3,7 @@ import {builds} from './builds.js?v=17';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=17';
+import {character} from './body.js?v=18';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys as baseKeys} from './identities.js';
@@ -28,7 +28,7 @@ const youth=preset.changes.youth;
 for(const item of children)el('character').add(new Option(item.name,item.id));
 const types=female?femaleBuilds:builds;
 const keys=female?['skinColour','headwearColour','hairColour','shirtColour','trouserColour','shoeColour','keskiColour','trimColour']:globalThis.UmtoPaletteKeys;
-const selectors=['headwear','finish','bodyType',...(female?['suit','hair']:['beard','cut','moustache','top'])];
+const selectors=['headwear','shastar','finish','bodyType',...(female?['suit','hair']:['beard','cut','moustache','top'])];
 el('character').value=preset.id;
 el('character').onchange=e=>{
   const next=new URL(location.href);
@@ -59,10 +59,15 @@ if(female){
   el('beardRow').parentElement.hidden=true;
 }
 const storage='umto.3d.'+preset.id+'.1';
-const defaults={cut:'swept',top:'vest',...Object.fromEntries(Object.keys(labels).map(k=>[k,0])),id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
+const dumallas={dumalla:'Classic dumalla',dumallaSlant:'Slanted dumalla',dumallaTall:'Tall dumalla',dumallaRound:'Round dumalla'};
+const isDumalla=id=>Object.hasOwn(dumallas,id);
+const hats=el('headwear');
+const anchor=[...hats.options].find(o=>o.value===(female?'keski':'parnaCasual'));
+for(const [id,title] of Object.entries(dumallas))hats.add(new Option(title,id),anchor);
+const defaults={shastar:'none',fiftyColour:'#f2e7ce',cut:'swept',top:'vest',...Object.fromEntries(Object.keys(labels).map(k=>[k,0])),id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
 defaults.eyeColour??='#563123';
 defaults.browColour=defaults.hairColour&&female?defaults.hairColour:defaults.beardColour||'#38241e';
-const palette=[...new Set([...keys,'eyeColour','browColour'])];
+const palette=[...new Set([...keys,'eyeColour','browColour','fiftyColour'])];
 const config={...defaults};
 const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],eyeSpacing:['Eye spacing',-100,100],noseBridge:['Nose bridge',-100,100],cheekbones:['Cheekbones',-100,100],asymmetry:['Asymmetry',-100,100],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
 for(const [key,label] of Object.entries(labels))ranges[key]=[label,key==='ageDetail'?0:-100,100];
@@ -75,6 +80,7 @@ try{
     if(Number.isFinite(n)&&v>=min&&v<=max)config[key]=n;
   }
   for(const key of palette)if(/^#[0-9a-f]{6}$/i.test(saved[key]))config[key]=saved[key];
+  if(saved.headwear==='shahiPagg')saved.headwear='patialaDastaar';
   for(const key of selectors){
     if(saved[key]&&[...el(key).options].some(o=>o.value===saved[key]))config[key]=saved[key];
   }
@@ -119,6 +125,9 @@ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const controls={};
 function update(){
   dirty=true;
+  if(controls.fiftyColour)controls.fiftyColour.parentElement.hidden=!['vPagg','patialaDastaar'].includes(config.headwear);
+  const tab=document.querySelector('[data-key="shastar"]');
+  if(tab)tab.hidden=!isDumalla(config.headwear);
   el('buildName').textContent=types[config.bodyType].label;
   if(female){
     el('outfit').textContent=el('suit').selectedOptions[0].textContent;
@@ -206,17 +215,18 @@ el('storeFace').onclick=()=>{
 for(const [i,key] of palette.entries()){
   const row=document.createElement('label'),input=document.createElement('input');
   Object.assign(input,{type:'color',id:key});
-  row.append(input,({eyeColour:'Eye colour',browColour:'Brow colour'})[key]||(female?['Skin','Chunni','Hair','Kameez','Bottoms','Jutti','Keski','Embroidery']:['Skin','Headwear','Hair & beard','Top','Trousers','Boots'])[i]);
+  row.append(input,({fiftyColour:'Fifty',eyeColour:'Eye colour',browColour:'Brow colour'})[key]||(female?['Skin','Chunni','Hair','Kameez','Bottoms','Jutti','Keski','Embroidery']:['Skin','Headwear','Hair & beard','Top','Trousers','Boots'])[i]);
   input.oninput=()=>{config[key]=input.value;update()};
   input.onchange=()=>browse(activeAsset,el('assetTitle').textContent);
   el('colors').append(row);controls[key]=input;
+  if(key==='fiftyColour')el('colors').prepend(row);
 }
 for(const key of selectors){
   controls[key]=el(key);
   el(key).onchange=event=>{config[key]=event.target.value;
     if(key==='cut'||(key==='hair'&&config.headwear!=='shoulders')){config.headwear='none';el('headwear').value='none'}
     if(key==='bodyType'||key==='suit'||key==='top')el('framing').children[0].click();
-    if(['hair','cut','beard','moustache','headwear'].includes(key))el('framing').children[1].click();
+    if(['hair','cut','beard','moustache','headwear','shastar'].includes(key))el('framing').children[1].click();
     if(key==='beard'&&config.beard==='none'){
       config.moustache='none';el('moustache').value='none';
     }
@@ -393,7 +403,9 @@ function browse(key,title){
   const colourKey=({faceShapes:'skinColour',eyes:'eyeColour',brows:'browColour',noses:'skinColour',ears:'skinColour',
     lines:'skinColour',beard:'beardColour',moustache:'beardColour',hair:'hairColour',cut:'beardColour'})[key];
   const swatch=el('partColour');
-  for(const input of el('colors').querySelectorAll('input'))input.parentElement.hidden=input.id===colourKey;
+  for(const input of el('colors').querySelectorAll('input')){
+    if(input.id!=='fiftyColour')input.parentElement.hidden=input.id===colourKey;
+  }
   swatch.parentElement.hidden=!colourKey;
   if(colourKey){
     swatch.value=config[colourKey];
@@ -467,7 +479,7 @@ function browse(key,title){
         lens.position.set(5,y-.45,-6.3);
         lens.lookAt(0,y-.55,0);
       }
-      const focus={faceShapes:[0,.14,0,3.22],eyes:[0,.13,.95,2.1],brows:[0,.4,.95,2.1],noses:[0,-.08,1,1.25],
+      const focus={shastar:[0,1.52,1,2.04],headwear:[0,.68,0,4.85],faceShapes:[0,.14,0,3.22],eyes:[0,.13,.95,2.1],brows:[0,.4,.95,2.1],noses:[0,-.08,1,1.25],
         lips:[0,-.64,.95,1.3],lines:[0,.56,.95,1.55],ears:[1.07,-.14,0,1.35]}[key];
       if(focus){
         const [x,h,z,width]=focus;
@@ -486,6 +498,7 @@ function browse(key,title){
 if(youth){el('beardRow').hidden=true;el('moustache').parentElement.hidden=true;}
 const categories=[
   ['headwear','Headgear','M3 16V11a9 9 0 0 1 18 0v5l-9-4z M4 8l8 4 8-4 M6 5l6 3 6-3'],
+  ['shastar','Shastars','M4 8Q12 21 20 8Q19 18 12 19Q5 18 4 8Z M12 3V21 M10 7L12 3L14 7'],
   [female?'hair':'cut','Hair','M3 16V11a9 9 0 0 1 18 0v5l-5-7Q12 14 3 16Z'],
   ['faceShapes','Face','M4 9C4 0 20 0 20 9Q20 20 12 22Q4 20 4 9Z M8 10h1 M15 10h1 M10 16q2 2 4 0'],
   ['eyes','Eyes','M2 12Q12 0 22 12Q12 24 2 12 M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
@@ -508,6 +521,7 @@ for(const [key,name,path] of categories){
   if(label.parentElement.classList.contains('parts'))label.parentElement.hidden=true;
   const tab=document.createElement('button');
   tab.dataset.key=key;
+  if(key==='shastar')tab.hidden=!isDumalla(config.headwear);
   tab.title=title;
   tab.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>'+name;
   tab.onclick=()=>browse(key,title);
