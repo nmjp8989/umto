@@ -1,9 +1,11 @@
-import {femaleBuilds} from './simran.js?v=8';
+import {femaleBuilds} from './simran.js?v=17';
 import * as T from './vendor/three.module.min.js';
 
 // Lengths pivot at the hips and shoulders. Widths are independent so a
 // larger chest does not inflate the wrists, boots or face.
 export const builds={
+  lean:{label:'Long lean',legs:1.23,trunk:1.09,hips:.84,waist:.72,belly:.76,chest:.86,depth:.83,arm:.83},
+  strong:{label:'Tall strong',legs:1.19,trunk:1.13,hips:1.08,waist:1.04,belly:1.08,chest:1.28,depth:1.23,arm:1.31},
   broad:    {label:'Broad',     legs:1,    trunk:1,    hips:1,   waist:1,   belly:1,   chest:1,   depth:1,   arm:1},
   slim:     {label:'Slim',      legs:1.04, trunk:1,    hips:.85, waist:.76, belly:.78, chest:.84, depth:.85, arm:.83},
   tall:     {label:'Tall',      legs:1.22, trunk:1.12, hips:.93, waist:.89, belly:.86, chest:.96, depth:.92, arm:.93},

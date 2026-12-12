@@ -2,12 +2,12 @@ import {fittedTop,topSleeve} from './tops.js';
 import {bindElbow} from './elbow.js';
 import {shoulderDrape} from './folds.js?v=8';
 import {kameez,salwar,jutti,sleeves} from './suits.js?v=8';
-import {proportions,fitVest} from './builds.js?v=15';
+import {proportions,fitVest} from './builds.js?v=17';
 import {shadeCharacter} from './toon.js?v=10';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=8';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=16';
+import {createHead} from './head.js?v=17';
 
 function lowerBody(parent,c,b){
   const root=group(parent,'lower body');

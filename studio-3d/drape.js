@@ -94,7 +94,18 @@ export function coiffure(head,c){
   sweptHair(cap,color);
   if(c.headwear!=='none')return;
   const fall=group(head,'hair lengths',0,-.316,-.812);
-  if(style==='bun'){
+  if(style==='doubleBun'){
+    for(const side of [-1,1]){
+      oval(cap,color,side*.84,1.28,-.47,.48,.47,.49);
+      oval(cap,c.trimColour,side*.71,1.08,-.44,.39,.093,.41);
+    }
+  }else if(style==='bob'){
+    for(let i=-12;i<=12;i++){
+      const a=i*.151,x=Math.sin(a),z=-Math.cos(a);
+      stroke(cap,shade(color,1+.21*Math.cos(i*2)),[[.82*x,1,.82*z],
+        [1.04*x,.33,1.03*z],[1.08*x,-.47,1.07*z],[.99*x,-1+.07*Math.cos(i),z]],.158,.74);
+    }
+  }else if(style==='bun'){
     oval(fall,color,0,-.195,-.369,.676,.564,.502);
     for(let i=-2;i<=2;i++)stroke(fall,shade(color,1.36),[[-.584,-.34+i*.084,-.482],[-.34,-.169+i*.148,-.774],[.145,-.19+i*.16,-.835],[.585,-.125+i*.089,-.501]],.076);
   }else if(style==='waves'||style==='pony'){

@@ -7,6 +7,8 @@ export const simran={
     bodyType:'classic',suit:'salwar',watch:false}
 };
 export const femaleBuilds={
+  lean:{label:'Long lean',legs:1.16,trunk:1.04,hips:.87,waist:.69,belly:.77,chest:.78,depth:.87,arm:.76},
+  strong:{label:'Strong',legs:.99,trunk:1.01,hips:1.04,waist:.92,belly:1,chest:1.07,depth:1.11,arm:1.09},
   classic:{label:'Classic',legs:.97,trunk:.95,hips:.96,waist:.79,belly:.88,chest:.84,depth:.97,arm:.84},
   slim:{label:'Slim',legs:1,trunk:.95,hips:.84,waist:.68,belly:.76,chest:.77,depth:.85,arm:.75},
   petite:{label:'Petite',legs:.81,trunk:.84,hips:.86,waist:.74,belly:.83,chest:.76,depth:.88,arm:.78},

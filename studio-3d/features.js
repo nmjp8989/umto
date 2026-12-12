@@ -126,7 +126,7 @@ export function eyePair(head,c){
     const fan=c.female?Array.from({length:7},()=>sheet(head,'lash tip','#321a18',1,4)):[];
     const line=sheet(head,'lower lash',shade(c.skinColour,.44),2);
     const fold=sheet(head,'lid crease',shade(c.skinColour,.64),2);
-    const brow=sheet(head,'eyebrow',c.female?c.hairColour:c.beardColour,7);
+    const brow=sheet(head,'eyebrow',c.browColour||(c.female?c.hairColour:c.beardColour),7);
     return f=>{
       const side=f.sides[index];
       const size=1+.17*(c.eyeSize||0)-.06*(c.ageDetail||0);
@@ -162,7 +162,7 @@ export function eyePair(head,c){
         lower.column(i,x,bottom-.107*shape,bottom-.009*shape,z-.058*shape,lo,.01*shape);
         fold.column(i,x,top+.063*shape,top+.072*shape,z+.009*shape,z+.003*shape,.002);
         const bx=mid+u*(c.female?.325:.358);
-        const by=(c.female?.305:.362)+.142*side.brow+.074*shape*(c.browArch||0)+.097*f.tilt*(-s*u)+(c.female?.093:.086)*shape+(c.female?.024:-.027)*s*u;
+        const by=(c.female?.305:.362)+.142*side.brow+.074*shape*(c.browArch||0)+.083*(c.browSlope||0)*s*u+.097*f.tilt*(-s*u)+(c.female?.093:.086)*shape+(c.female?.024:-.027)*s*u;
         const bz=1.008-.505*bx*bx-.116*bx**4;
         const thick=(c.female?.052:.074)*shape*(1-.4*s*u)*(1+.43*(c.browWeight||0));
         brow.column(i,bx,by-thick,by+thick,bz-.006,bz-.012,.048*shape);

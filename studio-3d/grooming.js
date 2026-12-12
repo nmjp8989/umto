@@ -14,6 +14,19 @@ export function haircut(head,c){
     p[2]-=.09*h;
   },96);
   for(const s of [-1,1])oval(hair,color,s*1.014,.12,.238,.078,.268,.124);
+  if(c.cut==='quiff'||c.cut==='fringe'){
+    const quiff=c.cut==='quiff';
+    const locks=Array.from({length:29},(_,i)=>{
+      const u=i/14-1,x=.82*u,h=1-u*u;
+      const path=quiff?
+        [[x,.86-.22*u*u,1-.42*u*u],[x,1.12+.32*h,1.05-.43*u*u],
+         [x*.91+.12,1.33+.45*h,.58],[x*.77+.16,1.26+.22*h,-.22]]:
+        [[x*.67,1.45,.28],[x*.92,1.19,.86-.32*u*u],
+         [x,.92,1.03-.35*u*u],[x+.05,.66+.07*Math.cos(i*1.6)-.08*u,1.04-.4*u*u]];
+      return {path,width:quiff?.14:.094,tone:1.12+.24*Math.cos(i*2)};
+    });
+    strands(hair,color,c.cut,locks);
+  }
   if(c.cut==='crop'){
     const locks=[];
     for(let i=0;i<42;i++){

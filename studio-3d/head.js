@@ -1,10 +1,10 @@
 import {hasProfile,wrappedStyle} from './wraps.js?v=16';
-import {haircut,dastar,styledMoustache} from './grooming.js';
+import {haircut,dastar,styledMoustache} from './grooming.js?v=17';
 import {portrait,jhumka} from './portrait.js?v=8';
-import {coiffure,chunni} from './drape.js?v=8';
+import {coiffure,chunni} from './drape.js?v=17';
 import {beardLayers,moustacheLayers} from './hair.js?v=11';
 import * as T from './vendor/three.module.min.js';
-import {mouth,eyePair} from './features.js?v=16';
+import {mouth,eyePair} from './features.js?v=17';
 import {solveFace,clamp} from './acting.js';
 import {group,oval,loft,stroke,shade} from './geometry.js?v=3';
 
@@ -135,7 +135,16 @@ function skinMotion(face,c){
 function facialHair(head,c){
   const jaw=group(head,'jaw',0,-.48,0),color=c.beardColour;
   const movements=[];
-  const lengths={pointed:1.36,wide:1.04,wavy:1.44,sikhLong:1.62,sikhRinglets:1.29,fork:1.32,square:.89,rolled:.57};
+  if(c.beard==='goatee'||c.beard==='patch'){
+    const small=c.beard==='patch';
+    const tuft=loft(jaw,color,small?
+      [[-.49,.025,.024,0,.91],[-.4,.112,.077,0,.927],[-.325,.146,.052,0,.946]]:
+      [[-.96,.031,.04,0,.71],[-.75,.23,.185,0,.73],[-.55,.32,.231,0,.78],[-.35,.27,.1,0,.896],[-.31,.12,.061,0,.929]]);
+    movements.push(deformation(tuft,()=> (f,p,i,x,y,z)=>{
+      p.setXYZ(i,x+f.sway*.22,y-.18*f.open+(small?0:Math.min(0,y+.35)*((c.beardLength||1)-1)),z-.04*f.open);
+    }));
+  }
+  const lengths={ducktail:1.11,pointed:1.36,wide:1.04,wavy:1.44,sikhLong:1.62,sikhRinglets:1.29,fork:1.32,square:.89,rolled:.57};
   const full=Object.hasOwn(lengths,c.beard)||['tapered','bushyReference','rounded'].includes(c.beard);
   if(full){
     const beard=group(jaw,c.beard);
@@ -152,6 +161,10 @@ function facialHair(head,c){
       if(c.beard==='rounded')p[0]*=1-.23*(1-t)**2;
       // Shape the free ends only. The mouth and temple anchors stay shared.
       const tip=1-T.MathUtils.smoothstep(t,.07,.59);
+      if(c.beard==='ducktail'){
+        p[0]*=1-.64*tip;
+        p[2]+=.25*tip;
+      }
       if(c.beard==='pointed')p[0]*=1-.81*(1-t)**1.25;
       if(c.beard==='wide')p[0]*=1+.39*tip;
       if(c.beard==='wavy'){
@@ -243,11 +256,40 @@ export function createHead(parent,c,b){
       y-.105*chin*(c.chinLength||0),z-.083*slope*(c.forehead||0));
   }
   face.geometry.computeVertexNormals();
+  // Sample the shaped forehead in local space so lines follow the skull.
+  if(c.foreheadLines<0){
+    const ray=new T.Raycaster();
+    for(const s of [-1,1]){
+      const path=[];
+      for(let i=0;i<=12;i++){
+        const t=i/12,x=s*(.058+.09*t*t),y=.315+.28*t;
+        ray.set(new T.Vector3(x,y,2),new T.Vector3(0,0,-1));
+        const hit=ray.intersectObject(face,false)[0];
+        if(hit)path.push([x,y,hit.point.z+.004]);
+      }
+      if(path.length>2)stroke(head,shade(skin,.58),path,.013);
+    }
+  }
+  if(c.foreheadLines>0){
+    const ray=new T.Raycaster();
+    const count=Math.max(1,Math.round(3*c.foreheadLines));
+    for(let row=0;row<count;row++){
+      const path=[];
+      for(let i=-12;i<=12;i++){
+        const x=i*(.033-row*.004),y=.608+row*.082+.21*x*x;
+        ray.set(new T.Vector3(x,y,2),new T.Vector3(0,0,-1));
+        const hit=ray.intersectObject(face,false)[0];
+        if(hit)path.push([x,y,hit.point.z+.003]);
+      }
+      if(path.length>2)stroke(head,shade(skin,.69),path,.009);
+    }
+  }
   const skinPose=skinMotion(face,c);
   const eyes=eyePair(head,c);
   for(const side of [-1,1]){
     const ear=group(head,'ear',side*1.077,-.137,-.047);
     ear.scale.setScalar(1+.14*(c.earSize||0));
+    ear.scale.x*=1+.28*(c.earWidth||0);
     ear.rotation.y=side*.48;
     oval(ear,skin,0,0,0,.223,.345,.156);
     oval(ear,shade(skin,.59),side*.02,.015,.105,.133,.21,.066);
