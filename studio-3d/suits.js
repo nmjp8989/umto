@@ -49,7 +49,7 @@ export function kameez(parent,c,b){
     p[0]+=wave*Math.sin(u);p[2]+=wave*Math.cos(u);
     p[1]+=.042*k*Math.sin(6*u);
   }
-  const skirt=loft(top,cloth,[[hem,w,d],[hem+.25,w-.021,d-.042],[3.58,1.193,.789],
+  const skirt=loft(top,cloth,[[hem,w,d],[hem+.25,w-.021,d-.042],...flare?[[2.04,1.57,1.228],[2.56,1.445,1.067],[3.07,1.31,.922]]:[],[3.58,1.193,.789],
     [4,1.164,.732],[4.71,1.045,.659],[5.17,1.105,.707,0,.047],[5.52,1.23,.774,0,.064],
     [5.84,1.27,.647],[6.04,1.111,.565],[6.22,.65,.46],[6.254,.408,.368]],pleat,96);
   // Carry the embroidery on the rest surface through all skirt poses.
@@ -92,13 +92,40 @@ export function kameez(parent,c,b){
     return {pos,base:pos.array.slice(),part};
   });
   let previous;
-  return stride=>{
+  return (stride,fit)=>{
+    if(fit){
+      previous=undefined;
+      const main=layers[0];
+      fit.fit(main.pos,main.base,skirt);
+      // Sew the trim to the deformed surface at its own angular resolution.
+      for(const {pos,part,base} of layers.slice(1)){
+        const n=pos.count/6;
+        for(let i=0;i<pos.count;i++){
+          const col=(i%n)*96/n,u=Math.floor(col),f=col-u;
+          const a=u,b=(u+1)%96;
+          const sample=(k,axis)=>main.pos.array[k*3+axis];
+          const rest=(row)=>main.base[3*(a+96*row)+1]*(1-f)+main.base[3*(b+96*row)+1]*f;
+          const y=base[i*3+1];
+          let row=0;
+          while(row<10&&rest(row+1)<y)row++;
+          const v=T.MathUtils.clamp((y-rest(row))/Math.max(.001,rest(row+1)-rest(row)),0,1);
+          for(let axis=0;axis<3;axis++){
+            const at=r=>sample(a+r*96,axis)*(1-f)+sample(b+r*96,axis)*f;
+            const normal=axis===0?Math.sin(col*Math.PI/48):axis===2?Math.cos(col*Math.PI/48):0;
+            pos.array[i*3+axis]=at(row)*(1-v)+at(row+1)*v+.018*normal;
+          }
+        }
+        pos.needsUpdate=true;part.geometry.computeVertexNormals();
+      }
+      return;
+    }
     if(previous===stride)return;
     previous=stride;
     for(const {pos,base,part} of layers){
       for(let i=0;i<pos.count;i++){
         const x=base[3*i],y=base[3*i+1],z=base[3*i+2];
         const weight=Math.max(0,b.hip-y);
+        pos.setX(i,x);
         pos.setZ(i,z+stride*weight*.255*Math.tanh(2.8*x));
         pos.setY(i,y+.033*weight*stride*stride);
       }

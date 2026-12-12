@@ -44,7 +44,8 @@ export function fittedTop(parent,c,b){
   fitVest(top,b);
   const pos=shell.geometry.attributes.position,base=pos.array.slice();
   // Pin the chest. Free the lower panels progressively below the waist.
-  return stride=>{
+  return (stride,fit)=>{
+    if(fit){fit.fit(pos,base,shell);return}
     for(let i=0;i<pos.count;i++){
       const k=i*3,v=Math.max(0,(b.hip+.46-base[k+1])/b.legs);
       const swing=stride*v*v*(kurta?.102:.045);

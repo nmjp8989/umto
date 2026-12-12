@@ -1754,7 +1754,7 @@ try {
   Object.assign(actions, interactions);
   if(models.size){
     try{
-      ({modelView}=await import('./models.js?v=24'));
+      ({modelView}=await import('./models.js?v=25'));
       if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL 2 required');
       const bank=await import('../studio-3d/motion-bank.js?v=23');
       await bank.restore();

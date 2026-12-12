@@ -1,10 +1,11 @@
+import {garmentFit} from './garment.js?v=25';
 import {humanoid} from './humanoid.js?v=24';
 import {jewellery,kara} from './accessories.js?v=19';
-import {fittedTop,topSleeve,neckline} from './tops.js?v=21';
+import {fittedTop,topSleeve,neckline} from './tops.js?v=25';
 import {bindElbow} from './elbow.js?v=23';
 import {gesture} from './gestures.js?v=22';
 import {shoulderDrape} from './folds.js?v=8';
-import {kameez,salwar,jutti,sleeves} from './suits.js?v=8';
+import {kameez,salwar,jutti,sleeves} from './suits.js?v=25';
 import {proportions,fitVest} from './builds.js?v=19';
 import {shadeCharacter} from './toon.js?v=10';
 import * as T from './vendor/three.module.min.js';
@@ -23,6 +24,7 @@ function lowerBody(parent,c,b,rig){
     const {leg:pivot,knee,foot:ankle}=rig.sides[legs.length];
     const leg=group(pivot,'cargo',0,-3.57,0);
     const thigh=c.female?salwar(leg,c,s):loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
+    rig.sides[legs.length].trousers=thigh;
     let hem;
     if(!c.female&&c.bottom==='jeans'){
       const pos=thigh.geometry.attributes.position;
@@ -203,11 +205,13 @@ export function character(scene,c){
   const upper=group(root,'chest');
   const dress=c.female?kameez(upper,c,b):['tee','kurta','jacket','suit'].includes(c.top)?fittedTop(upper,c,b):vest(upper,c,b);
   const scarf=c.female&&['chunni','layered','shoulders'].includes(c.headwear)?shoulderDrape(upper,c,b):null;
+  const garment=c.female||c.top==='kurta'?garmentFit(b,rig,upper,c):null;
   const arms=[arm(upper,-1,c,b),arm(upper,1,c,b)];
   jewellery(upper,c,b);
   const face=createHead(root,c,b);
   const head=root.getObjectByName('head');
   head.position.y=headY;
+  const veil=head.getObjectByName('embroidered veil'),tail=upper.getObjectByName('chunni end');
   if(c.finish==="toon")shadeCharacter(root,c.female);
   else root.traverse(item=>{
     if(!item.isMesh)return;
@@ -233,8 +237,7 @@ export function character(scene,c){
     const sway=move?.dance?move.beat*move.blend:0;
     const motion=rig.sample(options?.action,options?.actionTime??time,options?.duration);
     legs(phase,sway,motion);
-    dress?.(stride+.31*sway);
-    scarf?.(time,stride,active);
+
     const bob=.045*stride*stride+.054*sway*sway;
     upper.position.y=.021*breath-bob;
     upper.rotation.y=.045*stride+.085*sway;
@@ -248,6 +251,10 @@ export function character(scene,c){
       upper.position.y+=b.hip-motion.drop;
       head.position.applyQuaternion(upper.quaternion).add(upper.position);
     }
+    const fit=motion&&garment;
+    if(fit)fit.prepare(motion);
+    dress?.(stride+.31*sway,fit);
+    scarf?.(time,stride,active);
     for(const [i,{shoulder,wrist,elbow}] of arms.entries()){
       const s=i*2-1,close=c.female&&options?.folded&&!options.walk;
       const side=motion?.sides[i];
@@ -255,6 +262,7 @@ export function character(scene,c){
       const mix=side?1:move?.blend||0;
       elbow(close,pose,mix);
       if(close){wrist.pose(null);continue}
+      if(fit)fit.clearArm(shoulder,s);
       if(pose){
         wrist.pose(.2+(pose.pitch-.2)*mix,s*pose.roll*mix+s*.037*(1-mix));
       }else{
@@ -264,5 +272,6 @@ export function character(scene,c){
     }
     face(time,mood,active,{...options,stride});
     if(motion)head.quaternion.premultiply(upper.quaternion);
+    if(fit){fit.outerLayer(tail);fit.outerLayer(veil)}
   }};
 }
