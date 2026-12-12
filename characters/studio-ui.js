@@ -132,6 +132,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&reaction.p
 icons.bodyType=icons.pose;
 for(const [key,label] of Object.entries(featureNames)){const b=document.createElement('button');b.innerHTML=`<svg viewBox="0 0 24 26" aria-hidden="true"><path d="${icons[key]}"/></svg><span>${label}</span>`;b.dataset.feature=key;b.onclick=()=>{feature=key;if(['bottom','dress','bodyType'].includes(key)){state.framing='full';render();}drawDesigns()};document.querySelector('.features').append(b)}
  function drawDesigns(){
+  if(feature==='head')for(const key of Object.keys(faceControls)){
+   document.getElementById(key).value=document.getElementById(key+'Value').value=state[key]||0;
+  }
   document.getElementById('bottomSettings').hidden=feature!=='bottom';document.getElementById('shoeColor').value=state.shoeColour;
   document.getElementById('headSettings').hidden=feature!=='head';document.getElementById('gazeSettings').hidden=feature!=='eyes';document.getElementById('mouthSettings').hidden=feature!=='mouth';document.getElementById('headSize').value=state.headSize;document.getElementById('headSizeValue').textContent=state.headSize+'%';syncGaze();syncEyeSwatches();syncLipSwatches();for(const [id,key] of [['handPoseControl','handPose'],['handSurfaceControl','handSurface'],['eyelashLength','eyelashLength']]){const control=document.getElementById(id);if(control)control.value=state[key];}
   document.getElementById('glassesSettings').hidden=feature!=='glasses';
@@ -278,6 +281,17 @@ const bottomSettings=document.createElement('div');bottomSettings.id='bottomSett
 document.getElementById('shoeColor').onpointerdown=checkpoint;document.getElementById('shoeColor').oninput=e=>{state.shoeColour=e.target.value;render();};
 const headSettings=document.createElement('div');headSettings.id='headSettings';headSettings.hidden=true;
 headSettings.innerHTML='<label>Head size <output id="headSizeValue">100%</output><input id="headSize" aria-label="Head size" type="range" min="75" max="103" value="100" style="width:100%;margin:16px 0"></label><p class="hint">Full-body heads are now scaled to match the shoulders. Hair, facial features and headwear stay aligned; use this slider to adjust further.</p>';
+for(const [key,label] of Object.entries(faceControls)){
+ headSettings.insertAdjacentHTML('beforeend',`<label>${label} <output id="${key}Value">0</output><input type="range" id="${key}" aria-label="${label}" min="-100" max="100" value="0" style="width:100%;margin:8px 0"></label>`);
+ const input=headSettings.querySelector('#'+key);
+ input.onpointerdown=checkpoint;
+ input.onkeydown=e=>{if(e.key.startsWith('Arrow'))checkpoint()};
+ input.oninput=()=>{state[key]=Number(input.value);document.getElementById(key+'Value').value=input.value;render()};
+}
+const resetFace=document.createElement('button');
+resetFace.textContent='Reset proportions';
+resetFace.onclick=()=>{checkpoint();for(const key of Object.keys(faceControls))state[key]=0;updateApp()};
+headSettings.append(resetFace);
 document.getElementById('designs').before(headSettings);
 document.getElementById('headSize').onpointerdown=checkpoint;
 document.getElementById('headSize').onkeydown=e=>{if(e.key.startsWith('Arrow'))checkpoint()};
@@ -347,6 +361,7 @@ function randomAppearance(){
  const next={
   framing:'full',pose:posture,armPose:randomChoice(['rest','rest','explain','present','point']),gestureSide,
   head:randomChoice(Object.keys(catalogs.head)),headSize:randomChoice([86,90,94,97,100]),
+  ...Object.fromEntries(Object.keys(faceControls).map(key=>[key,randomChoice([-40,-20,0,20,40])])),
   hair:randomChoice(hairstyles),headwear,headwearColour:palette.headwear,
   faceColour:palette.skin,skinColour:palette.skin,hairColour:palette.hair,
   mouth:'smile',mouthStyle:randomChoice(Object.keys(mouthStyles)),lipColour:facialHairOn?'':randomChoice(lipOptions),
@@ -564,6 +579,16 @@ for(const [id,name,source,chunniStyle,chunniKeski,headwearColour,chunniKeskiColo
 // dedicated Sikh gallery includes the Sikh collection and earlier story presets.
 // Curated portrait styles: retain distinct character proportions, avoid the
 // old dot-like pupils and oversized/flat eyelid shapes in this collection.
+const portraitShapes={
+ 'sikh-sehaj-seva':{head:'button',eyeSpacing:-22},
+ 'sikh-kirtan-student':{head:'kite',chinLength:-42},
+ 'sikh-family-elder':{head:'pear',jawWidth:38,cheekFullness:40,chinLength:-24},
+ 'sikh-wedding-guest':{head:'diamond',eyeSpacing:36,chinLength:40},
+ 'sikh-library-reader':{head:'oval',jawWidth:-28,eyeSpacing:-42},
+ 'sikh-langar-seva':{head:'round',cheekFullness:38,eyeSpacing:31},
+ 'sikh-grandfather':{head:'lantern'},
+ 'sikh-young-man':{head:'triangle'}
+};
 const sikhPortraitEyeStyles={
   "kid-meher": "naturalYouth",
   "elder-baldev": "naturalMature",
@@ -588,6 +613,7 @@ const sikhPortraitEyeStyles={
 };
 for(const preset of premadeCharacters){
  const c=preset.changes;
+ Object.assign(c,portraitShapes[preset.id]);
  c.eyeStyle=normalizeEyeStyle(sikhPortraitEyeStyles[preset.id]||c.eyeStyle,preset.category,c.bodyType);
  c.browStyle=normalizeBrowStyle(c.browStyle,preset.category,c.bodyType);
  // Assign age-appropriate natural profiles wherever no explicit mouth was chosen.
@@ -764,7 +790,7 @@ function saveCurrentCharacter(){
 document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';switchStudioMode('characters');}};
 
 document.getElementById('saveCharacter').onclick=()=>{try{localStorage.setItem('anitoons-character-v21',JSON.stringify(state));saveCurrentCharacter()}catch{document.getElementById('saveStatus').textContent='Device storage unavailable — use Save rig JSON below'}};
-try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.browStyle=normalizeBrowStyle(saved.browStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(typeof state[k]==='boolean'){state[k]=saved[k]}else if(k==='gestureSide'){if(saved[k]===-1||saved[k]===1)state[k]=saved[k]}else if(['gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='visualStyle'?Object.hasOwn(CHARACTER_VISUAL_STYLES,saved[k]):k==='fabricDrape'?Object.hasOwn(fabricMaterials,saved[k]):k==='chunniStyle'?chunniStyles[saved[k]]:k==='chunniKeski'?Object.hasOwn(chunniKeskiStyles,saved[k]):k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='browStyle'?browStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','chunniKeskiColour','beardColour','moustacheColour','facialHairColour','greyFacialHairColour','thathaColour','fiftyColour','accessoryColour','glassesColour','lensColour','eyeColour','lipColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k])||(k==='lipColour'&&saved[k]===''))state[k]=saved[k]}}catch{}
+try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.browStyle=normalizeBrowStyle(saved.browStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(typeof state[k]==='boolean'){state[k]=saved[k]}else if(k==='gestureSide'){if(saved[k]===-1||saved[k]===1)state[k]=saved[k]}else if([...Object.keys(faceControls),'gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='visualStyle'?Object.hasOwn(CHARACTER_VISUAL_STYLES,saved[k]):k==='fabricDrape'?Object.hasOwn(fabricMaterials,saved[k]):k==='chunniStyle'?chunniStyles[saved[k]]:k==='chunniKeski'?Object.hasOwn(chunniKeskiStyles,saved[k]):k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='browStyle'?browStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','chunniKeskiColour','beardColour','moustacheColour','facialHairColour','greyFacialHairColour','thathaColour','fiftyColour','accessoryColour','glassesColour','lensColour','eyeColour','lipColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k])||(k==='lipColour'&&saved[k]===''))state[k]=saved[k]}}catch{}
 const requestedStyle=new URLSearchParams(location.search).get('style');
 if(Object.hasOwn(CHARACTER_VISUAL_STYLES,requestedStyle))state.visualStyle=requestedStyle;
 // Migrate existing separately selected facial hair without discarding the saved look.

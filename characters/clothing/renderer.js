@@ -279,9 +279,9 @@ function toonStops(stops){return stops.map(([offset,colour])=>`<stop offset="${o
 // Broad warm key, narrow cel break and reflected light at the far edge.
 function premiumToonStops(base,material='fabric'){
  const skin=material==='skin',hair=material==='hair';
- const light=mixToonColour(base,skin?.20:hair?.16:.19,skin?[255,211,159]:[255,234,211]);
- const shade=mixToonColour(base,skin?.24:.26,skin?[114,35,40]:[32,22,51]);
- const bounce=mixToonColour(shade,.13,skin?[255,157,109]:[190,176,222]);
+ const light=mixToonColour(base,skin?.085:hair?.075:.092,skin?[255,211,159]:[255,234,211]);
+ const shade=mixToonColour(base,skin?.19:.22,skin?[114,35,40]:[32,22,51]);
+ const bounce=mixToonColour(shade,.075,skin?[255,157,109]:[190,176,222]);
  return [[0,base],[24,light],[58,base],[77,mixToonColour(base,.09,skin?[132,39,34]:[40,28,56])],
   [skin?92:79,shade],[100,bounce]];
 }

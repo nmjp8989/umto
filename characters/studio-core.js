@@ -95,6 +95,8 @@ const extraNoses={
  snub:{label:'Short snub',d:'M-13 -14 Q-22 6 -12 16 Q0 22 12 16 Q22 6 13 -14'}
 };
 Object.assign(catalogs.nose,Object.fromEntries(Object.entries(extraNoses).map(([k,v])=>[k,v.label])));
+const faceControls={cheekFullness:'Cheek fullness',jawWidth:'Jaw width',chinLength:'Chin length',eyeSpacing:'Eye spacing'};
+for(const key of Object.keys(faceControls))state[key]=0;
 const adjustableFeatures=['mouth','eyes','brows','nose','ears','glasses'];
 for(const key of adjustableFeatures)Object.assign(state,{[key+'X']:0,[key+'Y']:0,[key+'W']:100,[key+'H']:100});
 function adjustedFeatureSvg(id,art,view){
@@ -343,7 +345,7 @@ function cameraMarkup(id,original,view=artworkView()){
   const art=id==='headwearFront'?wovenChunniSvg(view):wovenChunniLiningSvg();
   return projectedChunniSvg(headSilhouetteInk(id,art),view);
  }
- if(id==='face'&&(garmentDesign().wovenSuit||characterStyle().outline.face)){
+ if(id==='face'&&(garmentDesign().wovenSuit||characterStyle().outline.face||state.head!=='balanced'||state.cheekFullness||state.jawWidth||state.chinLength)){
   original=inkedFaceSvg(headFaceContour(state.head,garmentDesign().wovenSuit),false,state.head);
  }
  if(view==='profileLeft'){
@@ -417,8 +419,8 @@ function popFaceModelingSvg(profile,headKey,clipId,contour){
  const radius=cue==='angular'||cue==='diamond'?60:78;
  const glow=clipId+'-glow',flush=clipId+'-flush';
  const light=`<defs>
-  <radialGradient id="${glow}"><stop stop-color="#fff1c9" stop-opacity=".23"/><stop offset="1" stop-color="#fff1c9" stop-opacity="0"/></radialGradient>
-  <radialGradient id="${flush}"><stop stop-color="#f55e52" stop-opacity=".26"/><stop offset="1" stop-color="#f55e52" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${glow}"><stop stop-color="#fff1c9" stop-opacity=".08"/><stop offset="1" stop-color="#fff1c9" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${flush}"><stop stop-color="#f55e52" stop-opacity=".16"/><stop offset="1" stop-color="#f55e52" stop-opacity="0"/></radialGradient>
  </defs>`;
  const cheeks=(profile?[685]:[494,760]).map(x=>
   `<ellipse cx="${x}" cy="682" rx="${radius}" ry="52" fill="url(#${flush})"/>
@@ -591,8 +593,8 @@ const PROFILE_NOSE_OFFSETS=Object.freeze({
 });
 function profileFaceContour(preset=state.head,noseKey=state.nose,wovenSuit=garmentDesign().wovenSuit){
  const nose=PROFILE_NOSE_OFFSETS[noseKey]||PROFILE_NOSE_OFFSETS.soft;
- const jaw=wovenSuit?'Q775 842 737 852 Q691 861 617 837':(typeof headPresetSpec==='function'&&headPresetSpec(preset).profileJaw)||'Q775 792 775 810 Q774 846 735 855 Q677 866 617 837';
- return `M445 579 C421 449 479 334 613 327 C734 321 788 416 781 518 Q776 566 787 601 Q795 635 ${nose[0]} 657 Q${nose[1]} 671 ${nose[0]-1} ${nose[2]} Q808 690 787 692 Q779 705 786 723 Q800 735 790 748 Q783 755 788 765 Q796 774 783 786 ${jaw} C530 808 473 743 445 579Z`;
+ const jaw=(typeof headPresetSpec==='function'&&headPresetSpec(preset).profileJaw)||'Q775 792 775 810 Q774 846 735 855 Q677 866 617 837';
+ return sculptFace(`M445 579 C421 449 479 334 613 327 C734 321 788 416 781 518 Q776 566 787 601 Q795 635 ${nose[0]} 657 Q${nose[1]} 671 ${nose[0]-1} ${nose[2]} Q808 690 787 692 Q779 705 786 723 Q800 735 790 748 Q783 755 788 765 Q796 774 783 786 ${jaw} C530 808 473 743 445 579Z`,preset,true);
 }
 const PROFILE_FACE_D='M445 579 C421 449 479 334 613 327 C734 321 788 416 781 518 Q776 566 787 601 Q795 635 820 657 Q835 671 819 682 Q808 690 787 692 Q779 705 786 723 Q800 735 790 748 Q783 755 788 765 Q796 774 783 786 Q775 792 775 810 Q774 846 735 855 Q677 866 617 837 C530 808 473 743 445 579Z';
 const cameraCuts=[-2500,327,387,447,507,567,627,687,747,807,867,927,3754];
@@ -683,7 +685,7 @@ function profileLayer(id,original){
  switch(id){
  case 'earLeft': case 'earRight': case 'noseGroup': return '';
  case 'eyeGroup': return place(747,.58,548,eye(original));
- case 'eyebrowGroup': return place(747,.58,548,`<g transform="translate(0 78)">${eye(original)}</g>`);
+ case 'eyebrowGroup': return place(747,.58,548,`<g transform="translate(0 58)">${eye(original)}</g>`);
  case 'glassesGroup': return place(750,.65,548,eye(original))+reflect('<path d="M706 600 L548 639" fill="none" stroke="'+(state.glassesColour||'#443b38')+'" stroke-width="'+(8*(characterStyle().glasses?.strokeScale||1)).toFixed(2)+'" stroke-linecap="round"/>');
  case 'mouthGroup': return clipped(profileMouthSvg());
  case 'moustacheGroup': return clipped(profileMoustacheSvg(state.moustache,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t));
@@ -700,6 +702,12 @@ function extractSvgDefs(markup){
 }
 function projectCameraMarkup(id,original,view=artworkView()){
  view=artworkView(view);
+ const eyes=id==='eyeGroup'||id==='eyebrowGroup';
+ const spacing=eyes?14*faceAmount(state.head,'eyeSpacing'):0;
+ if(view==='front'&&spacing&&original){
+  const {defs,body}=extractSvgDefs(original);
+  return defs+['Left','Right'].map((side,i)=>`<g transform="translate(${i?spacing:-spacing} 0)"><g clip-path="url(#anitoonsEye${side})">${body}</g></g>`).join('');
+ }
  if(view==='front'||!original)return original;
  const turn=cameraDirections[view];
  if(view==='profileLeft')return profileLayer(id,original);
@@ -710,7 +718,7 @@ function projectCameraMarkup(id,original,view=artworkView()){
  // far-eye reduction preserves the iris and expression instead of stretching it.
  if(id==='eyeGroup'||id==='eyebrowGroup')return defs+[[548,'Left',-1],[719,'Right',1]].map(([cx,side,sign])=>{
   const near=sign!==turn, scale=near?.98:wovenThreeQuarter(view)?.74:.87;
-  return `<g transform="translate(${cameraX(cx,turn)} 0) scale(${scale} 1) translate(${-cx} 0)"><g clip-path="url(#anitoonsEye${side})">${body}</g></g>`;
+  return `<g transform="translate(${cameraX(cx+sign*spacing,turn)} 0) scale(${scale} 1) translate(${-cx} 0)"><g clip-path="url(#anitoonsEye${side})">${body}</g></g>`;
  }).join('');
  // Keep the nose in one piece and just ahead of the rest of the face as it turns.
  if(id==='noseGroup')return `<g transform="translate(${cameraNoseX(turn)} 0) scale(.90 1) translate(-627 0)">${original}</g>`;
@@ -867,7 +875,7 @@ function authoredReactionPose(key,seconds,period,release){
  const t=((seconds%period)+period)%period,active=UmtoMotion.smooth((release-t)/.4),rise=UmtoMotion.smooth(t/.32),weight=active*rise;
  const blink=t>2.82&&t<2.96;
  const pose={mouth:'closed',eyes:blink?'closed':'open',brows:'neutral',x:0,y:0,angle:0,body:0};
- if(key==='smile')Object.assign(pose,{mouth:'smile',mouthFrom:'closed',mouthMix:UmtoMotion.smooth(t/.58)*active,eyes:blink?'closed':'happy',brows:'neutral',angle:-1.5*weight});
+ if(key==='smile')Object.assign(pose,{mouth:'smile',mouthFrom:'closed',mouthMix:UmtoMotion.smooth(t/.58)*active,eyes:blink?'closed':weight>.45?'happy':'open',brows:'neutral',angle:-1.5*weight,y:-3*weight});
  if(key==='laugh'){
   const burst=(center,width)=>Math.exp(-(((t-center)/width)**2));
   const laugh=burst(.70,.20)+.87*burst(1.19,.22)+.64*burst(1.81,.29);

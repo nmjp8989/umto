@@ -151,15 +151,17 @@ function profileMouthSvg(key=liveMouthCue.key,from=liveMouthCue.from,t=liveMouth
  const grin=smile+laugh,round=Math.max(0,((cue.round||.24)-.3)/.7)*(1-grin);
  const opening=mouthOpeningFor(key,from,time);
  const comedy=state.visualStyle==='physicalComedy';
- const depth=opening*(54-10*laugh)*style.aperture*(comedy?1.26:1);
- const seam=746+(state.position||0),front=794,corner=742+16*round-(comedy?56:40)*grin;
- const span=front-corner,cornerY=seam-(comedy?34:26)*grin+9*sad;
- const top=seam-2-7*opening-2*grin,low=top+depth;
+ // The visible side of a smile has a curved wedge of teeth and a
+ // relaxed lower lip. Keep speech and beard jaw-drop weights independent.
+ const depth=(opening*(54-10*laugh)+smile*15)*style.aperture*(comedy?1.18:1);
+ const seam=746+(state.position||0),front=794,corner=742+16*round-(comedy?51:36)*grin-(style.w-65)*.9*grin;
+ const span=front-corner,cornerY=seam-(comedy?22:15)*smile-24*laugh+13*sad;
+ const top=seam-2-7*opening-1*grin,low=top+depth;
  const point=(u,y)=>n(corner+span*u)+' '+n(y);
  // The corner is a single pinch point, even at the largest jaw opening.
  const start='M'+point(0,cornerY);
- const roof=' C'+point(.22,cornerY+4+17*grin-7*sad)+' '+point(.65,top+3+9*grin)+' '+point(1,top);
- const floor=' C'+point(.72,low+3+9*grin)+' '+point(.29,cornerY+5+19*grin+depth*.76)+' '+point(0,cornerY);
+ const roof=' C'+point(.22,cornerY+4+8*smile+14*laugh-9*sad)+' '+point(.65,top+3+3*grin)+' '+point(1,top);
+ const floor=' C'+point(.72,low+3+4*grin)+' '+point(.29,cornerY+5+12*grin+depth*.87)+' '+point(0,cornerY);
  const upperLip=style.up+2,lowerLip=style.low*.8+1;
  const width=(state.width||100)/100;
  let art=`<g transform="translate(${front} 0) scale(${width} 1) translate(${-front} 0)">`;
@@ -167,15 +169,15 @@ function profileMouthSvg(key=liveMouthCue.key,from=liveMouthCue.from,t=liveMouth
   const lipStroke=paint.premium&&style.tint>.22?paint.lipEdge:'none';
   const lipW=paint.premium&&style.tint>.22?1.8:0;
   art+=mouthPath(start+roof+' L'+point(1,top-upperLip)+' C'+point(.70,top-upperLip+5*grin)+' '+point(.45,cornerY+10*grin)+' '+point(0,cornerY)+'Z',paint.upper,lipStroke,lipW);
-  art+=mouthPath('M'+point(1,low)+floor+' C'+point(.31,cornerY+8+20*grin+depth*.78)+' '+point(.72,low+lowerLip+9*grin)+' '+point(1,low+lowerLip)+'Z',paint.lower,lipStroke,lipW);
+  art+=mouthPath('M'+point(1,low)+floor+' C'+point(.31,cornerY+8+13*grin+depth*.9)+' '+point(.72,low+lowerLip+4*grin)+' '+point(1,low+lowerLip)+'Z',paint.lower,lipStroke,lipW);
  }
  if(depth>1){
   const cavity=start+roof+' L'+point(1,low)+floor+'Z';
   const id='profile-mouth-'+(++mouthArtSerial);
   art+=`<defs><clipPath id="${id}"><path d="${cavity}"/></clipPath></defs>`+mouthPath(cavity,paint.cavity)+`<g clip-path="url(#${id})">`;
   if(Number.isFinite(cue.teeth)&&(cue.teethAlpha??1)>.005){
-   const band=Math.min(12,depth*.38);
-   art+=mouthPath(start+roof+' L'+point(1,top+band)+' C'+point(.67,top+band+6*grin)+' '+point(.3,cornerY+7+21*grin)+' '+point(0,cornerY)+'Z',paint.teeth,'none',0,cue.teethAlpha??1);
+   const band=Math.min(15,depth*(.38+.16*smile));
+   art+=mouthPath(start+roof+' L'+point(1,top+band)+' C'+point(.67,top+band+5*grin)+' '+point(.3,cornerY+7+12*grin+band*.45)+' '+point(0,cornerY)+'Z',paint.teeth,'none',0,cue.teethAlpha??1);
   }
   if(cue.tongue&&(cue.tongueAlpha??1)>.005){
    art+=mouthPath('M'+point(.20,low+7)+' Q'+point(.52,low-12)+' '+point(.94,low-7)+' L'+point(1,low+9)+'Z',paint.tongue,'none',0,cue.tongueAlpha??1);
@@ -192,7 +194,7 @@ function profileMouthSvg(key=liveMouthCue.key,from=liveMouthCue.from,t=liveMouth
   art+=mouthLine(`M${point(.66,chinY)} Q${point(.80,chinY+4)} ${point(.92,chinY)}`,paint.edge,2.5,.45);
  }
  if((paint.storybook||paint.premium)&&!cartoon){
-  art+=mouthLine(`M${point(.52,low+lowerLip*.60)} Q${point(.76,low+lowerLip*.64)} ${point(.92,low+lowerLip*.40)}`,paint.light,2.2,.52);
+  art+=mouthLine(`M${point(.52,low+lowerLip*.60)} Q${point(.76,low+lowerLip*.64)} ${point(.92,low+lowerLip*.40)}`,paint.light,2.2,state.visualStyle==='premiumPop'?.2:.52);
   art+=mouthLine(`M${point(.58,low+lowerLip+3.5)} Q${point(.76,low+lowerLip+6)} ${point(.92,low+lowerLip+2)}`,paint.shade,2.6,.34);
  }
  return art+'</g>';
@@ -235,7 +237,7 @@ function mouthSvg(key,style=state.mouthStyle,from=key,t=1){
  }
  const phase=Math.max(0,Math.min(1,t)),ease=phase*phase*(3-2*phase);
  const smileMix=state.visualStyle==='premiumPop'?((from==='smile'?1-ease:0)+(key==='smile'?ease:0)):0;
- const top=cue.top*profile.aperture,low=cue.low*profile.aperture*(state.visualStyle==='physicalComedy'?1.22:1+smileMix*.52);
+ const top=cue.top*profile.aperture,low=cue.low*profile.aperture*(state.visualStyle==='physicalComedy'?1.22:1+smileMix*.24);
  const upper=mouthArch(w,c,top,round),lower=mouthArch(w,c,low,round,true),d=left+upper+lower+'Z';
  let a='';
  if(!cartoon){

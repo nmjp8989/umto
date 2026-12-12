@@ -18,13 +18,13 @@
    label:'Premium Toon Pop',
    ink:'#281921',
    outline:{face:9,profile:8.5,body:4.8,arm:2.6,handDetail:2.8,silhouetteStroke:.84},
-   mouth:{line:7.5,width:1.16,expression:1.15},
+   mouth:{line:7.5,width:1.11,expression:1.15},
    head:{w:1.085,h:1.035},
-   hair:{inkWidth:7.2,hairlineWidth:5.4,sheen:'#fff7ee',sheenOpacity:.20,shadeOpacity:.16,hatch:false},
-   beard:{strokeScale:.96,sheen:'#fff7ee',sheenOpacity:.22,shadeOpacity:.16,hatch:false},
-   headwear:{strokeScale:.94,sheen:'#fff9ef',highlightOpacity:.22,shadeOpacity:.14,hatch:false},
-   shoe:{sole:'#e7e0d3',soleShade:'#c8bfb0',detailWidth:3.8,sheen:'#fffaf0',sheenOpacity:.22,hatch:false},
-   glasses:{strokeScale:1,sheen:'#ffffff',sheenOpacity:.30,hatch:false}
+   hair:{inkWidth:7.2,hairlineWidth:5.4,sheen:'#fff7ee',sheenOpacity:.085,shadeOpacity:.16,hatch:false},
+   beard:{strokeScale:.96,sheen:'#fff7ee',sheenOpacity:.09,shadeOpacity:.16,hatch:false},
+   headwear:{strokeScale:.94,sheen:'#fff9ef',highlightOpacity:.09,shadeOpacity:.14,hatch:false},
+   shoe:{sole:'#e7e0d3',soleShade:'#c8bfb0',detailWidth:3.8,sheen:'#fffaf0',sheenOpacity:.09,hatch:false},
+   glasses:{strokeScale:1,sheen:'#ffffff',sheenOpacity:.14,hatch:false}
   },
   cinematic:{
    label:'Cinematic Toon',

@@ -2,6 +2,8 @@
 let headwearSerial=0;
 
 const EXTRA_HEADWEAR_LABELS=Object.freeze({
+ golDastaar:'Gol Dastaar',
+ fanDastaar:'High fan pleats',
  morniPagri:'Morni Pagri',
  wattanPagri:'Wattan Wali Pagri',
  parna:'Parna (casual wrap)',
@@ -11,10 +13,22 @@ const EXTRA_HEADWEAR_LABELS=Object.freeze({
 
 const FIFTY_SUPPORTED_HEADWEAR=new Set([
  'patialaDastaar','punjabiTurban','dastaar','keski','keskiRaised','keskiCross',
- 'morniPagri','wattanPagri','dumalla','nihangDumalla'
+ 'golDastaar','fanDastaar','morniPagri','wattanPagri','dumalla','nihangDumalla'
 ]);
 
 const EXTRA_HEADWEAR_ART={
+ golDastaar:`<g transform="translate(377 210) scale(5)" stroke-linejoin="round">
+  <path d="M12 78 C-7 56 -2 17 22 5 Q50 -9 81 5 C105 17 110 54 92 78 Q72 49 51 44 Q27 51 12 78Z" fill="#5a4f91" stroke="#211d1d" stroke-width="1.6"/>
+  <path d="M3 58 Q42 26 101 42 L100 51 Q45 34 6 65Z M4 30 Q50 4 99 29 L100 35 Q48 13 3 38Z" fill="#463d70" opacity=".58"/>
+  <path d="M4 31 Q51 5 99 29 M2 45 Q47 18 101 36 M3 58 Q42 26 101 42 M8 69 Q39 37 83 39 M54 45 Q80 46 99 59 M74 56 Q87 58 96 68" fill="none" stroke="#3a335e" stroke-width="1.15"/>
+  <path d="M9 43 Q38 27 73 32 M13 28 Q50 12 82 24" fill="none" stroke="#fff" opacity=".12"/>
+ </g>`,
+ fanDastaar:`<g transform="translate(377 210) scale(5)" stroke-linejoin="round">
+  <path d="M12 79 C-3 60 -1 25 12 14 Q30 -1 64 -21 Q76 -28 84 -15 C102 10 113 47 92 78 Q65 46 51 40 Q30 51 12 79Z" fill="#5a4f91" stroke="#211d1d" stroke-width="1.6"/>
+  <path d="M4 31 Q34 15 74 -22 Q73 -2 45 21 L2 43Z M8 69 Q30 34 94 5 L98 15 Q35 38 12 78Z M54 38 Q84 36 100 57 L96 68 Q81 48 54 38Z" fill="#463d70" opacity=".65"/>
+  <path d="M4 31 Q34 15 74 -22 M2 46 Q47 16 84 -14 M4 58 Q38 27 90 -4 M8 69 Q30 34 94 5 M51 40 Q67 28 98 16 M67 31 Q89 29 102 43 M55 37 Q81 34 100 57 M65 48 Q84 51 96 68" fill="none" stroke="#3a335e" stroke-width="1.2"/>
+  <path d="M11 42 Q43 21 72 -2 M19 59 Q46 34 78 16" fill="none" stroke="#fff" opacity=".13"/>
+ </g>`,
  morniPagri:`<g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round">
   <path d="M13 78 C4 64 1 45 5 28 C10 11 26 0 44 -14 Q52 -21 60 -14 C78 0 94 11 99 28 C103 45 100 64 91 78 L58 40 Q52 36 46 40 L13 78Z" fill="#5a4f91" stroke="#211d1d" stroke-width="1.75"/>
   <path d="M5 32 Q25 14 48 -10 Q38 14 21 38 L8 50Z" fill="#463d70" opacity=".48"/>
@@ -67,6 +81,9 @@ const EXTRA_HEADWEAR_BACK_ART={
  nihangDumalla:`<g transform="translate(377 210) scale(5)"><path d="M8 22 C4 56 12 80 22 88 H82 C92 80 100 56 96 22Z" fill="#3a335e" stroke="#211d1d" stroke-width="1.5"/></g>`,
  joora:`<g transform="translate(377 210) scale(5)" stroke-linecap="round" stroke-linejoin="round"><path d="M10 40 C3 64 6 88 16 105 L28 102 L34 86 H68 L74 102 L86 105 C96 88 99 64 92 40 C78 21 24 21 10 40Z" fill="#2a1f1b" stroke="#211d1d" stroke-width="1.5"/></g>`
 };
+
+EXTRA_HEADWEAR_BACK_ART.golDastaar=EXTRA_HEADWEAR_BACK_ART.morniPagri;
+EXTRA_HEADWEAR_BACK_ART.fanDastaar=EXTRA_HEADWEAR_BACK_ART.morniPagri;
 
 if(globalThis.UmtoArtwork?.headwear){
  Object.assign(globalThis.UmtoArtwork.headwear,EXTRA_HEADWEAR_ART);

@@ -195,10 +195,10 @@ function premiumEyesSvg(key,style){
   const pupilScale=!pop?(p.irisStyle==='sharp'?.44:p.irisStyle==='sparkle'?.46:.48):p.irisStyle==='sharp'?.53:p.irisStyle==='sparkle'?.60:.58;
   const mainGlint=p.irisStyle==='softDark'
    ?`<circle cx="${fmt(Number(dx)-r*.30)}" cy="${fmt(Number(dy)-r*.32)}" r="${fmt(r*.18)}" fill="#fffdf8" opacity=".88"/>`
-   :`<ellipse cx="${fmt(Number(dx)-r*.31)}" cy="${fmt(Number(dy)-r*.34)}" rx="${fmt(r*(pop?.26:.24))}" ry="${fmt(r*(pop?.23:.18))}" transform="rotate(-22 ${fmt(Number(dx)-r*.31)} ${fmt(Number(dy)-r*.34)})" fill="#fffdf8"/>`;
+   :`<ellipse cx="${fmt(Number(dx)-r*.31)}" cy="${fmt(Number(dy)-r*.34)}" rx="${fmt(r*(pop?.18:.24))}" ry="${fmt(r*(pop?.16:.18))}" transform="rotate(-22 ${fmt(Number(dx)-r*.31)} ${fmt(Number(dy)-r*.34)})" fill="#fffdf8"/>`;
   const extraGlints=p.irisStyle==='sparkle'
    ?`<circle cx="${fmt(Number(dx)+r*.30)}" cy="${fmt(Number(dy)+r*.29)}" r="${fmt(r*.11)}" fill="#fffdf8" opacity=".86"/><circle cx="${fmt(Number(dx)-r*.02)}" cy="${fmt(Number(dy)-r*.48)}" r="${fmt(r*.065)}" fill="#ffffff" opacity=".82"/>`
-   :`<circle cx="${fmt(Number(dx)+r*.29)}" cy="${fmt(Number(dy)+r*.29)}" r="${fmt(r*(pop?.12:.09))}" fill="#fffdf8" opacity="${pop?.92:.76}"/>`;
+   :`<circle cx="${fmt(Number(dx)+r*.29)}" cy="${fmt(Number(dy)+r*.29)}" r="${fmt(r*(pop?.065:.09))}" fill="#fffdf8" opacity="${pop?.45:.76}"/>`;
   const irisLight=pop?`<defs><linearGradient id="${clipId}-iris" x2="0%" y2="100%"><stop stop-color="${irisDark}"/><stop offset=".56" stop-color="${irisMid}"/><stop offset="1" stop-color="${irisRing}"/></linearGradient></defs>`:'';
   const irisMarkup=irisLight+`<circle cx="${dx}" cy="${dy}" r="${fmt(r)}" fill="${irisDark}" stroke="${ink}" stroke-width="${p.irisStyle==='sharp'?2.7:2.3}"/>`+
    `<circle cx="${dx}" cy="${fmt(Number(dy)+1)}" r="${fmt(r*.84)}" fill="${pop?`url(#${clipId}-iris)`:irisMid}"/>`+

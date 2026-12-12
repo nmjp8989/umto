@@ -103,7 +103,7 @@ function premiumNoseSvg(key){
  const s=shapes[key]||shapes.soft;
  return `<g transform="translate(627 690)" stroke-linecap="round" stroke-linejoin="round">`+
   `<path d="${s.wash}" fill="${shade}" opacity=".28"/>`+
-  `<path d="${s.hi}" fill="${light}" opacity=".48"/>`+
+  `<path d="${s.hi}" fill="${light}" opacity="${pop?.18:.48}"/>`+
   `<path d="${s.nostrils}" fill="${deep}" opacity=".52"/>`+
   `<path d="${s.line}" fill="none" stroke="${pop?noseMix(skin,characterStyle().ink,.68):ink}" stroke-width="${pop?s.w*.86:s.w}"/></g>`;
 }

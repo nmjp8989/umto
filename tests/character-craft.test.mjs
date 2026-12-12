@@ -171,7 +171,7 @@ test('salt-and-pepper grey streaks and wispy breakup appear on beards and mousta
 
 test('new turban silhouettes, profile gap fills, Fifty underscarf, and cloth patterns render cleanly', () => {
   const ctx = createCharacterContext();
-  const newTurbanKeys = ['morniPagri', 'wattanPagri', 'parna', 'nihangDumalla', 'joora'];
+  const newTurbanKeys = ['golDastaar', 'fanDastaar', 'morniPagri', 'wattanPagri', 'parna', 'nihangDumalla', 'joora'];
   const gapFilledKeys = ['keskiCross', 'tuckedChunni', 'kufi', 'headband'];
 
   for (const key of [...newTurbanKeys, ...gapFilledKeys]) {

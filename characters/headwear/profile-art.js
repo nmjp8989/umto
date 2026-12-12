@@ -3,6 +3,24 @@
 // Cloth coordinates are anchored at the forehead (85,66) and near ear (38,96).
 // The camera reflects this side elevation for a character facing left.
 const sideWrapPatterns={
+ golDastaar:{
+  shell:'M16 91 C-4 71 0 26 27 13 Q56 -2 82 15 Q101 29 93 63 Q58 60 25 93Z',
+  bands:[
+   'M10 81 Q36 55 94 53 L93 61 Q53 57 17 90Z',
+   'M6 65 Q36 40 95 41 L95 48 Q38 47 8 73Z',
+   'M7 47 Q42 24 92 30 L94 36 Q43 31 6 55Z',
+   'M16 26 Q49 10 83 17 L89 24 Q50 17 11 35Z'
+  ]
+ },
+ fanDastaar:{
+  shell:'M17 91 C-3 70 0 33 16 17 Q34 0 75 -13 Q88 -16 96 14 Q102 35 95 61 Q70 60 26 95Z',
+  bands:[
+   'M10 79 Q41 49 97 44 L95 56 Q58 57 18 91Z',
+   'M6 65 Q41 33 98 27 L98 36 Q50 41 8 73Z',
+   'M5 51 Q42 18 95 10 L97 18 Q54 26 5 60Z',
+   'M9 34 Q55 4 89 -5 L93 3 Q53 14 6 44Z'
+  ]
+ },
  keski:{
   shell:'M16 89 Q8 80 10 62 C10 41 21 24 39 20 Q58 12 77 20 Q89 25 91 44 L89 64 Q74 61 57 69 Q39 78 24 90 Q20 94 16 89Z',
   bands:[
@@ -55,6 +73,8 @@ const sideWrapPatterns={
 // A turn's exposed upper lip catches light. The shaded lower lip gets occluded
 // by the next turn at the rear and tapers into the front tuck.
 const profileWrapFinish={
+ golDastaar:'M91 31 Q84 33 73 34 L94 36Z',
+ fanDastaar:'M88 -5 Q79 3 66 10 L93 3Z',
  keski:'M86 25 Q82 30 70 33 Q81 33 89 29Z',
  womensKeski:'M84 21 Q82 28 71 34 Q82 32 89 26Z',
  keskiGol:'M88 33 Q83 38 76 40 Q85 40 90 37Z',

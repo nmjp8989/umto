@@ -92,24 +92,48 @@ const headPresets={
  }
 };
 
+Object.assign(headPresets,{
+ lantern:{...headPresets.broad,label:'Long square',w:.98,h:1.024,cheekFullness:-35,jawWidth:28,chinLength:60,eyeSpacing:-34},
+ button:{...headPresets.round,label:'Short & full',w:1.035,h:.915,cheekFullness:58,chinLength:-62,eyeSpacing:44},
+ kite:{...headPresets.heart,label:'High cheekbones',w:.99,h:1,cheekFullness:52,jawWidth:-48,chinLength:31,eyeSpacing:28},
+ triangle:{...headPresets.pear,label:'Wide lower jaw',w:1.02,h:.98,cheekFullness:-40,jawWidth:60,chinLength:-16,eyeSpacing:-42}
+});
+
+function faceAmount(preset,key){
+ const adjustment=typeof state==='undefined'?0:Number(state[key])||0;
+ return Math.max(-1,Math.min(1,((headPresetSpec(preset)[key]||0)+adjustment)/100));
+}
+
+// Keep crown, temples and lip contact fixed. Move the contour and its ink together.
+function sculptFace(path,preset,profile=false){
+ const cheek=faceAmount(preset,'cheekFullness'),jaw=faceAmount(preset,'jawWidth'),chin=faceAmount(preset,'chinLength');
+ if(!cheek&&!jaw&&!chin)return path;
+ const ramp=t=>Math.min(1,Math.max(0,t));
+ return mapRigPath(path,(x,y)=>{
+  const fullness=cheek*24*ramp(1-Math.abs(y-685)/125);
+  const width=jaw*30*ramp(1-Math.abs(y-802)/96);
+  const dx=profile ? -fullness*ramp((684-x)/190)+jaw*16*ramp((y-786)/37)*ramp((x-620)/120)
+                   : (fullness+width)*Math.max(-1,Math.min(1,(x-627)/128));
+  return {x:x+dx,y:y+chin*24*ramp((y-786)/(profile?70:104))};
+ });
+}
+
 function headPresetSpec(preset=typeof state!=='undefined'?state.head:'balanced'){
  return headPresets[preset]||headPresets.balanced;
 }
 
 function headFaceContour(preset=typeof state!=='undefined'?state.head:'balanced',wovenSuit=false){
  const p=headPresetSpec(preset);
- const base=p.front||DEFAULT_FACE_OUTLINE;
- if(!wovenSuit)return base;
- return base.replace('720 870 674 890 627 890 C586 887 550 873 523 854','718 866 673 887 627 885 C586 884 550 869 523 854');
+ return sculptFace(p.front||DEFAULT_FACE_OUTLINE,preset);
 }
 
 function headJawTaperPath(preset=typeof state!=='undefined'?state.head:'balanced',profile=false){
  const p=headPresetSpec(preset);
  if(profile){
   const chin=p.profileJaw||'Q775 792 775 810 Q774 846 735 855 Q677 866 617 837';
-  return `M783 786 ${chin} C560 818 512 782 480 710`;
+  return sculptFace(`M783 786 ${chin} C560 818 512 782 480 710`,preset,true);
  }
- return p.jaw||'M484 828 Q552 885 627 890 Q702 885 760 838 Q798 806 818 756';
+ return sculptFace(p.jaw||'M484 828 Q552 885 627 890 Q702 885 760 838 Q798 806 818 756',preset);
 }
 
 function styleHeadScale(visualStyle){
