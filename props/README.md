@@ -6,15 +6,21 @@ Controls also provide Attach, Detach, Stand up and Remove. Focus an object and u
 
 Each background saves its own cast, object instances, positions and attachments in browser local storage. Switching settings restores that setting's arrangement. Picture and SVG exports include objects and omit selection guides. Browser data clearing removes saved arrangements.
 
+## Pass a prop
+
+Drag two characters close together on the canvas. Attach a handheld item to the nearer hand of one character. Select the item and use **Pass to** to choose the other character’s free hand. The saved attachment changes when the hands meet. If the characters cannot reach, drag them closer or choose different hands.
+
+**Watch Ekam bring water** opens a separate captioned example with a time slider. Open it directly with `?story=water`. It uses the same reach and transfer helpers in `interactions.js`. The dispenser, water level and camera moves are scripted for the example. The example leaves the editable cast intact.
+
 ## Add an asset
 
-Place `name.svg` and `name.json` here. Use self-contained SVG paths/shapes and metadata matching the examples. A handheld asset's origin is its grip; furniture uses a ground origin. Metadata declares its viewBox, display label, tags and named anchors. Each anchor has a six-number SVG matrix, accepted tags and capacity. Run `python tools/build_prop_catalog.py`, or push the source files and the asset workflow regenerates `catalog.js`.
+Place `name.svg` and `name.json` here. Use self-contained SVG paths/shapes and metadata matching the examples. A handheld asset defaults to gripping at its origin and may declare a local `grip` coordinate pair. Furniture uses a ground origin. Metadata declares its viewBox, display label, tags and named anchors. Each anchor has a six-number SVG matrix, accepted tags and capacity. Run `python tools/build_prop_catalog.py`, or push the source files and the asset workflow regenerates `catalog.js`.
 
 `attachments.js` handles nested matrix transforms. `scene-props.js` connects the picker, drag/drop, compatibility rules, saved worlds and live wrist anchors. Characters have stable instance IDs independent of their preset. Sitting uses dedicated legs within the original body outline group. Riding aligns the pelvis with the seat, solves the existing arm joints toward the handlebar and positions feet at the footrest. These are limited-animation poses, not a physics simulation.
 
 ## Current scope
 
-Assets: cup, book, bag, low table, sofa, scooter. Interactions: hold, carry, drink, sit and ride. Live anchors: both hands, shoulder, furniture surface, seat, handlebar and footrest. Characters keep held cups, books and bags when sitting. A seated character can accept additional handheld props: drag an item to either hand or drop it over the upper body to give it to a free hand. On the scooter, the free arm reaches the handlebar while the occupied arm holds the item. On the sofa, empty arms rest on the lap and the occupied arm lifts the item naturally. A seated character can use the **Drink** action without standing. The scooter pose faces right; the sofa pose faces front. The facing selector is locked while seated; standing restores the earlier view and action.
+Available props include a cup, water glass, book, bag, low table, sofa, scooter and motorcycle. Characters can hold, pass, carry, drink, sit and ride. Live anchors: both hands, shoulder, furniture surface, seat, handlebar and footrest. Characters keep held cups, books and bags when sitting. A seated character can accept additional handheld props: drag an item to either hand or drop it over the upper body to give it to a free hand. On the scooter, the free arm reaches the handlebar while the occupied arm holds the item. On the sofa, empty arms rest on the lap and the occupied arm lifts the item naturally. A seated character can use the **Drink** action without standing. The scooter pose faces right; the sofa pose faces front. The facing selector is locked while seated; standing restores the earlier view and action.
 
 Mission puzzle rules and inventory integration are a separate layer; this update operates in the Scenes builder. Persistent SVG/JSON scene interchange and arbitrary user-defined interaction rules are not yet exposed in the UI.
 

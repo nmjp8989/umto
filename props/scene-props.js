@@ -64,9 +64,16 @@
   if(objects[parent]){const rule=assets[objects[parent].asset].anchors[anchor];return !!rule&&assets[o.asset].tags.some(t=>rule.accepts.includes(t))&&Object.values(objects).filter(p=>p.id!==id&&p.parent?.entity===parent&&p.parent.anchor===anchor).length<rule.capacity;}
   return assets[o.asset].tags.includes('handheld')&&['leftHand','rightHand',...(assets[o.asset].tags.includes('wearable')?['shoulder']:[])].includes(anchor)&&!Object.values(objects).some(p=>p.id!==id&&p.parent?.entity===parent&&p.parent.anchor===anchor);
  }
+ function snap(id,parent,anchor){
+  A.attach(all(),id,parent,anchor);
+  const o=objects[id],grip=assets[o.asset].grip;
+  if(grip&&['leftHand','rightHand'].includes(anchor)){
+   o.transform[4]=-grip[0];o.transform[5]=-grip[1];
+  }
+ }
  function attach(id,parent,anchor){
   updateAnchors();if(!compatible(id,parent,anchor)){status('That attachment point is unavailable.');return false;}
-  try{A.attach(all(),id,parent,anchor);if(objects[parent]?.asset==='table'){
+  try{snap(id,parent,anchor);if(objects[parent]?.asset==='table'){
    const siblings=Object.values(objects).filter(o=>o.id!==id&&o.parent?.entity===parent);objects[id].transform[4]=[-90,-30,30,90][siblings.length%4];
   }paintScene(scene.elapsed);drawObjects();save();inspect();status('Attached. The object follows its attachment point.');return true;}catch(e){status(e.message);return false;}
  }
@@ -116,7 +123,14 @@
    if(entries.length)chooser('Attach to',entries,v=>attach(o.id,...v.split('|')));
    if(o.parent){const p=document.createElement('small');p.textContent='Attached to '+o.parent.anchor;card.append(p);button('Detach',()=>detach(o.id));}
    if(o.anchors.seat){for(const [i,a] of scene.cast.entries())if(seatAvailable(actorId(a),o.id))button((isVehicle(o.asset)?'Ride with':'Seat')+' character '+(i+1),()=>sit(actorId(a),o.id));}
-   if(o.asset==='cup'&&o.parent&&!objects[o.parent.entity])button('Drink',()=>drink(o.parent.entity,o.id));
+   if(o.parent&&['leftHand','rightHand'].includes(o.parent.anchor)){
+    const recipients=entries.filter(([key])=>{
+     const [id,anchor]=key.split('|');
+     return id!==o.parent.entity&&!objects[id]&&anchor.endsWith('Hand');
+    });
+    if(recipients.length)chooser('Pass to',recipients,v=>pass(o.id,...v.split('|')));
+    if(assets[o.asset].tags.includes('drink'))button('Drink',()=>drink(o.parent.entity,o.id));
+   }
    if(isVehicle(o.asset)&&Object.values(seats).includes(o.id))button('Ride across scene',()=>ride(o.id));
    button('Remove',()=>remove(o.id));
   }else{
@@ -142,9 +156,54 @@
   return [shoulder*180/Math.PI,elbow*180/Math.PI,-(shoulder+elbow)*180/Math.PI];
  }
  let drinking=null,moving=null,animation=0;
- function drink(actor,prop){pauseScene();drinking={actor,prop,start:performance.now()};animate();}
+ let passing=null;
+ function pass(id,to,anchor){
+  const o=objects[id],source=o?.parent;
+  if(!source||!['leftHand','rightHand'].includes(source.anchor)||!['leftHand','rightHand'].includes(anchor)||
+    to===source.entity||!compatible(id,to,anchor)||passing||drinking)return false;
+  const rig=UmtoInteraction;
+  const pair=[source,{entity:to,anchor}].map(p=>{
+   const i=scene.cast.findIndex(a=>actorId(a)===p.entity);
+   if(i<0)return null;
+   const node=scene.nodes[i],side=p.anchor==='leftHand'?-1:1;
+   return {node,side,actor:scene.cast[i],joint:rig.shoulder(sceneCanvas,node,side)};
+  });
+  if(pair.some(p=>!p))return false;
+  const [a,b]=pair.map(p=>p.joint);
+  const meet=rig.move(a,b,a.radius/(a.radius+b.radius));
+  meet.y+=35;
+  if(pair.some(({joint})=>Math.hypot(meet.x-joint.x,meet.y-joint.y)>joint.radius*.98)){
+   status('Move the characters closer or choose their nearer hands.');return false;
+  }
+  pauseScene();
+  passing={id,to,anchor,source,pair,meet,start:performance.now(),given:false};
+  status('Passing '+assets[o.asset].label+'…');animate();return true;
+ }
+ function posePass(){
+  const {id,to,anchor,source,pair,meet,start,given}=passing;
+  const o=objects[id],t=Math.min(1,(performance.now()-start)/1800);
+  if(!o||pair.some(p=>!scene.nodes.includes(p.node))||o.parent?.entity!==(given?to:source.entity)||
+     o.parent?.anchor!==(given?anchor:source.anchor)||(!given&&!compatible(id,to,anchor))){
+   passing=null;return;
+  }
+  const rig=UmtoInteraction;
+  const rests=pair.map(p=>rig.hand(sceneCanvas,p.node,p.side));
+  const pose=rig.transfer(rests[0],rests[1],meet,t);
+  if(!given&&pose.owner==='receiver'){
+   snap(id,to,anchor);passing.given=true;save();inspect();
+  }
+  for(const [i,p] of pair.entries()){
+   const amount=i?pose.receiver:pose.giver;
+   const holds=i===Number(passing.given);
+   const target=holds?pose.point:rig.move(rests[i],meet,amount);
+   const dx=(meet.x-p.joint.x)*p.side*(p.actor.view==='profileRight'?-1:1);
+   if(amount>0)sceneWithState(p.actor,()=>rig.reach(sceneCanvas,p.node,p.side,target,dx>0?-1:1,holds||amount>.8));
+  }
+  if(t===1){passing=null;status('Passed to the other character.');save()}
+ }
+ function drink(actor,prop){if(passing)return;pauseScene();drinking={actor,prop,start:performance.now()};animate();}
  function ride(prop){pauseScene();const o=objects[prop];moving={prop,start:performance.now(),x:o.transform[4],y:o.transform[5]};animate();}
- function animate(){if(animation)return;function tick(now){animation=0;paintScene(scene.elapsed);if(drinking||moving)animation=requestAnimationFrame(tick);else save();}animation=requestAnimationFrame(tick);}
+ function animate(){if(animation)return;function tick(now){animation=0;paintScene(scene.elapsed);if(drinking||moving||passing)animation=requestAnimationFrame(tick);else save();}animation=requestAnimationFrame(tick);}
  function seatedLegs(node,actor,prop){
   const lower=node.svg.querySelector('[data-lower-body]');if(lower)lower.setAttribute('display','none');
   const pelvis=node.svg.querySelector('[data-rig-pelvis]');if(pelvis)pelvis.setAttribute('display','none');
@@ -170,9 +229,10 @@
     const t=Math.min(1,(performance.now()-drinking.start)/2400),lift=Math.sin(t*Math.PI);
     const rect=node.layers.mouthGroup.getBoundingClientRect();
     const mouth=new DOMPoint(rect.x+rect.width/2,rect.y+rect.height/2).matrixTransform(sceneCanvas.getScreenCTM().inverse());
+    const rim=assets[o.asset].rim||[-28,-43];
     const wrist=node.svg.querySelector(`[data-rig-arm="${side}"] [data-rig-wrist]`);
     const rest=prop?carrying:point(wrist,0,0);
-    poses[which]=reach(node,side,{x:rest.x*(1-lift)+(mouth.x+28)*lift,y:rest.y*(1-lift)+(mouth.y+32)*lift});
+    poses[which]=reach(node,side,{x:rest.x*(1-lift)+(mouth.x-rim[0])*lift,y:rest.y*(1-lift)+(mouth.y-rim[1]-11-o.transform[5])*lift});
     if(t>=1)drinking=null;
    }
   }
@@ -230,6 +290,7 @@
     for(const el of node.svg.querySelectorAll('[data-hand-action]'))remapSceneRefs(el,node.prefix);
    });
   });
+  if(passing)posePass();
   updateAnchors();renderObjects(seconds);
  }
  const basePaint=paintScene;paintScene=function(seconds){basePaint(seconds);if(active)poseAttachments(seconds);};
@@ -357,5 +418,5 @@
  sceneCanvas.addEventListener('keydown',e=>{const el=e.target.closest('[data-entity]');if(!el)return;selected=el.dataset.entity;if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect();selection();}if(e.key==='Escape'){selected=null;inspect();selection();}if(e.key==='Delete'&&objects[selected])remove(selected);if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();pauseScene();const dx=e.key==='ArrowLeft'?-10:e.key==='ArrowRight'?10:0,dy=e.key==='ArrowUp'?-10:e.key==='ArrowDown'?10:0;if(objects[selected]){if(objects[selected].parent)detach(selected);objects[selected].transform[4]+=dx;objects[selected].transform[5]+=dy;}else{if(seats[selected])stand(selected);actors[selected]||={};actors[selected].x=Number(el.getAttribute('x'))+dx;actors[selected].y=Number(el.getAttribute('y'))+dy;}paintScene(scene.elapsed);save();}});
  // Selection guides are editor-only and never appear in picture/SVG exports.
  for(const id of ['sceneSaveSvg','sceneSaveImage']){const b=document.getElementById(id),old=b.onclick;b.onclick=()=>{guides.replaceChildren();old();requestAnimationFrame(selection);};}
- window.UmtoSceneProps={add,attach,detach,sit,stand,remove,world,save,drink,ride,getState:()=>({objects,actors,seats,active}),select:id=>{selected=id;inspect();selection();}};
+ window.UmtoSceneProps={add,attach,detach,pass,sit,stand,remove,world,save,drink,ride,getState:()=>({objects,actors,seats,active}),select:id=>{selected=id;inspect();selection();}};
 })();

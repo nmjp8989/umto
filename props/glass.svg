@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -40 48 48">
+ <title>Water glass</title>
+ <path d="M-15 -34 Q0 -39 15 -34 L12 -2 Q0 3 -12 -2Z" fill="#d9faff" fill-opacity=".68" stroke="#214452" stroke-width="1.9"/>
+ <g data-water="" fill="#4ebace" fill-opacity=".84">
+  <path d="M-12 -24 Q0 -21 12 -24 L10 -4 Q0 -1 -10 -4Z"/>
+  <ellipse cy="-24" rx="12" ry="2" fill="#a2f4fa"/>
+ </g>
+ <path d="M-14 -34 Q0 -30 14 -34 M-10 -30 L-8 -10 M7 -7 L8 -18" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
