@@ -73,3 +73,12 @@ aside [hidden]{display:none}
 #traits>div{margin:10px 0}
 #traits output{width:38px;text-align:right}
 #traits input[type=checkbox]{width:14px;margin:0;accent-color:#235648}
+.browseAssets{font-size:12px;padding:5px 7px;margin-top:4px;background:#edf3ee;color:#235447}
+#assets{width:min(640px,94vw);padding:16px;border:none;border-radius:18px;color:inherit}
+#assets::backdrop{background:#10271f88}
+#assets>div{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#assets h2{margin:0;font-size:18px}
+#assets section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,42%),1fr));gap:9px;max-height:70dvh;overflow:auto;padding:4px}
+#assets section button{padding:5px 4px 9px;white-space:normal;background:#f4f2eb;border:2px solid transparent}
+#assets section button:hover,#assets section [aria-pressed=true]{border-color:#27604e;background:#e3f0e9}
+#assets img{display:block;width:100%;aspect-ratio:1;margin-bottom:5px}

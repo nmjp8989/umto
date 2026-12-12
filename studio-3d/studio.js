@@ -280,3 +280,74 @@ el('photo').onclick=()=>{
   link.download=preset.name.replaceAll(' ','-')+'-3D.png';link.href=canvas.toDataURL('image/png');link.click();
 };
 sync();
+
+// Render options on demand in a separate scene so browsing never resets the pose.
+const gallery=document.createElement('dialog');
+gallery.id='assets';
+gallery.innerHTML='<div><h2 id="assetTitle"></h2><button type="button">Close</button></div><section></section>';
+gallery.setAttribute('aria-labelledby','assetTitle');
+document.body.append(gallery);
+gallery.querySelector('button').onclick=()=>gallery.close();
+const grid=gallery.querySelector('section');
+let previewRenderer,previewTask;
+gallery.onclose=()=>cancelAnimationFrame(previewTask);
+function browse(key,title){
+  const select=el(key);
+  el('assetTitle').textContent=title;
+  grid.replaceChildren();
+  const queue=[];
+  for(const option of select.options){
+    if(option.disabled)continue;
+    const button=document.createElement('button'),image=new Image();
+    image.alt='';
+    button.append(image,option.textContent);
+    button.setAttribute('aria-pressed',String(option.selected));
+    button.onclick=()=>{
+      select.value=option.value;
+      select.dispatchEvent(new Event('change',{bubbles:true}));
+      gallery.close();
+    };
+    grid.append(button);
+    queue.push([option.value,image]);
+  }
+  gallery.showModal();
+  grid.scrollTop=0;
+  previewRenderer??=new T.WebGLRenderer({alpha:true,antialias:true});
+  previewRenderer.setSize(200,200,false);
+  const stage=new T.Scene(),lens=new T.PerspectiveCamera(28,1,.1,100);
+  for(const light of scene.children)if(light.isLight)stage.add(light.clone());
+  function next(){
+    if(!gallery.open||!queue.length)return;
+    const [value,image]=queue.shift();
+    const look={...config,[key]:value};
+    if(key==='cut'||key==='hair')look.headwear='none';
+    if(key==='beard'&&value==='none')look.moustache='none';
+    const sample=character(stage,look);
+    try{
+      sample.pose(0,'Rest',false);
+      const full=['suit','bodyType','top'].includes(key);
+      const y=full?4.9+sample.dimensions.rise*.5:(female?7.42:8.06)+sample.dimensions.rise;
+      const distance=full?24+sample.dimensions.rise*2:9.8;
+      lens.position.set(distance*.26,y+.15,distance);
+      lens.lookAt(0,y,0);
+      previewRenderer.render(stage,lens);
+      image.src=previewRenderer.domElement.toDataURL();
+    }finally{dispose(sample.root)}
+    previewTask=requestAnimationFrame(next);
+  }
+  previewTask=requestAnimationFrame(next);
+}
+for(const key of selectors){
+  if(key==='finish')continue;
+  const select=el(key),label=select.parentElement;
+  const title=label.firstChild.textContent.trim();
+  const button=document.createElement('button');
+  button.className='browseAssets';
+  button.textContent='▦ View styles';
+  button.setAttribute('aria-label','Browse '+title);
+  button.onclick=()=>browse(key,title);
+  const cell=document.createElement('div');
+  cell.style.minWidth='0';
+  label.replaceWith(cell);
+  cell.append(label,button);
+}
