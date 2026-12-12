@@ -45,7 +45,7 @@ function heldBeat(t,start,peak,release,end){
 }
 // The descent, forehead touch, and return share the same physical floor.
 function animationDuration(key){return key==='idle'?UmtoMotion.idleDuration:key==='mathaTek'?7.2:key==='walk'?1.2:3.6;}
-function drapeBowGarment(group,pitch,width,height,spine){
+function drapeBowGarment(group,pitch,width,height,spine,drop=0){
  const garment=group.querySelector('[data-moving-garment]');
  if(!garment||!pitch)return;
  const hem=Number(garment.dataset.clothHem)||garmentTemplate().hem;
@@ -53,9 +53,18 @@ function drapeBowGarment(group,pitch,width,height,spine){
  // needs this transition or the square top of the trousers is exposed.
  const waist=profileWaistY();
  const releaseY=Math.min(1490,hem-8);
+ // In rest coordinates the available length shrinks as the hips descend.
+ // Gather the last section above the floor before rotating the upper body.
+ const floor=mathaGround-drop/height;
  const offset=spine?rotateForMatha(spine.x,spine.y,-pitch):{x:0,y:0};
  const point=(x,y)=>{
   const weight=UmtoMotion.smooth((releaseY-y)/(releaseY-(spine?1120:1240)));
+  if(drop&&y>floor-115){
+   const free=y-(floor-115);
+   const settled=108*Math.tanh(free/108);
+   x+=UmtoMotion.clamp((x-627)/200,-1,1)*(free-settled)*.19;
+   y=floor-115+settled;
+  }
   const rotated=bowPoint(627+(x-627)*width,waist+(y-1450)*height,pitch*(weight-1));
   // Counteract chest translation progressively below the ribs. The hem
   // remains at the pelvis while the neckline follows the upper spine.
@@ -114,7 +123,7 @@ function poseProfileWaist(torso,pose){
  const placement=matha?`translate(${(matha.shift+spine.x)/width} ${(matha.drop+spine.y)/height}) `:'';
  group.setAttribute('transform',placement+motion);
  farArm?.setAttribute('transform',placement+motion);
- drapeBowGarment(group,waistPitch,width,height,spine);
+ drapeBowGarment(group,waistPitch,width,height,spine,matha?.drop);
  if(matha)supportMathaHands(torso,pose);
 }
 function profileActingPose(key,t,w,p){

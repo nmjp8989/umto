@@ -70,7 +70,28 @@ const assert=require('node:assert/strict');
     }
     if(shapes.size!==cuts.length)throw Error('Duplicate cut '+type+' '+view);
    }
-   return {cuts:cuts.length,types:types.length,views:views.length,styles:styles.length,actors,frames};
+   let bows=0;
+   for(const [id] of kaurCast)for(const view of ['profileLeft','profileRight']){
+    const card=assetGridRig.build('sikh-'+id,'animation','mathaTek','mathaTek',view);
+    const {svg,layers}=card.node;
+    document.body.append(svg);
+    const group=layers.torso.querySelector('[data-upper-body] [data-moving-garment]');
+    for(const t of [0,1.5,1.95,2.8,3.8,5.6,6.2,7.1]){
+     assetGridRig.paint(card,'mathaTek',t);
+     for(const path of group.querySelectorAll('path[d]')){
+      if(path.closest('defs'))continue;
+      const matrix=rigLocalMatrix(path,svg.querySelector('[data-character-facing]')||svg);
+      const length=path.getTotalLength();
+      for(let n=0;n<=24;n++){
+       const point=matrix.transformPoint(path.getPointAtLength(n*length/24));
+       if(point.y>mathaGround+1)throw Error('Hem below floor '+[id,view,t,point.y].join(' '));
+      }
+     }
+     bows++;
+    }
+    svg.remove();
+   }
+   return {bows,cuts:cuts.length,types:types.length,views:views.length,styles:styles.length,actors,frames};
   });
   assert.deepEqual(errors,[]);
   console.log('PASS',summary);
