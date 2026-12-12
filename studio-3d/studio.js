@@ -4,7 +4,7 @@ import {builds} from './builds.js?v=19';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=21';
+import {character} from './body.js?v=22';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys as baseKeys} from './identities.js';
@@ -292,8 +292,9 @@ function choose(id,handler){
     handler(i,button.textContent);
   });
 }
-let walk=false,folded=false,action='idle';
+let actionStart=0,walk=false,folded=false,action='idle';
 choose('movement',i=>{
+  actionStart=performance.now();
   action=['idle','walk','folded','wave','explain','dance'][i];walk=i===1;
   folded=i===2;
   if(i>0)el('framing').children[0].click();
@@ -325,7 +326,7 @@ function draw(now){
     if(model)dispose(model.root);
     model=character(scene,config);dirty=false;el('loading').hidden=true;
   }
-  model.pose(now/1000,acting.name,motion||walk,{...acting.sample(now),walk,action,folded:folded&&!hands});
+  model.pose(now/1000,acting.name,motion||walk,{...acting.sample(now),walk,action,actionTime:Math.max(0,(now-actionStart)/1000),folded:folded&&!hands});
   const b=model.dimensions;
   if(angle>180||angle< -180)angle=T.MathUtils.euclideanModulo(angle+180,360)-180;
   const y=hands?b.wristY-.31:portrait?b.headY-(female?.535:.26):4.92+b.rise*.5;

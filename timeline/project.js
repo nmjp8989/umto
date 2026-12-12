@@ -93,6 +93,7 @@ export function evaluateActor(actor, frame, scrollWalk = false) {
   const { position, distance } = actorPath(actor, frame, undefined, scrollWalk);
   return { id: actor.id, preset: actor.preset, visualStyle: actor.visualStyle ?? 'premium', distance, motion: motion?.kind ?? (line ? 'talk' : 'neutral'),
     view: motion?.view ?? line?.view ?? actor.view, sceneSeconds: frame / fps,
+    actionDuration: motion ? motion.length / fps : undefined,
     seconds: motion ? (frame - motion.start) / fps : line ? (frame - line.start) / fps : 0,
     expression, expressionSeconds: expression ? (frame - expression.start) / fps : 0,
     line, speechFrame: line ? frame - line.start : 0, ...position };

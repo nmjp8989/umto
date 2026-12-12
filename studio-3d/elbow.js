@@ -27,14 +27,37 @@ export function bindElbow(shoulder,forearm,s,b){
   const shoulderTurn=new T.Quaternion().setFromUnitVectors(hinge.clone().normalize(),elbow.clone().normalize());
   const direction=target.clone().sub(elbow).normalize().applyQuaternion(shoulderTurn.clone().invert());
   const palm=forearm.getObjectByName('hand');
-  let last;
-  return close=>{
-    if(last===close)return;
-    last=close;
-    shoulder.quaternion.copy(close?shoulderTurn:new T.Quaternion());
-    q.setFromUnitVectors(axis,close?direction:v.set(-s*.088,-1.05,.426).normalize());
+  // Twist about the upper arm, then flex around its local elbow axis.
+  // Using rest coordinates keeps the wrist and jewellery on the same bone.
+  const upperAxis=hinge.clone().normalize(),lateral=new T.Vector3(1,0,0);
+  const twistQ=new T.Quaternion();
+  const home=shoulder.position.clone();
+  // Pronation is shared by the forearm and wrist. Rolling the hand alone
+  // would pinch the wrist seam and leave the watch behind.
+  const rollAxis=new T.Vector3(0,1,0).applyQuaternion(baseRotation);
+  const rollQ=new T.Quaternion();
+  let last,lastTurn;
+  return (close,pose,blend=0)=>{
+    shoulder.position.copy(home);
+    if(pose){
+      const lift=pose.lift*blend;
+      shoulder.position.x-=s*.14*b.arm*lift;
+      shoulder.position.y+=.078*lift;
+      shoulder.quaternion.setFromAxisAngle(v.set(0,0,1),s*(b.angle+lift))
+        .multiply(twistQ.setFromAxisAngle(upperAxis,-s*pose.twist*blend));
+      if(pose.forward)shoulder.quaternion.premultiply(twistQ.setFromAxisAngle(lateral,-pose.forward*blend));
+    }
+    const state=close?-1:pose?pose.bend*blend:0;
+    const turn=pose?s*pose.turn*blend:0;
+    if(last===state&&lastTurn===turn)return;
+    lastTurn=turn;
+    last=state;
+    if(close)shoulder.quaternion.copy(shoulderTurn);
+    if(close)q.setFromUnitVectors(axis,direction);
+    else q.setFromAxisAngle(lateral,-state);
     forearm.position.copy(rest).sub(hinge).applyQuaternion(q).add(hinge);
     forearm.quaternion.copy(q).multiply(baseRotation);
+    forearm.rotateY(turn);
     if(palm){
       palm.parent.quaternion.identity();
       if(close){
@@ -47,7 +70,12 @@ export function bindElbow(shoulder,forearm,s,b){
       for(let i=0;i<p.count;i++){
         const k=i*3,w=weights[i];
         if(w===0)continue;
-        v.fromArray(base,k).sub(hinge).applyQuaternion(q).add(hinge);
+        v.fromArray(base,k);
+        if(turn&&v.y< -1.28){
+          const factor=T.MathUtils.smoothstep(-v.y,1.28,2.03);
+          v.sub(rest).applyQuaternion(rollQ.setFromAxisAngle(rollAxis,turn*factor)).add(rest);
+        }
+        v.sub(hinge).applyQuaternion(q).add(hinge);
         p.setXYZ(i,base[k]+w*(v.x-base[k]),base[k+1]+w*(v.y-base[k+1]),base[k+2]+w*(v.z-base[k+2]));
       }
       p.needsUpdate=true;

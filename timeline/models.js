@@ -1,5 +1,5 @@
 import * as T from '../studio-3d/vendor/three.module.min.js';
-import {character} from '../studio-3d/body.js?v=21';
+import {character} from '../studio-3d/body.js?v=22';
 import {dispose} from '../studio-3d/geometry.js?v=3';
 import {shapes} from '../studio-3d/acting.js';
 import {lipPose} from './dialogue.js?v=jaw-1';
@@ -51,7 +51,7 @@ export function modelView(entry,preview=false){
     const voice=s.line?speech(s.line,s.speechFrame):undefined;
     model.root.rotation.y=angle[s.view]||0;
     model.pose(s.motion==='neutral'?s.sceneSeconds||0:t,mood,true,{
-      action:s.motion,walk:s.motion==='walk',speech:voice,
+      action:s.motion,duration:s.actionDuration,walk:s.motion==='walk',speech:voice,
       previousOpen:s.line&&s.speechFrame>0?speech(s.line,s.speechFrame-1)[0]:voice?.[0]
     });
     renderer.render(scene,camera);

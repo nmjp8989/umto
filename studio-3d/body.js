@@ -1,6 +1,7 @@
 import {jewellery,kara} from './accessories.js?v=19';
 import {fittedTop,topSleeve,neckline} from './tops.js?v=21';
-import {bindElbow} from './elbow.js';
+import {bindElbow} from './elbow.js?v=22';
+import {gesture} from './gestures.js?v=22';
 import {shoulderDrape} from './folds.js?v=8';
 import {kameez,salwar,jutti,sleeves} from './suits.js?v=8';
 import {proportions,fitVest} from './builds.js?v=19';
@@ -41,11 +42,11 @@ function lowerBody(parent,c,b){
     const pos=thigh.geometry.attributes.position;
     const original=pos.array.slice();
     let moving=false;
-    legs.push(phase=>{
-      if(phase===null&&!moving)return;
-      moving=phase!==null;
-      const swing=moving?s*Math.sin(phase):0;
-      const lift=moving?Math.max(0,s*Math.cos(phase)):0;
+    legs.push((phase,sway)=>{
+      if(phase===null&&!moving&&!sway)return;
+      moving=phase!==null||!!sway;
+      const swing=phase!==null?s*Math.sin(phase):0;
+      const lift=phase!==null?Math.max(0,s*Math.cos(phase)):.68*Math.max(0,s*sway);
       const bend=.43*lift;
       pivot.rotation.x=-.245*swing-.21*lift;
       pivot.position.y=3.57-.094*swing*swing+.095*lift;
@@ -76,7 +77,7 @@ function lowerBody(parent,c,b){
       stroke(foot,shade(boot,1.9),[[-.204,y-.036,z-.07],[0,y,z],[.204,y-.036,z-.07]],.022,.65);
     }
   }
-  return phase=>legs.forEach(move=>move(phase));
+  return (phase,sway)=>legs.forEach(move=>move(phase,sway));
 }
 
 function vest(parent,c,b){
@@ -145,7 +146,7 @@ function arm(parent,s,c,b){
   if(s===-1&&c.watch)addWatch(forearm,s);
   if(s===1)kara(forearm,c.kara);
   const wrist=relaxedHand(forearm,s,skin);
-  return {shoulder,elbow:c.female?bindElbow(shoulder,forearm,s,b):null,wrist};
+  return {shoulder,elbow:bindElbow(shoulder,forearm,s,b),wrist};
 }
 
 export function character(scene,c){
@@ -181,26 +182,26 @@ export function character(scene,c){
     const breath=active?Math.sin(time*2.1):0;
     const phase=active&&options?.walk?time*5.55:null;
     const stride=phase===null?0:Math.sin(phase);
-    legs(phase);
-    dress?.(stride);
+    const move=gesture(options?.action,options?.actionTime??time,options?.duration);
+    const sway=move?.dance?move.beat*move.blend:0;
+    legs(phase,sway);
+    dress?.(stride+.31*sway);
     scarf?.(time,stride,active);
-    const dance=options?.action==='dance',wave=options?.action==='wave',explain=options?.action==='explain';
-    const beat=Math.sin(time*6);
-    const bob=.045*stride*stride+(dance?.092*beat*beat:0);
+    const bob=.045*stride*stride+.054*sway*sway;
     upper.position.y=.021*breath-bob;
-    upper.rotation.y=.045*stride+(dance?.21*beat:0);
+    upper.rotation.y=.045*stride+.085*sway;
     head.position.y=headY-bob;
     for(const [i,{shoulder,wrist,elbow}] of arms.entries()){
-      const close=c.female&&options?.folded&&!options.walk?1:0;
-      elbow?.(close);
+      const s=i*2-1,close=c.female&&options?.folded&&!options.walk;
+      const pose=move?.arm(s),mix=move?.blend||0;
+      elbow(close,pose,mix);
       if(close){wrist.pose(null);continue}
-      shoulder.rotation.z=(i*2-1)*(b.angle+.006*breath);
-      shoulder.rotation.x=(i*2-1)*stride*.24;
-      shoulder.rotation.y=0;
-      if(wave&&i===1){shoulder.rotation.z=2.32+.21*Math.sin(time*7);shoulder.rotation.x=-.18}
-      if(explain){shoulder.rotation.x=-.84-.24*Math.sin(time*4+i);shoulder.rotation.z+=(i*2-1)*.34}
-      if(dance)shoulder.rotation.z=(i*2-1)*(1.94+.48*Math.sin(time*6+i*2));
-      wrist.pose(.20+.016*breath,(i*2-1)*(.037+.008*breath));
+      if(pose){
+        wrist.pose(.2+(pose.pitch-.2)*mix,s*pose.roll*mix+s*.037*(1-mix));
+      }else{
+        shoulder.rotation.set(s*stride*.24,0,s*(b.angle+.006*breath));
+        wrist.pose(.20+.016*breath,s*(.037+.008*breath));
+      }
     }
     face(time,mood,active,{...options,stride});
   }};

@@ -8,7 +8,7 @@ import { stills } from './flight-stills.js?v=3';
 import { interactions, isInteraction, facingOptions, thumbnailFor, paintInteractions } from './interactions.js?v=1';
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=20';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=22';
 import { buildBackgrounds, backgroundGround, thumbnail, categories, scrollingLead, walkingDistance, mountBackground, updateBackground, shiftGround } from './backgrounds.js?v=1';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js?v=jaw-1';
 import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props } from './assets.js?v=5';
@@ -1754,7 +1754,7 @@ try {
   Object.assign(actions, interactions);
   if(models.size){
     try{
-      ({modelView}=await import('./models.js?v=21'));
+      ({modelView}=await import('./models.js?v=22'));
       if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL 2 required');
     }catch(error){
       console.warn('3D looks unavailable',error);
