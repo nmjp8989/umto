@@ -169,6 +169,9 @@ for(const [key,label] of Object.entries(featureNames)){const b=document.createEl
   document.getElementById('fabricDrape').value=Object.hasOwn(fabricMaterials,state.fabricDrape)?state.fabricDrape:'auto';
   document.getElementById('chunniWind').closest('label').hidden=!usesSoftChunni()||state.chunniStyle==='tucked';
   document.getElementById('chunniStyle').value=state.chunniStyle;
+  document.getElementById('chunniKeski').value=state.chunniKeski;
+  document.getElementById('chunniKeskiColour').value=state.chunniKeskiColour;
+  document.getElementById('chunniKeskiColour').closest('label').hidden=state.chunniKeski==='none';
   document.getElementById('chunniBorderColour').value=state.chunniBorderColour;
   document.getElementById('chunniWind').value=state.chunniWind;
   document.getElementById('featureColourTitle').textContent=feature==='glasses'?'Frame colour':feature==='bottom'?'Bottom colour':feature==='accessories'?'Metal / accent colour':feature==='eyes'?'Iris colour':feature==='mouth'?'Lip colour':'Colour';
@@ -250,10 +253,13 @@ const chunniSettings=document.createElement('div');
 chunniSettings.id='chunniSettings';chunniSettings.className='studio-subpanel';chunniSettings.hidden=true;
 chunniSettings.innerHTML=`<label>Chunni style <select id="chunniStyle">${Object.entries(chunniStyles).map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}</select></label>
  <label class="colorLabel">Border colour <input id="chunniBorderColour" type="color"></label>
+ <label>Keski underneath <select id="chunniKeski">${Object.entries(chunniKeskiStyles).map(([key,label])=>`<option value="${key}">${label}</option>`).join('')}</select></label>
+ <label class="colorLabel">Keski colour <input id="chunniKeskiColour" type="color"></label>
  <label>Wind <input id="chunniWind" type="range" min="-100" max="100" step="5" value="0"></label>`;
 document.getElementById('designs').before(chunniSettings);
 chunniSettings.querySelector('#chunniStyle').onchange=e=>{checkpoint();state.chunniStyle=e.target.value;updateApp();};
-for(const key of ['chunniBorderColour','chunniWind']){
+document.getElementById('chunniKeski').onchange=e=>{checkpoint();state.chunniKeski=e.target.value;updateApp();};
+for(const key of ['chunniBorderColour','chunniKeskiColour','chunniWind']){
  const input=document.getElementById(key);
  input.onpointerdown=checkpoint;
  input.oninput=()=>{state[key]=key==='chunniWind'?Number(input.value):input.value;render();};
@@ -539,6 +545,21 @@ premadeCharacters.push(...[
  {id:'kid-tara',name:'Tara',category:'kids',changes:{hair:'indianTwinBraids',hairColour:'#26201d',shirt:'dress',shirtColour:'#6f86ba',skinColour:'#c98c61',head:'petite',eyeStyle:'doeRound',browStyle:'softRounded',nose:'button',detailBlush:true,mouth:'smile',backgroundColour:'#fff2d5'}},
  {id:'kid-felix',name:'Felix',category:'kids',changes:{hair:'windswept',hairColour:'#b17746',shirt:'stripedTee',shirtColour:'#61a5ad',skinColour:'#f0c39e',head:'bold',eyeStyle:'warmAlmond',eyeColour:'#5a6e42',browStyle:'bushy',nose:'snub',detailFreckles:true,mouth:'smile',backgroundColour:'#e7f6e9'}}
 ]);
+// Keep the characters selectable by the same IDs in Studio and Timeline.
+const kaurCast=[
+ ['sehaj-seva','Gurleen Kaur','sikh-cotton-kaur','shoulder','round','#f6f0df','#203961','#be9551','punjabiCottonSuit','#345878'],
+ ['kirtan-student','Harnoor Kaur','sikh-girl-scholar','pleated','cross','#eda64a','#213963','#fff0c5','patialaSuit','#235777'],
+ ['family-elder','Bibi Amro Kaur','sikh-dadi','openEnds','round','#bad8ce','#f7f1df','#42756a','punjabiCottonSuit','#36655b'],
+ ['wedding-guest','Jaskeerat Kaur','sikh-young-woman','veil','raised','#922849','#f4dec0','#f4c468','kalidarAnarkali','#7d2947'],
+ ['library-reader','Kirandeep Kaur','sikh-keski-student','openEnds','none','#9272ac','#243555','#f0d5b3','wovenKameez','#543669'],
+ ['langar-seva','Jeevan Kaur','sikh-teen-girl','tucked','raised','#f7edd6','#264b75','#d29439','kurtaDress','#49657e']
+];
+for(const [id,name,source,chunniStyle,chunniKeski,headwearColour,chunniKeskiColour,chunniBorderColour,shirt,shirtColour] of kaurCast){
+ const base=premadeCharacters.find(p=>p.id===source);
+ premadeCharacters.push({id:'sikh-'+id,name,category:'sikh',changes:{...base.changes,
+  headwear:'chunni',chunniStyle,chunniKeski,headwearColour,chunniKeskiColour,chunniBorderColour,
+  shirt,shirtColour,bottom:'salwar',trouserColour:'#f2ead7',handProp:'none',wristAccessory:'kara',earrings:'none'}});
+}
 // Keep existing preset IDs and age categories stable for Little Panth. The
 // dedicated Sikh gallery includes the Sikh collection and earlier story presets.
 // Curated portrait styles: retain distinct character proportions, avoid the
@@ -675,7 +696,8 @@ function drawLibrary(){
  tabs.hidden=sikh;
  document.getElementById('characterGalleryTitle').textContent=sikh?'Sikh Characters':'Characters';
  document.getElementById('characterGalleryDescription').textContent=sikh?'Explore the dedicated Sikh character collection, including Little Panth favourites. Choose a character to customize and animate.':'Choose a starting character, then customize every detail.';
- const items=sikh?galleryPresets.filter(isSikhGalleryPreset):
+ const newCast=new Set(kaurCast.map(([id])=>'sikh-'+id));
+ const items=sikh?galleryPresets.filter(isSikhGalleryPreset).sort((a,b)=>Number(newCast.has(b.id))-Number(newCast.has(a.id))):
   libraryCategory==='bases'?characterBasePresets:
   libraryCategory==='all'?[...general,...mine]:
   libraryCategory==='world'?general.filter(p=>p.country):libraryCategory==='mine'?mine:libraryCategory==='custom'?[current]:
@@ -742,7 +764,7 @@ function saveCurrentCharacter(){
 document.getElementById('saveToMyCharacters').onclick=()=>{if(saveCurrentCharacter()){libraryCategory='mine';switchStudioMode('characters');}};
 
 document.getElementById('saveCharacter').onclick=()=>{try{localStorage.setItem('anitoons-character-v21',JSON.stringify(state));saveCurrentCharacter()}catch{document.getElementById('saveStatus').textContent='Device storage unavailable — use Save rig JSON below'}};
-try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.browStyle=normalizeBrowStyle(saved.browStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(typeof state[k]==='boolean'){state[k]=saved[k]}else if(k==='gestureSide'){if(saved[k]===-1||saved[k]===1)state[k]=saved[k]}else if(['gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='visualStyle'?Object.hasOwn(CHARACTER_VISUAL_STYLES,saved[k]):k==='fabricDrape'?Object.hasOwn(fabricMaterials,saved[k]):k==='chunniStyle'?chunniStyles[saved[k]]:k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='browStyle'?browStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','beardColour','moustacheColour','facialHairColour','greyFacialHairColour','thathaColour','fiftyColour','accessoryColour','glassesColour','lensColour','eyeColour','lipColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k])||(k==='lipColour'&&saved[k]===''))state[k]=saved[k]}}catch{}
+try{const saved=JSON.parse(localStorage.getItem('anitoons-character-v21'));if(saved&&typeof saved==='object'){saved.eyeStyle=normalizeEyeStyle(saved.eyeStyle,'',saved.bodyType);saved.browStyle=normalizeBrowStyle(saved.browStyle,'',saved.bodyType);saved.mouthStyle=normalizeMouthStyle(saved.mouthStyle,'',saved.bodyType);if(['pointed','hook','angular'].includes(saved.nose))saved.nose='soft';if(['braid','doubleBraid'].includes(saved.beard)){saved.beard='flowing';saved.facialHair='beard_flowing'}for(const k of Object.keys(state))if(typeof saved[k]===typeof state[k]){if(typeof state[k]==='boolean'){state[k]=saved[k]}else if(k==='gestureSide'){if(saved[k]===-1||saved[k]===1)state[k]=saved[k]}else if(['gazeX','gazeY','headSize','chunniWind'].includes(k)){if(Number.isFinite(saved[k]))state[k]=k==='headSize'?Math.max(75,Math.min(103,saved[k])):Math.max(-100,Math.min(100,saved[k]))}else if(k==='lensOpacity'){if(Number.isFinite(saved[k]))state[k]=Math.max(0,Math.min(100,saved[k]))}else if(k==='width'||k==='position'||/^(mouth|eyes|brows|nose|ears|glasses)[XYWH]$/.test(k)){if(Number.isFinite(saved[k]))state[k]=/^(mouth|eyes|brows|nose|ears|glasses)[XY]$/.test(k)?Math.max(-70,Math.min(70,saved[k])):/^(mouth|eyes|brows|nose|ears|glasses)[WH]$/.test(k)?Math.max(65,Math.min(140,saved[k])):saved[k]}else if(k==='visualStyle'?Object.hasOwn(CHARACTER_VISUAL_STYLES,saved[k]):k==='fabricDrape'?Object.hasOwn(fabricMaterials,saved[k]):k==='chunniStyle'?chunniStyles[saved[k]]:k==='chunniKeski'?Object.hasOwn(chunniKeskiStyles,saved[k]):k==='mouthStyle'?mouthStyles[saved[k]]:k==='eyeStyle'?eyeStyles[saved[k]]:k==='browStyle'?browStyles[saved[k]]:k==='bodyType'?Object.hasOwn(CHARACTER_BASES,saved[k])||Object.hasOwn(BODY_PROFILES,saved[k]):catalogs[k]?.[saved[k]])state[k]=saved[k]}for(const k of ['trouserColour','shoeColour','skinColour','shirtColour','hairColour','backgroundColour','headwearColour','chunniBorderColour','chunniKeskiColour','beardColour','moustacheColour','facialHairColour','greyFacialHairColour','thathaColour','fiftyColour','accessoryColour','glassesColour','lensColour','eyeColour','lipColour'])if(/^#[0-9a-f]{6}$/i.test(saved[k])||(k==='lipColour'&&saved[k]===''))state[k]=saved[k]}}catch{}
 const requestedStyle=new URLSearchParams(location.search).get('style');
 if(Object.hasOwn(CHARACTER_VISUAL_STYLES,requestedStyle))state.visualStyle=requestedStyle;
 // Migrate existing separately selected facial hair without discarding the saved look.
@@ -751,4 +773,4 @@ document.getElementById('width').value=state.width;document.getElementById('posi
 for(const id of ['width','position'])document.getElementById(id).addEventListener('pointerdown',checkpoint);
 applyColours();updateApp();
 try{const previousCamera=localStorage.getItem('anitoons-camera-view');if(Object.hasOwn(cameraDirections,previousCamera))selectCameraView(previousCamera)}catch{}
-switchStudioMode('characters');
+switchStudioMode(new URLSearchParams(location.search).get('gallery')==='sikh'?'sikh':'characters');

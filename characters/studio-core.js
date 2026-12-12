@@ -13,7 +13,7 @@ let activeTab='mouth',demo=null;
 
 
 const {hairBack,hairFront,ears}=globalThis.UmtoArtwork;
-const state={visualStyle:'premium',gestureSide:-1,armPose:'rest',talkGestures:true,framing:'full',pose:'relaxed',trouserColour:'#34465d',shoeColour:'#f6f2e9',head:'balanced',headSize:100,gazeX:0,gazeY:0,eyelashLength:'natural',eyeColour:'#4a3022',browStyle:'natural',lipColour:'',glasses:'none',glassesColour:'#242424',lensColour:'#6c5040',lensOpacity:20,mouth:'closed',eyes:'open',brows:'neutral',nose:'soft',hair:'bun',ears:'round',width:110,position:5,mouthStyle:'soft',eyeStyle:'naturalSoft',headwear:'none',headwearColour:'#2b2727',headwearPattern:'solid',fiftyEnabled:false,fiftyColour:'#e6dfd1',chunniStyle:'original',chunniBorderColour:'#edcda2',chunniWind:0,fabricDrape:'auto',beard:'none',moustache:'none',beardColour:'#2b2727',moustacheColour:'#2b2727',facialHair:'none',facialHairColour:'#2b2727',greyFacialHair:false,greyFacialHairColour:'#d4d6dc',thathaColour:'#20242c',earrings:'none',wristAccessory:'none',necklace:'none',handProp:'none',accessoryColour:'#d4a64a',detailFreckles:false,detailMole:false,detailBlush:false,detailCheekContour:false,detailChinCleft:false,detailUnderEye:false,detailDimples:false,detailSmileLines:false,detailBindi:false,detailTilak:false,detailKajal:false};
+const state={visualStyle:'premium',gestureSide:-1,armPose:'rest',talkGestures:true,framing:'full',pose:'relaxed',trouserColour:'#34465d',shoeColour:'#f6f2e9',head:'balanced',headSize:100,gazeX:0,gazeY:0,eyelashLength:'natural',eyeColour:'#4a3022',browStyle:'natural',lipColour:'',glasses:'none',glassesColour:'#242424',lensColour:'#6c5040',lensOpacity:20,mouth:'closed',eyes:'open',brows:'neutral',nose:'soft',hair:'bun',ears:'round',width:110,position:5,mouthStyle:'soft',eyeStyle:'naturalSoft',headwear:'none',headwearColour:'#2b2727',headwearPattern:'solid',fiftyEnabled:false,fiftyColour:'#e6dfd1',chunniStyle:'original',chunniKeski:'none',chunniKeskiColour:'#273e68',chunniBorderColour:'#edcda2',chunniWind:0,fabricDrape:'auto',beard:'none',moustache:'none',beardColour:'#2b2727',moustacheColour:'#2b2727',facialHair:'none',facialHairColour:'#2b2727',greyFacialHair:false,greyFacialHairColour:'#d4d6dc',thathaColour:'#20242c',earrings:'none',wristAccessory:'none',necklace:'none',handProp:'none',accessoryColour:'#d4a64a',detailFreckles:false,detailMole:false,detailBlush:false,detailCheekContour:false,detailChinCleft:false,detailUnderEye:false,detailDimples:false,detailSmileLines:false,detailBindi:false,detailTilak:false,detailKajal:false};
 const catalogs={mouth:mouthNames,eyes:{open:'Open',sleepy:'Sleepy',closed:'Closed',surprised:'Wide',left:'Look left',right:'Look right',happy:'Happy'},brows:{neutral:'Neutral',raised:'Raised',angry:'Angry',worried:'Worried',sad:'Sad',oneRaised:'One raised'},nose:{soft:'Soft',button:'Button',petite:'Petite'},hair:{bun:'High bun',long:'Long waves',crop:'Short crop'},ears:{round:'Round',small:'Small',pointed:'Pointed'},mood:{neutral:'Neutral',smile:'Happy',surprise:'Surprised',anger:'Angry',sleepy:'Sleepy',sad:'Sad'}};
 catalogs.hair={...globalThis.UmtoArtwork.hairLabels};
 const hairSections={all:'All',girls:'Girls',boys:'Boys'};
@@ -24,7 +24,8 @@ catalogs.headwear=headwearNames;
 function coveringShape(d,colour,stroke=1.65){const edge=state.visualStyle==='storybook'||state.visualStyle==='farside'?characterStyle().ink:'#211d1d';return `<path d="${d}" fill="${colour}" fill-rule="evenodd" stroke="${edge}" stroke-width="${stroke}" stroke-linejoin="round"/>`}
 function coveringLines(d,stroke='#292525',width=1.05){const edge=(state.visualStyle==='storybook'||state.visualStyle==='farside')&&stroke==='#292525'?characterStyle().ink:stroke;return `<path d="${d}" fill="none" stroke="${edge}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`}
 const chunniTrim='#edcda2';
-const chunniStyles={original:'Original',everyday:'Everyday',tucked:'Tucked',phulkari:'Phulkari',elegant:'Elegant'};
+const chunniStyles={original:'Original',everyday:'Everyday',tucked:'Tucked',phulkari:'Phulkari',elegant:'Elegant',shoulder:'One shoulder',openEnds:'Open ends',pleated:'Pleated wrap',veil:'Long veil'};
+const chunniKeskiStyles={none:'None',round:'Gol (round)',cross:'Crossed folds',raised:'Raised crown'};
 function usesSoftChunni(){return state.headwear==='chunni'&&state.chunniStyle!=='original';}
 function wovenThreeQuarter(view=artworkView()){return garmentDesign().wovenSuit&&(view==='left'||view==='right');}
 
@@ -202,6 +203,7 @@ function chunniPath(source,pose={},bodyOffset=0,view=artworkView()){
  return mapRigPath(source,(x,y)=>chunniPoint(x,y,pose,bodyOffset,view,project));
 }
 function projectedChunniSvg(original,view){
+ if(/data-(?:woven-chunni|chunni-head)=/.test(original))original=layeredChunni(original,view);
  const patterns=[];
  const masked=original.replace(/<pattern\b[\s\S]*?<\/pattern>/g,m=>{
   patterns.push(m);return `__UMTO_PAT_${patterns.length-1}__`;

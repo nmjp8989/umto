@@ -58,6 +58,90 @@ function scarfSurface(cut,folds,lights,edge,detail,tag,cloth=state.headwearColou
   <path d="${lights}" fill="#fff7e5" opacity=".18"/>
   ${detail}</g>`+edge;
 }
+// The inner wrap occupies the opening below a raised chunni crown. Both
+// layers use the same skull projection and the same animated head pivot.
+function underChunniKeski(){
+ return state.headwear==='chunni'&&['round','cross','raised'].includes(state.chunniKeski);
+}
+function layeredChunni(art,view){
+ if(!underChunniKeski())return art;
+ const profile=view==='profileLeft',cross=state.chunniKeski==='cross',raised=state.chunniKeski==='raised';
+ const cloth=/^#[0-9a-f]{6}$/i.test(state.chunniKeskiColour)?state.chunniKeskiColour:'#263f69';
+ const dark=bodyShade(cloth,.32),mid=bodyShade(cloth,.15),gleam=mouthMix(cloth,'#fff5e1',.31);
+ const lift=raised?42:cross?31:26;
+ const crown=(x,y)=>{
+  const w=UmtoMotion.smooth((79-y)/46);
+  return {x:x+(x-51)*.05*w,y:y-lift*w};
+ };
+ const outer=art.replace(/<path\b[^>]*data-chunni-hairline[^>]*\/>/g,'')
+  .replace(/<pattern\b[\s\S]*?<\/pattern>| d="([^"]+)"/g,(m,d)=>d?` d="${mapRigPath(d,crown)}"`:m);
+ const top=raised?-20:cross?-9:-3;
+ const wrap=profile
+  ?`M19 51 C17 ${top+6} 43 ${top} 62 ${top} Q88 ${top} 87 55 L65 77 Q47 49 19 51Z`
+  :`M10 71 C9 32 20 ${top} 52 ${top} C82 ${top} 96 27 95 71 Q78 49 53 ${cross?49:44} Q29 47 10 71Z`;
+ const pleats=profile
+  ?(cross?'M20 44 Q42 32 71 23 M19 50 Q47 41 72 30 M31 48 Q55 43 70 39 M41 52 L66 46':
+   'M20 40 Q41 27 76 48 M22 31 Q45 18 74 39 M28 22 Q47 11 74 31 M39 13 Q55 6 74 23')
+  :raised?'M11 62 Q52 21 75 -4 M11 51 Q45 22 64 -3 M16 36 Q46 11 55 -4 M46 27 Q73 39 93 60 M54 19 Q76 30 91 49 M61 11 Q80 22 89 36':
+   cross?'M11 60 Q47 33 82 17 M10 51 Q32 35 73 13 M14 40 Q39 21 61 11 M54 33 Q73 43 93 58 M62 29 Q80 37 92 47 M70 24 Q83 30 92 38':
+   'M11 60 Q52 16 94 60 M11 47 Q52 13 94 47 M17 33 Q52 9 88 33 M23 21 Q52 5 81 21 M31 10 Q52 1 73 10';
+ const overlap=profile?'M20 49 Q39 40 70 55 L65 77 Q47 49 19 51Z':
+  cross?'M11 69 Q40 41 81 21 L83 29 Q53 41 50 49 Q27 51 11 69Z':'M11 69 Q52 17 94 69 Q52 25 11 69Z';
+ const id='inner-keski-'+(++headwearSerial);
+ const inner=coveringShape(wrap,cloth,.95)+
+  `<defs><clipPath id="${id}"><path d="${wrap}"/></clipPath></defs><g clip-path="url(#${id})">`+
+  coveringShape(overlap,mid,0)+coveringLines(pleats,dark,1.45)+
+  coveringLines(mapRigPath(pleats,(x,y)=>({x,y:y-1.4})),gleam,.86)+'</g>';
+ return `<g data-under-chunni="${state.chunniKeski}" transform="translate(377 210) scale(5)">${inner}</g>`+outer;
+}
+
+// Each cut is defined by its outer hem and a matching inset seam. All the
+// points stay in pattern coordinates until they reach the shared cloth rig.
+function additionalChunniCut(style,profile){
+ switch(style){
+ case 'shoulder':
+  return profile?{
+   hem:'C134 198 107 253 136 336 Q112 350 90 338 C88 282 77 238 73 209 Q42 224 16 200 Q8 185 17 163',
+   seam:'M16 200 Q42 224 73 209 C77 238 88 282 90 338 Q112 350 136 336',
+   lines:'M22 189 Q72 195 104 157 M98 207 Q102 289 119 331'
+  }:{
+   hem:'C133 218 120 276 136 344 Q109 358 74 343 C83 297 86 260 77 226 Q23 220 -17 174',
+   seam:'M-17 174 Q23 220 77 226 C86 260 83 297 74 343 Q109 358 136 344',
+   lines:'M-9 171 Q47 218 103 194 M90 334 Q108 250 96 207 M121 328 Q111 264 118 202'
+  };
+ case 'openEnds':
+  return profile?{
+   hem:'C122 181 121 239 133 302 Q114 318 94 307 L76 193 Q59 189 42 209 L32 287 Q19 296 1 284 Q0 203 17 163',
+   seam:'M1 284 Q19 296 32 287 L42 209 Q59 189 76 193 L94 307 Q114 318 133 302',
+   lines:'M12 279 Q12 215 28 181 M103 185 Q110 265 118 302'
+  }:{
+   hem:'C139 225 121 265 135 310 Q113 323 76 313 Q82 246 75 183 Q52 166 28 184 Q19 238 23 310 Q-7 320 -35 307 C-24 265 -45 232 -17 174',
+   seam:'M-35 307 Q-7 320 23 310 Q19 238 28 184 Q52 166 75 183 Q82 246 76 313 Q113 323 135 310',
+   lines:'M-15 298 Q-3 225 -7 186 M8 301 Q5 227 16 184 M94 305 Q102 250 87 187 M118 303 Q117 242 111 192'
+  };
+ case 'veil':
+  return profile?{
+   hem:'C147 219 117 281 151 365 Q119 384 76 370 Q91 291 64 217 Q36 237 14 217 Q7 187 17 163',
+   seam:'M14 217 Q36 237 64 217 Q91 291 76 370 Q119 384 151 365',
+   lines:'M29 201 Q75 199 96 143 M97 215 Q107 273 94 359 M121 243 Q111 295 133 357'
+  }:{
+   hem:'C143 207 127 283 139 367 Q111 382 81 367 Q95 293 84 211 C52 246 9 213 -17 174',
+   seam:'M-17 174 C9 213 52 246 84 211 Q95 293 81 367 Q111 382 139 367',
+   lines:'M-12 172 Q49 226 101 184 M98 361 Q122 302 106 206 M126 354 Q115 277 123 218'
+  };
+ case 'pleated':
+  return profile?{
+   hem:'C125 171 103 214 121 250 Q95 261 62 231 Q39 245 16 228 Q6 180 17 163',
+   seam:'M16 228 Q39 245 62 231 Q95 261 121 250',
+   lines:'M15 180 Q50 193 102 149 M16 191 Q44 210 101 161 M16 206 Q45 226 104 172 M18 218 Q51 241 108 184'
+  }:{
+   hem:'C138 208 128 242 136 265 Q112 275 83 262 L80 235 C48 253 28 246 9 223 Q-21 204 -17 174',
+   seam:'M-17 174 Q-21 204 9 223 C28 246 48 253 80 235 L83 262 Q112 275 136 265',
+   lines:'M-8 166 Q47 215 111 164 M-10 176 Q47 233 116 173 M-8 187 Q45 253 119 184 M-4 200 Q47 267 122 196'
+  };
+ }
+}
+
 function wovenChunniSvg(view){
  const profile=view==='profileLeft',turn=profile?0:(cameraDirections[view]||0);
  const style=state.chunniStyle;
@@ -73,7 +157,8 @@ function wovenChunniSvg(view){
   ?'M21 51 C27 32 45 21 65 21 C94 21 112 43 113 70 C114 102 100 123 110 151'
   :'M-17 174 C-3 147 -8 116 -9 88 C-11 44 13 19 51 19 C92 19 116 47 114 87 C112 119 103 139 119 174';
  const crossing=silk?'C58 246 42 223 4 192':festive?'C74 267 34 259 10 232':'C68 247 32 252 10 215';
- const hem=tucked?(profile
+ const cut=additionalChunniCut(style,profile);
+ const hem=cut?cut.hem:tucked?(profile
   ?'C112 171 119 175 112 187 Q55 210 17 191 Q12 181 17 163'
   :'Q127 187 103 191 C60 199 49 215 16 205 Q-26 188 -17 174'):profile
   ?`C126 182 117 221 122 258 Q125 306 130 ${right-8} Q119 ${right+2} 96 ${right-3} C91 302 87 257 66 228 Q42 250 17 230 C10 209 5 183 17 163`
@@ -85,19 +170,21 @@ function wovenChunniSvg(view){
  const lights=profile
   ?'M27 43 C39 20 77 15 95 40 C67 23 43 36 27 43Z M21 202 Q55 185 75 161 Q60 192 21 202Z M109 181 C99 217 126 279 118 322 Q116 271 104 232 Q98 202 109 181Z'
   :'M2 57 C16 17 75 10 98 48 C59 19 29 33 2 57Z M-4 81 Q6 117 1 135 Q2 120 -4 81Z M6 170 Q46 200 72 189 Q48 206 6 170Z M-12 204 C1 242 -9 284 -5 310 Q-18 248 -12 204Z M112 205 Q106 265 121 342 Q121 266 112 205Z';
- const rim=tucked?(profile?opening+' M112 187 Q55 210 17 191':opening+' '+neckline+' M103 191 C60 199 49 215 16 205'):profile?opening+' M17 230 Q42 250 66 228 M96 '+(right-3)+' Q119 '+(right+2)+' 130 '+(right-8):
+ const rim=cut?opening+(profile?'':(' '+neckline))+' '+cut.seam:tucked?(profile?opening+' M112 187 Q55 210 17 191':opening+' '+neckline+' M103 191 C60 199 49 215 16 205'):profile?opening+' M17 230 Q42 250 66 228 M96 '+(right-3)+' Q119 '+(right+2)+' 130 '+(right-8):
   opening+' '+neckline+' M90 236 '+crossing+' M-36 '+(drop-4)+' Q-12 '+(drop+5)+' 9 '+(drop-3)+' M91 '+(right-1)+' Q119 '+(right+4)+' 136 '+(right-6);
- const w=festive?4.6:silk?2.5:1.25;
+ const w=festive?4.6:style==='veil'?5.5:style==='pleated'?3:silk?2.5:1.25;
  const edge=coveringLines(rim,deep,w+1.3)+coveringLines(rim,trim,w)+
-  (festive?coveringLines(rim,cloth,2).replace('<path','<path stroke-dasharray="1 3"'):'');
+  ((festive||style==='veil'||style==='pleated')?coveringLines(rim,cloth,2).replace('<path','<path stroke-dasharray="1 3"'):'');
  const trimLine=profile?'M37 38 Q97 50 68 112 M87 212 Q108 281 102 340':
   'M4 84 C4 16 101 19 101 80 M-23 191 Q-15 227 -29 306 M121 194 Q119 262 129 333';
  const ornament=festive?chunniFlowers(profile?[[54,33],[82,45],[94,72],[86,103],[76,137],[49,179],[30,209],[67,201],[102,245],[110,282],[115,317]]:
   [[19,46],[40,31],[63,31],[87,46],[1,87],[104,88],[5,123],[99,125],[-10,164],[110,166],[14,188],[35,207],[58,217],[80,209],[104,192],...Array.from({length:4},(_,i)=>[[-14,219+25*i],[111,227+28*i]]).flat()],trim):'';
- const detail=tucked?coveringLines(profile?'M19 182 Q57 181 93 151':'M-9 179 Q27 213 102 178',trim,1.4):coveringLines(trimLine,silk?trim:deep,silk?1.1:.65)+ornament;
+ const veil=style==='veil'?chunniFlowers(profile?[[48,37],[79,49],[86,109],[46,190],[104,238],[110,279],[112,320],[106,353]]:
+  [[22,44],[51,28],[82,44],[3,111],[104,111],[16,185],[47,201],[79,188],[111,243],[112,284],[114,324],[114,354]],trim):'';
+ const detail=cut?coveringLines(cut.lines,deep,2.7)+coveringLines(cut.lines,trim,1.15)+veil:tucked?coveringLines(profile?'M19 182 Q57 181 93 151':'M-9 179 Q27 213 102 178',trim,1.4):coveringLines(trimLine,silk?trim:deep,silk?1.1:.65)+ornament;
  const hair=profile?'M22 52 Q46 39 65 71 Q60 77 59 77 Q49 54 22 56Z':
   'M11 71 Q15 32 51 33 Q88 32 95 73 C84 46 68 49 52 40 C40 47 22 45 11 71Z';
- const art=(['none','bald','baldSides'].includes(state.hair)?'':`<path d="${hair}" fill="${state.hairColour}"/>`)+
+ const art=(underChunniKeski()||['none','bald','baldSides'].includes(state.hair)?'':`<path d="${hair}" fill="${state.hairColour}"/>`)+
   scarfSurface(outline,folds,lights,edge,detail,'data-chunni-fabric=""');
  const skew=(x,y)=>{
   const depth=turn*UmtoMotion.smooth((y-130)/80)*(1-UmtoMotion.smooth((y-259)/96));
@@ -114,6 +201,10 @@ function chunniFlowers(points,colour){
  return `<path data-chunni-embroidery="" fill="${colour}" d="${diamonds}"/><path fill="#fff4ce" d="${eyes}"/>`;
 }
 function wovenChunniLiningSvg(){
+ if(state.chunniStyle==='veil'){
+  const back='M1 72 Q50 27 104 74 C110 180 140 280 160 353 Q57 392 -59 356 C-37 261 -5 143 1 72Z';
+  return `<g data-veil-back="" transform="translate(377 210) scale(5)">${coveringShape(back,bodyShade(state.headwearColour,.18),1)}${coveringLines('M-56 351 Q57 386 157 348',scarfBorder(),3)}</g>`;
+ }
  const neck='M4 77 Q49 50 103 77 L101 175 Q57 199 2 174Z';
  return `<g transform="translate(377 210) scale(5)">${coveringShape(neck,bodyShade(state.headwearColour,.30),0)}</g>`;
 }

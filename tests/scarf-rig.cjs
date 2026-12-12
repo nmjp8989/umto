@@ -22,16 +22,21 @@ const assert=require('node:assert/strict');
      const actor=newSceneActor('sikh-young-woman',1);
      actor.view=view;actor.action=profile?'mathaTek':'walk';
      const style=styles[(i+j+k)%styles.length];
-     const context=[cut,type,view,style].join(' ');
+     const keski=Object.keys(chunniKeskiStyles)[(i+j+k)%4];
+     const context=[cut,type,view,style,keski].join(' ');
      Object.assign(actor.appearance,{bodyType:type,visualStyle:style,headwear:hijab?cut:'chunni',
-      headSize:[75,96,103][(i+j)%3],chunniStyle:hijab?'original':cut,chunniBorderColour:'#d4ba84',
+      chunniKeski:keski,chunniKeskiColour:'#273655',headSize:[75,96,103][(i+j)%3],chunniStyle:hijab?'original':cut,chunniBorderColour:'#d4ba84',
       headwearPattern:i%3===0?'houndstooth':'solid',chunniWind:i%2?65:-65});
      const node=createSceneActor(actor,++actors),front=node.layers.headwearFront;
+     document.body.append(node.svg);
      const fabric=front.querySelector('[data-chunni-fabric],[data-hijab-fabric],[data-chunni-head] path');
      if(!fabric||!fabric.dataset.chunniSource)throw Error('Missing fabric '+context);
      if(!hijab&&!front.querySelector('[stroke="#d4ba84"]'))throw Error('Missing trim '+context);
      if(hijab&&node.svg.querySelector('[data-profile-ear],[data-chunni-hairline]'))throw Error('Uncovered ear or hair '+context);
      if(front.querySelector('pattern [data-chunni-source]'))throw Error('Pattern was deformed '+context);
+     const wrap=front.querySelector('[data-under-chunni] > path');
+     if(!!wrap!==(!hijab&&keski!=='none'))throw Error('Incorrect keski layer '+context);
+     if(wrap&&(wrap.getAttribute('fill')!=='#273655'||front.querySelector('[data-chunni-hairline]')))throw Error('Incorrect keski colour or hair '+context);
      shapes.add(fabric.dataset.chunniSource);
      const samples=profile?[['mathaTek',0],['mathaTek',2.4],['mathaTek',3.65],['mathaTek',6.2]]:
       [['walk',.12],['nod',.45],['wave',1],['walk',.12]];
@@ -45,13 +50,23 @@ const assert=require('node:assert/strict');
       start??=d;
       if(key!=='mathaTek'||!t)sceneWithState(actor,()=>{
        const pose=reactionPose(key,t);
+       if(wrap){
+        // Sample across the opening and into the covered crown at the same
+        // head coordinates for every build, including mirrored profiles.
+        const x=profile?32:52;
+        for(let y=8;y<=40;y+=2){
+         const {x:u,y:v}=chunniPoint(x,y,pose,pose.body||0),point=new DOMPoint(u,v);
+         if(!wrap.isPointInFill(point)&&!fabric.isPointInFill(point))throw Error('Crown gap '+context+' '+y);
+        }
+       }
        for(const [x,y] of profile?[[34,80],[36,102]]:[[34,78],[68,78],[52,109]]){
         const pt=chunniPoint(x,y,pose,pose.body||0);
-        if(fabric.isPointInFill(new DOMPoint(pt.x,pt.y)))throw Error('Face covered '+context+' '+key+' '+x+','+y);
+        if([fabric,wrap].some(p=>p?.isPointInFill(new DOMPoint(pt.x,pt.y))))throw Error('Face covered '+context+' '+key+' '+x+','+y);
        }
       });
       frames++;
      }
+     node.svg.remove();
     }
     if(shapes.size!==cuts.length)throw Error('Duplicate cut '+type+' '+view);
    }
