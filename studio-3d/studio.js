@@ -1,14 +1,15 @@
+import {facialControls} from './performance.js';
 import {inkPass} from './toon.js';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=2';
-import {dispose} from './geometry.js';
+import {character} from './body.js?v=3';
+import {dispose} from './geometry.js?v=3';
 
 const el=id=>document.getElementById(id);
 const preset=globalThis.UmtoMalkiat,keys=globalThis.UmtoPaletteKeys;
 const storage='umto.3d.'+preset.id+'.1';
-const defaults={...preset.changes,id:preset.id,finish:"toon",build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true};
+const defaults={...preset.changes,id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true};
 const config={...defaults};
-const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
+const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],eyeSpacing:['Eye spacing',-100,100],noseBridge:['Nose bridge',-100,100],cheekbones:['Cheekbones',-100,100],asymmetry:['Asymmetry',-100,100],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
 const params=new URLSearchParams(location.search);
 try{
   const saved=JSON.parse(localStorage.getItem(storage)||'{}');
@@ -55,7 +56,7 @@ fade.addColorStop(0,'#19302892');fade.addColorStop(.5,'#1f372956');fade.addColor
 ctx.fillStyle=fade;ctx.fillRect(0,0,256,256);
 const shadow=new T.Mesh(new T.PlaneGeometry(5,3.5),new T.MeshBasicMaterial({map:new T.CanvasTexture(tile),transparent:true,depthWrite:false}));
 shadow.rotation.x=-Math.PI/2;scene.add(shadow);
-let ink,model,angle=-34,tilt=.079,zoom=1,mood='Smile',portrait=false,hands=false,spin=false,dirty=true;
+let ink,model,angle=-34,tilt=.016,zoom=1,portrait=true,hands=false,spin=false,dirty=true;
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const controls={};
 function update(){
@@ -95,7 +96,7 @@ for(const key of ['headwear','beard','finish']){
 }
 controls.watch=el('watch');
 el('watch').onchange=event=>{config.watch=event.target.checked;update()};
-el('reset').onclick=()=>{Object.assign(config,defaults);sync();el('note').textContent='Original look restored. Save to keep it.'};
+el('reset').onclick=()=>{acting.reset();Object.assign(config,defaults);sync();el('note').textContent='Original look restored. Save to keep it.'};
 el('save').onclick=()=>{
   try{localStorage.setItem(storage,JSON.stringify(config));el('note').textContent='3D look saved in this browser.'}
   catch{el('note').textContent='Browser storage is unavailable.'}
@@ -107,7 +108,7 @@ function choose(id,handler){
     handler(i,button.textContent);
   });
 }
-choose('mood',(_,label)=>mood=label);
+const acting=facialControls(()=>{if(hands)el('framing').children[1].click()});
 choose('framing',i=>{portrait=i===1;hands=i===2;zoom=1;tilt=portrait||hands?.016:.079;if(hands){angle=54;rotate(false)}});
 choose('view',i=>{rotate(false);angle=[0,-45,-90,180][i];tilt=portrait||hands?.016:.079});
 function rotate(active){spin=active;el('spin').setAttribute('aria-pressed',active)}
@@ -134,7 +135,7 @@ function draw(now){
     if(model)dispose(model.root);
     model=character(scene,config);dirty=false;el('loading').hidden=true;
   }
-  model.pose(now/1000,mood,motion);
+  model.pose(now/1000,acting.name,motion,acting.sample(now));
   if(angle>180||angle< -180)angle=T.MathUtils.euclideanModulo(angle+180,360)-180;
   const y=hands?3.14:portrait?7.86:4.75;
   const x=hands?-1.6*config.build:0;

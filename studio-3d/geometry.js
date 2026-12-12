@@ -85,6 +85,11 @@ export function patch(parent,color,x,y,z,w,h,d,r=.04){
   return mesh(parent,color,new T.ExtrudeGeometry(path,{depth:d,bevelSize:.012,bevelThickness:.012,bevelSegments:3,curveSegments:5}),x,y,z);
 }
 export function dispose(root){
-  root.traverse(item=>{item.geometry?.dispose();item.material?.dispose()});
+  const maps=new Set();
+  root.traverse(item=>{
+    if(item.material?.map)maps.add(item.material.map);
+    item.geometry?.dispose();item.material?.dispose();
+  });
+  for(const map of maps)map.dispose();
   root.removeFromParent();
 }

@@ -1,8 +1,8 @@
 import {shadeCharacter} from './toon.js';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js';
-import {group,oval,loft,stroke,patch,shade} from './geometry.js';
-import {createHead} from './head.js';
+import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
+import {createHead} from './head.js?v=3';
 
 function lowerBody(root,c){
   const pants=c.trouserColour,boot=c.shoeColour;
@@ -93,13 +93,13 @@ export function character(scene,c){
       };
     }
   });
-  return {root,pose(time,mood,active){
+  return {root,pose(time,mood,active,options){
     const breath=active?Math.sin(time*2.1):0;
     upper.position.y=.021*breath;
     for(const [i,{shoulder,wrist}] of arms.entries()){
       shoulder.rotation.z=(i*2-1)*(.009+.006*breath+Math.max(0,1-c.build)*.45);
       wrist.pose(.20+.016*breath,(i*2-1)*(.037+.008*breath));
     }
-    face(time,mood,active);
+    face(time,mood,active,options);
   }};
 }

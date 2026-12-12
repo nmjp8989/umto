@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Umto · 3D Character Studio</title>
-<link rel="stylesheet" href="studio.css?v=2">
+<link rel="stylesheet" href="studio.css?v=3">
 <script src="../characters/malkiat.js"></script>
-<script type="module" src="studio.js?v=2"></script>
+<script type="module" src="studio.js?v=3"></script>
 </head>
 <body>
 <header><strong>umto<span>.</span></strong><nav><a id="flat" href="../">2D Studio</a><a aria-current="page" href="./">3D Studio</a><a href="../timeline/">Timeline</a></nav><button id="save">Save look</button></header>
 <main>
 <section class="stage">
 <div id="viewport"><div id="loading" role="status">Opening 3D preview…</div></div>
-<div class="tools"><div class="switch" id="framing"><button aria-pressed="true">Full body</button><button>Portrait</button><button>Wrist</button></div><button id="spin" aria-pressed="false">↻ Turntable</button></div>
+<div class="tools"><div class="switch" id="framing"><button aria-pressed="false">Full body</button><button aria-pressed="true">Portrait</button><button>Wrist</button></div><button id="spin" aria-pressed="false">↻ Turntable</button></div>
 <div class="bottom"><div class="switch" id="view"><button>Front</button><button aria-pressed="true">¾</button><button>Side</button><button>Back</button></div>
 <div class="orbit"><input type="range" id="angle" min="-180" max="180" value="-28" aria-label="Rotation"><output for="angle" id="degrees">−28°</output></div>
 </div>
@@ -22,7 +22,27 @@
 <div class="identity"><small>CHARACTER 01 &nbsp; / &nbsp; 3D PREVIEW</small>
 <h1 id="name"></h1><p>Broad build · Utility vest · Cargo trousers</p></div>
 <label class="finish">Finish<select id="finish"><option value="toon">Ink &amp; fabric</option><option value="soft">Soft 3D</option></select></label>
-<section><h2>Expression</h2><div class="switch" id="mood"><button>Rest</button><button aria-pressed="true">Smile</button><button>Talk</button></div></section>
+<section class="acting">
+<label for="expression">Expression</label>
+<select id="expression"></select>
+<div class="switch" id="mood"><button id="rest">Rest</button><button id="smile" aria-pressed="true">Smile</button><button id="talk">Talk</button></div>
+<div class="line">
+<small>PUNJABI DIALOGUE</small>
+<p id="line" lang="pa"></p>
+<audio id="voice" controls preload="metadata" aria-label="Punjabi dialogue"></audio>
+</div>
+<details><summary>Facial controls</summary>
+<label>Mouth shape<select id="articulation"><option value="">Follow expression</option></select></label>
+<label>Intensity<input id="strength" type="range" min="0" max="100" value="100"></label>
+<label>Left smile<input id="leftSmile" type="range" min="-100" max="100" value="0"></label>
+<label>Right smile<input id="rightSmile" type="range" min="-100" max="100" value="0"></label>
+<label>Left brow<input id="leftBrow" type="range" min="-100" max="100" value="0"></label>
+<label>Right brow<input id="rightBrow" type="range" min="-100" max="100" value="0"></label>
+<label>Look sideways<input id="gaze" type="range" min="-100" max="100" value="0"></label>
+<label>Look up/down<input id="up" type="range" min="-100" max="100" value="0"></label>
+<button id="clear-face">Reset facial controls</button>
+</details>
+</section>
 <section class="parts">
 <label>Headwear<select id="headwear"><option value="parna">Parna</option><option value="keski">Round keski</option></select></label>
 <label>Beard<select id="beard"><option value="bushyReference">Bushy full</option><option value="tapered">Tapered</option></select></label>

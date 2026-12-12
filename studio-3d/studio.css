@@ -53,3 +53,11 @@ h2{margin-bottom:8px}#shape label{margin-bottom:8px}.watch{margin:10px 0}#colors
 .finish{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:14px;font-weight:600}
 .finish select{margin:0;width:63%}
 @media(max-width:420px){.tools button,.tools .switch button{padding:8px 6px}.tools{left:6px;right:6px}}
+.acting>label,.acting summary{font-weight:650}
+.acting select{margin:8px 0;font-size:14px}
+.acting details label{display:grid;grid-template-columns:108px 1fr;align-items:center;font-size:13px;margin:9px 0}
+.acting summary{padding:10px 0 4px;cursor:pointer;font-size:13px}
+.acting details button{width:100%;background:#edf1ef}
+.line{margin-top:12px;padding:12px 13px 6px;background:#f6f7f4;border-radius:12px}
+.line audio{width:100%;height:34px;margin-top:5px}
+#line{font-size:15px;line-height:1.52;color:#284339}
