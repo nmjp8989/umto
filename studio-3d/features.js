@@ -134,11 +134,13 @@ export function eyePair(head,c){
       const iris={x:mid-s*.018+f.look*.116,y:.114+f.up*.074};
       for(let i=0;i<=48;i++){
         const u=i/24-1,x=mid+u*(c.female?.285:.307)*size;
-        const shape=Math.pow(Math.max(0,1-u*u),.79);
+        const shape=Math.pow(Math.max(0,1-u*u),.79+.32*(c.lidCurve||0));
+        const opening=side.aperture*shape*size*(1+.39*(c.lidHeight||0));
+        const balance=(c.lidBalance||0)*.36;
         const socket=.985-.542*x*x-.093*x**4;
         const seam=.083+s*u*((c.female?.029:.011)+.044*(c.eyeTilt||0))+shape*(.042*side.cheek-.015-.033*side.closed);
-        const bottom=seam-(c.female?.092:.121)*side.aperture*shape*size;
-        const top=seam+(c.female?.146:.161)*side.aperture*shape*size;
+        const bottom=seam-(c.female?.092:.121)*opening*(1-balance);
+        const top=seam+(c.female?.146:.161)*opening*(1+balance);
         const z=socket+(c.female?.013:.018)+(c.female?.007:.04)*shape;
         const lo=z+.018*shape,hi=z+.026*shape;
         white.column(i,x,bottom,top,lo,hi,.044*shape,iris);

@@ -3,10 +3,13 @@ import {builds} from './builds.js?v=8';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=15';
+import {character} from './body.js?v=16';
 import {dispose} from './geometry.js?v=3';
 
-import {faces,labels,faceKeys} from './identities.js';
+import {faces,labels,faceKeys as baseKeys} from './identities.js';
+const lidKeys=['lidCurve','lidHeight','lidBalance'];
+const faceKeys=[...baseKeys,...lidKeys];
+Object.assign(labels,{lidCurve:'Lid curve',lidHeight:'Eye opening',lidBalance:'Lid balance'});
 const el=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const female=params.get('character')===simran.id;
@@ -154,11 +157,12 @@ for(const [key,[label,min,max]] of Object.entries(ranges)){
 }
 const identity=el('identity'),bank=storage+'.faces';
 const presets=new Map(Object.entries(faces(female)));
-const snapshot=source=>Object.fromEntries(faceKeys.map(k=>[k,source[k]]));
+const snapshot=source=>Object.fromEntries(faceKeys.map(k=>[k,source[k]??0]));
 presets.set('Original',snapshot(defaults));
 const personal=new Map();
 try{
   for(const [name,face] of JSON.parse(localStorage.getItem(bank)||'[]')){
+    for(const k of lidKeys)face[k]??=0;
     if(typeof name==='string'&&faceKeys.every(k=>Number.isFinite(face[k])&&face[k]*100>=ranges[k][1]&&face[k]*100<=ranges[k][2])){
       personal.set(name,snapshot(face));
     }
@@ -167,15 +171,15 @@ try{
 identity.add(new Option('Custom',''));
 for(const name of [...presets.keys(),...personal.keys()])identity.add(new Option(name,name));
 for(const [name,face] of [...presets,...personal]){
-  if(faceKeys.every(k=>face[k]===config[k]))identity.value=name;
+  if(faceKeys.every(k=>(face[k]??0)===config[k]))identity.value=name;
 }
 function applyFace(face){
   if(!face)return;
   for(const k of faceKeys){
-    if(!el('lock-'+k).checked)config[k]=face[k];
+    if(!el('lock-'+k).checked)config[k]=face[k]??0;
   }
   sync();
-  if(faceKeys.some(k=>face[k]!==config[k]))identity.value='';
+  if(faceKeys.some(k=>(face[k]??0)!==config[k]))identity.value='';
 }
 identity.onchange=()=>applyFace(presets.get(identity.value)||personal.get(identity.value));
 el('shuffle').onclick=()=>{
@@ -317,8 +321,18 @@ cast.forEach((item,i)=>{
   castBar.append(button);
   castQueue.push([item,img]);
 });
+function eye(eyeSize,eyeTilt,lidCurve,lidHeight,lidBalance){
+  return {eyeSize,eyeTilt,lidCurve,lidHeight,lidBalance};
+}
 const shapesByPart={
-  eyes:{Round:{eyeSize:1,eyeTilt:0},Almond:{eyeSize:-.35,eyeTilt:.45},Upturned:{eyeSize:.35,eyeTilt:1},Downturned:{eyeSize:.05,eyeTilt:-1}},
+  eyes:{
+    Round:eye(1,0,-.7,.48,0),Almond:eye(-.35,.45,.48,-.1,0),
+    Upturned:eye(.35,1,.14,0,.2),Downturned:eye(.05,-1,.2,0,-.2),
+    Doe:eye(.85,-.12,-.96,.8,-.45),Hooded:eye(.16,.04,-.23,-.46,-.82),
+    Serene:eye(.27,.02,.15,-.97,.24),Winged:eye(.4,.82,.85,-.41,.56),
+    Monolid:eye(.12,.22,.53,-.57,-.36),'Deep set':eye(-.38,.1,-.6,-.54,.86),
+    Youthful:eye(.61,.19,-.28,.38,.55),Relaxed:eye(.21,-.56,-.72,-.51,-.73)
+  },
   noses:{Button:{noseWidth:.76,noseBridge:-1},Straight:{noseWidth:.94,noseBridge:.28},Broad:{noseWidth:1.25,noseBridge:-.42},High:{noseWidth:.85,noseBridge:1}},
   lips:{Soft:{mouthWidth:0,lipVolume:0},Full:{mouthWidth:.18,lipVolume:1},Fine:{mouthWidth:.28,lipVolume:-1},Petite:{mouthWidth:-1,lipVolume:.43}}
 };

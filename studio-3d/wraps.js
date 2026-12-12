@@ -3,31 +3,18 @@ import {group,loft,shade} from './geometry.js?v=3';
 // Profiles follow the 2D turban library and the casual parna in headwear/renderer.
 // Rings give the outside radius and height of each successive cloth turn.
 const profiles={
-  vPagg:['turban',[1.17,1.265,1.31,1.33,1.31,1.26,1.16,1.01,.79,.51],.146],
-  golPagg:['turban',[1.16,1.245,1.284,1.275,1.216,1.116,.95,.712,.435],.146],
-  shahiPagg:['turban',[1.16,1.26,1.34,1.386,1.35,1.28,1.18,1.05,.875,.613],.16],
-  patialaDastaar:['turban',[1.15,1.254,1.304,1.32,1.29,1.22,1.09,.91,.61],.153],
-  dumalla:['turban',[1.13,1.21,1.24,1.24,1.22,1.19,1.16,1.12,1.04,.86,.54],.16],
   parnaCasual:['parna',[1.13,1.16,1.12,1.01,.79,.47],.194],
   parnaTail:['parna',[1.13,1.17,1.15,1.076,.94,.73,.48],.17],
-  keskiCross:['keski',[1.126,1.19,1.185,1.15,1.05,.91,.7,.43],.157],
-  keskiRaised:['keski',[1.12,1.16,1.17,1.155,1.12,1.06,.997,.872,.65,.37],.155]
 };
 export function wrappedStyle(head,color,id){
+  if(Object.hasOwn(cuts,id))return sculpt(group(head,id.startsWith('keski')?'keski':'turban',0,.84,-.055),color,id);
   const [family,widths,step]=profiles[id];
   const wrap=group(head,family,0,.84,-.055);
   const high=(widths.length-1)*step-.195;
   const offset=(u,t)=>{
     const x=Math.sin(u),f=Math.cos(u);
     const base=.259*f*(1-t);
-    const front=Math.max(0,f);
-    if(id==='vPagg')return base+front*(.94*Math.abs(x)-.105)*(1-.53*t);
-    if(id==='golPagg')return base+.094*f*(1-t)+.042*x;
-    if(id==='shahiPagg')return base+.25*x*(1-.42*t)+.36*front*Math.abs(x+.28);
-    if(id==='patialaDastaar')return base+.12*x+.54*Math.abs(x)*Math.max(0,f)*(1-.48*t);
-    if(id==='keskiCross')return base+.216*x*(Math.round(t*7)%2?1:-1)*(1-.46*t);
-    if(family==='parna')return base+.132*x*(1-t)+.093*f*(1-t);
-    return base+.119*Math.sin(u+5*t)*(1-.4*t);
+    return base+.132*x*(1-t)+.093*f*(1-t);
   };
   // A continuous inner layer closes the gaps where pleats cross.
   loft(wrap,shade(color,.72),[[-.42,.93,.899],[-.16,1.095,1.022],[.21,1.105,1.04],
@@ -44,4 +31,41 @@ export function wrappedStyle(head,color,id){
   });
   return wrap;
 }
-export const hasProfile=id=>Object.hasOwn(profiles,id);
+export const hasProfile=id=>Object.hasOwn(profiles,id)||Object.hasOwn(cuts,id);
+
+import {outlines} from './outlines.js';
+// Match each 2D outline to the skull. V pagg uses the Punjabi artwork's
+// high central brow opening and diagonal fan of pleats.
+const cuts={
+  vPagg:['punjabiTurban',1.35,1.91,1.04],
+  patialaDastaar:['patialaDastaar',1.38,1.95,.78],
+  shahiPagg:['patialaDastaar',1.43,2.03,.77],
+  turban:['dastaar',1.33,1.78,.7],
+  dumalla:['dumalla',1.25,2.16,.71],
+  golPagg:['keskiGol',1.29,1.8,.66],
+  keskiCross:['keskiCross',1.19,1.64,.64],
+  keskiRaised:['keskiRaised',1.2,1.92,.65]
+};
+function sculpt(wrap,color,id){
+  const [source,width,height,rise]=cuts[id],v=id==='vPagg';
+  const rows=outlines[source].map(([r,c],i)=>[i/20,r*width,r*1.21,c*width]);
+  // Dark underwrap fills the opening above the hairline.
+  loft(wrap,shade(color,.53),[[-.48,.87,.85],[-.27,1.066,1.04],[.035,1.08,1.095],[.46,.97,.98],[.73,.58,.54],[.79,.02,.02]],
+    (p,u,t)=>{p[1]+=.352*Math.cos(u)*(1-t)});
+  const shell=loft(wrap,color,rows,(p,u,t)=>{
+    const f=Math.max(0,Math.cos(u)),x=Math.sin(u),a=Math.abs(x);
+    const front=v||source==='patialaDastaar'?Math.max(0,1-a/.94):f*f;
+    const edge=rise*front-.32*Math.max(0,-Math.cos(u));
+    const y=.36+height*t+edge*(1-t);
+    const skew=source==='dumalla'?.16*x:source==='keskiCross'?.23*x*Math.cos(t*12):.045*x;
+    const phase=v?(y-1.4+(p[0]<0?-p[0]*1.16:p[0]*.85))*5.1:
+      (y-.46*front-skew)*5.9;
+    const wave=phase-Math.floor(phase);
+    const ridge=(.026*Math.sin(Math.PI*wave)**.6-.016*Math.cos(2*Math.PI*wave))*(1-t**6);
+    p[0]+=ridge*x;
+    p[1]=y-wrap.position.y;
+    p[2]+=(ridge+.075*f*(1-t))*Math.cos(u);
+  },168);
+  shell.name='Pleat 0';
+  return wrap;
+}

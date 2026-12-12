@@ -1,10 +1,10 @@
-import {hasProfile,wrappedStyle} from './wraps.js?v=12';
+import {hasProfile,wrappedStyle} from './wraps.js?v=16';
 import {haircut,dastar,styledMoustache} from './grooming.js';
 import {portrait,jhumka} from './portrait.js?v=8';
 import {coiffure,chunni} from './drape.js?v=8';
 import {beardLayers,moustacheLayers} from './hair.js?v=11';
 import * as T from './vendor/three.module.min.js';
-import {mouth,eyePair} from './features.js?v=9';
+import {mouth,eyePair} from './features.js?v=16';
 import {solveFace,clamp} from './acting.js';
 import {group,oval,loft,stroke,shade} from './geometry.js?v=3';
 
