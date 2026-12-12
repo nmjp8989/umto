@@ -134,12 +134,18 @@ function recolourHeadwear(art,colour){
  palette['#463d70']=bodyShade(colour,.22);
  palette['#3a335e']=bodyShade(colour,.33);
  const cfg=characterStyle().headwear||{},ink=characterStyle().ink||'#211d1d',scale=cfg.strokeScale??1;
+ let defs='';
+ if(style==='premiumPop'&&/^#[0-9a-f]{6}$/i.test(colour)&&art.includes(base)){
+  const id='head-cloth-'+(++headwearSerial);
+  defs=`<defs><linearGradient id="${id}" x2="100%" y2="34%">${toonStops(premiumToonStops(colour))}</linearGradient></defs>`;
+  art=art.replaceAll('fill="'+base+'"','fill="'+base+'" style="fill:url(#'+id+')"');
+ }
  let out=art.replace(/#[0-9a-f]{6}/gi,c=>Object.hasOwn(palette,c.toLowerCase())?palette[c.toLowerCase()]:c);
  out=out.replace(/#(?:211d1d|292525|25232a|171414|161011)/gi,ink);
  if(scale!==1){
   out=out.replace(/stroke-width="([\d.]+)"/g,(_,w)=>`stroke-width="${Number((Number(w)*scale).toFixed(2))}"`);
  }
- return out;
+ return defs+out;
 }
 
 function fiftyUnderscarfFrontSvg(key){

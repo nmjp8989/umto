@@ -277,6 +277,15 @@ function farsideStops(base,material='fabric'){
  return [[0,mixToonColour(wash,.10,[250,245,232])],[42,wash],[78,wash],[78,shadow],[100,shadow]];
 }
 function toonStops(stops){return stops.map(([offset,colour])=>`<stop offset="${offset}%" stop-color="${colour}"/>`).join('');}
+// Broad warm key, narrow cel break and reflected light at the far edge.
+function premiumToonStops(base,material='fabric'){
+ const skin=material==='skin',hair=material==='hair';
+ const light=mixToonColour(base,skin?.20:hair?.16:.19,skin?[255,211,159]:[255,234,211]);
+ const shade=mixToonColour(base,skin?.24:.26,skin?[114,35,40]:[32,22,51]);
+ const bounce=mixToonColour(shade,.13,skin?[255,157,109]:[190,176,222]);
+ return [[0,base],[24,light],[58,base],[77,mixToonColour(base,.09,skin?[132,39,34]:[40,28,56])],
+  [skin?92:79,shade],[100,bounce]];
+}
 function applyPremiumPalette(root,appearance){
  const style=normalizeVisualStyle(appearance.visualStyle);
  for(const [id,key,fallback] of [['skinFill','skin','#efa66a'],['hairFill','hair','#2b2727'],['shirtFill','shirt','#e56879']]){
@@ -285,6 +294,7 @@ function applyPremiumPalette(root,appearance){
   const selected=appearance[key+'Colour'];
   const base=/^#[0-9a-f]{6}$/i.test(selected||'')?selected:fallback;
   let stops=[[0,base],[39,base],[100,base]];
+  if(style==='premiumPop')stops=premiumToonStops(base,key);
   if(style==='cinematic')stops=garmentDesign(appearance.shirt).wovenSuit?wovenToonStops(base):cinematicToonStops(base,key);
   if(style==='storybook')stops=storybookStops(base,key);
   if(style==='farside')stops=farsideStops(base,key);
@@ -304,9 +314,9 @@ function premiumFabricDefs(id,colour,reverse=false){
  const style=normalizeVisualStyle(state.visualStyle),cinematic=style==='cinematic',storybook=style==='storybook',farside=style==='farside';
  const edge=style==='sundayComics'?68:style==='physicalComedy'?85:77;
  const shadow=style==='sundayComics'?mixToonColour(colour,.33,[88,43,60]):bodyShade(colour,.22);
- const stops=cinematic?(garmentDesign().wovenSuit?wovenToonStops(colour):cinematicToonStops(colour)):storybook?storybookStops(colour,'fabric'):farside?farsideStops(colour,'fabric'):[[0,colour],[edge,colour],[edge,shadow],[100,shadow]];
+ const stops=style==='premiumPop'?premiumToonStops(colour):cinematic?(garmentDesign().wovenSuit?wovenToonStops(colour):cinematicToonStops(colour)):storybook?storybookStops(colour,'fabric'):farside?farsideStops(colour,'fabric'):[[0,colour],[edge,colour],[edge,shadow],[100,shadow]];
  // Cinematic and storybook lighting comes from the same side across both sleeves and legs.
- const flip=reverse&&!cinematic&&!storybook&&!farside;
+ const flip=reverse&&style!=='premiumPop'&&!cinematic&&!storybook&&!farside;
  return `<defs><linearGradient id="${id}" x1="${flip?'100%':'0%'}" y1="0%" x2="${flip?'0%':'100%'}" y2="21%">${toonStops(stops)}</linearGradient></defs>`;
 }
 function premiumFabricStyle(id,colour){

@@ -63,7 +63,7 @@ function mouthPaint(profile){
  const complexion=state.skinColour||'#c58b65',t=profile.tint;
  const look=characterStyle();
  const visual=globalThis.UmtoCharacterStyles?.normalize(state.visualStyle)||'premium';
- if(visual!=='premium'&&visual!=='cinematic'&&visual!=='storybook'&&visual!=='farside'&&look.mouth){
+ if(visual!=='premium'&&visual!=='premiumPop'&&visual!=='cinematic'&&visual!=='storybook'&&visual!=='farside'&&look.mouth){
   return {cartoon:true,edge:look.ink,cavity:'#38232a',tongue:'#ed777e',teeth:'#fffdf6',shade:mouthMix(complexion,'#7a443c',.45)};
  }
  if(visual==='farside'){
@@ -88,7 +88,7 @@ function mouthPaint(profile){
    cavity:'#461b26',tongue:'#da747d',tongueLight:'#f2aab0',teeth:'#fffaf0'
   };
  }
- if(visual==='premium'){
+ if(visual==='premium'||visual==='premiumPop'){
   return {
    premium:true,
    upper:mouthMix(complexion,upperTarget,Math.min(.86,tintWeight+.14)),
@@ -233,7 +233,9 @@ function mouthSvg(key,style=state.mouthStyle,from=key,t=1){
   if(selected==='mature'||key==='sad')a+=mouthLine(`M${n(-w*.45)} ${n(bottom+7)} Q0 ${n(bottom+11)} ${n(w*.45)} ${n(bottom+7)}`,p.shade,1.9,.36);
   return a;
  }
- const top=cue.top*profile.aperture,low=cue.low*profile.aperture*(state.visualStyle==='physicalComedy'?1.22:1);
+ const phase=Math.max(0,Math.min(1,t)),ease=phase*phase*(3-2*phase);
+ const smileMix=state.visualStyle==='premiumPop'?((from==='smile'?1-ease:0)+(key==='smile'?ease:0)):0;
+ const top=cue.top*profile.aperture,low=cue.low*profile.aperture*(state.visualStyle==='physicalComedy'?1.22:1+smileMix*.52);
  const upper=mouthArch(w,c,top,round),lower=mouthArch(w,c,low,round,true),d=left+upper+lower+'Z';
  let a='';
  if(!cartoon){

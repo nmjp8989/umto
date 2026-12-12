@@ -27,19 +27,56 @@ const result=await p.evaluate(async()=>{
      if(!match||!match[1].startsWith(actor.prefix)||!actor.svg.querySelector('#'+match[1]))throw Error('Unscoped Premium Toon gradient');
     }
     if(svg.querySelector('#sharedBodyInk feGaussianBlur')||svg.querySelector('#armInk feGaussianBlur'))throw Error('Soft body outline returned');
-    if(svg.querySelector('#face path')?.getAttribute('stroke-width')!==(view==='profileLeft'?'9.5':'10.5'))throw Error('Premium Toon face silhouette is too heavy');
+    if(svg.querySelector('#face path[stroke-width]:not([opacity])')?.getAttribute('stroke-width')!==(view==='profileLeft'?'9.5':'10.5'))throw Error('Premium Toon face silhouette is too heavy');
     if(svg.querySelector('#sharedBodyInk feMorphology')?.getAttribute('radius')!=='4.8')throw Error('Unexpected Premium Toon outline');
     if(svg.querySelector('#armInk feMorphology')?.getAttribute('radius')!=='2.6'||svg.querySelector('[data-hand-lines]')?.getAttribute('stroke-width')!=='2.8')throw Error('Premium Toon hand ink is too heavy');
     for(const eyes of ['open','wide','happy','left','right','closed']){
      const markup=eyesSvg(eyes);
-     if(markup.includes('NaN')||markup.includes('premium-eye-')===(eyes==='closed'))throw Error('Invalid Premium Toon eyes '+eyes);
+     if(markup.includes('NaN')||markup.includes('prem-eye-')===(eyes==='closed'))throw Error('Invalid Premium Toon eyes '+eyes);
     }
     for(const mouth of Object.keys(mouthCues)){
      const markup=view==='profileLeft'?profileMouthSvg(mouth,mouth,1):mouthSvg(mouth);
-     if(!markup.includes(ink)||markup.includes('NaN')||markup.includes('undefined'))throw Error('Invalid Premium Toon mouth '+mouth);
+     if(!markup.includes(characterStyle().ink)||markup.includes('NaN')||markup.includes('undefined'))throw Error('Invalid Premium Toon mouth '+mouth);
     }
    }
   }finally{Object.assign(state,premiumBefore);cameraView=premiumView;render(true);}
+  {
+  // Premium Toon Pop uses warm highlights, cel shadows, and inked expressions.
+  const premiumBefore={...state},premiumView=cameraView;
+  try{
+   Object.assign(state,{visualStyle:'premiumPop',skinColour:'#925b3c',hairColour:'#252126',shirtColour:'#287fd2',trouserColour:'#34465d',shirt:'crew',bottom:'jeans',framing:'full',pose:'relaxed'});
+   for(const view of ['front','left','profileLeft']){
+    cameraView=view;render(true);
+    for(const [id,base] of [['skinFill',state.skinColour],['hairFill',state.hairColour],['shirtFill',state.shirtColour]]){
+     const colours=[...svg.querySelectorAll('#'+id+' stop')].map(n=>n.getAttribute('stop-color'));
+     if(colours.length!==6||colours[2]!==base||new Set(colours).size<4)throw Error('Premium Toon Pop lost its lit palette: '+id);
+    }
+    for(const surface of svg.querySelectorAll('[data-sleeve-surface],[data-leg-surface]')){
+     const match=surface.getAttribute('style')?.match(/url\(\s*['"]?#([^'")\s]+)['"]?\s*\)/);
+     const stops=match&&svg.querySelectorAll('#'+match[1]+' stop');
+     if(!stops||stops.length!==6||stops[3].getAttribute('offset')!=='77%'||stops[4].getAttribute('offset')!=='79%'||
+        stops[3].getAttribute('stop-color')===stops[4].getAttribute('stop-color'))throw Error('Missing hard-edged fabric shadow '+view);
+    }
+    const actor=createSceneActor({id:'current',appearance:{...state},view,action:'walk',position:50},900);
+    for(const surface of actor.svg.querySelectorAll('[data-sleeve-surface],[data-leg-surface]')){
+     const match=surface.getAttribute('style')?.match(/url\(\s*['"]?#([^'")\s]+)['"]?\s*\)/);
+     if(!match||!match[1].startsWith(actor.prefix)||!actor.svg.querySelector('#'+match[1]))throw Error('Unscoped Premium Toon Pop gradient');
+    }
+    if(svg.querySelector('#sharedBodyInk feGaussianBlur')||svg.querySelector('#armInk feGaussianBlur'))throw Error('Soft body outline returned');
+    if(svg.querySelector('#face path[stroke-width]:not([opacity])')?.getAttribute('stroke-width')!==(view==='profileLeft'?'8.5':'9'))throw Error('Premium Toon Pop face silhouette is too heavy');
+    if(svg.querySelector('#sharedBodyInk feMorphology')?.getAttribute('radius')!=='4.8')throw Error('Unexpected Premium Toon Pop outline');
+    if(svg.querySelector('#armInk feMorphology')?.getAttribute('radius')!=='2.6'||svg.querySelector('[data-hand-lines]')?.getAttribute('stroke-width')!=='2.8')throw Error('Premium Toon Pop hand ink is too heavy');
+    for(const eyes of ['open','wide','happy','left','right','closed']){
+     const markup=eyesSvg(eyes);
+     if(markup.includes('NaN')||markup.includes('prem-eye-')===(eyes==='closed'))throw Error('Invalid Premium Toon Pop eyes '+eyes);
+    }
+    for(const mouth of Object.keys(mouthCues)){
+     const markup=view==='profileLeft'?profileMouthSvg(mouth,mouth,1):mouthSvg(mouth);
+     if(!markup.includes(characterStyle().ink)||markup.includes('NaN')||markup.includes('undefined'))throw Error('Invalid Premium Toon Pop mouth '+mouth);
+    }
+   }
+  }finally{Object.assign(state,premiumBefore);cameraView=premiumView;render(true);}
+  }
   // The comic variants change the drawing in the cloned actor as well as the studio.
   const looks=[['clearLine','4.5'],['sundayComics','11'],['physicalComedy','7']];
   for(const [visualStyle,radius] of looks)for(const view of ['front','left','profileLeft','profileRight']){
@@ -59,7 +96,7 @@ const result=await p.evaluate(async()=>{
    Object.assign(state,{visualStyle:'premium',skinColour:'#925b3c',hairColour:'#252126',shirtColour:'#287fd2',trouserColour:'#34465d',shirt:'crew',bottom:'jeans',framing:'full',pose:'relaxed'});
    for(const view of ['front','left','profileLeft']){
     cameraView=view;state.visualStyle='premium';render(true);
-    const geometry=()=>[...svg.querySelectorAll('#torso path')].map(p=>p.getAttribute('d')).join('|');
+    const geometry=()=>[...svg.querySelectorAll('#torso path:not([opacity]):not([data-hand-accent])')].map(p=>p.getAttribute('d')).join('|');
     const before=geometry(),base=svg.querySelector('#skinFill stop').getAttribute('stop-color');
     state.visualStyle='cinematic';render(true);
     if(svg.dataset.visualStyle!=='cinematic'||geometry()!==before)throw Error('Cinematic style altered rig geometry '+view);

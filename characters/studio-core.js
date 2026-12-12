@@ -307,7 +307,7 @@ function headSilhouetteInk(id,art){
  }
  if(id==='earLeft'||id==='earRight'){
   const skin=state.skinColour||'#efa66a';
-  const earShade=storybook?mouthMix(skin,'#9e4338',.36):farside?mouthMix(skin,'#6b4132',.35):visual==='cinematic'?mouthMix(skin,'#151f41',.24):visual==='sundayComics'?mouthMix(skin,'#5e2b34',.26):'';
+  const earShade=visual==='premiumPop'?mouthMix(skin,'#ad3736',.78):storybook?mouthMix(skin,'#9e4338',.36):farside?mouthMix(skin,'#6b4132',.35):visual==='cinematic'?mouthMix(skin,'#151f41',.24):visual==='sundayComics'?mouthMix(skin,'#5e2b34',.26):'';
   if(earShade){
    out=out.replace('<path class="thin"',`<path fill="${earShade}" opacity="${visual==='sundayComics'?.24:.20}" d="${id==='earLeft'?'M424 624 Q375 628 380 688 Q396 710 426 694Z':'M855 612 Q906 616 899 684 Q882 706 850 688Z'}"/><path class="thin"`);
   }
@@ -397,6 +397,21 @@ function premiumFaceModelingSvg(profile,headKey){
  }
  return jawWash+foreheadHi+cheekArt+chinHi;
 }
+function popFaceModelingSvg(profile,headKey,clipId,contour){
+ const cue=typeof headPresetSpec==='function'?headPresetSpec(headKey).cheekCue:'balanced';
+ const radius=cue==='angular'||cue==='diamond'?60:78;
+ const glow=clipId+'-glow',flush=clipId+'-flush';
+ const light=`<defs>
+  <radialGradient id="${glow}"><stop stop-color="#fff1c9" stop-opacity=".23"/><stop offset="1" stop-color="#fff1c9" stop-opacity="0"/></radialGradient>
+  <radialGradient id="${flush}"><stop stop-color="#f55e52" stop-opacity=".26"/><stop offset="1" stop-color="#f55e52" stop-opacity="0"/></radialGradient>
+ </defs>`;
+ const cheeks=(profile?[685]:[494,760]).map(x=>
+  `<ellipse cx="${x}" cy="682" rx="${radius}" ry="52" fill="url(#${flush})"/>
+   <ellipse cx="${x-8}" cy="666" rx="24" ry="10" fill="url(#${glow})"/>`).join('');
+ // The same outline provides a curved shadow for every jaw and profile.
+ return light+`<path d="${contour}" transform="translate(-17 -19)" fill="none" stroke="#692338" stroke-width="68" opacity=".12"/>
+  <ellipse cx="${profile?680:559}" cy="493" rx="154" ry="146" fill="url(#${glow})"/>`+cheeks;
+}
 function inkedFaceSvg(contour,profile=false,headKey=state.head){
  const {outline,ink:edge}=characterStyle(),visual=normalizeVisualStyle(state.visualStyle);
  const width=(profile?outline.profile:(outline.face??outline.profile))*(garmentDesign().wovenSuit?.82:1);
@@ -443,7 +458,7 @@ function inkedFaceSvg(contour,profile=false,headKey=state.head){
  }
  const comicHatch=visual==='sundayComics'?(profile?'M693 685 l-11 18 M712 690 l-11 18 M731 695 l-11 18':
   'M477 691 l9 17 M494 687 l9 17 M511 685 l9 17 M737 702 l9 -17 M754 705 l9 -17 M771 709 l9 -17'):'';
- const premiumModel=visual==='premium'?premiumFaceModelingSvg(profile,headKey):'';
+ const premiumModel=visual==='premiumPop'?popFaceModelingSvg(profile,headKey,clipId,contour):visual==='premium'?premiumFaceModelingSvg(profile,headKey):'';
  return `<defs><clipPath id="${clipId}"><path d="${contour}"/></clipPath></defs>`+
   `<path d="${contour}" fill="url(#skinFill)"/>`+
   `<g clip-path="url(#${clipId})">${premiumModel}${faceDetails}${foreheadShadow}${comicHatch?`<path d="${comicHatch}" fill="none" stroke="${edge}" stroke-width="4.8" stroke-linecap="round" opacity=".69"/>`:''}</g>`+

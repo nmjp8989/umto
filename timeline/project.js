@@ -1,5 +1,5 @@
 import { maxVoiceBytes, maxProjectVoiceChars } from './dialogue.js';
-import '../characters/visual-styles.js?v=3';
+import '../characters/visual-styles.js?v=premium-pop-1';
 import { defaultSet, autoScrollWalk, walkUnitsPerFrame } from './backgrounds.js?v=1';
 export const fps = 24;
 export const minimumClip = 6;

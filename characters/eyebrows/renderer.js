@@ -34,12 +34,13 @@ function premiumBrowSvg(key,styleOverride){
  const styleKey=normalizeBrowStyle(styleOverride||(typeof state!=='undefined'?state.browStyle:'natural'),'',typeof state!=='undefined'?state.bodyType:'');
  const bp=browProfiles[styleKey]||browProfiles.natural;
  const hair=(typeof state!=='undefined'&&/^#[0-9a-f]{6}$/i.test(state.hairColour||''))?state.hairColour:'#2b2727';
- const ink=(typeof CHARACTER_STYLE_ART!=='undefined'&&CHARACTER_STYLE_ART.premium?.ink)||'#161011';
+ const pop=state.visualStyle==='premiumPop';
+ const ink=pop?characterStyle().ink:(typeof CHARACTER_STYLE_ART!=='undefined'&&CHARACTER_STYLE_ART.premium?.ink)||'#161011';
  const fill=browMix(hair,'#1d1513',.24);
  const edge=browMix(hair,ink,.62);
  const sheen=browMix(hair,'#fff3e0',.30);
  const specs={
-  neutral:[{yO:494,yA:469,yI:492,t:0},{yO:494,yA:469,yI:492,t:0}],
+  neutral:pop?[{yO:506,yA:488,yI:503,t:0},{yO:506,yA:488,yI:503,t:0}]:[{yO:494,yA:469,yI:492,t:0},{yO:494,yA:469,yI:492,t:0}],
   raised:[{yO:470,yA:440,yI:465,t:0},{yO:470,yA:440,yI:465,t:0}],
   angry:[{yO:490,yA:462,yI:508,t:1},{yO:490,yA:462,yI:508,t:1}],
   worried:[{yO:500,yA:467,yI:468,t:-1},{yO:500,yA:467,yI:468,t:-1}],
@@ -56,17 +57,17 @@ function premiumBrowSvg(key,styleOverride){
   const yI=ex.yI-(ex.t===0?bp.tilt:0);
   const yO=ex.yO+(ex.t===0?bp.tilt*.6:0);
   const yA=baseMid-archDip;
-  const w=bp.w,pk=w*bp.peak;
-  const tIn=bp.tIn*(ex.t>0?1.12:1),tMid=bp.tMid,tOut=bp.tOut;
+  const w=bp.w*(pop?1.13:1),pk=w*bp.peak;
+  const tIn=bp.tIn*(ex.t>0?1.12:1),tMid=bp.tMid*(pop?1.38:1),tOut=bp.tOut;
   // Build upper & lower contour from inner head (-w) to arch peak (pk) to outer tail (+w)
   const inX=-w,outX=w;
   const d=`M${sx(inX)} ${fmt(yI+tIn*.36)} `+
    `Q${sx(inX-3)} ${fmt(yI-tIn*.32)} ${sx(inX+7)} ${fmt(yI-tIn*.64)} `+
-   `C${sx(inX+w*.42)} ${fmt(yI-tIn*.74)} ${sx(pk-w*.30)} ${fmt(yA-tMid*.54)} ${sx(pk)} ${fmt(yA-tMid*.52)} `+
-   `C${sx(pk+w*.34)} ${fmt(yA-tMid*.46)} ${sx(outX-w*.22)} ${fmt(yO-tOut*.62)} ${sx(outX)} ${fmt(yO)} `+
+   `C${sx(inX+w*.42)} ${fmt(yI-tIn*.74)} ${sx(pk-w*(pop?.53:.30))} ${fmt(yA-tMid*.54)} ${sx(pk)} ${fmt(yA-tMid*.52)} `+
+   `C${sx(pk+w*(pop?.48:.34))} ${fmt(yA-tMid*.46)} ${sx(outX-w*.22)} ${fmt(yO-tOut*.62)} ${sx(outX)} ${fmt(yO)} `+
    `Q${sx(outX+2)} ${fmt(yO+tOut*.52)} ${sx(outX-7)} ${fmt(yO+tOut*.50)} `+
-   `C${sx(outX-w*.28)} ${fmt(yO+tOut*.15)} ${sx(pk+w*.26)} ${fmt(yA+tMid*.42)} ${sx(pk)} ${fmt(yA+tMid*.45)} `+
-   `C${sx(pk-w*.32)} ${fmt(yA+tMid*.46)} ${sx(inX+w*.36)} ${fmt(yI+tIn*.50)} ${sx(inX)} ${fmt(yI+tIn*.36)}Z`;
+   `C${sx(outX-w*.28)} ${fmt(yO+tOut*.15)} ${sx(pk+w*(pop?.46:.26))} ${fmt(yA+tMid*.42)} ${sx(pk)} ${fmt(yA+tMid*.45)} `+
+   `C${sx(pk-w*(pop?.51:.32))} ${fmt(yA+tMid*.46)} ${sx(inX+w*.36)} ${fmt(yI+tIn*.50)} ${sx(inX)} ${fmt(yI+tIn*.36)}Z`;
   let out=`<path d="${d}" fill="${fill}" stroke="${edge}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
   out+=`<path d="M${sx(inX+12)} ${fmt(yI-tIn*.24)} Q${sx(pk)} ${fmt(yA-tMid*.24)} ${sx(outX-14)} ${fmt(yO-tOut*.1)}" fill="none" stroke="${sheen}" stroke-width="${fmt(Math.max(1.4,tMid*.22))}" opacity=".26" stroke-linecap="round"/>`;
   if(bp.feather){
@@ -137,7 +138,7 @@ function browSvg(key,styleOverride){
  const vs=globalThis.UmtoCharacterStyles?.normalize(state.visualStyle);
  if(vs==='storybook')return storybookBrowSvg(key);
  if(vs==='farside')return farsideBrowSvg(key);
- if(vs==='premium')return premiumBrowSvg(key,styleOverride);
+ if(vs==='premium'||vs==='premiumPop')return premiumBrowSvg(key,styleOverride);
  if(state.visualStyle==='physicalComedy'&&(key==='neutral'||key==='raised'||key==='oneRaised')){
   const right=key==='raised'?486:518;
   return line('M492 515 Q535 448 599 498',13)+line(`M662 ${right+14} Q705 ${right-44} 763 ${right}`,14);

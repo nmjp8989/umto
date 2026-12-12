@@ -60,7 +60,7 @@ function eyesSvg(key,style=state.eyeStyle){
  const visualStyle=globalThis.UmtoCharacterStyles.normalize(state.visualStyle);
  if(visualStyle==='storybook')return storybookEyesSvg(key,selected);
  if(visualStyle==='farside')return farsideEyesSvg(key,selected);
- if(visualStyle==='premium')return premiumEyesSvg(key,selected);
+ if(visualStyle==='premium'||visualStyle==='premiumPop')return premiumEyesSvg(key,selected);
  if(visualStyle!=='cinematic')return inkedEyesSvg(key,selected,visualStyle);
  return selected==='warmAlmond'?warmAlmondEyesSvg(key):naturalPortraitEyesSvg(key,selected);
 }
@@ -138,16 +138,19 @@ const naturalEyeProfiles={
 // epicanthic monolid / hood folds, spacing shifts, and varied iris optics.
 function premiumEyesSvg(key,style){
  const p=naturalEyeProfiles[style]||premiumAlmondEye;
- const ink=CHARACTER_STYLE_ART.premium.ink||'#161011';
+ const pop=state.visualStyle==='premiumPop';
+ const ink=CHARACTER_STYLE_ART[pop?'premiumPop':'premium'].ink||'#161011';
  const skin=typeof state!=='undefined'?(state.skinColour||'#efa66a'):'#efa66a';
  const creaseTone=eyeMix(skin,'#6c3a2c',.42);
  const gaze=eyeGaze(key),closed=key==='closed'||key==='blink',happy=key==='happy';
  const wide=key==='surprised'||key==='wide',sleepy=key==='sleepy'||key==='half';
  const lashLen=typeof state!=='undefined'?(state.eyelashLength||'natural'):'natural';
- const w=p.w+(wide?2:0);
+ const youth=['naturalChild','naturalToddler','naturalYouth','doeRound'].includes(style);
+ const scale=!pop?1:state.glasses&&state.glasses!=='none'?1.04:youth?1.21:1.14;
+ const w=p.w*scale+(wide?2:0);
  const lidCover=wide?0:sleepy?.46:(p.lidCover||0);
- const up=p.up*(wide?1.36:sleepy?.52:(1.04-lidCover*.38));
- const low=p.low*(wide?1.24:sleepy?.68:happy?.58:1.00);
+ const up=p.up*scale*(pop?1.16:1)*(wide?(pop?1.26:1.36):sleepy?.52:(1.04-lidCover*.38));
+ const low=p.low*scale*(pop?1.20:1)*(wide?1.24:sleepy?.68:happy?.58:1.00);
  const irisBase=activeEyeColour();
  const irisDark=eyeMix(irisBase,'#160f0d',.54);
  const irisMid=eyeMix(irisBase,'#1d1412',p.irisStyle==='softDark'?.32:.14);
@@ -181,7 +184,7 @@ function premiumEyesSvg(key,style){
 
   const serial=++eyeArtSerial;
   const clipId=`prem-eye-${serial}`;
-  const r=p.iris*(wide?.92:1);
+  const r=p.iris*scale*(pop?(wide?.97:1.17):(wide?.92:1));
   const dx=fmt(gaze.x*Math.min(22,w-r*.62)),dy=fmt(gaze.y*Math.min(13,(up+low)*.22)-(lidCover>.2?3:2));
   const shadowDepth=lidCover>.22?up*.16:-up*.16;
   const lidShadow=`<path d="M-90 -90 H90 V${fmt(shadowDepth)} Q${sx(peakPx)} ${fmt(shadowDepth+up*.18)} -90 ${fmt(shadowDepth)}Z" fill="${eyeMix(skin,'#3a2430',.48)}" opacity="${fmt(Math.min(.36,.20+lidCover*.35))}"/>`;
@@ -189,15 +192,16 @@ function premiumEyesSvg(key,style){
 
   const irisGlowArc=`<path d="M${fmt(Number(dx)-r*.66)} ${fmt(Number(dy)+r*.16)} Q${dx} ${fmt(Number(dy)+r*.88)} ${fmt(Number(dx)+r*.66)} ${fmt(Number(dy)+r*.16)} Q${dx} ${fmt(Number(dy)+r*.48)} ${fmt(Number(dx)-r*.66)} ${fmt(Number(dy)+r*.16)}Z" fill="${irisRing}" opacity="${p.irisStyle==='sparkle'?.72:.55}"/>`;
   const ringBand=p.irisStyle==='ringed'?`<circle cx="${dx}" cy="${dy}" r="${fmt(r*.68)}" fill="none" stroke="${irisRing}" stroke-width="${fmt(r*.14)}" opacity=".42"/>`:'';
-  const pupilScale=p.irisStyle==='sharp'?.44:p.irisStyle==='sparkle'?.46:.48;
+  const pupilScale=!pop?(p.irisStyle==='sharp'?.44:p.irisStyle==='sparkle'?.46:.48):p.irisStyle==='sharp'?.53:p.irisStyle==='sparkle'?.60:.58;
   const mainGlint=p.irisStyle==='softDark'
    ?`<circle cx="${fmt(Number(dx)-r*.30)}" cy="${fmt(Number(dy)-r*.32)}" r="${fmt(r*.18)}" fill="#fffdf8" opacity=".88"/>`
-   :`<ellipse cx="${fmt(Number(dx)-r*.31)}" cy="${fmt(Number(dy)-r*.34)}" rx="${fmt(r*.24)}" ry="${fmt(r*.18)}" transform="rotate(-22 ${fmt(Number(dx)-r*.31)} ${fmt(Number(dy)-r*.34)})" fill="#fffdf8"/>`;
+   :`<ellipse cx="${fmt(Number(dx)-r*.31)}" cy="${fmt(Number(dy)-r*.34)}" rx="${fmt(r*(pop?.26:.24))}" ry="${fmt(r*(pop?.23:.18))}" transform="rotate(-22 ${fmt(Number(dx)-r*.31)} ${fmt(Number(dy)-r*.34)})" fill="#fffdf8"/>`;
   const extraGlints=p.irisStyle==='sparkle'
    ?`<circle cx="${fmt(Number(dx)+r*.30)}" cy="${fmt(Number(dy)+r*.29)}" r="${fmt(r*.11)}" fill="#fffdf8" opacity=".86"/><circle cx="${fmt(Number(dx)-r*.02)}" cy="${fmt(Number(dy)-r*.48)}" r="${fmt(r*.065)}" fill="#ffffff" opacity=".82"/>`
-   :`<circle cx="${fmt(Number(dx)+r*.29)}" cy="${fmt(Number(dy)+r*.29)}" r="${fmt(r*.09)}" fill="#fffdf8" opacity=".76"/>`;
-  const irisMarkup=`<circle cx="${dx}" cy="${dy}" r="${fmt(r)}" fill="${irisDark}" stroke="${ink}" stroke-width="${p.irisStyle==='sharp'?2.7:2.3}"/>`+
-   `<circle cx="${dx}" cy="${fmt(Number(dy)+1)}" r="${fmt(r*.84)}" fill="${irisMid}"/>`+
+   :`<circle cx="${fmt(Number(dx)+r*.29)}" cy="${fmt(Number(dy)+r*.29)}" r="${fmt(r*(pop?.12:.09))}" fill="#fffdf8" opacity="${pop?.92:.76}"/>`;
+  const irisLight=pop?`<defs><linearGradient id="${clipId}-iris" x2="0%" y2="100%"><stop stop-color="${irisDark}"/><stop offset=".56" stop-color="${irisMid}"/><stop offset="1" stop-color="${irisRing}"/></linearGradient></defs>`:'';
+  const irisMarkup=irisLight+`<circle cx="${dx}" cy="${dy}" r="${fmt(r)}" fill="${irisDark}" stroke="${ink}" stroke-width="${p.irisStyle==='sharp'?2.7:2.3}"/>`+
+   `<circle cx="${dx}" cy="${fmt(Number(dy)+1)}" r="${fmt(r*.84)}" fill="${pop?`url(#${clipId}-iris)`:irisMid}"/>`+
    irisGlowArc+ringBand+
    `<circle cx="${dx}" cy="${fmt(Number(dy)-.5)}" r="${fmt(r*pupilScale)}" fill="${ink}"/>`+
    mainGlint+extraGlints;
@@ -236,7 +240,7 @@ const inkedEyeStyles={
 };
 // Keep the existing eye anchors so gaze, blinks and profile projection work for each drawing.
 function inkedEyesSvg(key,style,visualStyle){
- if(visualStyle==='premium')return premiumEyesSvg(key,style);
+ if(visualStyle==='premium'||visualStyle==='premiumPop')return premiumEyesSvg(key,style);
  const profile=naturalEyeProfiles[style]||premiumAlmondEye,design=inkedEyeStyles[visualStyle];
  const inkColour=CHARACTER_STYLE_ART[visualStyle].ink;
  const gaze=eyeGaze(key),closed=key==='closed'||key==='blink';

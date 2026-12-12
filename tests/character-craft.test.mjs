@@ -210,7 +210,8 @@ test('new turban silhouettes, profile gap fills, Fifty underscarf, and cloth pat
 test('accessories, hand props, facial details, and eyelash lengths render across all visual styles', () => {
   const ctx = createCharacterContext();
   const styles = vm.runInContext(`Object.keys(CHARACTER_VISUAL_STYLES)`, ctx);
-  assert.equal(styles.length, 7);
+  assert.equal(styles.length, 8);
+  assert.ok(styles.includes('premiumPop'));
 
   for (const styleKey of styles) {
     ctx.state.visualStyle = styleKey;

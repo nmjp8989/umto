@@ -99,12 +99,13 @@ function premiumNoseSvg(key){
    w:5.8
   }
  };
+ const pop=state.visualStyle==='premiumPop';
  const s=shapes[key]||shapes.soft;
  return `<g transform="translate(627 690)" stroke-linecap="round" stroke-linejoin="round">`+
   `<path d="${s.wash}" fill="${shade}" opacity=".28"/>`+
   `<path d="${s.hi}" fill="${light}" opacity=".48"/>`+
   `<path d="${s.nostrils}" fill="${deep}" opacity=".52"/>`+
-  `<path d="${s.line}" fill="none" stroke="${ink}" stroke-width="${s.w}"/></g>`;
+  `<path d="${s.line}" fill="none" stroke="${pop?noseMix(skin,characterStyle().ink,.68):ink}" stroke-width="${pop?s.w*.86:s.w}"/></g>`;
 }
 function storybookNoseSvg(key){
  const skin=state.skinColour||'#efa66a';
@@ -291,7 +292,7 @@ function noseSvg(key){
  const style=globalThis.UmtoCharacterStyles?.normalize(state.visualStyle)||'premium';
  if(style==='storybook')return storybookNoseSvg(key);
  if(style==='farside')return farsideNoseSvg(key);
- if(style==='premium')return premiumNoseSvg(key);
+ if(style==='premium'||style==='premiumPop')return premiumNoseSvg(key);
  const art=globalThis.UmtoArtwork.nose[key]||extraCinematicNoseArt[key]||globalThis.UmtoArtwork.nose.soft;
  if(style==='cinematic'||style==='clearLine')return art;
  const weight=style==='sundayComics'?4:2.5;
