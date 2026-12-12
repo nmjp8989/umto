@@ -1,0 +1,14 @@
+#turnaroundButton,#turnaround button{font:600 14px system-ui;border:1px solid #d9dedf;border-radius:10px;background:#fff;color:#20313c;padding:10px 14px;cursor:pointer}
+#turnaroundButton,#turnaround [data-play]{background:#20313c;color:#fff;white-space:nowrap}
+#turnaround{background:#f7f5ef;color:#20313c;font:16px system-ui;width:min(520px,92vw);height:min(850px,94dvh);padding:0;border:0;border-radius:20px;box-shadow:0 18px 80px #10253340}
+#turnaround[open]{display:flex;flex-direction:column}
+#turnaround::backdrop{background:#10253399}
+#turnaround header,#turnaround footer,#turnaround .turn-controls{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:8px}
+#turnaround .turn-stage{flex:1;min-height:0;touch-action:none;cursor:grab;user-select:none}
+#turnaround .turn-stage:active{cursor:grabbing}
+#turnaround .turn-stage svg{display:block;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden}
+#turnaround input{margin:0 22px;accent-color:#1d6c65;width:auto}
+#turnaround output{font:600 15px system-ui}
+#turnaround [data-play]{min-width:92px}
+#turnaround small{font-size:12px;text-align:center;padding:0 10px 14px;color:#566563}
+@media(max-width:540px){.camera-row:has(#turnaroundButton) .camera-label{display:none}#turnaroundButton{padding:10px 7px;font-size:12px}}
