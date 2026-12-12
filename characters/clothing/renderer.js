@@ -168,7 +168,7 @@ function garmentLegClipPath(seconds=0,view=artworkView(),weight=1,fit=garmentWai
  if(view==='profileLeft'){
   const t=garmentTemplate(),cut=sideGarmentCut(t,state.shirt),short=t.hem<1535,longFlared=cut.flared&&t.hem>=1850;
   const phase=seconds*Math.PI*2/1.2,project=bodySurfaceProjection(view);
-  const y=(short?t.hem-20:longFlared?t.hem-36:1390)+5*Math.sin(phase*2);
+  const y=(short?t.hem-20:longFlared?Math.min(1580,t.hem-36):1390)+5*Math.sin(phase*2);
   const sway=short||longFlared?12*Math.sin(phase):0;
   const front=project(short||longFlared?cut.front:cut.waistFront,y)+sway+15;
   const back=project(short||longFlared?cut.back:cut.backWaist,y)+sway-21;
@@ -382,7 +382,7 @@ function garmentBodiceSvg(){
   return `C${x(195)} 1236 ${x(waist)} ${waistY-36} ${x(waist)} ${waistY} C${x(waist)} ${waistY+64} ${x(half)} ${hem-50} ${x(half)} ${hem}`;
  };
  const left=side(-1),right=side(1,true);
- const body=`M542 1005 C499 1012 434 1017 381 1027 Q347 1032 330 1061 Q326 1069 325 1080 Q370 1142 426 1194 ${left} Q627 ${hem+28} ${627+half} ${hem} ${right} Q884 1142 929 1080 Q928 1069 924 1061 Q907 1032 873 1027 C820 1017 755 1012 712 1005 ${opening}Z`;
+ const body=`M542 1005 C502 1027 432 1026 380 1052 Q342 1068 332 1100 Q375 1131 426 1194 ${left} Q627 ${hem+28} ${627+half} ${hem} ${right} Q879 1131 922 1100 Q912 1068 874 1052 C822 1026 752 1027 712 1005 ${opening}Z`;
  if(d.layeredVest)return punjabiVestKurtaSvg(hem,half);
  const neck='M551 823 H703 C699 888 695 939 699 966 Q701 990 724 1008 L710 1128 H544 L530 1008 Q553 989 555 966 C559 938 555 886 551 823Z';
  let a=rigFill(neck,'url(#skinFill)')+chinNeckShadowSvg(neck,false)+premiumSurface(body,rigCloth(),'premiumBodice');
@@ -604,7 +604,7 @@ function profileShoulderChunniSvg(){
 function punjabiVestKurtaSvg(hem,half){
  const cream=garmentTemplate().sleeveColour;
  const kurta=`M542 1005 Q627 1055 712 1005 L866 1070 L${627+half} ${hem} Q627 ${hem+32} ${627-half} ${hem} L388 1070Z`;
- const vest='M542 1005 Q627 1070 712 1005 Q804 982 866 1024 L827 1215 L857 1485 Q768 1514 650 1505 L627 1418 L605 1505 Q486 1514 397 1485 L427 1215 L388 1024 Q450 982 542 1005Z';
+ const vest='M542 1005 Q627 1070 712 1005 C762 1026 834 1022 883 1066 Q862 1147 827 1215 Q811 1296 857 1485 Q768 1514 650 1505 L627 1418 L605 1505 Q486 1514 397 1485 Q443 1296 427 1215 Q392 1147 371 1066 C420 1022 492 1026 542 1005Z';
  const neck='M535 830 H715 V1030 H535Z';
  let art=rigFill(neck,'url(#skinFill)')+chinNeckShadowSvg(neck,false)+premiumSurface(kurta,cream,'premiumKurta')+rigDetail(`M${627-half} ${hem} Q627 ${hem+32} ${627+half} ${hem} M414 1640 L405 1770 M840 1640 L849 1770`,4)+premiumSurface(vest,rigCloth(),'premiumVest')+rigDetail(vest,5)+rigDetail('M627 1060 V1418 M722 1120 H797 V1185 Q759 1206 722 1185Z M722 1133 H797',3);
  for(let y=1110;y<1430;y+=65)art+=`<circle cx="642" cy="${y}" r="4" fill="#30291c"/>`;

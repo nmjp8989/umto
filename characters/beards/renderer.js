@@ -182,6 +182,17 @@ function styleBeardOverlaySvg(key,mainPathD,colour,profile=false){
  return `<defs><clipPath id="${clipId}"><path d="${mainPathD}"/></clipPath></defs><g data-beard-style="${visual}" clip-path="url(#${clipId})">${inner}</g>`;
 }
 
+// Keep the ears, moustache and mouth in face space. Only the free
+// length below the jaw is fitted to the available chest on short builds.
+function fitBeardLength(art){
+ if(!art||state.framing!=='full'||!fittedFullBeards.has(state.beard))return art;
+ const b=bodyShapeProfile(),style=styleHeadScale(state.visualStyle);
+ const height=b.head*style.h*headPresetSpec(state.head).h*(state.headSize||100)/100;
+ const length=UmtoMotion.clamp((b.height-(b.headDrop||0)/320)/height,.49,1);
+ if(length>=.999)return art;
+ const fit=(x,y)=>({x,y:y<=848?y:848+(y-848)*length});
+ return art.replace(/ d="([^"]+)"/g,(tag,d)=>/[aA]/.test(d)?tag:' d="'+mapRigPath(d,fit)+'"');
+}
 function beardSvg(key,c=state.beardColour){
  if(!key||key==='none')return '';
  const raw=globalThis.UmtoArtwork.beard[key]||'';

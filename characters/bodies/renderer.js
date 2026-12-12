@@ -63,7 +63,7 @@ function bodyHeadOffsetX(view=artworkView(),headWidth=1){
 function bodyShapeX(x,y,profile=false){
  const p=bodyShapeProfile(),anchors=[[830,1],[960,1],[1000,p.shoulder],[1210,p.chest??p.shoulder],[1400,profile?(p.profileWaist??p.waist):p.waist],[1550,p.hip],[2454,p.hip]];
  let width=anchors.at(-1)[1];
- for(let i=1;i<anchors.length;i++)if(y<=anchors[i][0]){const [a,wa]=anchors[i-1],[b,wb]=anchors[i];width=wa+(wb-wa)*Math.max(0,Math.min(1,(y-a)/(b-a)));break;}
+ for(let i=1;i<anchors.length;i++)if(y<=anchors[i][0]){const [a,wa]=anchors[i-1],[b,wb]=anchors[i];width=wa+(wb-wa)*UmtoMotion.smooth((y-a)/(b-a));break;}
  return 627+(x-627)*width;
 }
 function bodyBottomProfile(view=artworkView()){
@@ -76,8 +76,13 @@ function bodyBottomProfile(view=artworkView()){
 function bodyAnkleX(pose=state.pose){return (100+(pose==='wide'?70:pose==='straight'?-15:12))*bodyShapeProfile().hip;}
 
 
-const BODY_RIG=Object.freeze({shoulderX:270,shoulderY:1028,upperArm:230,forearm:228,hipY:1450,kneeY:1830,ankleY:2190});
+const BODY_RIG=Object.freeze({shoulderX:259,shoulderY:1053,upperArm:230,forearm:228,hipY:1450,kneeY:1830,ankleY:2190});
 
+function shoulderSocketX(side){
+ const b=bodyShapeProfile();
+ const extra=UmtoMotion.clamp((b.waist-b.shoulder)*66,0,24);
+ return bodyShapeX(627+side*BODY_RIG.shoulderX,BODY_RIG.shoulderY)+side*extra;
+}
 function bodyCameraX(x,turn){
  const u=x-627,quarter=wovenThreeQuarter();
  return turn?627+turn*52+(quarter?.78:.84)*u-turn*(quarter?.34:.20)*(Math.sqrt(u*u+6400)-80):x;
@@ -163,7 +168,7 @@ function profileArmSvg(side,view){
  const art=rigArmSvg(side,view);
  if(!view.startsWith('profile'))return art;
  const turn=cameraDirections[view];
- const socket=bodyCameraX(bodyShapeX(627+side*BODY_RIG.shoulderX,BODY_RIG.shoulderY),turn);
+ const socket=bodyCameraX(shoulderSocketX(side),turn);
  const target=bodyCameraX(627,turn)+(view==='profileLeft'?64:0)+side*18;
  return `<g transform="translate(${target-socket} 0)">${art}</g>`;
 }

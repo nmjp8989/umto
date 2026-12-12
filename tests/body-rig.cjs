@@ -5,6 +5,9 @@ const {pathToFileURL}=require('node:url');const path=require('node:path');
 await p.addScriptTag({path:path.resolve(__dirname,'chunni-regression.js')});
 await p.addScriptTag({path:path.resolve(__dirname,'../characters/asset-grid-rig.js')});
 const result=await p.evaluate(async()=>{
+  // Explicit woven outfit fixture, independent of the evolving picker catalogue.
+  const woven=scenePreset('sikh-young-woman');
+  premadeCharacters.push({...woven,id:'test-woven',changes:{...woven.changes,shirt:'wovenKameez',bottom:'salwar',headwear:'chunni',chunniStyle:'everyday'}});
   // Premium Toon uses flat fills, hard-edged shadows, and inked expressions.
   const premiumBefore={...state},premiumView=cameraView;
   try{
@@ -301,6 +304,29 @@ const result=await p.evaluate(async()=>{
    if(Math.abs(wrist.y-(mathaGround-23))>12)throw Error('Detached Matha Tek poster lost its planted hands');
   }
  }finally{bowPoster.remove();}
+ // Check every legacy and picker build against both palm targets in Pop.
+ for(const type of new Set([...Object.keys(BODY_PROFILES),...Object.keys(CHARACTER_BASES)])){
+  const actor=newSceneActor('adult-harpreet',970);
+  actor.view='profileLeft';
+  Object.assign(actor.appearance,{bodyType:type,visualStyle:'premiumPop'});
+  const node=createSceneActor(actor,970);
+  sceneWithState(actor,()=>{
+   const neutral=restingBodyPose('front');
+   if(neutral.left[1]<5||neutral.right[1]<5)throw Error('Locked resting elbow '+type);
+   for(const time of [4.2,1.25,4.51,7.1]){
+    const pose=reactionPose('mathaTek',time);
+    if(!pose.matha.fold)setBodyArmPose(restingBodyPose(),{},node.scope);
+    paintCharacterFrame(node,pose);
+    if(/NaN|Infinity/.test(node.svg.outerHTML))throw Error('Invalid frame '+type+' '+time);
+    if(time>=4&&time<4.6){
+     for(const wrist of node.svg.querySelectorAll('[data-rig-wrist]')){
+      const point=new DOMPoint(0,0).matrixTransform(rigLocalMatrix(wrist,node.svg));
+      if(Math.abs(point.y-(mathaGround-23))>3)throw Error('Unplanted palm '+type+' '+point.y);
+     }
+    }
+   }
+  });
+ }
  // Body depth varies with the build, and both cameras use the same head fit.
  const proportions={};
  for(const type of Object.keys(BODY_PROFILES)){
@@ -319,11 +345,11 @@ const result=await p.evaluate(async()=>{
  // The right actor carries one reflection outside those animated layers.
  function comparableLayer(layer,prefix){
   let markup=layer.outerHTML.replaceAll(prefix,'');
-  // Lip clips have unique IDs for every actor and speech cue.
-  for(const clip of layer.querySelectorAll('clipPath[id]')){
-   const id=clip.id.replaceAll(prefix,'');
-   if(/^profile-mouth-\d+$/.test(id))markup=markup.replaceAll(id,'profile-mouth-local');
-  }
+  // The two instances have different serial numbers. Preserve the
+  // order and all references, including the iris gradients and chin clip.
+  const ids=[...layer.querySelectorAll('defs [id]')].map(el=>el.id.replaceAll(prefix,''));
+  const refs=ids.map((id,i)=>[id,id.replace(/-\d+(?=-iris$|$)/,'-local'+i)]);
+  for(const [id,stable] of refs.sort((a,b)=>b[0].length-a[0].length))markup=markup.replaceAll(id,stable);
   return markup;
  }
  for(const [person,part,key,action] of [
@@ -460,7 +486,7 @@ const result=await p.evaluate(async()=>{
  // Idle is an anchored, seekable loop on different builds and camera views.
  for(const [person,view,hair] of [
   ['kid-meher','profileRight','indianSideBraid'],['adult-harpreet','front','crop'],
-  ['sikh-aunty','left','indianWaves'],['kid-meher','front','indianWaves']
+  ['test-woven','left','indianWaves'],['kid-meher','front','indianWaves']
  ]){
   const card=assetGridRig.build(person,'animation','idle','idle',view);
   card.actor.appearance.hair=hair;
@@ -489,7 +515,7 @@ const result=await p.evaluate(async()=>{
   }finally{preview.remove();}
  }
  // The organic poses keep projected area while changing width and height.
- const squash=assetGridRig.build('sikh-aunty','animation','idle','idle','profileRight');
+ const squash=assetGridRig.build('test-woven','animation','idle','idle','profileRight');
  document.body.append(squash.node.svg);
  try{
   for(const action of ['idle','walk','surprise','laugh']){
@@ -511,7 +537,7 @@ const result=await p.evaluate(async()=>{
  }finally{squash.node.svg.remove();}
  // Harjit's new garment has its own cut in every view and keeps custom colours.
  for(const view of ['front','left','right','profileLeft','profileRight']){
-  const actor=newSceneActor('sikh-aunty',973);
+  const actor=newSceneActor('test-woven',973);
   Object.assign(actor,{view,action:'idle'});
   Object.assign(actor.appearance,{shirtColour:'#534f83',headwearColour:'#d8908a',trouserColour:'#e5d9c6'});
   const node=createSceneActor(actor,973);
@@ -550,7 +576,7 @@ const result=await p.evaluate(async()=>{
   });}finally{node.svg.remove();}
  }
  // Each style and border colour work with the same stable attachments.
- const fabricActor=newSceneActor('sikh-aunty',974);
+ const fabricActor=newSceneActor('test-woven',974);
  fabricActor.view='profileRight';
  sceneWithState(fabricActor,()=>{
   const calm=reactionPose('idle',.8);
@@ -573,7 +599,7 @@ const result=await p.evaluate(async()=>{
   }
  });
  // Inspect the actual filled path across descent, contact and recovery.
- const bowCard=assetGridRig.build('sikh-aunty','animation','mathaTek','mathaTek','profileRight');
+ const bowCard=assetGridRig.build('test-woven','animation','mathaTek','mathaTek','profileRight');
  document.body.append(bowCard.node.svg);
  try{sceneWithState(bowCard.actor,()=>{
   const fabric=bowCard.node.layers.headwearFront.querySelector('[data-chunni-fabric]');
@@ -676,7 +702,7 @@ const result=await p.evaluate(async()=>{
    if(pose.some((angle,j)=>Math.abs(angle-next[j])>6))throw Error('Arm snaps during '+key+' at '+i/100);
    if(Math.abs(pose[1])>135||Math.abs(pose[4])>135||Math.abs(pose[2])>38||Math.abs(pose[5])>38)throw Error('Overturned joint during '+key);
   }
-  const rest=[-3,0,0,-3,0,0];
+  const rest=Object.values(restingBodyPose()).flat();
   for(const time of [0,.01,2.99,3.6]){
    if(sample(time).some((angle,j)=>Math.abs(angle-rest[j])>.35))throw Error('Gesture misses resting pose in '+key);
   }
@@ -690,10 +716,11 @@ const result=await p.evaluate(async()=>{
   paintScene(time);
   return scene.nodes.map(node=>node.svg.querySelector('[data-rig-arm="-1"] [data-rig-elbow]').transform.baseVal.getItem(0).angle);
  };
+ const neutral=scene.cast.map(actor=>sceneWithState(actor,()=>restingBodyPose().left[1]));
  const firstTurn=sceneElbows(1),secondTurn=sceneElbows(3.4);
- if(firstTurn[0]>-50||firstTurn[1]!==0||secondTurn[1]>-50||secondTurn[0]!==0)throw Error('A listener gestured during the other speaker’s turn');
+ if(firstTurn[0]>-50||Math.abs(firstTurn[1]-neutral[1])>.001||secondTurn[1]>-50||Math.abs(secondTurn[0]-neutral[0])>.001)throw Error('A listener gestured during the other speaker’s turn');
  for(const time of [2.39,2.41]){
-  if(sceneElbows(time).some(angle=>Math.abs(angle)>1))throw Error('Arms snap at a speaker handoff');
+  if(sceneElbows(time).some((angle,i)=>Math.abs(angle-neutral[i])>1))throw Error('Arms snap at a speaker handoff');
  }
 
  WARDROBE.testDesign={label:'Test',template:'short',neck:'v',pocket:true};state.shirt='testDesign';render();if(!document.querySelector('[data-garment="testDesign"]'))throw Error('Registry addition failed');delete WARDROBE.testDesign;render();if(!document.querySelector('[data-garment="crew"]'))throw Error('Removed design fallback failed');

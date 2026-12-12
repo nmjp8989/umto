@@ -46,7 +46,7 @@ function heldBeat(t,start,peak,release,end){
 // The descent, forehead touch, and return share the same physical floor.
 function animationDuration(key){return key==='idle'?UmtoMotion.idleDuration:key==='mathaTek'?7.2:key==='walk'?1.2:3.6;}
 const bowGarments=new WeakMap();
-function drapeBowGarment(group,pitch,width,height){
+function drapeBowGarment(group,pitch,width,height,spine){
  let fabric=bowGarments.get(group);
  if(!fabric){
   if(!pitch)return;
@@ -62,10 +62,14 @@ function drapeBowGarment(group,pitch,width,height){
  // needs this transition or the square top of the trousers is exposed.
  const waist=profileWaistY();
  const releaseY=Math.min(1490,fabric.hem-8);
+ const offset=spine?rotateForMatha(spine.x,spine.y,-pitch):{x:0,y:0};
  const point=(x,y)=>{
-  const weight=UmtoMotion.smooth((releaseY-y)/(releaseY-1240));
+  const weight=UmtoMotion.smooth((releaseY-y)/(releaseY-(spine?1120:1240)));
   const rotated=bowPoint(627+(x-627)*width,waist+(y-1450)*height,pitch*(weight-1));
-  return {x:627+(rotated.x-627)/width,y:1450+(rotated.y-waist)/height};
+  // Counteract chest translation progressively below the ribs. The hem
+  // remains at the pelvis while the neckline follows the upper spine.
+  return {x:627+(rotated.x-627-offset.x*(1-weight))/width,
+   y:1450+(rotated.y-waist-offset.y*(1-weight))/height};
  };
  for(const [path,d] of fabric.paths)path.setAttribute('d',pitch?mapRigPath(d,point):d);
  for(const [mark,cx,cy] of fabric.marks){
@@ -119,10 +123,11 @@ function poseProfileWaist(torso,pose){
  const motion=waistPitch
   ? `translate(627 1450) scale(${1/width} ${1/height}) rotate(${waistPitch}) scale(${width} ${height}) translate(-627 -1450)`
   : `matrix(${sx} 0 ${slope} ${sy} ${627*(1-sx)-1450*slope} ${-1450*waistBreath})`;
- const placement=matha?`translate(${matha.shift/width} ${matha.drop/height}) `:'';
+ const spine=matha?.placement.spine;
+ const placement=matha?`translate(${(matha.shift+spine.x)/width} ${(matha.drop+spine.y)/height}) `:'';
  group.setAttribute('transform',placement+motion);
  farArm?.setAttribute('transform',placement+motion);
- drapeBowGarment(group,waistPitch,width,height);
+ drapeBowGarment(group,waistPitch,width,height,spine);
  if(matha)supportMathaHands(torso,pose);
 }
 function profileActingPose(key,t,w,p){
@@ -308,16 +313,21 @@ function extendAnimationPose(key,t,w,p,armWeight){
   }
  }
  if(p.arms){
-  let rest=restingBodyPose('front');
+  let rest;
   if(key==='explainHeart'){
    // Keep the supporting hand slightly away from the torso during entry
    // and release too, rather than returning to a hidden far-side pose.
    const chest=(cameraDirections[artworkView()]||0)===-1?'right':'left';
    const offering=chest==='left'?'right':'left';
-   rest={[chest]:[-7,-3,0],[offering]:[-16,-8,-3]};
+   rest=gestureArmsForView({[chest]:[-7,-3,0],[offering]:[-16,-8,-3]});
   }
-  for(const side of ['left','right']) p.arms[side]=blendGestureArm(rest[side],p.arms[side],armWeight);
-  p.arms=gestureArmsForView(p.arms);
+  const targets=gestureArmsForView(p.arms);
+  rest??=restingBodyPose();
+  for(const side of ['left','right']){
+   const [lift,bend,roll]=p.arms[side];
+   const passive=lift===-3&&bend===0&&roll===0;
+   p.arms[side]=passive?rest[side]:blendGestureArm(rest[side],targets[side],armWeight);
+  }
   if(armWeight<.12)p.hands=null;
  }
  return p;
@@ -428,7 +438,11 @@ function poseWalking(seconds,root=document,weight=1){
  // Opposite arm / leg swing in the same projected direction; relaxed elbows.
  for(const arm of root.querySelectorAll('#torso [data-rig-arm]')){
   const side=+arm.dataset.rigArm,g=walkingStep(seconds,side,weight),swing=-g.forward/105;
-  const angles=[-4-(turn?turn*side*11:7)*swing,-9-(turn?turn*side*6:20)*((swing+Math.hypot(swing,.025))*.5),turn?0:3*swing];
+  const rest=relaxedArm(side),profileView=artworkView()==='profileLeft';
+  const phase=seconds*Math.PI*2/1.2,lag=side*Math.cos(phase)*weight;
+  const angles=profileView
+   ? [rest[0]+side*19*swing,rest[1]+side*(5*swing+3*lag),rest[2]-side*4*lag]
+   : [rest[0]-(turn?turn*side*9:3)*swing,rest[1]+3.5*lag-4*swing,rest[2]-3*lag];
   poseRigArm(arm,angles,{pose:'relaxed',view:artworkView()==='profileLeft'||turn&&turn===side?'edge':'back'},turn);
  }
 }

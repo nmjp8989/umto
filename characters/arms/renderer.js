@@ -5,7 +5,7 @@ function longSleevePath(elbow,dimensions=BODY_RIG){
  const angle=elbow*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle);
  const turned=(x,y)=>[x*cos-y*sin,upper+x*sin+y*cos];
  const xy=p=>p.map(n=>n.toFixed(2)).join(' ');
- const joinRadius=46;
+ const joinRadius=44;
  const tangent=Math.tan(Math.min(Math.abs(angle),Math.PI-.001)/2);
  // The inside cloth compresses as the arm folds. The outside stays round.
  const inset=88*Math.tanh(joinRadius*tangent/88);
@@ -18,18 +18,18 @@ function longSleevePath(elbow,dimensions=BODY_RIG){
   const corner=xy([sign*radius,upper-inset]);
   const arc=(to,sweep)=>Math.abs(elbow)<.001?'L'+xy(to):'A'+joinRadius+' '+joinRadius+' 0 0 '+sweep+' '+xy(to);
   return {
-   entry:xy(entry),exit:xy(exit),shoulder:xy([sign*58,entry[1]-42]),
+   entry:xy(entry),exit:xy(exit),shoulder:xy([sign*53,entry[1]-48]),
    forward:outside?arc(exit,elbow>0?1:0):'Q'+corner+' '+xy(exit),
    reverse:outside?arc(entry,elbow>0?0:1):'Q'+corner+' '+xy(entry),
-   forearm:xy(turned(sign*42,turnAt+43)),wrist:xy(turned(sign*36,fore-52)),
+   forearm:xy(turned(sign*50,turnAt+43)),wrist:xy(turned(sign*34,fore-59)),
    cuff:xy(turned(sign*35,fore-5))
   };
  }
  const a=edge(1),b=edge(-1);
  return 'M-63 54 C-61 21 -33 -1 -6 2 C28 6 53 30 60 64'+
-  'C64 104 '+a.shoulder+' '+a.entry+a.forward+'C'+a.forearm+' '+a.wrist+' '+a.cuff+
+  'C67 110 '+a.shoulder+' '+a.entry+a.forward+'C'+a.forearm+' '+a.wrist+' '+a.cuff+
   'Q'+xy(turned(0,fore+3))+' '+b.cuff+'C'+b.wrist+' '+b.forearm+' '+b.exit+b.reverse+
-  'C'+b.shoulder+' -64 107 -63 54Z';
+  'C'+b.shoulder+' -67 116 -63 54Z';
 }
 function handStyleAccent(styleKey=normalizeVisualStyle(state.visualStyle),ink=characterStyle().ink||'#261d19'){
  if(styleKey==='storybook')return {d:'M-17 4 Q-4 14 14 7 Q10 28 -4 34 Q-18 28 -17 4Z',fill:'#a65745',stroke:'none',strokeWidth:'0',opacity:'.16'};
@@ -40,7 +40,7 @@ function handStyleAccent(styleKey=normalizeVisualStyle(state.visualStyle),ink=ch
 }
 function rigArmSvg(side,view=artworkView()){
  const turn=cameraDirections[view]||0,far=turn&&side===turn;
- const x=bodyCameraX(bodyShapeX(627+side*BODY_RIG.shoulderX,BODY_RIG.shoulderY),turn);
+ const x=bodyCameraX(shoulderSocketX(side),turn);
  const t=garmentTemplate(),fabric=t.sleeveColour||rigCloth(),profile=view==='profileLeft';
  const cloth=profile?bodyShade(fabric,far?.16:.055):fabric;
  const sleeveId='premiumSleeve-'+(side<0?'left':'right'),sleeveStyle=premiumFabricStyle(sleeveId,cloth);
@@ -53,7 +53,7 @@ function rigArmSvg(side,view=artworkView()){
  const handInk=style.ink||'#261d19',handWidth=style.outline.handDetail??3.8;
  const accent=handStyleAccent(styleKey,handInk);
  const sleeveBase=t.sleeve*upper-12;
- const upperSkin=t.sleeve===0?socket:`M-45 ${sleeveBase} Q0 ${sleeveBase-15} 48 ${sleeveBase} C51 ${sleeveBase+14} 46 209 43 222 Q40 247 0 249 Q-41 245 -43 225Z`;
+ const upperSkin=t.sleeve===0?socket:`M-45 ${sleeveBase} Q0 ${sleeveBase-15} 48 ${sleeveBase} C55 ${sleeveBase+24} 47 194 42 222 Q37 246 0 249 Q-40 245 -43 225 Q-52 ${(sleeveBase+225)/2} -45 ${sleeveBase}Z`;
  const skin=`<g filter="url(#armInk)">${t.sleeve===1?'':rigFill(upperSkin,'url(#skinFill)')}
   <g transform="translate(0 ${upper})"><g data-rig-elbow><g transform="translate(0 ${fore})"><g data-rig-wrist>
   <g data-hand-action display="inline"><g data-action-hand="relaxed" data-hand-surface="${hand.view}" transform="scale(${hand.width} 1)">
@@ -88,6 +88,17 @@ function rigArmSvg(side,view=artworkView()){
  return `<g data-rig-arm="${side}"${t.sleeve===1?' data-long-sleeve=""':''} transform="translate(${x} ${BODY_RIG.shoulderY+(far?-9:0)}) scale(${side*(far?(wovenThreeQuarter(view)?.73:.82):1)*bodyShapeProfile().arm} 1)"><g data-rig-shoulder>${t.sleeve>0?premiumFabricDefs(sleeveId,cloth,side<0):''}${skin}${sleeve}${wristOverlay}</g></g>`;
 }
 
+// Target is relative to the shoulder in the arm's own coordinate space.
+// Keep a stable elbow branch when the target crosses the centreline.
+function solveArmTarget(x,y,side,palm){
+ const a=BODY_RIG.upperArm-48,b=BODY_RIG.forearm,span=Math.hypot(x,y);
+ const limit=a+b-2,degrees=180/Math.PI;
+ const distance=UmtoMotion.clamp(Math.min(span,limit)-15*Math.log1p(Math.exp(-Math.abs(span-limit)/15)),70,limit);
+ const flex=side*Math.acos(UmtoMotion.clamp((distance**2-a*a-b*b)/(2*a*b),-1,1));
+ const lift=(Math.atan2(-x,y)-Math.atan2(b*Math.sin(flex),a+b*Math.cos(flex)))*degrees;
+ const wrap=angle=>((angle+540)%360)-180;
+ return {angles:[wrap(lift),flex*degrees,wrap(palm-lift-flex*degrees)],reach:UmtoMotion.clamp(span/distance,1,1.115)};
+}
 function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  const roll=angles[2]+(spec.roll||0);
  // Match forward reach to the build’s arm length as the elbow unfolds.
@@ -161,15 +172,42 @@ function gestureArmsForView(poses,view=artworkView()){
  }
  return {left:project(poses.left,-1),right:project(poses.right,1)};
 }
+// Fit a hanging arm to the ribs and hip instead of rotating both bones
+// as a straight rod. Angles are local to the mirrored shoulder socket.
+function relaxedArm(side,view=artworkView()){
+ const build=bodyShapeProfile(),turn=cameraDirections[view]||0;
+ const {upperArm,forearm}=BODY_RIG;
+ if(view.startsWith('profile')){
+  const sign=-turn*side;
+  return [sign*(side===turn?-4:-9),sign*19,-sign*6];
+ }
+ const socket=shoulderSocketX(1)-627;
+ const ribs=bodyShapeX(627+205,1290)-627;
+ const hip=Math.max(bodyBottomProfile(view).hip,bodyShapeX(846,1450)-627);
+ const clearance=Math.max(ribs+75*build.arm,hip+43*build.arm);
+ const elbow=UmtoMotion.clamp((clearance-socket)/build.arm,26,53);
+ const hand=UmtoMotion.clamp((hip+56*build.arm-socket)/build.arm,-10,elbow-14);
+ const degrees=(dx,length)=>Math.asin(dx/length)*180/Math.PI;
+ const lift=-degrees(elbow,upperArm-48),bend=degrees(elbow-hand,forearm);
+ const depth=turn===side?2:0;
+ return [lift-depth+side*.65,bend-lift,-bend*.78+side*1.5];
+}
 function restingBodyPose(view=artworkView()){
- const poses={left:[-3,0,0],right:[-3,0,0]};
+ const poses={left:relaxedArm(-1,'front'),right:relaxedArm(1,'front')};
  if(state.pose==='hip')poses.right=[-18,95,15];
  const p={rest:[-3,0,0],explain:[-33,-89,-8],present:[-36,-77,-10],point:[-51,-42,3],wave:[-45,-99,10]};
  const propActive=state.handProp&&state.handProp!=='none';
  const activeArm=(view==='profileLeft'&&propActive)?'right':(state.gestureSide===1?'right':'left');
  if(state.armPose!=='rest')poses[activeArm]=p[state.armPose]||p.rest;
  else if(propActive)poses[activeArm]=p.present;
- return gestureArmsForView(poses,view);
+ const result=gestureArmsForView(poses,view);
+ if(view.startsWith('profile')){
+  for(const key of ['left','right']){
+   if(key===activeArm&&(propActive||state.armPose!=='rest')||key==='right'&&state.pose==='hip')continue;
+   result[key]=relaxedArm(key==='left'?-1:1,view);
+  }
+ }
+ return result;
 }
 function armGestureWeight(time,end){
  const ease=value=>{
@@ -185,7 +223,7 @@ function blendGestureArm(rest,goal,weight){
 }
 function poseTalkingArms(ms=0,duration=0,root=svg){
  if(root.dataset.animationFrame==='bust'){setBodyArmPose({left:[-3,0,0],right:[-3,0,0]}, {}, root);return;}
- const p=restingBodyPose('front');
+ const p=restingBodyPose();
  const profile=cameraView.startsWith('profile');
  const near=artworkView()==='profileLeft'?'right':'left';
  const propActive=state.handProp&&state.handProp!=='none';
@@ -194,11 +232,11 @@ function poseTalkingArms(ms=0,duration=0,root=svg){
  if(duration>0&&state.talkGestures&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   lift=armGestureWeight(ms/1000,duration/1000);
   const gesture=[-30+4*Math.sin(ms/500),-80+7*Math.sin(ms/420),-5+7*Math.sin(ms/395)];
-  p[which]=blendGestureArm(p[which],gesture,lift);
+  p[which]=blendGestureArm(p[which],gestureArmsForView({left:gesture,right:gesture})[which],lift);
  }
  const hands=state.handPose!=='auto'?{[which]:{pose:state.handPose,view:state.handSurface==='auto'?'palm':state.handSurface}}:state.armPose==='point'?{[which]:{pose:'point',view:'palm'}}:state.armPose==='wave'?{[which]:{pose:'wave',view:'palm'}}:(lift>.13||['explain','present'].includes(state.armPose)||propActive)?{[which]:{pose:'palmUp',view:'up'}}:{};
  if(state.handSurface!=='auto'){hands[which]={pose:hands[which]?.pose||'relaxed',view:state.handSurface};}
- setBodyArmPose(gestureArmsForView(p),hands,root);
+ setBodyArmPose(p,hands,root);
 }
-function armRigSnapshot(){return {version:4,proportions:bodyShapeProfile(),coordinateSpace:'nested local joint coordinates',body:BODY_RIG,garment:garmentDesign(),pose:restingBodyPose()};}
+function armRigSnapshot(){return {version:5,proportions:bodyShapeProfile(),coordinateSpace:'nested local joint coordinates',body:BODY_RIG,garment:garmentDesign(),pose:restingBodyPose()};}
 

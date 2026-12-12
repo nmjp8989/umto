@@ -7,13 +7,22 @@ function rotateForMatha(x,y,angle){
  const a=angle*toRadians;
  return {x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)};
 }
+// Two spinal links share the hip pivot. Express the rib cage as a
+// correction to its former rigid transform so clothing and sockets agree.
+function mathaSpine(pitch,pivot,waist){
+ const lower=(pivot-waist)*.38;
+ const pelvis=rotateForMatha(0,lower,pitch*.74);
+ const rigid=rotateForMatha(0,lower,pitch);
+ return {x:pelvis.x-rigid.x,y:pelvis.y-rigid.y};
+}
 function solveMathaPitch(pivot,waist,kneelingDrop,coverPoints=[]){
  const preset=headPresets[state.head]||headPresets.balanced;
  const fit=.94*bodyShapeProfile().head*Math.max(75,Math.min(103,state.headSize??100))/100;
- const points=[{x:bodyHeadOffsetX()-154*preset.w*fit,y:-10-385*preset.h*fit},...coverPoints];
+ const head=styleHeadScale(state.visualStyle);
+ const points=[{x:bodyHeadOffsetX()-154*preset.w*fit*head.w,y:-10-385*preset.h*fit*head.h},...coverPoints];
  const heightAt=angle=>{
   const leading=Math.max(...points.map(p=>rotateForMatha(p.x,p.y,angle-9).y));
-  return waist+kneelingDrop+rotateForMatha(0,pivot-waist,angle).y+leading;
+  return waist+kneelingDrop+mathaSpine(angle,pivot,waist).y+rotateForMatha(0,pivot-waist,angle).y+leading;
  };
  let low=-160,high=0;
  for(let i=0;i<16;i++){
@@ -22,24 +31,33 @@ function solveMathaPitch(pivot,waist,kneelingDrop,coverPoints=[]){
  }
  return high;
 }
-function mathaHeadPlacement({bow,pivot,waist,drop,shift},endPitch){
+// Sample independent joint curves directly in seconds. No accumulated
+// velocity or previous frame is required when the timeline is scrubbed.
+function mathaBeat(t,start,peak,release,end){
+ const ease=x=>{x=UmtoMotion.clamp(x);return x*x*x*(10+x*(6*x-15));};
+ return ease((t-start)/(peak-start))*(1-ease((t-release)/(end-release)));
+}
+function mathaHeadPlacement({bow,pivot,waist,drop,shift,nod},endPitch){
  const waistPitch=endPitch*bow,neck=rotateForMatha(0,pivot-waist,waistPitch);
- return {x:neck.x+shift,y:waist+drop+neck.y-pivot,angle:waistPitch-9*bow,waistPitch};
+ const spine=mathaSpine(waistPitch,pivot,waist);
+ return {spine,x:neck.x+shift+spine.x,y:waist+drop+neck.y+spine.y-pivot,angle:waistPitch-9*bow-nod,waistPitch};
 }
 function mathaTekPose(t,p){
- const fold=heldBeat(t,.20,1.90,5.63,6.94);
- // Lean as the knees bend, then deepen the bow over the planted hands.
- const lean=heldBeat(t,.27,1.65,5.35,6.75);
- const deepBow=heldBeat(t,1.85,3.85,4.65,5.68);
- const bow=.18*lean+.82*deepBow;
- const support=heldBeat(t,1.12,3.15,4.94,5.78);
+ const fold=mathaBeat(t,.15,1.96,5.48,7.02);
+ const lean=mathaBeat(t,.03,1.17,5.98,7.02);
+ const settle=mathaBeat(t,1.07,1.85,5.6,6.16);
+ const deep=mathaBeat(t,1.69,3.91,4.62,5.92);
+ const bow=.26*lean-.12*settle+.86*deep;
+ const support=mathaBeat(t,.56,3.03,5.02,6.68);
+ const nod=(8*lean+5*settle)*(1-deep);
  const pivot=bodyHeadPivot(),waist=profileWaistY(),kneelingDrop=bodyHeight()*438;
- const drop=kneelingDrop*fold,shift=18*fold;
+ // Sit the hips toward the heels, then transfer weight toward the palms.
+ const drop=kneelingDrop*fold,shift=fold*(18+bodyHeight()*(58*settle-36*lean)*(1-deep));
  const endPitch=bow?solveMathaPitch(pivot,waist,kneelingDrop):0;
- const phase={bow,pivot,waist,kneelingDrop,fold,support,drop,shift,endPitch};
+ const phase={bow,pivot,waist,kneelingDrop,fold,support,drop,shift,endPitch,nod,deep};
  const placement=mathaHeadPlacement(phase,endPitch);
- return Object.assign(p,placement,{eyes:bow>.93?'closed':'open',gazeY:72*support,
-  postureOffset:drop,matha:{...phase,placement}});
+ return Object.assign(p,placement,{eyes:'open',blink:mathaBeat(t,2.45,2.83,5.17,5.55),
+  gazeY:72*lean,postureOffset:drop,matha:{...phase,placement}});
 }
 const mathaHeadwearFit=new WeakMap();
 function fitMathaHeadwear(p,front){
@@ -68,20 +86,36 @@ function fitMathaHeadwear(p,front){
  p.waistPitch=placement.waistPitch;
  p.matha={...phase,placement,endPitch:fit.pitch};
 }
-const mathaShoePoints=new Map();
-function mathaShoeSupport(shoe,jutti){
- if(!mathaShoePoints.has(jutti)){
+const mathaShoePoints=new WeakMap();
+function mathaShoeSupport(shoe){
+ if(!mathaShoePoints.has(shoe)){
   const points=[];
   for(const path of shoe.querySelectorAll('path[fill]:not([fill="none"])')){
    const length=path.getTotalLength();
    for(let i=0;i<64;i++)points.push(path.getPointAtLength(length*i/64));
   }
-  mathaShoePoints.set(jutti,points);
+  mathaShoePoints.set(shoe,points);
  }
- return mathaShoePoints.get(jutti);
+ return mathaShoePoints.get(shoe);
+}
+// Round the ends along the bone tangent. Adjacent pieces overlap at
+// the same kneecap, so the joint can fold without a pinched inside edge.
+function mathaLimb(start,end,top,bottom,belly){
+ const dx=end.x-start.x,dy=end.y-start.y,length=Math.hypot(dx,dy)||1;
+ const at=(along,across)=>[start.x+(dx*along+dy*across)/length,
+  start.y+(dy*along-dx*across)/length].map(n=>n.toFixed(2)).join(' ');
+ return `M${at(0,top)} C${at(length*.32,top+belly)} ${at(length*.72,bottom+belly*.46)} ${at(length,bottom)}
+ A${bottom} ${bottom} 0 0 1 ${at(length,-bottom)}
+ C${at(length*.68,-bottom-belly*.65)} ${at(length*.36,-top-belly*.38)} ${at(0,-top)}
+ A${top} ${top} 0 0 1 ${at(0,top)}Z`;
 }
 function paintMathaLegs(torso,{fold,drop,shift}){
  const lower=torso.querySelector('[data-lower-body]');
+ const shadow=torso.querySelector('[data-ground-shadow]');
+ if(shadow){
+  if(fold)shadow.setAttribute('transform',`translate(580 0) scale(${1+fold*.34} 1) translate(-580 0)`);
+  else shadow.removeAttribute('transform');
+ }
  if(!lower)return;
  let legs=lower.querySelector('[data-matha-legs]');
  const clip=torso.querySelector('[data-leg-occlusion]');
@@ -101,28 +135,46 @@ function paintMathaLegs(torso,{fold,drop,shift}){
   legs=document.createElementNS(torso.namespaceURI,'g');legs.dataset.mathaLegs='';
   // Cancel the standing rig's shin foreshortening. Work in hip-to-floor units.
   legs.setAttribute('transform','translate(0 1450) scale(1 1.08695652173913) translate(0 -1450)');
-  legs.innerHTML=[-1,1].map(side=>`<g data-matha-leg="${side}">
-   <path fill="none" stroke="#292528" stroke-opacity=".72" stroke-linecap="round" stroke-linejoin="round"/>
-   <path fill="none" stroke="${bodyShade(skin?state.skinColour:state.trouserColour,side<0?.24:.02)}" stroke-linecap="round" stroke-linejoin="round"/>
-   <g data-matha-shoe>${sideShoeSvg(garmentDesign().jutti)}</g></g>`).join('');
+  legs.innerHTML=[-1,1].map(side=>{
+   const tint=colour=>bodyShade(colour,side<0?.18:.02);
+   const colour=tint(skin?state.skinColour:state.trouserColour);
+   return `<g data-matha-leg="${side}" fill="${colour}">
+    <path data-thigh=""/><path data-calf=""/>
+    ${cut.length?`<path data-shorts fill="${tint(state.trouserColour)}"/>`:''}
+    <g data-matha-shoe>${sideShoeSvg(garmentDesign().jutti)}</g></g>`;
+  }).join('');
   lower.append(legs);
  }
- const radius=Math.max(34,cut.knee*.67),jutti=Boolean(garmentDesign().jutti);
+ const radius=Math.max(34,cut.knee*.67);
  for(const leg of legs.children){
-  const side=Number(leg.dataset.mathaLeg),offset=side<0?19:-13;
+  const side=Number(leg.dataset.mathaLeg);
+  const origin=bodyCameraX(627,-1);
+  const lateral=(bodyCameraX(627+side*cut.hip,-1)-origin)/cut.hip;
+  const offset=UmtoMotion.mix(lateral*bodyAnkleX()*.56,side<0?19:-13,fold);
   const hip={x:610+offset+shift/bodyViewScale(),y:1450+drop/bodyHeight()};
-  const knee={x:UmtoMotion.mix(619,455,fold)+offset,y:UmtoMotion.mix(1810,mathaGround-radius-1,fold)};
-  const shoeHeight=.83*fit.foot,shoeWidth=.86*fit.foot;
+  // The knees travel forward before the hips settle. Stagger the two
+  // sides slightly while preserving both contact poses.
+  const roll=fold+side*.042*Math.sin(Math.PI*fold);
+  const arc=Math.sin(Math.PI*roll);
+  const knee={x:UmtoMotion.mix(origin,455,roll)+offset-100*arc,
+   y:UmtoMotion.mix(1800,mathaGround-radius-4,roll)+38*arc};
+  const shoeHeight=UmtoMotion.mix(.92*Math.max(1,fit.foot/fit.height),.83*fit.foot,roll);
+  const shoeWidth=UmtoMotion.mix(Math.abs(lateral),.86,roll)*fit.foot;
   // Roll over the toe as the heel lifts. Rotating preserves the shoe width
   // through the kneeling transition and keeps its lowest point on the floor.
-  const shoe=leg.querySelector('[data-matha-shoe]'),shoePitch=-168*fold;
+  const shoe=leg.querySelector('[data-matha-shoe]'),shoePitch=-155*UmtoMotion.smooth(roll*.95);
   const a=shoePitch*toRadians,sin=Math.sin(a),cos=Math.cos(a);
-  const shoeDepth=Math.max(...mathaShoeSupport(shoe,jutti).map(p=>-p.x*shoeWidth*sin+p.y*shoeHeight*cos));
-  const ankle={x:UmtoMotion.mix(614,823,fold)+offset,y:mathaGround-shoeDepth};
-  const start=`M${hip.x} ${hip.y} Q${hip.x-54*fold} ${(hip.y+knee.y)/2} ${knee.x} ${knee.y}`;
-  const d=start+` Q${knee.x+51*fold} ${knee.y+26*fold} ${ankle.x} ${ankle.y}`;
-  for(const [index,path] of [...leg.querySelectorAll(':scope > path')].entries()){
-   path.setAttribute('d',d);path.setAttribute('stroke-width',2*radius+(index===0?7:0));
+  const shoeDepth=Math.max(...mathaShoeSupport(shoe).map(p=>-p.x*shoeWidth*sin+p.y*shoeHeight*cos));
+  const ankle={x:UmtoMotion.mix(origin,823,roll)+offset+22*arc,y:mathaGround-shoeDepth};
+  const thigh=Math.max(radius*1.17,Math.min(cut.hip*.45,96));
+  const cuff=Math.min(radius*.91,cut.cuff*.77,Math.max(18,shoeDepth-3));
+  leg.querySelector('[data-thigh]').setAttribute('d',mathaLimb(hip,knee,thigh,radius,9));
+  leg.querySelector('[data-calf]').setAttribute('d',mathaLimb(knee,ankle,radius,cuff,15));
+  const shorts=leg.querySelector('[data-shorts]');
+  if(shorts){
+   const fraction=UmtoMotion.clamp(cut.length/400,.25,.85);
+   const hem={x:UmtoMotion.mix(hip.x,knee.x,fraction),y:UmtoMotion.mix(hip.y,knee.y,fraction)};
+   shorts.setAttribute('d',mathaLimb(hip,hem,thigh+4,radius+10,12));
   }
   UmtoMotion.attr(shoe,'transform',`translate(${ankle.x} ${ankle.y}) rotate(${shoePitch}) scale(${-shoeWidth} ${shoeHeight})`);
  }
@@ -139,29 +191,33 @@ function supportMathaHands(torso,p){
   arm.dataset.mathaSocket||=arm.getAttribute('transform');
   // Restore the reach lost to the narrow side projection when weight goes
   // onto the hands. The socket and wrist solve share this space.
-  arm.setAttribute('transform',arm.dataset.mathaSocket+` scale(${UmtoMotion.mix(1,1.12/bodyShapeProfile().profileDepth,weight)} 1)`);
+  arm.setAttribute('transform',arm.dataset.mathaSocket+` scale(${UmtoMotion.mix(1,(side<0?1.32:1.12)/bodyShapeProfile().profileDepth,weight)} 1)`);
   const matrix=rigLocalMatrix(arm,facing),toArm=matrix.inverse();
   const shoulder=new DOMPoint(0,48).matrixTransform(matrix);
   const waistX=627+p.matha.shift,waistY=profileWaistY()+p.matha.drop;
-  const endShoulder=rotateForMatha(shoulder.x-waistX,shoulder.y-waistY,p.matha.endPitch-p.waistPitch);
-  const reachX=waistX+endShoulder.x-63+side*16;
+  const {spine}=p.matha.placement;
+  const endSpine=mathaSpine(p.matha.endPitch,p.matha.pivot,p.matha.waist);
+  const endShoulder=rotateForMatha(shoulder.x-waistX-spine.x,shoulder.y-waistY-spine.y,p.matha.endPitch-p.waistPitch);
+  const reachX=627+18+endSpine.x+endShoulder.x-63+side*16;
   const goal=new DOMPoint(reachX,mathaGround-23).matrixTransform(toArm);
-  const x=goal.x,y=goal.y-48,a=BODY_RIG.upperArm-48,b=BODY_RIG.forearm;
-  const distance=UmtoMotion.clamp(Math.hypot(x,y),90,a+b-2);
-  const flex=Math.acos(UmtoMotion.clamp((distance**2-a*a-b*b)/(2*a*b),-1,1));
   const forward=new DOMPoint(-1,0).matrixTransform(toArm);
   const origin=new DOMPoint(0,0).matrixTransform(toArm);
   const palm=Math.atan2(origin.x-forward.x,forward.y-origin.y)/toRadians;
-  const solve=bend=>{
-   const lift=(Math.atan2(-x,y)-Math.atan2(b*Math.sin(bend),a+b*Math.cos(bend)))/toRadians;
-   const elbow=bend/toRadians;
-   return [((lift+540)%360)-180,elbow,((palm-lift-elbow+540)%360)-180];
-  };
-  // Pick the elbow branch by mirrored arm side. A cost comparison can
-  // change branches between frames even though the target did not move.
-  const angles=solve(side*flex);
-  const shoulderAngle=UmtoMotion.mix(side*-4,angles[0],weight);
-  poseRigArm(arm,[shoulderAngle,angles[1]*weight,angles[2]*weight],
-   {pose:weight>.28?'open':'relaxed',view:'edge'},-1,false);
+  const {angles,reach}=solveArmTarget(goal.x,goal.y-48,side,palm);
+  const rest=relaxedArm(side,'profileLeft');
+  const lead=1-(1-weight)**1.45;
+  const prepare=4*weight*(1-weight);
+  const shoulderAngle=UmtoMotion.mix(rest[0],angles[0],lead)+side*prepare*7;
+  const bend=UmtoMotion.mix(rest[1],angles[1],weight)+side*prepare*17;
+  const wrist=UmtoMotion.mix(rest[2],angles[2],weight*weight);
+  poseRigArm(arm,[shoulderAngle,bend,wrist],
+   {pose:weight>.58?'open':'relaxed',view:'edge'},-1,false);
+  // A small amount of foreshortening is released as the palm takes
+  // weight. The shoulder remains fixed even on narrow projected builds.
+  const extension=1+(reach-1)*UmtoMotion.smooth((p.matha.deep-.49)/.42);
+  if(extension!==1){
+   const shoulderJoint=arm.querySelector('[data-rig-shoulder]');
+   shoulderJoint.setAttribute('transform',`translate(0 48) scale(${extension}) translate(0 -48) `+shoulderJoint.getAttribute('transform'));
+  }
  }
 }

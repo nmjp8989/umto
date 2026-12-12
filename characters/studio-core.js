@@ -345,6 +345,7 @@ function cameraMarkup(id,original,view=artworkView()){
   if(art!==null)return art?fittedHeadSvg(id,adjustedFeatureSvg(id,'<g transform="translate(1254 0) scale(-1 1)">'+headSilhouetteInk(id,art)+'</g>',view),undefined,undefined,view):'';
  }
  if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(headSilhouetteInk(id,original),view);
+ if(id==='beardGroup'&&view!=='profileLeft')original=fitBeardLength(original);
  const source=view==='profileLeft'?original:headSilhouetteInk(id,original);
  const projected=projectCameraMarkup(id,source,view);
  return fittedHeadSvg(id,adjustedFeatureSvg(id,view==='profileLeft'?headSilhouetteInk(id,projected):projected,view),undefined,undefined,view);
@@ -678,7 +679,7 @@ function profileLayer(id,original){
  case 'glassesGroup': return place(750,.65,548,eye(original))+reflect('<path d="M706 600 L548 639" fill="none" stroke="'+(state.glassesColour||'#443b38')+'" stroke-width="'+(8*(characterStyle().glasses?.strokeScale||1)).toFixed(2)+'" stroke-linecap="round"/>');
  case 'mouthGroup': return clipped(profileMouthSvg());
  case 'moustacheGroup': return clipped(profileMoustacheSvg(state.moustache,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t));
- case 'beardGroup': return reflect(profileBeardSvg(state.beard,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t));
+ case 'beardGroup': return reflect(fitBeardLength(profileBeardSvg(state.beard,undefined,liveMouthCue.key,liveMouthCue.from,liveMouthCue.t)));
  default:
   if(id==='frontHair')return place(614,.83,627,`<g transform="translate(0 -45)">${original}</g>`);
   return place(614,.83,627,original);
