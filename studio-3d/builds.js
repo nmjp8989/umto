@@ -1,4 +1,4 @@
-import {femaleBuilds} from './simran.js?v=7';
+import {femaleBuilds} from './simran.js?v=8';
 import * as T from './vendor/three.module.min.js';
 
 // Lengths pivot at the hips and shoulders. Widths are independent so a

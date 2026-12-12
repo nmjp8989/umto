@@ -1,8 +1,8 @@
-import {portrait,jhumka} from './portrait.js';
-import {coiffure,chunni} from './drape.js?v=7';
+import {portrait,jhumka} from './portrait.js?v=8';
+import {coiffure,chunni} from './drape.js?v=8';
 import {beardLayers,moustacheLayers} from './hair.js';
 import * as T from './vendor/three.module.min.js';
-import {mouth,eyePair} from './features.js?v=7';
+import {mouth,eyePair} from './features.js?v=8';
 import {solveFace,clamp} from './acting.js';
 import {group,oval,loft,stroke,shade} from './geometry.js?v=3';
 
@@ -92,19 +92,22 @@ function skinMotion(face,c){
     const bridge=front*Math.exp(-((x/.22)**2+(y/.29)**2));
     const chin=clamp((-y-.48)*2.3)*front;
     const muzzle=front*Math.exp(-((x/.35)**2+((y+.64)/.22)**2));
+    // Recess the face behind the lip opening. Weight peaks behind the
+    // lower teeth and falls to zero before the corners and chin.
+    const cavity=c.female?front*Math.exp(-(((x/.314)**4)+((y+.652)/.149)**4)):0;
     const side=x>0?1:0;
     const temple=front*Math.exp(-(((Math.abs(x)-.88)/.27)**2+((y-.23)/.49)**2));
     const browShadow=T.MathUtils.smoothstep(y,.39,.88);
     const socket=c.female?front*Math.exp(-(((Math.abs(x)-.452)/.34)**2+((y-.19)/.188)**2)):0;
     const underNose=c.female?front*Math.exp(-((x/.189)**2+((y+.335)/.052)**2)):0;
-    base.clone().lerp(warm,cheek*(c.female?.43:.34)+bridge*.11+temple*.08)
-      .multiplyScalar(1-.14*browShadow-.06*temple-.32*socket-.25*underNose).toArray(colors,3*i);
+    base.clone().lerp(warm,cheek*.34+bridge*.11+temple*.08)
+      .multiplyScalar(1-.14*browShadow-.06*temple-.44*socket-.2*underNose).toArray(colors,3*i);
     if(z<0)return;
     return (f,p,i,x,y,z)=>{
       const lift=f.sides[side].cheek;
       p.setXYZ(i,x*(1+cheek*(.036*lift+.078*(c.cheekbones||0))),
         y+(c.female?.042:.089)*cheek*lift-.155*chin*f.open,
-        z+(c.female?.021:.047)*cheek*lift-.046*chin*f.open+(c.female?.022:.049)*muzzle);
+        z+(c.female?.021:.047)*cheek*lift-.046*chin*f.open+(c.female?.019:.049)*muzzle-cavity*(.017+.063*f.open));
     };
   });
   face.geometry.setAttribute('color',new T.BufferAttribute(colors,3));

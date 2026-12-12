@@ -6,11 +6,12 @@ export function shadeCharacter(root,soft=false){
   root.traverse(item=>{
     if(!item.isMesh)return;
     const name=item.parent.name;
-    const fabric=item.name!=='arm skin'&&['kameez','chunni','parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(name);
+    const fabric=!item.name.endsWith(' skin')&&['kameez','chunni','parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(name);
     const material=item.material;
     const skin=item.geometry.hasAttribute('skinRest');
+    const neck=item.name==='neck skin';
     const stitched=item.geometry.hasAttribute('woven');
-    material.customProgramCacheKey=()=>(soft?'portrait-':'')+(skin?'skin':stitched?'embroidery':fabric?'fabric':'paint');
+    material.customProgramCacheKey=()=>(soft?'portrait-':'')+(neck?'neck':skin?'skin':stitched?'embroidery':fabric?'fabric':'paint');
     material.onBeforeCompile=shader=>{
       if(stitched)shader.uniforms.thread={value:material.userData.thread};
       const source=skin?'skinRest':stitched?'woven':'position';
@@ -33,6 +34,9 @@ export function shadeCharacter(root,soft=false){
           vec3 silk=diffuseColor.rgb*fill*(1.-.14*rim);
           silk+=vec3(.075,.043,.024)*edge*smoothstep(-.6,.2,lightness);
           outgoingLight=mix(silk,outgoingLight,.135);`:''}
+        ${neck?`
+          float underJaw=smoothstep(6.26,6.91,localPos.y);
+          outgoingLight*=mix(vec3(.92,.86,.81),vec3(.53,.38,.33),underJaw);`:''}
         ${skin?`
           // Soft flecks of pigment, filtered away at full-body distances.
           vec3 q=localPos*vec3(167.,184.,153.);
@@ -40,12 +44,27 @@ export function shadeCharacter(root,soft=false){
           float grain=sin(q.x+q.z)*sin(q.y-q.z*.73)+.53*cos(q.x*.61-q.y*.93+q.z);
           float wash=sin(localPos.y*29.+sin(localPos.x*16.))*cos(localPos.z*23.);
           outgoingLight*=1.+fade*.042*grain+.014*wash;`:''}
+        ${skin&&soft?`
+          vec2 f=vec2(abs(localPos.x),localPos.y);
+          vec2 delta=(f-vec2(.45,.153))/vec2(.315,.18);
+          float occlusion=exp(-dot(delta,delta));
+          float hairline=smoothstep(.46,.88,f.y+.15*f.x*f.x);
+          float cheek=1.-smoothstep(.09,.34,length(f-vec2(.57,-.19)));
+          float tip=1.-smoothstep(.019,.157,length(f-vec2(.021,-.184)));
+          float lip=1.-smoothstep(.002,.068,length((f-vec2(.345,-.508))*vec2(1.,.72)));
+          float front=smoothstep(.38,.91,localPos.z);
+          outgoingLight*=1.-front*(occlusion*.24+hairline*.25+lip*.18);
+          outgoingLight+=front*(vec3(.21,.119,.08)*tip+vec3(.048,.004,.004)*cheek);
+        `:''}
         ${fabric?`
           vec2 uv=vec2(localPos.x+localPos.z,localPos.y);
           vec2 freq=vec2(98.,130.);
           vec2 wave=sin(uv*freq)*exp(-.24*pow(fwidth(uv)*freq,vec2(2.)));
           float brush=sin(uv.y*43.+sin(uv.x*9.)*.64);
-          outgoingLight*=1.+.052*(wave.x+wave.y)+.027*brush;`:''}
+          outgoingLight*=1.+${soft?'.022':'.052'}*(wave.x+wave.y)+.018*brush;
+          ${soft?`
+          float nap=sin(152.*localPos.x+117.*localPos.y)*cos(123.*localPos.z-139.*localPos.y);
+          outgoingLight*=1.+.082*nap*exp(-12.*length(fwidth(localPos)));`:''}`:''}
         ${stitched?`
           // Repeating diamond chain, stepped flower border and scattered sprigs.
           float turn=atan(localPos.x,localPos.z)/6.2831853;
@@ -72,7 +91,7 @@ export function shadeCharacter(root,soft=false){
 
 // Ink follows depth discontinuities, so folded arms, facial hair and
 // overlapping garments get contours without drawing every mesh seam.
-export function inkPass(renderer){
+export function inkPass(renderer,portrait=false){
   const target=new T.WebGLRenderTarget(1,1,{samples:Math.min(renderer.capabilities.maxSamples,4)});
   target.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
   const screen=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,0,2);
@@ -96,7 +115,7 @@ export function inkPass(renderer){
           float a=depth(v+dx),b=depth(v-dx),c=depth(v+dy),d=depth(v-dy);
           float gap=max(max(a,b),max(c,d))-z;
           float border=smoothstep(.005,.022,gap/z);
-          col.rgb=mix(col.rgb,vec3(.018,.009,.014)*col.a,border*.82);
+          col.rgb=mix(col.rgb,vec3(.018,.009,.014)*col.a,border*${portrait?'.29':'.82'});
         }
         // Offscreen blending premultiplies the linear colour. Encode the
         // straight colour first, then premultiply again for the canvas.

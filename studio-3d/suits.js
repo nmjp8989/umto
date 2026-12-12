@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.min.js';
 import {group,loft,oval,stroke,shade} from './geometry.js?v=3';
-import {fitVest} from './builds.js?v=7';
+import {fitVest} from './builds.js?v=8';
 
 export function salwar(leg,c,s){
   const patiala=c.suit==='patiala',loose=patiala||c.suit==='salwar';
@@ -73,11 +73,12 @@ export function kameez(parent,c,b){
       },432);
     borders.push(band);
   }
-  loft(top,c.skinColour,[[5.94,.396,.348],[6.138,.696,.453],[6.269,.477,.385],
+  const neck=loft(top,c.skinColour,[[5.94,.389,.37],[6.138,.572,.419],[6.269,.477,.385],
     [6.436,.333,.319],[6.684,.311,.292],[7.15,.345,.351]]);
-  loft(top,shade(cloth,.79),[[6.059,.716,.55,0,.046],[6.154,.693,.484],[6.209,.617,.419]]);
+  neck.name='neck skin';
+
   for(const s of [-1,1]){
-    stroke(top,gold,[[s*.49,6.231,.325],[s*.315,6.096,.57],[s*.158,5.927,.647],[0,5.79,.752]],.038,.72);
+    stroke(top,gold,[[s*.557,6.186,.365],[s*.391,6.08,.522],[s*.154,6.006,.591],[0,5.80,.744]],.021,.82);
     stroke(top,gold,[[s*.061,5.804,.752],[s*.066,5.54,.849],[s*.059,5.334,.829],[0,5.201,.775]],.02,.7);
     for(let i=0;i<4;i++){
       const x=s*(.137+.089*i),y=5.74+.084*i,z=[.769,.703,.646,.567][i];

@@ -1,9 +1,9 @@
-import {simran,femaleBuilds,colourways} from './simran.js?v=7';
-import {builds} from './builds.js?v=7';
-import {facialControls} from './performance.js?v=7';
-import {inkPass} from './toon.js?v=7';
+import {simran,femaleBuilds,colourways} from './simran.js?v=8';
+import {builds} from './builds.js?v=8';
+import {facialControls} from './performance.js?v=8';
+import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=7';
+import {character} from './body.js?v=8';
 import {dispose} from './geometry.js?v=3';
 
 const el=id=>document.getElementById(id);
@@ -197,7 +197,7 @@ function draw(now){
   camera.position.set(x+distance*Math.sin(a)*Math.cos(tilt),y+distance*Math.sin(tilt),z+distance*Math.cos(a)*Math.cos(tilt));
   camera.lookAt(x,y,z);
   if(config.finish==='toon'){
-    ink??=inkPass(renderer);
+    ink??=inkPass(renderer,female);
     ink(scene,camera);
   }else renderer.render(scene,camera);
   for(const [i,b] of [...el('view').children].entries()){

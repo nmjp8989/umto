@@ -94,3 +94,38 @@ for(const bodyType of Object.keys(femaleBuilds)){
     dispose(root);
   });
 }
+
+test('speech leaves the inner mouth visible between the lips',()=>{
+  const {root,pose}=make({});
+  const head=root.getObjectByName('head');
+  const jaw=head.getObjectByName('oral cavity');
+  for(const key of ['AA','AE','AH','OH','EE','OO']){
+    pose(0,'Gentle smile',false,{speech:shapes[key]});
+    root.updateMatrixWorld(true);
+    const surface=jaw.geometry.attributes.position;
+    for(const i of [16,20,24,28,32]){
+      const target=head.localToWorld(new T.Vector3().fromBufferAttribute(surface,i+2*49));
+      const start=target.clone().add(new T.Vector3(0,0,2));
+      const hit=new T.Raycaster(start,new T.Vector3(0,0,-1)).intersectObject(head)[0];
+      assert.notEqual(hit.object.name,'portrait',key+' at column '+i);
+    }
+  }
+  dispose(root);
+});
+
+test('swept hair, blink and cloth can be sampled out of order',()=>{
+  const {root,pose}=make({});
+  const head=root.getObjectByName('head');
+  assert.equal(head.getObjectsByProperty('name','swept fringe').length,2);
+  const cuff=root.getObjectByName('folded neckline').geometry.attributes.position;
+  const lashes=head.getObjectByName('lash tip').geometry.attributes.position;
+  pose(.28,'Smile',true,{walk:true});
+  const frame=cuff.array.slice(),lid=lashes.array.slice();
+  pose(1.43,'Smile',true,{walk:true});
+  assert.notDeepEqual(lashes.array,lid);
+  assert.ok(cuff.array.some((v,i)=>Math.abs(v-frame[i])>.001));
+  pose(.28,'Smile',true,{walk:true});
+  assert.deepEqual(cuff.array,frame);
+  assert.deepEqual(lashes.array,lid);
+  dispose(root);
+});

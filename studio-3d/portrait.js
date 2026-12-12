@@ -7,7 +7,7 @@ export function portrait(head,c){
   const skin=c.skinColour;
   const face=loft(head,skin,[
     [-1.061,.025,.04,0,.597],[-1.034,.253,.343,0,.465],[-.97,.453,.555,0,.343],
-    [-.851,.638,.714,0,.259],[-.68,.813,.84,0,.152],[-.49,.945,.953,0,.036],
+    [-.851,.646,.714,0,.245],[-.68,.798,.84,0,.143],[-.49,.945,.953,0,.036],
     [-.36,1.003,.989,0,.012],[-.31,1.022,.995,0,.007],[-.262,1.04,1.002],
     [-.188,1.052,1.005],[-.046,1.058,.991],[.12,1.052,.977],[.315,1.044,.998],
     [.61,1.032,.993],[1.03,.93,.826],[1.36,.54,.55],[1.46,.05,.05]
@@ -16,9 +16,9 @@ export function portrait(head,c){
     if(!front)return;
     const a=Math.abs(x),w=c.noseWidth;
     const bell=(x,y)=>Math.exp(-x*x-y*y);
-    const ridge=bell(x/(.153*w),(y+.066)/.334)*(.098+.035*c.noseBridge);
-    const tip=.146*bell(x/(.193*w),(y+.22)/.156);
-    const wing=.075*bell((a-.165*w)/(.083*w),(y+.275)/.065);
+    const ridge=bell(x/(.193*w),(y+.066)/.334)*(.116+.035*c.noseBridge);
+    const tip=.121*bell(x/(.229*w),(y+.209)/.161);
+    const wing=.092*bell((a-.165*w)/(.083*w),(y+.275)/.065);
     const socket=.049*bell((a-.44)/.315,(y-.116)/.163);
     const cheek=.028*bell((a-.57)/.31,(y+.24)/.21);
     const lipGroove=.013*bell(x/.043,(y+.404)/.086);
@@ -26,7 +26,7 @@ export function portrait(head,c){
   },160);
   face.name='portrait';
   for(const s of [-1,1]){
-    const nostril=oval(head,shade(skin,.31),s*.133*c.noseWidth,-.307,1.143,.042*c.noseWidth,.014,.022);
+    const nostril=oval(head,shade(skin,.23),s*.133*c.noseWidth,-.301,1.14,.047*c.noseWidth,.019,.024);
     nostril.rotation.z=s*.22;
   }
   return face;

@@ -1,12 +1,12 @@
 import {bindElbow} from './elbow.js';
-import {shoulderDrape} from './folds.js';
-import {kameez,salwar,jutti,sleeves} from './suits.js?v=7';
-import {proportions,fitVest} from './builds.js?v=7';
-import {shadeCharacter} from './toon.js?v=7';
+import {shoulderDrape} from './folds.js?v=8';
+import {kameez,salwar,jutti,sleeves} from './suits.js?v=8';
+import {proportions,fitVest} from './builds.js?v=8';
+import {shadeCharacter} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=7';
+import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=8';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=7';
+import {createHead} from './head.js?v=8';
 
 function lowerBody(parent,c,b){
   const root=group(parent,'lower body');
@@ -142,7 +142,7 @@ export function character(scene,c){
   else root.traverse(item=>{
     if(!item.isMesh)return;
     const part=item.parent.name;
-    if(item.name!=='arm skin'&&['kameez','chunni','parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(part)){
+    if(!item.name.endsWith(' skin')&&['kameez','chunni','parna','keski','utilityVest','cargo','shoulder','vest pockets','cargo pocket'].includes(part)){
       item.material.roughness=1;
       // Fine cotton weave in object space so the texture turns with the mesh.
       item.material.onBeforeCompile=shader=>{
