@@ -565,20 +565,21 @@ function shoulderChunniSvg(view=artworkView()){
  // A full-length dupatta continues from the head, settles over both shoulders,
  // and falls in broad, unequal panels along the kameez to knee height.
  // Its long folds share the garment's bend and walking deformation.
- const drape='M346 1010 C373 976 422 958 469 977 C518 995 557 1049 616 1069 C679 1090 739 1067 785 1019 C812 990 849 975 879 997 C901 1016 903 1055 891 1106 C866 1190 851 1326 856 1496 C861 1681 884 1840 905 1931 Q819 1970 720 1935 C707 1774 712 1584 738 1430 L765 1282 C659 1293 544 1254 454 1173 C435 1321 433 1518 451 1748 Q394 1772 338 1745 C343 1567 356 1324 377 1135 Q342 1107 335 1076 Q330 1039 346 1010Z';
+ const drape='M346 1010 C373 976 422 958 469 977 C518 995 567 1030 616 1038 C679 1050 739 1041 785 1019 C812 990 849 975 879 997 C901 1016 903 1055 891 1106 C866 1190 851 1326 856 1496 C861 1681 884 1840 905 1931 Q819 1970 720 1935 C707 1774 712 1584 738 1430 L765 1282 C659 1293 544 1254 454 1173 C435 1321 433 1518 451 1748 Q394 1772 338 1745 C343 1567 356 1324 377 1135 Q342 1107 335 1076 Q330 1039 346 1010Z';
  const chunniPat=(typeof state!=='undefined'&&state.headwearPattern&&state.headwearPattern!=='solid'&&typeof clothPatternOverlaySvg==='function')?clothPatternOverlaySvg(state.headwearPattern,cloth,[drape],5,'.68'):'';
  return '<g data-chunni-shoulders="">'+coveringShape(drape,cloth,6*(characterStyle().outline.silhouetteStroke??1))+chunniPat+
   rigFill('M347 1014 Q370 989 398 987 C376 1045 403 1119 454 1173 C435 1321 433 1518 451 1748 Q427 1759 412 1759 C403 1578 408 1345 419 1184 C369 1140 339 1084 347 1014Z',shade)+
   rigFill('M875 1003 C898 1026 896 1060 885 1110 C860 1242 837 1378 844 1544 C850 1717 878 1876 893 1936 Q874 1944 854 1949 C818 1809 812 1662 817 1521 C820 1322 862 1158 875 1003Z',shade)+
+  rigFill('M442 997 C549 1044 626 1133 802 1021 Q681 1180 442 997Z',bodyShade(cloth,.13))+
   rigFill('M462 1090 C552 1162 682 1229 793 1197 L765 1282 C661 1288 545 1248 454 1173Z',bodyShade(cloth,.08))+
   `<path d="M453 1021 C511 1064 555 1111 614 1131 Q696 1164 776 1108 M395 1221 C378 1396 370 1587 374 1715 M797 1335 C769 1517 773 1754 803 1900" fill="none" stroke="#fff7e9" stroke-opacity=".15" stroke-width="13" stroke-linecap="round"/>`+
   coveringLines('M409 1058 C462 1158 625 1283 779 1256 C742 1450 722 1694 735 1918 Q817 1951 888 1920 M352 1728 Q393 1750 437 1732',deep,12)+
-  coveringLines('M409 1058 C462 1158 625 1283 779 1256 C742 1450 722 1694 735 1918 Q817 1951 888 1920 M352 1728 Q393 1750 437 1732',chunniTrim,6).replace('<path','<path data-chunni-edge="near"')+
+  coveringLines('M409 1058 C462 1158 625 1283 779 1256 C742 1450 722 1694 735 1918 Q817 1951 888 1920 M352 1728 Q393 1750 437 1732',scarfBorder(),6).replace('<path','<path data-chunni-edge="near"')+
   coveringLines('M869 1058 C860 1148 832 1319 833 1494 C834 1660 859 1836 888 1920',deep,11)+
-  coveringLines('M869 1058 C860 1148 832 1319 833 1494 C834 1660 859 1836 888 1920',chunniTrim,6).replace('<path','<path data-chunni-edge="far"')+
+  coveringLines('M869 1058 C860 1148 832 1319 833 1494 C834 1660 859 1836 888 1920',scarfBorder(),6).replace('<path','<path data-chunni-edge="far"')+
   coveringLines('M467 1051 C532 1112 592 1169 687 1176 M478 1116 C580 1197 679 1227 771 1208 M399 1192 C377 1374 370 1558 376 1692 M820 1304 C796 1493 799 1730 834 1906 M841 1565 Q846 1762 873 1882',shade,5)+
-  coveringLines('M504 1174 L511 1168 L518 1176 L511 1182Z M566 1212 L573 1206 L580 1214 L573 1220Z M636 1237 L643 1231 L650 1239 L643 1245Z M708 1249 L715 1243 L722 1251 L715 1257Z',chunniTrim,2.6)+
-  coveringLines('M351 1750 L349 1763 M371 1757 L370 1770 M393 1760 L393 1773 M415 1759 L416 1772 M438 1753 L440 1766 M733 1941 L732 1955 M761 1949 L761 1963 M790 1954 L791 1968 M820 1954 L822 1968 M850 1950 L853 1964 M880 1940 L884 1954',chunniTrim,3.5)+'</g>';
+  coveringLines('M504 1174 L511 1168 L518 1176 L511 1182Z M566 1212 L573 1206 L580 1214 L573 1220Z M636 1237 L643 1231 L650 1239 L643 1245Z M708 1249 L715 1243 L722 1251 L715 1257Z',scarfBorder(),2.6)+
+  coveringLines('M351 1750 L349 1763 M371 1757 L370 1770 M393 1760 L393 1773 M415 1759 L416 1772 M438 1753 L440 1766 M733 1941 L732 1955 M761 1949 L761 1963 M790 1954 L791 1968 M820 1954 L822 1968 M850 1950 L853 1964 M880 1940 L884 1954',scarfBorder(),3.5)+'</g>';
 }
 function profileShoulderChunniSvg(){
  const cloth=state.headwearColour,shade=bodyShade(cloth,.17),deep=bodyShade(cloth,.29);
@@ -595,9 +596,9 @@ function profileShoulderChunniSvg(){
   coveringLines('M492 1083 C522 1110 544 1179 599 1193 Q647 1197 681 1169 M728 1184 C738 1406 809 1631 816 1884 M460 1357 Q431 1579 431 1704',shade,7)+
   coveringLines('M545 1085 Q612 1135 682 1080 M750 1305 C766 1488 824 1700 847 1884',deep,4)+
   coveringLines(nearBorder,deep,10)+coveringLines(farBorder,deep,10)+
-  coveringLines(nearBorder,chunniTrim,5.4).replace('<path','<path data-chunni-edge="near"')+
-  coveringLines(farBorder,chunniTrim,5.4).replace('<path','<path data-chunni-edge="far"')+
-  coveringLines('M412 1747 L410 1757 M435 1755 L434 1765 M459 1760 L459 1770 M483 1757 L484 1767 M804 1942 L804 1952 M828 1945 L829 1955 M853 1943 L855 1953 M879 1937 L882 1947 M902 1929 L905 1939',chunniTrim,3)+'</g>';
+  coveringLines(nearBorder,scarfBorder(),5.4).replace('<path','<path data-chunni-edge="near"')+
+  coveringLines(farBorder,scarfBorder(),5.4).replace('<path','<path data-chunni-edge="far"')+
+  coveringLines('M412 1747 L410 1757 M435 1755 L434 1765 M459 1760 L459 1770 M483 1757 L484 1767 M804 1942 L804 1952 M828 1945 L829 1955 M853 1943 L855 1953 M879 1937 L882 1947 M902 1929 L905 1939',scarfBorder(),3)+'</g>';
 }
 // Separate kurta and waistcoat hems retain the silhouette during cloth motion.
 function punjabiVestKurtaSvg(hem,half){

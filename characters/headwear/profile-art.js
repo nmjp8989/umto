@@ -293,16 +293,16 @@ function leftChunniLayer(id,cloth=state.headwearColour){
  const shade=bodyShade(cloth,.22),deep=bodyShade(cloth,.32);
  const pat=typeof state!=='undefined'?state.headwearPattern:'solid';
  if(id==='headwearBack'){
-  const back='M55 35 C68 16 97 17 108 40 C119 60 113 94 112 118 C111 139 111 154 118 171 C110 176 97 174 87 170 C67 163 54 149 53 128 C52 99 67 68 55 35Z';
+  const back='M55 35 C68 16 97 17 108 40 C119 60 113 94 112 118 C111 139 102 157 94 176 C88 179 83 178 77 175 C67 163 54 149 53 128 C52 99 67 68 55 35Z';
   const patSvg=pat&&pat!=='solid'?clothPatternOverlaySvg(pat,shade,[back],1,'.65'):'';
-  return `<g transform="translate(377 210) scale(5)" data-chunni-back="">${coveringShape(back,shade,1)}${patSvg}${coveringLines('M105 86 C108 115 100 141 110 165',deep,1)}</g>`;
+  return `<g transform="translate(377 210) scale(5)" data-chunni-back="">${coveringShape(back,shade,1)}${patSvg}${coveringLines('M105 86 C108 115 103 142 90 167',deep,1)}</g>`;
  }
- const panel='M19 47 C20 31 34 17 54 13 C75 9 96 17 106 34 C118 55 113 83 109 106 C105 127 101 150 106 171 Q98 179 83 174 C69 170 64 160 61 151 C49 159 34 169 20 175 Q10 176 9 170 C23 159 39 147 52 133 C67 116 73 97 74 77 C75 58 68 48 57 42 C43 34 29 38 19 47Z';
- const inner='M70 57 C83 76 83 107 73 125 Q66 138 61 151 C65 163 76 172 91 174 C79 164 72 155 73 147 C84 127 90 98 83 75 Q79 64 70 57Z';
+ const panel='M19 47 C20 31 34 17 54 13 C75 9 96 17 106 34 C118 55 113 83 109 106 C105 133 95 157 84 173 Q54 190 20 175 Q11 173 13 165 C27 144 45 136 56 114 C68 92 71 63 55 50 Q37 36 19 47Z';
+ const inner='M68 60 C86 96 64 131 30 164 Q40 165 54 160 C78 136 93 88 68 60Z M90 114 Q84 145 48 176 Q77 170 90 114Z';
  const crownLight='M23 40 Q34 20 57 16 Q78 13 94 25 Q75 18 57 21 Q39 23 23 40Z';
  const front=(profileChunniJoins.front-377)/5,back=(profileChunniJoins.back-377)/5,y=(profileChunniJoins.y-210)/5;
- const edging=`M${front} ${y} C41 157 65 136 73 113 C81 92 81 62 66 46 Q43 29 20 45 M65 151 Q69 164 ${back} ${y}`;
- const hairline=['none','bald','baldSides'].includes(state.hair)?'':coveringShape('M21 46 C32 32 52 33 66 43 Q76 52 77 65 Q67 50 58 47 Q44 36 22 47Z',state.hairColour,0).replace('<path','<path data-chunni-hairline=""');
+ const edging=`M${front} ${y} C34 147 58 133 65 106 C75 73 64 51 53 44 Q36 33 20 45 M91 143 Q87 160 ${back} ${y}`;
+ const hairline=['none','bald','baldSides'].includes(state.hair)?'':coveringShape('M21 47 Q45 33 62 57 L61 67 Q43 44 21 51Z',state.hairColour,0).replace('<path','<path data-chunni-hairline=""');
  const patSvg=pat&&pat!=='solid'?clothPatternOverlaySvg(pat,cloth,[panel],1,'.72'):'';
- return `<g transform="translate(377 210) scale(5)" data-chunni-head="">${coveringShape(panel,cloth,1.05)}${patSvg}${coveringShape(inner,shade,0)}${coveringShape(crownLight,'#fff7e9',0).replace('<path','<path data-chunni-highlight="" opacity=".19"')}${hairline}${coveringLines('M98 46 C106 73 96 102 94 124 Q89 149 98 167 M88 92 Q89 120 79 141',shade,1.1)}${coveringLines(edging,chunniTrim,1.25).replace('<path','<path data-chunni-edge="head"')}</g>`;
+ return `<g transform="translate(377 210) scale(5)" data-chunni-head="">${coveringShape(panel,cloth,1.05)}${patSvg}${coveringShape(inner,shade,0)}${coveringShape(crownLight,'#fff7e9',0).replace('<path','<path data-chunni-highlight="" opacity=".19"')}${hairline}${coveringLines('M98 46 C106 73 96 102 94 124 Q89 149 78 164 M88 92 Q89 120 79 141',shade,1.1)}${coveringLines(edging,scarfBorder(),1.25).replace('<path','<path data-chunni-edge="head"')}</g>`;
 }

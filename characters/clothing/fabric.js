@@ -10,7 +10,10 @@ const fabricMaterials=Object.freeze({
 function fabricMaterial(piece){
  const key=state.fabricDrape;
  if(key!=='auto'&&Object.hasOwn(fabricMaterials,key))return fabricMaterials[key];
- if(piece==='chunni')return fabricMaterials[state.chunniStyle==='phulkari'?'medium':'light'];
+ if(piece==='chunni'){
+  if(isHijab())return state.headwear==='wrappedHijab'?fabricMaterials.structured:fabricMaterials.medium;
+  return fabricMaterials[state.chunniStyle==='phulkari'?'medium':'light'];
+ }
  return fabricMaterials.medium;
 }
 
@@ -55,7 +58,7 @@ function chunniFabricOffset(x,sourceY,pose,view,material){
  const progress=UmtoMotion.smooth((sourceY-1160)/680);
  const bias=view==='profileLeft'?-.75:UmtoMotion.clamp((x-50)/78,-1,1);
  const time=pose.fabricTime||0,phase=time*2.45-(sourceY-1160)*.004;
- const wind=UmtoMotion.clamp((state.chunniWind||0)/100,-1,1);
+ const wind=isHijab()||state.chunniStyle==='tucked'?0:UmtoMotion.clamp((state.chunniWind||0)/100,-1,1);
  const breeze=material.swing*wind*(.41+.18*Math.sin(phase));
  if(pose.fabricWalk===undefined){
   const sway=(pose.fabricFollow||0)*material.swing*.13;

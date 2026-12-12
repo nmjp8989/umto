@@ -165,9 +165,9 @@ for(const [key,label] of Object.entries(featureNames)){const b=document.createEl
   const chunniSettings=document.getElementById('chunniSettings');
   chunniSettings.hidden=feature!=='headwear'||state.headwear!=='chunni';
   const fabricSettings=document.getElementById('fabricSettings');
-  fabricSettings.hidden=!(usesSoftChunni()&&feature==='headwear'||['shirt','dress'].includes(feature)||feature==='bottom'&&bottomProfile().skirt);
+  fabricSettings.hidden=!((usesSoftChunni()||isHijab())&&feature==='headwear'||['shirt','dress'].includes(feature)||feature==='bottom'&&bottomProfile().skirt);
   document.getElementById('fabricDrape').value=Object.hasOwn(fabricMaterials,state.fabricDrape)?state.fabricDrape:'auto';
-  document.getElementById('chunniStyle').options[0].disabled=false;
+  document.getElementById('chunniWind').closest('label').hidden=!usesSoftChunni()||state.chunniStyle==='tucked';
   document.getElementById('chunniStyle').value=state.chunniStyle;
   document.getElementById('chunniBorderColour').value=state.chunniBorderColour;
   document.getElementById('chunniWind').value=state.chunniWind;

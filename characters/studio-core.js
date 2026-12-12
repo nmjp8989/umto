@@ -24,8 +24,8 @@ catalogs.headwear=headwearNames;
 function coveringShape(d,colour,stroke=1.65){const edge=state.visualStyle==='storybook'||state.visualStyle==='farside'?characterStyle().ink:'#211d1d';return `<path d="${d}" fill="${colour}" fill-rule="evenodd" stroke="${edge}" stroke-width="${stroke}" stroke-linejoin="round"/>`}
 function coveringLines(d,stroke='#292525',width=1.05){const edge=(state.visualStyle==='storybook'||state.visualStyle==='farside')&&stroke==='#292525'?characterStyle().ink:stroke;return `<path d="${d}" fill="none" stroke="${edge}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`}
 const chunniTrim='#edcda2';
-const chunniStyles={original:'Original',everyday:'Everyday',phulkari:'Phulkari',elegant:'Elegant'};
-function usesSoftChunni(){return state.headwear==='chunni'&&(garmentDesign().wovenSuit||state.chunniStyle!=='original');}
+const chunniStyles={original:'Original',everyday:'Everyday',tucked:'Tucked',phulkari:'Phulkari',elegant:'Elegant'};
+function usesSoftChunni(){return state.headwear==='chunni'&&state.chunniStyle!=='original';}
 function wovenThreeQuarter(view=artworkView()){return garmentDesign().wovenSuit&&(view==='left'||view==='right');}
 
 // One loose rectangular scarf, with the rear veil behind the face and the
@@ -120,6 +120,10 @@ function bowPoint(x,y,angle){
 // The same deformation follows the woven scarf to its hem and holds the
 // stock scarf edges at the shoulder drape's anchors.
 function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView(),project=bodySurfaceProjection(view)){
+ // Gather the hanging panels inside the sleeves below the shoulder.
+ if(usesSoftChunni()&&view!=='profileLeft'){
+  x=50+(x-50)*(1-.44*UmtoMotion.smooth((y-145)/68));
+ }
  const sourceX=377+x*5,sourceY=210+y*5,turn=cameraDirections[view]||0;
  const preset=headPresets[state.head]||headPresets.balanced;
  const styleHead=typeof styleHeadScale==='function'?styleHeadScale(state.visualStyle):{w:1,h:1};
@@ -144,7 +148,7 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView(),project=bodySur
  let fixedX=627+(baseX+rib.x-627)*bodyScale/torsoScale+
   (pose.waistLean||0)*awayFromWaist;
  fixedY+=ribLift;
- const soft=usesSoftChunni(),material=soft?fabricMaterial('chunni'):null;
+ const soft=usesSoftChunni()||isHijab(),material=soft?fabricMaterial('chunni'):null;
  const drop=pose.matha?.drop||0,shift=pose.matha?.shift||0;
  if(pose.waistPitch){
   const span=Math.max(0,(sourceY-1190)*bodyHeight());
@@ -203,7 +207,7 @@ function projectedChunniSvg(original,view){
   patterns.push(m);return `__UMTO_PAT_${patterns.length-1}__`;
  });
  const warped=masked.replace(/ d="([^"]+)"/g,(_,d)=>{
-  const source=usesSoftChunni()?fabricPathSegments(d):d;
+  const source=usesSoftChunni()||isHijab()?fabricPathSegments(d):d;
   return ` data-chunni-source="${source}" d="${chunniPath(source,{},0,view)}"`;
  });
  return patterns.length?warped.replace(/__UMTO_PAT_(\d+)__/g,(_,i)=>patterns[+i]):warped;
@@ -326,6 +330,11 @@ function headSilhouetteInk(id,art){
 }
 function cameraMarkup(id,original,view=artworkView()){
  view=artworkView(view);
+ if((id==='headwearFront'||id==='headwearBack')&&isHijab()){
+  if(id==='headwearBack')return '';
+  const art=hijabSvg(view,state.headwear==='wrappedHijab');
+  return projectedChunniSvg(headSilhouetteInk(id,art),view);
+ }
  if((id==='headwearFront'||id==='headwearBack')&&usesSoftChunni()){
   const profile=view==='profileLeft';
   if(id==='headwearBack'&&profile)return '';
@@ -347,7 +356,7 @@ function cameraMarkup(id,original,view=artworkView()){
   }
   if(art!==null)return art?fittedHeadSvg(id,adjustedFeatureSvg(id,'<g transform="translate(1254 0) scale(-1 1)">'+headSilhouetteInk(id,art)+'</g>',view),undefined,undefined,view):'';
  }
- if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(headSilhouetteInk(id,original),view);
+ if(['headwearBack','headwearFront'].includes(id)&&/data-chunni-(?:head|back)/.test(original))return projectedChunniSvg(headSilhouetteInk(id,original.replaceAll(chunniTrim,scarfBorder())),view);
  if(id==='beardGroup'&&view!=='profileLeft')original=fitBeardLength(original);
  const source=view==='profileLeft'?original:headSilhouetteInk(id,original);
  const projected=projectCameraMarkup(id,source,view);
@@ -660,15 +669,9 @@ function profileLayer(id,original){
   return reflect(`<g clip-path="url(#profileHairline)">${placed}</g>`);
  }
  if(id==='headwearFront'&&state.headwear==='dumalla')return reflect(profileDumallaSvg());
- if(id==='headwearBack'&&['hijab','wrappedHijab'].includes(state.headwear))return '';
- if(id==='headwearFront'&&['hijab','wrappedHijab'].includes(state.headwear)){
-  const cloth=state.headwearColour;
-  const hijabShell='M424 537 C405 376 499 272 627 273 Q759 270 797 436 Q803 465 788 505 Q754 447 707 451 C631 458 587 547 590 660 Q591 762 657 820 Q707 865 767 840 Q759 888 729 916 Q715 950 764 996 L829 1061 Q759 1123 642 1110 Q533 1090 441 1043 Q492 955 464 851 Q429 713 424 537Z';
-  const hijabPat=(typeof state!=='undefined'&&state.headwearPattern&&state.headwearPattern!=='solid'&&typeof clothPatternOverlaySvg==='function')?clothPatternOverlaySvg(state.headwearPattern,cloth,[hijabShell],5,'.75'):'';
-  return reflect(`<path d="${hijabShell}" fill="${cloth}" stroke="${characterStyle().ink||'#382e35'}" stroke-width="6" stroke-linejoin="round"/>${hijabPat}<path d="M483 769 Q517 929 724 971 M481 882 Q564 1012 762 1030 M485 984 Q577 1059 692 1078" fill="none" stroke="${bodyShade(cloth,.25)}" stroke-width="6" stroke-linecap="round"/>`);
- }
  if(id==='face'){
   const contour=profileFaceContour(state.head,state.nose,garmentDesign().wovenSuit);
+  if(isHijab()||state.headwear==='chunni')return reflect(inkedFaceSvg(contour,true,state.head));
   const earScale=state.ears==='small'?.76:1;
   const ear=state.ears==='pointed'?`<path d="M564 626 Q541 624 508 598 Q485 660 538 704 Q564 708 558 682 Q539 659 564 626Z" fill="url(#skinFill)" stroke="${characterStyle().ink||'#976c57'}" stroke-width="${((characterStyle().outline.profile||6)*.72).toFixed(2)}"/>`:profileEarSvg();
   const profileEarring=typeof earringSvg==='function'?earringSvg('profile',state.earrings,state.ears):'';
@@ -740,8 +743,8 @@ function renderCharacterRig(root,bodyPose=state.pose){
  }
  const head={
   face:cameraFaceOriginal,hairBack:covered?'':hairBack[state.hair],frontHair:covered?'':hairFront[state.hair],
-  headwearBack:headwearBackSvg(state.headwear||'none'),headwearFront:headwearSvg(state.headwear||'none'),
-  earLeft:ears[state.ears].L,earRight:ears[state.ears].R,
+  headwearBack:isHijab()?'':headwearBackSvg(state.headwear||'none'),headwearFront:isHijab()?'':headwearSvg(state.headwear||'none'),
+  earLeft:earsCoveredByCover?'':ears[state.ears].L,earRight:earsCoveredByCover?'':ears[state.ears].R,
   eyebrowGroup:browSvg(state.brows),eyeGroup:eyesSvg(state.eyes),noseGroup:noseSvg(state.nose),
   beardGroup:jawBeardSvg(state.mouth),mouthGroup:mouthGroupMarkup(state.mouth),
   moustacheGroup:moustacheSvg(state.moustache),glassesGroup:glassesSvg()
@@ -933,7 +936,7 @@ function render(skipPreviewTiles=false){
  for(const e of document.querySelectorAll('.choice'))e.setAttribute('aria-pressed',String(e.dataset.key===state[active]));
  if(!skipPreviewTiles){updateFour();updateFocus();}
 }
-function smallTile(tab,key){if(tab==='glasses')return `<svg viewBox="440 525 375 170" aria-hidden="true">${key==='none'?line('M590 570 L665 645 M665 570 L590 645',6):glassesSvg(key)}</svg>`;if(tab==='facialHair')return combinedFacialHairTile(key);if(tab==='beard'||tab==='moustache')return facialHairTile(tab,key);if(tab==='headwear')return `<svg viewBox="175 50 950 1190" aria-hidden="true">${headwearBackSvg(key,'#2b2727')}<path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550Z" fill="#fff" stroke="#777" stroke-width="7"/>${headwearSvg(key,'#2b2727')}</svg>`;if(tab==='hair'){return `<svg viewBox="225 70 825 1080" aria-hidden="true"><path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550 Z" fill="#fff" stroke="#777" stroke-width="7"/>${hairBack[key]}<path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550 Z" fill="#fff" stroke="#777" stroke-width="7"/>${hairFront[key]}</svg>`}
+function smallTile(tab,key){if(tab==='glasses')return `<svg viewBox="440 525 375 170" aria-hidden="true">${key==='none'?line('M590 570 L665 645 M665 570 L590 645',6):glassesSvg(key)}</svg>`;if(tab==='facialHair')return combinedFacialHairTile(key);if(tab==='beard'||tab==='moustache')return facialHairTile(tab,key);if(tab==='headwear'&&(key==='wrappedHijab'||key==='hijab'))return `<svg viewBox="180 220 895 1220" aria-hidden="true"><ellipse cx="637" cy="656" rx="213" ry="258" fill="#fff"/>${hijabSvg('front',key==='wrappedHijab','#554661')}</svg>`;if(tab==='headwear')return `<svg viewBox="175 50 950 1190" aria-hidden="true">${headwearBackSvg(key,'#2b2727')}<path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550Z" fill="#fff" stroke="#777" stroke-width="7"/>${headwearSvg(key,'#2b2727')}</svg>`;if(tab==='hair'){return `<svg viewBox="225 70 825 1080" aria-hidden="true"><path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550 Z" fill="#fff" stroke="#777" stroke-width="7"/>${hairBack[key]}<path d="M441 550 C426 485 432 414 478 369 C515 330 568 320 627 322 C689 319 747 336 789 376 C834 419 849 483 838 550 C849 611 847 660 834 714 C824 758 799 807 760 838 C720 870 674 890 627 890 C586 887 550 873 523 854 C484 828 455 790 443 722 C429 651 437 582 441 550 Z" fill="#fff" stroke="#777" stroke-width="7"/>${hairFront[key]}</svg>`}
  if(tab==='ears')return `<svg viewBox="300 570 670 200">${ears[key].L}${ears[key].R}</svg>`;
  if(tab==='eyes')return `<svg viewBox="430 540 400 150">${eyesSvg(key)}</svg>`;
  if(tab==='brows')return `<svg viewBox="440 450 375 110">${Object.hasOwn(browStyles||{},key)?browSvg('neutral',key):browSvg(key)}</svg>`;
