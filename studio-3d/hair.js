@@ -34,7 +34,7 @@ export function strands(parent,colour,name,paths){
 }
 
 // Sample the beard's actual cross sections, including its taper and cheek line.
-export function beardLayers(beard,surface,colour,segments){
+export function beardLayers(beard,surface,colour,segments,style){
   const pos=surface.geometry.attributes.position,rows=pos.count/segments-1;
   function sample(u,v,depth){
     const a=(u/(2*Math.PI)+1)*segments;
@@ -56,6 +56,12 @@ export function beardLayers(beard,surface,colour,segments){
         const a=u*(1-.13*t)+.033*n+.034*Math.sin(t*6+phase+n);
         const depth=fine?.036+.026*Math.sin(t*3):-.021+.012*Math.cos(phase+n);
         const p=sample(a,top+(end-top)*t,depth);
+        if(style==='sikhRinglets'){
+          const curl=t*16+phase+n*.5,r=.078*Math.sin(t*2.55);
+          p[0]+=r*Math.sin(curl);
+          p[2]+=r*(1+Math.cos(curl));
+        }
+        if(style==='rolled')p[2]+=.094*Math.sin(t*Math.PI);
         if(n===1)p[1]-=.065*t**4;
         if(fine&&i%4===0)p[0]+=.047*Math.sign(i)*t**3;
         path.push(p);

@@ -7,7 +7,7 @@ import {shadeCharacter} from './toon.js?v=10';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=8';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=10';
+import {createHead} from './head.js?v=11';
 
 function lowerBody(parent,c,b){
   const root=group(parent,'lower body');

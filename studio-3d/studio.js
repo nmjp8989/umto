@@ -3,7 +3,7 @@ import {builds} from './builds.js?v=8';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=10';
+import {character} from './body.js?v=11';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys} from './identities.js';
@@ -39,7 +39,7 @@ if(female){
   el('beardRow').hidden=true;
   const covering=el('headwear');
   covering.replaceChildren();
-  for(const [id,label] of [['none','Hair only'],['shoulders','Shoulder chunni'],['chunni','Chunni'],['keski','Keski'],['layered','Keski + chunni']])covering.add(new Option(label,id));
+  for(const [id,label] of [['none','Hair only'],['shoulders','Shoulder chunni'],['chunni','Chunni'],['keski','Keski'],['keskiCross','Crossed keski'],['keskiRaised','Raised keski'],['layered','Keski + chunni']])covering.add(new Option(label,id));
   el('wardrobe').prepend(covering.parentElement);
   el('beardRow').parentElement.hidden=true;
 }

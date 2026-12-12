@@ -1,7 +1,8 @@
+import {hasProfile,wrappedStyle} from './wraps.js';
 import {haircut,dastar,styledMoustache} from './grooming.js';
 import {portrait,jhumka} from './portrait.js?v=8';
 import {coiffure,chunni} from './drape.js?v=8';
-import {beardLayers,moustacheLayers} from './hair.js';
+import {beardLayers,moustacheLayers} from './hair.js?v=11';
 import * as T from './vendor/three.module.min.js';
 import {mouth,eyePair} from './features.js?v=9';
 import {solveFace,clamp} from './acting.js';
@@ -134,13 +135,14 @@ function skinMotion(face,c){
 function facialHair(head,c){
   const jaw=group(head,'jaw',0,-.48,0),color=c.beardColour;
   const movements=[];
-  const full=['tapered','bushyReference','rounded'].includes(c.beard);
+  const lengths={sikhLong:1.62,sikhRinglets:1.29,fork:1.32,square:.89,rolled:.57};
+  const full=Object.hasOwn(lengths,c.beard)||['tapered','bushyReference','rounded'].includes(c.beard);
   if(full){
     const beard=group(jaw,c.beard);
     const tapered=c.beard==='tapered';
     // Change length below the mouth. Scaling the whole beard pulls the
     // upper edge off the cheeks or up over the lower lip on short beards.
-    const length=(c.beardLength||1)*(tapered?1.17:c.beard==='rounded'?.62:1);
+    const length=(c.beardLength||1)*(lengths[c.beard]??(tapered?1.17:c.beard==='rounded'?.62:1));
     const profile=[[-1.29,.035,.03,0,.46],[-1.224,.36,.32,0,.438],[-1.05,.685,.597,0,.385],[-.76,.962,.799,0,.264],[-.46,1.068,.887,0,.216],[-.16,1.075,.857,0,.178],[.045,1.027,.811,0,.136],[.155,.981,.788,0,.111]];
     // The hairline dips below the lip in front and climbs to the ears.
     const surface=loft(beard,color,profile,(p,u,t)=>{
@@ -148,6 +150,22 @@ function facialHair(head,c){
       const ripple=.025*Math.sin(19*u+1.8*t)+.018*Math.sin(31*u-2*t)+.01*Math.cos(47*u);
       const back=Math.max(0,-co);
       if(c.beard==='rounded')p[0]*=1-.23*(1-t)**2;
+      // Shape the free ends only. The mouth and temple anchors stay shared.
+      const tip=1-T.MathUtils.smoothstep(t,.07,.59);
+      if(c.beard==='square'){
+        p[0]*=1+.48*tip;
+        p[1]+=.26*Math.max(0,(-p[1]-.89)/.4);
+      }
+      if(c.beard==='fork'){
+        p[0]*=1-.21*tip;
+        p[1]+=tip*(.34*Math.exp(-((p[0]/.168)**2))-.119);
+      }
+      if(c.beard==='rolled'){
+        p[0]*=1+.21*tip;
+        p[2]+=.164*tip;
+      }
+      if(c.beard==='sikhLong')p[0]*=1-.26*tip;
+      if(c.beard==='sikhRinglets')p[0]*=1+.19*tip;
       if(tapered)p[0]*=1-.51*(1-t)**1.3;
       p[0]+=ripple*s*(1-.78*t**4);
       p[2]+=ripple*co+.48*back**1.6+.082*Math.max(0,co)*t**3;
@@ -156,7 +174,7 @@ function facialHair(head,c){
       // Roll the top edge back into the jaw so the cap stays inside the face.
       if(t>.935)p[2]-=.13*Math.max(0,co)*((t-.935)/.065)**2;
     },128);
-    beardLayers(beard,surface,color,128);
+    beardLayers(beard,surface,color,128,c.beard);
     beard.traverse(part=>{
       if(!part.isMesh)return;
       movements.push(deformation(part,(x,y,z)=>{
@@ -168,7 +186,7 @@ function facialHair(head,c){
         return (f,p,i,x,y,z)=>{
           const drop=f.open*hinge;
           p.setXYZ(i,x*(1+.123*(c.jawWidth||0)*clamp(-y*2))+free*f.sway,y+extension-.09*(c.chinLength||0)*free-.213*drop+free*f.lag+.037*root*f.sides[side].smile,
-            z+free*f.lag*.63+drop*(.091*y+.022)-.04*root*drop);
+            z+Math.max(0,-extension)*.73+free*f.lag*.63+drop*(.091*y+.022)-.04*root*drop);
         };
       }));
     });
@@ -243,7 +261,8 @@ export function createHead(parent,c,b){
   let hair,cloth;
   if(c.female){
     for(const s of [-1,1])jhumka(head,c,s);
-    if(['keski','layered'].includes(c.headwear)){
+    if(hasProfile(c.headwear))fitWrap(wrappedStyle(head,c.keskiColour,c.headwear),c.keskiColour);
+    else if(['keski','layered'].includes(c.headwear)){
       keski(head,c.keskiColour);
       const cap=head.getObjectByName('keski');
       fitWrap(cap,c.keskiColour);
@@ -252,6 +271,7 @@ export function createHead(parent,c,b){
     if(['layered','chunni'].includes(c.headwear))cloth=chunni(head,c,b);
   }else{
     if(c.headwear==='none')haircut(head,c);
+    else if(hasProfile(c.headwear))fitWrap(wrappedStyle(head,c.headwearColour,c.headwear),c.headwearColour);
     else{
     const wrap=c.headwear==='turban'?dastar:c.headwear==='keski'?keski:parna;
     wrap(head,c.headwearColour);
