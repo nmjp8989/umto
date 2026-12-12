@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "f39eb81d006d9ea3ddea604ab7a2e51552a8124ef1ef9f9d6e5a8bddc87ee02b",
+    "voice": "Aoede",
+    "text": "ਜੰਗਲ ਦੇ ਮੈਦਾਨ ਵਿੱਚ ਪੰਛੀਆਂ ਤੇ ਜਾਨਵਰਾਂ ਦੀ ਤਕਰਾਰ ਹੋਈ। ਦੋਵੇਂ ਟੋਲੀਆਂ ਵੱਖਰੇ ਪਾਸੇ ਖੜ੍ਹ ਗਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "3e666bba1786dce74ea8e5a314172f3fc1cc53a0157476c5b8c7e974fbfd81a6",
+    "voice": "Puck",
+    "text": "ਮੈਂ ਹੁਣੇ ਪਾਸਾ ਨਹੀਂ ਲੈਂਦਾ। ਟਾਹਣੀ ਤੋਂ ਵੇਖਾਂਗਾ ਕਿ ਕਿਸ ਦਾ ਪੱਲਾ ਭਾਰੀ ਹੁੰਦਾ ਹੈ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "8a30e8c7fd1bcd38bf36bf244ff3ca4201a4c446a334f9faf73af3c121bf165c",
+    "voice": "Aoede",
+    "text": "ਪੰਛੀਆਂ ਨੇ ਖੰਭ ਫੜਫੜਾਏ ਤੇ ਧੂੜ ਉੱਡੀ। ਜਾਨਵਰ ਪਿੱਛੇ ਹਟੇ ਤਾਂ ਚਮਗਿੱਦੜ ਪੰਛੀਆਂ ਕੋਲ ਉਤਰਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "432846b166eabec9879fef52ec8f6e66f44a5dc9234f6a2de028d0d72d39ece8",
+    "voice": "Puck",
+    "text": "ਦੇਖੋ, ਮੇਰੇ ਵੀ ਖੰਭ ਹਨ! ਮੈਂ ਤੁਹਾਡੇ ਵਿੱਚੋਂ ਹਾਂ। ਜਿੱਧਰ ਤੁਸੀਂ ਉੱਡੋਗੇ, ਮੈਂ ਨਾਲ ਉੱਡਾਂਗਾ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "5b4f259eb4af9b0967b98072f352bf23dc1c418e8f1d023e13d51d0df3e66f51",
+    "voice": "Aoede",
+    "text": "ਜਾਨਵਰਾਂ ਨੇ ਰਾਹ ਵਿੱਚੋਂ ਟਾਹਣੀ ਹਟਾ ਕੇ ਅੱਗੇ ਆਏ। ਚਮਗਿੱਦੜ ਠੁੱਠ ਪਿੱਛੋਂ ਦੀ ਪਾਸਾ ਬਦਲ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "0c31db24b5025a421b139ebd2928002b767ad3f2f586b2949368d25f264da14b",
+    "voice": "Puck",
+    "text": "ਮੇਰੇ ਵੀ ਤੁਹਾਡੇ ਵਾਂਗ ਦੰਦ ਹਨ। ਪੰਛੀਆਂ ਕੋਲ ਥੋੜ੍ਹੀ ਦੇਰ ਖੜ੍ਹਾ ਸੀ। ਅਸਲ ਵਿੱਚ ਮੈਂ ਤੁਹਾਡੇ ਨਾਲ ਹਾਂ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "21594145e8f3ddb0f2ae893d009d42662b16086d2c3eb6bcb2105ac97bc4bb32",
+    "voice": "Charon",
+    "text": "ਇਸ ਤਕਰਾਰ ਨਾਲ ਕਿਸੇ ਦਾ ਭਲਾ ਨਹੀਂ ਹੋਇਆ। ਆਓ, ਰੁਕੀਏ। ਮੈਂ ਇੱਥੇ ਬੈਠ ਕੇ ਤੁਹਾਡੀ ਗੱਲ ਸੁਣਦੀ ਹਾਂ।",
+    "speaker": "goose",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "cc51aaa3abc9bd784d496bcfdb2ac937d3599025b3e83b1bc51b205bf2782276",
+    "voice": "Iapetus",
+    "text": "ਮੈਨੂੰ ਵੀ ਝਗੜਾ ਨਹੀਂ ਚਾਹੀਦਾ। ਪਹਿਲਾਂ ਦੱਸੀਏ ਕਿ ਚਮਗਿੱਦੜ ਨੇ ਸਾਡੇ ਦੋਵਾਂ ਨਾਲ ਕੀ ਵਾਅਦਾ ਕੀਤਾ ਸੀ।",
+    "speaker": "hare",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "2fca5527dc886b11b579f806e8ed8e55890872be8e3cc97aeacd18b3a388da4c",
+    "voice": "Aoede",
+    "text": "ਗੱਲ ਖੁੱਲ੍ਹ ਗਈ। ਚਮਗਿੱਦੜ ਨੇ ਹਰ ਵਾਰ ਜਿੱਤਦੇ ਪਾਸੇ ਦਾ ਸਾਥ ਦਿੱਤਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "31ec0daa3460adeab9399c8f2fcaba33b9d0d3072671cca1c4f3398b426f1dfc",
+    "voice": "Charon",
+    "text": "ਕਿਸੇ ਪਾਸੇ ਨਾ ਖੜ੍ਹਦਾ ਤਾਂ ਗੱਲ ਹੋਰ ਸੀ। ਤੂੰ ਦੋਹਾਂ ਨੂੰ ਵੱਖ ਗੱਲ ਦੱਸੀ। ਹੁਣ ਕਿਵੇਂ ਭਰੋਸਾ ਕਰੀਏ?",
+    "speaker": "goose",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "4f8648b10fcfbe8e810487e2b5cabb239128f102a4b0a844943105ca386e8efd",
+    "voice": "Aoede",
+    "text": "ਦੋਹਾਂ ਟੋਲੀਆਂ ਨੇ ਸੁਲ੍ਹਾ ਕਰ ਲਈ। ਚਮਗਿੱਦੜ ਸ਼ਾਮ ਨੂੰ ਪੁਰਾਣੀ ਇਮਾਰਤ ਦੀ ਛਾਂ ਵੱਲ ਉੱਡ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "65c4bad51f4eef493a7dc49373b078a3c71a44887010a547f3fbaf09faeb2c4c",
+    "voice": "Aoede",
+    "text": "ਦੋਸਤੀ ਸੱਚ ਨਾਲ ਟਿਕਦੀ ਹੈ। ਜੇ ਸਿਰਫ਼ ਫ਼ਾਇਦੇ ਲਈ ਵਾਅਦੇ ਬਦਲੋ ਤਾਂ ਲੋਕ ਤੁਹਾਡੀ ਗੱਲ ਨਹੀਂ ਮੰਨਦੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

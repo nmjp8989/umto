@@ -6,7 +6,7 @@
     "url": "https://read.gov/aesop/001.html",
     "scope": "146 entries in the Library of Congress online contents; one defined baseline, not every fable attributed to Aesop in every edition."
   },
-  "nextMission": "067",
+  "nextMission": "077",
   "selectionRule": "On 'next one', select the pending entry with the lowest queueOrder. Never choose an excluded, hold, in-progress or produced entry. Check source plot and aliases against full current catalogue and removed history before starting. Reserve the entry as in-progress with its mission number before generating assets. Change to produced only when the mission and catalogue are committed; track narration/review separately. If rejected, record excluded and reason, reuse mission number only after removing the old files. Keep queue order and stable IDs; do not insert or reorder pending entries without explicit owner instruction.",
   "productionStandard": "Approximately 50% cinema and 50% book view by playback time; expressive native Umto animation and motivated cinematic movements in both. Child-friendly Punjabi narration and word highlights. Do not equate produced with reviewed/approved or audio complete.",
   "entries": [
@@ -449,8 +449,11 @@
       "id": "loc-054",
       "title": "A Raven and a Swan",
       "sourceUrl": "https://read.gov/aesop/054.html",
-      "status": "pending",
-      "queueOrder": 16
+      "status": "produced",
+      "queueOrder": 16,
+      "mission": "072",
+      "existingTitle": "A Raven and a Swan",
+      "productionReview": "To review"
     },
     {
       "id": "loc-055",
@@ -519,8 +522,11 @@
       "id": "loc-061",
       "title": "The Birds, the Beasts, and the Bat",
       "sourceUrl": "https://read.gov/aesop/061.html",
-      "status": "pending",
-      "queueOrder": 19
+      "status": "produced",
+      "queueOrder": 19,
+      "mission": "075",
+      "existingTitle": "The Birds, the Beasts, and the Bat",
+      "productionReview": "To review"
     },
     {
       "id": "loc-062",
@@ -568,8 +574,11 @@
       "id": "loc-068",
       "title": "The Peacock",
       "sourceUrl": "https://read.gov/aesop/068.html",
-      "status": "pending",
-      "queueOrder": 13
+      "status": "produced",
+      "queueOrder": 13,
+      "mission": "069",
+      "existingTitle": "The Peacock",
+      "productionReview": "To review"
     },
     {
       "id": "loc-069",
@@ -694,15 +703,21 @@
       "id": "loc-084",
       "title": "The Mule",
       "sourceUrl": "https://read.gov/aesop/084.html",
-      "status": "pending",
-      "queueOrder": 14
+      "status": "produced",
+      "queueOrder": 14,
+      "mission": "070",
+      "existingTitle": "The Mule",
+      "productionReview": "To review"
     },
     {
       "id": "loc-085",
       "title": "The Cat, the Cock, and the Young Mouse",
       "sourceUrl": "https://read.gov/aesop/085.html",
-      "status": "pending",
-      "queueOrder": 18
+      "status": "produced",
+      "queueOrder": 18,
+      "mission": "074",
+      "existingTitle": "The Cat, the Cock, and the Young Mouse",
+      "productionReview": "To review"
     },
     {
       "id": "loc-086",
@@ -809,8 +824,11 @@
       "id": "loc-099",
       "title": "The Dog and the Oyster",
       "sourceUrl": "https://read.gov/aesop/099.html",
-      "status": "pending",
-      "queueOrder": 15
+      "status": "produced",
+      "queueOrder": 15,
+      "mission": "071",
+      "existingTitle": "The Dog and the Oyster",
+      "productionReview": "To review"
     },
     {
       "id": "loc-100",
@@ -842,15 +860,21 @@
       "id": "loc-103",
       "title": "The Fox and the Crab",
       "sourceUrl": "https://read.gov/aesop/103.html",
-      "status": "pending",
-      "queueOrder": 11
+      "status": "produced",
+      "queueOrder": 11,
+      "mission": "067",
+      "existingTitle": "The Fox and the Crab",
+      "productionReview": "To review"
     },
     {
       "id": "loc-104",
       "title": "The Serpent and the Eagle",
       "sourceUrl": "https://read.gov/aesop/104.html",
-      "status": "pending",
-      "queueOrder": 12
+      "status": "produced",
+      "queueOrder": 12,
+      "mission": "068",
+      "existingTitle": "The Serpent and the Eagle",
+      "productionReview": "To review"
     },
     {
       "id": "loc-105",
@@ -1034,8 +1058,11 @@
       "id": "loc-127",
       "title": "The Flies and the Honey",
       "sourceUrl": "https://read.gov/aesop/127.html",
-      "status": "pending",
-      "queueOrder": 20
+      "status": "produced",
+      "queueOrder": 20,
+      "mission": "076",
+      "existingTitle": "The Flies and the Honey",
+      "productionReview": "To review"
     },
     {
       "id": "loc-128",
@@ -1173,11 +1200,14 @@
       "id": "loc-146",
       "title": "The Ass in the Lion's Skin",
       "sourceUrl": "https://read.gov/aesop/146.html",
-      "status": "pending",
+      "status": "produced",
       "queueOrder": 17,
       "aliases": [
         "The Donkey in the Lion's Skin"
-      ]
+      ],
+      "mission": "073",
+      "existingTitle": "The Ass in the Lion's Skin",
+      "productionReview": "To review"
     },
     {
       "id": "loc-147",

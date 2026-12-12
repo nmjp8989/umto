@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "ff4ab262a6ffe9864c897f1b79cd18901837ec4eb76afaaf9cef7e83a5ee027b",
+    "voice": "Aoede",
+    "text": "ਸਵੇਰੇ ਇੱਕ ਉਕਾਬ ਚੱਟਾਨ ਉੱਤੇ ਬੈਠਾ ਸੀ। ਇੱਕ ਸੱਪ ਪਿੱਛਿਓਂ ਸਰਕਿਆ ਤੇ ਉਸ ਦੀ ਗਰਦਨ ਦੁਆਲੇ ਲਿਪਟ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "3cd93b00026557af12182170fdca3114b0baadc1258435217e00ea385ec1670d",
+    "voice": "Charon",
+    "text": "ਜੇ ਮੈਂ ਉੱਪਰ ਉੱਡਾਂ ਤਾਂ ਸ਼ਾਇਦ ਇਹ ਆਪਣੀ ਪਕੜ ਛੱਡ ਦੇਵੇ।",
+    "speaker": "eagle",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "5d54ba5ebfabb11170106add8d2fdc5d8764afadee4b4377bf77aa30e31299b9",
+    "voice": "Aoede",
+    "text": "ਉਕਾਬ ਘਾਟੀ ਉੱਤੇ ਉੱਡਿਆ, ਪਰ ਸੱਪ ਦੀ ਪਕੜ ਹੋਰ ਕੱਸ ਗਈ। ਸਾਹ ਔਖਾ ਹੋਇਆ ਤਾਂ ਉਕਾਬ ਹੌਲੀ ਹੌਲੀ ਹੇਠਾਂ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "6c9dce7a6135f604510f5470715c60ccf9bae80ea8b48b7a67159c36311da97a",
+    "voice": "Fenrir",
+    "text": "ਉਹ ਇੰਝ ਕਿਉਂ ਉਤਰ ਰਿਹਾ ਹੈ? ਉਸ ਦੀ ਗਰਦਨ ਉੱਤੇ ਕੁਝ ਹੈ!",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "b667a09edf9765674b16c9a68298231adbcb89e769dc1aeeaa645342a4154e9a",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਨੇ ਕੋਲ ਪਹੁੰਚ ਕੇ ਸੱਪ ਦੀ ਪਕੜ ਢਿੱਲੀ ਕੀਤੀ। ਉਕਾਬ ਛੁੱਟ ਗਿਆ ਤੇ ਨੇੜੇ ਦੇ ਪੱਥਰ ਉੱਤੇ ਬੈਠ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "49f4fa693967f241e67ab88e1145a6d34dab1823caf5cd04deb995070e1b5bee",
+    "voice": "Fenrir",
+    "text": "ਹੁਣ ਤੂੰ ਆਜ਼ਾਦ ਹੈਂ। ਪਹਿਲਾਂ ਸਾਹ ਲੈ ਲੈ, ਫਿਰ ਜਿੱਥੇ ਮਰਜ਼ੀ ਉੱਡ ਜਾਈਂ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "2a9407b9903f181306f5eedbf62d12b693caafae7ad44dee907790869df9618f",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਮੁੜ ਕੇ ਤੁਰ ਪਿਆ। ਉਸ ਨੇ ਨਹੀਂ ਵੇਖਿਆ ਕਿ ਸੱਪ ਉਸ ਦੇ ਲਟਕਦੇ ਪਿਆਲੇ ਵਿੱਚ ਜ਼ਹਿਰ ਛੱਡ ਗਿਆ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "7285141326a4cde1c85978c2c57e9f64d5df0849e287010199fa26ffda482a00",
+    "voice": "Charon",
+    "text": "ਮੈਂ ਸਭ ਵੇਖਿਆ। ਉਹ ਇਸ ਪਿਆਲੇ ਵਿੱਚੋਂ ਪੀਏਗਾ ਤਾਂ ਖ਼ਤਰੇ ਵਿੱਚ ਪੈ ਜਾਵੇਗਾ।",
+    "speaker": "eagle",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "77bdaca0022cc304f800e6714feaed178db370206c13302e8a7c685c400f2f82",
+    "voice": "Aoede",
+    "text": "ਰਾਹ ਵਿੱਚ ਪਿਆਸ ਲੱਗੀ ਤਾਂ ਕਿਸਾਨ ਨੇ ਚਸ਼ਮੇ ਤੋਂ ਪਿਆਲਾ ਭਰਿਆ। ਪਹਿਲੇ ਘੁੱਟ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਉਕਾਬ ਝਪਟਿਆ ਤੇ ਪਿਆਲਾ ਲੈ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "96e1fc47a623a4aa5097d7b6d77106ccdfa7d344ebfd995243e9815dfd266f78",
+    "voice": "Fenrir",
+    "text": "ਓਹ! ਇਹ ਪਿਆਲਾ ਲੈਣ ਲਈ ਮੇਰੇ ਪਿੱਛੇ ਇੰਨੀ ਦੂਰ ਤੱਕ ਕਿਉਂ ਆਇਆ?",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "8acd3fd10f89ba679914fd39116f527c0cd458c28c46174298a5054a7f08397a",
+    "voice": "Aoede",
+    "text": "ਉਕਾਬ ਨੇ ਪਿਆਲਾ ਚੱਟਾਨ ਦੀ ਖੋਹ ਵਿੱਚ ਸੁੱਟ ਦਿੱਤਾ। ਕਿਸਾਨ ਨੂੰ ਸਮਝ ਆਈ ਕਿ ਉਕਾਬ ਨੇ ਉਸ ਨੂੰ ਬਚਾਇਆ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "9d1996d9fca83be2a435fd286a67fa2ece26f69f2443fc3e07fc166cd4875f19",
+    "voice": "Fenrir",
+    "text": "ਮੈਂ ਤੇਰੀ ਮਦਦ ਕੀਤੀ ਸੀ। ਅੱਜ ਤੂੰ ਵੀ ਮੈਨੂੰ ਖ਼ਤਰੇ ਤੋਂ ਬਚਾ ਲਿਆ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

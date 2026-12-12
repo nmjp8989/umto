@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "d54cb3ddc4f648a5431cc6a490b0fd6f0ee9d708d025d7be03cec7822a25a7e8",
+    "voice": "Aoede",
+    "text": "ਜੰਗਲ ਵਿੱਚ ਤੁਰਦਿਆਂ ਗਧੇ ਨੂੰ ਨੀਵੀਂ ਟਾਹਣੀ ਉੱਤੇ ਸ਼ੇਰ ਦੀ ਖੱਲ ਟੰਗੀ ਦਿਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "2e8533ecfd8251f598d7e1eae1b2fa7af06943d336f5c9e3b56a93362712784c",
+    "voice": "Charon",
+    "text": "ਜੇ ਇਹ ਖੱਲ ਪਾ ਲਵਾਂ ਤਾਂ ਕੌਣ ਪਛਾਣੇਗਾ? ਵੇਖਾਂ, ਸ਼ੇਰ ਬਣਨਾ ਕਿਹੋ ਜਿਹਾ ਲੱਗਦਾ ਹੈ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "8fc0aa3ef98d3de795c473ecc47bfa5dca405acef26a73bf944ee2b318ec36fe",
+    "voice": "Aoede",
+    "text": "ਉਸ ਨੇ ਖੱਲ ਪਿੱਠ ਉੱਤੇ ਪਾਈ, ਸਿਰ ਢੱਕ ਲਿਆ ਤੇ ਝਾੜੀਆਂ ਪਿੱਛੇ ਲੁਕ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "d8850e3c7d43044ee7030be4eafc8000db3167aeae5aa424cf278d36a6ed4b10",
+    "voice": "Charon",
+    "text": "ਪੱਤਿਆਂ ਨੇ ਮੇਰੇ ਕੰਨ ਲੁਕਾ ਦਿੱਤੇ ਹਨ। ਜਦੋਂ ਕੋਈ ਨੇੜੇ ਆਵੇਗਾ, ਮੈਂ ਇੱਕਦਮ ਸਾਹਮਣੇ ਆ ਜਾਵਾਂਗਾ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "5181d8e47977b9106979a5720b8751784efd554a5108297e75705fca598fc316",
+    "voice": "Aoede",
+    "text": "ਜਿਉਂ ਹੀ ਖ਼ਰਗੋਸ਼ ਲੰਘਿਆ, ਗਧਾ ਦੋ ਕਦਮ ਪੁੱਟ ਕੇ ਝਾੜੀ ਵਿੱਚੋਂ ਬਾਹਰ ਆਇਆ। ਖ਼ਰਗੋਸ਼ ਪਿੱਛੇ ਹਟਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "bf07d184f1939087d8885e236ce2d5314fdc99ab37db6c2cebc0b8d060d7bee0",
+    "voice": "Iapetus",
+    "text": "ਓਹ, ਸ਼ੇਰ! ਮੈਂ ਖੁੱਲ੍ਹੇ ਰਾਹ ਵੱਲ ਦੌੜਦਾ ਹਾਂ। ਬਾਕੀਆਂ ਨੂੰ ਵੀ ਦੱਸਾਂਗਾ ਕਿ ਇਸ ਝਾੜੀ ਕੋਲ ਨਾ ਆਉਣ।",
+    "speaker": "hare",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "c9891ebcc5eefa74e296e293ac367700122412b37828ff91ae9cc0b3e55b967b",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜੀ ਵੀ ਮੁੜਨ ਲੱਗੀ। ਇਹ ਵੇਖ ਗਧੇ ਨੂੰ ਇੰਨੀ ਖ਼ੁਸ਼ੀ ਹੋਈ ਕਿ ਉਸ ਤੋਂ ਚੁੱਪ ਨਾ ਰਿਹਾ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "c642086281c817fb2ba62d4767afb9656fd586613a4d3d90e1897421782474e8",
+    "voice": "Charon",
+    "text": "ਢੀਂਚੂ! ਅਰੇ, ਮੇਰੀ ਆਪਣੀ ਆਵਾਜ਼ ਨਿਕਲ ਗਈ। ਕੀ ਲੂੰਬੜੀ ਨੇ ਮੇਰੀ ਆਵਾਜ਼ ਸੁਣ ਲਈ ਹੋਵੇਗੀ?",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "687917b19a9dbb1c9245c8d4a1faad9cff6be80f15e95bd30a0bad8501c266fc",
+    "voice": "Kore",
+    "text": "ਮੈਂ ਖੱਲ ਵੇਖ ਕੇ ਡਰ ਗਈ ਸੀ। ਪਰ ਸ਼ੇਰ ਕਦੇ ਢੀਂਚੂ ਨਹੀਂ ਕਰਦਾ। ਹੁਣ ਤੇਰਾ ਕੰਨ ਵੀ ਦਿੱਸਦਾ ਹੈ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "5cb599bd561d82b344595dbeff879aa95b6d7eaed83bc22aac139db6eb691bb0",
+    "voice": "Aoede",
+    "text": "ਗਧੇ ਨੇ ਸਿਰ ਝੁਕਾਇਆ ਤੇ ਖੱਲ ਸਰਕ ਗਈ। ਲੂੰਬੜੀ ਮੁਸਕਰਾਈ ਅਤੇ ਬੱਸ ਜ਼ਰਾ ਪਿੱਛੇ ਹਟੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "3cd637daf50c382ccb54de6a76e87cff1ed0a1dd62e3dd622b30f2b5f98c2c7e",
+    "voice": "Charon",
+    "text": "ਸਭ ਨੂੰ ਡਰਾਉਣਾ ਮਜ਼ਾਕ ਨਹੀਂ। ਚੰਗਾ ਹੈ ਖੱਲ ਇੱਥੇ ਹੀ ਛੱਡ ਦਿਆਂ ਤੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਵਾਂ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "3e1929b3b79310108975dd08e52e55bdeaac9b6a8dffa520c087a4138a60a0f9",
+    "voice": "Aoede",
+    "text": "ਭੇਸ ਕੁਝ ਚਿਰ ਲਈ ਧੋਖਾ ਦੇ ਸਕਦਾ ਹੈ। ਸਾਡੀਆਂ ਗੱਲਾਂ ਤੇ ਕੰਮ ਦੱਸਦੇ ਹਨ ਕਿ ਅਸੀਂ ਕੌਣ ਹਾਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "53715b902dbd50ec2a6ddedafc64c418d92e0470d316a97483df1d2ea935b917",
+    "voice": "Aoede",
+    "text": "ਮੇਜ਼ ਉੱਤੇ ਸ਼ਹਿਦ ਦੀ ਬਰਨੀ ਉਲਟੀ ਪਈ ਸੀ। ਉਸ ਵਿੱਚੋਂ ਸ਼ਹਿਦ ਹੌਲੀ ਹੌਲੀ ਫੈਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "a5bd9b5b1de10f212f25935f12f43d9c59ad64b085c02fb91f0ce2ed3da13299",
+    "voice": "Aoede",
+    "text": "ਮਿੱਠੀ ਮਹਿਕ ਖਿੜਕੀ ਤੱਕ ਪਹੁੰਚੀ। ਮੱਖੀਆਂ ਚੱਕਰ ਲਾ ਕੇ ਭਿਣ ਭਿਣ ਕਰਦੀਆਂ ਮੇਜ਼ ਵੱਲ ਆਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "f992f7a05bc986b02fc72e944b6c843dcabcb7921b26a57b0d1fdcfb3ebfa615",
+    "voice": "Kore",
+    "text": "ਸ਼ਹਿਦ ਕਿੰਨਾ ਮਿੱਠਾ ਮਹਿਕਦਾ ਹੈ! ਮੈਂ ਸੁੱਕੀ ਥਾਂ ਬੈਠ ਕੇ ਵੇਖਾਂਗੀ। ਅੰਦਰ ਪੈਰ ਪਾਉਣਾ ਠੀਕ ਨਹੀਂ ਲੱਗਦਾ।",
+    "speaker": "fly",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "bc9c61b4a60c35067618e0b0646c27a64eeb63dedd5d3b2324cd1bd204c04de3",
+    "voice": "Puck",
+    "text": "ਐਨਾ ਸ਼ਹਿਦ ਪਿਆ ਹੈ! ਮੈਂ ਵਿਚਕਾਰ ਜਾ ਬੈਠਾਂਗੀ, ਰੱਜ ਕੇ ਖਾਵਾਂਗੀ ਤੇ ਫਿਰ ਉੱਡ ਜਾਵਾਂਗੀ।",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "b9634a5a7bb8701dace7e32094a63715590f382cdaba3652a52dd170a68385e9",
+    "voice": "Aoede",
+    "text": "ਦੂਜੀ ਮੱਖੀ ਸਿੱਧੀ ਸ਼ਹਿਦ ਵਿੱਚ ਉੱਤਰੀ। ਇੱਕ ਪੈਰ ਰੱਖਿਆ, ਫਿਰ ਦੂਜਾ। ਬਾਕੀ ਮੱਖੀਆਂ ਪਿੱਛੇ ਆ ਗਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "5ff7845dacd0a1cd0dbf78ce8adcfbbfeb5410e728ab562c6b956877892c4742",
+    "voice": "Kore",
+    "text": "ਪੈਰ ਵੇਖੋ! ਸ਼ਹਿਦ ਚਿਪਕ ਰਿਹਾ ਹੈ। ਅਜੇ ਕੰਢਾ ਨੇੜੇ ਹੈ, ਹੌਲੀ ਸੁੱਕੀ ਥਾਂ ਵੱਲ ਆਓ।",
+    "speaker": "fly",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "fc1a7296618f2ea44bedf25fd9293da143188126d3f9d49395498af41b088044",
+    "voice": "Aoede",
+    "text": "ਮੱਖੀਆਂ ਨੇ ਉੱਡਣਾ ਚਾਹਿਆ ਤਾਂ ਪੈਰਾਂ ਨਾਲ ਸ਼ਹਿਦ ਦੀਆਂ ਤੰਦਾਂ ਖਿੱਚੀਆਂ। ਇੱਕ ਮੱਖੀ ਦੇ ਖੰਭ ਚਿਪਕ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "2e6cc888c590e61fd94008d87ed641182aff048740ee90868ed3648363644f74",
+    "voice": "Puck",
+    "text": "ਮੇਰਾ ਪੈਰ ਉੱਠਦਾ ਹੀ ਨਹੀਂ! ਜ਼ੋਰ ਲਾਵਾਂ ਤਾਂ ਹੋਰ ਚਿਪਕ ਜਾਂਦਾ ਹੈ। ਕਾਸ਼ ਮੈਂ ਕੰਢੇ ਉੱਤੇ ਰੁਕ ਜਾਂਦੀ।",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "ac863d01f185141491f4f28b1c2863f402ab249a467c1d1bdd841a3256127fc5",
+    "voice": "Aoede",
+    "text": "ਖਿੜਕੀ ਤੋਂ ਸੁੱਕਾ ਪੱਤਾ ਡਿੱਗਿਆ। ਇੱਕ ਸਿਰਾ ਸ਼ਹਿਦ ਕੋਲ ਸੀ ਤੇ ਦੂਜਾ ਸੁੱਕੀ ਮੇਜ਼ ਉੱਤੇ ਟਿਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "d75f66c212456c72a1ab9211ebf0fdca5d0c761c60d93e728c8185d5b225f62f",
+    "voice": "Kore",
+    "text": "ਮੇਰੀ ਆਵਾਜ਼ ਵੱਲ ਆਓ। ਪਹਿਲਾਂ ਪੱਤੇ ਉੱਤੇ ਪੈਰ ਰੱਖੋ, ਫਿਰ ਉਸ ਉੱਤੇ ਤੁਰ ਕੇ ਮੇਰੇ ਕੋਲ ਆਓ।",
+    "speaker": "fly",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "2ae3c2b8751c8a2907285ed63ff9a29e4cfdd89f3b99255841d6d00479ec87c0",
+    "voice": "Aoede",
+    "text": "ਮੱਖੀਆਂ ਪੱਤੇ ਉੱਤੇ ਚੜ੍ਹ ਕੇ ਬਾਹਰ ਆ ਗਈਆਂ। ਉਹ ਸ਼ਹਿਦ ਵੱਲ ਮੁੜੀਆਂ ਨਹੀਂ ਤੇ ਖਿੜਕੀ ਰਾਹੀਂ ਨਿਕਲੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "e1d5940cdb9d8689c86c16862d0d8f43fa3e7e7af1ed31ddc8e922d167af64dd",
+    "voice": "Aoede",
+    "text": "ਥੋੜ੍ਹੀ ਦੇਰ ਦੇ ਸੁਆਦ ਲਈ ਜੋਖ਼ਮ ਨਾ ਚੁੱਕੋ। ਕੋਈ ਚੀਜ਼ ਬਹੁਤ ਲੁਭਾਵੇ ਤਾਂ ਵੀ ਪਹਿਲਾਂ ਰੁਕ ਕੇ ਸੋਚੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

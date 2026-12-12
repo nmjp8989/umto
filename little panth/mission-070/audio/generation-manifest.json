@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "ad7a9ee064d47224269ef690d3d40b0d1dcc02b75a4d47aa13b1d54cf0a85612",
+    "voice": "Aoede",
+    "text": "ਕਈ ਦਿਨ ਆਰਾਮ ਮਗਰੋਂ ਖੱਚਰ ਨੇ ਰੱਜ ਕੇ ਚਾਰਾ ਖਾਧਾ। ਤਬੇਲੇ ਤੋਂ ਨਿਕਲ ਕੇ ਵਿਹੜੇ ਦਾ ਚੱਕਰ ਲਾਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "f0a374f963af8721a33fa317840e035bcd38d26dbf84b437488dacc0dc27ed7a",
+    "voice": "Iapetus",
+    "text": "ਅੱਜ ਮੇਰੀਆਂ ਲੱਤਾਂ ਵਿੱਚ ਤਾਕਤ ਹੈ! ਮੈਂ ਹਵਾ ਨਾਲੋਂ ਤੇਜ਼ ਦੌੜ ਸਕਦਾ ਹਾਂ।",
+    "speaker": "horse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "ce0f9a21f10cbdfda2a993825eb736e6d73526c56af50816a3c8fa4148197984",
+    "voice": "Aoede",
+    "text": "ਵਾੜ ਪਿੱਛੇ ਇੱਕ ਬੁੱਢਾ ਘੋੜਾ ਚਾਰਾ ਚੱਬ ਰਿਹਾ ਸੀ। ਖੱਚਰ ਨੇ ਸਿਰ ਉੱਚਾ ਕੀਤਾ ਤੇ ਉਸ ਅੱਗੇ ਅਕੜ ਕੇ ਤੁਰਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "5f77dbd6cd2082a86172522edae8e44cc4cdabf86970f6351c2f106af5dc30bb",
+    "voice": "Iapetus",
+    "text": "ਮੇਰਾ ਪਿਉ ਜ਼ਰੂਰ ਮਸ਼ਹੂਰ ਦੌੜਾਕ ਘੋੜਾ ਸੀ। ਮੇਰੀ ਚਾਲ ਹੀ ਵੇਖ ਲਓ!",
+    "speaker": "horse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "1a7c561586017665e8f415b89bcd0a3289103a3b8512268bed3eb64ce3ab971d",
+    "voice": "Aoede",
+    "text": "ਅਗਲੀ ਸਵੇਰ ਕਿਸਾਨ ਨੇ ਖੱਚਰ ਨੂੰ ਗੱਡੀ ਨਾਲ ਜੋੜਿਆ। ਗੱਡੀ ਉੱਤੇ ਬੋਰੀਆਂ ਸਨ। ਪਹਿਲੇ ਕਦਮ ਨਾਲ ਪਹੀਏ ਘੁੰਮਣ ਲੱਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "8346e3b1c2a55a6104eb94fb0f9c09d9c15293d057e3bde86d15d54cba46aa16",
+    "voice": "Fenrir",
+    "text": "ਬੋਰੀਆਂ ਬੱਝੀਆਂ ਹਨ। ਕਾਹਲੀ ਨਾ ਕਰੀਂ। ਚੜ੍ਹਾਈ ਉੱਤੇ ਇੱਕ ਇੱਕ ਕਦਮ ਰੱਖ ਕੇ ਚੱਲੀਂ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "774ff727b6a7b21342b83c64e31d83419a2360504cf866bc82a9275acba7218c",
+    "voice": "Aoede",
+    "text": "ਚੜ੍ਹਾਈ ਉੱਤੇ ਖੱਚਰ ਦੀ ਚਾਲ ਮੱਠੀ ਪੈ ਗਈ। ਕੱਲ੍ਹ ਉਹ ਹਵਾ ਨੂੰ ਪਿੱਛੇ ਛੱਡਣ ਵਾਲਾ ਸੀ, ਅੱਜ ਗੱਡੀ ਖਿੱਚ ਕੇ ਥੱਕ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "3bfbf7027b2722b6b4e17b42e1572d255291096177c8fbdc4b389959c3490e4f",
+    "voice": "Iapetus",
+    "text": "ਵਿਹੜੇ ਦਾ ਚੱਕਰ ਸੌਖਾ ਸੀ। ਭਰੀ ਗੱਡੀ ਚੜ੍ਹਾਈ ਉੱਤੇ ਲੈ ਜਾਣੀ ਹੋਰ ਗੱਲ ਹੈ।",
+    "speaker": "horse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "38146e364d4a38367d40e42073bccdc2c9f993f47edc1b1247f4dc1a7f3ef1d5",
+    "voice": "Aoede",
+    "text": "ਉੱਪਰ ਕਿਸਾਨ ਨੇ ਉਸ ਨੂੰ ਪਾਣੀ ਪਿਲਾਇਆ। ਖੱਚਰ ਨੇ ਸੋਚਿਆ, ਸ਼ਾਇਦ ਉਸ ਦਾ ਪਿਉ ਗਧਾ ਹੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "efe7cac51f8393e165821a81027054fd74c35f24d0322549a6e257aba08676e8",
+    "voice": "Iapetus",
+    "text": "ਕੱਲ੍ਹ ਇੱਕ ਦਾਅਵਾ ਕੀਤਾ, ਅੱਜ ਉਲਟ ਸੋਚ ਰਿਹਾ ਹਾਂ। ਮੈਨੂੰ ਅਸਲ ਗੱਲ ਪਤਾ ਹੀ ਨਹੀਂ।",
+    "speaker": "horse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "4b1e005eb8cee21ab5cbe8e1ba6dcaa75e9b0407316e7fd0f2b48a44dd031d0c",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਮ ਨੂੰ ਖੱਚਰ ਤਬੇਲੇ ਮੁੜਿਆ। ਬੋਰੀਆਂ ਸਹੀ ਥਾਂ ਪਹੁੰਚ ਗਈਆਂ ਸਨ। ਇਸ ਵਾਰ ਉਸ ਨੇ ਸ਼ੇਖੀ ਨਾ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "5a30e5a02ca61a15f58eca61ef57c9baa91a4f7f78032b1667aabf99cf45e3dc",
+    "voice": "Iapetus",
+    "text": "ਜੋ ਜਾਣਦਾ ਨਹੀਂ, ਉਸ ਦਾ ਘਮੰਡ ਕਿਉਂ ਕਰਾਂ? ਅੱਜ ਮੈਂ ਆਪਣਾ ਕੰਮ ਕੀਤਾ।",
+    "speaker": "horse",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

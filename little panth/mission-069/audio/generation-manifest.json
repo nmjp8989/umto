@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "0acbd9e8b71afcb93798c54d73664b778296052f8b34245b8b8f6a158563c015",
+    "voice": "Aoede",
+    "text": "ਬਹੁਤ ਚਿਰ ਪਹਿਲਾਂ ਮੋਰ ਦੀ ਪੂਛ ਛੋਟੀ ਸੀ। ਹਰ ਸਵੇਰ ਉਹ ਟਾਹਣੀ ਤੋਂ ਉੱਡਦਾ ਤੇ ਪਹਿਲੀ ਧੁੱਪ ਵੱਲ ਨਿਕਲ ਜਾਂਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "1419bc599ff1afdd0e0888889a017196b87e2dfa3372d7ae766792a8317c7dfe",
+    "voice": "Puck",
+    "text": "ਉੱਡਣਾ ਮੈਨੂੰ ਚੰਗਾ ਲੱਗਦਾ ਹੈ। ਕਾਸ਼ ਮੇਰੇ ਖੰਭ ਹੋਰ ਰੰਗੀਨ ਹੁੰਦੇ!",
+    "speaker": "peacock",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "62f73252488d62917742cc9a72b2339e8c3145b56242a38130b39ec9da65465d",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਮੋਰ ਤਲਾਬ ਕੋਲ ਗਿਆ। ਪੁਰਾਣੀ ਕਹਾਣੀ ਮੁਤਾਬਕ ਉਸ ਨੇ ਜੂਨੋ ਨਾਂ ਦੀ ਦੇਵੀ ਨੂੰ ਆਪਣੀ ਇੱਛਾ ਦੱਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "4f517448188051ff597b5168f5f6503ddc4c8241f717f5ca696a284309f96cf2",
+    "voice": "Puck",
+    "text": "ਮੈਨੂੰ ਲੰਮੀ ਰੰਗੀਨ ਪੂਛ ਦਿਓ। ਜਦੋਂ ਖੋਲ੍ਹਾਂ ਤਾਂ ਸਾਰੇ ਮੇਰੇ ਵੱਲ ਵੇਖਣ!",
+    "speaker": "peacock",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "3835f9283c3f6e7631ffb160047d03bdc2ba1c77159554fb85458ae64ada7ce9",
+    "voice": "Aoede",
+    "text": "ਮੋਰ ਦੇ ਪਿੱਛੇ ਨੀਲੇ, ਹਰੇ ਤੇ ਸੁਨਹਿਰੀ ਖੰਭ ਉੱਗ ਆਏ। ਉਸ ਨੇ ਪੂਛ ਖੋਲ੍ਹੀ ਤਾਂ ਧੁੱਪ ਵਿੱਚ ਵੱਡਾ ਪੱਖਾ ਚਮਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "e7e0b7ad0f85424b69b3b4a3f1d2eeaa9a36dba39608a2770cc1a3b4cc68b074",
+    "voice": "Puck",
+    "text": "ਹਰ ਖੰਭ ਉੱਤੇ ਨਿੱਕੀ ਅੱਖ ਵਰਗਾ ਨਿਸ਼ਾਨ ਹੈ। ਕਿੰਨੇ ਸੋਹਣੇ ਰੰਗ ਹਨ!",
+    "speaker": "peacock",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "3a0938c8844c210be1421e9951921ee1d0dcb0b28bc09351ccc25139b83b72d1",
+    "voice": "Aoede",
+    "text": "ਮੋਰ ਛਾਤੀ ਤਾਣ ਕੇ ਪੰਛੀਆਂ ਵਿਚਕਾਰ ਤੁਰਿਆ। ਸਾਰੇ ਰੁਕ ਕੇ ਵੇਖਣ ਲੱਗੇ। ਮੋਰ ਆਪਣੇ ਰੰਗਾਂ ਵਿੱਚ ਮਸਤ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "5e2f504677cca4ba20d045739f56745f2fa579283f2e5fba3ecc8c71a9994bfc",
+    "voice": "Iapetus",
+    "text": "ਤੇਰੇ ਖੰਭ ਬੜੇ ਸੋਹਣੇ ਹਨ। ਕੀ ਤੂੰ ਅੱਜ ਵੀ ਸ਼ਾਮ ਨੂੰ ਉੱਡੇਂਗਾ?",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "d6e90718e037d53c728eb37b96f723d426fae24e4ecdabeee3814abb7e5dc63c",
+    "voice": "Aoede",
+    "text": "ਉਸੇ ਵੇਲੇ ਉੱਪਰ ਇੱਕ ਉਕਾਬ ਲੰਘਿਆ। ਮੋਰ ਨੇ ਦੌੜ ਕੇ ਖੰਭ ਮਾਰੇ। ਭਾਰੀ ਪੂਛ ਧਰਤੀ ਉੱਤੇ ਘਿਸਦੀ ਰਹੀ ਤੇ ਮੋਰ ਉੱਡ ਨਾ ਸਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "442573f91204a6f7399337bfa27cb7732b00bb0de9cd3be48c793924a96b1d20",
+    "voice": "Puck",
+    "text": "ਪਹਿਲਾਂ ਮੈਂ ਸੌਖਾ ਹੀ ਉੱਡ ਜਾਂਦਾ ਸੀ। ਅੱਜ ਅਸਮਾਨ ਕਿੰਨਾ ਦੂਰ ਲੱਗਦਾ ਹੈ!",
+    "speaker": "peacock",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "044488db584c7eabbbf0444cd9b093b05fe77cc1da51db33f3e9fe46b1132def",
+    "voice": "Aoede",
+    "text": "ਮੋਰ ਨੇ ਪੂਛ ਸਮੇਟੀ ਤੇ ਤਲਾਬ ਵੱਲ ਮੁੜਿਆ। ਡੁੱਬਦੀ ਧੁੱਪ ਵਿੱਚ ਉਸ ਨੂੰ ਆਪਣੇ ਪੁਰਾਣੇ ਖੰਭਾਂ ਦੀ ਕੀਮਤ ਸਮਝ ਆਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "c5946f576dfca9091eaa60dd767f77facdf726ae6091d9d7afef67885fbc5b33",
+    "voice": "Puck",
+    "text": "ਸੋਹਣਾ ਦਿਸਣ ਲਈ ਉੱਡਣ ਦੀ ਖੁੱਲ੍ਹ ਗੁਆ ਬੈਠਾ। ਕਾਸ਼ ਮੈਂ ਪਹਿਲਾਂ ਸੋਚਿਆ ਹੁੰਦਾ!",
+    "speaker": "peacock",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

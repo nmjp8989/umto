@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "681588c292414594b1d6201524cc88e8af23782bdca7ec00393bc69610b5e896",
+    "voice": "Aoede",
+    "text": "ਨਿੱਕਾ ਚੂਹਾ ਪਹਿਲੀ ਵਾਰ ਬਿਲ ਵਿੱਚੋਂ ਇਕੱਲਾ ਬਾਹਰ ਨਿਕਲਿਆ। ਮੋੜ ਤੋਂ ਝਾਤ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "72cb8b7a2347fc8a547f2d9ec0b992f86e6809778434acba72533628553596a2",
+    "voice": "Leda",
+    "text": "ਵੱਡਾ ਵਿਹੜਾ! ਮਾਂ ਨੇੜੇ ਰਹਿਣ ਨੂੰ ਕਹਿੰਦੀ ਸੀ। ਕੰਧ ਨਾਲ ਤੁਰਾਂਗਾ ਤਾਂ ਘਰ ਦਾ ਰਾਹ ਦਿੱਸੇਗਾ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "68cbe71fa4338ef69c67a4b27aa8e4a27528b51329e521fa4c91f1554b687a31",
+    "voice": "Aoede",
+    "text": "ਮੂੰਡੇਰ ਉੱਤੇ ਬਿੱਲੀ ਬੈਠੀ ਸੀ। ਚੂਹੇ ਨੂੰ ਵੇਖ ਕੇ ਹੌਲੀ ਪੂਛ ਹਿਲਾਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "81b7c6ff1d38ccde19eb61a9e537e41b55167037136f3603a26ebb92ebf360f6",
+    "voice": "Leda",
+    "text": "ਇਸ ਦੇ ਵਾਲ ਕਿੰਨੇ ਮੁਲਾਇਮ ਹਨ। ਇਹ ਰੌਲਾ ਨਹੀਂ ਪਾਉਂਦੀ। ਸ਼ਾਇਦ ਇਹ ਮੇਰੇ ਨਾਲ ਦੋਸਤੀ ਕਰ ਲਵੇ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "2786eb991ca40e1f3c643373f1ea8e50794900a7abbbc26fa65fac2737b640e1",
+    "voice": "Aoede",
+    "text": "ਦੂਜੇ ਪਾਸੇ ਲਾਲ ਕਲਗੀ ਵਾਲੇ ਮੁਰਗੇ ਨੇ ਮਿੱਟੀ ਖੁਰਚੀ। ਫਿਰ ਖੰਭ ਫੜਫੜਾਏ ਤੇ ਉੱਚੀ ਬਾਂਗ ਦਿੱਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "c5b9706afabd57d754afbaf365c6953a08c12a62fe4f75f3f492adfd2839b45f",
+    "voice": "Leda",
+    "text": "ਹਾਏ, ਕਿੰਨੀ ਉੱਚੀ ਆਵਾਜ਼! ਚੁੰਝ ਵੀ ਤਿੱਖੀ ਹੈ। ਘਰ ਜਾ ਕੇ ਮਾਂ ਨੂੰ ਦੱਸਾਂਗਾ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "1642ab307c3b33083822dccc9b7ae624ebe12ea4d7dcbbd6d1ffda6a2d228bcf",
+    "voice": "Aoede",
+    "text": "ਚੂਹਾ ਗਮਲੇ ਪਿੱਛੋਂ ਦੀ ਭੱਜ ਕੇ ਬਿਲ ਵਿੱਚ ਵੜ ਗਿਆ। ਬਿੱਲੀ ਦੀ ਨਿਗਾਹ ਅਜੇ ਵੀ ਉਸ ਉੱਤੇ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "3dfbb8e252becf9234536cb15beec1482f5cf9870a48d2c821f8d85d9c8df5d6",
+    "voice": "Leda",
+    "text": "ਮਾਂ, ਡਰਾਉਣਾ ਜਾਨਵਰ ਚੀਖਿਆ। ਉਸ ਨੇ ਮੈਨੂੰ ਚੁੱਪ ਬੈਠੇ ਜਾਨਵਰ ਨਾਲ ਗੱਲ ਵੀ ਨਹੀਂ ਕਰਨ ਦਿੱਤੀ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "d64b2f7423abc03bd38428e5c9061888ec710adb3925fd973b1ca06a25f3ed61",
+    "voice": "Charon",
+    "text": "ਪੁੱਤ, ਲਾਲ ਕਲਗੀ ਵਾਲਾ ਮੁਰਗਾ ਦਾਣੇ ਲੱਭਦਾ ਹੈ। ਉਸ ਨੇ ਤੈਨੂੰ ਕੁਝ ਨਹੀਂ ਕਰਨਾ ਸੀ।",
+    "speaker": "elder-mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "fa7f18793c6122f1c247d860fddcb4045610151fa0fd4afbf9183fba24ead981",
+    "voice": "Charon",
+    "text": "ਮੁਲਾਇਮ ਵਾਲਾਂ ਤੇ ਲੰਮੀ ਪੂਛ ਵਾਲੀ ਬਿੱਲੀ ਹੈ। ਉਹ ਚੁੱਪ ਬੈਠ ਕੇ ਚੂਹਿਆਂ ਨੂੰ ਤੱਕਦੀ ਹੈ। ਉਸ ਤੋਂ ਦੂਰ ਰਹੀਂ।",
+    "speaker": "elder-mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "531fc3ac9312de5288e1313dbad30bce6abcb412cefa1acef9a6ddf4bb69353c",
+    "voice": "Leda",
+    "text": "ਮੈਂ ਆਵਾਜ਼ ਸੁਣ ਕੇ ਗ਼ਲਤ ਜਾਨਵਰ ਤੋਂ ਡਰਿਆ। ਅਗਲੀ ਵਾਰ ਫ਼ੈਸਲੇ ਤੋਂ ਪਹਿਲਾਂ ਤੈਨੂੰ ਪੁੱਛਾਂਗਾ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "a192da3b6041518e07898ee7f6955d17d650c0a828e6b857b4b65934ae0ff9c3",
+    "voice": "Aoede",
+    "text": "ਰੂਪ ਜਾਂ ਆਵਾਜ਼ ਤੋਂ ਹੀ ਫ਼ੈਸਲਾ ਨਾ ਕਰੋ। ਵੇਖੋ ਉਹ ਕੀ ਕਰਦਾ ਹੈ ਅਤੇ ਸੋਚ ਸਮਝ ਕੇ ਅੱਗੇ ਵਧੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

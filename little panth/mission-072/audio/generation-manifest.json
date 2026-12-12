@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "4ccf0f9ced2d9782c51a2941f8e75c9649aa6e2d7589cd19a0d540ddde0204a6",
+    "voice": "Aoede",
+    "text": "ਕਾਂ ਟਾਹਣੀ ਉੱਤੇ ਬੈਠਾ ਸੀ। ਹੇਠਾਂ ਚਿੱਟਾ ਹੰਸ ਝੀਲ ਉੱਤੇ ਤੈਰ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "9acddb17c53867d3ec6688d9812ba73f5417af72a77a89c139c0d3307e273692",
+    "voice": "Puck",
+    "text": "ਉਸ ਦੇ ਖੰਭ ਬਰਫ਼ ਵਾਂਗ ਚਮਕਦੇ ਹਨ! ਜੇ ਮੈਂ ਉਸ ਵਾਂਗ ਰਹਾਂ ਤਾਂ ਮੇਰੇ ਖੰਭ ਬਦਲ ਜਾਣਗੇ।",
+    "speaker": "crow",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "22e1570047dd53bcd38f2403b7f0b7354f9763e3f2e46b4ae4be737a93f3d6ac",
+    "voice": "Aoede",
+    "text": "ਕਾਂ ਦਾਣੇ ਛੱਡ ਕੇ ਝੀਲ ਕਿਨਾਰੇ ਆ ਗਿਆ। ਹੰਸ ਨੇ ਉਸ ਨੂੰ ਦੇਖਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "7a0be0c6b41c7362d1369c299b25f532eec65db3ce47b307ad86317419d105fc",
+    "voice": "Charon",
+    "text": "ਜੇ ਤੂੰ ਨਹਾਉਣਾ ਚਾਹੁੰਦਾ ਹੈਂ ਤਾਂ ਕਿਨਾਰੇ ਕੋਲ ਰਹੀਂ। ਅੱਗੇ ਪਾਣੀ ਬਹੁਤ ਡੂੰਘਾ ਹੈ।",
+    "speaker": "goose",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "d6b08ea1a0ce94f709c11516cf4ce1fae1b80ebd27251b0b1d0584860d26186e",
+    "voice": "Aoede",
+    "text": "ਕਾਂ ਨੇ ਥੋੜ੍ਹੇ ਪਾਣੀ ਵਿੱਚ ਖੰਭ ਫੜਫੜਾਏ। ਲਹਿਰਾਂ ਰੁਕੀਆਂ ਤਾਂ ਉਸ ਨੇ ਪਾਣੀ ਵਿੱਚ ਆਪਣਾ ਮੂੰਹ ਵੇਖਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "e17c2e939ddec2b796d88331dadaecc81fdd3ee767988a54266523f8b91294d3",
+    "voice": "Puck",
+    "text": "ਖੰਭ ਤਾਂ ਅਜੇ ਵੀ ਕਾਲੇ ਹਨ। ਸ਼ਾਇਦ ਹੰਸ ਵਾਲਾ ਖਾਣਾ ਖਾ ਕੇ ਕੋਈ ਫ਼ਰਕ ਪੈ ਜਾਵੇ।",
+    "speaker": "crow",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "44e32b8e80970ab63f6f6e41d91ebf165585c9ff2df1c22c62c3572bdaefdfe6",
+    "voice": "Aoede",
+    "text": "ਹੰਸ ਨੇ ਪਾਣੀ ਵਿੱਚੋਂ ਨਰਮ ਪੱਤੇ ਖਾਧੇ। ਕਾਂ ਨੇ ਇੱਕ ਤੰਦ ਚੱਖੀ, ਪਰ ਉਸ ਤੋਂ ਖਾਧੀ ਨਾ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "d681a83f44cb501c3de3c11457bfd6c2ba87e627647defaee01fceedeafd122e",
+    "voice": "Puck",
+    "text": "ਇਹ ਮੇਰੇ ਦਾਣਿਆਂ ਵਰਗਾ ਨਹੀਂ। ਢਿੱਡ ਅਜੇ ਵੀ ਖ਼ਾਲੀ ਹੈ ਤੇ ਛਿੱਟੇ ਮਾਰ ਕੇ ਮੈਂ ਥੱਕ ਗਿਆ ਹਾਂ।",
+    "speaker": "crow",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "2f7ee57c3ea31b59f90ab43203a5d4b7007751159851ca4b95482952a74323d7",
+    "voice": "Aoede",
+    "text": "ਕਾਂ ਅੱਗੇ ਪੈਰ ਰੱਖਦਿਆਂ ਤਿਲਕ ਗਿਆ। ਉਸ ਨੇ ਝੱਟ ਖੰਭ ਮਾਰੇ ਤੇ ਸੁੱਕੇ ਪੱਥਰ ਉੱਤੇ ਚੜ੍ਹ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "c8413ea0dc7c3d352d41e1d9a7243e28211c19b92f44b821eb4279b32551b6b6",
+    "voice": "Charon",
+    "text": "ਤੇਰੇ ਖੰਭ ਤੈਨੂੰ ਬੜੀ ਚੰਗੀ ਤਰ੍ਹਾਂ ਉਡਾਉਂਦੇ ਹਨ। ਪਹਿਲਾਂ ਧੁੱਪ ਵਿੱਚ ਬੈਠ ਕੇ ਸੁੱਕ ਜਾ।",
+    "speaker": "goose",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "942621d572730d7bba6e8aed14a31d891f670e6abfb1d73eef8d83d6cb60e9b7",
+    "voice": "Aoede",
+    "text": "ਕਾਂ ਸੁੱਕ ਕੇ ਟਾਹਣੀ ਉੱਤੇ ਮੁੜਿਆ। ਦਾਣੇ ਚੁਗਦਿਆਂ ਵੇਖਿਆ ਕਿ ਧੁੱਪ ਵਿੱਚ ਉਸ ਦੇ ਕਾਲੇ ਖੰਭ ਵੀ ਚਮਕਦੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "b1253a80375561f62d4be6e9574075d794cef240338eec8b014ffa0f2ed5796d",
+    "voice": "Aoede",
+    "text": "ਕਿਸੇ ਦੀ ਨਕਲ ਨਾਲ ਅਸੀਂ ਉਹ ਨਹੀਂ ਬਣ ਜਾਂਦੇ। ਆਪਣੀ ਖ਼ੂਬੀ ਪਛਾਣਨੀ ਵੀ ਸਿਆਣਪ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

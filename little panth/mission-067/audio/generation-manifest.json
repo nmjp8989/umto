@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "bfa669df7c567f482cf29e93b79db5350fc3ad8a28a0e0c7d8cac53baca97081",
+    "voice": "Aoede",
+    "text": "ਲਹਿਰਾਂ ਪਿੱਛੇ ਹਟੀਆਂ ਤਾਂ ਰੇਤ ਵਿੱਚ ਨਿੱਕੇ ਛੱਪੜ ਰਹਿ ਗਏ। ਇੱਕ ਕੇਕੜਾ ਉਨ੍ਹਾਂ ਵਿਚਕਾਰ ਆਪਣੀ ਟੇਢੀ ਚਾਲ ਤੁਰਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "fddaa1faf011e02a3a8cb8087634bc599a50d823cb9c5f110a235389218ae1c1",
+    "voice": "Puck",
+    "text": "ਹਰ ਰੋਜ਼ ਉਹੀ ਖਾਰਾ ਪਾਣੀ, ਉਹੀ ਰੇਤ! ਅੱਜ ਮੈਂ ਹਰੇ ਮੈਦਾਨ ਵਿੱਚ ਜਾਵਾਂਗਾ।",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "e29d31d9ff11c50066909e35212b669e10b3d63009d14d68ace693b6beba3c2c",
+    "voice": "Aoede",
+    "text": "ਕੇਕੜਾ ਸਿੱਲ੍ਹੀ ਰੇਤ ਤੋਂ ਸੁੱਕੇ ਟਿੱਬੇ ਉੱਤੇ ਚੜ੍ਹਿਆ। ਉੱਪਰੋਂ ਉਸ ਨੇ ਪਹਿਲਾਂ ਸਮੁੰਦਰ ਵੱਲ ਵੇਖਿਆ, ਫਿਰ ਹਰੇ ਮੈਦਾਨ ਵੱਲ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "02fc4e07c2db1fbafd7f19646839cc6d2ec131ee31f28168df319713998db93b",
+    "voice": "Puck",
+    "text": "ਬਸ ਥੋੜ੍ਹਾ ਹੋਰ ਅੱਗੇ। ਘਾਹ ਵਿੱਚ ਜ਼ਰੂਰ ਰੇਤ ਨਾਲੋਂ ਵਧੀਆ ਖਾਣਾ ਹੋਵੇਗਾ।",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "55c79d0ea6804371aa9f2f1e0e0b77e659b45dc8604f09f5899e291d1c2e3de3",
+    "voice": "Aoede",
+    "text": "ਘਾਹ ਇੰਨਾ ਉੱਚਾ ਸੀ ਕਿ ਕੇਕੜੇ ਨੂੰ ਅੱਗੇ ਕੁਝ ਦਿੱਸਦਾ ਨਹੀਂ ਸੀ। ਪਰ ਝਾੜੀ ਪਿੱਛੇ ਭੁੱਖੀ ਲੂੰਬੜੀ ਉਸ ਨੂੰ ਵੇਖ ਰਹੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "ec054da6b486ee554a415f5c49c84ea1a4b267b3f07a2974f8aac241c3a2ecfb",
+    "voice": "Kore",
+    "text": "ਘਾਹ ਦੀਆਂ ਤੀਲੀਆਂ ਕੌਣ ਹਿਲਾਉਂਦਾ ਆ ਰਿਹਾ ਹੈ? ਮੈਂ ਇੱਥੇ ਚੁੱਪ ਕਰਕੇ ਬੈਠਦੀ ਹਾਂ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "5cd7462661dc35266a1cee24b58237b6528cfed10247d4581dc66c9c31199526",
+    "voice": "Aoede",
+    "text": "ਕੇਕੜੇ ਨੇ ਪੱਤਾ ਚੁੱਕਿਆ ਹੀ ਸੀ ਕਿ ਲੂੰਬੜੀ ਬਾਹਰ ਨਿਕਲੀ। ਉਸ ਨੇ ਰੇਤ ਵੱਲ ਜਾਂਦੀ ਪਗਡੰਡੀ ਰੋਕ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "c8044e174e85b89a95660c50a26bbddd7ddcd8ee084f2ba2f826b16ce98d83c0",
+    "voice": "Puck",
+    "text": "ਸਿੱਧਾ ਰਾਹ ਬੰਦ ਹੈ। ਪਰ ਸੱਜੇ ਪਾਸੇ ਵਾਲੀ ਨਾਲੀ ਸਮੁੰਦਰ ਵੱਲ ਜਾਂਦੀ ਹੈ!",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "b7ddd6070fca6ec1e5642666af70ddd27661dbba71b5c5dacf1d6a36649add01",
+    "voice": "Aoede",
+    "text": "ਕੇਕੜਾ ਪਾਸੇ ਵੱਲ ਤੇਜ਼ੀ ਨਾਲ ਤੁਰਿਆ ਤੇ ਨਾਲੀ ਵਿੱਚ ਉਤਰ ਗਿਆ। ਲੂੰਬੜੀ ਸੁੱਕੇ ਕੰਢੇ ਉੱਤੇ ਰੁਕ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "c2dae10e26426c911217849b7a89620504e809bd56f17558d5f0effb8795d727",
+    "voice": "Kore",
+    "text": "ਮੈਂ ਪਗਡੰਡੀ ਰੋਕੀ ਸੀ, ਪਰ ਇਹ ਤਾਂ ਪਾਸੇ ਵੱਲ ਤੁਰ ਕੇ ਨਿਕਲ ਗਿਆ!",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "0b789323d4ebcd29ad56196b9b87cb32c77da4778f02fdad26fab116889db73e",
+    "voice": "Aoede",
+    "text": "ਨਾਲੀ ਦੇ ਨਾਲ ਨਾਲ ਕੇਕੜਾ ਮੁੜ ਸਮੁੰਦਰ ਤੱਕ ਪਹੁੰਚ ਗਿਆ। ਉੱਥੇ ਰੇਤ ਹੇਠ ਉਸ ਨੂੰ ਆਪਣੀ ਜਾਣੀ ਪਛਾਣੀ ਓਟ ਮਿਲ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "34bb90e77ee96ceeb2ce9c90adca47f6a9c6f155b81c0f5cd558f200b760e833",
+    "voice": "Puck",
+    "text": "ਨਵੀਂ ਥਾਂ ਫੇਰ ਵੇਖਾਂਗਾ। ਪਰ ਇਸ ਵਾਰੀ ਪਹਿਲਾਂ ਵਾਪਸੀ ਦਾ ਰਾਹ ਲੱਭਾਂਗਾ।",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
