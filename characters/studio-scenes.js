@@ -521,8 +521,9 @@ function sceneWithState(actor,fn){
  try{Object.assign(state,freshCharacterDefaults,actor.appearance,{framing:'full',visualStyle:normalizeVisualStyle(actor.appearance.visualStyle)});state.eyeStyle=normalizeEyeStyle(state.eyeStyle,'',state.bodyType);state.mouthStyle=normalizeMouthStyle(state.mouthStyle,'',state.bodyType);cameraView=actor.view;return fn();}
  finally{Object.assign(state,before);Object.assign(liveMouthCue,mouthBefore);cameraView=oldView;}
 }
-function scenePreset(id){return [...premadeCharacters,...characterBasePresets,...archivedCharacterPresets,...readCharacterLibrary()].find(p=>p.id===id);}
+function scenePreset(id){if(id==='adult-arjan')id='adult-gurmeet';return [...premadeCharacters,...characterBasePresets,...archivedCharacterPresets,...readCharacterLibrary()].find(p=>p.id===id);}
 function newSceneActor(id,index){
+ if(id==='adult-arjan')id='adult-gurmeet';
  let appearance;if(id==='current')appearance=JSON.parse(JSON.stringify(state));else{const p=scenePreset(id)||premadeCharacters[0];appearance={...freshCharacterDefaults,...p.changes};}
  return {id,appearance,view:index%2?'left':'right',action:'talk',position:50};
 }

@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline Studio · Umto</title>
-<link rel="stylesheet" href="studio.css?v=8">
+<link rel="stylesheet" href="studio.css?v=9">
 <script defer src="../scenes/catalog.js"></script>
 <script defer src="../missions/delivery-camera.js"></script>
 <script defer src="../missions/native-character-player.js"></script>
-<script type="module" src="studio.js?v=33"></script>
+<script type="module" src="studio.js?v=interact-1"></script>
 </head>
 <body>
 <header class="masthead">
@@ -22,7 +22,7 @@
   </div>
   <details class="project-menu">
    <summary>Project <span aria-hidden="true">⌄</span></summary>
-   <div class="menu"><button id="open" type="button">Open project…</button><button id="open-story" type="button">Open story: The Hundred-Rupee Ride</button><button id="open-healthy-story" type="button">Open story: The Real Victory</button><button id="story-premium" type="button" hidden disabled>All characters: Premium Toon</button><button id="story-clear" type="button" hidden disabled>All characters: Clear Line</button><button id="save" type="button">Download project</button></div>
+   <div class="menu"><button id="open" type="button">Open project…</button><button id="open-seeds" type="button">Open pilot</button><button id="open-story" type="button">Open story: The Hundred-Rupee Ride</button><button id="open-healthy-story" type="button">Open story: The Real Victory</button><button id="story-premium" type="button" hidden disabled>All characters: Premium Toon</button><button id="story-clear" type="button" hidden disabled>All characters: Clear Line</button><button id="save" type="button">Download project</button></div>
   </details>
   <input id="file" type="file" accept=".json,application/json" hidden>
  </div>
@@ -35,6 +35,7 @@
    <button id="tab-animals" type="button" role="tab" aria-selected="false" aria-controls="library-assets" tabindex="-1">Animals &amp; Birds</button>
    <button id="tab-props" type="button" role="tab" aria-selected="false" aria-controls="library-assets" tabindex="-1">Props</button>
    <button id="tab-actions" type="button" role="tab" aria-selected="false" aria-controls="library-assets" tabindex="-1" hidden>Actions</button>
+   <button id="tab-interactions" type="button" role="tab" aria-selected="false" aria-controls="library-assets" tabindex="-1" hidden>Interactions</button>
    <button id="tab-expressions" type="button" role="tab" aria-selected="false" aria-controls="library-assets" tabindex="-1" hidden>Expressions</button>
   </div>
   <div id="library-scenes" class="library-panel" role="tabpanel" aria-labelledby="tab-scenes">
@@ -51,10 +52,11 @@
  <section class="viewer panel" aria-label="Scene preview">
   <div class="section-bar"><h1 id="preview-name">Scene preview</h1><span id="shot" class="shot">Wide shot</span></div>
   <div class="stage">
-   <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated scene preview"><g id="set"></g><g id="actor"></g></svg>
+   <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated scene preview"><g id="set"></g><g id="interaction-back" pointer-events="none"></g><g id="actor"></g><g id="interaction-front" pointer-events="none"></g></svg>
    <p id="story-subtitle" lang="pa" hidden></p>
    <p id="loading" role="status">Loading characters…</p>
   </div>
+  <p id="interaction-note" class="placement-hint" hidden></p>
   <p id="placement-hint" class="placement-hint" hidden></p>
   <div class="transport">
    <div class="transport-start">
@@ -93,6 +95,7 @@
     <button id="remove-actor" class="danger" type="button">Remove character</button>
    </div>
    <form id="clip-form" hidden>
+    <label id="recipient-field" hidden>Pass to<select id="recipient"></select></label>
     <label><span id="action-label">Action</span><select id="action"></select></label>
     <label id="facing-field">Facing <select id="facing"></select></label>
     <div id="motion-path" class="motion-path">

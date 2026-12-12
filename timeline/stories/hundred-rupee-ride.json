@@ -281,7 +281,7 @@
         },
         {
           "id": "navdeep",
-          "preset": "adult-arjan",
+          "preset": "adult-gurmeet",
           "x": 655,
           "visualStyle": "premium",
           "y": 635,
@@ -1199,7 +1199,7 @@
         },
         {
           "id": "navdeep",
-          "preset": "adult-arjan",
+          "preset": "adult-gurmeet",
           "x": 650,
           "visualStyle": "premium",
           "y": 636,
@@ -1494,7 +1494,7 @@
       "actors": [
         {
           "id": "navdeep",
-          "preset": "adult-arjan",
+          "preset": "adult-gurmeet",
           "x": 420,
           "visualStyle": "premium",
           "y": 632,
@@ -1911,7 +1911,7 @@
         },
         {
           "id": "navdeep",
-          "preset": "adult-arjan",
+          "preset": "adult-gurmeet",
           "x": 155,
           "visualStyle": "premium",
           "y": 638,

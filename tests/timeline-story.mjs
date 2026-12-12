@@ -7,7 +7,7 @@ import { parseProject, evaluateActor, evaluateCamera, projectFrames } from '../t
 test('The Hundred-Rupee Ride opens as a complete editable timeline', () => {
   const raw = readFileSync(new URL('../timeline/stories/hundred-rupee-ride.json', import.meta.url), 'utf8');
   const story = JSON.parse(raw);
-  const presets = new Set(["adult-harpreet","adult-arjan","elder-baldev","kid-meher","adult-priya","prop-black-taxi","prop-taxi","prop-auto-tempo","animal-dog--character"]);
+  const presets = new Set(["adult-harpreet","adult-gurmeet","elder-baldev","kid-meher","adult-priya","prop-black-taxi","prop-taxi","prop-auto-tempo","animal-dog--character"]);
   const sets = new Set(["village-courtyard","street","clinic-exterior","cafe"]);
   const animations = Object.fromEntries(["dialogue","explainGentle","worried","listen","walk","explainHeart","determined","explainRight","smile","explainCount","proud","skeptical","calm","sad","explainEmphasis","surprise","wave","curious","welcome","explainPresent","delight","animal-motion-walk","prop-move","relief","embarrassed","laugh"].map(key => [key, key]));
   const parsed = parseProject(raw, { presets, sets, animations });

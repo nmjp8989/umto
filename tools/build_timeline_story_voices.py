@@ -29,7 +29,7 @@ MODELS = ("gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts")
 PROFILES = {
     "elder-baldev": ("Charon", "A gentle, dignified older Punjabi Sikh grandfather. Warm, patient, slightly weathered, clear conversational Majhi Punjabi."),
     "adult-harpreet": ("Algieba", "A kind, warm-hearted adult Punjabi man, an auto rickshaw driver. Reassuring, friendly and natural conversational Majhi Punjabi."),
-    "adult-arjan": ("Fenrir", "A confident adult Punjabi male taxi driver. Natural conversational Majhi Punjabi; initially impatient, then genuinely remorseful and humble."),
+    "adult-gurmeet": ("Fenrir", "A confident adult Punjabi male taxi driver. Natural conversational Majhi Punjabi; initially impatient, then genuinely remorseful and humble."),
     "kid-meher": ("Leda", "A bright young Punjabi girl in a family cartoon. Cheerful, sincere and expressive without exaggeration. Clear natural conversational Majhi Punjabi."),
 }
 EMOTIONS = {

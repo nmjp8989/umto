@@ -7,7 +7,7 @@ import { mergeStoryVoices } from '../timeline/story-voices.js';
 
 test('The Real Victory is a complete editable Punjabi story', () => {
   const raw = readFileSync(new URL('../timeline/stories/the-real-victory.json', import.meta.url), 'utf8');
-  const presets = new Set(["kid-meher","elder-baldev","adult-arjan","adult-harpreet"]);
+  const presets = new Set(["kid-meher","elder-baldev","adult-gurmeet","adult-harpreet"]);
   const sets = new Set(["living","kitchen","park","village-courtyard","street"]);
   const animations = Object.fromEntries(["dialogue","explainGentle","calm","listen","explainEmphasis","proud","explainRight","skeptical","explainPresent","wave","smile","worried","embarrassed","walk","explainHeart","sad","curious","delight","determined","explainCount"].map(key => [key, key]));
   const p = parseProject(raw, { presets, sets, animations });

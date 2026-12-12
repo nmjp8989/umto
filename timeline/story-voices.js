@@ -11,7 +11,7 @@ export function mergeStoryVoices(project, bundle) {
     total++;
     if (clip.audio) { ready++; continue; }
     const entry = Object.hasOwn(clips, clip.id) ? clips[clip.id] : undefined;
-    if (!entry || entry.scene !== scene.id || entry.actor !== actor.id || entry.preset !== actor.preset ||
+    if (!entry || entry.scene !== scene.id || entry.actor !== actor.id || (entry.preset === 'adult-arjan' ? 'adult-gurmeet' : entry.preset) !== actor.preset ||
         entry.text !== clip.text || !Number.isInteger(entry.frames) || entry.frames < 1 ||
         entry.frames > clip.length || typeof entry.cues !== 'string' || entry.cues.length !== entry.frames ||
         !/^[_maeoufl]{1,2880}$/.test(entry.cues) || typeof entry.audio !== 'string' ||

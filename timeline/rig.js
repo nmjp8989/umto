@@ -86,7 +86,7 @@
     }
   }
   window.UmtoTimelineRig = {
-    fitRider,
+    fitRider, interaction: UmtoInteraction, items: window.UMTO_PROPS, speech: UmtoMotion.speechPose,
     ...native,
     animations: () => [...actions].map(([key, label]) => ({ key, label, seconds: animationDuration(key) })),
     create(preset, view, index, action = 'neutral', visualStyle = 'premium') {

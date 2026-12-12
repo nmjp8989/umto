@@ -9,7 +9,7 @@
       "actors": [
         {
           "id": "dad",
-          "preset": "adult-arjan",
+          "preset": "adult-gurmeet",
           "x": 380,
           "visualStyle": "premium",
           "y": 635,
@@ -243,7 +243,7 @@
       "actors": [
         {
           "id": "dad",
-          "preset": "adult-arjan",
+          "preset": "adult-gurmeet",
           "x": 290,
           "visualStyle": "premium",
           "y": 635,
@@ -984,7 +984,7 @@
       "actors": [
         {
           "id": "dad",
-          "preset": "adult-arjan",
+          "preset": "adult-gurmeet",
           "x": 335,
           "visualStyle": "premium",
           "y": 635,
@@ -1925,7 +1925,7 @@
         },
         {
           "id": "dad",
-          "preset": "adult-arjan",
+          "preset": "adult-gurmeet",
           "x": 1000,
           "visualStyle": "premium",
           "y": 635,

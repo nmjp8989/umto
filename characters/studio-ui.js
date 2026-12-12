@@ -456,7 +456,7 @@ const premadeCharacters=[
  {id:'kid-noah',category:'kids',name:'Noah',changes:{skinColour:'#dc965f',hairColour:'#262329',hair:'crop',head:'round',headSize:88,shirt:'polo',shirtColour:'#3675cb',mouth:'smile',eyeStyle:'naturalChild',eyeColour:'#4a3022',browStyle:'thick',nose:'snub',backgroundColour:'#eef2ff'}},
  {id:'kid-rohan',category:'kids',name:'Rohan',changes:{skinColour:'#a86e4c',hairColour:'#282020',hair:'crop',head:'balanced',headSize:93,shirt:'hoodie',shirtColour:'#e3b12e',eyeStyle:'naturalChild',eyeColour:'#2f1f18',browStyle:'natural',nose:'round',detailDimples:true,mouth:'smile',backgroundColour:'#fff2d5'}},
  {id:'kid-maya',category:'kids',name:'Maya',changes:{skinColour:'#efbd99',hairColour:'#4c342c',hair:'long',head:'petite',headSize:95,shirt:'dress',shirtColour:'#f1e5d7',eyeStyle:'naturalYouth',eyeColour:'#5a6e42',browStyle:'thin',nose:'petite',detailBlush:true,mouth:'smile',backgroundColour:'#f5e9f1'}},
- {id:'adult-arjan',category:'adults',name:'Navdeep Singh',changes:{skinColour:'#c98b62',hairColour:'#2a241f',headwear:'punjabiTurban',headwearColour:'#de822a',facialHair:'beard_flowing',beard:'flowing',moustache:'thick',beardColour:'#28221f',moustacheColour:'#28221f',shirt:'button',shirtColour:'#52818a',head:'broad',mouth:'smile',backgroundColour:'#eef4ef'}},
+ {id:'adult-gurmeet',category:'adults',name:'Gurmeet Singh',changes:{skinColour:'#c98b62',hairColour:'#2a241f',headwear:'punjabiTurban',headwearColour:'#de822a',facialHair:'beard_flowing',beard:'flowing',moustache:'thick',beardColour:'#28221f',moustacheColour:'#28221f',shirt:'button',shirtColour:'#52818a',head:'broad',mouth:'smile',backgroundColour:'#eef4ef'}},
  {id:'adult-anaya',category:'adults',name:'Anaya',changes:{skinColour:'#b47655',hairColour:'#211b1e',hair:'long',shirt:'kurti',shirtColour:'#bc8a6b',eyeStyle:'naturalGraceful',eyeColour:'#4a3022',browStyle:'arched',nose:'aquiline',mouthStyle:'heart',eyelashLength:'long',detailKajal:true,head:'oval',mouth:'smile',backgroundColour:'#f7eeea'}},
  {id:'adult-yusuf',category:'adults',name:'Yusuf',changes:{skinColour:'#c28a65',headwear:'kufi',headwearColour:'#eee9da',facialHair:'beard_short',beard:'short',moustache:'natural',beardColour:'#282a2c',moustacheColour:'#282a2c',shirt:'crew',shirtColour:'#455363',head:'balanced',browStyle:'thick',nose:'straight',backgroundColour:'#eaf2f5'}},
  {id:'adult-sara',category:'adults',name:'Sara',changes:{skinColour:'#ce9a78',headwear:'hijab',headwearColour:'#373941',shirt:'dress',shirtColour:'#835f52',head:'heart',eyeStyle:'narrowCalm',eyeColour:'#4d3a27',browStyle:'straight',nose:'slender',mouthStyle:'petite',eyelashLength:'subtle',detailUnderEye:true,mouth:'smile',backgroundColour:'#eae7f1'}},
@@ -512,7 +512,7 @@ const worldWardrobe={
 };
 for(const preset of worldCharacters)if(worldWardrobe[preset.name])Object.assign(preset.changes,worldWardrobe[preset.name]);
 for(const preset of premadeCharacters)if(preset.id==='india-meera')Object.assign(preset.changes,{shirt:'kurtaChunni',bottom:'salwar'});
-for(const preset of premadeCharacters)if(preset.id==='india-arjun'||preset.id==='adult-arjan')Object.assign(preset.changes,{shirt:'embroideredKurta',bottom:'straight'});
+for(const preset of premadeCharacters)if(preset.id==='india-arjun'||preset.id==='adult-gurmeet')Object.assign(preset.changes,{shirt:'embroideredKurta',bottom:'straight'});
 
 const referenceOutfits={'adult-harpreet':'punjabiVestKurta','adult-omar':'suitTie','adult-jun':'rolledShirt','adult-marcus':'formalVest','india-arjun':'sherwani','world-7':'shirtTie','world-8':'safetyVest','world-21':'utilityVest'};
 for(const p of premadeCharacters)if(referenceOutfits[p.id]){p.changes.shirt=referenceOutfits[p.id];p.changes.shirtColour=WARDROBE[p.changes.shirt].suggestedColour;}
@@ -612,7 +612,7 @@ const portraitShapes={
 const sikhPortraitEyeStyles={
   "kid-meher": "naturalYouth",
   "elder-baldev": "naturalMature",
-  "adult-arjan": "naturalStrong",
+  "adult-gurmeet": "naturalStrong",
   "elder-kaur": "naturalMature",
   "kid-sidak": "naturalChild",
   "elder-bibi-ji": "naturalMature",
@@ -639,7 +639,7 @@ for(const preset of premadeCharacters){
  // Assign age-appropriate natural profiles wherever no explicit mouth was chosen.
  c.mouthStyle=normalizeMouthStyle(c.mouthStyle||(c.beard&&c.beard!=='none'?'classic':undefined),preset.category,c.bodyType);
 }
-const sikhStoryPresets=new Set(['adult-harpreet','adult-arjan','kid-sidak','kid-meher','elder-baldev','elder-bibi','elder-bibi-ji','elder-kaur']);
+const sikhStoryPresets=new Set(['adult-harpreet','adult-gurmeet','kid-sidak','kid-meher','elder-baldev','elder-bibi','elder-bibi-ji','elder-kaur']);
 const isSikhGalleryPreset=p=>p.category==='sikh'||sikhStoryPresets.has(p.id);
 // Retire duplicate gallery looks without breaking existing scene/story preset IDs.
 const retiredGalleryPresets=new Set(['elder-bibi','sikh-grandmother','sikh-dadi']);

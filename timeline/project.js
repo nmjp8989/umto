@@ -193,6 +193,10 @@ export function parseProject(text, { presets, sets, animations = motionLabels } 
       if (!isCamera) {
         if (!Object.hasOwn(viewLabels, view)) invalid();
         const clip = { id, kind, view, start, length };
+        if (item.recipient !== undefined) {
+          if (kind !== 'pass-item' || (item.recipient !== '' && !identifier(item.recipient))) invalid();
+          clip.recipient = item.recipient;
+        }
         if (item.channel !== undefined) {
           if (item.channel !== 'expression' || !expressionKeys.has(kind)) invalid();
           clip.channel = item.channel;
@@ -237,7 +241,8 @@ export function parseProject(text, { presets, sets, animations = motionLabels } 
     const ids = new Set();
     const clipIds = new Set();
     const actors = scene.actors.map(actor => {
-      const { id, preset, x, view, y, rider, visualStyle } = actor ?? {};
+      const { id, x, view, y, rider, visualStyle } = actor ?? {};
+      const preset = actor?.preset === 'adult-arjan' ? 'adult-gurmeet' : actor?.preset;
       if (!identifier(id) || ids.has(id) || !identifier(preset) || (presets && !presets.has(preset)) ||
           !number(x, 85, 1195) || (y !== undefined && !number(y, stageBounds.top, stageBounds.bottom)) || !Object.hasOwn(viewLabels, view)) invalid();
       if (rider !== undefined && (!identifier(rider) || !preset.startsWith('prop-') || ['prop-taxi', 'prop-black-taxi', 'prop-auto-tempo'].includes(preset))) invalid();
@@ -245,6 +250,9 @@ export function parseProject(text, { presets, sets, animations = motionLabels } 
       ids.add(id);
       return { id, preset, x, ...(visualStyle === undefined ? {} : { visualStyle }), ...(rider === undefined ? {} : { rider }), ...(y === undefined ? {} : { y }), view, clips: readTrack(actor.clips, frames, clipIds) };
     });
+    for (const actor of actors) for (const clip of actor.clips) {
+      if (clip.recipient && !actors.some(other => other.id === clip.recipient && other !== actor && !/^(prop|animal)-/.test(other.preset))) invalid();
+    }
     const mounted = new Set();
     for (const { rider } of actors) {
       if (!rider) continue;

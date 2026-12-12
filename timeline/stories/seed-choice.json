@@ -1,0 +1,944 @@
+{
+  "version": 2,
+  "scenes": [
+    {
+      "id": "seed-4",
+      "name": "01 · ਪਹਿਲਾ ਸਵਾਲ | The wager",
+      "set": "raster-village-field-path",
+      "frames": 384,
+      "actors": [
+        {
+          "id": "donkey",
+          "preset": "animal-donkey--character",
+          "x": 510,
+          "y": 602,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "cue-30",
+              "kind": "animal-motion-talk",
+              "start": 2,
+              "length": 91,
+              "view": "profileRight"
+            },
+            {
+              "id": "cue-31",
+              "kind": "dialogue",
+              "start": 2,
+              "length": 91,
+              "view": "profileRight",
+              "text": "ਤੋਤੇ ਮਿੱਤਰਾ, ਜੇ ਤੈਨੂੰ ਸੋਨਾ ਮਿਲ ਜਾਵੇ, ਤੂੰ ਫਿਰ ਵੀ ਕੰਮ ਕਰੇਂਗਾ?"
+            },
+            {
+              "id": "cue-32",
+              "kind": "animal-motion-talk",
+              "start": 194,
+              "length": 91,
+              "view": "profileRight"
+            },
+            {
+              "id": "cue-33",
+              "kind": "dialogue",
+              "start": 194,
+              "length": 91,
+              "view": "profileRight",
+              "text": "ਮੈਂ ਤਾਂ ਸਿੱਕਿਆਂ ਨਾਲ ਦਾਣੇ ਖਰੀਦ ਲਵਾਂਗਾ।"
+            }
+          ]
+        },
+        {
+          "id": "parrot",
+          "preset": "animal-parrot--character",
+          "x": 780,
+          "y": 602,
+          "view": "profileLeft",
+          "clips": [
+            {
+              "id": "cue-34",
+              "kind": "animal-motion-talk",
+              "start": 98,
+              "length": 91,
+              "view": "profileLeft"
+            },
+            {
+              "id": "cue-35",
+              "kind": "dialogue",
+              "start": 98,
+              "length": 91,
+              "view": "profileLeft",
+              "text": "ਕਿਉਂ ਨਹੀਂ? ਸੋਨੇ ਦੇ ਸਿੱਕੇ ਬੀਜ ਕੇ ਵੇਖੀਂ। ਇੱਕ ਵੀ ਨਹੀਂ ਉੱਗਣਾ!"
+            },
+            {
+              "id": "cue-36",
+              "kind": "animal-motion-talk",
+              "start": 290,
+              "length": 91,
+              "view": "profileLeft"
+            },
+            {
+              "id": "cue-37",
+              "kind": "dialogue",
+              "start": 290,
+              "length": 91,
+              "view": "profileLeft",
+              "text": "ਤੇ ਜਦੋਂ ਸਿੱਕੇ ਮੁੱਕ ਗਏ? ਚੱਲ, ਗੁਰਮੀਤ ਨੂੰ ਵੇਖੀਏ।"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "cue-38",
+          "kind": "medium",
+          "start": 0,
+          "length": 96,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "donkey",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-39",
+          "kind": "medium",
+          "start": 96,
+          "length": 96,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "parrot",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-40",
+          "kind": "medium",
+          "start": 192,
+          "length": 192,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "donkey",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "seed-1",
+      "name": "02 · ਦੋ ਚੋਣਾਂ | Two choices",
+      "set": "raster-village-courtyard-wide",
+      "frames": 384,
+      "actors": [
+        {
+          "id": "gurmeet",
+          "preset": "adult-gurmeet",
+          "visualStyle": "premiumPop",
+          "x": 775,
+          "y": 605,
+          "view": "profileLeft",
+          "clips": [
+            {
+              "id": "cue-3",
+              "kind": "pick-coins",
+              "start": 84,
+              "length": 48,
+              "view": "profileLeft"
+            },
+            {
+              "id": "cue-1",
+              "kind": "dialogue",
+              "start": 96,
+              "length": 96,
+              "view": "profileLeft",
+              "text": "ਬੀਬੀ ਜੀ, ਇਨ੍ਹਾਂ ਸਿੱਕਿਆਂ ਨਾਲ ਤਾਂ ਅੱਜ ਹੀ ਛੱਤ ਠੀਕ ਹੋ ਜਾਊ!"
+            },
+            {
+              "id": "cue-2",
+              "kind": "dialogue",
+              "start": 288,
+              "length": 84,
+              "view": "profileLeft",
+              "text": "ਪਰ ਇਹ ਸੁੱਕੇ ਬੀਜ? ਇਨ੍ਹਾਂ ਦਾ ਮੈਂ ਕੀ ਕਰਾਂ?"
+            }
+          ]
+        },
+        {
+          "id": "bibi",
+          "preset": "sikh-family-elder",
+          "visualStyle": "premiumPop",
+          "x": 505,
+          "y": 605,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "cue-4",
+              "kind": "dialogue",
+              "start": 6,
+              "length": 84,
+              "view": "profileRight",
+              "text": "ਗੁਰਮੀਤ ਪੁੱਤ, ਇੱਕ ਪਾਸੇ ਸੋਨੇ ਦੇ ਸਿੱਕੇ ਨੇ, ਦੂਜੇ ਪਾਸੇ ਬੀਜ।"
+            },
+            {
+              "id": "cue-6",
+              "kind": "pick-seeds",
+              "start": 18,
+              "length": 48,
+              "view": "profileRight"
+            },
+            {
+              "id": "cue-5",
+              "kind": "dialogue",
+              "start": 198,
+              "length": 84,
+              "view": "profileRight",
+              "text": "ਤੇ ਅਗਲੇ ਮੀਂਹ ਵੇਲੇ, ਪੁੱਤ? ਉਦੋਂ ਕੀ ਵੇਚੇਂਗਾ?"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "cue-7",
+          "kind": "wide",
+          "start": 0,
+          "length": 96,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 24
+        },
+        {
+          "id": "cue-8",
+          "kind": "medium",
+          "start": 96,
+          "length": 96,
+          "move": "cut",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-9",
+          "kind": "medium",
+          "start": 192,
+          "length": 96,
+          "move": "cut",
+          "follow": false,
+          "target": "bibi",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-10",
+          "kind": "two-shot",
+          "start": 288,
+          "length": 96,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "bibi",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        }
+      ]
+    },
+    {
+      "id": "seed-5",
+      "name": "03 · ਪਹਿਲਾ ਮੀਂਹ | A dry roof",
+      "set": "raster-village-home-exterior",
+      "frames": 384,
+      "actors": [
+        {
+          "id": "gurmeet",
+          "preset": "adult-gurmeet",
+          "visualStyle": "premiumPop",
+          "x": 536,
+          "y": 605,
+          "view": "right",
+          "clips": [
+            {
+              "id": "cue-43",
+              "kind": "smile",
+              "start": 0,
+              "length": 96,
+              "view": "right",
+              "channel": "expression"
+            },
+            {
+              "id": "cue-41",
+              "kind": "dialogue",
+              "start": 5,
+              "length": 86,
+              "view": "right",
+              "text": "ਮੀਂਹ ਪੈਣ ਦਿਓ ਹੁਣ! ਅੱਜ ਸਾਡੀ ਛੱਤ ਨਹੀਂ ਚੋਣੀ।"
+            },
+            {
+              "id": "cue-44",
+              "kind": "explain",
+              "start": 192,
+              "length": 96,
+              "view": "right"
+            },
+            {
+              "id": "cue-42",
+              "kind": "dialogue",
+              "start": 194,
+              "length": 89,
+              "view": "right",
+              "text": "ਕੱਲ੍ਹ ਨੂੰ ਦੇਖਾਂਗੇ। ਸ਼ਾਇਦ ਹੋਰ ਸਿੱਕੇ ਮਿਲ ਜਾਣ!"
+            }
+          ]
+        },
+        {
+          "id": "bibi",
+          "preset": "sikh-family-elder",
+          "visualStyle": "premiumPop",
+          "x": 755,
+          "y": 605,
+          "view": "left",
+          "clips": [
+            {
+              "id": "cue-45",
+              "kind": "dialogue",
+              "start": 98,
+              "length": 91,
+              "view": "left",
+              "text": "ਛੱਤ ਦਾ ਕੰਮ ਤਾਂ ਚੰਗਾ ਕੀਤਾ। ਬਾਕੀ ਸਿੱਕਿਆਂ ਦਾ ਕੀ ਸੋਚਿਆ?"
+            },
+            {
+              "id": "cue-46",
+              "kind": "dialogue",
+              "start": 290,
+              "length": 89,
+              "view": "left",
+              "text": "ਪੁੱਤ, ਜੇ ਮੀਂਹ ਪਹਿਲਾਂ ਆ ਗਿਆ ਤਾਂ ਬੀਜਣ ਦਾ ਵੇਲਾ ਲੰਘ ਜਾਣਾ।"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "cue-47",
+          "kind": "wide",
+          "start": 0,
+          "length": 96,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 27
+        },
+        {
+          "id": "cue-48",
+          "kind": "medium",
+          "start": 96,
+          "length": 96,
+          "move": "cut",
+          "follow": false,
+          "target": "bibi",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-49",
+          "kind": "medium",
+          "start": 192,
+          "length": 96,
+          "move": "cut",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-50",
+          "kind": "two-shot",
+          "start": 288,
+          "length": 96,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "bibi",
+          "partner": "gurmeet",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 17
+        }
+      ]
+    },
+    {
+      "id": "seed-2",
+      "name": "04 · ਆਖ਼ਰੀ ਸਿੱਕਾ | The last coin",
+      "set": "raster-village-home-interior",
+      "frames": 336,
+      "actors": [
+        {
+          "id": "gurmeet",
+          "preset": "adult-gurmeet",
+          "visualStyle": "premiumPop",
+          "x": 597,
+          "y": 605,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "cue-13",
+              "kind": "pick-coins",
+              "start": 0,
+              "length": 42,
+              "view": "profileRight"
+            },
+            {
+              "id": "cue-11",
+              "kind": "dialogue",
+              "start": 10,
+              "length": 96,
+              "view": "profileRight",
+              "text": "ਮੈਂ ਛੱਤ ਤਾਂ ਠੀਕ ਕਰਵਾ ਲਈ। ਪਰ ਹੁਣ ਆਟੇ ਦਾ ਪੀਪਾ ਖਾਲੀ ਏ।"
+            },
+            {
+              "id": "cue-14",
+              "kind": "set-down",
+              "start": 60,
+              "length": 42,
+              "view": "profileRight"
+            },
+            {
+              "id": "cue-12",
+              "kind": "dialogue",
+              "start": 216,
+              "length": 96,
+              "view": "profileRight",
+              "text": "ਇੱਕ ਮੁੱਠ ਮੈਨੂੰ ਵੀ ਦੇ ਦਿਓ। ਅੱਜ ਹੀ ਬੀਜਾਂਗਾ।"
+            }
+          ]
+        },
+        {
+          "id": "bibi",
+          "preset": "sikh-family-elder",
+          "visualStyle": "premiumPop",
+          "x": 680,
+          "y": 605,
+          "view": "profileLeft",
+          "clips": [
+            {
+              "id": "cue-15",
+              "kind": "dialogue",
+              "start": 114,
+              "length": 96,
+              "view": "profileLeft",
+              "text": "ਮੈਂ ਤੇਰੇ ਹਿੱਸੇ ਦੇ ਬੀਜ ਸਾਂਭ ਲਏ ਸੀ। ਅਜੇ ਵੀ ਵੇਲਾ ਏ।"
+            },
+            {
+              "id": "cue-16",
+              "kind": "pick-seeds",
+              "start": 120,
+              "length": 48,
+              "view": "profileLeft"
+            },
+            {
+              "id": "cue-17",
+              "kind": "pass-item",
+              "start": 252,
+              "length": 48,
+              "view": "profileLeft",
+              "recipient": "gurmeet"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "cue-18",
+          "kind": "medium",
+          "start": 0,
+          "length": 108,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-19",
+          "kind": "medium",
+          "start": 108,
+          "length": 108,
+          "move": "cut",
+          "follow": false,
+          "target": "bibi",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-20",
+          "kind": "medium",
+          "start": 216,
+          "length": 120,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "bibi",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    },
+    {
+      "id": "seed-6",
+      "name": "05 · ਮਿੱਟੀ ਵਿੱਚ | In the soil",
+      "set": "raster-village-field-path",
+      "frames": 480,
+      "actors": [
+        {
+          "id": "gurmeet",
+          "preset": "adult-gurmeet",
+          "visualStyle": "premiumPop",
+          "x": 522,
+          "y": 605,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "cue-51",
+              "kind": "dialogue",
+              "start": 2,
+              "length": 91,
+              "view": "profileRight",
+              "text": "ਬੀਬੀ ਜੀ, ਸਾਰੇ ਬੀਜ ਇੱਕੋ ਥਾਂ ਪਾ ਦਿਆਂ?"
+            },
+            {
+              "id": "cue-54",
+              "kind": "sow-seeds",
+              "start": 102,
+              "length": 86,
+              "view": "profileRight"
+            },
+            {
+              "id": "cue-52",
+              "kind": "dialogue",
+              "start": 196,
+              "length": 89,
+              "view": "profileRight",
+              "text": "ਇੰਨੇ ਕੁ ਬੀਜਾਂ ਤੋਂ ਸਾਰੇ ਘਰ ਦੀ ਰੋਟੀ ਬਣ ਜਾਊ?"
+            },
+            {
+              "id": "cue-53",
+              "kind": "dialogue",
+              "start": 386,
+              "length": 89,
+              "view": "profileRight",
+              "text": "ਫਿਰ ਮੈਂ ਕੱਲ੍ਹ ਵੀ ਆਵਾਂਗਾ। ਪਾਣੀ ਦੇਣ।"
+            }
+          ]
+        },
+        {
+          "id": "bibi",
+          "preset": "sikh-family-elder",
+          "visualStyle": "premiumPop",
+          "x": 760,
+          "y": 605,
+          "view": "profileLeft",
+          "clips": [
+            {
+              "id": "cue-55",
+              "kind": "dialogue",
+              "start": 98,
+              "length": 91,
+              "view": "profileLeft",
+              "text": "ਥੋੜ੍ਹੀ ਥੋੜ੍ਹੀ ਵਿੱਥ ਰੱਖੀਂ। ਬੂਟਿਆਂ ਨੂੰ ਵੀ ਥਾਂ ਚਾਹੀਦੀ ਏ।"
+            },
+            {
+              "id": "cue-56",
+              "kind": "dialogue",
+              "start": 290,
+              "length": 91,
+              "view": "profileLeft",
+              "text": "ਅੱਜ ਤਾਂ ਨਹੀਂ। ਪਹਿਲਾਂ ਜੜ੍ਹਾਂ ਲੱਗਣਗੀਆਂ, ਫਿਰ ਸਿੱਟੇ ਪੈਣਗੇ।"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "cue-57",
+          "kind": "two-shot",
+          "start": 0,
+          "length": 96,
+          "move": "cut",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "bibi",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-58",
+          "kind": "medium",
+          "start": 96,
+          "length": 96,
+          "move": "cut",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-59",
+          "kind": "medium",
+          "start": 192,
+          "length": 96,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-60",
+          "kind": "medium",
+          "start": 288,
+          "length": 96,
+          "move": "cut",
+          "follow": false,
+          "target": "bibi",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-61",
+          "kind": "wide",
+          "start": 384,
+          "length": 96,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 28
+        }
+      ]
+    },
+    {
+      "id": "seed-3",
+      "name": "06 · ਪਹਿਲੀ ਕਿਆਰੀ | The first row",
+      "set": "raster-village-field-path",
+      "frames": 312,
+      "actors": [
+        {
+          "id": "gurmeet",
+          "preset": "adult-gurmeet",
+          "visualStyle": "premiumPop",
+          "x": 520,
+          "y": 605,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "cue-23",
+              "kind": "walk",
+              "start": 0,
+              "length": 96,
+              "view": "profileRight",
+              "from": {
+                "x": 430,
+                "y": 605
+              },
+              "to": {
+                "x": 565,
+                "y": 605
+              }
+            },
+            {
+              "id": "cue-21",
+              "kind": "dialogue",
+              "start": 10,
+              "length": 90,
+              "view": "profileRight",
+              "text": "ਬੀਬੀ ਜੀ, ਰਾਤੀਂ ਮੀਂਹ ਪਿਆ। ਕਿਸਮਤ ਜਾਗ ਪਈ ਆਪਣੀ!"
+            },
+            {
+              "id": "cue-24",
+              "kind": "smile",
+              "start": 204,
+              "length": 72,
+              "view": "profileRight",
+              "channel": "expression"
+            },
+            {
+              "id": "cue-22",
+              "kind": "dialogue",
+              "start": 216,
+              "length": 84,
+              "view": "profileRight",
+              "text": "ਚਲੋ ਫਿਰ, ਅਗਲੀ ਕਿਆਰੀ ਵੀ ਅੱਜ ਹੀ ਤਿਆਰ ਕਰੀਏ।"
+            }
+          ]
+        },
+        {
+          "id": "bibi",
+          "preset": "sikh-family-elder",
+          "visualStyle": "premiumPop",
+          "x": 737,
+          "y": 605,
+          "view": "profileLeft",
+          "clips": [
+            {
+              "id": "cue-25",
+              "kind": "dialogue",
+              "start": 108,
+              "length": 98,
+              "view": "profileLeft",
+              "text": "ਮੀਂਹ ਤਾਂ ਸਾਰੇ ਪਿੰਡ ਪਿਆ, ਪੁੱਤ। ਕਿਆਰੀ ਕੱਲ੍ਹ ਕਿਸ ਨੇ ਤਿਆਰ ਕੀਤੀ ਸੀ?"
+            },
+            {
+              "id": "cue-26",
+              "kind": "smile",
+              "start": 216,
+              "length": 72,
+              "view": "profileLeft",
+              "channel": "expression"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "cue-27",
+          "kind": "wide",
+          "start": 0,
+          "length": 108,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 24
+        },
+        {
+          "id": "cue-28",
+          "kind": "medium",
+          "start": 108,
+          "length": 108,
+          "move": "cut",
+          "follow": false,
+          "target": "bibi",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-29",
+          "kind": "two-shot",
+          "start": 216,
+          "length": 96,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "gurmeet",
+          "partner": "bibi",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 20
+        }
+      ]
+    },
+    {
+      "id": "seed-7",
+      "name": "07 · ਕਿਸ ਦੀ ਜਿੱਤ? | Who won?",
+      "set": "raster-village-field-path",
+      "frames": 480,
+      "actors": [
+        {
+          "id": "donkey",
+          "preset": "animal-donkey--character",
+          "x": 510,
+          "y": 602,
+          "view": "profileRight",
+          "clips": [
+            {
+              "id": "cue-62",
+              "kind": "animal-motion-talk",
+              "start": 2,
+              "length": 91,
+              "view": "profileRight"
+            },
+            {
+              "id": "cue-63",
+              "kind": "dialogue",
+              "start": 2,
+              "length": 91,
+              "view": "profileRight",
+              "text": "ਛੱਤ ਤਾਂ ਸਿੱਕਿਆਂ ਨੇ ਹੀ ਠੀਕ ਕਰਵਾਈ ਸੀ। ਜਿੱਤ ਮੇਰੀ ਹੋਈ!"
+            },
+            {
+              "id": "cue-64",
+              "kind": "animal-motion-talk",
+              "start": 194,
+              "length": 91,
+              "view": "profileRight"
+            },
+            {
+              "id": "cue-65",
+              "kind": "dialogue",
+              "start": 194,
+              "length": 91,
+              "view": "profileRight",
+              "text": "ਨਾ ਮੈਂ, ਨਾ ਤੂੰ! ਚਲੋ, ਥੋੜ੍ਹੀ ਕਿਸਮਤ ਵੀ ਕੰਮ ਆਈ।"
+            },
+            {
+              "id": "cue-66",
+              "kind": "animal-motion-talk",
+              "start": 386,
+              "length": 91,
+              "view": "profileRight"
+            },
+            {
+              "id": "cue-67",
+              "kind": "dialogue",
+              "start": 386,
+              "length": 91,
+              "view": "profileRight",
+              "text": "ਕਣਕ! ਪਰ ਇੱਕ ਸਿੱਕਾ ਸੰਭਾਲ ਕੇ ਰੱਖਾਂਗਾ। ਛੱਤ ਲਈ!"
+            }
+          ]
+        },
+        {
+          "id": "parrot",
+          "preset": "animal-parrot--character",
+          "x": 780,
+          "y": 602,
+          "view": "profileLeft",
+          "clips": [
+            {
+              "id": "cue-68",
+              "kind": "animal-motion-talk",
+              "start": 98,
+              "length": 91,
+              "view": "profileLeft"
+            },
+            {
+              "id": "cue-69",
+              "kind": "dialogue",
+              "start": 98,
+              "length": 91,
+              "view": "profileLeft",
+              "text": "ਪਰ ਕਣਕ ਤਾਂ ਗੁਰਮੀਤ ਨੇ ਉਗਾਈ। ਤੇ ਮੀਂਹ ਕਿਸ ਨੇ ਪਾਇਆ?"
+            },
+            {
+              "id": "cue-70",
+              "kind": "animal-motion-talk",
+              "start": 290,
+              "length": 91,
+              "view": "profileLeft"
+            },
+            {
+              "id": "cue-71",
+              "kind": "dialogue",
+              "start": 290,
+              "length": 91,
+              "view": "profileLeft",
+              "text": "ਤੇ ਨਾਲ ਅਕਲ, ਮਿਹਨਤ ਤੇ ਸਬਰ। ਹੁਣ ਦੱਸ, ਕੀ ਬੀਜੇਂਗਾ?"
+            }
+          ]
+        }
+      ],
+      "camera": [
+        {
+          "id": "cue-72",
+          "kind": "medium",
+          "start": 0,
+          "length": 96,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "donkey",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-73",
+          "kind": "medium",
+          "start": 96,
+          "length": 96,
+          "move": "zoom-in",
+          "follow": false,
+          "target": "parrot",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 14
+        },
+        {
+          "id": "cue-74",
+          "kind": "medium",
+          "start": 192,
+          "length": 288,
+          "move": "zoom-out",
+          "follow": false,
+          "target": "donkey",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 12
+        }
+      ]
+    }
+  ]
+}

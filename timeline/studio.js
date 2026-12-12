@@ -1,10 +1,11 @@
+import { interactions, isInteraction, facingOptions, thumbnailFor, paintInteractions } from './interactions.js?v=1';
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=16';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=17';
 import { buildBackgrounds, backgroundGround, thumbnail, categories, scrollingLead, walkingDistance, mountBackground, updateBackground, shiftGround } from './backgrounds.js?v=1';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js?v=jaw-1';
 import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props } from './assets.js?v=5';
-import { mergeStoryVoices } from './story-voices.js?v=1';
+import { mergeStoryVoices } from './story-voices.js?v=2';
 
 const el = id => document.getElementById(id);
 const sets = buildBackgrounds(window.UMTO_SCENES);
@@ -13,8 +14,9 @@ const scrollLeader = scene => scrollingLead(scene, sets[scene.set]);
 const scrollsActor = actor => scrollLeader(currentScene())?.id === actor.id;
 const camera = window.UmtoCamera;
 const stories = Object.freeze({
-  'hundred-rupee-ride': { title: 'The Hundred-Rupee Ride', file: './stories/hundred-rupee-ride.json?v=2' },
-  'the-real-victory': { title: 'ਅਸਲੀ ਜਿੱਤ | The Real Victory', file: './stories/the-real-victory.json?v=1' }
+  'seed-choice': { title: 'ਸਿੱਕੇ ਜਾਂ ਬੀਜ? · Pilot', file: './stories/seed-choice.json?v=1' },
+  'hundred-rupee-ride': { title: 'The Hundred-Rupee Ride', file: './stories/hundred-rupee-ride.json?v=3' },
+  'the-real-victory': { title: 'ਅਸਲੀ ਜਿੱਤ | The Real Victory', file: './stories/the-real-victory.json?v=2' }
 });
 const requestedStory = new URLSearchParams(location.search).get('story');
 const storyId = Object.hasOwn(stories, requestedStory) ? requestedStory : '';
@@ -80,7 +82,7 @@ let libraryPage = 0;
 let libraryKey;
 let libraryPreviews = [];
 let libraryAnimation = 0;
-const libraryTabs = ['scenes', 'characters', 'animals', 'props', 'actions', 'expressions'];
+const libraryTabs = ['scenes', 'characters', 'animals', 'props', 'actions', 'interactions', 'expressions'];
 const previewMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const libraryActor = () => currentScene().actors.find(actor => actor.id === selection?.lane);
 
@@ -176,6 +178,14 @@ function paintActor(character, sample) {
       }
       for (const property of ['x', 'y', 'angle']) pose[property] += (face[property] ?? 0) * .55;
     }
+    if (sample.interaction?.kind === 'eat-apple') {
+      const t = (currentFrame-sample.interaction.start)/(sample.interaction.length-1);
+      const nod = api.interaction.phase(t,.1,.4)-api.interaction.phase(t,.55,.85);
+      pose.y += 53*nod;
+      pose.angle += (sample.view === 'profileLeft' ? -6 : 6)*nod;
+      pose.gazeY = 9*nod;
+      Object.assign(pose,api.speech(['closed','closed','closed','O','A','closed','MBP','O','MBP','O','MBP','closed'],t,11));
+    }
     if (sample.line) Object.assign(pose, lipPose(sample.line, sample.speechFrame), { fabricTalking: true });
     api.face(node, pose, pose.body);
   });
@@ -210,6 +220,10 @@ function draw() {
     const sample = evaluateActor(actor, currentFrame, actor.id === leader?.id);
     if (placementEdit?.actor === actor.id) Object.assign(sample, placementEdit.point);
     if (stageDrag?.actor === actor.id) Object.assign(sample, stageDrag.point);
+    if (isInteraction(sample.motion)) {
+      sample.interaction = actor.clips.findLast(c => c.kind === sample.motion && c.start <= currentFrame && c.start + c.length > currentFrame);
+      sample.motion = 'idle';
+    }
     return sample;
   }).sort((a, b) => a.y - b.y);
   const caption = el('story-subtitle');
@@ -226,11 +240,14 @@ function draw() {
   if (nodes.length !== actorLayer.children.length || nodes.some((node, i) => node !== actorLayer.children[i])) {
     actorLayer.replaceChildren(...nodes);
   }
+  const hasInteractions = scene.actors.some(a => a.clips.some(c => isInteraction(c.kind)));
   for (const [character, sample] of cast) {
-    character.node.svg.dataset.motion = sample.motion;
+    character.node.svg.dataset.motion = sample.interaction?.kind ?? sample.motion;
     character.node.svg.dataset.expression = sample.expression?.kind ?? '';
     character.node.svg.dataset.selected = String(!frameRequest &&
       (selection?.lane === sample.id || riders.get(sample.id)?.id === selection?.lane && Boolean(selection)));
+    if (hasInteractions || character.hadInteractions) character.poseKey = null;
+    character.hadInteractions = hasInteractions;
     paintActor(character, sample);
     if (!character.actorSlot) continue;
     const rider = riders.get(sample.id);
@@ -252,6 +269,11 @@ function draw() {
       api.withActor(person.actor, () => api.fitRider(person, character));
     }
   }
+  const note = el('interaction-note');
+  const warning = paintInteractions(api,stage,cast,scene,currentFrame,(id,frame) =>
+    actorPosition(scene.actors.find(actor => actor.id === id),frame,undefined,id === leader?.id));
+  note.hidden = !warning;
+  if (note.textContent !== warning) note.textContent = warning;
 }
 
 function seek(frame) {
@@ -582,11 +604,13 @@ function inspect(rebuild = true) {
     return;
   }
   if (!clip) return;
+  el('recipient-field').hidden = clip.kind !== 'pass-item';
+  if (clip.kind === 'pass-item') options(el('recipient'), [['','Choose recipient'], ...recipients(selection.lane)], clip.recipient ?? '');
   el('action-label').textContent = isCamera ? 'Shot' : clip.channel === 'expression' ? 'Expression' : 'Action';
   const dialogue = clip.kind === 'dialogue';
   const mounted = !isCamera && bikeForRider(selection.lane);
   el('camera-fields').hidden = !isCamera;
-  el('motion-path').hidden = isCamera || dialogue || Boolean(mounted) || clip.channel === 'expression';
+  el('motion-path').hidden = isCamera || isInteraction(clip.kind) || dialogue || Boolean(mounted) || clip.channel === 'expression';
   el('dialogue-fields').hidden = !dialogue;
   if (dialogue && rebuild) {
     el('dialogue-text').value = clip.text ?? '';
@@ -601,7 +625,7 @@ function inspect(rebuild = true) {
   options(el('action'), isCamera ? Object.entries(cameraLabels) :
     actionChoices(preset, clip.channel === 'expression' ? true : undefined), clip.kind);
   if (!isCamera) {
-    options(el('facing'), viewsFor(preset).filter(([key]) => clip.kind !== 'mathaTek' ||
+    options(el('facing'), viewsFor(preset).filter(([key]) => !facingOptions(clip.kind) || facingOptions(clip.kind).includes(key)).filter(([key]) => clip.kind !== 'mathaTek' ||
       key.startsWith('profile')), clip.view);
     return;
   }
@@ -834,6 +858,7 @@ function removeActor(actor) {
     const scene = currentScene();
     scene.actors = scene.actors.filter(item => item.id !== actor.id);
     for (const item of scene.actors) if (item.rider === actor.id) delete item.rider;
+    for (const item of scene.actors) for (const clip of item.clips) if (clip.recipient === actor.id) clip.recipient = '';
     scene.camera = scene.camera.map(clip => ({ ...clip,
       target: clip.target === actor.id ? '' : clip.target,
       partner: clip.partner === actor.id ? '' : clip.partner }));
@@ -969,6 +994,17 @@ el('add-camera').onclick = () => {
   choices.firstElementChild.focus();
 };
 
+function recipients(lane) {
+  return currentScene().actors.flatMap((a,i)=> a.id === lane || isAsset(a.preset) || bikeForRider(a.id) ? [] : [[a.id,(i+1)+'. '+actorName(a)]]);
+}
+function configureInteraction(clip,lane) {
+  if (clip.kind === 'pass-item') clip.recipient ??= recipients(lane)[0]?.[0] ?? '';
+  else delete clip.recipient;
+  if (!isInteraction(clip.kind)) return;
+  delete clip.from; delete clip.to;
+  const allowed = facingOptions(clip.kind);
+  if (allowed && !allowed.includes(clip.view)) clip.view = clip.view === 'left' && allowed.includes('profileLeft') ? 'profileLeft' : allowed.at(-1);
+}
 function addClip(lane, kind, original, placement = {}) {
   const scene = currentScene();
   const track = trackFor(lane);
@@ -1002,6 +1038,7 @@ function addClip(lane, kind, original, placement = {}) {
       ...(kind === 'dialogue' ? { text: '' } : {}) });
   const clip = { ...base, id: newId(), start: space.start, length,
     ...(placement.channel === 'expression' ? { channel: 'expression' } : {}) };
+  if (lane !== cameraLane) configureInteraction(clip,lane);
   change(() => {
     replaceTrack(lane, [...track, clip]);
     if (lane === cameraLane) delete scene.cameraHidden;
@@ -1025,7 +1062,7 @@ el('remove').onclick = () => {
 };
 el('clip-form').onsubmit = event => event.preventDefault();
 const fields = {
-  action: 'kind', facing: 'view', movement: 'move', placement: 'placement',
+  recipient: 'recipient', action: 'kind', facing: 'view', movement: 'move', placement: 'placement',
   target: 'target', partner: 'partner', follow: 'follow', 'camera-x': 'x', 'camera-y': 'y',
   zoom: 'zoom', start: 'start', length: 'length'
 };
@@ -1045,6 +1082,7 @@ for (const [id, field] of Object.entries(fields)) {
       }
     } else {
       next = { ...clip, [field]: input.type === 'checkbox' ? input.checked : input.value };
+      if (field === 'kind' && lane !== cameraLane) configureInteraction(next,lane);
       if (field === 'kind' && next.kind === 'mathaTek' && !next.view.startsWith('profile')) next.view = 'profileLeft';
       if (field === 'kind' && clip.kind === 'dialogue') {
         delete next.audio;
@@ -1325,7 +1363,7 @@ el('save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   saveStatus('Project file downloaded');
 };
-for (const [buttonId, slug] of [['open-story', 'hundred-rupee-ride'], ['open-healthy-story', 'the-real-victory']]) {
+for (const [buttonId, slug] of [['open-seeds', 'seed-choice'], ['open-story', 'hundred-rupee-ride'], ['open-healthy-story', 'the-real-victory']]) {
   const button = el(buttonId);
   button.textContent = storyId === slug ? 'Return to regular workspace' : 'Open story: ' + stories[slug].title;
   button.onclick = () => {
@@ -1392,6 +1430,7 @@ function revealActorLibrary() {
 function syncLibrary() {
   const actor = libraryActor();
   el('tab-actions').hidden = !actor;
+  el('tab-interactions').hidden = !actor || isAsset(actor.preset) || Boolean(bikeForRider(actor.id));
   el('tab-expressions').hidden = !actor || isAsset(actor.preset);
   if (el('tab-' + libraryTab).hidden) {
     libraryTab = actor ? 'actions' : 'scenes';
@@ -1436,7 +1475,7 @@ function renderLibrary(actor, search) {
   const catalogue = libraryTab === 'animals' ? animals : props;
   const choices = (characters ? [...people].filter(([preset]) => !isAsset(preset)) :
     assetTab ? [...catalogue].map(([preset, entry]) => [preset, entry.name]) :
-      laneActions(actor, expression)).filter(([kind, label]) =>
+      libraryTab === 'interactions' ? Object.entries(interactions) : laneActions(actor, expression)).filter(([kind, label]) =>
     (label + ' ' + (libraryTab === 'animals' ? animals.get(kind)?.category ?? '' : '')).toLowerCase().includes(search));
   const featured = characters ? featuredCharacters : libraryTab === 'animals' ?
     ['animal-dog--character', 'animal-parrot--character', 'animal-horse--character',
@@ -1467,6 +1506,12 @@ function renderLibrary(actor, search) {
       card.append(portraitFor(kind), caption);
       grid.append(card);
       framePortrait(card.firstElementChild);
+      continue;
+    }
+    if (isInteraction(kind)) {
+      card.append(thumbnailFor(api,kind),caption);
+      grid.append(card);
+      bindLibraryDrag(card,kind,false);
       continue;
     }
     if (assetTab || isAsset(actor?.preset)) {
@@ -1632,12 +1677,12 @@ options(el('facing'), Object.entries(viewLabels));
 options(el('actor-facing'), Object.entries(viewLabels));
 el('open').disabled = true;
 render();
-rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=18', import.meta.url).href;
+rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=19', import.meta.url).href;
 try {
   await window.UmtoNativeCharacterPlayer.open(rig);
   const doc = rig.contentDocument;
   const script = doc.createElement('script');
-  script.src = new URL('./rig.js?v=6', import.meta.url).href;
+  script.src = new URL('./rig.js?v=7', import.meta.url).href;
   await new Promise((resolve, reject) => {
     script.onload = resolve;
     script.onerror = reject;
@@ -1653,6 +1698,7 @@ try {
     for (const mode of entry.modes) actions[animalAction(mode)] = animalPlayer.label(mode);
   }
   actions[propMove] = 'Move prop';
+  Object.assign(actions, interactions);
   people = new Map([
     ...api.characters().map(({ id, name }) => [id, name]),
     ...[...animals, ...props].map(([id, entry]) => [id, entry.name])
@@ -1666,7 +1712,7 @@ try {
     document.title = stories[storyId].title + ' · Umto Timeline Studio';
   }
   restoreAutosave();
-  if (storyMode) {
+  if (storyMode && storyId !== 'seed-choice') {
     try {
       const response = await fetch(new URL('./stories/' + storyId + '-voices.json', import.meta.url), { cache: 'no-cache' });
       if (response.ok) {
