@@ -1,10 +1,10 @@
-import { flights, moves, isFlight, defaults } from './cinematography.js?v=2';
-import { cinemaStage, flightControls, shotLibrary } from './cinema-ui.js?v=2';
-import { stills } from './flight-stills.js?v=2';
+import { flights, moves, isFlight, defaults } from './cinematography.js?v=3';
+import { cinemaStage, flightControls, shotLibrary } from './cinema-ui.js?v=3';
+import { stills } from './flight-stills.js?v=3';
 import { interactions, isInteraction, facingOptions, thumbnailFor, paintInteractions } from './interactions.js?v=1';
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=19';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=20';
 import { buildBackgrounds, backgroundGround, thumbnail, categories, scrollingLead, walkingDistance, mountBackground, updateBackground, shiftGround } from './backgrounds.js?v=1';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js?v=jaw-1';
 import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props } from './assets.js?v=5';
@@ -18,7 +18,7 @@ const scrollsActor = actor => scrollLeader(currentScene())?.id === actor.id;
 const camera = window.UmtoCamera;
 const stories = Object.freeze({
   painted: { title: 'Painted sunrise comparison', file: './stories/painted.json?v=1' },
-  cinematic: { title: 'Cinematic shot reel', file: './stories/cinematic.json?v=1' },
+  cinematic: { title: 'Cinematic shot reel', file: './stories/cinematic.json?v=2' },
   'seed-choice': { title: 'ਸਿੱਕੇ ਜਾਂ ਬੀਜ? · Pilot', file: './stories/seed-choice.json?v=1' },
   'hundred-rupee-ride': { title: 'The Hundred-Rupee Ride', file: './stories/hundred-rupee-ride.json?v=3' },
   'the-real-victory': { title: 'ਅਸਲੀ ਜਿੱਤ | The Real Victory', file: './stories/the-real-victory.json?v=2' }
@@ -1738,6 +1738,7 @@ try {
     document.title = stories[storyId].title + ' · Umto Timeline Studio';
   }
   restoreAutosave();
+  cinema.preload(project);
   selection = reelSelection();
   if (storyMode && !['seed-choice','cinematic','painted'].includes(storyId)) {
     try {

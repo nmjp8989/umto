@@ -66,7 +66,27 @@ test('spectral water is stable after forward and backward scrubs', () => {
 test('the comparison keeps the original shot independent', () => {
   const project = parseProject(JSON.stringify(comparison));
   const [painted,original] = project.scenes;
-  assert.deepEqual(original.camera,story('cinematic').scenes[0].camera);
+  const updated = story('cinematic').scenes[0].camera;
+  assert.equal(updated[0].flight.painted,true);
+  delete updated[0].flight.painted;
+  assert.deepEqual(original.camera,updated);
   painted.camera[0].flight.light = 'night';
   assert.throws(()=>parseProject(JSON.stringify(project)));
+});
+
+import { scenery } from '../timeline/landscape.js';
+test('new shots use painted scenery and legacy saves retain their rendering',()=>{
+  for(const scene of story('cinematic').scenes){
+    const clip=scene.camera[0];
+    const flight=makeCamera(clip.kind,0,scene.frames,'shot').flight;
+    assert.equal(flight.painted,true);
+    assert.equal(scenery(clip.kind,flight),flight.land==='desert'?'desert':flight.light);
+    const read=()=>parseProject(JSON.stringify({version:2,scenes:[scene]})).scenes[0].camera[0].flight;
+    clip.flight.painted=false;
+    assert.equal(scenery(clip.kind,read()),null);
+    delete clip.flight.painted;
+    assert.equal(scenery(clip.kind,read()),null);
+    clip.flight.painted='yes';
+    assert.throws(read);
+  }
 });

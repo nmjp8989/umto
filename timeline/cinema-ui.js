@@ -1,6 +1,6 @@
-import { flights, moves, isFlight, climates, lighting, weather, ranges, flightPose } from './cinematography.js?v=2';
-import { createLandscape, loadPanorama } from './landscape.js?v=2';
-import { stills } from './flight-stills.js?v=2';
+import { flights, moves, isFlight, climates, lighting, weather, ranges, flightPose } from './cinematography.js?v=3';
+import { createLandscape, loadPanorama, scenery } from './landscape.js?v=3';
+import { stills } from './flight-stills.js?v=3';
 
 function element(tag, text='') {
   const node = document.createElement(tag);
@@ -43,7 +43,7 @@ export function flightControls(root, update) {
   const choices = { land: climates, light: lighting, weather };
   root.append(element('small','Full-frame cutaway. Character audio continues.'));
   for (const [key, title] of Object.entries({
-    land:'Landscape', light:'Light', weather:'Weather', low:'Start height (m)', high:'End height (m)',
+    painted:'Painted style', land:'Landscape', light:'Light', weather:'Weather', low:'Start height (m)', high:'End height (m)',
     speed:'Speed (%)', reveal:'Reveal timing (%)', intensity:'Intensity (%)', sound:'Wind & swell'
   })) {
     const label = element('label', title);
@@ -51,7 +51,7 @@ export function flightControls(root, update) {
     input.id = 'flight-'+key;
     if (choices[key]) {
       for (const [value, name] of Object.entries(choices[key])) input.add(new Option(name,value));
-    } else if (key === 'sound') {
+    } else if ((key === 'sound' || key === 'painted')) {
       input.type = 'checkbox';
       label.className = 'check-field';
     } else {
@@ -63,20 +63,21 @@ export function flightControls(root, update) {
         const [min,max] = ranges[key];
         input.value = Math.max(min, Math.min(max, Number(input.value)));
         update(key,input.valueAsNumber);
-      } else update(key, key === 'sound' ? input.checked : input.value);
+      } else update(key, (key === 'sound' || key === 'painted') ? input.checked : input.value);
     };
     label.append(input);
     root.append(label);
   }
   return (flight, kind) => {
     const painted = kind === 'painted-reveal';
+    inputs.painted.parentElement.hidden = painted;
     inputs.light.disabled = inputs.land.disabled = painted;
     root.querySelector('small').textContent = painted
       ? 'Painted sunrise uses fixed dawn lighting and an ocean setting.'
       : 'Full-frame cutaway. Character audio continues.';
     root.hidden = !flight;
     if (flight) for (const [key,input] of Object.entries(inputs)) {
-      if (key === 'sound') input.checked = flight[key];
+      if ((key === 'sound' || key === 'painted')) input.checked = Boolean(flight[key]);
       else input.value = flight[key];
     }
   };
@@ -114,7 +115,8 @@ function atmosphere() {
 
 export function cinemaStage(canvas, error) {
   let render, audio, failed = false;
-  let image, loading, lastShot, imageError;
+  const images = new Map(), loading = new Set(), missing = new Set();
+  let lastShot;
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     failed = true;
@@ -126,7 +128,19 @@ export function cinemaStage(canvas, error) {
     failed = false;
     error.hidden = true;
   });
+  function request(name, refresh) {
+    if (!name || loading.has(name)) return;
+    loading.add(name);
+    loadPanorama(name).then(result => images.set(name,result), () => missing.add(name)).then(() => {
+      if (lastShot && scenery(lastShot.kind,lastShot.flight) === name) refresh(lastShot,false);
+    });
+  }
   return {
+    preload(project) {
+      for (const scene of project.scenes) for (const clip of scene.camera) {
+        request(scenery(clip.kind,clip.flight),this.paint.bind(this));
+      }
+    },
     enableSound() {
       if (!window.AudioContext) return;
       audio ??= atmosphere();
@@ -143,17 +157,13 @@ export function cinemaStage(canvas, error) {
         return;
       }
       try {
-        if (kind === 'painted-reveal' && !image) {
+        const name = scenery(kind,flight);
+        const image = images.get(name);
+        if (name && !image) {
           audio?.set();
           error.hidden = false;
-          error.textContent = imageError || 'Loading painted mountains…';
-          loading ??= loadPanorama().then(result => {
-            image = result;
-            if (lastShot.kind === 'painted-reveal') this.paint(lastShot,false);
-          }, () => {
-            imageError = 'Mountain artwork unavailable. Reload to retry.';
-            if (lastShot.kind === 'painted-reveal') error.textContent = imageError;
-          });
+          error.textContent = missing.has(name) ? 'Landscape unavailable. Reload to retry.' : 'Loading painted scenery…';
+          request(name,this.paint.bind(this));
           return;
         }
         if (!render) {

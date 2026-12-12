@@ -25,17 +25,19 @@ export function defaults(key) {
   const [,land,low,high,reveal]=flights[key];
   const light = {'ridge-rise':'day','field-glide':'day','forest-run':'day','summit-arc':'dusk','grand-retreat':'night'}[key] ?? 'dawn';
   const weather = key==='cloud-break'?'mist':key==='ridge-rise'?'snow':'clear';
-  return {land,low,high,reveal,speed:100,intensity:70,light,weather,sound:false};
+  return {...(key==='painted-reveal'?{}:{painted:true}),land,low,high,reveal,speed:100,intensity:70,light,weather,sound:false};
 }
 export function readFlight(key,input) {
   if (!input || Array.isArray(input) || typeof input!=='object') return null;
   const value=defaults(key);
+  // Missing style identifies a saved clip authored with the original renderer.
+  if(input.painted===undefined)delete value.painted;
   for(const field of Object.keys(value)){
     const x=input[field];
     if (ranges[field]) {
       const [a,b]=ranges[field];
       if(!Number.isFinite(x)||x<a||x>b)return null;
-    } else if (field==='sound'?typeof x!=='boolean':
+    } else if ((field==='sound'||field==='painted')?typeof x!=='boolean':
         typeof x!=='string'||!Object.hasOwn(({light:lighting,weather,land:climates})[field],x))return null;
     value[field]=x;
   }
@@ -75,6 +77,17 @@ export function flightPose(key,c,t) {
     case 'grand-retreat':
       z=445-395*travel;pitch=mix(.18,-.09,lift);fov=mix(.68,1.09,lift);break;
     default: x=8*f*Math.sin(progress*6.28);roll=.033*f*Math.sin(t*10)*(1-lift);
+  }
+  if(c.painted){
+    if(key==='ocean-reveal'||key==='cloud-break')pitch=mix(-.53,.176,lift);
+    if(key==='ridge-rise')pitch=mix(-.33,.12,lift);
+    if(key==='grand-retreat')pitch=mix(.23,.055,lift);
+    if(key==='summit-arc'){
+      // Hold the summit in frame and stay inside the inlet.
+      const angle=-yaw*.44;
+      x=600*Math.sin(angle);z=780-600*Math.cos(angle);yaw=-angle;
+      pitch=.167;
+    }
   }
   // The orbit crosses the wooded shoulders of the valley.
   if(key==='summit-arc') y=Math.max(y,Math.min(210,Math.max(0,Math.abs(x)-100)*.46+23));

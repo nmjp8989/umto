@@ -1,13 +1,22 @@
+import {paintedGround,groundMaterial} from './painted-ground.js';
 import {oceanSpectrum} from './spectrum.js';
 
 const backdrop=`
 uniform sampler2D summit;
+uniform float zone,arc;
 vec3 panorama(vec3 dir){
  vec2 uv=vec2(.5,.855)+vec2(.51,-1.31)*dir.xy/max(.1,dir.z);
+ if(arc>0.) uv.x=.5+.46*atan(dir.x,dir.z)+.00044*eye.x;
+ if(zone==3.)uv.y=.61-.98*dir.y/max(.1,dir.z);
+ // Compress the extreme edges of a wide or banked view before sampling.
+ float edge=abs(uv.x-.5);
+ if(edge>.34)uv.x=.5+sign(uv.x-.5)*(.34+.158*(1.-exp(-6.33*(edge-.34))));
+ if(uv.y<.1)uv.y=.1*exp((uv.y-.1)*10.);
  vec3 col=texture(summit,clamp(uv,.002,.998)).rgb;
  float mist=smoothstep(.55,1.,uv.y)*fb(uv*vec2(13.,53.)+vec2(time*.023,0.));
- col=mix(col,vec3(.98,.72,.60),mist*.33);
- col=mix(col,vec3(.16,.46,.64),1.-smoothstep(-.28,.02,uv.y));
+ if(zone==3.)col*=mix(vec3(.84,.87,1.)+.16*light,vec3(.14,.29,.59),night);
+ col=mix(col,mix(vec3(.98,.72,.60),vec3(.18,.34,.66),night),mist*.33);
+
  return mix(col,horizon,.55*smoothstep(.001,.0024,haze));
 }`;
 const skyFragment=backdrop+`
@@ -22,7 +31,8 @@ uniform sampler2D displacement;
 out vec3 world;out vec2 st;
 void main(){
  float d=.32*exp(coord.y*8.6);
- st=eye.xz+vec2(coord.x*(d*1.93+5.),d);
+ vec2 f=normalize(basis[2].xz);
+ st=eye.xz+vec2(f.y,-f.x)*coord.x*(d*1.93+5.)+f*d;
  vec3 offset=textureLod(displacement,st/48.,0.).rgb*255.-128.;
  world=vec3(st.x,0.,st.y)+offset*vec3(.020625,.0142857,.020625)*(.38+.88*power);
  gl_Position=project(world);
@@ -56,7 +66,7 @@ void main(){
  float foam=smoothstep(.48,.73,wave.b+.42*detail.b+.48*ripples.x);
  col=mix(col,vec3(.89,.99,.94),foam*(.52+fade*.44));
  col=mix(col,vec3(.8,.65,.62),1.-exp(-dist*haze*.87));
- frag=finish(col);
+ frag=finish(col*mix(vec3(1.),vec3(.26,.48,.79),night));
 }`;
 const coastVertex=`
 layout(location=0) in vec4 vertex;
@@ -64,13 +74,19 @@ out vec3 world;out vec2 leaf;
 void main(){
  world=vertex.xyz;
  leaf=vec2(mod(vertex.w,2.),floor(vertex.w/2.));
+ if(vertex.w>=4.){
+   float tip=mod(leaf.y,2.);
+   world.x+=tip*.13*sin(time*2.1+world.z*.87+world.x);
+ }
  gl_Position=project(world);
 }`;
 const coastFragment=`
 uniform sampler2D pine;
+uniform float zone;
+${groundMaterial}
 in vec3 world;in vec2 leaf;out vec4 frag;
 void main(){
- bool tree=leaf.y>=0.;
+ bool tree=leaf.y>=0. && leaf.y<1.5;
  float dist=distance(world,eye);
  vec2 uv=world.xz+world.y*vec2(.64,.35);
  float brush=fb(uv*vec2(.17,.068));
@@ -78,17 +94,36 @@ void main(){
  vec3 dark=vec3(.014,.092,.147);
  vec3 green=vec3(.064,.31,.30);
  vec3 col=mix(dark,green,shade*.6+brush*.48);
- if(tree){
+ if(leaf.y>=1.5){
+   float t=leaf.y>=3.5?leaf.y-4.:leaf.y-2.;
+   float x=leaf.x-.5;
+   float blade=abs(fract(leaf.x*5.+t*(.68-leaf.x))-.5);
+   bool bloom=leaf.y>=3.5 && length(vec2(x,t-.81))<.145;
+   if(!bloom && (blade>.28*(1.-t)||t>.68+.25*sin(32.*leaf.x)))discard;
+   col=bloom?mix(vec3(1.,.95,.68),vec3(1.,.44,.23),step(.5,shade)):
+     mix(vec3(.34,.46,.125),vec3(.995,.87,.30),t*.74+brush*.48);
+   if(wet<0.)col=mix(col,vec3(.8,.89,.98),.58);
+ }else if(tree){
    float coverage=texture(pine,leaf).a;
    if(coverage<.36)discard;
    col*=.53+.4*leaf.y+.16*brush;
+   if(zone>0.){
+     col+=vec3(.145,.19,.03)*smoothstep(.15,.92,leaf.x)*brush;
+     if(wet<0.)col=mix(col,vec3(.8,.89,1.),smoothstep(.53,.83,brush)*.85);
+   }
  }else{
-   col=mix(vec3(.087,.125,.19)*(.6+brush),col,smoothstep(1.,6.,world.y+brush*4.));
+   if(leaf.y< -2.5)col=groundColour(world,brush,shade);
+   else if(leaf.y< -1.5)col=sandColour(world,brush);
+   else col=mix(vec3(.087,.125,.19)*(.6+brush),col,smoothstep(1.,6.,world.y+brush*4.));
  }
  float rim=smoothstep(.51,.78,brush*.49+shade*.51);
  col+=vec3(.16,.09,.012)*rim*sat(.4+world.x*.004);
  vec3 air=mix(vec3(.28,.5,.66),vec3(1.,.69,.53),.55*exp(-abs(world.y-45.)*.013));
  float fog=1.-exp(-dist*haze*(.84+.69*exp(-abs(world.y-26.)*.024)));
+ if(zone>0.)air=mix(horizon,vec3(.34,.64,.79),.32);
+ if(zone==3.)air=vec3(1.,.625,.41);
+ col*=mix(vec3(1.),vec3(.096,.26,.585),night);
+ air=mix(air,vec3(.13,.31,.62),night);
  col=mix(col,air,fog);
  frag=finish(col);
 }`;
@@ -144,6 +179,8 @@ export function paintedPass(gl,program,geometry,skyVS,water,count,image){
  const ocean=program(gl,oceanVertex,oceanFragment);
  const {pine,vertices}=shoreline();
  const banks=geometry(vertices,4);
+ const bankCount=vertices.length/4;
+ const grounds=new Map();
  const spectrum=oceanSpectrum();
  const target=gl.TEXTURE_2D;
  function texture(unit,source){
@@ -157,11 +194,40 @@ export function paintedPass(gl,program,geometry,skyVS,water,count,image){
      gl.generateMipmap(target);
    }else gl.texImage2D(target,0,gl.RGBA,spectrum.size,spectrum.size,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
  }
- texture(1,image);texture(2,pine);texture(3);texture(4);
+ texture(1,image);
+ const art=new Map([[image,gl.getParameter(gl.TEXTURE_BINDING_2D)]]);
+ texture(2,pine);texture(3);texture(4);
  for(const [p,name,unit] of [[sky,'summit',1],[coast,'pine',2],[ocean,'summit',1],[ocean,'displacement',3],[ocean,'slopes',4]]){
    gl.useProgram(p);gl.uniform1i(gl.getUniformLocation(p,name),unit);
  }
- return (use,seconds)=>{
+ const settings=[sky,coast,ocean].map(p=>[p,gl.getUniformLocation(p,'zone'),gl.getUniformLocation(p,'arc')]);
+ return (use,seconds,picture,config,key)=>{
+   gl.activeTexture(gl.TEXTURE1);
+   if(!art.has(picture)){
+     texture(1,picture);
+     art.set(picture,gl.getParameter(gl.TEXTURE_BINDING_2D));
+   }else gl.bindTexture(target,art.get(picture));
+   gl.activeTexture(gl.TEXTURE0);
+   const zone={ocean:0,alpine:1,meadow:2,desert:3}[config.land];
+   for(const [p,terrain,orbit] of settings){
+     gl.useProgram(p);
+     gl.uniform1f(terrain,zone);
+     gl.uniform1f(orbit,Number(key==='summit-arc'));
+   }
+   gl.disable(gl.DEPTH_TEST);use(sky,null);gl.drawArrays(gl.TRIANGLES,0,3);
+   gl.enable(gl.DEPTH_TEST);
+   if(zone!==3){
+     use(coast,banks);gl.drawArrays(gl.TRIANGLES,0,bankCount);
+   }
+   if(zone!==0){
+     if(!grounds.has(zone)){
+       const data=paintedGround(config.land);
+       grounds.set(zone,[geometry(data,4),data.length/4]);
+     }
+     const [mesh,n]=grounds.get(zone);
+     use(coast,mesh);gl.drawArrays(gl.TRIANGLES,0,n);
+     return;
+   }
    const {disp,slopes}=spectrum.sample(seconds);
    for(const [unit,bytes] of [[3,disp],[4,slopes]]){
      gl.activeTexture(gl.TEXTURE0+unit);
@@ -169,8 +235,7 @@ export function paintedPass(gl,program,geometry,skyVS,water,count,image){
      gl.generateMipmap(target);
    }
    gl.activeTexture(gl.TEXTURE0);
-   gl.disable(gl.DEPTH_TEST);use(sky,null);gl.drawArrays(gl.TRIANGLES,0,3);
-   gl.enable(gl.DEPTH_TEST);use(coast,banks);gl.drawArrays(gl.TRIANGLES,0,vertices.length/4);
+
    use(ocean,water);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
  };
 }

@@ -30,7 +30,8 @@
             "intensity": 70,
             "light": "dawn",
             "weather": "clear",
-            "sound": true
+            "sound": true,
+            "painted": true
           }
         }
       ]
@@ -64,7 +65,8 @@
             "intensity": 70,
             "light": "dawn",
             "weather": "mist",
-            "sound": true
+            "sound": true,
+            "painted": true
           }
         }
       ]
@@ -98,7 +100,8 @@
             "intensity": 70,
             "light": "day",
             "weather": "snow",
-            "sound": true
+            "sound": true,
+            "painted": true
           }
         }
       ]
@@ -132,7 +135,8 @@
             "intensity": 70,
             "light": "day",
             "weather": "clear",
-            "sound": true
+            "sound": true,
+            "painted": true
           }
         }
       ]
@@ -166,7 +170,8 @@
             "intensity": 70,
             "light": "dawn",
             "weather": "clear",
-            "sound": true
+            "sound": true,
+            "painted": true
           }
         }
       ]
@@ -200,7 +205,8 @@
             "intensity": 70,
             "light": "day",
             "weather": "clear",
-            "sound": true
+            "sound": true,
+            "painted": true
           }
         }
       ]
@@ -234,7 +240,8 @@
             "intensity": 70,
             "light": "dusk",
             "weather": "clear",
-            "sound": true
+            "sound": true,
+            "painted": true
           }
         }
       ]
@@ -268,7 +275,8 @@
             "intensity": 70,
             "light": "night",
             "weather": "clear",
-            "sound": true
+            "sound": true,
+            "painted": true
           }
         }
       ]

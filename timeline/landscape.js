@@ -1,6 +1,6 @@
-import {paintedPass} from './painted.js';
+import {paintedPass} from './painted.js?v=2';
 import {terrain} from './terrain.js';
-import {flightPose} from './cinematography.js?v=2';
+import {flightPose} from './cinematography.js?v=3';
 const common=`#version 300 es
 precision highp float;
 uniform vec3 eye,sun;
@@ -133,14 +133,19 @@ const palettes={
  dusk:[[.16,.12,.39],[.99,.49,.34],[1.,.53,.32],[.45,.18,1]],
  night:[[.018,.035,.109],[.17,.30,.48],[.57,.81,1.],[-.42,.42,1]]
 };
-let panorama;
-export function loadPanorama(){
- if(!panorama){
+const panoramas=new Map();
+export function scenery(key,flight){
+ if(key==='painted-reveal')return 'dawn';
+ if(!flight?.painted)return null;
+ return flight.land==='desert'?'desert':flight.light;
+}
+export function loadPanorama(name='dawn'){
+ if(!panoramas.has(name)){
    const image=new Image();
-   image.src=new URL('./alpine-dawn.webp',import.meta.url).href;
-   panorama=image.decode().then(()=>image);
+   image.src=new URL('./alpine-'+name+'.webp',import.meta.url).href;
+   panoramas.set(name,image.decode().then(()=>image));
  }
- return panorama;
+ return panoramas.get(name);
 }
 export function createLandscape(canvas){
  const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true});
@@ -174,7 +179,7 @@ export function createLandscape(canvas){
  function render(key,c,t,seconds,image){
    const {x,y,z,pitch,yaw,roll,fov,lift}=flightPose(key,c,t);
    const [high,edge,sunlight,direction]=palettes[c.light];
-   const sun=key==='painted-reveal'?[-.47,.37,1]:direction;
+   const sun=scenery(key,c)==='dawn'?[-.47,.37,1]:direction;
    const {cos,sin}=Math,A=cos(yaw),B=sin(yaw),C=cos(pitch),D=sin(pitch),E=cos(roll),F=sin(roll);
    const basis=[A*E-B*D*F,C*F,-B*E-A*D*F,-A*F-B*D*E,C*E,B*F-A*D*E,B*C,D,A*C];
    function use(p,vao){
@@ -191,9 +196,9 @@ export function createLandscape(canvas){
      gl.uniform3fv(u.sun,sun.map(v=>v/Math.hypot(...sun)));
    }
    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
-   if(key==='painted-reveal'){
+   if(scenery(key,c)){
      painted??=paintedPass(gl,program,geometry,skyVS,water,indices.length,image);
-     return painted(use,seconds);
+     return painted(use,seconds,image,c,key);
    }
    gl.disable(gl.DEPTH_TEST);use(sky,null);gl.drawArrays(gl.TRIANGLES,0,3);
    gl.enable(gl.DEPTH_TEST);
