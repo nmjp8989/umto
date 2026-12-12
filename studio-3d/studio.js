@@ -1,0 +1,161 @@
+import * as T from './vendor/three.module.min.js';
+import {character} from './body.js';
+import {dispose} from './geometry.js';
+
+const el=id=>document.getElementById(id);
+const preset=globalThis.UmtoMalkiat,keys=globalThis.UmtoPaletteKeys;
+const storage='umto.3d.'+preset.id+'.1';
+const defaults={...preset.changes,id:preset.id,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true};
+const config={...defaults};
+const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
+const params=new URLSearchParams(location.search);
+try{
+  const saved=JSON.parse(localStorage.getItem(storage)||'{}');
+  for(const [key,[,min,max]] of Object.entries(ranges)){
+    const n=saved[key],v=key==='headSize'?n:n*100;
+    if(Number.isFinite(n)&&v>=min&&v<=max)config[key]=n;
+  }
+  for(const key of keys)if(/^#[0-9a-f]{6}$/i.test(saved[key]))config[key]=saved[key];
+  for(const key of ['headwear','beard']){
+    if([...el(key).options].some(o=>o.value===saved[key]))config[key]=saved[key];
+  }
+  if(typeof saved.watch==='boolean')config.watch=saved.watch;
+}catch{}
+for(const key of keys){
+  const value=params.get(key);
+  if(params.get('character')===preset.id&&/^[0-9a-f]{6}$/i.test(value))config[key]='#'+value;
+}
+el('name').textContent=preset.name;
+const view=el('viewport');
+let renderer;
+try{
+  renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+}catch(e){
+  el('loading').textContent='3D Studio needs WebGL 2. Enable hardware acceleration or use the 2D Studio link.';
+  throw e;
+}
+const canvas=renderer.domElement;
+view.append(canvas);
+canvas.setAttribute('aria-label','Malkiat Singh in 3D. Drag to orbit or use the rotation slider.');
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(28,1,.1,100);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+scene.add(new T.HemisphereLight(0xfff7ed,0xe1d5d1,1.42));
+function light(color,intensity,x,y,z){
+  const obj=new T.DirectionalLight(color,intensity);
+  obj.position.set(x,y,z);scene.add(obj);
+}
+light(0xffebd7,2.06,-4,6,5);
+light(0xfff9dd,2.3,2,4,-4);
+light(0xdceaff,.58,5,1,3);
+const tile=document.createElement('canvas');
+tile.width=tile.height=256;
+const ctx=tile.getContext('2d'),fade=ctx.createRadialGradient(128,128,1,128,128,128);
+fade.addColorStop(0,'#19302892');fade.addColorStop(.5,'#1f372956');fade.addColorStop(1,'#23382e00');
+ctx.fillStyle=fade;ctx.fillRect(0,0,256,256);
+const shadow=new T.Mesh(new T.PlaneGeometry(5,3.5),new T.MeshBasicMaterial({map:new T.CanvasTexture(tile),transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2;scene.add(shadow);
+let model,angle=-34,tilt=.079,zoom=1,mood='Smile',portrait=false,spin=false,dirty=true;
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const controls={};
+function update(){
+  dirty=true;
+  const link=new URL('../',location.href);
+  link.searchParams.set('character',preset.id);
+  for(const key of keys)link.searchParams.set(key,config[key].slice(1));
+  el('flat').href=link.href;
+}
+function sync(){
+  for(const [key,input] of Object.entries(controls)){
+    if(input.type==='checkbox')input.checked=config[key];
+    else if(input.type==='range'){
+      input.value=Math.round(config[key]*(key==='headSize'?1:100));
+      input.nextSibling.textContent=input.value+'%';
+    }else input.value=config[key];
+  }
+  update();
+}
+for(const [key,[label,min,max]] of Object.entries(ranges)){
+  const row=document.createElement('label'),input=document.createElement('input'),out=document.createElement('output');
+  Object.assign(input,{min,max,type:'range',id:key});
+  row.append(label,input,out);
+  input.oninput=()=>{config[key]=+input.value/(key==='headSize'?1:100);out.textContent=input.value+'%';update()};
+  el('shape').append(row);controls[key]=input;
+}
+for(const [i,key] of keys.entries()){
+  const row=document.createElement('label'),input=document.createElement('input');
+  Object.assign(input,{type:'color',id:key});
+  row.append(input,['Skin','Headwear','Beard','Vest','Trousers','Boots'][i]);
+  input.oninput=()=>{config[key]=input.value;update()};
+  el('colors').append(row);controls[key]=input;
+}
+for(const key of ['headwear','beard']){
+  controls[key]=el(key);
+  el(key).onchange=event=>{config[key]=event.target.value;update()};
+}
+controls.watch=el('watch');
+el('watch').onchange=event=>{config.watch=event.target.checked;update()};
+el('reset').onclick=()=>{Object.assign(config,defaults);sync();el('note').textContent='Original look restored. Save to keep it.'};
+el('save').onclick=()=>{
+  try{localStorage.setItem(storage,JSON.stringify(config));el('note').textContent='3D look saved in this browser.'}
+  catch{el('note').textContent='Browser storage is unavailable.'}
+};
+function choose(id,handler){
+  const list=[...el(id).children];
+  list.forEach((button,i)=>button.onclick=()=>{
+    list.forEach(b=>b.setAttribute('aria-pressed',b===button));
+    handler(i,button.textContent);
+  });
+}
+choose('mood',(_,label)=>mood=label);
+choose('framing',i=>{portrait=Boolean(i);zoom=1;tilt=portrait?.016:.079});
+choose('view',i=>{rotate(false);angle=[0,-45,-90,180][i];tilt=portrait?.016:.079});
+function rotate(active){spin=active;el('spin').setAttribute('aria-pressed',active)}
+el('spin').onclick=()=>rotate(!spin);
+el('angle').oninput=e=>{rotate(false);angle=+e.target.value};
+let drag;
+canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);rotate(false);
+  drag={x:e.clientX,y:e.clientY,angle,tilt};
+};
+canvas.onpointermove=e=>{
+  if(!drag)return;
+  angle=drag.angle+(e.clientX-drag.x)*.52;
+  tilt=T.MathUtils.clamp(drag.tilt+(e.clientY-drag.y)*.006,-.39,.57);
+};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onwheel=e=>{e.preventDefault();zoom=T.MathUtils.clamp(zoom*Math.exp(-e.deltaY*.001),.76,1.65)};
+new ResizeObserver(()=>{
+  camera.aspect=view.clientWidth/view.clientHeight;
+  camera.updateProjectionMatrix();renderer.setSize(view.clientWidth,view.clientHeight,false);
+}).observe(view);
+function draw(now){
+  if(dirty){
+    if(model)dispose(model.root);
+    model=character(scene,config);dirty=false;el('loading').hidden=true;
+  }
+  model.pose(now/1000,mood,motion);
+  if(angle>180||angle< -180)angle=T.MathUtils.euclideanModulo(angle+180,360)-180;
+  const y=portrait?7.86:4.75;
+  const distance=(portrait?13.4:26.8)*Math.max(1,(portrait?.665:.48)/camera.aspect)/zoom;
+  const a=-angle*Math.PI/180;
+  camera.position.set(distance*Math.sin(a)*Math.cos(tilt),y+distance*Math.sin(tilt),distance*Math.cos(a)*Math.cos(tilt));
+  camera.lookAt(0,y,0);
+  renderer.render(scene,camera);
+  for(const [i,b] of [...el('view').children].entries()){
+    const match=Math.abs(Math.abs(angle)-[0,45,90,180][i])<.5;
+    if(b.getAttribute('aria-pressed')!==String(match))b.setAttribute('aria-pressed',match);
+  }
+  el('angle').value=Math.round(angle);el('degrees').textContent=Math.round(angle)+'°';
+}
+let last=0;
+renderer.setAnimationLoop(now=>{
+  if(now-last<30&&!dirty)return;
+  if(spin)angle+=Math.min(now-last,90)*.035;
+  last=now;draw(now);
+});
+el('photo').onclick=()=>{
+  draw(performance.now());
+  const link=document.createElement('a');
+  link.download='Malkiat-Singh-3D.png';link.href=canvas.toDataURL('image/png');link.click();
+};
+sync();

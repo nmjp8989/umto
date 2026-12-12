@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Umto · 3D Character Studio</title>
+<link rel="stylesheet" href="studio.css">
+<script src="../characters/malkiat.js"></script>
+<script type="module" src="studio.js"></script>
+</head>
+<body>
+<header><strong>umto<span>.</span></strong><nav><a id="flat" href="../">2D Studio</a><a aria-current="page" href="./">3D Studio</a><a href="../timeline/">Timeline</a></nav><button id="save">Save look</button></header>
+<main>
+<section class="stage">
+<div id="viewport"><div id="loading" role="status">Opening 3D preview…</div></div>
+<div class="tools"><div class="switch" id="framing"><button aria-pressed="true">Full body</button><button>Portrait</button></div><button id="spin" aria-pressed="false">↻ Turntable</button></div>
+<div class="bottom"><div class="switch" id="view"><button>Front</button><button aria-pressed="true">¾</button><button>Side</button><button>Back</button></div>
+<div class="orbit"><input type="range" id="angle" min="-180" max="180" value="-28" aria-label="Rotation"><output for="angle" id="degrees">−28°</output></div>
+</div>
+</section>
+<aside>
+<div class="identity"><small>CHARACTER 01 &nbsp; / &nbsp; 3D PREVIEW</small>
+<h1 id="name"></h1><p>Broad build · Utility vest · Cargo trousers</p></div>
+<section><h2>Expression</h2><div class="switch" id="mood"><button>Rest</button><button aria-pressed="true">Smile</button><button>Talk</button></div></section>
+<section class="parts">
+<label>Headwear<select id="headwear"><option value="parna">Parna</option><option value="keski">Round keski</option></select></label>
+<label>Beard<select id="beard"><option value="bushyReference">Bushy full</option><option value="tapered">Tapered</option></select></label>
+</section>
+<section><h2>Proportions</h2><div id="shape"></div></section>
+<section><h2>Palette</h2><div id="colors"></div></section>
+<label class="watch"><input id="watch" type="checkbox" checked> Wristwatch</label>
+<footer><button id="reset">Reset</button><button id="photo">Download PNG</button></footer>
+<p role="status" id="note">Drag to rotate · Scroll to zoom</p>
+</aside>
+</main>
+</body></html>
