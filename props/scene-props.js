@@ -40,7 +40,7 @@
   const w=worlds[active];objects={};actors={};seats={};
   if(w){
    if(Array.isArray(w.cast)&&w.cast.length&&w.cast.length<=4){const cast=w.cast.filter(a=>a&&a.appearance&&sceneActions[a.action]&&Object.hasOwn(cameraDirections,a.view)).map((a,i)=>{const fresh=newSceneActor(a.id,i);for(const [k,v] of Object.entries(a.appearance))if(Object.hasOwn(freshCharacterDefaults,k)&&typeof v===typeof freshCharacterDefaults[k])fresh.appearance[k]=v;return {...fresh,entityId:typeof a.entityId==='string'?a.entityId:uid(),view:a.view,action:a.action,position:Math.max(0,Math.min(100,Number(a.position)||50))};});if(cast.length)scene.cast=cast;}
-   for(const [id,o] of Object.entries(w.objects||{}))if(assets[o.asset]&&validMatrix(o.transform))objects[id]={id,asset:o.asset,open:!!o.open,bitten:!!o.bitten,transform:o.transform,parent:o.parent&&typeof o.parent.entity==='string'?o.parent:null,anchors:metadata(o.asset)};
+   for(const [id,o] of Object.entries(w.objects||{}))if(assets[o.asset]&&validMatrix(o.transform))objects[id]={id,asset:o.asset,open:!!o.open,hinge:o.hinge===-1?-1:1,bitten:!!o.bitten,transform:o.transform,parent:o.parent&&typeof o.parent.entity==='string'?o.parent:null,anchors:metadata(o.asset)};
    for(const a of scene.cast){const old=w.actors?.[actorId(a)]||{};actors[a.entityId]={x:Number.isFinite(old.x)?old.x:null,y:Number.isFinite(old.y)?old.y:null,standing:old.standing&&typeof old.standing.view==='string'&&typeof old.standing.action==='string'?old.standing:null};}
    seats=w.seats&&typeof w.seats==='object'?w.seats:{};
   }else{scene.cast=scene.cast.map(a=>({...a,entityId:uid()}));}
@@ -54,7 +54,7 @@
  }renderObjects();}
  function renderObjects(seconds=scene.elapsed){for(const o of Object.values(objects)){
   const g=sceneCanvas.querySelector('[data-entity="'+o.id+'"]');if(!g)continue;g.setAttribute('transform',transform(world(o.id)));
-  if(o.asset==='door'&&daily?.id!==o.id)g.querySelector('[data-leaf]').setAttribute('transform',doorTransform(+!!o.open));
+  if(o.asset==='door'&&daily?.id!==o.id)g.querySelector('[data-leaf]').setAttribute('transform',doorTransform(o,+!!o.open));
   if(o.asset==='apple'){
    g.querySelector('[data-whole]').setAttribute('display',o.bitten?'none':'inline');
    g.querySelector('[data-bitten]').setAttribute('display',o.bitten?'inline':'none');
@@ -83,7 +83,8 @@
  function attach(id,parent,anchor){
   updateAnchors();if(!compatible(id,parent,anchor)){status('That attachment point is unavailable.');return false;}
   try{snap(id,parent,anchor);if(anchor==='surface'){
-   objects[id].transform[4]=slots(id,parent)[0]??0;
+   const options=slots(id,parent);
+   objects[id].transform[4]=(objects[parent].asset==='counter'&&scene.cast[0]?.view==='profileLeft'?options.at(-1):options[0])??0;
   }paintScene(scene.elapsed);drawObjects();save();inspect();status('Attached. The object follows its attachment point.');return true;}catch(e){status(e.message);return false;}
  }
  function seatAvailable(actor,prop){
@@ -123,14 +124,22 @@
   let x=520+(Object.keys(objects).length%4)*80,y=assets[asset].tags.includes('handheld')?570:700;
   if(first&&['door','counter','apple'].includes(asset)){
    const joint=rig.shoulder(sceneCanvas,first,1);
-   if(asset==='door'){x=joint.x+56;y=joint.y+273}
-   if(asset==='counter'){x=joint.x+111;y=joint.y+285}
-   if(asset==='apple'){x=joint.x+23;y=joint.y+65}
+   if(asset==='door'){
+    const dir=['left','profileLeft'].includes(scene.cast[0].view)?-1:1;
+    const centre=(joint.x+rig.shoulder(sceneCanvas,first,-1).x)/2;
+    x=centre+dir*(85*.5+Math.min(70,joint.radius*.76));y=joint.y+255;
+   }
+   const sign=scene.cast[0].view==='profileLeft'?-1:1;
+   const gap=scene.cast[0].view.startsWith('profile')?joint.radius*.65:joint.radius*.32;
+   if(asset==='counter'){x=joint.x+sign*(88+gap);y=joint.y+285}
+   if(asset==='apple'){x=joint.x+sign*gap;y=joint.y+65}
   }
   if(first&&asset==='tray'){
    const m=trayPose(first,scene.cast[0]);x=m[4];y=m[5]+32;
   }
   objects[id]={id,asset,transform:[1,0,0,1,x,y],parent:null,anchors:metadata(asset)};
+  if(asset==='door')objects[id].transform[0]=.5;
+  if(asset==='door')objects[id].hinge=['left','profileLeft'].includes(scene.cast[0]?.view)?-1:1;
   selected=id;drawObjects();save();inspect();status('Drag '+assets[asset].label.toLowerCase()+' or choose an attachment below.');return id;}
  for(const [id,asset] of Object.entries(assets)){const b=document.createElement('button');b.type='button';b.innerHTML=asset.svg+'<span></span>';b.querySelector('span').textContent=asset.label;b.onclick=()=>add(id);document.getElementById('propPicker').append(b);}
  function inspect(){
@@ -152,11 +161,18 @@
     if(o.asset==='apple'&&!o.bitten)button('Take a bite',()=>action('eat',o.id,o.parent.entity,o.parent.anchor));
    }
    if(o.asset==='door'){
-    const choices=[];
-    scene.cast.forEach((a,i)=>['leftHand','rightHand'].forEach(h=>{
-     if(free(actorId(a),h))choices.push([a.entityId+'|'+h,'Character '+(i+1)+' · '+(h==='leftHand'?'left':'right')+' hand']);
-    }));
-    chooser(o.open?'Close door':'Open door',choices,v=>action('door',o.id,...v.split('|')));
+    const facing=o.hinge===-1?'profileLeft':'profileRight';
+    scene.cast.forEach((a,i)=>{
+     if(seats[actorId(a)])return;
+     if(a.view!==facing){
+      button('Face character '+(i+1)+' '+(o.hinge===-1?'left':'right'),()=>{
+       pauseScene();a.view=facing;a.action='idle';rebuildSceneCast();drawSceneCastControls();inspect();save();
+      });
+     }else if(free(actorId(a),'rightHand')){
+      button((o.open?'Close':'Open')+' door · Character '+(i+1),()=>action('door',o.id,actorId(a),'rightHand'));
+     }
+    });
+    button('Reverse hinge',()=>{if(!daily){o.hinge=o.hinge===-1?1:-1;drawObjects();inspect();save()}});
    }
    if(o.parent){const p=document.createElement('small');p.textContent='Attached to '+o.parent.anchor;card.append(p);button('Detach',()=>detach(o.id));}
    if(o.anchors.seat){for(const [i,a] of scene.cast.entries())if(seatAvailable(actorId(a),o.id))button((isVehicle(o.asset)?'Ride with':'Seat')+' character '+(i+1),()=>sit(actorId(a),o.id));}
@@ -230,13 +246,14 @@
   for(const side of anchor==='bothHands'?[-1,1]:[anchor==='leftHand'?-1:1]){
    const origin=rig.hand(sceneCanvas,node,side);
    const dx=anchor==='bothHands'?side*66*scale:0;
-   const goal=rig.move(origin,{x:target.x+dx,y:target.y},amount,5);
-   sceneWithState(actor,()=>rig.reach(sceneCanvas,node,side,goal,actor.view.startsWith('profile')?1:-1,closed));
+   const arc=closed&&anchor!=='bothHands'&&Math.abs(origin.x-target.x)>40?16:5;
+   const goal=rig.move(origin,{x:target.x+dx,y:target.y},amount,arc);
+   sceneWithState(actor,()=>anchor==='bothHands'?rig.reach(sceneCanvas,node,side,goal,actor.view.startsWith('profile')?1:-1,closed):rig.guidedReach(sceneCanvas,node,side,goal,closed));
   }
  }
  function handle(o,open){
   const m=world(o.id);
-  return {x:m[4]-71+76*open,y:m[5]-235};
+  return {x:m[4]+m[0]*(o.hinge||1)*(-85+26*open),y:m[5]-235};
  }
  function action(kind,id,actorId,anchor,table){
   const o=objects[id],i=scene.cast.findIndex(a=>a.entityId===actorId),node=scene.nodes[i],actor=scene.cast[i];
@@ -258,7 +275,12 @@
    if(slot===undefined){status('Make space on the surface first.');return false}
    target={x:m[4]+slot+grip[0],y:m[5]+grip[1]};
   }else if(kind==='door'){
-   if(o.asset!=='door'||anchor==='bothHands'||!free(actorId,anchor))return false;
+   if(o.asset!=='door'||anchor!=='rightHand'||seats[actorId]||!free(actorId,anchor))return false;
+   const dir=o.hinge||1;
+   if(actor.view!==(dir===1?'profileRight':'profileLeft')||
+      (handle(o,0).x-joint.x)*dir<joint.radius*.64){
+    status('Stand beside the door in profile with the handle ahead of the near hand.');return false;
+   }
    target=handle(o,+!!o.open);
   }else if(kind==='eat'){
    if(!held||o.asset!=='apple'||o.bitten)return false;
@@ -288,19 +310,26 @@
   }
   const el=sceneCanvas.querySelector('[data-entity="'+id+'"]');
   if(kind==='door'){
-   const open=o.open?1-phase(.27,.73):phase(.27,.73);
-   el.querySelector('[data-leaf]').setAttribute('transform',doorTransform(open));
+   const swing=phase(.27,.73);
+   const open=o.open?1-swing:swing;
+   el.querySelector('[data-leaf]').setAttribute('transform',doorTransform(o,open));
    hands(node,actor,anchor,handle(o,open),phase(0,.27)-phase(.73,1),u>.22&&u<.78);
    if(u===1)o.open=!o.open;
   }else if(kind==='eat'){
    sceneWithState(actor,()=>{
     const p=reactionPose('idle',u*2.2);
+    const nod=phase(.10,.4)-phase(.55,.85);
+    const facing=actor.view==='profileLeft'?-1:actor.view==='profileRight'?1:0;
+    p.y+=53*nod;p.angle+=(facing||1)*6*nod;
+    p.x+=(facing?12*facing:anchor==='rightHand'?32:-32)*nod;
+    p.gazeY=9*nod;
     Object.assign(p,UmtoMotion.speechPose(['closed','closed','closed','O','A','closed','MBP','O','MBP','O','MBP','closed'],u,11));
     paintCharacterFrame(node,p,p.body);
    });
    const m=node.layers.mouthGroup.getBoundingClientRect();
    const lip=new DOMPoint(m.left+m.width/2,m.top+m.height/2).matrixTransform(sceneCanvas.getScreenCTM().inverse());
-   hands(node,actor,anchor,{x:lip.x,y:lip.y+26},phase(0,.36)-phase(.52,.9),true);
+   const profile=actor.view==='profileRight'?1:actor.view==='profileLeft'?-1:0;
+   hands(node,actor,anchor,{x:lip.x+profile*12,y:lip.y+44-Math.abs(profile)*6-o.transform[5]},phase(0,.36)-phase(.52,.9),true);
    if(u>=.43)o.bitten=true;
   }else{
    if(!d.done&&u>=.5){
@@ -312,7 +341,7 @@
   }
   if(u===1){daily=null;inspect();status('Action complete.');save()}
  }
- const doorTransform=open=>'translate(95 0) scale('+(1-76/166*open)+' 1) translate(-95 0)';
+ const doorTransform=(o,open)=>`scale(${o.hinge||1} 1) translate(95 0) scale(${1-26/180*open} 1) translate(-95 0)`;
  let passing=null;
  function pass(id,to,anchor){
   const o=objects[id],source=o?.parent;
@@ -404,6 +433,31 @@
   // Two overlapping bent legs: hips -> knees -> the vehicle's moving footrest.
   g.innerHTML=`<path d="M500 1395Q615 1370 745 1420Q820 1455 ${kx} ${ky-22}Q${kx+40} ${ky+22} ${x-58} ${y-45}L${x-102} ${y-3}Q${kx-12} ${ky+80} 605 1547L477 1480Z" fill="${cloth}"/><path d="M586 1415Q685 1388 787 1452Q835 1472 ${kx+24} ${ky-8}Q${kx+72} ${ky+35} ${x+4} ${y-31}L${x-53} ${y+10}Q${kx+12} ${ky+91} 637 1552L578 1483Z" fill="${cloth}"/><path d="M${x-100} ${y-31}Q${x-45} ${y-63} ${x+10} ${y-34}L${x+65} ${y+1}Q${x+78} ${y+22} ${x+40} ${y+25}H${x-100}Z" fill="${shoe}"/>`;
  }
+ // The far sleeve normally sits behind the torso. Move its rendering
+ // forward while the forearm crosses the chest, keeping one live rig.
+ function overlap(node,actor){
+  const previous=node.svg.querySelector('[data-held-sleeve]');
+  if(previous){
+   previous.remove();
+   node.svg.querySelector('[data-hidden-sleeve]')?.removeAttribute('visibility');
+   node.svg.querySelector('[data-hidden-sleeve]')?.removeAttribute('data-hidden-sleeve');
+  }
+  const side=actor.view==='right'?1:actor.view==='left'?-1:0;
+  if(!side)return;
+  const anchor=side===1?'rightHand':'leftHand';
+  if(!Object.values(objects).some(o=>o.parent?.entity===actor.entityId&&o.parent.anchor===anchor)&&
+     !(daily?.node===node&&daily.anchor===anchor))return;
+  const arm=node.layers.torso.querySelector('[data-rig-arm="'+side+'"]');
+  const use=document.createElementNS(NS,'use');
+  arm.id=node.prefix+'reaching'+side;
+  arm.parentNode.dataset.hiddenSleeve='';
+  arm.parentNode.setAttribute('visibility','hidden');
+  use.dataset.heldSleeve='';
+  use.setAttribute('href','#'+arm.id);
+  const m=node.svg.getScreenCTM().inverse().multiply(arm.parentNode.getScreenCTM());
+  use.setAttribute('transform',transform(matrix(m)));
+  node.layers.torso.after(use);
+ }
  function poseAttachments(seconds){
   if(drinking&&(!objects[drinking.prop]||objects[drinking.prop].parent?.entity!==drinking.actor||performance.now()-drinking.start>2500))drinking=null;
   if(moving){const t=Math.min(1,(performance.now()-moving.start)/2600),o=objects[moving.prop];if(!o)moving=null;else{o.transform[4]=moving.x+Math.min(260,1040-moving.x)*(t*t*(3-2*t));o.transform[5]=moving.y-Math.sin(t*Math.PI)*3;if(t>=1)moving=null;}}
@@ -448,6 +502,13 @@
    });
   });
   for(const [i,actor] of scene.cast.entries()){
+   if(!seats[actor.entityId])for(const o of Object.values(objects)){
+    if(o.parent?.entity!==actor.entityId||!isHand(o.parent.anchor)||both(o)||drinking?.prop===o.id)continue;
+    const node=scene.nodes[i],side=o.parent.anchor==='leftHand'?-1:1;
+    const s=rig.shoulder(sceneCanvas,node,side);
+    const dir=actor.view==='profileRight'?1:actor.view==='profileLeft'?-1:0;
+    hands(node,actor,o.parent.anchor,{x:s.x+(dir?dir*.61:-side*.36)*s.radius,y:s.y+.35*s.radius},1,true);
+   }
    if(Object.values(objects).some(o=>o.parent?.entity===actor.entityId&&o.parent.anchor==='bothHands')){
     const node=scene.nodes[i],m=trayPose(node,actor);
     hands(node,actor,'bothHands',{x:m[4],y:m[5]},1,true);
@@ -455,6 +516,7 @@
   }
   if(daily)poseDaily();
   if(passing)posePass();
+  scene.nodes.forEach((node,i)=>overlap(node,scene.cast[i]));
   updateAnchors();renderObjects(seconds);
  }
  const basePaint=paintScene;paintScene=function(seconds){basePaint(seconds);if(active)poseAttachments(seconds);};

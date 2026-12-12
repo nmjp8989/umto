@@ -11,7 +11,7 @@ Each background saves its own cast, object instances, positions and attachments 
 In **Scenes**, set the first character to **Idle** and **Front** to try the following actions.
 
 - Add a **Kitchen counter** and an **Apple**. Select the apple, choose **Pick up** with the first character’s right hand, then **Take a bite**. Choose **Put down on** and select the counter. The prop changes attachment at contact. An apple keeps its bite mark after saving.
-- Add a **Courtyard door** and choose **Open door** or **Close door** with the nearer free hand. Place the handle within reach for the entire swing.
+- Add a **Courtyard door**. Use **Face character** to set a side profile, then choose **Open door** or **Close door**. The near hand must be free and the handle must stay ahead of the shoulder within reach. Use **Reverse hinge** for an approach from the other side.
 - Add a **Tea tray** and use **Pick up** with both hands. Switch to walking or change the facing to carry it. Lift and set down a wide tray facing front. Move the counter in front of the character for a two-handed set-down. Both hands remain reserved while carrying.
 
 The actions play immediately and save their resulting state. They do not create Timeline clips. Use **Attach to** for instant placement. Use the higher counter when the low table is beyond reach.

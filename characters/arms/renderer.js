@@ -101,32 +101,50 @@ function solveArmTarget(x,y,side,palm){
 }
 function poseRigArm(arm,angles,spec,turn,profileGesture=false){
  const roll=angles[2]+(spec.roll||0);
+ // Project the bones independently. Keep the hand, cuff and wrist accessory
+ // at their original size when the forearm points toward the viewer.
+ const upper=spec.upperScale||1,fore=spec.foreLength||BODY_RIG.forearm;
+ const squash=upper===1?'':` translate(0 48) scale(1 ${upper}) translate(0 -48)`;
+ const undo=upper===1?'':`scale(1 ${1/upper}) `;
+ const offset=fore===BODY_RIG.forearm?'':`translate(0 ${fore-BODY_RIG.forearm}) `;
  // Match forward reach to the build’s arm length as the elbow unfolds.
  const extension=profileGesture?UmtoMotion.smooth((Math.abs(angles[0])+Math.abs(angles[1])-12)/72):0;
  const build=bodyShapeProfile();
  const reachScale=Math.max(.56,Math.min(1.10,bodyHeight()/(build.profileDepth*build.arm)));
  const reach=extension?`scale(${UmtoMotion.mix(1,reachScale,extension)} 1) `:'';
- arm.querySelector('[data-rig-shoulder]').setAttribute('transform',reach+`rotate(${angles[0]} 0 48)`);
- const elbow=`rotate(${angles[1]})`;
+ arm.querySelector('[data-rig-shoulder]').setAttribute('transform',reach+`rotate(${angles[0]} 0 48)`+squash);
+ const elbow=undo+`rotate(${angles[1]})`;
  arm.querySelector('[data-rig-elbow]').setAttribute('transform',elbow);
- arm.querySelector('[data-sleeve-elbow]')?.setAttribute('transform',elbow);
+ arm.querySelector('[data-sleeve-elbow]')?.setAttribute('transform',elbow+offset);
  arm.querySelector('[data-wrist-elbow]')?.setAttribute('transform',elbow);
  const sleeve=arm.querySelector('[data-sleeve-surface]');
- if(sleeve&&sleeve.dataset.bend!==String(angles[1])){
-  sleeve.dataset.bend=String(angles[1]);
-  sleeve.setAttribute('d',longSleevePath(angles[1]));
+ const bendKey=spec.foreLength?[angles[1],upper,fore].join(':'):String(angles[1]);
+ if(sleeve&&sleeve.dataset.bend!==bendKey){
+  sleeve.dataset.bend=bendKey;
+  // Preserve separation where a bent sleeve crosses matching torso fabric.
+  if(spec.foreLength&&!sleeve.hasAttribute('stroke')){
+   sleeve.setAttribute('stroke','#44232a');
+   sleeve.setAttribute('stroke-opacity','.52');
+   sleeve.setAttribute('stroke-width','4');
+   sleeve.dataset.reachSeam='';
+  }else if(!spec.foreLength&&sleeve.hasAttribute('data-reach-seam')){
+   for(const key of ['stroke','stroke-opacity','stroke-width','data-reach-seam'])sleeve.removeAttribute(key);
+  }
+  if(squash)sleeve.setAttribute('transform',`translate(0 48) scale(1 ${1/upper}) translate(0 -48)`);
+  else sleeve.removeAttribute('transform');
+  sleeve.setAttribute('d',longSleevePath(angles[1],{upperArm:48+upper*(BODY_RIG.upperArm-48),forearm:fore}));
  }
- arm.querySelector('[data-rig-wrist]').setAttribute('transform',`rotate(${roll})`);
- arm.querySelector('[data-wrist-rotate]')?.setAttribute('transform',`rotate(${roll})`);
+ arm.querySelector('[data-rig-wrist]').setAttribute('transform',offset+`rotate(${roll})`);
+ arm.querySelector('[data-wrist-rotate]')?.setAttribute('transform',offset+`rotate(${roll})`);
  // Preview cards can pin either property without changing the animated joints.
  const pose=arm.dataset.previewHandPose||spec.pose,view=arm.dataset.previewHandView||spec.view||'palm';
  const side=+arm.dataset.rigArm,woven=garmentDesign().wovenSuit,styleKey=normalizeVisualStyle(state.visualStyle);
  const hand=arm.querySelector('[data-action-hand]'),depth=turn?(side===turn?.86:.96):1;
  const profileSide=profileGesture||spec.plane?side:0;
  const accKey=[state.handProp||'none',state.gestureSide||-1,state.wristAccessory||'none',state.accessoryColour||''].join(',');
- const signature=[pose,view,roll,depth,profileSide,spec.plane,woven,styleKey,accKey].join(':');
+ const signature=[pose,view,roll,depth,profileSide,spec.plane,woven,styleKey,accKey,fore].join(':');
  if(hand.dataset.signature===signature)return;
- const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'),profileSide,spec.plane);
+ const shape=handSurface(pose==='palm'?'relaxed':pose,view,roll,depth,arm.hasAttribute('data-long-sleeve'),profileSide,spec.plane,fore);
  const style=characterStyle(),handInk=style.ink||'#261d19',handWidth=style.outline.handDetail??3.8;
  const accent=handStyleAccent(styleKey,handInk);
  hand.dataset.signature=signature;hand.dataset.actionHand=shape.key;hand.dataset.handSurface=view;

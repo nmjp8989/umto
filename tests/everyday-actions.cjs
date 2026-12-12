@@ -30,7 +30,14 @@ const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?process.
     check(Math.hypot(after[4]-before[4],after[5]-before[5])<5,v+' jump');
     tick(900);
     check(objects[apple].parent.entity===id,'pickup');
-    check(doAction('eat',apple),'bite');tick(1000);
+    check(doAction('eat',apple),'bite');
+    for(let k=0;k<20;k++){
+     tick(50);
+     const arm=scene.nodes[0].layers.torso.querySelector('[data-rig-arm="1"]');
+     const s=UmtoInteraction.shoulder(sceneCanvas,scene.nodes[0],1);
+     const e=UmtoInteraction.point(sceneCanvas,arm.querySelector('[data-rig-elbow]'),0,0);
+     check(e.y>s.y-1&&Math.abs(e.x-s.x)<s.radius*.55,v+' elbow lifted or flared at '+k);
+    }
     const m=scene.nodes[0].layers.mouthGroup.getBoundingClientRect(),w=api.world(apple);
     const lip=new DOMPoint(m.left+m.width/2,m.top+m.height/2).matrixTransform(sceneCanvas.getScreenCTM().inverse());
     check(dist({x:w[4],y:w[5]-39},lip)<17,v+' mouth');
@@ -39,11 +46,22 @@ const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?process.
     check(objects[apple].parent.entity===counter,'release');
     api.remove(apple);api.remove(counter);
     const door=api.add('door');
+    if(!v.startsWith('profile')){
+     check(!doAction('door',door),'cannot reach behind while facing camera');
+     api.remove(door);continue;
+    }
+    const x=objects[door].transform[4];
+    objects[door].transform[4]=x+(v==='profileLeft'?130:-130);
+    check(!doAction('door',door),'handle behind shoulder');
+    objects[door].transform[4]=x;
     for(const open of [true,false]){
-     check(doAction('door',door),'door');tick(825);
+     check(doAction('door',door),'door');tick(450);
      const knob=sceneCanvas.querySelector('[data-entity="'+door+'"] circle');
-     check(dist(palm(1),UmtoInteraction.point(sceneCanvas,knob,-71,-235))<6,v+' knob');
-     tick(900);check(objects[door].open===open,'door state');
+     for(let t=0;t<=750;t+=75){
+      if(t)tick(75);
+      check(dist(palm(1),UmtoInteraction.point(sceneCanvas,knob,-85,-235))<6,v+' knob '+t);
+     }
+     tick(500);check(objects[door].open===open,'door state');
     }
     api.remove(door);
    }
@@ -69,6 +87,7 @@ const {chromium}=require(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES?process.
    check(doAction('pick',tray,'bothHands'),'tray lift');tick(1700);
    api.detach(tray);objects[tray].transform[4]=1100;
    check(!doAction('pick',tray,'bothHands'),'too far');
+   view('profileRight');
    const apple=api.add('apple'),door=api.add('door');
    check(doAction('door',door),'open');tick(1700);
    check(doAction('pick',apple),'loose pick');tick(1700);

@@ -48,13 +48,13 @@ function supportedPalm(plane){
   lines:`M-23 36 Q-12 49 -10 67 Q-6 81 2 73 Q6 70 2 57 M6 131 Q6 111 5 97 M15 126 L15 100`
  };
 }
-function handSurface(pose,view,bend,depth=1,sleeved=false,profileSide=0,plane=0){
+function handSurface(pose,view,bend,depth=1,sleeved=false,profileSide=0,plane=0,length=BODY_RIG.forearm){
  const key=Object.hasOwn(HAND_POSES,pose)?pose:'relaxed';
  const profile=plane?supportedPalm(plane):profileSide&&(key==='open'&&view==='edge'?PROFILE_CLAP_EDGE:PROFILE_HANDS[key]);
  const drawing=profile||(key==='relaxed'&&view==='edge'?RELAXED_EDGE:HAND_POSES[key]);
  const palm=view==='palm'||view==='up';
  const width=(profile?profileSide:palm?-1:1)*(view==='edge'?.78:depth);
- const angle=bend*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle),length=BODY_RIG.forearm;
+ const angle=bend*Math.PI/180,cos=Math.cos(angle),sin=Math.sin(angle);
  // Express the fixed elbow in the turned hand's coordinates. The wrist
  // tangents turn with the hand, but the proximal forearm stays on the elbow.
  const fore=(x,y)=>{
