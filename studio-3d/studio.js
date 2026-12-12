@@ -1,15 +1,16 @@
-import {simran,femaleBuilds,colourways} from './simran.js?v=17';
-import {builds} from './builds.js?v=17';
+import {savedCast,saveCharacter} from './cast.js?v=19';
+import {simran,femaleBuilds,colourways} from './simran.js?v=19';
+import {builds} from './builds.js?v=19';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=18';
+import {character} from './body.js?v=19';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys as baseKeys} from './identities.js';
-const extraFaceKeys=['lidCurve','lidHeight','lidBalance','browSlope','earWidth','foreheadLines'];
+const extraFaceKeys=['lidCurve','lidHeight','lidBalance','browSlope','earWidth','earAngle','cupid','crease','foreheadLines'];
 const faceKeys=[...baseKeys,...extraFaceKeys];
-Object.assign(labels,{lidCurve:'Lid curve',lidHeight:'Eye opening',lidBalance:'Lid balance',browSlope:'Brow tilt',earWidth:'Ear width',foreheadLines:'Frown / forehead lines'});
+Object.assign(labels,{lidCurve:'Lid curve',lidHeight:'Eye opening',lidBalance:'Lid balance',browSlope:'Brow tilt',earWidth:'Ear width',earAngle:'Ear angle',cupid:'Cupid’s bow',crease:'Smile / eye lines',foreheadLines:'Frown / forehead lines'});
 const el=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const female=params.get('character')===simran.id;
@@ -22,13 +23,29 @@ const children=['kid','baby'].map(id=>{
     faceWidth:baby?1.08:1,eyeSize:baby?1:.67,browWeight:-.85,noseWidth:.77,
     noseBridge:-.9,chinLength:-.75,mouthWidth:-.38,cheekbones:.6}};
 });
+children.push({id:'teen',name:'Teen',changes:{...children[0].changes,youth:'teen',bodyType:'wiry',headSize:98,cut:'quiff',eyeSize:.24}},
+  {id:'elder',name:'Elder',changes:{...male.changes,bodyType:'compact',ageDetail:1,foreheadLines:.67,crease:1,beardColour:'#c1beb6',moustacheColour:'#c1beb6',beard:'rounded',headwear:'golPagg'}});
 const cast=[male,simran,...children];
 const preset=cast.find(item=>item.id===params.get('character'))||male;
 const youth=preset.changes.youth;
 for(const item of children)el('character').add(new Option(item.name,item.id));
 const types=female?femaleBuilds:builds;
 const keys=female?['skinColour','headwearColour','hairColour','shirtColour','trouserColour','shoeColour','keskiColour','trimColour']:globalThis.UmtoPaletteKeys;
-const selectors=['headwear','shastar','finish','bodyType',...(female?['suit','hair']:['beard','cut','moustache','top'])];
+const extras={
+  glasses:['Glasses',{none:'None',round:'Round',square:'Square',shades:'Sunglasses'}],
+  earrings:['Earrings',{none:'None',stud:'Studs',hoop:'Hoops',...(female?{jhumka:'Jhumka'}:{})}],
+  necklace:['Necklace',{none:'None',pendant:'Pendant',pearls:'Pearls'}],
+  kara:['Kara',{none:'None',steel:'Steel',gold:'Gold'}],
+  footwear:['Shoes',{auto:'Original',trainer:'Trainers',loafer:'Loafers',jutti:'Jutti'}],
+  ...female?{}:{bottom:['Pants',{auto:'Match top',jeans:'Jeans',plain:'Pajama',cargo:'Cargo'}]}
+};
+for(const [key,[title,items]] of Object.entries(extras)){
+  const row=document.createElement('label'),menu=document.createElement('select');
+  menu.id=key;
+  for(const [id,name] of Object.entries(items))menu.add(new Option(name,id));
+  row.hidden=true;row.append(title,menu);el('savedCast').after(row);
+}
+const selectors=[...Object.keys(extras),'headwear','shastar','finish','bodyType',...(female?['suit','hair']:['beard','cut','moustache','top'])];
 el('character').value=preset.id;
 el('character').onchange=e=>{
   const next=new URL(location.href);
@@ -64,17 +81,42 @@ const isDumalla=id=>Object.hasOwn(dumallas,id);
 const hats=el('headwear');
 const anchor=[...hats.options].find(o=>o.value===(female?'keski':'parnaCasual'));
 for(const [id,title] of Object.entries(dumallas))hats.add(new Option(title,id),anchor);
-const defaults={shastar:'none',fiftyColour:'#f2e7ce',cut:'swept',top:'vest',...Object.fromEntries(Object.keys(labels).map(k=>[k,0])),id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
+const defaults={glasses:'none',earrings:female?'jhumka':'none',kara:'none',necklace:'none',bottom:'auto',footwear:'auto',shastar:'none',fiftyColour:'#f2e7ce',cut:'swept',top:'vest',...Object.fromEntries(Object.keys(labels).map(k=>[k,0])),id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
+defaults.moustacheColour??=defaults.beardColour||'#241b17';
 defaults.eyeColour??='#563123';
 defaults.browColour=defaults.hairColour&&female?defaults.hairColour:defaults.beardColour||'#38241e';
-const palette=[...new Set([...keys,'eyeColour','browColour','fiftyColour'])];
+const palette=[...new Set([...keys,...(female||youth?[]:['moustacheColour']),'eyeColour','browColour','fiftyColour'])];
 const config={...defaults};
+let current=savedCast().find(x=>x.id===params.get('model')&&x.look.id===preset.id);
+function refreshCast(){
+  const menu=el('savedModel');
+  menu.replaceChildren(new Option('Current look',''));
+  for(const entry of savedCast())menu.add(new Option(entry.name,entry.id));
+  menu.value=current?.id||'';
+  el('name').textContent=current?.name||preset.name;
+}
+el('savedModel').onchange=e=>{
+  const entry=savedCast().find(x=>x.id===e.target.value);
+  location.search=new URLSearchParams({character:entry?.look.id||preset.id,model:entry?.id||''});
+};
+function storeCharacter(copy){
+  const name=prompt('Character name',(current?.name||preset.name)+(copy?' copy':''));
+  if(!name?.trim())return;
+  try{
+    current=saveCharacter(copy?null:current?.id,name.trim().slice(0,64),{...config});
+    history.replaceState(null,'','?'+new URLSearchParams({character:preset.id,model:current.id}));
+    refreshCast();
+    el('note').textContent='Saved. Find this character in Timeline → Characters.';
+  }catch{el('note').textContent='Character could not be saved. Check browser storage.'}
+}
+el('saveModel').onclick=()=>storeCharacter(false);
+el('copyModel').onclick=()=>storeCharacter(true);
 const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],eyeSpacing:['Eye spacing',-100,100],noseBridge:['Nose bridge',-100,100],cheekbones:['Cheekbones',-100,100],asymmetry:['Asymmetry',-100,100],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
 for(const [key,label] of Object.entries(labels))ranges[key]=[label,key==='ageDetail'?0:-100,100];
 if(female||youth)delete ranges.beardLength;
 for(const [id,b] of Object.entries(types))el('bodyType').add(new Option(b.label,id));
 try{
-  const saved=JSON.parse(localStorage.getItem(storage)||'{}');
+  const saved=current?.look||JSON.parse(localStorage.getItem(storage)||'{}');
   for(const [key,[,min,max]] of Object.entries(ranges)){
     const n=saved[key],v=key==='headSize'?n:n*100;
     if(Number.isFinite(n)&&v>=min&&v<=max)config[key]=n;
@@ -91,7 +133,7 @@ for(const key of keys){
   if(params.get('character')===preset.id&&/^[0-9a-f]{6}$/i.test(value))config[key]='#'+value;
 }
 if(youth){config.beard=config.moustache='none';el('watch').parentElement.hidden=true;}
-el('name').textContent=preset.name;
+refreshCast();
 const view=el('viewport');
 let renderer;
 try{
@@ -134,7 +176,7 @@ function update(){
     el('hair').value=['none','shoulders'].includes(config.headwear)?config.hair:'';
   }else{
     el('cut').value=config.headwear==='none'?config.cut:'';
-    el('outfit').textContent=el('top').selectedOptions[0].textContent+(config.top==='kurta'?' · Plain trousers':' · Cargo trousers');
+    el('outfit').textContent=el('top').selectedOptions[0].textContent+' · '+(config.bottom==='auto'?(['tee','vest'].includes(config.top)?'Cargo':config.top==='kurta'?'Pajama':'Trousers'):el('bottom').selectedOptions[0].textContent);
   }
   const link=new URL('../',location.href);
   link.searchParams.set('character',preset.id);
@@ -215,7 +257,7 @@ el('storeFace').onclick=()=>{
 for(const [i,key] of palette.entries()){
   const row=document.createElement('label'),input=document.createElement('input');
   Object.assign(input,{type:'color',id:key});
-  row.append(input,({fiftyColour:'Fifty',eyeColour:'Eye colour',browColour:'Brow colour'})[key]||(female?['Skin','Chunni','Hair','Kameez','Bottoms','Jutti','Keski','Embroidery']:['Skin','Headwear','Hair & beard','Top','Trousers','Boots'])[i]);
+  row.append(input,({moustacheColour:'Moustache',fiftyColour:'Fifty',eyeColour:'Eye colour',browColour:'Brow colour'})[key]||(female?['Skin','Chunni','Hair','Kameez','Bottoms','Jutti','Keski','Embroidery']:['Skin','Headwear','Hair & beard','Top','Trousers','Boots'])[i]);
   input.oninput=()=>{config[key]=input.value;update()};
   input.onchange=()=>browse(activeAsset,el('assetTitle').textContent);
   el('colors').append(row);controls[key]=input;
@@ -225,7 +267,11 @@ for(const key of selectors){
   controls[key]=el(key);
   el(key).onchange=event=>{config[key]=event.target.value;
     if(key==='cut'||(key==='hair'&&config.headwear!=='shoulders')){config.headwear='none';el('headwear').value='none'}
-    if(key==='bodyType'||key==='suit'||key==='top')el('framing').children[0].click();
+    if(key==='bottom'&&config.bottom==='jeans')config.trouserColour=controls.trouserColour.value='#38577b';
+    if(key==='top'&&['suit','kurta'].includes(config.top))config.bottom=el('bottom').value='auto';
+    if(key==='top'&&config.top==='suit')config.trouserColour=controls.trouserColour.value=config.shirtColour;
+    if(['glasses','earrings'].includes(key))el('framing').children[1].click();
+    if(['bodyType','suit','top','footwear','bottom','kara','necklace'].includes(key))el('framing').children[0].click();
     if(['hair','cut','beard','moustache','headwear','shastar'].includes(key))el('framing').children[1].click();
     if(key==='beard'&&config.beard==='none'){
       config.moustache='none';el('moustache').value='none';
@@ -246,11 +292,11 @@ function choose(id,handler){
     handler(i,button.textContent);
   });
 }
-let walk=false,folded=false;
+let walk=false,folded=false,action='idle';
 choose('movement',i=>{
-  walk=i===1;
+  action=['idle','walk','folded','wave','explain','dance'][i];walk=i===1;
   folded=i===2;
-  if(walk||folded)el('framing').children[0].click();
+  if(i>0)el('framing').children[0].click();
 });
 const acting=facialControls(()=>{if(hands)el('framing').children[1].click()},female);
 choose('framing',i=>{portrait=i===1;hands=i===2;zoom=1;tilt=portrait||hands?.016:.079;if(hands){angle=54;rotate(false)}});
@@ -279,7 +325,7 @@ function draw(now){
     if(model)dispose(model.root);
     model=character(scene,config);dirty=false;el('loading').hidden=true;
   }
-  model.pose(now/1000,acting.name,motion||walk,{...acting.sample(now),walk,folded:folded&&!hands});
+  model.pose(now/1000,acting.name,motion||walk,{...acting.sample(now),walk,action,folded:folded&&!hands});
   const b=model.dimensions;
   if(angle>180||angle< -180)angle=T.MathUtils.euclideanModulo(angle+180,360)-180;
   const y=hands?b.wristY-.31:portrait?(female?7.056:7.86)+b.rise:4.92+b.rise*.5;
@@ -316,7 +362,7 @@ sync();
 const gallery=document.createElement('section');
 gallery.id='assets';
 gallery.innerHTML='<div id="categories" role="group" aria-label="Asset categories"></div><h2 id="assetTitle"></h2><label id="colourRow"><span></span><input type="color" id="partColour"></label><div id="assetGrid" aria-labelledby="assetTitle"></div>';
-document.querySelector('aside .identity').after(gallery);
+el('savedCast').after(gallery);
 const grid=el('assetGrid');
 el('colors').parentElement.hidden=true;
 gallery.append(el('colors'));
@@ -329,7 +375,7 @@ el('character').parentElement.before(castBar);
 cast.forEach((item,i)=>{
   const button=document.createElement('button'),img=new Image();
   img.alt='';
-  button.append(img,['Male','Female','Kid','Baby'][i]);
+  button.append(img,['Male','Female','Kid','Baby','Teen','Elder'][i]);
   button.setAttribute('aria-pressed',item===preset);
   button.onclick=()=>{if(item!==preset){el('character').value=item.id;el('character').onchange({target:el('character')})}};
   castBar.append(button);
@@ -357,8 +403,9 @@ const shapesByPart={
     Angled:brow(-.45,.55,1),Gentle:brow(.35,-.5,-.65),
     Heavy:brow(.7,1,-.4),Swept:brow(.4,.25,.8)
   },
-  ears:{Classic:{earSize:0,earWidth:0},Small:{earSize:-1,earWidth:-.5},
+  ears:{Flared:{earSize:.45,earWidth:.45,earAngle:-1},Tucked:{earSize:-.24,earWidth:-.4,earAngle:1},Classic:{earSize:0,earWidth:0},Small:{earSize:-1,earWidth:-.5},
     Round:{earSize:0,earWidth:1},Narrow:{earSize:.6,earWidth:-1}},
+  creases:{None:{crease:0},'Crow’s feet':{crease:1},'Smile lines':{crease:-1}},
   lines:{Frown:{foreheadLines:-1},None:{foreheadLines:0},Single:{foreheadLines:.33},Double:{foreheadLines:.67},Triple:{foreheadLines:1}},
   eyes:{
     Alert:eye(.74,.55,-.35,1,.86),Sleepy:eye(-.25,-.82,.6,-.89,-.67),
@@ -373,12 +420,14 @@ const shapesByPart={
   noses:{Button:{noseWidth:.76,noseBridge:-1},Straight:{noseWidth:.94,noseBridge:.28},Broad:{noseWidth:1.25,noseBridge:-.42},High:{noseWidth:.85,noseBridge:1},
     Petite:{noseWidth:.75,noseBridge:.05},Strong:{noseWidth:1.2,noseBridge:1},
     Low:{noseWidth:1,noseBridge:-1},Wide:{noseWidth:1.25,noseBridge:.25}},
-  lips:{Soft:{mouthWidth:0,lipVolume:0},Full:{mouthWidth:.18,lipVolume:1},Fine:{mouthWidth:.28,lipVolume:-1},Petite:{mouthWidth:-1,lipVolume:.43}}
+  lips:{Cupid:{mouthWidth:-.16,lipVolume:.67,cupid:1},Wide:{mouthWidth:1,lipVolume:.13,cupid:-.55},Rounded:{mouthWidth:-.62,lipVolume:1,cupid:-.75},Soft:{mouthWidth:0,lipVolume:0},Full:{mouthWidth:.18,lipVolume:1},Fine:{mouthWidth:.28,lipVolume:-1},Petite:{mouthWidth:-1,lipVolume:.43}}
 };
+for(const choice of Object.values(shapesByPart.lips))choice.cupid??=0;
+for(const choice of Object.values(shapesByPart.ears))choice.earAngle??=0;
 for(const [id,options] of Object.entries(shapesByPart)){
   const label=document.createElement('label'),select=document.createElement('select');
   select.id=id;
-  label.append(({faceShapes:'Face shapes',brows:'Eyebrows',ears:'Ears',lines:'Frown and forehead lines',eyes:'Eyes',noses:'Nose',lips:'Mouth'})[id],select);
+  label.append(({creases:'Facial lines',faceShapes:'Face shapes',brows:'Eyebrows',ears:'Ears',lines:'Frown and forehead lines',eyes:'Eyes',noses:'Nose',lips:'Mouth'})[id],select);
   gallery.append(label);
   for(const name of Object.keys(options))select.add(new Option(name,name));
   select.onchange=()=>{
@@ -401,7 +450,7 @@ function browse(key,title){
   if(shapes)select.value=Object.keys(shapes).find(name=>Object.entries(shapes[name]).every(([k,v])=>config[k]===v))||'';
   el('assetTitle').textContent=title;
   const colourKey=({faceShapes:'skinColour',eyes:'eyeColour',brows:'browColour',noses:'skinColour',ears:'skinColour',
-    lines:'skinColour',beard:'beardColour',moustache:'beardColour',hair:'hairColour',cut:'beardColour'})[key];
+    lines:'skinColour',beard:'beardColour',moustache:'moustacheColour',hair:'hairColour',cut:'beardColour'})[key];
   const swatch=el('partColour');
   for(const input of el('colors').querySelectorAll('input')){
     if(input.id!=='fiftyColour')input.parentElement.hidden=input.id===colourKey;
@@ -409,7 +458,7 @@ function browse(key,title){
   swatch.parentElement.hidden=!colourKey;
   if(colourKey){
     swatch.value=config[colourKey];
-    swatch.previousElementSibling.textContent=({eyeColour:'Eye',browColour:'Eyebrow',skinColour:'Skin',beardColour:'Hair',hairColour:'Hair'})[colourKey]+' colour';
+    swatch.previousElementSibling.textContent=({eyeColour:'Eye',browColour:'Eyebrow',skinColour:'Skin',beardColour:'Hair',moustacheColour:'Moustache',hairColour:'Hair'})[colourKey]+' colour';
     swatch.oninput=()=>{config[colourKey]=swatch.value;sync()};
     swatch.onchange=()=>browse(key,title);
   }
@@ -465,7 +514,7 @@ function browse(key,title){
     const sample=character(stage,look);
     try{
       sample.pose(0,'Rest',false);
-      const full=['suit','bodyType','top'].includes(key);
+      const full=['suit','bodyType','top','bottom','footwear','kara','necklace'].includes(key);
       const y=full?4.9+sample.dimensions.rise*.5:(female?7.42:8.06)+sample.dimensions.rise;
       const distance=key==='beard'?9.3:shapes?6.45:full?24+sample.dimensions.rise*2:9.8;
       lens.position.set(distance*(key==='noses'?.65:.18),y+.15,distance);
@@ -479,8 +528,13 @@ function browse(key,title){
         lens.position.set(5,y-.45,-6.3);
         lens.lookAt(0,y-.55,0);
       }
-      const focus={shastar:[0,1.52,1,2.04],headwear:[0,.68,0,4.85],faceShapes:[0,.14,0,3.22],eyes:[0,.13,.95,2.1],brows:[0,.4,.95,2.1],noses:[0,-.08,1,1.25],
+      const focus={glasses:[0,.12,.9,2.56],earrings:[1.09,-.43,.04,1.46],creases:[0,-.06,.93,2.22],shastar:[0,1.52,1,2.04],headwear:[0,.68,0,4.85],faceShapes:[0,.14,0,3.22],eyes:[0,.13,.95,2.1],brows:[0,.4,.95,2.1],noses:[0,-.08,1,1.25],
         lips:[0,-.64,.95,1.3],lines:[0,.56,.95,1.55],ears:[1.07,-.14,0,1.35]}[key];
+      if(['footwear','kara','necklace','bottom'].includes(key)){
+        const b=sample.dimensions;
+        const [x,h,d]=({footwear:[0,.44,6],kara:[b.wristX,b.wristY+.18,3],necklace:[0,b.shoulder-.32,7],bottom:[0,b.hip*.53,12]})[key];
+        lens.position.set(x+d*.35,h+d*.12,d);lens.lookAt(x,h,0);
+      }
       if(focus){
         const [x,h,z,width]=focus;
         const target=head.localToWorld(new T.Vector3(x,h,z));
@@ -496,6 +550,7 @@ function browse(key,title){
   previewTask=requestAnimationFrame(next);
 }
 if(youth){el('beardRow').hidden=true;el('moustache').parentElement.hidden=true;}
+const icons={glasses:'M2 9h8v6H2z M14 9h8v6h-8z M10 11h4',earrings:'M12 3v4 M12 7a6 7 0 1 0 .1 0',necklace:'M3 4Q12 27 21 4 M12 16v5',kara:'M12 3a9 9 0 1 0 .1 0 M12 6a6 6 0 1 0 .1 0',bottom:'M6 3h12l2 18h-6l-2-12-2 12H4Z',footwear:'M3 8h6q3 6 12 6v4H3Z'};
 const categories=[
   ['headwear','Headgear','M3 16V11a9 9 0 0 1 18 0v5l-9-4z M4 8l8 4 8-4 M6 5l6 3 6-3'],
   ['shastar','Shastars','M4 8Q12 21 20 8Q19 18 12 19Q5 18 4 8Z M12 3V21 M10 7L12 3L14 7'],
@@ -512,6 +567,8 @@ const categories=[
     ['moustache','Stache','M12 10C7 4 7 16 2 11Q4 20 12 14Q20 20 22 11C17 16 17 4 12 10Z']
   ],
   [female?'suit':'top',female?'Suits':'Tops','M8 3q4 5 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5Z'],
+  ...Object.entries(extras).map(([key,[title]])=>[key,title,icons[key]]),
+  ['creases','Lines','M4 7l5 3-6 1 M20 7l-5 3 6 1 M8 16q4 4 8 0'],
   ['bodyType','Body','M9 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0 M4 21v-6q0-5 8-5t8 5v6Z']
 ];
 for(const [key,name,path] of categories){

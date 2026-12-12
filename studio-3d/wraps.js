@@ -76,11 +76,15 @@ function sculpt(wrap,color,id,look){
       phase=(y+f*(Math.abs(dx)*.67-.24*dx)*(1-.45*t))*4.45;
     }
     const wave=phase-Math.floor(phase);
-    const ridge=(.026*Math.sin(Math.PI*wave)**.6-.016*Math.cos(2*Math.PI*wave))*(1-t**6);
+    // Rounded leading edges and a shallow recessed seam on each turn.
+    const ridge=(.036*Math.sin(Math.PI*wave)**.7-.014*Math.cos(2*Math.PI*wave)
+      +.009*Math.sin(2*Math.PI*wave)+.004*Math.sin(9*u+5*t))*(1-t**6);
     const tuck=v||royal?Math.min(1,step*21):1;
+    const nape=back*back*(1-t)**4;
+
     p[0]+=ridge*x+(slant?.29*t*t:0);
-    p[1]=y-wrap.position.y-(1-tuck)*.08;
-    p[2]+=(ridge+.075*f*(1-t))*Math.cos(u);
+    p[1]=y-wrap.position.y-(1-tuck)*.08-.09*nape;
+    p[2]+=(ridge+.075*f*(1-t))*Math.cos(u)+.048*nape;
   },168);
   shell.name='Pleat 0';
   if(dum&&look.shastar&&look.shastar!=='none')ornament(wrap,shell,look.shastar,height);

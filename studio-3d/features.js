@@ -49,7 +49,7 @@ export function mouth(head,skin,female=false,c={}){
       const depth=(female?1.004:.996)-.535*x*x+(female?.032:.056)*arch+(female?.052:.075)*f.round*arch;
       const lowDepth=depth-.045*f.open*arch;
       const thickness=(female?.075:.049)*arch*(1+.31*(c.lipVolume||0));
-      const upperEdge=top+thickness*(.78+.16*Math.sin(a*9));
+      const upperEdge=top+thickness*(.78+(.16+.22*(c.cupid||0))*Math.sin(a*9));
       const lowerEdge=bottom-thickness;
       const z=depth-.019*arch;
       const topTooth=top-.006*arch;

@@ -1,13 +1,14 @@
-import {fittedTop,topSleeve} from './tops.js';
+import {jewellery,kara} from './accessories.js?v=19';
+import {fittedTop,topSleeve} from './tops.js?v=19';
 import {bindElbow} from './elbow.js';
 import {shoulderDrape} from './folds.js?v=8';
 import {kameez,salwar,jutti,sleeves} from './suits.js?v=8';
-import {proportions,fitVest} from './builds.js?v=17';
+import {proportions,fitVest} from './builds.js?v=19';
 import {shadeCharacter} from './toon.js?v=10';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=8';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=18';
+import {createHead} from './head.js?v=19';
 
 function lowerBody(parent,c,b){
   const root=group(parent,'lower body');
@@ -19,7 +20,15 @@ function lowerBody(parent,c,b){
     const pivot=group(root,'hip',s*.555,3.57,0);
     const leg=group(pivot,'cargo',0,-3.57,0);
     const thigh=c.female?salwar(leg,c,s):loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
-    if(!c.female&&c.top!=='kurta'){
+    if(!c.female&&c.bottom==='jeans'){
+      const pos=thigh.geometry.attributes.position;
+      for(let i=0;i<pos.count;i++){
+        const y=pos.getY(i),k=1-.11*(1-T.MathUtils.smoothstep(y,1,3.2));
+        pos.setX(i,pos.getX(i)*k);pos.setZ(i,pos.getZ(i)*k);
+      }
+      loft(leg,shade(pants,1.45),[[.59,.362,.382,s*.093],[.75,.362,.368,s*.093]]);
+    }
+    if(!c.female&&(c.bottom==='cargo'||((!c.bottom||c.bottom==='auto')&&['vest','tee'].includes(c.top)))){
       const pocket=group(leg,'cargo pocket',s*.31,2.7,.38);
       pocket.rotation.y=s*.62;
       patch(pocket,shade(pants,.92),0,0,0,.43,.48,.061);
@@ -52,7 +61,14 @@ function lowerBody(parent,c,b){
       pos.needsUpdate=true;
       thigh.geometry.computeVertexNormals();
     });
-    if(c.female){jutti(foot,c);continue}
+    if(c.footwear==='jutti'||(c.female&&(!c.footwear||c.footwear==='auto'))){jutti(foot,{...c,trimColour:c.trimColour||'#c49251'});continue}
+    if(c.footwear==='trainer'||c.footwear==='loafer'){
+      const sport=c.footwear==='trainer';
+      loft(foot,sport?'#f7f6ef':'#302828',[[.02,.39,.64,0,.21],[.06,.45,.756,0,.21],[sport?.166:.102,.45,.756,0,.21]]);
+      loft(foot,boot,[[.096,.439,.735,0,.21],[.28,.45,.73,0,.214],[.41,.389,.56,0,.111],[.67,.35,.363]]);
+      for(let j=0;j<(sport?3:1);j++)stroke(foot,sport?'#fffaf1':'#bc995b',[[-.248,.334+j*.052,.65-j*.084],[0,.378+j*.052,.745-j*.084],[.248,.334+j*.052,.65-j*.084]],sport?.021:.043,.9);
+      continue;
+    }
     loft(foot,'#32282a',[[.03,.399,.638,0,.19],[.089,.46,.72,0,.206],[.174,.46,.721,0,.204],[.203,.437,.686,0,.204]]);
     loft(foot,boot,[[.168,.444,.693,0,.199],[.31,.451,.683,0,.201],[.415,.422,.605,0,.131],[.52,.368,.424],[.683,.344,.371]]);
     for(let j=0;j<3;j++){
@@ -108,7 +124,7 @@ function arm(parent,s,c,b){
       p[0]+=(v.x-p[0])*blend;p[1]+=(v.y-p[1])*blend;p[2]+=(v.z-p[2])*blend;
     });
   sleeve.name='arm skin';
-  const fitted=!c.female&&['tee','kurta'].includes(c.top);
+  const fitted=!c.female&&['tee','kurta','jacket','suit'].includes(c.top);
   if(c.female||fitted){
     // Tuck the covered part into the sleeve, leaving the exposed wrist unchanged.
     const p=sleeve.geometry.attributes.position,cuff=c.suit==='patiala'||c.top==='tee'?-.88:-1.78;
@@ -127,6 +143,7 @@ function arm(parent,s,c,b){
     loft(shoulder,'#263b34',[[-.506,.362,.389,s*.157],[-.47,.37,.401,s*.157],[-.413,.383,.409,s*.148]]);
   }
   if(s===-1&&c.watch)addWatch(forearm,s);
+  if(s===1)kara(forearm,c.kara);
   const wrist=relaxedHand(forearm,s,skin);
   return {shoulder,elbow:c.female?bindElbow(shoulder,forearm,s,b):null,wrist};
 }
@@ -135,9 +152,10 @@ export function character(scene,c){
   const root=group(scene,c.id);
   const b=proportions(c),legs=lowerBody(root,c,b);
   const upper=group(root,'chest');
-  const dress=c.female?kameez(upper,c,b):['tee','kurta'].includes(c.top)?fittedTop(upper,c,b):vest(upper,c,b);
+  const dress=c.female?kameez(upper,c,b):['tee','kurta','jacket','suit'].includes(c.top)?fittedTop(upper,c,b):vest(upper,c,b);
   const scarf=c.female&&['chunni','layered','shoulders'].includes(c.headwear)?shoulderDrape(upper,c,b):null;
   const arms=[arm(upper,-1,c,b),arm(upper,1,c,b)];
+  jewellery(upper,c,b);
   const face=createHead(root,c,b);
   const head=root.getObjectByName('head');
   head.position.y+=b.rise;
@@ -165,9 +183,11 @@ export function character(scene,c){
     legs(phase);
     dress?.(stride);
     scarf?.(time,stride,active);
-    const bob=.045*stride*stride;
+    const dance=options?.action==='dance',wave=options?.action==='wave',explain=options?.action==='explain';
+    const beat=Math.sin(time*6);
+    const bob=.045*stride*stride+(dance?.092*beat*beat:0);
     upper.position.y=.021*breath-bob;
-    upper.rotation.y=.045*stride;
+    upper.rotation.y=.045*stride+(dance?.21*beat:0);
     head.position.y=8.12+b.rise-bob-(c.female?.529:0);
     for(const [i,{shoulder,wrist,elbow}] of arms.entries()){
       const close=c.female&&options?.folded&&!options.walk?1:0;
@@ -176,6 +196,9 @@ export function character(scene,c){
       shoulder.rotation.z=(i*2-1)*(b.angle+.006*breath);
       shoulder.rotation.x=(i*2-1)*stride*.24;
       shoulder.rotation.y=0;
+      if(wave&&i===1){shoulder.rotation.z=2.32+.21*Math.sin(time*7);shoulder.rotation.x=-.18}
+      if(explain){shoulder.rotation.x=-.84-.24*Math.sin(time*4+i);shoulder.rotation.z+=(i*2-1)*.34}
+      if(dance)shoulder.rotation.z=(i*2-1)*(1.94+.48*Math.sin(time*6+i*2));
       wrist.pose(.20+.016*breath,(i*2-1)*(.037+.008*breath));
     }
     face(time,mood,active,{...options,stride});

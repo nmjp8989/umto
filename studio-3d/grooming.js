@@ -71,6 +71,9 @@ export function dastar(head,color){
 export function styledMoustache(head,c,side){
   const curled=c.moustache==='handlebar',s=side;
   const path=[[.004,-.438,1.072],[.136,-.42,1.1],[.296,-.454,1.04],[.447,-.472,.976]];
+  if(c.moustache==='walrus')path.push([.49,-.566,.91]);
+  if(c.moustache==='chevron')path[3]=[.398,-.514,.968];
+  if(c.moustache==='dali')path.push([.62,-.399,.89],[.76,-.188,.816]);
   if(curled)path.push([.586,-.416,.939],[.618,-.323,.921],[.56,-.308,.953]);
-  return stroke(head,c.beardColour,path.map(([x,y,z])=>[x*s,y,z]),curled?.071:.041,.045);
+  return stroke(head,c.beardColour,path.map(([x,y,z])=>[x*s,y,z]),({walrus:.115,chevron:.081,dali:.037})[c.moustache]??(curled?.071:.041),.045);
 }

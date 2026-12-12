@@ -20,6 +20,15 @@ export function fittedTop(parent,c,b){
     loft(top,trim,[[5.36,.094,.032,0,.763],[5.71,.096,.035,0,.739],[6.02,.094,.03,0,.651],[6.21,.099,.034,0,.527]]);
     for(const [y,z] of [[5.48,.808],[5.75,.777],[6.02,.692]])oval(top,'#e7bd7e',0,y,z,.044,.044,.02);
   }
+  if(c.top==='jacket'||c.top==='suit'){
+    const formal=c.top==='suit';
+    loft(top,formal?'#fcf6ea':trim,[[4,.04,.035,0,.79],[5,.05,.045,0,.78],[5.45,.168,.044,0,.78],[5.96,.356,.045,0,.675],[6.23,.28,.06,0,.51]]);
+    for(const s of [-1,1]){
+      loft(top,shade(color,1.32),[[5.13,.016,.029,.04*s,.81],[5.69,.115,.053,.282*s,.751],[5.91,.176,.049,.438*s,.674],[6,.089,.049,.365*s,.652],[6.2,.126,.062,.444*s,.526]]);
+    }
+    if(formal)loft(top,'#91394c',[[5.42,.022,.03,0,.84],[5.6,.092,.034,0,.837],[6.02,.051,.032,0,.721],[6.15,.107,.045,0,.643]]);
+    for(let i=0;i<3;i++)oval(top,'#d9b073',0,4.26+i*.31,.834,.046,.046,.027);
+  }
   fitVest(top,b);
   const pos=shell.geometry.attributes.position,base=pos.array.slice();
   // Pin the chest. Free the lower panels progressively below the waist.

@@ -1,10 +1,11 @@
-import {hasProfile,wrappedStyle} from './wraps.js?v=18';
-import {haircut,dastar,styledMoustache} from './grooming.js?v=17';
-import {portrait,jhumka} from './portrait.js?v=8';
+import {hasProfile,wrappedStyle} from './wraps.js?v=19';
+import {haircut,dastar,styledMoustache} from './grooming.js?v=19';
+import {spectacles,earrings} from './accessories.js?v=19';
+import {portrait} from './portrait.js?v=8';
 import {coiffure,chunni} from './drape.js?v=17';
 import {beardLayers,moustacheLayers} from './hair.js?v=11';
 import * as T from './vendor/three.module.min.js';
-import {mouth,eyePair} from './features.js?v=17';
+import {mouth,eyePair} from './features.js?v=19';
 import {solveFace,clamp} from './acting.js';
 import {group,oval,loft,stroke,shade} from './geometry.js?v=3';
 
@@ -144,7 +145,7 @@ function facialHair(head,c){
       p.setXYZ(i,x+f.sway*.22,y-.18*f.open+(small?0:Math.min(0,y+.35)*((c.beardLength||1)-1)),z-.04*f.open);
     }));
   }
-  const lengths={ducktail:1.11,pointed:1.36,wide:1.04,wavy:1.44,sikhLong:1.62,sikhRinglets:1.29,fork:1.32,square:.89,rolled:.57};
+  const lengths={boxed:.65,spade:1.23,ducktail:1.11,pointed:1.36,wide:1.04,wavy:1.44,sikhLong:1.62,sikhRinglets:1.29,fork:1.32,square:.89,rolled:.57};
   const full=Object.hasOwn(lengths,c.beard)||['tapered','bushyReference','rounded'].includes(c.beard);
   if(full){
     const beard=group(jaw,c.beard);
@@ -161,6 +162,8 @@ function facialHair(head,c){
       if(c.beard==='rounded')p[0]*=1-.23*(1-t)**2;
       // Shape the free ends only. The mouth and temple anchors stay shared.
       const tip=1-T.MathUtils.smoothstep(t,.07,.59);
+      if(c.beard==='boxed'){p[0]*=1+.32*tip;p[1]+=.2*tip;}
+      if(c.beard==='spade'){p[0]*=1-.36*tip;p[1]-=.23*tip*Math.max(0,co)**6;}
       if(c.beard==='ducktail'){
         p[0]*=1-.64*tip;
         p[2]+=.25*tip;
@@ -221,11 +224,12 @@ function facialHair(head,c){
         },48);
     }
   }
+  const ink=c.moustacheColour||color;
   if(c.moustache!=='none')for(const side of [-1,1]){
     const m=group(head,'fullParted');
-    const locks=['pencil','handlebar'].includes(c.moustache)?[styledMoustache(m,c,side)]:[
-      stroke(m,color,[[side*.005,-.427,1.084],[side*.122,-.416,1.112],[side*.299,-.456,1.043],[side*.476,-.467,.952],[side*.632,-.402,.83]],.093,.065),
-      moustacheLayers(m,color,side)
+    const locks=['pencil','handlebar','walrus','chevron','dali'].includes(c.moustache)?[styledMoustache(m,{...c,beardColour:ink},side)]:[
+      stroke(m,ink,[[side*.005,-.427,1.084],[side*.122,-.416,1.112],[side*.299,-.456,1.043],[side*.476,-.467,.952],[side*.632,-.402,.83]],.093,.065),
+      moustacheLayers(m,ink,side)
     ];
     for(const lock of locks)movements.push(deformation(lock,x=>{
       const t=clamp(Math.abs(x)/.41);
@@ -284,13 +288,28 @@ export function createHead(parent,c,b){
       if(path.length>2)stroke(head,shade(skin,.69),path,.009);
     }
   }
+  if(c.crease){
+    const ray=new T.Raycaster();
+    for(const s of [-1,1])for(let j=0;j<2;j++){
+      const path=[];
+      for(let i=0;i<=9;i++){
+        const t=i/9,eye=c.crease>0;
+        const x=s*(eye?.753+.157*t:.23+.21*t+.039*j);
+        const y=eye?.112-.092*t*j+.046*t:-.291-.332*t-.036*j;
+        ray.set(new T.Vector3(x,y,2),new T.Vector3(0,0,-1));
+        const hit=ray.intersectObject(face,false)[0];
+        if(hit)path.push([x,y,hit.point.z+.003]);
+      }
+      if(path.length>2)stroke(head,shade(skin,.64),path,.009);
+    }
+  }
   const skinPose=skinMotion(face,c);
   const eyes=eyePair(head,c);
   for(const side of [-1,1]){
     const ear=group(head,'ear',side*1.077,-.137,-.047);
     ear.scale.setScalar(1+.14*(c.earSize||0));
     ear.scale.x*=1+.28*(c.earWidth||0);
-    ear.rotation.y=side*.48;
+    ear.rotation.y=side*(.48+.34*(c.earAngle||0));
     oval(ear,skin,0,0,0,.223,.345,.156);
     oval(ear,shade(skin,.59),side*.02,.015,.105,.133,.21,.066);
     oval(ear,skin,-side*.04,-.06,.143,.083,.111,.038);
@@ -308,7 +327,7 @@ export function createHead(parent,c,b){
   }
   let hair,cloth;
   if(c.female){
-    for(const s of [-1,1])jhumka(head,c,s);
+
     if(hasProfile(c.headwear))fitWrap(wrappedStyle(head,c.keskiColour,c.headwear,c),c.keskiColour);
     else if(['keski','layered'].includes(c.headwear)){
       keski(head,c.keskiColour);
@@ -327,6 +346,7 @@ export function createHead(parent,c,b){
     }
     hair=facialHair(head,c);
   }
+  spectacles(head,c);earrings(head,c);
   const lips=mouth(head,skin,c.female,c);
   return (time,mood,active,options)=>{
     const f=solveFace(time,mood,active,options);

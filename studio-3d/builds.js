@@ -1,9 +1,11 @@
-import {femaleBuilds} from './simran.js?v=17';
+import {femaleBuilds} from './simran.js?v=19';
 import * as T from './vendor/three.module.min.js';
 
 // Lengths pivot at the hips and shoulders. Widths are independent so a
 // larger chest does not inflate the wrists, boots or face.
 export const builds={
+  stocky:{label:'Powerful',legs:.88,trunk:1,hips:1.13,waist:1.12,belly:1.18,chest:1.26,depth:1.23,arm:1.29},
+  wiry:{label:'Wiry',legs:.97,trunk:.94,hips:.84,waist:.71,belly:.76,chest:.87,depth:.86,arm:.86},
   lean:{label:'Long lean',legs:1.23,trunk:1.09,hips:.84,waist:.72,belly:.76,chest:.86,depth:.83,arm:.83},
   strong:{label:'Tall strong',legs:1.19,trunk:1.13,hips:1.08,waist:1.04,belly:1.08,chest:1.28,depth:1.23,arm:1.31},
   broad:    {label:'Broad',     legs:1,    trunk:1,    hips:1,   waist:1,   belly:1,   chest:1,   depth:1,   arm:1},
@@ -18,7 +20,7 @@ export const builds={
 
 export function proportions(c){
   let b=c.female?(femaleBuilds[c.bodyType]||femaleBuilds.classic):(builds[c.bodyType]||builds.broad);
-  if(c.youth)b={...b,legs:b.legs*(c.youth==="baby"?.58:.82),trunk:b.trunk*(c.youth==="baby"?.72:.91)};
+  if(c.youth==='teen')b={...b,legs:b.legs*.96,trunk:b.trunk*.97};else if(c.youth)b={...b,legs:b.legs*(c.youth==="baby"?.58:.82),trunk:b.trunk*(c.youth==="baby"?.72:.91)};
   const hip=4*b.legs,shoulder=hip+1.76*b.trunk;
   const span=b.chest*c.build;
   const reach=(b.trunk*.66+b.legs*.34);

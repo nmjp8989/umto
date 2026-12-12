@@ -1,3 +1,7 @@
+import {savedCast} from '../studio-3d/cast.js?v=19';
+const models=new Map(savedCast().map(entry=>[entry.id,entry]));
+let modelView;
+const modelActions=new Set(['idle','walk','wave','explain','dance','dialogue']);
 import { flights, moves, isFlight, defaults } from './cinematography.js?v=3';
 import { cinemaStage, flightControls, shotLibrary } from './cinema-ui.js?v=3';
 import { stills } from './flight-stills.js?v=3';
@@ -72,6 +76,9 @@ const viewsFor = preset => animals.has(preset) || props.get(preset)?.sideOnly ? 
 const rideableProp = preset => props.has(preset) && props.get(preset).rideable !== false;
 const propMove = 'prop-move';
 const actionChoices = (preset, expression) => {
+  if (models.has(preset)) return Object.entries(actions).filter(([kind])=>
+    (expression!==true&&modelActions.has(kind))||
+    (expression!==false&&expressionKeys.has(kind)&&!['eyeRoll','blink'].includes(kind)));
   if (animals.has(preset)) return expression ? [] : animals.get(preset).modes.map(mode =>
     [animalAction(mode), animalPlayer.label(mode)]);
   if (props.has(preset)) return expression ? [] : [[propMove, actions[propMove]]];
@@ -132,6 +139,12 @@ function actorFor(sample) {
   const key = sample.id + ':' + sample.view + ':' + (sample.mount ?? floor) + ':' + (sample.visualStyle ?? 'premium');
   const cached = actors.get(key);
   if (cached?.preset === sample.preset) return cached;
+  if(models.has(sample.preset)){
+    const model=modelView(models.get(sample.preset));
+    model.node.svg.dataset.actor=sample.id;
+    actors.set(key,model);
+    return model;
+  }
   if (isAsset(sample.preset)) {
     const asset = assetView(sample.preset, sample.view, false, () => say('Could not load ' + people.get(sample.preset) + '. Reload to try again.'));
     asset.node.svg.dataset.actor = sample.id;
@@ -603,7 +616,7 @@ function inspect(rebuild = true) {
     actor ? actorName(actor) : 'Scene settings';
   if (actor) {
     options(el('actor-facing'), viewsFor(actor.preset), actor.view);
-    el('actor-style-field').hidden = isAsset(actor.preset);
+    el('actor-style-field').hidden = isAsset(actor.preset)||models.has(actor.preset);
     options(el('actor-style'), Object.entries(visualStyleLabels), actor.visualStyle ?? 'premium');
     el('actor-x').value = actor.x;
     const bike = rideableProp(actor.preset);
@@ -615,7 +628,7 @@ function inspect(rebuild = true) {
     el('actor-x').disabled = Boolean(mount);
     if (bike) {
       const occupied = new Set(currentScene().actors.filter(item => item.id !== actor.id).map(item => item.rider));
-      const free = currentScene().actors.filter(item => !isAsset(item.preset) && !occupied.has(item.id));
+      const free = currentScene().actors.filter(item => !isAsset(item.preset) && !models.has(item.preset) && !occupied.has(item.id));
       options(el('bike-rider'), [['', 'No rider'], ...free.map(item =>
         [item.id, actorName(item) + ' · Track ' + (currentScene().actors.indexOf(item) + 1)])], actor.rider ?? '');
       el('rider-help').hidden = free.length > 0;
@@ -1013,7 +1026,7 @@ el('add-camera').onclick = () => {
 };
 
 function recipients(lane) {
-  return currentScene().actors.flatMap((a,i)=> a.id === lane || isAsset(a.preset) || bikeForRider(a.id) ? [] : [[a.id,(i+1)+'. '+actorName(a)]]);
+  return currentScene().actors.flatMap((a,i)=> a.id === lane || isAsset(a.preset) || models.has(a.preset) || bikeForRider(a.id) ? [] : [[a.id,(i+1)+'. '+actorName(a)]]);
 }
 function configureInteraction(clip,lane) {
   if (clip.kind === 'pass-item') clip.recipient ??= recipients(lane)[0]?.[0] ?? '';
@@ -1456,7 +1469,7 @@ function revealActorLibrary() {
 function syncLibrary() {
   const actor = libraryActor();
   el('tab-actions').hidden = !actor;
-  el('tab-interactions').hidden = !actor || isAsset(actor.preset) || Boolean(bikeForRider(actor.id));
+  el('tab-interactions').hidden = !actor || isAsset(actor.preset) || models.has(actor.preset) || Boolean(bikeForRider(actor.id));
   el('tab-expressions').hidden = !actor || isAsset(actor.preset);
   if (el('tab-' + libraryTab).hidden) {
     libraryTab = actor ? 'actions' : 'scenes';
@@ -1503,7 +1516,7 @@ function renderLibrary(actor, search) {
     assetTab ? [...catalogue].map(([preset, entry]) => [preset, entry.name]) :
       libraryTab === 'interactions' ? Object.entries(interactions) : laneActions(actor, expression)).filter(([kind, label]) =>
     (label + ' ' + (libraryTab === 'animals' ? animals.get(kind)?.category ?? '' : '')).toLowerCase().includes(search));
-  const featured = characters ? featuredCharacters : libraryTab === 'animals' ?
+  const featured = characters ? [...models.keys(),...featuredCharacters] : libraryTab === 'animals' ?
     ['animal-dog--character', 'animal-parrot--character', 'animal-horse--character',
       'animal-eagle--character', 'animal-elephant--character', 'animal-peacock--character'] :
     expression ? ['smile', 'sad', 'surprise', 'laugh', 'think', 'angry'] :
@@ -1528,6 +1541,20 @@ function renderLibrary(actor, search) {
     card.title = browsesActors ? 'Add ' + label : 'Add ' + label + ' at the playhead, or drag it to the timeline';
     const caption = document.createElement('span');
     caption.textContent = label;
+    const model=models.get(characters?kind:actor?.preset);
+    if(model&&!assetTab){
+      const instance=modelView(model,true);
+      const svg=instance.node.svg;
+      const sample={x:instance.origin,y:instance.groundOffset,view:characters?'front':actor.view,
+        motion:characters||expression?'idle':kind,seconds:.52,expression:expression?{kind}:null};
+      if(kind==='dialogue'){sample.line={text:'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ',length:72};sample.speechFrame=36}
+      instance.paint(sample);
+      if(characters||expression)svg.setAttribute('viewBox','76 '+Math.max(0,Math.round(532-40*(model.look.female?10.45:11.5)))+' 200 218');
+      svg.setAttribute('aria-hidden','true');
+      card.append(svg,caption);grid.append(card);
+      if(!characters)bindLibraryDrag(card,kind,expression);
+      continue;
+    }
     if (characters) {
       card.append(portraitFor(kind), caption);
       grid.append(card);
@@ -1725,7 +1752,17 @@ try {
   }
   actions[propMove] = 'Move prop';
   Object.assign(actions, interactions);
+  if(models.size){
+    try{
+      ({modelView}=await import('./models.js?v=19'));
+      if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL 2 required');
+    }catch(error){
+      console.warn('3D looks unavailable',error);
+      models.clear();
+    }
+  }
   people = new Map([
+    ...[...models].map(([id,entry])=>[id,'3D · '+entry.name]),
     ...api.characters().map(({ id, name }) => [id, name]),
     ...[...animals, ...props].map(([id, entry]) => [id, entry.name])
   ]);
