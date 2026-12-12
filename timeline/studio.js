@@ -1,10 +1,10 @@
-import { flights, moves, isFlight, defaults } from './cinematography.js?v=1';
-import { cinemaStage, flightControls, shotLibrary } from './cinema-ui.js?v=1';
-import { stills } from './flight-stills.js';
+import { flights, moves, isFlight, defaults } from './cinematography.js?v=2';
+import { cinemaStage, flightControls, shotLibrary } from './cinema-ui.js?v=2';
+import { stills } from './flight-stills.js?v=2';
 import { interactions, isInteraction, facingOptions, thumbnailFor, paintInteractions } from './interactions.js?v=1';
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=18';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=19';
 import { buildBackgrounds, backgroundGround, thumbnail, categories, scrollingLead, walkingDistance, mountBackground, updateBackground, shiftGround } from './backgrounds.js?v=1';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js?v=jaw-1';
 import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props } from './assets.js?v=5';
@@ -17,6 +17,7 @@ const scrollLeader = scene => scrollingLead(scene, sets[scene.set]);
 const scrollsActor = actor => scrollLeader(currentScene())?.id === actor.id;
 const camera = window.UmtoCamera;
 const stories = Object.freeze({
+  painted: { title: 'Painted sunrise comparison', file: './stories/painted.json?v=1' },
   cinematic: { title: 'Cinematic shot reel', file: './stories/cinematic.json?v=1' },
   'seed-choice': { title: 'ਸਿੱਕੇ ਜਾਂ ਬੀਜ? · Pilot', file: './stories/seed-choice.json?v=1' },
   'hundred-rupee-ride': { title: 'The Hundred-Rupee Ride', file: './stories/hundred-rupee-ride.json?v=3' },
@@ -302,7 +303,7 @@ function stop() {
 }
 function reelSelection() {
   const clip = currentScene().camera.find(c => c.flight && c.start === 0);
-  return storyId === 'cinematic' && clip ? { lane: cameraLane, id: clip.id } : null;
+  return ['painted','cinematic'].includes(storyId) && clip ? { lane: cameraLane, id: clip.id } : null;
 }
 function showScene(id, frame = 0) {
   if (id === sceneId) {
@@ -629,7 +630,7 @@ function inspect(rebuild = true) {
   const mounted = !isCamera && bikeForRider(selection.lane);
   const landscape = isCamera && isFlight(clip.kind);
   el('camera-fields').hidden = !isCamera || landscape;
-  showFlight(landscape ? clip.flight : null);
+  showFlight(landscape ? clip.flight : null, clip.kind);
   el('motion-path').hidden = isCamera || isInteraction(clip.kind) || dialogue || Boolean(mounted) || clip.channel === 'expression';
   el('dialogue-fields').hidden = !dialogue;
   if (dialogue && rebuild) {
@@ -1388,7 +1389,7 @@ el('save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   saveStatus('Project file downloaded');
 };
-for (const [buttonId, slug] of [['open-cinema', 'cinematic'], ['open-seeds', 'seed-choice'], ['open-story', 'hundred-rupee-ride'], ['open-healthy-story', 'the-real-victory']]) {
+for (const [buttonId, slug] of [['open-painted', 'painted'], ['open-cinema', 'cinematic'], ['open-seeds', 'seed-choice'], ['open-story', 'hundred-rupee-ride'], ['open-healthy-story', 'the-real-victory']]) {
   const button = el(buttonId);
   button.textContent = storyId === slug ? 'Return to regular workspace' : 'Open story: ' + stories[slug].title;
   button.onclick = () => {
@@ -1738,7 +1739,7 @@ try {
   }
   restoreAutosave();
   selection = reelSelection();
-  if (storyMode && !['seed-choice','cinematic'].includes(storyId)) {
+  if (storyMode && !['seed-choice','cinematic','painted'].includes(storyId)) {
     try {
       const response = await fetch(new URL('./stories/' + storyId + '-voices.json', import.meta.url), { cache: 'no-cache' });
       if (response.ok) {

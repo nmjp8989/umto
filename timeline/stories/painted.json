@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "scenes": [
+    {
+      "id": "painted-reveal",
+      "name": "Painted alpine sunrise",
+      "set": "raster-village-courtyard-wide",
+      "frames": 240,
+      "actors": [],
+      "camera": [
+        {
+          "id": "alpine",
+          "kind": "painted-reveal",
+          "start": 0,
+          "length": 240,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "ocean",
+            "low": 3,
+            "high": 72,
+            "reveal": 42,
+            "speed": 100,
+            "intensity": 70,
+            "light": "dawn",
+            "weather": "clear",
+            "sound": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ocean-reveal",
+      "name": "Original ocean reveal",
+      "set": "raster-village-courtyard-wide",
+      "frames": 240,
+      "actors": [],
+      "camera": [
+        {
+          "id": "flight-0",
+          "kind": "ocean-reveal",
+          "start": 0,
+          "length": 240,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "ocean",
+            "low": 3,
+            "high": 72,
+            "reveal": 42,
+            "speed": 100,
+            "intensity": 70,
+            "light": "dawn",
+            "weather": "clear",
+            "sound": true
+          }
+        }
+      ]
+    }
+  ]
+}

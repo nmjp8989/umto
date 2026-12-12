@@ -1,6 +1,7 @@
 // Camera coordinates are metres, looking along +Z. All parameters are sampled
 // from the clip frame so preview, reverse scrubbing and offline renders agree.
 export const flights = {
+  'painted-reveal': ['Painted alpine sunrise', 'ocean', 3, 72, 42, 10],
   'ocean-reveal': ['Ocean skim reveal', 'ocean', 3, 72, 42, 10],
   'cloud-break': ['Cloud break', 'ocean', 270, 75, 34, 9],
   'ridge-rise': ['Mountain crest', 'alpine', 16, 158, 48, 9],
@@ -38,6 +39,7 @@ export function readFlight(key,input) {
         typeof x!=='string'||!Object.hasOwn(({light:lighting,weather,land:climates})[field],x))return null;
     value[field]=x;
   }
+  if(key==='painted-reveal' && (value.land!=='ocean'||value.light!=='dawn'))return null;
   return value;
 }
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -55,6 +57,8 @@ export function flightPose(key,c,t) {
   let pitch=mix(-.53,.108,lift),fov=mix(1.04,.83,lift);
   const bend=Math.sin(Math.PI*t);
   switch(key){
+    case "painted-reveal":
+      pitch=mix(-.53,.176,lift);x=8*f*Math.sin(progress*6.28);roll=.033*f*Math.sin(t*10)*(1-lift);break;
     case 'cloud-break':
       z=310*travel;pitch=mix(-.53,.12,lift);x=-65*(1-lift)*Math.min(1,y/90);yaw=.07*(1-lift);break;
     case 'ridge-rise':

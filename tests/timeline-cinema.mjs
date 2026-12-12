@@ -4,7 +4,9 @@ import fs from 'node:fs';
 import '../missions/delivery-camera.js';
 import { makeCamera, makeScene, parseProject, evaluateCamera } from '../timeline/project.js';
 import { flights, flightPose, moves } from '../timeline/cinematography.js';
-const reel = fs.readFileSync(new URL('../timeline/stories/cinematic.json',import.meta.url),'utf8');
+const story = name => JSON.parse(fs.readFileSync(new URL('../timeline/stories/'+name+'.json',import.meta.url),'utf8'));
+const comparison = story('painted');
+const reel = JSON.stringify({version:2, scenes:[comparison.scenes[0],...story('cinematic').scenes]});
 const camera = globalThis.UmtoCamera;
 
 test('all flight paths survive serialization and sample independently of seek order', () => {
@@ -51,4 +53,20 @@ test('stage moves travel inside the 16:9 plate and honor clip offsets', () => {
     assert.deepEqual(at(23),at(120));
     assert.deepEqual(parseProject(JSON.stringify({version:2,scenes:[scene]})).scenes[0],scene);
   }
+});
+
+import { oceanSpectrum } from '../timeline/spectrum.js';
+test('spectral water is stable after forward and backward scrubs', () => {
+  const spectrum = oceanSpectrum();
+  const frame = structuredClone(spectrum.sample(3));
+  assert.notDeepEqual(spectrum.sample(3.5).disp,frame.disp);
+  assert.deepEqual(spectrum.sample(3),frame);
+  assert.ok(frame.slopes.some((value,i)=>i%4===2 && value>130));
+});
+test('the comparison keeps the original shot independent', () => {
+  const project = parseProject(JSON.stringify(comparison));
+  const [painted,original] = project.scenes;
+  assert.deepEqual(original.camera,story('cinematic').scenes[0].camera);
+  painted.camera[0].flight.light = 'night';
+  assert.throws(()=>parseProject(JSON.stringify(project)));
 });

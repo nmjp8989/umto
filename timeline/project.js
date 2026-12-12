@@ -1,4 +1,4 @@
-import { flights, moves, isFlight, defaults, readFlight, plateMove } from './cinematography.js?v=1';
+import { flights, moves, isFlight, defaults, readFlight, plateMove } from './cinematography.js?v=2';
 import { maxVoiceBytes, maxProjectVoiceChars } from './dialogue.js';
 import '../characters/visual-styles.js?v=premium-pop-1';
 import { defaultSet, autoScrollWalk, walkUnitsPerFrame } from './backgrounds.js?v=1';

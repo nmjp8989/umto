@@ -1,6 +1,6 @@
-import { flights, moves, isFlight, climates, lighting, weather, ranges, flightPose } from './cinematography.js?v=1';
-import { createLandscape } from './landscape.js?v=1';
-import { stills } from './flight-stills.js';
+import { flights, moves, isFlight, climates, lighting, weather, ranges, flightPose } from './cinematography.js?v=2';
+import { createLandscape, loadPanorama } from './landscape.js?v=2';
+import { stills } from './flight-stills.js?v=2';
 
 function element(tag, text='') {
   const node = document.createElement(tag);
@@ -68,7 +68,12 @@ export function flightControls(root, update) {
     label.append(input);
     root.append(label);
   }
-  return flight => {
+  return (flight, kind) => {
+    const painted = kind === 'painted-reveal';
+    inputs.light.disabled = inputs.land.disabled = painted;
+    root.querySelector('small').textContent = painted
+      ? 'Painted sunrise uses fixed dawn lighting and an ocean setting.'
+      : 'Full-frame cutaway. Character audio continues.';
     root.hidden = !flight;
     if (flight) for (const [key,input] of Object.entries(inputs)) {
       if (key === 'sound') input.checked = flight[key];
@@ -109,6 +114,7 @@ function atmosphere() {
 
 export function cinemaStage(canvas, error) {
   let render, audio, failed = false;
+  let image, loading, lastShot, imageError;
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault();
     failed = true;
@@ -128,6 +134,7 @@ export function cinemaStage(canvas, error) {
     },
     mute() { audio?.set(); },
     paint(shot,playing) {
+      lastShot = shot;
       const { kind, flight, t, seconds } = shot;
       canvas.hidden = !flight;
       error.hidden = !flight || !failed;
@@ -136,6 +143,19 @@ export function cinemaStage(canvas, error) {
         return;
       }
       try {
+        if (kind === 'painted-reveal' && !image) {
+          audio?.set();
+          error.hidden = false;
+          error.textContent = imageError || 'Loading painted mountains…';
+          loading ??= loadPanorama().then(result => {
+            image = result;
+            if (lastShot.kind === 'painted-reveal') this.paint(lastShot,false);
+          }, () => {
+            imageError = 'Mountain artwork unavailable. Reload to retry.';
+            if (lastShot.kind === 'painted-reveal') error.textContent = imageError;
+          });
+          return;
+        }
         if (!render) {
           if (matchMedia('(max-width: 700px)').matches) {
             canvas.width = 640;
@@ -143,7 +163,7 @@ export function cinemaStage(canvas, error) {
           }
           render = createLandscape(canvas);
         }
-        render(kind,flight,t,seconds);
+        render(kind,flight,t,seconds,image);
         canvas.setAttribute('aria-label',flights[kind][0]);
         if (audio && playing && flight.sound) {
           const fade = Math.min(1,seconds*3,(1-t)*5);

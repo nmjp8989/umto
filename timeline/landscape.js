@@ -1,5 +1,6 @@
+import {paintedPass} from './painted.js';
 import {terrain} from './terrain.js';
-import {flightPose} from './cinematography.js?v=1';
+import {flightPose} from './cinematography.js?v=2';
 const common=`#version 300 es
 precision highp float;
 uniform vec3 eye,sun;
@@ -132,6 +133,15 @@ const palettes={
  dusk:[[.16,.12,.39],[.99,.49,.34],[1.,.53,.32],[.45,.18,1]],
  night:[[.018,.035,.109],[.17,.30,.48],[.57,.81,1.],[-.42,.42,1]]
 };
+let panorama;
+export function loadPanorama(){
+ if(!panorama){
+   const image=new Image();
+   image.src=new URL('./alpine-dawn.webp',import.meta.url).href;
+   panorama=image.decode().then(()=>image);
+ }
+ return panorama;
+}
 export function createLandscape(canvas){
  const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true});
  if(!gl)throw Error('3D landscape shots require WebGL 2. Enable hardware acceleration or try a different browser.');
@@ -159,14 +169,17 @@ export function createLandscape(canvas){
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  const uniforms=new Map();
- for(const p of [land,sea,sky])uniforms.set(p,Object.fromEntries(['eye','basis','sun','time','power','haze','wet','night','lens','cloud','highSky','horizon','light','res'].map(k=>[k,gl.getUniformLocation(p,k)])));
- function render(key,c,t,seconds){
+ let painted;
+ function cache(p){uniforms.set(p,Object.fromEntries(['eye','basis','sun','time','power','haze','wet','night','lens','cloud','highSky','horizon','light','res'].map(k=>[k,gl.getUniformLocation(p,k)])));}
+ function render(key,c,t,seconds,image){
    const {x,y,z,pitch,yaw,roll,fov,lift}=flightPose(key,c,t);
-   const [high,edge,sunlight,sun]=palettes[c.light];
+   const [high,edge,sunlight,direction]=palettes[c.light];
+   const sun=key==='painted-reveal'?[-.47,.37,1]:direction;
    const {cos,sin}=Math,A=cos(yaw),B=sin(yaw),C=cos(pitch),D=sin(pitch),E=cos(roll),F=sin(roll);
    const basis=[A*E-B*D*F,C*F,-B*E-A*D*F,-A*F-B*D*E,C*E,B*F-A*D*E,B*C,D,A*C];
    function use(p,vao){
      gl.useProgram(p);gl.bindVertexArray(vao);
+     if(!uniforms.has(p))cache(p);
      const u=uniforms.get(p);
      gl.uniform3f(u.eye,x,y,z);gl.uniformMatrix3fv(u.basis,false,basis);
      gl.uniform1f(u.lens,1/Math.tan(fov/2));gl.uniform1f(u.time,seconds);
@@ -178,6 +191,10 @@ export function createLandscape(canvas){
      gl.uniform3fv(u.sun,sun.map(v=>v/Math.hypot(...sun)));
    }
    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
+   if(key==='painted-reveal'){
+     painted??=paintedPass(gl,program,geometry,skyVS,water,indices.length,image);
+     return painted(use,seconds);
+   }
    gl.disable(gl.DEPTH_TEST);use(sky,null);gl.drawArrays(gl.TRIANGLES,0,3);
    gl.enable(gl.DEPTH_TEST);
    use(land,peaks);
