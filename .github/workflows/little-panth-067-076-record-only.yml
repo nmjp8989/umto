@@ -15,20 +15,21 @@ jobs:
         with:
           ref: 22035571ac54923e2ef8ca047f12db41ea50d1d2
           persist-credentials: false
-      - name: Restore 84 previously recorded clips and check archive integrity
+      - name: Restore 102 previously recorded clips and check archive integrity
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          archive="$RUNNER_TEMP/lp-067-073-checkpoint.zip"
+          archive="$RUNNER_TEMP/lp-067-075-checkpoint.zip"
           curl --fail --silent --show-error --location --max-time 60 --proto '=https' --proto-redir '=https' \
             -H "Authorization: Bearer $GH_TOKEN" \
-            https://api.github.com/repos/nmjp8989/umto/actions/artifacts/16589914987/zip -o "$archive"
-          echo "703a7eb84b8f93109d86fa141ee095e51b9fdc582eff9dd819565f618ef91cd6  $archive" | sha256sum --check
+            https://api.github.com/repos/nmjp8989/umto/actions/artifacts/16594405625/zip -o "$archive"
+          echo "8d2c58b111941a08092d3a3e0e26effc797f17d88fca503f379c5c5ddbd9c14b  $archive" | sha256sum --check
           python3 - "$archive" <<'PY'
           import json, pathlib, stat, sys, zipfile
           ids = {f"s{s}-{n}" for s in range(1,7) for n in (1,2)}
-          missions = [f"mission-{i:03d}" for i in range(67,74)]
-          allowed = {f"{m}/audio/{f}" for m in missions for f in ["generation-manifest.json", *(x+".mp3" for x in ids)]}
+          missions = [f"mission-{i:03d}" for i in range(67,76)]
+          saved = {m: ({"s1-1","s1-2","s2-1","s2-2","s3-1","s3-2"} if m == "mission-075" else ids) for m in missions}
+          allowed = {f"{m}/audio/{f}" for m in missions for f in ["generation-manifest.json", *(x+".mp3" for x in saved[m])]}
           with zipfile.ZipFile(sys.argv[1]) as z:
               members = z.infolist()
               if len(members) != len(allowed) or {v.filename for v in members} != allowed or any(stat.S_ISLNK(v.external_attr >> 16) or v.file_size > 1024**2 for v in members):
@@ -38,13 +39,13 @@ jobs:
                   lines = json.loads((dest/"dialogue.json").read_text(encoding="utf-8"))["lines"]
                   prefix = mission+"/audio/"
                   manifest = json.loads(z.read(prefix+"generation-manifest.json"))
-                  if set(lines) != ids or set(manifest) != ids or any(manifest[k]["text"] != lines[k]["pa"] or manifest[k]["speaker"] != lines[k]["speaker"] for k in ids):
+                  if set(lines) != ids or set(manifest) != saved[mission] or any(manifest[k]["text"] != lines[k]["pa"] or manifest[k]["speaker"] != lines[k]["speaker"] for k in saved[mission]):
                       raise SystemExit(f"Saved narration does not match {mission}.")
                   audio = dest/"audio"
                   audio.mkdir(exist_ok=True)
-                  for name in ["generation-manifest.json", *(x+".mp3" for x in ids)]:
+                  for name in ["generation-manifest.json", *(x+".mp3" for x in saved[mission])]:
                       (audio/name).write_bytes(z.read(prefix+name))
-          print("Restored 84 clips; recording is limited to missions 074–076.")
+          print("Restored 102 clips; only the last 18 clips will be recorded.")
           PY
       - name: Prepare recorder and Punjabi alignment
         run: |
@@ -74,20 +75,22 @@ jobs:
           unset GEMINI_API_KEY GEMINI_API_KEY2 GEMINI_API_KEY3 GEMINI_API_KEY4 GEMINI_API_KEY5
           log="$RUNNER_TEMP/lp-recording.log"
           cursor=0
-          for id in 074 075 076; do
+          for id in 075 076; do
+            first=1
+            if [[ "$id" == 075 ]]; then first=7; fi
             echo "::group::Mission $id"
-            for ((clip=1; clip<=12; clip++)); do
+            for ((clip=first; clip<=12; clip++)); do
               recorded=false
               for ((tries=0; tries<5; tries++)); do
                 idx=$cursor
                 cursor=$(((cursor+1)%5))
                 echo "Mission $id clip $clip: trying project slot $((idx+1)) of 5."
                 if GEMINI_API_KEY4="${values[idx]}" "$py" tools/build_little_panth_audio.py --mission "mission-$id" --model gemini-3.8-flash-lite-tts --max-new-lines 1 --request-delay 15 > "$log" 2>&1; then
-                  cat "$log"
+                  sed -E '/^Gemini credential priority:/d; s/GEMINI_API_KEY4/selected project/g; s/on all five configured Gemini API key slots/on the selected project/g' "$log"
                   recorded=true
                   break
                 fi
-                cat "$log"
+                sed -E '/^Gemini credential priority:/d; s/GEMINI_API_KEY4/selected project/g; s/on all five configured Gemini API key slots/on the selected project/g' "$log"
                 if ! grep -Fq 'no usable Gemini key remains' "$log"; then exit 1; fi
                 echo "Project slot $((idx+1)) unavailable after cooldown; trying the next project."
               done
