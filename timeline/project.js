@@ -1,3 +1,4 @@
+import { flights, moves, isFlight, defaults, readFlight, plateMove } from './cinematography.js?v=1';
 import { maxVoiceBytes, maxProjectVoiceChars } from './dialogue.js';
 import '../characters/visual-styles.js?v=premium-pop-1';
 import { defaultSet, autoScrollWalk, walkUnitsPerFrame } from './backgrounds.js?v=1';
@@ -13,9 +14,10 @@ export const expressionKeys = new Set([
   'laugh', 'eyeRoll', 'wink', 'surprise', 'angry', 'think', 'blink', 'sleepy'
 ]);
 export const cameraLabels = {
-  wide: 'Wide shot', 'two-shot': 'Two-shot', medium: 'Medium shot', 'close-up': 'Close-up'
+  wide: 'Wide shot', 'two-shot': 'Two-shot', medium: 'Medium shot', 'close-up': 'Close-up',
+  ...Object.fromEntries(Object.entries(flights).map(([key,[title]]) => [key,title]))
 };
-export const cameraMoves = { cut: 'Hold', 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out' };
+export const cameraMoves = { cut: 'Hold', 'zoom-in': 'Zoom in', 'zoom-out': 'Zoom out', ...moves };
 export const visualStyleLabels = globalThis.UmtoCharacterStyles.labels;
 export const viewLabels = {
   front: 'Front', left: 'Left ¾', right: 'Right ¾', profileLeft: 'Left profile', profileRight: 'Right profile'
@@ -39,7 +41,7 @@ export function makeActor(preset, x, id = newId()) {
   return { id, preset, x, view: 'front', clips: [] };
 }
 export function makeCamera(kind, start, length, id = newId()) {
-  return { id, kind, start, length, ...cameraDefaults };
+  return { id, kind, start, length, ...cameraDefaults, ...(isFlight(kind) ? { flight: defaults(kind) } : {}) };
 }
 export function sampleProject() {
   const scene = makeScene('Village courtyard', 'courtyard');
@@ -99,6 +101,8 @@ export function evaluateCamera(scene, frame, camera, scrollActorId) {
   const clip = activeClip(scene.camera, frame);
   if (!clip) return { kind: 'wide', move: 'cut', box: camera.framing('wide') };
   const { kind, move } = clip;
+  const t = clamp((frame - clip.start) / Math.max(1, clip.length - 1), 0, 1);
+  if (isFlight(kind)) return { kind, move, box: camera.framing('wide'), flight: clip.flight, t, seconds: (frame - clip.start) / fps };
   const focusFrame = clip.follow ? frame : clip.start;
   const subject = scene.actors.find(actor => actor.id === clip.target) ?? scene.actors[0];
   const alternatives = scene.actors.filter(actor => actor !== subject);
@@ -114,7 +118,7 @@ export function evaluateCamera(scene, frame, camera, scrollActorId) {
   const spread = clip.placement === 'auto' && partner ? Math.abs(first.x - second.x) + 170 : 0;
   const normal = Math.max(camera.widths[kind], spread);
   const zoomed = Math.max(180, spread, normal * (1 - clip.zoom / 100));
-  const t = clamp((frame - clip.start) / Math.max(1, clip.length - 1), 0, 1);
+  if (Object.hasOwn(moves, move)) return { kind, move, box: plateMove(move, t, focus, normal, spread, clip.zoom, camera) };
   const eased = t * t * (3 - 2 * t);
   const width = move === 'zoom-in' ? mix(normal, zoomed, eased) :
     move === 'zoom-out' ? mix(zoomed, normal, eased) : normal;
@@ -225,7 +229,9 @@ export function parseProject(text, { presets, sets, animations = motionLabels } 
           (target !== '' && !actors.has(target)) || (partner !== '' && (!actors.has(partner) || target === partner)) ||
           !['auto', 'manual'].includes(placement) || !number(x, 0, 1280) || !number(y, 0, 720) ||
           !number(zoom, 5, 75)) invalid();
-      return { id, kind, start, length, move, follow, target, partner, placement, x, y, zoom };
+      const flight = isFlight(kind) ? readFlight(kind, item.flight) : null;
+      if (isFlight(kind) && (!flight || move !== 'cut')) invalid();
+      return { id, kind, start, length, move, follow, target, partner, placement, x, y, zoom, ...(flight ? { flight } : {}) };
     }));
     if (isCamera && clips.some((clip, i) => i > 0 && clip.start < clips[i - 1].start + clips[i - 1].length)) invalid();
     return clips;

@@ -1,7 +1,10 @@
+import { flights, moves, isFlight, defaults } from './cinematography.js?v=1';
+import { cinemaStage, flightControls, shotLibrary } from './cinema-ui.js?v=1';
+import { stills } from './flight-stills.js';
 import { interactions, isInteraction, facingOptions, thumbnailFor, paintInteractions } from './interactions.js?v=1';
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
-  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=17';
+  projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=18';
 import { buildBackgrounds, backgroundGround, thumbnail, categories, scrollingLead, walkingDistance, mountBackground, updateBackground, shiftGround } from './backgrounds.js?v=1';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js?v=jaw-1';
 import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props } from './assets.js?v=5';
@@ -14,6 +17,7 @@ const scrollLeader = scene => scrollingLead(scene, sets[scene.set]);
 const scrollsActor = actor => scrollLeader(currentScene())?.id === actor.id;
 const camera = window.UmtoCamera;
 const stories = Object.freeze({
+  cinematic: { title: 'Cinematic shot reel', file: './stories/cinematic.json?v=1' },
   'seed-choice': { title: 'ਸਿੱਕੇ ਜਾਂ ਬੀਜ? · Pilot', file: './stories/seed-choice.json?v=1' },
   'hundred-rupee-ride': { title: 'The Hundred-Rupee Ride', file: './stories/hundred-rupee-ride.json?v=3' },
   'the-real-victory': { title: 'ਅਸਲੀ ਜਿੱਤ | The Real Victory', file: './stories/the-real-victory.json?v=2' }
@@ -28,6 +32,12 @@ let savedProject = null;
 let savedSuccessfully = true;
 const cameraLane = Symbol('camera');
 const play = el('play');
+const cinema = cinemaStage(el('cinematic-stage'), el('cinema-error'));
+const showFlight = flightControls(el('flight-fields'), (field, value) => {
+  const clip = selectedClip();
+  if (selection?.lane !== cameraLane || !clip?.flight || value === clip.flight[field]) return;
+  change(() => setClip(cameraLane, { ...clip, flight: { ...clip.flight, [field]: value } }));
+});
 const scrubber = el('seek');
 const stage = el('stage');
 const actorLayer = el('actor');
@@ -214,6 +224,8 @@ function draw() {
   if (placementEdit) hint.textContent = 'Drag the layer on the stage to set the ' + (placementEdit.edge === 'from' ? 'start' : 'end') + ' position.';
   stage.setAttribute('viewBox', shot.box.map(value => value.toFixed(3)).join(' '));
   stage.dataset.shot = shot.kind;
+  stage.style.visibility = shot.flight ? 'hidden' : '';
+  cinema.paint(shot, Boolean(frameRequest));
   el('shot').textContent = (placementEdit ? 'Stage placement' : cameraLabels[shot.kind]) + (shot.move === 'cut' ? '' : ' · ' + cameraMoves[shot.move]);
   if (!api) return;
   const samples = scene.actors.map(actor => {
@@ -283,9 +295,14 @@ function seek(frame) {
 function stop() {
   cancelAnimationFrame(frameRequest);
   frameRequest = 0;
+  cinema.mute();
   voice.clear();
   play.textContent = 'Play';
   play.setAttribute('aria-pressed', 'false');
+}
+function reelSelection() {
+  const clip = currentScene().camera.find(c => c.flight && c.start === 0);
+  return storyId === 'cinematic' && clip ? { lane: cameraLane, id: clip.id } : null;
 }
 function showScene(id, frame = 0) {
   if (id === sceneId) {
@@ -294,7 +311,7 @@ function showScene(id, frame = 0) {
   }
   sceneId = id;
   placementEdit = null;
-  selection = null;
+  selection = reelSelection();
   currentFrame = frame;
   actors.clear();
   render();
@@ -318,6 +335,7 @@ play.onclick = () => {
     return;
   }
   clearPlacement();
+  if (project.scenes.some(scene => scene.camera.some(c => c.flight?.sound))) cinema.enableSound();
   if (project.scenes.some(scene => scene.actors.some(actor => actor.clips.some(clip => clip.audio)))) {
     voice.resume().catch(() => say('Audio playback is unavailable in this browser.'));
   }
@@ -446,7 +464,7 @@ function renderScenes() {
     if (!sceneThumbnails.has(item.set)) {
       sceneThumbnails.set(item.set, thumbnail(sets[item.set]));
     }
-    image.src = sceneThumbnails.get(item.set);
+    image.src = stills[item.camera.find(c => c.start === 0)?.kind] ?? sceneThumbnails.get(item.set);
     const name = document.createElement('span');
     name.className = 'scene-name';
     name.textContent = item.name;
@@ -609,7 +627,9 @@ function inspect(rebuild = true) {
   el('action-label').textContent = isCamera ? 'Shot' : clip.channel === 'expression' ? 'Expression' : 'Action';
   const dialogue = clip.kind === 'dialogue';
   const mounted = !isCamera && bikeForRider(selection.lane);
-  el('camera-fields').hidden = !isCamera;
+  const landscape = isCamera && isFlight(clip.kind);
+  el('camera-fields').hidden = !isCamera || landscape;
+  showFlight(landscape ? clip.flight : null);
   el('motion-path').hidden = isCamera || isInteraction(clip.kind) || dialogue || Boolean(mounted) || clip.channel === 'expression';
   el('dialogue-fields').hidden = !dialogue;
   if (dialogue && rebuild) {
@@ -629,6 +649,7 @@ function inspect(rebuild = true) {
       key.startsWith('profile')), clip.view);
     return;
   }
+  if (landscape) return;
   el('movement').value = clip.move;
   el('placement').value = clip.placement;
   el('coordinates').hidden = clip.placement !== 'manual';
@@ -669,7 +690,7 @@ function positionClip(element, lane, clip) {
   const frames = currentScene().frames;
   element.style.left = 100 * clip.start / frames + '%';
   element.style.width = 100 * clip.length / frames + '%';
-  const name = (lane === cameraLane ? cameraLabels : actions)[clip.kind];
+  const name = lane === cameraLane ? moves[clip.move] ?? cameraLabels[clip.kind] : actions[clip.kind];
   element.classList.toggle('dialogue', clip.kind === 'dialogue');
   element.classList.toggle('expression', clip.channel === 'expression');
   element.title = name + ' · ' + seconds(clip.start) + '–' + seconds(clip.start + clip.length) + ' s';
@@ -980,18 +1001,14 @@ el('picker-close').onclick = () => picker.close();
 el('add-camera').onclick = () => {
   stop();
   cancelDrag();
-  el('picker-title').textContent = 'Add a camera shot';
+  el('picker-title').textContent = 'Cinematic shot library';
   const choices = el('picker-options');
-  choices.replaceChildren(...Object.entries(cameraLabels).map(([kind, label]) => {
-    const control = button(label, () => {
-      picker.close();
-      addClip(cameraLane, kind);
-    });
-    control.className = 'choice';
-    return control;
-  }));
+  shotLibrary(choices, cameraLabels, (kind, move) => {
+    picker.close();
+    addClip(cameraLane, kind, null, { move });
+  });
   picker.showModal();
-  choices.firstElementChild.focus();
+  choices.querySelector('button').focus();
 };
 
 function recipients(lane) {
@@ -1019,10 +1036,11 @@ function addClip(lane, kind, original, placement = {}) {
   say('');
   const at = placement.frame ?? (original ? original.start + original.length : currentFrame);
   // Search after the original/playhead, then extend at the end of the scene if needed.
-  const required = original?.length ?? minimumClip;
+  const landscape = lane === cameraLane && isFlight(kind);
+  const required = original?.length ?? (landscape ? flights[kind][5] * fps : minimumClip);
   const gap = kind === 'dialogue' || placement.channel || placement.frame !== undefined ? { start: Math.min(at, maximumFrames - required), end: maximumFrames } :
     openSpace(track, at, scene.frames, required);
-  const space = gap ?? openSpace(track, scene.frames, maximumFrames, required);
+  const space = gap ?? openSpace(track, landscape ? at : scene.frames, maximumFrames, required);
   if (!space) {
     say('This track has no room for the clip within the 120-second scene limit.');
     return;
@@ -1031,13 +1049,14 @@ function addClip(lane, kind, original, placement = {}) {
     say('There is no room for another copy on this track.');
     return;
   }
-  const duration = kind === 'walk' ? 2 : actionDurations[kind] ?? 2;
+  const duration = landscape ? flights[kind][5] : placement.move ? 4 : kind === 'walk' ? 2 : actionDurations[kind] ?? 2;
   const length = original?.length ?? Math.min(Math.round(duration * fps), space.end - space.start);
   const base = original ?? (lane === cameraLane ? makeCamera(kind, 0, length) :
     { kind, view: kind === 'mathaTek' ? 'profileLeft' : scene.actors.find(actor => actor.id === lane).view,
       ...(kind === 'dialogue' ? { text: '' } : {}) });
   const clip = { ...base, id: newId(), start: space.start, length,
     ...(placement.channel === 'expression' ? { channel: 'expression' } : {}) };
+  if (lane === cameraLane && placement.move) clip.move = placement.move;
   if (lane !== cameraLane) configureInteraction(clip,lane);
   change(() => {
     replaceTrack(lane, [...track, clip]);
@@ -1082,6 +1101,12 @@ for (const [id, field] of Object.entries(fields)) {
       }
     } else {
       next = { ...clip, [field]: input.type === 'checkbox' ? input.checked : input.value };
+      if (field === 'kind' && lane === cameraLane) {
+        if (isFlight(next.kind)) {
+          next.flight = defaults(next.kind);
+          next.move = 'cut';
+        } else delete next.flight;
+      }
       if (field === 'kind' && lane !== cameraLane) configureInteraction(next,lane);
       if (field === 'kind' && next.kind === 'mathaTek' && !next.view.startsWith('profile')) next.view = 'profileLeft';
       if (field === 'kind' && clip.kind === 'dialogue') {
@@ -1363,7 +1388,7 @@ el('save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   saveStatus('Project file downloaded');
 };
-for (const [buttonId, slug] of [['open-seeds', 'seed-choice'], ['open-story', 'hundred-rupee-ride'], ['open-healthy-story', 'the-real-victory']]) {
+for (const [buttonId, slug] of [['open-cinema', 'cinematic'], ['open-seeds', 'seed-choice'], ['open-story', 'hundred-rupee-ride'], ['open-healthy-story', 'the-real-victory']]) {
   const button = el(buttonId);
   button.textContent = storyId === slug ? 'Return to regular workspace' : 'Open story: ' + stories[slug].title;
   button.onclick = () => {
@@ -1712,7 +1737,8 @@ try {
     document.title = stories[storyId].title + ' · Umto Timeline Studio';
   }
   restoreAutosave();
-  if (storyMode && storyId !== 'seed-choice') {
+  selection = reelSelection();
+  if (storyMode && !['seed-choice','cinematic'].includes(storyId)) {
     try {
       const response = await fetch(new URL('./stories/' + storyId + '-voices.json', import.meta.url), { cache: 'no-cache' });
       if (response.ok) {

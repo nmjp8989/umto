@@ -1,0 +1,277 @@
+{
+  "version": 2,
+  "scenes": [
+    {
+      "id": "ocean-reveal",
+      "name": "Ocean skim reveal",
+      "set": "raster-village-courtyard-wide",
+      "frames": 240,
+      "actors": [],
+      "camera": [
+        {
+          "id": "flight-0",
+          "kind": "ocean-reveal",
+          "start": 0,
+          "length": 240,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "ocean",
+            "low": 3,
+            "high": 72,
+            "reveal": 42,
+            "speed": 100,
+            "intensity": 70,
+            "light": "dawn",
+            "weather": "clear",
+            "sound": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "cloud-break",
+      "name": "Cloud break",
+      "set": "raster-village-courtyard-wide",
+      "frames": 216,
+      "actors": [],
+      "camera": [
+        {
+          "id": "flight-1",
+          "kind": "cloud-break",
+          "start": 0,
+          "length": 216,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "ocean",
+            "low": 270,
+            "high": 75,
+            "reveal": 34,
+            "speed": 100,
+            "intensity": 70,
+            "light": "dawn",
+            "weather": "mist",
+            "sound": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "ridge-rise",
+      "name": "Mountain crest",
+      "set": "raster-village-courtyard-wide",
+      "frames": 216,
+      "actors": [],
+      "camera": [
+        {
+          "id": "flight-2",
+          "kind": "ridge-rise",
+          "start": 0,
+          "length": 216,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "alpine",
+            "low": 16,
+            "high": 158,
+            "reveal": 48,
+            "speed": 100,
+            "intensity": 70,
+            "light": "day",
+            "weather": "snow",
+            "sound": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "forest-run",
+      "name": "Forest flythrough",
+      "set": "raster-village-courtyard-wide",
+      "frames": 192,
+      "actors": [],
+      "camera": [
+        {
+          "id": "flight-3",
+          "kind": "forest-run",
+          "start": 0,
+          "length": 192,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "alpine",
+            "low": 5,
+            "high": 39,
+            "reveal": 62,
+            "speed": 100,
+            "intensity": 70,
+            "light": "day",
+            "weather": "clear",
+            "sound": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "dune-run",
+      "name": "Dune rush",
+      "set": "raster-village-courtyard-wide",
+      "frames": 192,
+      "actors": [],
+      "camera": [
+        {
+          "id": "flight-4",
+          "kind": "dune-run",
+          "start": 0,
+          "length": 192,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "desert",
+            "low": 6,
+            "high": 50,
+            "reveal": 48,
+            "speed": 100,
+            "intensity": 70,
+            "light": "dawn",
+            "weather": "clear",
+            "sound": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "field-glide",
+      "name": "Meadow glide",
+      "set": "raster-village-courtyard-wide",
+      "frames": 192,
+      "actors": [],
+      "camera": [
+        {
+          "id": "flight-5",
+          "kind": "field-glide",
+          "start": 0,
+          "length": 192,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "meadow",
+            "low": 3,
+            "high": 20,
+            "reveal": 53,
+            "speed": 100,
+            "intensity": 70,
+            "light": "day",
+            "weather": "clear",
+            "sound": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "summit-arc",
+      "name": "Summit orbit",
+      "set": "raster-village-courtyard-wide",
+      "frames": 240,
+      "actors": [],
+      "camera": [
+        {
+          "id": "flight-6",
+          "kind": "summit-arc",
+          "start": 0,
+          "length": 240,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "ocean",
+            "low": 178,
+            "high": 120,
+            "reveal": 37,
+            "speed": 100,
+            "intensity": 70,
+            "light": "dusk",
+            "weather": "clear",
+            "sound": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "grand-retreat",
+      "name": "Epic pullback",
+      "set": "raster-village-courtyard-wide",
+      "frames": 216,
+      "actors": [],
+      "camera": [
+        {
+          "id": "flight-7",
+          "kind": "grand-retreat",
+          "start": 0,
+          "length": 216,
+          "move": "cut",
+          "follow": false,
+          "target": "",
+          "partner": "",
+          "placement": "auto",
+          "x": 640,
+          "y": 460,
+          "zoom": 30,
+          "flight": {
+            "land": "alpine",
+            "low": 66,
+            "high": 203,
+            "reveal": 32,
+            "speed": 100,
+            "intensity": 70,
+            "light": "night",
+            "weather": "clear",
+            "sound": true
+          }
+        }
+      ]
+    }
+  ]
+}

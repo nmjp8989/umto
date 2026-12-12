@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timeline Studio · Umto</title>
-<link rel="stylesheet" href="studio.css?v=9">
+<link rel="stylesheet" href="studio.css?v=10">
 <script defer src="../scenes/catalog.js"></script>
 <script defer src="../missions/delivery-camera.js"></script>
 <script defer src="../missions/native-character-player.js"></script>
-<script type="module" src="studio.js?v=interact-1"></script>
+<script type="module" src="studio.js?v=cinema-1"></script>
 </head>
 <body>
 <header class="masthead">
@@ -22,7 +22,7 @@
   </div>
   <details class="project-menu">
    <summary>Project <span aria-hidden="true">⌄</span></summary>
-   <div class="menu"><button id="open" type="button">Open project…</button><button id="open-seeds" type="button">Open pilot</button><button id="open-story" type="button">Open story: The Hundred-Rupee Ride</button><button id="open-healthy-story" type="button">Open story: The Real Victory</button><button id="story-premium" type="button" hidden disabled>All characters: Premium Toon</button><button id="story-clear" type="button" hidden disabled>All characters: Clear Line</button><button id="save" type="button">Download project</button></div>
+   <div class="menu"><button id="open" type="button">Open project…</button><button id="open-cinema" type="button">Cinematic shot reel</button><button id="open-seeds" type="button">Open pilot</button><button id="open-story" type="button">Open story: The Hundred-Rupee Ride</button><button id="open-healthy-story" type="button">Open story: The Real Victory</button><button id="story-premium" type="button" hidden disabled>All characters: Premium Toon</button><button id="story-clear" type="button" hidden disabled>All characters: Clear Line</button><button id="save" type="button">Download project</button></div>
   </details>
   <input id="file" type="file" accept=".json,application/json" hidden>
  </div>
@@ -52,6 +52,8 @@
  <section class="viewer panel" aria-label="Scene preview">
   <div class="section-bar"><h1 id="preview-name">Scene preview</h1><span id="shot" class="shot">Wide shot</span></div>
   <div class="stage">
+   <canvas id="cinematic-stage" width="1280" height="720" hidden aria-label="Landscape shot"></canvas>
+   <div id="cinema-error" role="status" hidden></div>
    <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated scene preview"><g id="set"></g><g id="interaction-back" pointer-events="none"></g><g id="actor"></g><g id="interaction-front" pointer-events="none"></g></svg>
    <p id="story-subtitle" lang="pa" hidden></p>
    <p id="loading" role="status">Loading characters…</p>
@@ -123,9 +125,10 @@
      <button id="remove-audio" type="button" hidden>Remove recording</button>
      <small>Generated speech and recordings drive lip-sync.</small>
     </div>
+    <div id="flight-fields" hidden></div>
     <div id="camera-fields">
      <label>Movement <select id="movement"></select></label>
-     <label id="zoom-field">Zoom amount (%) <input id="zoom" type="number" min="5" max="75" step="1"></label>
+     <label id="zoom-field">Movement amount (%) <input id="zoom" type="number" min="5" max="75" step="1"></label>
      <label class="check-field" id="follow-field"><input id="follow" type="checkbox"> Follow characters</label>
      <details id="camera-advanced">
       <summary>Framing controls</summary>
@@ -157,7 +160,7 @@
    <div class="timeline-title"><h2 id="timeline-title">Timeline</h2><span id="timeline-length"></span></div>
    <div class="add">
     <button id="add-actor" type="button" class="primary" disabled>+ Character</button>
-    <button id="add-camera" type="button">+ Camera shot</button>
+    <button id="add-camera" type="button">+ Shot library</button>
    </div>
   </div>
   <div class="timeline-scroll">

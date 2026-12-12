@@ -248,3 +248,29 @@ textarea { resize: vertical; font: inherit; color: inherit; background: var(--su
 .background-card span { font-size:11px; line-height:1.3; overflow-wrap:anywhere; }
 .background-card[aria-pressed=true] { border-color:var(--accent); background:#382e22; }
 .background-note { display:block; color:var(--muted); line-height:1.4; margin:4px 0; }
+
+#cinematic-stage, #cinema-error {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1;
+}
+#cinema-error { display: grid; place-items: center; padding: 8%; background: #141817; overflow: auto; }
+#picker { width: min(860px, calc(100% - 20px)); }
+#picker .section-bar { position: sticky; top: 0; background: var(--panel); z-index: 1; }
+#picker-options { grid-template-columns: repeat(4, minmax(0,1fr)); }
+#picker-options h3 { grid-column: 1/-1; font-size: 13px; color: var(--accent); margin: 7px 0 2px; }
+#picker-options .choice { min-height: 40px; white-space: normal; }
+#picker-options .flight-card {
+  grid-template-columns: 1fr auto; align-items: center; padding: 0; overflow: hidden;
+  gap: 0; align-content: start; background: #1a1e1c;
+}
+.flight-card img { grid-column: 1/-1; width: 100%; aspect-ratio: 16/9; }
+.flight-card span { padding: 8px; font-size: 12px; }
+.flight-card small { padding-right: 8px; }
+#picker-options .flight-card:hover { border-color: var(--accent); }
+#flight-fields small { color: var(--muted); }
+@media (max-width: 670px) {
+  #picker-options { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 8px; }
+}
+#flight-fields { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+#flight-fields :is(small, label:first-of-type, .check-field) { grid-column: 1/-1; }
+#flight-fields small { margin-bottom: 8px; }
+#flight-fields label { min-width: 0; grid-template-columns: minmax(0,1fr); }
