@@ -1,10 +1,11 @@
+import {motions,restore,importFile} from './motion-bank.js?v=23';
 import {savedCast,saveCharacter} from './cast.js?v=19';
 import {simran,femaleBuilds,colourways} from './simran.js?v=19';
 import {builds} from './builds.js?v=19';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=22';
+import {character} from './body.js?v=23';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys as baseKeys} from './identities.js';
@@ -293,7 +294,37 @@ function choose(id,handler){
   });
 }
 let actionStart=0,walk=false,folded=false,action='idle';
+const menu=el('motionClip'),statusText=el('motionStatus');
+function refreshMotions(){
+  const selected=menu.value;
+  menu.length=1;
+  for(const clip of motions.values())menu.add(new Option((clip.source?'Quaternius · ':'FBX · ')+clip.name,clip.id));
+  menu.value=selected;
+}
+refreshMotions();
+restore().then(refreshMotions);
+menu.onchange=()=>{
+  if(!menu.value){el('movement').children[0].click();return}
+  for(const button of el('movement').children)button.setAttribute('aria-pressed','false');
+  walk=folded=false;action=menu.value;actionStart=performance.now();
+  el('framing').children[0].click();
+};
+el('motionFiles').onchange=async event=>{
+  const input=event.target,files=[...input.files];
+  input.disabled=true;
+  let last,done=0;
+  const errors=[];
+  for(const file of files){
+    statusText.textContent='Reading '+file.name;
+    try{last=await importFile(file);done++}catch(e){errors.push(file.name+' — '+e.message)}
+  }
+  refreshMotions();
+  if(last){menu.value=last.id;menu.onchange()}
+  statusText.textContent=[done+' of '+files.length+' imported in this browser.',...errors].join(' ');
+  input.value='';input.disabled=false;
+};
 choose('movement',i=>{
+  menu.value='';
   actionStart=performance.now();
   action=['idle','walk','folded','wave','explain','dance'][i];walk=i===1;
   folded=i===2;

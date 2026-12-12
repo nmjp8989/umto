@@ -39,7 +39,8 @@ export function bindElbow(shoulder,forearm,s,b){
   let last,lastTurn;
   return (close,pose,blend=0)=>{
     shoulder.position.copy(home);
-    if(pose){
+    if(pose?.rotation)shoulder.quaternion.copy(pose.rotation);
+    else if(pose){
       const lift=pose.lift*blend;
       shoulder.position.x-=s*.14*b.arm*lift;
       shoulder.position.y+=.078*lift;

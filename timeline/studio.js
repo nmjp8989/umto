@@ -82,7 +82,7 @@ const actionChoices = (preset, expression) => {
   if (animals.has(preset)) return expression ? [] : animals.get(preset).modes.map(mode =>
     [animalAction(mode), animalPlayer.label(mode)]);
   if (props.has(preset)) return expression ? [] : [[propMove, actions[propMove]]];
-  return Object.entries(actions).filter(([kind]) => !kind.startsWith('animal-motion-') &&
+  return Object.entries(actions).filter(([kind]) => !kind.startsWith('animal-motion-') && !/^(ual|fbx)-/.test(kind) &&
     kind !== propMove && (expression ? expressionKeys.has(kind) : expression === undefined || !expressionKeys.has(kind)));
 };
 let mountedSet;
@@ -1754,8 +1754,15 @@ try {
   Object.assign(actions, interactions);
   if(models.size){
     try{
-      ({modelView}=await import('./models.js?v=22'));
+      ({modelView}=await import('./models.js?v=23'));
       if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL 2 required');
+      const bank=await import('../studio-3d/motion-bank.js?v=23');
+      await bank.restore();
+      for(const clip of bank.motions.values()){
+        modelActions.add(clip.id);
+        actions[clip.id]=(clip.source?'Quaternius · ':'FBX · ')+clip.name;
+        actionDurations[clip.id]=clip.duration;
+      }
     }catch(error){
       console.warn('3D looks unavailable',error);
       models.clear();

@@ -1,6 +1,7 @@
+import {humanoid} from './humanoid.js?v=23';
 import {jewellery,kara} from './accessories.js?v=19';
 import {fittedTop,topSleeve,neckline} from './tops.js?v=21';
-import {bindElbow} from './elbow.js?v=22';
+import {bindElbow} from './elbow.js?v=23';
 import {gesture} from './gestures.js?v=22';
 import {shoulderDrape} from './folds.js?v=8';
 import {kameez,salwar,jutti,sleeves} from './suits.js?v=8';
@@ -21,13 +22,15 @@ function lowerBody(parent,c,b){
     const pivot=group(root,'hip',s*.555,3.57,0);
     const leg=group(pivot,'cargo',0,-3.57,0);
     const thigh=c.female?salwar(leg,c,s):loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
+    let hem;
     if(!c.female&&c.bottom==='jeans'){
       const pos=thigh.geometry.attributes.position;
       for(let i=0;i<pos.count;i++){
         const y=pos.getY(i),k=1-.11*(1-T.MathUtils.smoothstep(y,1,3.2));
         pos.setX(i,pos.getX(i)*k);pos.setZ(i,pos.getZ(i)*k);
       }
-      loft(leg,shade(pants,1.45),[[.59,.362,.382,s*.093],[.75,.362,.368,s*.093]]);
+      hem=group(leg,"jeans hem",0,1.96,0);
+      loft(hem,shade(pants,1.45),[[-1.37,.362,.382,s*.093],[-1.21,.362,.368,s*.093]]);
     }
     if(!c.female&&(c.bottom==='cargo'||((!c.bottom||c.bottom==='auto')&&['vest','tee'].includes(c.top)))){
       const pocket=group(leg,'cargo pocket',s*.31,2.7,.38);
@@ -42,17 +45,25 @@ function lowerBody(parent,c,b){
     const pos=thigh.geometry.attributes.position;
     const original=pos.array.slice();
     let moving=false;
-    legs.push((phase,sway)=>{
-      if(phase===null&&!moving&&!sway)return;
-      moving=phase!==null||!!sway;
+    legs.push((phase,sway,side)=>{
+      if(phase===null&&!moving&&!sway&&!side)return;
+      moving=phase!==null||!!sway||!!side;
       const swing=phase!==null?s*Math.sin(phase):0;
       const lift=phase!==null?Math.max(0,s*Math.cos(phase)):.68*Math.max(0,s*sway);
-      const bend=.43*lift;
+      const bend=side?side.flex:.43*lift;
+      if(hem)hem.rotation.x=bend;
+      pivot.rotation.set(0,0,0);foot.rotation.set(0,s*.145,0);
       pivot.rotation.x=-.245*swing-.21*lift;
       pivot.position.y=3.57-.094*swing*swing+.095*lift;
       foot.rotation.x=-pivot.rotation.x+.11*lift;
       foot.position.z=.017-1.96*Math.sin(bend);
       foot.position.y=1.96*(1-Math.cos(bend));
+      if(side){
+        pivot.quaternion.copy(side.leg.quaternion);
+        foot.position.y=side.shift.y;foot.position.z=.017+side.shift.z;
+        foot.quaternion.copy(side.foot.quaternion);
+        foot.rotation.x+=side.toe;
+      }
       for(let i=0;i<pos.count;i++){
         const y=original[i*3+1],z=original[i*3+2];
         const a=bend*(1-T.MathUtils.smoothstep(y,1.65,2.25));
@@ -77,7 +88,10 @@ function lowerBody(parent,c,b){
       stroke(foot,shade(boot,1.9),[[-.204,y-.036,z-.07],[0,y,z],[.204,y-.036,z-.07]],.022,.65);
     }
   }
-  return (phase,sway)=>legs.forEach(move=>move(phase,sway));
+  return (phase,sway,motion)=>{
+    root.position.y=-(motion?.drop||0);
+    legs.forEach((move,i)=>move(phase,sway,motion?.sides[i]));
+  };
 }
 
 function vest(parent,c,b){
@@ -178,22 +192,35 @@ export function character(scene,c){
       };
     }
   });
-  return {root,dimensions:{...b,headY},pose(time,mood,active,options){
+  const rig=humanoid({...b,headY});
+  return {root,skeleton:rig.skeleton,dimensions:{...b,headY},pose(time,mood,active,options){
     const breath=active?Math.sin(time*2.1):0;
     const phase=active&&options?.walk?time*5.55:null;
     const stride=phase===null?0:Math.sin(phase);
     const move=gesture(options?.action,options?.actionTime??time,options?.duration);
     const sway=move?.dance?move.beat*move.blend:0;
-    legs(phase,sway);
+    const motion=rig.sample(options?.action,options?.actionTime??time,options?.duration);
+    legs(phase,sway,motion);
     dress?.(stride+.31*sway);
     scarf?.(time,stride,active);
     const bob=.045*stride*stride+.054*sway*sway;
     upper.position.y=.021*breath-bob;
     upper.rotation.y=.045*stride+.085*sway;
-    head.position.y=headY-bob;
+    upper.rotation.x=motion?.pitch||0;
+    upper.position.z=0;
+    head.position.set(0,headY-bob,0);
+    if(motion){
+      upper.rotation.set(motion.pitch,motion.yaw,0,'YXZ');
+      // Rotate around the waist and keep the head attached to the neck.
+      upper.position.set(0,-b.hip,0).applyQuaternion(upper.quaternion);
+      upper.position.y+=b.hip-motion.drop;
+      head.position.applyQuaternion(upper.quaternion).add(upper.position);
+    }
     for(const [i,{shoulder,wrist,elbow}] of arms.entries()){
       const s=i*2-1,close=c.female&&options?.folded&&!options.walk;
-      const pose=move?.arm(s),mix=move?.blend||0;
+      const side=motion?.sides[i];
+      const pose=side?{rotation:side.arm.quaternion,lift:0,bend:side.bend,turn:0,pitch:.04,roll:0}:move?.arm(s);
+      const mix=side?1:move?.blend||0;
       elbow(close,pose,mix);
       if(close){wrist.pose(null);continue}
       if(pose){
@@ -204,5 +231,6 @@ export function character(scene,c){
       }
     }
     face(time,mood,active,{...options,stride});
+    if(motion)head.quaternion.premultiply(upper.quaternion);
   }};
 }
