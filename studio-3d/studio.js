@@ -421,7 +421,7 @@ function browse(key,title){
 }
 if(youth){el('beardRow').hidden=true;el('moustache').parentElement.hidden=true;}
 const categories=[
-  ['headwear','Wraps','M3 16V11a9 9 0 0 1 18 0v5l-9-4z M4 8l8 4 8-4 M6 5l6 3 6-3'],
+  ['headwear','Headgear','M3 16V11a9 9 0 0 1 18 0v5l-9-4z M4 8l8 4 8-4 M6 5l6 3 6-3'],
   [female?'hair':'cut','Hair','M3 16V11a9 9 0 0 1 18 0v5l-5-7Q12 14 3 16Z'],
   ['eyes','Eyes','M2 12Q12 0 22 12Q12 24 2 12 M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0'],
   ['noses','Nose','M12 3L8 15Q4 19 10 19Q17 22 18 16'],
