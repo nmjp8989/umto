@@ -86,3 +86,8 @@ aside [hidden]{display:none}
 #assets #colors label{padding:4px;gap:4px;font-size:11px;overflow-wrap:anywhere}
 #assets input[type=color]{flex:none;width:21px;height:21px}
 @media(max-width:780px){.stage{height:46dvh;min-height:280px}#assetGrid{max-height:28dvh}}
+#cast{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+#cast button{padding:2px 2px 5px;background:#f5efe7;border:2px solid transparent;font-size:12px}
+#cast img{display:block;width:100%;aspect-ratio:1}
+#cast [aria-pressed=true]{border-color:#27604e;background:#e3f0e9}
+#categories{display:grid;grid-template-columns:repeat(5,1fr)}

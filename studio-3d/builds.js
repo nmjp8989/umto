@@ -15,7 +15,8 @@ export const builds={
 };
 
 export function proportions(c){
-  const b=c.female?(femaleBuilds[c.bodyType]||femaleBuilds.classic):(builds[c.bodyType]||builds.broad);
+  let b=c.female?(femaleBuilds[c.bodyType]||femaleBuilds.classic):(builds[c.bodyType]||builds.broad);
+  if(c.youth)b={...b,legs:b.legs*(c.youth==="baby"?.58:.82),trunk:b.trunk*(c.youth==="baby"?.72:.91)};
   const hip=4*b.legs,shoulder=hip+1.76*b.trunk;
   const span=b.chest*c.build;
   const reach=(b.trunk*.66+b.legs*.34);

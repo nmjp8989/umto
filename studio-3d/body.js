@@ -2,7 +2,7 @@ import {fittedTop,topSleeve} from './tops.js';
 import {bindElbow} from './elbow.js';
 import {shoulderDrape} from './folds.js?v=8';
 import {kameez,salwar,jutti,sleeves} from './suits.js?v=8';
-import {proportions,fitVest} from './builds.js?v=8';
+import {proportions,fitVest} from './builds.js?v=15';
 import {shadeCharacter} from './toon.js?v=10';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=8';
