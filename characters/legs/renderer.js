@@ -5,28 +5,41 @@
 // A trouser or bare leg has one outside edge from hip to ankle. Standing and
 // walking move the same knee and cuff landmarks on that contour.
 function legOutline(p,knee,foot,sideView=false){
- const thighSlope=(knee.x-p.hip*.52)/(knee.y+50),shinSlope=(foot.x-knee.x)/(foot.y-knee.y);
- const normalY=-Math.sin(Math.atan((thighSlope+shinSlope)*.5));
- const lower=foot.y-knee.y,calf=p.gathered?(garmentDesign().wovenSuit?1.24:1.12):1.02;
- const inner=knee.x-p.knee,outer=knee.x+p.knee,iy=knee.y-normalY*p.knee,oy=knee.y+normalY*p.knee;
- const left=foot.x-p.cuff,right=foot.x+p.cuff;
- if(sideView){
-  // Both edges pass the kneecap on a common tangent. The cloth can bend
-  // through the joint without the thigh and shin meeting at a sharp corner.
-  const tangent=Math.tan((Math.atan(thighSlope)+Math.atan(shinSlope))*.5);
-  return `M0 -50 H${p.hip}
-   C${p.hip+thighSlope*62} 83 ${outer-tangent*54} ${oy-54} ${outer} ${oy}
-   C${outer+tangent*54} ${oy+54} ${foot.x+p.knee*calf-shinSlope*82} ${foot.y-82} ${right} ${foot.y}
-   Q${foot.x} ${foot.y+(p.gathered?15:5)} ${left} ${foot.y}
-   C${foot.x-p.knee*calf-shinSlope*82} ${foot.y-82} ${inner+tangent*54} ${iy+54} ${inner} ${iy}
-   C${inner-tangent*54} ${iy-54} ${thighSlope*72} 192 0 140Z`;
- }
+ // Work in the mirrored local coordinates of one leg. A common tangent
+ // at the knee joins the thigh to the calf even during a high returning step.
+ const thigh=(knee.x-p.hip*.52)/(knee.y+50);
+ const shin=(foot.x-knee.x)/(foot.y-knee.y);
+ const angle=(Math.atan(thigh)+Math.atan(shin))*.5,tangent=Math.tan(angle);
+ const fitted=p.length||p.skirt||p.ankleGather||p.cuff<.82*p.knee;
+ const definition=p.gathered?.18:fitted?1:.42;
+ const width=p.knee*(1-.085*definition);
+ const height=foot.y-knee.y;
+ const edge=sign=>{
+  const x=knee.x+sign*width,y=knee.y-sign*Math.sin(angle)*width;
+  const calfY=height*(sign>0?.34:.39);
+  const calfX=knee.x+shin*calfY+sign*(p.gathered?p.knee*1.07:
+   width+(sign>0?10:7)*definition);
+  const ankle=foot.x+sign*p.cuff;
+  const pt=(u,v)=>u.toFixed(3)+' '+v.toFixed(3);
+  // The widest part of the calf is high on the shin. Taper below it
+  // and keep the cuff horizontal so the foot can pitch independently.
+  const h=Math.min(55,height*.16);
+  return {k:pt(x,y),before:pt(x-tangent*h,y-h),after:pt(x+tangent*h,y+h),
+   calf:pt(calfX,knee.y+calfY),
+   upper:pt(calfX-shin*38,knee.y+calfY-38),lower:pt(calfX+shin*69,knee.y+calfY+69),
+   heel:pt(ankle-shin*54-sign*definition*3,foot.y-54),end:pt(ankle,foot.y)};
+ };
+ const outer=edge(1),inner=edge(-1);
+ const hip=p.hip+thigh*56+(sideView?0:7);
+ const innerHip=sideView?thigh*66:Math.max(3,thigh*55+4);
  return `M0 -50 H${p.hip}
- C${p.hip+5} 75 ${outer-thighSlope*76} ${oy-76} ${outer} ${oy}
- C${outer+shinSlope*58+5} ${oy+58} ${foot.x+p.knee*calf} ${foot.y-lower*.33} ${right} ${foot.y}
- Q${foot.x} ${foot.y+(p.gathered?15:5)} ${left} ${foot.y}
- C${foot.x-p.knee*calf} ${foot.y-lower*.33} ${inner+shinSlope*52-3} ${iy+52} ${inner} ${iy}
- C${inner-thighSlope*70} ${iy-70} 6 181 0 140Z`;
+ C${hip} 80 ${outer.before} ${outer.k}
+ C${outer.after} ${outer.upper} ${outer.calf}
+ C${outer.lower} ${outer.heel} ${outer.end}
+ Q${foot.x} ${foot.y+(p.gathered?15:5)} ${inner.end}
+ C${inner.heel} ${inner.lower} ${inner.calf}
+ C${inner.upper} ${inner.after} ${inner.k}
+ C${inner.before} ${innerHip} 189 0 140Z`;
 }
 function shortsOutline(p,knee){
  const u=p.length/400,x=p.hip*.52+(knee.x-p.hip*.52)*u,y=knee.y*u,w=p.knee+12;

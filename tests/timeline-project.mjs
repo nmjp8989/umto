@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import '../missions/delivery-camera.js';
 import { lipPose, voiceCues } from '../timeline/dialogue.js';
 import { evaluateActor, evaluateCamera, fitClip, makeActor, makeCamera, makeScene,
-  openSpace, parseProject, sampleProject, sceneAt } from '../timeline/project.js';
+  openSpace, parseProject, sampleProject, sceneAt, visualStyleLabels } from '../timeline/project.js';
 
 const camera = globalThis.UmtoCamera;
 const load = value => parseProject(JSON.stringify(value), { animations: { idle: 'Idle', walk: 'Walk', wave: 'Wave', explain: 'Explain', smile: 'Smile', dialogue: 'Dialogue', 'prop-move': 'Move prop' } });
@@ -12,7 +12,7 @@ test('visual style is saved per character and legacy projects remain Premium Too
   const project = sampleProject();
   const actor = project.scenes[0].actors[0];
   assert.equal(evaluateActor(actor, 0).visualStyle, 'premium');
-  for (const style of ['premium', 'cinematic', 'clearLine', 'sundayComics', 'physicalComedy']) {
+  for (const style of Object.keys(visualStyleLabels)) {
     actor.visualStyle = style;
     const restored = load(project);
     assert.deepEqual(restored, project);
@@ -26,7 +26,11 @@ test('version 1 keeps the sample cast, trims, and tracked camera behavior', () =
   const scene = sampleProject().scenes[0];
   const oldCamera = { id: 'medium', kind: 'medium', start: 120, length: 120 };
   const old = { version: 1, frames: 240, motion: scene.actors[0].clips, camera: [oldCamera] };
-  assert.deepEqual(load(old), sampleProject());
+  // Version 1 used the vector courtyard and inferred the actor's ground.
+  const expected = sampleProject();
+  expected.scenes[0].set = 'village-courtyard';
+  delete expected.scenes[0].actors[0].y;
+  assert.deepEqual(load(old), expected);
   assert.equal(evaluateCamera(scene, 119, camera).kind, 'wide');
   assert.equal(evaluateCamera(scene, 120, camera).kind, 'medium');
 });

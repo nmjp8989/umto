@@ -45,23 +45,14 @@ function heldBeat(t,start,peak,release,end){
 }
 // The descent, forehead touch, and return share the same physical floor.
 function animationDuration(key){return key==='idle'?UmtoMotion.idleDuration:key==='mathaTek'?7.2:key==='walk'?1.2:3.6;}
-const bowGarments=new WeakMap();
 function drapeBowGarment(group,pitch,width,height,spine){
- let fabric=bowGarments.get(group);
- if(!fabric){
-  if(!pitch)return;
-  const garment=group.querySelector('[data-moving-garment]');
-  if(!garment)return;
-  const paths=[...garment.querySelectorAll('path')].map(path=>[path,path.getAttribute('d')]);
-  const marks=[...garment.querySelectorAll('circle,ellipse')].map(mark=>[mark,mark.getAttribute('cx'),mark.getAttribute('cy')]);
-  fabric={paths,marks,hem:Number(garment.dataset.clothHem),pitch:0};bowGarments.set(group,fabric);
- }
- if(pitch===fabric.pitch)return;
- fabric.pitch=pitch;
+ const garment=group.querySelector('[data-moving-garment]');
+ if(!garment||!pitch)return;
+ const hem=Number(garment.dataset.clothHem)||garmentTemplate().hem;
  // Blend the shoulder turn into the standing waist. A short hem also
  // needs this transition or the square top of the trousers is exposed.
  const waist=profileWaistY();
- const releaseY=Math.min(1490,fabric.hem-8);
+ const releaseY=Math.min(1490,hem-8);
  const offset=spine?rotateForMatha(spine.x,spine.y,-pitch):{x:0,y:0};
  const point=(x,y)=>{
   const weight=UmtoMotion.smooth((releaseY-y)/(releaseY-(spine?1120:1240)));
@@ -71,11 +62,7 @@ function drapeBowGarment(group,pitch,width,height,spine){
   return {x:627+(rotated.x-627-offset.x*(1-weight))/width,
    y:1450+(rotated.y-waist-offset.y*(1-weight))/height};
  };
- for(const [path,d] of fabric.paths)path.setAttribute('d',pitch?mapRigPath(d,point):d);
- for(const [mark,cx,cy] of fabric.marks){
-  const position=pitch?point(+cx,+cy):{x:cx,y:cy};
-  mark.setAttribute('cx',position.x);mark.setAttribute('cy',position.y);
- }
+ paintGarmentSurface(garment,point);
 }
 function poseBowLegClip(torso,pitch){
  const clip=torso.querySelector('[data-leg-occlusion]');
@@ -105,11 +92,11 @@ function poseProfileWaist(torso,pose){
  if(!group)return;
  const farArm=torso.querySelector('[data-far-arm-layer]');
  const width=bodyViewScale(),height=bodyHeight();
+ poseBodySurfaces(torso,pose);
  if(matha)paintMathaLegs(torso,matha);
  else if(group.hasAttribute('transform')||waistPitch)poseBowLegClip(torso,waistPitch);
  if(!waistLean&&!waistPitch&&!waistBreath&&!matha?.fold){
   if(group.hasAttribute('transform')){
-   drapeBowGarment(group,0,width,height);
    for(const arm of torso.querySelectorAll('[data-matha-socket]')){
     arm.setAttribute('transform',arm.dataset.mathaSocket);
     delete arm.dataset.mathaSocket;
@@ -351,7 +338,7 @@ function walkingStep(seconds,side,weight=1){
  const t=((seconds/1.2+(side===1?.5:0))%1+1)%1;
  const stance=t<.6,u=stance?t/.6:(t-.6)/.4,A=105;
  const step=UmtoMotion.stride(t,.6,A,artworkView()==='profileLeft'?35:55),forward=step.x*weight,lift=step.lift*weight;
- const down=746-lift,dist=Math.hypot(forward,down),upper=380,lower=366;
+ const down=747-lift,dist=Math.hypot(forward,down),upper=380,lower=366;
  const length=upper+lower,delta=dist-length;
  // A smooth maximum with a slight pre-bend avoids the straight-knee cusp.
  const stretch=(length+(delta+Math.hypot(delta,4))*.5+1.2)/length,U=upper*stretch,L=lower*stretch;
@@ -360,48 +347,7 @@ function walkingStep(seconds,side,weight=1){
  const footPitch=stance?0:-10*Math.sin(2*Math.PI*u)*Math.sin(Math.PI*u)*weight;
  return {t,stance,forward,lift,footPitch,kneeForward:upper*stretch*Math.sin(angle),kneeDown:upper*stretch*Math.cos(angle),down};
 }
-function poseWalkingGarment(seconds,root=document,weight=1){
- const groups=root.querySelectorAll('#torso [data-moving-garment]');
- const phase=seconds*Math.PI*2/1.2;
- const profile=artworkView()==='profileLeft';
- const kneeReach=profile?bodyHeight()*Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
- const material=fabricMaterial('garment');
- const length=garmentTemplate().hem;
- const flowing=garmentDesign().wovenSuit||state.fabricDrape!=='auto'||length>=1670||bottomProfile().skirt;
- const response=flowing?material.swing/65:1;
- const wave=flowing?phase-material.delay*Math.PI*2/1.2:phase;
- const sway=(flowing?22:12)*response*Math.sin(wave)*weight;
- const flutter=(flowing?8:5)*response*Math.sin(2*wave-.28)*weight;
- for(const group of groups){const hem=+group.dataset.clothHem||garmentTemplate().hem;
- const progress=y=>Math.max(0,Math.min(1,(y-1400)/Math.max(120,hem-1400)));
- // Let the leading edge drape over the advancing knee; keep the shoulder
- // and the back edge registered. Use the same map on fabric seams and trim.
- const clothX=(x,y)=>{
-  const q=progress(y),swing=sway*q+(x-627)*.035*q*weight*(1-Math.cos(phase*2));
-  const front=Math.max(0,Math.min(1,(690-x)/280));
-  const drape=profile?UmtoMotion.smooth((y-1450)/270)*front*kneeReach*.88:0;
-  return x+swing-drape;
- };
- const counts={M:2,L:2,H:1,V:1,C:6,Q:4,S:4,T:2,Z:0};
- for(const path of group.querySelectorAll('path')){
-  if(!path.dataset.restPath)path.dataset.restPath=path.getAttribute('d');
-  const tokens=UmtoMotion.tokens(path.dataset.restPath).slice();
-  let cmd='',i=0,x=627,y=1000;
-  for(let j=0;j<tokens.length;j++){
-   const token=tokens[j];if(/^[a-zA-Z]$/.test(token)){cmd=token;i=0;continue;}
-   const index=i++%(counts[cmd]||1);
-   if(cmd==='V'){y=+token;tokens[j]=String(y+flutter*progress(y));}
-   else if(cmd==='H'){x=+token;tokens[j]=String(clothX(x,y));}
-   else if(index%2===0){x=+token;y=Number(tokens[j+1]);tokens[j]=String(clothX(x,y));}
-   else tokens[j]=String(+token+flutter*progress(+token));
-  }
-  path.setAttribute('d',tokens.join(' '));
- }
- for(const el of group.querySelectorAll('circle,ellipse')){if(!el.dataset.restCx){el.dataset.restCx=el.getAttribute('cx');el.dataset.restCy=el.getAttribute('cy');}const x=+el.dataset.restCx,y=+el.dataset.restCy,q=progress(y);el.setAttribute('cx',clothX(x,y));el.setAttribute('cy',y+flutter*q);}
- }
-}
 function poseWalking(seconds,root=document,weight=1){
- poseWalkingGarment(seconds,root,weight);
  const view=artworkView(),waist=root.querySelector('#torso [data-fitted-waist]');
  const reach=waist&&useSideBodice(view)?bodyHeight()*Math.max(0,walkingStep(seconds,-1,weight).kneeForward,walkingStep(seconds,1,weight).kneeForward):0;
  const fit=waist?garmentWaistFit(view,seconds,weight,reach):null;
@@ -418,7 +364,8 @@ function poseWalking(seconds,root=document,weight=1){
   const legScale=Number(leg.dataset.legScale)||1;
   const sideView=artworkView()==='profileLeft';
   const reach=sideView?bodyHeight()*.92/(bodyViewScale()*legScale):.72;
-  const knee={x:restKnee+(front?8*stepDepth:turn*side*reach*g.kneeForward),y:g.kneeDown};
+  const load=g.stance?Math.sin(Math.PI*g.t/.6)**2*weight:0;
+  const knee={x:restKnee+(front?12*stepDepth-6*load:turn*side*reach*g.kneeForward),y:g.kneeDown};
   const foot={x:ankle+(front?0:turn*side*reach*g.forward),y:g.down};
   leg.querySelector('[data-leg-surface]').setAttribute('d',legOutline(profile,knee,foot,sideView));
   if(profile.length)leg.querySelector('[data-shorts]').setAttribute('d',shortsOutline(profile,knee));

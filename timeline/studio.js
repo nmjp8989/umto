@@ -162,7 +162,7 @@ function paintActor(character, sample) {
   api.withActor(actor, () => {
     const pose = api.reaction(implicitIdle ? 'idle' : sample.motion, poseTime);
     if (sample.mount) {
-      Object.assign(pose, { body: 0, waistLean: 0, waistBreath: 0 });
+      Object.assign(pose, { body: 0, waistLean: 0, waistBreath: 0, flow: null });
     } else if (sample.motion === 'walk') {
       api.walk(sample.seconds, node.scope);
     } else {
@@ -1632,7 +1632,7 @@ options(el('facing'), Object.entries(viewLabels));
 options(el('actor-facing'), Object.entries(viewLabels));
 el('open').disabled = true;
 render();
-rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=16', import.meta.url).href;
+rig.src = new URL('../index.html?missionBridge=native&assetGrid=1&timeline=17', import.meta.url).href;
 try {
   await window.UmtoNativeCharacterPlayer.open(rig);
   const doc = rig.contentDocument;

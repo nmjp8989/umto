@@ -27,7 +27,9 @@ assert.equal(walkingDistance(actor,620),2520);
 assert.ok(Math.abs(walkingDistance(actor,650)-2436)<1e-8);
 assert.equal(actorPosition(actor,400,undefined,true).x,560);
 assert.equal(evaluateActor(actor,400,true).x,560);
-assert.equal(actorPosition(actor,400).x,1195);
+// On a fixed set the actor interpolates to the bounded destination over the full clip.
+assert.equal(actorPosition(actor,400).x,560+(1195-560)*390/600);
+assert.equal(actorPosition(actor,610).x,1195);
 assert.equal(autoScrollWalk({...actor.clips[0],to:{x:700,y:605}}),false);
 const initial=actor.y;
 shiftGround(scene,market,sets['raster-transit-carriage'],y=>Math.min(690,Math.max(365,y)));

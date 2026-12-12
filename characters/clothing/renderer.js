@@ -124,11 +124,10 @@ function garmentWaistFit(view=artworkView(),seconds=0,weight=1,kneeReach=0){
  const profile=useSideBodice(view),project=bodySurfaceProjection(view),h=t.hem;
  const half=218+t.flare;
  const cut=profile?sideGarmentCut(t,state.shirt):{front:627-half,back:627+half};
- const phase=seconds*Math.PI*2/1.2,sway=12*Math.sin(phase)*weight;
- const progress=UmtoMotion.clamp((h-1400)/Math.max(120,h-1400));
- const swing=x=>x+progress*(sway+(x-627)*.035*weight*(1-Math.cos(phase*2)))
-  -UmtoMotion.smooth((h-1450)/270)*UmtoMotion.clamp((690-x)/280)*kneeReach*.78;
- const y=h+5*Math.sin(phase*2)*weight*progress;
+ // Short hems are stitched to the hip. Only let a raised knee carry
+ // the profile hem forward; the free cloth starts below this seam.
+ const swing=x=>x-UmtoMotion.smooth((h-1450)/270)*UmtoMotion.clamp((690-x)/280)*kneeReach*.88;
+ const y=h;
  const a=swing(project(cut.front,h))+4,b=swing(project(cut.back,h))-4;
  return {a,b,y,center:swing(project(627,h)),profile};
 }

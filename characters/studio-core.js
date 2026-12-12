@@ -134,11 +134,14 @@ function chunniPoint(x,y,pose={},bodyOffset=0,view=artworkView(),project=bodySur
  const movingX=627+dx*cos-dy*sin+(pose.x||0);
  const movingY=pivot+dx*sin+dy*cos+(pose.y||0);
  const bodyScale=bodyViewScale(view);
- let fixedY=2239.36+(sourceY-2239.36)*bodyHeight()+bodyOffset;
+ // The head border and the shoulder panel share the same rib motion.
+ const baseX=project(sourceX,sourceY);
+ const rib=pose.flow&&!pose.waistPitch?torsoDisplacement(pose.flow,baseX,sourceY,useSideBodice(view)):{x:0,y:0};
+ let fixedY=2239.36+(sourceY+rib.y-2239.36)*bodyHeight()+bodyOffset;
  const awayFromWaist=fixedY-bodyOffset-profileWaistY();
  const ribLift=awayFromWaist*(pose.waistBreath||0);
  const torsoScale=1+(pose.waistBreath||0);
- let fixedX=627+(project(sourceX,sourceY)-627)*bodyScale/torsoScale+
+ let fixedX=627+(baseX+rib.x-627)*bodyScale/torsoScale+
   (pose.waistLean||0)*awayFromWaist;
  fixedY+=ribLift;
  const soft=usesSoftChunni(),material=soft?fabricMaterial('chunni'):null;
@@ -795,6 +798,15 @@ function reactionHeadTransform(p,id){
  return transform+` translate(${627+Math.sin(radians)*depth} 0) scale(${Math.cos(radians)} 1) translate(-627 0)`;
 }
 function reactionPose(key,seconds,period=3.6,release=3){
+ const pose=sampleCharacterPose(key,seconds,period,release);
+ const duration=['walk','idle','mathaTek'].includes(key)?animationDuration(key):period;
+ pose.flow=UmtoMotion.bodyDynamics(key,seconds,duration,pose,fabricMaterial('garment').delay);
+ // Small accents are taken up by the ribs. Translating the complete rig
+ // would lift the planted soles whenever a character laughs or speaks.
+ if(pose.flow&&!isFloorPosture(key))pose.body=0;
+ return pose;
+}
+function sampleCharacterPose(key,seconds,period,release){
  if(key==='idle'){
   const motion=UmtoMotion.idleMotion(seconds),pivot=bodyHeadPivot(),waist=profileWaistY();
   const waistLean=.020*motion.sway,waistBreath=.016*motion.breath-.005;
@@ -813,6 +825,8 @@ function reactionPose(key,seconds,period=3.6,release=3){
  if(key==='walk'){
   const step=Math.cos(seconds*Math.PI*4/1.2);
   pose.waistBreath=-.012*step;
+  // Shift the chest over the stance foot while the opposite leg swings.
+  pose.waistLean=artworkView()==='profileLeft'?.012:.032*Math.sin(seconds*Math.PI*2/1.2-.4);
   pose.headFlex=-.005*Math.cos((seconds-.07)*Math.PI*4/1.2);
   pose.y-=2.5*(1-step);
   pose.mouth='smile';

@@ -252,7 +252,7 @@ function floorRigSvg(pose,view){
  };
  const filter=bodyInkDefs();
  const skirt=bottomProfile().skirt?bodySurfaceSvg(bottomSkirtSvg(),view,mapY,lapShift):'';
- const arm=side=>profileArmSvg(side,view);
+ const arm=side=>`<g data-scapula="${side}">${profileArmSvg(side,view)}</g>`;
  const farArm=turn?`<g data-far-arm-layer>${arm(far)}</g>`:'';
  const garment=bodySurfaceSvg((useSideBodice(view)?leftProfileBodiceSvg():garmentBodiceSvg())+(typeof necklaceSvg==='function'?necklaceSvg(useSideBodice(view)):'')+shoulderChunniSvg(view),view,mapY,lapShift);
  return filter+`<g data-body-rig="1" data-floor-posture="${pose}" data-garment="${Object.hasOwn(WARDROBE,state.shirt)?state.shirt:'crew'}" transform="translate(37.62 0) scale(.94 1)">
@@ -276,7 +276,7 @@ function bodyRigSvg(pose=state.pose,view=artworkView(),full=state.framing==='ful
  // animation joints inside this placement so gestures rotate at the shoulder.
  const sideCut=useSideBodice(view);
  const bodice=sideCut?leftProfileBodiceSvg():garmentBodiceSvg();
- const arm=side=>profileArmSvg(side,view);
+ const arm=side=>`<g data-scapula="${side}">${profileArmSvg(side,view)}</g>`;
  // This bridge stays INSIDE the thighs. The old oversized, independently
  // projected pelvis protruded past them and made a diagonal notch under every shirt.
  const hip=bodyBottomProfile(view).hip,centre=bodyCameraX(627,turn);

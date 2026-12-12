@@ -97,3 +97,73 @@ function settleChunniOnFloor(x,y,side){
  const rest=52*Math.tanh((y-threshold)/52);
  return {x:x+side*(y-threshold-rest)*.8,y:threshold+rest};
 }
+
+// Geometry is bound once per rendered outfit, never to a mutable animation
+// frame. A replacement actor or outfit gets a separate binding automatically.
+const garmentBindings=new WeakMap();
+function paintGarmentSurface(group,project){
+ let binding=garmentBindings.get(group);
+ if(!binding){
+  if(!project)return;
+  const paths=[...group.querySelectorAll('path[d]')].map(path=>[path,path.getAttribute('d')]);
+  const marks=[...group.querySelectorAll('circle,ellipse')].map(mark=>[mark,mark.getAttribute('cx'),mark.getAttribute('cy')]);
+  binding={paths,marks,active:false};
+  garmentBindings.set(group,binding);
+ }
+ if(!project&&!binding.active)return;
+ binding.active=!!project;
+ for(const [path,source] of binding.paths)UmtoMotion.attr(path,'d',project?mapRigPath(source,project):source);
+ for(const [mark,x,y] of binding.marks){
+  const point=project?project(+x,+y):{x,y};
+  UmtoMotion.attr(mark,'cx',point.x);UmtoMotion.attr(mark,'cy',point.y);
+ }
+}
+
+// A chest displacement fades at the neck and waistband. The outer shoulder
+// and the sleeve socket use the same elevation. Fabric below the waist has
+// its own response according to mass, free length and distance from the seam.
+function torsoDisplacement(flow,x,y,profile){
+ const rib=UmtoMotion.smooth((y-960)/200)*UmtoMotion.smooth((1420-y)/240);
+ const shoulder=UmtoMotion.smooth((y-949)/100)*UmtoMotion.smooth((1340-y)/200);
+ const across=UmtoMotion.clamp((x-627)/260,-1,1);
+ return {
+  x:rib*(flow.curve*(profile?.42:1)+(x-627)*flow.ribs),
+  y:shoulder*(flow.roll*across-flow.rise)
+ };
+}
+function poseBodySurfaces(torso,pose){
+ const {flow,waistPitch}=pose;
+ const profile=useSideBodice(artworkView());
+ const active=flow&&!waistPitch&&!pose.matha;
+ for(const mount of torso.querySelectorAll('[data-scapula]')){
+  if(!active){mount.removeAttribute('transform');continue;}
+  const side=Number(mount.dataset.scapula);
+  const x=profile?627:bodyCameraX(shoulderSocketX(side),cameraDirections[artworkView()]||0);
+  const offset=torsoDisplacement(flow,x,BODY_RIG.shoulderY+48,profile);
+  UmtoMotion.attr(mount,'transform',`translate(${offset.x} ${offset.y})`);
+ }
+ const groups=torso.querySelectorAll('[data-moving-garment]');
+ if(!active){
+  for(const group of groups)paintGarmentSurface(group,null);
+  return;
+ }
+ const material=fabricMaterial('garment'),seated=!!torso.querySelector('[data-floor-posture]');
+ const gait=flow.gait!==null;
+ const reach=gait&&profile?bodyHeight()*Math.max(0,...[-1,1].map(side=>walkingStep(flow.gait,side,flow.stride).kneeForward)):0;
+ for(const group of groups){
+  const hem=Number(group.dataset.clothHem)||garmentTemplate().hem;
+  const length=UmtoMotion.smooth((hem-1430)/530);
+  const drape=(seated?.22:1)*length*material.swing/65;
+  const legLayer=!group.closest('[data-upper-body]');
+  const map=(x,y)=>{
+   const rib=legLayer?{x:0,y:0}:torsoDisplacement(flow,x,y,profile);
+   const free=UmtoMotion.smooth((y-1420)/Math.max(130,hem-1420));
+   const bias=UmtoMotion.clamp((x-627)/310,-1,1);
+   const knee=reach*UmtoMotion.smooth((y-1450)/270)*UmtoMotion.clamp((690-x)/280)*.88;
+   const wave=free*drape*(flow.follow*26+flow.flutter*(1-free)*12);
+   const lift=free*drape*(flow.flutter*(gait?9:4)+bias*flow.follow*6);
+   return {x:x+rib.x+wave-knee,y:y+rib.y+lift};
+  };
+  paintGarmentSurface(group,map);
+ }
+}
