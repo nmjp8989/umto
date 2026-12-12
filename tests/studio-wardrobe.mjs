@@ -37,8 +37,8 @@ test('Peaked wrap hides the haircut while grooming combinations remain independe
 });
 
 test('New pleats remain fixed while beard tips follow speech',()=>{
-  const styles=['sikhLong','sikhRinglets','fork','square','rolled','sikhLong'];
-  for(const [i,headwear] of ['patialaDastaar','dumalla','parnaCasual','parnaTail','keskiCross','keskiRaised'].entries()){
+  const styles=['sikhLong','sikhRinglets','fork','square','rolled','sikhLong','pointed','wide','wavy'];
+  for(const [i,headwear] of ['patialaDastaar','dumalla','parnaCasual','parnaTail','keskiCross','keskiRaised','vPagg','golPagg','shahiPagg'].entries()){
     const {root,pose}=character(new Scene(),{...UmtoMalkiat.changes,build:1,faceWidth:1,noseWidth:1,beardLength:1,headwear,beard:styles[i]});
     const band=root.getObjectByName('Pleat 0').geometry.attributes.position.array;
     const hair=root.getObjectByName('beard layers').geometry.attributes.position.array;

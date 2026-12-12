@@ -1,4 +1,4 @@
-import {hasProfile,wrappedStyle} from './wraps.js';
+import {hasProfile,wrappedStyle} from './wraps.js?v=12';
 import {haircut,dastar,styledMoustache} from './grooming.js';
 import {portrait,jhumka} from './portrait.js?v=8';
 import {coiffure,chunni} from './drape.js?v=8';
@@ -135,7 +135,7 @@ function skinMotion(face,c){
 function facialHair(head,c){
   const jaw=group(head,'jaw',0,-.48,0),color=c.beardColour;
   const movements=[];
-  const lengths={sikhLong:1.62,sikhRinglets:1.29,fork:1.32,square:.89,rolled:.57};
+  const lengths={pointed:1.36,wide:1.04,wavy:1.44,sikhLong:1.62,sikhRinglets:1.29,fork:1.32,square:.89,rolled:.57};
   const full=Object.hasOwn(lengths,c.beard)||['tapered','bushyReference','rounded'].includes(c.beard);
   if(full){
     const beard=group(jaw,c.beard);
@@ -152,6 +152,12 @@ function facialHair(head,c){
       if(c.beard==='rounded')p[0]*=1-.23*(1-t)**2;
       // Shape the free ends only. The mouth and temple anchors stay shared.
       const tip=1-T.MathUtils.smoothstep(t,.07,.59);
+      if(c.beard==='pointed')p[0]*=1-.81*(1-t)**1.25;
+      if(c.beard==='wide')p[0]*=1+.39*tip;
+      if(c.beard==='wavy'){
+        p[0]+=.082*Math.sin(17*t+u)*tip;
+        p[2]+=.072*Math.cos(17*t+u)*tip;
+      }
       if(c.beard==='square'){
         p[0]*=1+.48*tip;
         p[1]+=.26*Math.max(0,(-p[1]-.89)/.4);

@@ -3,7 +3,7 @@ import {builds} from './builds.js?v=8';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=11';
+import {character} from './body.js?v=12';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys} from './identities.js';
