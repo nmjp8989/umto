@@ -10,7 +10,7 @@
  const back=document.createElementNS(NS,'g'),front=document.createElementNS(NS,'g'),guides=document.createElementNS(NS,'g');
  back.id='scenePropsBack';front.id='scenePropsFront';guides.id='scenePropGuides';guides.setAttribute('pointer-events','none');
  sceneCanvas.insertBefore(back,document.getElementById('sceneActors'));sceneCanvas.append(front,guides);
- const panel=document.createElement('section');panel.className='prop-panel';panel.innerHTML='<h3>Props & furniture</h3><p class="scene-note">Add an object, then drag it. Drop a cup onto any free hand—even when sitting—or drop a character onto a seat.</p><div id="propPicker" class="prop-picker"></div><div id="propInspector"></div><p id="propStatus" class="scene-note" role="status">Choose a prop to get started.</p>';
+ const panel=document.createElement('section');panel.className='prop-panel';panel.innerHTML='<h3>Props & furniture</h3><p class="scene-note">Add an object, then drag it. Try adding a counter and an apple. Select the apple, choose Pick up, then Take a bite or Put down on.</p><div id="propPicker" class="prop-picker"></div><div id="propInspector"></div><p id="propStatus" class="scene-note" role="status">Choose a prop to get started.</p>';
  scenePanel.insertBefore(panel,scenePanel.querySelector('.scene-controls'));
  const css=document.createElement('style');css.textContent='.prop-panel{margin:18px 0;padding-top:10px;border-top:1px solid #ddd}.prop-picker{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.prop-picker button,.prop-panel button,.prop-panel select{background:#fff;border:1px solid #ccd5da;border-radius:9px;padding:8px;font-size:12px}.prop-picker svg{width:100%;height:55px;display:block}.prop-inspector{background:#f1f5f4;border-radius:12px;padding:12px;margin-top:12px;display:grid;gap:8px}.prop-inspector label{font-size:12px;display:grid;gap:5px}.prop-inspector select{width:100%}.prop-actions{display:flex;gap:6px;flex-wrap:wrap}#sceneCanvas{touch-action:none}#sceneCanvas [data-entity]{cursor:grab}#sceneCanvas [data-entity]:active{cursor:grabbing}.prop-panel button:focus-visible{outline:3px solid #2476de}';document.head.append(css);
  const status=t=>document.getElementById('propStatus').textContent=t;
@@ -28,18 +28,19 @@
  function normalize(){
   const ids=new Set();for(const a of scene.cast){if(!a.entityId||ids.has(a.entityId))a.entityId=uid();ids.add(a.entityId);actors[a.entityId]||={};}
   const entities=all();for(const [id,o] of Object.entries(objects)){
-   try{if(o.parent){if(ids.has(o.parent.entity)){if(!['leftHand','rightHand','shoulder'].includes(o.parent.anchor))throw Error('anchor');}else{A.world(entities,id);}}}catch{o.parent=null;o.transform=validMatrix(o.transform)?o.transform:[1,0,0,1,640,650];}
+   try{if(o.parent){if(ids.has(o.parent.entity)){if(!['leftHand','rightHand','bothHands','shoulder'].includes(o.parent.anchor))throw Error('anchor');}else{A.world(entities,id);}}}catch{o.parent=null;o.transform=validMatrix(o.transform)?o.transform:[1,0,0,1,640,650];}
   }
   for(const id of Object.keys(actors))if(!ids.has(id))delete actors[id];
   for(const [id,parent] of Object.entries(seats))if(!ids.has(id)||!objects[parent]?.anchors?.seat)delete seats[id];
  }
  function loadLocation(){
   if(active===scene.location)return;
+  daily=passing=drinking=moving=null;
   save();active=scene.location;loading=true;selected=null;guides.replaceChildren();
   const w=worlds[active];objects={};actors={};seats={};
   if(w){
    if(Array.isArray(w.cast)&&w.cast.length&&w.cast.length<=4){const cast=w.cast.filter(a=>a&&a.appearance&&sceneActions[a.action]&&Object.hasOwn(cameraDirections,a.view)).map((a,i)=>{const fresh=newSceneActor(a.id,i);for(const [k,v] of Object.entries(a.appearance))if(Object.hasOwn(freshCharacterDefaults,k)&&typeof v===typeof freshCharacterDefaults[k])fresh.appearance[k]=v;return {...fresh,entityId:typeof a.entityId==='string'?a.entityId:uid(),view:a.view,action:a.action,position:Math.max(0,Math.min(100,Number(a.position)||50))};});if(cast.length)scene.cast=cast;}
-   for(const [id,o] of Object.entries(w.objects||{}))if(assets[o.asset]&&validMatrix(o.transform))objects[id]={id,asset:o.asset,transform:o.transform,parent:o.parent&&typeof o.parent.entity==='string'?o.parent:null,anchors:metadata(o.asset)};
+   for(const [id,o] of Object.entries(w.objects||{}))if(assets[o.asset]&&validMatrix(o.transform))objects[id]={id,asset:o.asset,open:!!o.open,bitten:!!o.bitten,transform:o.transform,parent:o.parent&&typeof o.parent.entity==='string'?o.parent:null,anchors:metadata(o.asset)};
    for(const a of scene.cast){const old=w.actors?.[actorId(a)]||{};actors[a.entityId]={x:Number.isFinite(old.x)?old.x:null,y:Number.isFinite(old.y)?old.y:null,standing:old.standing&&typeof old.standing.view==='string'&&typeof old.standing.action==='string'?old.standing:null};}
    seats=w.seats&&typeof w.seats==='object'?w.seats:{};
   }else{scene.cast=scene.cast.map(a=>({...a,entityId:uid()}));}
@@ -53,6 +54,11 @@
  }renderObjects();}
  function renderObjects(seconds=scene.elapsed){for(const o of Object.values(objects)){
   const g=sceneCanvas.querySelector('[data-entity="'+o.id+'"]');if(!g)continue;g.setAttribute('transform',transform(world(o.id)));
+  if(o.asset==='door'&&daily?.id!==o.id)g.querySelector('[data-leaf]').setAttribute('transform',doorTransform(+!!o.open));
+  if(o.asset==='apple'){
+   g.querySelector('[data-whole]').setAttribute('display',o.bitten?'none':'inline');
+   g.querySelector('[data-bitten]').setAttribute('display',o.bitten?'inline':'none');
+  }
   if(isVehicle(o.asset)&&(scene.playing||moving?.prop===o.id)&&Object.values(seats).includes(o.id))for(const el of g.querySelectorAll('[data-wheel-spoke]'))el.setAttribute('transform',`rotate(${(moving?performance.now()/1000:seconds)*240} ${el.dataset.cx||(el.dataset.wheelSpoke==='rear'?-135:135)} ${el.dataset.cy||-35})`);
  }selection();}
  function selection(){guides.replaceChildren();if(!selected)return;const node=sceneCanvas.querySelector('[data-entity="'+selected+'"]');if(!node)return;
@@ -61,20 +67,23 @@
  function detach(id){const e=all();try{A.detach(e,id);}catch{objects[id].parent=null;}drawObjects();save();inspect();}
  function compatible(id,parent,anchor){
   const o=objects[id];if(!o||id===parent)return false;
-  if(objects[parent]){const rule=assets[objects[parent].asset].anchors[anchor];return !!rule&&assets[o.asset].tags.some(t=>rule.accepts.includes(t))&&Object.values(objects).filter(p=>p.id!==id&&p.parent?.entity===parent&&p.parent.anchor===anchor).length<rule.capacity;}
+  if(objects[parent]){const rule=assets[objects[parent].asset].anchors[anchor];return !!rule&&(anchor!=='surface'||slots(id,parent).length>0)&&assets[o.asset].tags.some(t=>rule.accepts.includes(t))&&Object.values(objects).filter(p=>p.id!==id&&p.parent?.entity===parent&&p.parent.anchor===anchor).length<rule.capacity;}
+  if(!scene.cast.some(a=>a.entityId===parent))return false;
+  if(both(o))return anchor==='bothHands'&&free(parent,anchor,id);
+  if(isHand(anchor)&&!free(parent,anchor,id))return false;
   return assets[o.asset].tags.includes('handheld')&&['leftHand','rightHand',...(assets[o.asset].tags.includes('wearable')?['shoulder']:[])].includes(anchor)&&!Object.values(objects).some(p=>p.id!==id&&p.parent?.entity===parent&&p.parent.anchor===anchor);
  }
  function snap(id,parent,anchor){
   A.attach(all(),id,parent,anchor);
   const o=objects[id],grip=assets[o.asset].grip;
-  if(grip&&['leftHand','rightHand'].includes(anchor)){
+  if(grip&&isHand(anchor)){
    o.transform[4]=-grip[0];o.transform[5]=-grip[1];
   }
  }
  function attach(id,parent,anchor){
   updateAnchors();if(!compatible(id,parent,anchor)){status('That attachment point is unavailable.');return false;}
-  try{snap(id,parent,anchor);if(objects[parent]?.asset==='table'){
-   const siblings=Object.values(objects).filter(o=>o.id!==id&&o.parent?.entity===parent);objects[id].transform[4]=[-90,-30,30,90][siblings.length%4];
+  try{snap(id,parent,anchor);if(anchor==='surface'){
+   objects[id].transform[4]=slots(id,parent)[0]??0;
   }paintScene(scene.elapsed);drawObjects();save();inspect();status('Attached. The object follows its attachment point.');return true;}catch(e){status(e.message);return false;}
  }
  function seatAvailable(actor,prop){
@@ -108,7 +117,21 @@
   for(const [actor,p] of Object.entries({...seats}))if(p===id)stand(actor);
   delete objects[id];selected=null;rebuildSceneCast();drawSceneCastControls();drawObjects();save();inspect();
  }
- function add(asset){pauseScene();const id=uid();objects[id]={id,asset,transform:[1,0,0,1,520+(Object.keys(objects).length%4)*80,assets[asset].tags.includes('handheld')?570:700],parent:null,anchors:metadata(asset)};selected=id;drawObjects();save();inspect();status('Drag '+assets[asset].label.toLowerCase()+' or choose an attachment below.');return id;}
+ function add(asset){
+  pauseScene();
+  const id=uid(),first=scene.nodes[0];
+  let x=520+(Object.keys(objects).length%4)*80,y=assets[asset].tags.includes('handheld')?570:700;
+  if(first&&['door','counter','apple'].includes(asset)){
+   const joint=rig.shoulder(sceneCanvas,first,1);
+   if(asset==='door'){x=joint.x+56;y=joint.y+273}
+   if(asset==='counter'){x=joint.x+111;y=joint.y+285}
+   if(asset==='apple'){x=joint.x+23;y=joint.y+65}
+  }
+  if(first&&asset==='tray'){
+   const m=trayPose(first,scene.cast[0]);x=m[4];y=m[5]+32;
+  }
+  objects[id]={id,asset,transform:[1,0,0,1,x,y],parent:null,anchors:metadata(asset)};
+  selected=id;drawObjects();save();inspect();status('Drag '+assets[asset].label.toLowerCase()+' or choose an attachment below.');return id;}
  for(const [id,asset] of Object.entries(assets)){const b=document.createElement('button');b.type='button';b.innerHTML=asset.svg+'<span></span>';b.querySelector('span').textContent=asset.label;b.onclick=()=>add(id);document.getElementById('propPicker').append(b);}
  function inspect(){
   const root=document.getElementById('propInspector');root.replaceChildren();if(!selected)return;
@@ -116,11 +139,25 @@
   const card=document.createElement('div');card.className='prop-inspector';const title=document.createElement('strong');title.textContent=o?assets[o.asset].label:'Character '+(scene.cast.indexOf(actor)+1);card.append(title);
   const buttons=document.createElement('div');buttons.className='prop-actions';
   const button=(text,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;buttons.append(b);};
-  const chooser=(label,entries,fn)=>{const wrap=document.createElement('label');wrap.textContent=label;const s=document.createElement('select');s.add(new Option('Choose…',''));for(const [v,t] of entries)s.add(new Option(t,v));s.onchange=()=>{if(s.value)fn(s.value);};wrap.append(s);card.append(wrap);};
+  const chooser=(label,entries,fn)=>{const wrap=document.createElement('label');wrap.textContent=label;const s=document.createElement('select');s.add(new Option('Choose…',''));for(const [v,t] of entries)s.add(new Option(t,v));s.onchange=()=>{if(s.value)fn(s.value);s.value='';};wrap.append(s);card.append(wrap);};
   if(o){
-   const entries=[];for(const [i,a] of scene.cast.entries())for(const anchor of ['leftHand','rightHand','shoulder'])if(compatible(o.id,actorId(a),anchor))entries.push([actorId(a)+'|'+anchor,`Character ${i+1} · ${anchor.replace(/([A-Z])/g,' $1').toLowerCase()}`]);
+   const entries=[];for(const [i,a] of scene.cast.entries())for(const anchor of ['leftHand','rightHand','bothHands','shoulder'])if(compatible(o.id,actorId(a),anchor))entries.push([actorId(a)+'|'+anchor,`Character ${i+1} · ${anchor.replace(/([A-Z])/g,' $1').toLowerCase()}`]);
    for(const p of Object.values(objects))for(const anchor of Object.keys(p.anchors))if(compatible(o.id,p.id,anchor))entries.push([p.id+'|'+anchor,assets[p.asset].label+' · '+anchor]);
    if(entries.length)chooser('Attach to',entries,v=>attach(o.id,...v.split('|')));
+   const handEntries=entries.filter(([v])=>isHand(v.split('|')[1]));
+   if((!o.parent||o.parent.anchor==='surface')&&handEntries.length)chooser('Pick up',handEntries,v=>action('pick',o.id,...v.split('|')));
+   if(isHand(o.parent?.anchor)){
+    const surfaces=entries.filter(([v])=>v.endsWith('|surface'));
+    if(surfaces.length)chooser('Put down on',surfaces,v=>action('place',o.id,o.parent.entity,o.parent.anchor,v.split('|')[0]));
+    if(o.asset==='apple'&&!o.bitten)button('Take a bite',()=>action('eat',o.id,o.parent.entity,o.parent.anchor));
+   }
+   if(o.asset==='door'){
+    const choices=[];
+    scene.cast.forEach((a,i)=>['leftHand','rightHand'].forEach(h=>{
+     if(free(actorId(a),h))choices.push([a.entityId+'|'+h,'Character '+(i+1)+' · '+(h==='leftHand'?'left':'right')+' hand']);
+    }));
+    chooser(o.open?'Close door':'Open door',choices,v=>action('door',o.id,...v.split('|')));
+   }
    if(o.parent){const p=document.createElement('small');p.textContent='Attached to '+o.parent.anchor;card.append(p);button('Detach',()=>detach(o.id));}
    if(o.anchors.seat){for(const [i,a] of scene.cast.entries())if(seatAvailable(actorId(a),o.id))button((isVehicle(o.asset)?'Ride with':'Seat')+' character '+(i+1),()=>sit(actorId(a),o.id));}
    if(o.parent&&['leftHand','rightHand'].includes(o.parent.anchor)){
@@ -143,6 +180,12 @@
   if(!sceneCanvas.getScreenCTM())return;
   scene.nodes.forEach((node,i)=>{const actor=scene.cast[i],id=actorId(actor);actors[id]||={};const anchors={};
    for(const [name,side] of [['leftHand',-1],['rightHand',1]]){const wrist=node.svg.querySelector(`[data-rig-arm="${side}"] [data-rig-wrist]`);if(wrist){const p=point(wrist,0,40);anchors[name]=[1,0,0,1,p.x,p.y];}}
+   // During a two-hand lift the wrists leave the resting carry position.
+   // Follow their midpoint so the tray stays level through the contact frame.
+   if(anchors.leftHand&&anchors.rightHand){
+    const l=anchors.leftHand,r=anchors.rightHand;
+    anchors.bothHands=[trayScale(actor),0,0,1,(l[4]+r[4])/2,(l[5]+r[5])/2];
+   }
    const shoulder=point(node.svg,820,1030);anchors.shoulder=[1,0,0,1,shoulder.x,shoulder.y];actors[id].anchors=anchors;
   });
  }
@@ -156,11 +199,125 @@
   return [shoulder*180/Math.PI,elbow*180/Math.PI,-(shoulder+elbow)*180/Math.PI];
  }
  let drinking=null,moving=null,animation=0;
+ // A surface action changes the parent at contact. Until then, the original
+ // attachment keeps moving with its own surface or wrist.
+ const rig=UmtoInteraction;
+ let daily=null;
+ const both=o=>assets[o.asset].tags.includes('twoHands');
+ const isHand=s=>['leftHand','rightHand','bothHands'].includes(s);
+ function free(actor,hand,except){
+  return !Object.values(objects).some(p=>p.id!==except&&p.parent?.entity===actor&&isHand(p.parent.anchor)&&
+   (hand==='bothHands'||p.parent.anchor==='bothHands'||p.parent.anchor===hand));
+ }
+ function slots(id,parent){
+  const used=Object.values(objects).filter(o=>o.id!==id&&o.parent?.entity===parent);
+  const offsets=objects[parent].asset==='counter'?[-88,0,88]:[-90,-30,30,90];
+  return offsets.filter(x=>!used.some(o=>Math.abs(o.transform[4]-x)<(both(o)||both(objects[id])?104:40)));
+ }
+ function trayScale(actor){
+  if(actor.view.startsWith('profile'))return .58;
+  return actor.view==='front'?1:.82;
+ }
+ function trayPose(node,actor){
+  const l=rig.shoulder(sceneCanvas,node,-1),r=rig.shoulder(sceneCanvas,node,1);
+  const profile=actor.view.startsWith('profile'),dir=actor.view.toLowerCase().includes('right')?1:-1;
+  const scale=trayScale(actor);
+  return [scale,0,0,1,(l.x+r.x)/2+(profile?dir*42:actor.view==='front'?0:dir*14),(l.y+r.y)/2+.48*r.radius];
+ }
+ function hands(node,actor,anchor,target,amount,closed){
+  if(amount<=0)return;
+  const scale=trayScale(actor);
+  for(const side of anchor==='bothHands'?[-1,1]:[anchor==='leftHand'?-1:1]){
+   const origin=rig.hand(sceneCanvas,node,side);
+   const dx=anchor==='bothHands'?side*66*scale:0;
+   const goal=rig.move(origin,{x:target.x+dx,y:target.y},amount,5);
+   sceneWithState(actor,()=>rig.reach(sceneCanvas,node,side,goal,actor.view.startsWith('profile')?1:-1,closed));
+  }
+ }
+ function handle(o,open){
+  const m=world(o.id);
+  return {x:m[4]-71+76*open,y:m[5]-235};
+ }
+ function action(kind,id,actorId,anchor,table){
+  const o=objects[id],i=scene.cast.findIndex(a=>a.entityId===actorId),node=scene.nodes[i],actor=scene.cast[i];
+  if(!o||!node||!isHand(anchor))return false;
+  if(daily||passing||drinking||moving){status('Let the current action finish first.');return false}
+  if(!['door','eat'].includes(kind)&&both(o)&&actor.view!=='front'){status('Face forward to pick up or set down a wide tray.');return false}
+  const held=o.parent?.entity===actorId&&o.parent.anchor===anchor;
+  const grip=assets[o.asset].grip||[0,0];
+  const joint=rig.shoulder(sceneCanvas,node,anchor==='leftHand'?-1:1);
+  let target,slot;
+  if(kind==='pick'){
+   if((o.parent&&o.parent.anchor!=='surface')||!compatible(id,actorId,anchor))return false;
+   const m=world(id);target={x:m[4]+grip[0],y:m[5]+grip[1]};
+  }else if(kind==='place'){
+   if(!held||!objects[table]||!compatible(id,table,'surface'))return false;
+   const m=A.multiply(world(table),objects[table].anchors.surface);
+   const x=both(o)?trayPose(node,actor)[4]:joint.x;
+   slot=slots(id,table).sort((a,b)=>Math.abs(m[4]+a-x)-Math.abs(m[4]+b-x))[0];
+   if(slot===undefined){status('Make space on the surface first.');return false}
+   target={x:m[4]+slot+grip[0],y:m[5]+grip[1]};
+  }else if(kind==='door'){
+   if(o.asset!=='door'||anchor==='bothHands'||!free(actorId,anchor))return false;
+   target=handle(o,+!!o.open);
+  }else if(kind==='eat'){
+   if(!held||o.asset!=='apple'||o.bitten)return false;
+  }else return false;
+  if(target){
+   const targets=kind==='door'?[target,handle(o,+!o.open)]:[target];
+   for(const side of both(o)?[-1,1]:[anchor==='leftHand'?-1:1]){
+    const s=rig.shoulder(sceneCanvas,node,side);
+    const dx=both(o)?side*66*trayScale(actor):0;
+    if(targets.some(p=>Math.hypot(p.x+dx-s.x,p.y-s.y-9)>s.radius)){
+     status('Out of reach. Move the object closer to the hand or choose a higher surface.');return false;
+    }
+   }
+  }
+  pauseScene();
+  daily={kind,id,actor,node,anchor,table,slot,target,source:o.parent,start:performance.now(),done:false};
+  status('Playing action…');animate();return true;
+ }
+ function poseDaily(){
+  const d=daily,{kind,id,actor,node,anchor,table,slot,target}=d,o=objects[id];
+  const u=Math.min(1,(performance.now()-d.start)/(kind==='eat'?2200:1650));
+  const phase=(a,b)=>rig.phase(u,a,b);
+  if(!o||!scene.nodes.includes(node)||o.parent!==d.source||
+     (kind==='place'&&!d.done&&(!objects[table]||!slots(id,table).includes(slot)))||
+     (table&&!objects[table])||!free(actor.entityId,anchor,id)){
+   daily=null;status('Action interrupted.');return;
+  }
+  const el=sceneCanvas.querySelector('[data-entity="'+id+'"]');
+  if(kind==='door'){
+   const open=o.open?1-phase(.27,.73):phase(.27,.73);
+   el.querySelector('[data-leaf]').setAttribute('transform',doorTransform(open));
+   hands(node,actor,anchor,handle(o,open),phase(0,.27)-phase(.73,1),u>.22&&u<.78);
+   if(u===1)o.open=!o.open;
+  }else if(kind==='eat'){
+   sceneWithState(actor,()=>{
+    const p=reactionPose('idle',u*2.2);
+    Object.assign(p,UmtoMotion.speechPose(['closed','closed','closed','O','A','closed','MBP','O','MBP','O','MBP','closed'],u,11));
+    paintCharacterFrame(node,p,p.body);
+   });
+   const m=node.layers.mouthGroup.getBoundingClientRect();
+   const lip=new DOMPoint(m.left+m.width/2,m.top+m.height/2).matrixTransform(sceneCanvas.getScreenCTM().inverse());
+   hands(node,actor,anchor,{x:lip.x,y:lip.y+26},phase(0,.36)-phase(.52,.9),true);
+   if(u>=.43)o.bitten=true;
+  }else{
+   if(!d.done&&u>=.5){
+    if(kind==='pick')snap(id,actor.entityId,anchor);
+    else{snap(id,table,'surface');o.transform[4]=slot}
+    d.source=o.parent;d.done=true;inspect();
+   }
+   hands(node,actor,anchor,target,phase(0,.46)-phase(.54,1),kind==='pick'?u>.42:u<.58);
+  }
+  if(u===1){daily=null;inspect();status('Action complete.');save()}
+ }
+ const doorTransform=open=>'translate(95 0) scale('+(1-76/166*open)+' 1) translate(-95 0)';
  let passing=null;
  function pass(id,to,anchor){
   const o=objects[id],source=o?.parent;
   if(!source||!['leftHand','rightHand'].includes(source.anchor)||!['leftHand','rightHand'].includes(anchor)||
-    to===source.entity||!compatible(id,to,anchor)||passing||drinking)return false;
+    to===source.entity||!compatible(id,to,anchor)||passing||drinking||daily)return false;
   const rig=UmtoInteraction;
   const pair=[source,{entity:to,anchor}].map(p=>{
    const i=scene.cast.findIndex(a=>actorId(a)===p.entity);
@@ -201,9 +358,9 @@
   }
   if(t===1){passing=null;status('Passed to the other character.');save()}
  }
- function drink(actor,prop){if(passing)return;pauseScene();drinking={actor,prop,start:performance.now()};animate();}
- function ride(prop){pauseScene();const o=objects[prop];moving={prop,start:performance.now(),x:o.transform[4],y:o.transform[5]};animate();}
- function animate(){if(animation)return;function tick(now){animation=0;paintScene(scene.elapsed);if(drinking||moving||passing)animation=requestAnimationFrame(tick);else save();}animation=requestAnimationFrame(tick);}
+ function drink(actor,prop){if(passing||daily)return;pauseScene();drinking={actor,prop,start:performance.now()};animate();}
+ function ride(prop){if(daily)return;pauseScene();const o=objects[prop];moving={prop,start:performance.now(),x:o.transform[4],y:o.transform[5]};animate();}
+ function animate(){if(animation)return;function tick(now){animation=0;paintScene(scene.elapsed);if(drinking||moving||passing||daily)animation=requestAnimationFrame(tick);else save();}animation=requestAnimationFrame(tick);}
  function seatedLegs(node,actor,prop){
   const lower=node.svg.querySelector('[data-lower-body]');if(lower)lower.setAttribute('display','none');
   const pelvis=node.svg.querySelector('[data-rig-pelvis]');if(pelvis)pelvis.setAttribute('display','none');
@@ -290,6 +447,13 @@
     for(const el of node.svg.querySelectorAll('[data-hand-action]'))remapSceneRefs(el,node.prefix);
    });
   });
+  for(const [i,actor] of scene.cast.entries()){
+   if(Object.values(objects).some(o=>o.parent?.entity===actor.entityId&&o.parent.anchor==='bothHands')){
+    const node=scene.nodes[i],m=trayPose(node,actor);
+    hands(node,actor,'bothHands',{x:m[4],y:m[5]},1,true);
+   }
+  }
+  if(daily)poseDaily();
   if(passing)posePass();
   updateAnchors();renderObjects(seconds);
  }
@@ -365,7 +529,7 @@
    const points=[[627,750],[627,1120],[627,1440]].map(([x,y])=>point(node.svg,x,y));
    const bodyDistance=Math.min(...points.map(p=>Math.hypot(release.x-p.x,release.y-p.y)));
    if(bodyDistance>145)return;
-   const anchors=assets[o.asset].tags.includes('wearable')?['shoulder','rightHand','leftHand']:['rightHand','leftHand'];
+   const anchors=both(o)?['bothHands']:assets[o.asset].tags.includes('wearable')?['shoulder','rightHand','leftHand']:['rightHand','leftHand'];
    for(const anchor of anchors){
     if(!compatible(id,actorID,anchor))continue;
     const wrist=actors[actorID]?.anchors?.[anchor];
@@ -379,7 +543,7 @@
  }
  function canvasPoint(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(sceneCanvas.getScreenCTM().inverse());}
  sceneCanvas.addEventListener('pointerdown',e=>{
-  const el=e.target.closest('[data-entity]');if(!el)return;pauseScene();selected=el.dataset.entity;inspect();selection();const p=canvasPoint(e);const o=objects[selected];
+  const el=e.target.closest('[data-entity]');if(!el)return;daily=null;pauseScene();selected=el.dataset.entity;inspect();selection();const p=canvasPoint(e);const o=objects[selected];
   
   const start=o?world(selected):[1,0,0,1,Number(el.getAttribute('x')),Number(el.getAttribute('y'))];drag={id:selected,start,p,moved:false};sceneCanvas.setPointerCapture(e.pointerId);e.preventDefault();
  });
@@ -418,5 +582,5 @@
  sceneCanvas.addEventListener('keydown',e=>{const el=e.target.closest('[data-entity]');if(!el)return;selected=el.dataset.entity;if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect();selection();}if(e.key==='Escape'){selected=null;inspect();selection();}if(e.key==='Delete'&&objects[selected])remove(selected);if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();pauseScene();const dx=e.key==='ArrowLeft'?-10:e.key==='ArrowRight'?10:0,dy=e.key==='ArrowUp'?-10:e.key==='ArrowDown'?10:0;if(objects[selected]){if(objects[selected].parent)detach(selected);objects[selected].transform[4]+=dx;objects[selected].transform[5]+=dy;}else{if(seats[selected])stand(selected);actors[selected]||={};actors[selected].x=Number(el.getAttribute('x'))+dx;actors[selected].y=Number(el.getAttribute('y'))+dy;}paintScene(scene.elapsed);save();}});
  // Selection guides are editor-only and never appear in picture/SVG exports.
  for(const id of ['sceneSaveSvg','sceneSaveImage']){const b=document.getElementById(id),old=b.onclick;b.onclick=()=>{guides.replaceChildren();old();requestAnimationFrame(selection);};}
- window.UmtoSceneProps={add,attach,detach,pass,sit,stand,remove,world,save,drink,ride,getState:()=>({objects,actors,seats,active}),select:id=>{selected=id;inspect();selection();}};
+ window.UmtoSceneProps={add,attach,detach,action,pass,sit,stand,remove,world,save,drink,ride,getState:()=>({objects,actors,seats,active}),select:id=>{selected=id;inspect();selection();}};
 })();

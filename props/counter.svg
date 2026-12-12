@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-146 -232 292 236">
+ <title>Kitchen counter</title>
+ <g stroke="#55342b" stroke-width="4" stroke-linejoin="round">
+  <path d="M-127 -212H127V-2H-127Z" fill="#8b4830"/>
+  <path d="M-119 -199H-4V-14H-119ZM4 -199H119V-14H4Z" fill="#cc7d45"/>
+  <path d="M-103 -182H-21V-32H-103ZM21 -182H103V-32H21Z" fill="#ae5c36"/>
+  <path d="M-17 -142V-112M17 -142V-112" stroke="#f4ba68" stroke-width="8" stroke-linecap="round"/>
+  <rect x="-142" y="-222" width="284" height="18" rx="6" fill="#f2c991"/>
+ </g>
+</svg>

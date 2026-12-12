@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-82 -74 164 80">
+ <title>Tea tray</title>
+ <g stroke="#563528" stroke-width="3" stroke-linejoin="round">
+  <ellipse cy="-13" rx="76" ry="10" fill="#f1aa56"/>
+  <path d="M-23 -46Q-5 -51 -11 -35Q-14 -30 -25 -30M51 -46Q70 -51 63 -35Q60 -30 49 -30" fill="none"/>
+  <path d="M-61 -49H-22L-27 -17Q-42 -12 -56 -17ZM12 -49H51L46 -17Q31 -12 17 -17Z" fill="#ffefcf"/>
+  <path d="M-59 -37H-24M14 -37H49" stroke="#398489" stroke-width="7"/>
+  <path d="M-76 -13Q0 0 76 -13L69 -2Q0 4 -69 -2Z" fill="#c27938"/>
+ </g>
+</svg>
