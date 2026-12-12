@@ -1,5 +1,5 @@
 import * as T from '../studio-3d/vendor/three.module.min.js';
-import {character} from '../studio-3d/body.js?v=23';
+import {character} from '../studio-3d/body.js?v=24';
 import {dispose} from '../studio-3d/geometry.js?v=3';
 import {shapes} from '../studio-3d/acting.js';
 import {lipPose} from './dialogue.js?v=jaw-1';

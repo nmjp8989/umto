@@ -1,4 +1,4 @@
-import {humanoid} from './humanoid.js?v=23';
+import {humanoid} from './humanoid.js?v=24';
 import {jewellery,kara} from './accessories.js?v=19';
 import {fittedTop,topSleeve,neckline} from './tops.js?v=21';
 import {bindElbow} from './elbow.js?v=23';
@@ -12,14 +12,15 @@ import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=8';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
 import {createHead} from './head.js?v=20';
 
-function lowerBody(parent,c,b){
-  const root=group(parent,'lower body');
-  root.scale.set(b.hips,b.legs,b.hips);
+function lowerBody(parent,c,b,rig){
+  const {hips,lower:root}=rig;
+  parent.add(hips);
+  const waistband=group(root,'waist',0,-3.57,0);
   const legs=[];
   const pants=c.trouserColour,boot=c.shoeColour;
-  if(!c.female)loft(root,pants,[[3.26,.73,.393],[3.5,1.046,.634],[3.88,1.115,.657],[4.29,1.035,.609]]);
+  if(!c.female)loft(waistband,pants,[[3.26,.73,.393],[3.5,1.046,.634],[3.88,1.115,.657],[4.29,1.035,.609]]);
   for(const s of [-1,1]){
-    const pivot=group(root,'hip',s*.555,3.57,0);
+    const {leg:pivot,knee,foot:ankle}=rig.sides[legs.length];
     const leg=group(pivot,'cargo',0,-3.57,0);
     const thigh=c.female?salwar(leg,c,s):loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
     let hem;
@@ -39,31 +40,41 @@ function lowerBody(parent,c,b){
       patch(pocket,shade(pants,1.16),0,.184,.061,.449,.138,.033);
       oval(pocket,'#b49565',0,.17,.102,.035,.035,.015);
     }
-    const foot=group(leg,'boot',s*.097,0,.017);
-    foot.rotation.y=s*.145;
-    foot.scale.set(1/b.hips,1/b.legs,1/b.hips);
+    const foot=group(ankle,'boot',0,-b.ankle,0);
+    // Cancel nonuniform body scaling in the shoe's local frame. The sole
+    // remains rigid as the ankle rotates, with the opening fixed to the shin.
+    const socket=group(ankle,'shoe socket');
+    socket.matrixAutoUpdate=false;
+    socket.add(foot);
+    const orientation=new T.Quaternion(),rotation=new T.Matrix4();
+    const basis=new T.Matrix4();
+    const cuff=c.female?.29:.495;
+    // A short ankle bridges low-cut shoes and the trouser hem.
+    loft(knee,c.skinColour,[[b.ankle-2.11,.159,.174,s*.097],
+      [b.ankle-1.96,.18,.193,s*.097],[cuff-1.84,.186,.204,s*.097]]);
     const pos=thigh.geometry.attributes.position;
     const original=pos.array.slice();
     let moving=false;
     legs.push((phase,sway,side)=>{
-      if(phase===null&&!moving&&!sway&&!side)return;
+      const update=phase!==null||moving||!!sway||!!side;
       moving=phase!==null||!!sway||!!side;
       const swing=phase!==null?s*Math.sin(phase):0;
       const lift=phase!==null?Math.max(0,s*Math.cos(phase)):.68*Math.max(0,s*sway);
       const bend=side?side.flex:.43*lift;
       if(hem)hem.rotation.x=bend;
-      pivot.rotation.set(0,0,0);foot.rotation.set(0,s*.145,0);
-      pivot.rotation.x=-.245*swing-.21*lift;
-      pivot.position.y=3.57-.094*swing*swing+.095*lift;
-      foot.rotation.x=-pivot.rotation.x+.11*lift;
-      foot.position.z=.017-1.96*Math.sin(bend);
-      foot.position.y=1.96*(1-Math.cos(bend));
-      if(side){
-        pivot.quaternion.copy(side.leg.quaternion);
-        foot.position.y=side.shift.y;foot.position.z=.017+side.shift.z;
-        foot.quaternion.copy(side.foot.quaternion);
-        foot.rotation.x+=side.toe;
+      pivot.position.y=side?0:-.094*swing*swing+.095*lift;
+      if(!side){
+        pivot.rotation.set(-.245*swing-.21*lift,0,0);
+        knee.rotation.set(bend,0,0);
+        ankle.rotation.set(-pivot.rotation.x-bend+.11*lift,s*.145,0);
       }
+      orientation.copy(pivot.quaternion).multiply(knee.quaternion).multiply(ankle.quaternion);
+      rotation.makeRotationFromQuaternion(orientation);
+      socket.matrix.copy(rotation).transpose()
+        .multiply(basis.makeScale(b.shoeSize/b.hips,b.shoeSize/b.legs,b.shoeSize/b.hips))
+        .multiply(rotation);
+      socket.matrixWorldNeedsUpdate=true;
+      if(!update)return;
       for(let i=0;i<pos.count;i++){
         const y=original[i*3+1],z=original[i*3+2];
         const a=bend*(1-T.MathUtils.smoothstep(y,1.65,2.25));
@@ -88,9 +99,27 @@ function lowerBody(parent,c,b){
       stroke(foot,shade(boot,1.9),[[-.204,y-.036,z-.07],[0,y,z],[.204,y-.036,z-.07]],.022,.65);
     }
   }
+  const point=new T.Vector3(),soleMatrix=new T.Matrix4();
+  const soles=rig.sides.map(({foot})=>foot.getObjectByName('boot').children[0]);
   return (phase,sway,motion)=>{
-    root.position.y=-(motion?.drop||0);
+    hips.position.y=3.57*b.legs;
     legs.forEach((move,i)=>move(phase,sway,motion?.sides[i]));
+    if(motion){
+      let floor=Infinity;
+      for(const sole of soles){
+        soleMatrix.identity();
+        for(let node=sole;node!==parent;node=node.parent){
+          if(node.matrixAutoUpdate)node.updateMatrix();
+          soleMatrix.premultiply(node.matrix);
+        }
+        const p=sole.geometry.attributes.position;
+        for(let i=0;i<p.count;i++)floor=Math.min(floor,point.fromBufferAttribute(p,i).applyMatrix4(soleMatrix).y);
+      }
+      hips.position.y-=floor;
+      motion.drop=floor;
+    }
+    hips.updateMatrixWorld(true);
+    rig.skeleton.update();
   };
 }
 
@@ -165,7 +194,12 @@ function arm(parent,s,c,b){
 
 export function character(scene,c){
   const root=group(scene,c.id);
-  const b=proportions(c),legs=lowerBody(root,c,b);
+  const b=proportions(c);
+  b.ankle=c.female?.29:.495;
+  b.shoeSize=T.MathUtils.clamp(b.legs,.68,1.12);
+  const headY=8.12+b.rise-(c.female?.529:c.youth==='teen'?.46:0);
+  const rig=humanoid({...b,headY});
+  const legs=lowerBody(root,c,b,rig);
   const upper=group(root,'chest');
   const dress=c.female?kameez(upper,c,b):['tee','kurta','jacket','suit'].includes(c.top)?fittedTop(upper,c,b):vest(upper,c,b);
   const scarf=c.female&&['chunni','layered','shoulders'].includes(c.headwear)?shoulderDrape(upper,c,b):null;
@@ -173,7 +207,6 @@ export function character(scene,c){
   jewellery(upper,c,b);
   const face=createHead(root,c,b);
   const head=root.getObjectByName('head');
-  const headY=8.12+b.rise-(c.female?.529:c.youth==='teen'?.46:0);
   head.position.y=headY;
   if(c.finish==="toon")shadeCharacter(root,c.female);
   else root.traverse(item=>{
@@ -192,7 +225,6 @@ export function character(scene,c){
       };
     }
   });
-  const rig=humanoid({...b,headY});
   return {root,skeleton:rig.skeleton,dimensions:{...b,headY},pose(time,mood,active,options){
     const breath=active?Math.sin(time*2.1):0;
     const phase=active&&options?.walk?time*5.55:null;
