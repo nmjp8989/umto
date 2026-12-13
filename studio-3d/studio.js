@@ -5,7 +5,7 @@ import {builds} from './builds.js?v=19';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=27';
+import {character} from './body.js?v=28';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys as baseKeys} from './identities.js';
@@ -330,10 +330,13 @@ el('motionFiles').onchange=async event=>{
 choose('movement',i=>{
   menu.value='';
   actionStart=performance.now();
-  action=['idle','walk','folded','wave','explain','dance'][i];walk=i===1;
+  action=['idle','walk','folded','wave','explain','dance','pose-sit','pose-cross','pose-fold','pose-matha'][i];walk=i===1;
   folded=i===2;
+  if(i===9){rotate(false);angle=-66}
+  if(i===7||i===8)el('view').children[0].click();
   if(i>0)el('framing').children[0].click();
 });
+const startPose=['sit','cross','fold','matha'].indexOf(params.get('pose'));
 const acting=facialControls(()=>{if(hands)el('framing').children[1].click()},female);
 choose('framing',i=>{portrait=i===1;hands=i===2;zoom=1;tilt=portrait||hands?.016:.079;if(hands){angle=54;rotate(false)}});
 choose('view',i=>{rotate(false);angle=[0,-45,-90,180][i];tilt=portrait||hands?.016:.079});
@@ -436,7 +439,8 @@ cast.forEach((item,i)=>{
   portraits.set(item,img);
 });
 showGroup(groups.findIndex(([,list])=>list.includes(preset)));
-if(config.clay||config.story){el('framing').children[0].click();el('view').children[0].click()}
+if(startPose>=0)el('movement').children[6+startPose].click();
+if(startPose<0&&(config.clay||config.story)){el('framing').children[0].click();el('view').children[0].click()}
 function eye(eyeSize,eyeTilt,lidCurve,lidHeight,lidBalance){
   return {bead:0,eyeSize,eyeTilt,lidCurve,lidHeight,lidBalance};
 }

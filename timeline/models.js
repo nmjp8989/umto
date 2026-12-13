@@ -1,5 +1,5 @@
 import * as T from '../studio-3d/vendor/three.module.min.js';
-import {character} from '../studio-3d/body.js?v=27';
+import {character} from '../studio-3d/body.js?v=28';
 import {dispose} from '../studio-3d/geometry.js?v=3';
 import {shapes} from '../studio-3d/acting.js';
 import {lipPose} from './dialogue.js?v=jaw-1';
@@ -40,6 +40,7 @@ export function modelView(entry,preview=false){
   const scale=preview?1:29;
   const width=8.8*scale,height=13.6*scale;
   svg.setAttribute('viewBox','0 0 352 544');
+  if(!preview)svg.setAttribute('overflow','visible');
   if(!preview){svg.setAttribute('width',width);svg.setAttribute('height',height)}
   image.setAttribute('width',352);image.setAttribute('height',544);svg.append(image);
   const camera=new T.OrthographicCamera(-4.4,4.4,13.3,-.3,.1,60);
@@ -54,6 +55,10 @@ export function modelView(entry,preview=false){
       action:s.motion,duration:s.actionDuration,walk:s.motion==='walk',speech:voice,
       previousOpen:s.line&&s.speechFrame>0?speech(s.line,s.speechFrame-1)[0]:voice?.[0]
     });
+    // Leave room in profile for the full bow without changing the actor scale.
+    const bow=s.motion==='pose-matha';
+    camera.position.x=bow?1.72*Math.sin(model.root.rotation.y):0;
+    image.setAttribute('x',camera.position.x*40);
     renderer.render(scene,camera);
     image.setAttribute('href',renderer.domElement.toDataURL('image/webp',.92));
   }};

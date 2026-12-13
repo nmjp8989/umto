@@ -37,7 +37,7 @@ export function bindElbow(shoulder,forearm,s,b){
   const rollAxis=new T.Vector3(0,1,0).applyQuaternion(baseRotation);
   const rollQ=new T.Quaternion();
   let last,lastTurn;
-  return (close,pose,blend=0)=>{
+  return (close,pose,blend=0,goal=null)=>{
     shoulder.position.copy(home);
     if(pose?.rotation)shoulder.quaternion.copy(pose.rotation);
     else if(pose){
@@ -50,17 +50,42 @@ export function bindElbow(shoulder,forearm,s,b){
     }
     const state=close?-1:pose?pose.bend*blend:0;
     const turn=pose?s*pose.turn*blend:0;
-    if(last===state&&lastTurn===turn)return;
+    if(!goal&&last===state&&lastTurn===turn)return;
     lastTurn=turn;
-    last=state;
+    last=goal?null:state;
     if(close)shoulder.quaternion.copy(shoulderTurn);
     if(close)q.setFromUnitVectors(axis,direction);
     else q.setFromAxisAngle(lateral,-state);
+    if(goal){
+      // Nonuniform arm scaling precedes shoulder rotation. Refine in
+      // local space so long sleeves and broad arms hit the same target.
+      const delta=goal.point.clone().sub(home),lift=new T.Quaternion();
+      const target=new T.Vector3(),joint=new T.Vector3(),inv=new T.Quaternion();
+      for(let pass=0;pass<5;pass++){
+        target.copy(delta).applyQuaternion(inv.copy(lift).invert()).divide(shoulder.scale).applyQuaternion(lift);
+        const distance=T.MathUtils.clamp(target.length(),Math.abs(upper-lower)+.01,upper+lower-.004);
+        target.setLength(distance);
+        const along=(upper*upper-lower*lower+distance*distance)/(2*distance);
+        joint.set(s*.98,-1,-.24).projectOnPlane(v.copy(target).normalize())
+          .setLength(Math.sqrt(Math.max(0,upper*upper-along*along))).addScaledVector(target,along/distance);
+        lift.setFromUnitVectors(upperAxis,joint.normalize());
+      }
+      const local=delta.applyQuaternion(inv.copy(lift).invert()).divide(shoulder.scale).sub(hinge).normalize();
+      shoulder.quaternion.setFromAxisAngle(v.set(0,0,1),s*b.angle).slerp(lift,goal.weight);
+      q.identity().slerp(new T.Quaternion().setFromUnitVectors(axis,local),goal.weight);
+    }
     forearm.position.copy(rest).sub(hinge).applyQuaternion(q).add(hinge);
     forearm.quaternion.copy(q).multiply(baseRotation);
     forearm.rotateY(turn);
     if(palm){
       palm.parent.quaternion.identity();
+      if(goal){
+        const world=new T.Quaternion().setFromEuler(goal.palm);
+        if(goal.plant)world.slerp(new T.Quaternion().setFromAxisAngle(lateral,-Math.PI/2-goal.pitch),goal.plant);
+        const turn=shoulder.quaternion.clone().multiply(forearm.quaternion).invert()
+          .multiply(world).multiply(palm.quaternion.clone().invert());
+        palm.parent.quaternion.slerp(turn,goal.weight);
+      }
       if(close){
         const pose=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-s*1.095);
         palm.parent.quaternion.copy(shoulderTurn).multiply(forearm.quaternion).invert()

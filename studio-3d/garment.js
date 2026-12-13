@@ -32,9 +32,10 @@ export function garmentFit(b,rig,upper,c){
   // A lifted heel can rise inside a long hem during a sprint.
   const colliders=rig.sides.flatMap(({trousers,foot})=>[trousers,
     ...(c.suit==='anarkali'||c.suit==='straight'?foot.getObjectByName('boot').children.slice(0,2):[])]);
-  let drop=0;
+  let drop=0,posture;
   function prepare(motion){
     drop=motion.drop;
+    posture=motion.posture?motion:null;
     upper.updateMatrix();
     inverse.copy(upper.matrix).invert();
     support.fill(0);surface.fill(0);
@@ -59,10 +60,18 @@ export function garmentFit(b,rig,upper,c){
       const r=Math.hypot(x,z),dx=x/r,dz=z/r;
       const clearance=radius(support,dx,y,dz)+padding;
       const lift=Math.max(0,Math.min(.36,(clearance-r)*.37))*T.MathUtils.smoothstep(b.hip-y,0,.9);
-      const target=lift?radius(support,dx,y+lift,dz)+padding:clearance;
+      let worldY=y+lift-drop;
+      if(posture?.sit||posture?.cross||posture?.kneel){
+        const apron=posture.cross||posture.sit;
+        const front=T.MathUtils.smoothstep(dz,-.85,.65);
+        const compression=apron?(.36+.41*front)*posture.blend:.32*posture.kneel;
+        const rise=Math.max(0,b.hip+.21*b.trunk-y)*compression;
+        worldY=Math.max(.065,worldY+rise);
+      }
+      const target=radius(support,dx,worldY+drop,dz)+padding;
       const delta=target-r;
       const stretch=.5*(delta+Math.hypot(delta,.083));
-      p.set(x+dx*stretch,y+lift-drop,z+dz*stretch).applyMatrix4(inverse);
+      p.set(x+dx*stretch,worldY,z+dz*stretch).applyMatrix4(inverse);
       q.set(x,y,z).lerp(p,w);
       pos.setXYZ(i,q.x,q.y,q.z);
     }
@@ -112,6 +121,14 @@ export function garmentFit(b,rig,upper,c){
     for(let i=0;i<pos.count;i++){
       p.fromBufferAttribute(pos,i).applyMatrix4(mat);
       const y=p.y+drop;
+      if(posture?.down){
+        // The loose scarf end falls toward the back during the bow.
+        const sag=posture.down*T.MathUtils.smoothstep(b.shoulder-p.z,drop-.6,drop+2.2);
+        p.y-=sag*Math.max(0,p.y-1.98);
+        p.z+=.38*sag;
+        p.applyMatrix4(back);pos.setXYZ(i,p.x,p.y,p.z);moved=true;
+        continue;
+      }
       if(y>b.shoulder||y<.6*b.legs)continue;
       const r=Math.hypot(p.x,p.z);
       if(r<.01)continue;

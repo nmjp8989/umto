@@ -1,7 +1,8 @@
 import {savedCast} from '../studio-3d/cast.js?v=19';
 const models=new Map(savedCast().map(entry=>[entry.id,entry]));
 let modelView;
-const modelActions=new Set(['idle','walk','wave','explain','dance','dialogue']);
+import {postures} from '../studio-3d/postures.js';
+const modelActions=new Set([...Object.keys(postures),'idle','walk','wave','explain','dance','dialogue']);
 import { flights, moves, isFlight, defaults } from './cinematography.js?v=3';
 import { cinemaStage, flightControls, shotLibrary } from './cinema-ui.js?v=3';
 import { stills } from './flight-stills.js?v=3';
@@ -82,7 +83,7 @@ const actionChoices = (preset, expression) => {
   if (animals.has(preset)) return expression ? [] : animals.get(preset).modes.map(mode =>
     [animalAction(mode), animalPlayer.label(mode)]);
   if (props.has(preset)) return expression ? [] : [[propMove, actions[propMove]]];
-  return Object.entries(actions).filter(([kind]) => !kind.startsWith('animal-motion-') && !/^(ual|fbx)-/.test(kind) &&
+  return Object.entries(actions).filter(([kind]) => !kind.startsWith('animal-motion-') && !Object.hasOwn(postures,kind) && !/^(ual|fbx)-/.test(kind) &&
     kind !== propMove && (expression ? expressionKeys.has(kind) : expression === undefined || !expressionKeys.has(kind)));
 };
 let mountedSet;
@@ -1066,7 +1067,7 @@ function addClip(lane, kind, original, placement = {}) {
   const duration = landscape ? flights[kind][5] : placement.move ? 4 : kind === 'walk' ? 2 : actionDurations[kind] ?? 2;
   const length = original?.length ?? Math.min(Math.round(duration * fps), space.end - space.start);
   const base = original ?? (lane === cameraLane ? makeCamera(kind, 0, length) :
-    { kind, view: kind === 'mathaTek' ? 'profileLeft' : scene.actors.find(actor => actor.id === lane).view,
+    { kind, view: kind === 'mathaTek' || kind === 'pose-matha' ? 'profileLeft' : scene.actors.find(actor => actor.id === lane).view,
       ...(kind === 'dialogue' ? { text: '' } : {}) });
   const clip = { ...base, id: newId(), start: space.start, length,
     ...(placement.channel === 'expression' ? { channel: 'expression' } : {}) };
@@ -1545,8 +1546,8 @@ function renderLibrary(actor, search) {
     if(model&&!assetTab){
       const instance=modelView(model,true);
       const svg=instance.node.svg;
-      const sample={x:instance.origin,y:instance.groundOffset,view:characters?'front':actor.view,
-        motion:characters||expression?'idle':kind,seconds:.52,expression:expression?{kind}:null};
+      const sample={x:instance.origin,y:instance.groundOffset,view:characters?'front':kind==='pose-matha'?'profileLeft':actor.view,
+        motion:characters||expression?'idle':kind,seconds:postures[kind]?.[1]/2||.52,expression:expression?{kind}:null};
       if(kind==='dialogue'){sample.line={text:'ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ',length:72};sample.speechFrame=36}
       instance.paint(sample);
       if(characters||expression)svg.setAttribute('viewBox','76 '+Math.max(0,Math.round(532-40*(model.look.female?10.45:11.5)))+' 200 218');
@@ -1754,9 +1755,13 @@ try {
   Object.assign(actions, interactions);
   if(models.size){
     try{
-      ({modelView}=await import('./models.js?v=27'));
+      ({modelView}=await import('./models.js?v=28'));
       if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL 2 required');
       const bank=await import('../studio-3d/motion-bank.js?v=23');
+      for(const [id,[label,duration]] of Object.entries(postures)){
+        actions[id]=label;
+        actionDurations[id]=duration;
+      }
       await bank.restore();
       for(const clip of bank.motions.values()){
         modelActions.add(clip.id);

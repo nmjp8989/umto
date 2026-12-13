@@ -1,8 +1,9 @@
-import {garmentFit} from './garment.js?v=25';
+import {postureRig} from './postures.js';
+import {garmentFit} from './garment.js?v=28';
 import {humanoid} from './humanoid.js?v=24';
 import {jewellery,kara} from './accessories.js?v=26';
 import {longTop,shortSleeve,fittedTop,topSleeve,neckline} from './tops.js?v=27';
-import {bindElbow} from './elbow.js?v=23';
+import {bindElbow} from './elbow.js?v=28';
 import {gesture} from './gestures.js?v=22';
 import {shoulderDrape} from './folds.js?v=8';
 import {kameez,salwar,jutti,sleeves} from './suits.js?v=26';
@@ -105,11 +106,15 @@ function lowerBody(parent,c,b,rig){
   const point=new T.Vector3(),soleMatrix=new T.Matrix4();
   const soles=rig.sides.map(({foot})=>foot.getObjectByName('boot').children[0]);
   return (phase,sway,motion)=>{
+    // Tuck the waistband into the kurta as the waist folds.
+    waistband.position.y=-3.57-(motion?.down||0)*.39;
     hips.position.y=3.57*b.legs;
     legs.forEach((move,i)=>move(phase,sway,motion?.sides[i]));
     if(motion){
       let floor=Infinity;
-      for(const sole of soles){
+      const contacts=motion.soles||soles;
+      if(motion.floor)contacts.push(...rig.sides.map(side=>side.trousers));
+      for(const sole of contacts){
         soleMatrix.identity();
         for(let node=sole;node!==parent;node=node.parent){
           if(node.matrixAutoUpdate)node.updateMatrix();
@@ -213,6 +218,7 @@ export function character(scene,c){
   const face=createHead(root,c,b);
   const head=root.getObjectByName('head');
   head.position.y=headY;
+  const posture=postureRig(root,rig,{...b,headY},head,c.skinColour);
   const cane=c.cane?walkingStick(root,arms[0].shoulder.getObjectByName('hand')):null;
   const veil=head.getObjectByName('embroidered veil'),tail=upper.getObjectByName('chunni end');
   if(c.finish==="toon")shadeCharacter(root,c.female);
@@ -238,8 +244,9 @@ export function character(scene,c){
     const stride=phase===null?0:Math.sin(phase);
     const move=gesture(options?.action,options?.actionTime??time,options?.duration);
     const sway=move?.dance?move.beat*move.blend:0;
-    const motion=rig.sample(options?.action,options?.actionTime??time,options?.duration);
+    const motion=posture(options?.action,options?.actionTime??time,options?.duration)||rig.sample(options?.action,options?.actionTime??time,options?.duration);
     legs(phase,sway,motion);
+    motion?.place?.();
 
     const bob=.045*stride*stride+.054*sway*sway;
     upper.position.y=.021*breath-bob;
@@ -263,6 +270,11 @@ export function character(scene,c){
       const side=motion?.sides[i];
       const pose=side?{rotation:side.arm.quaternion,lift:0,bend:side.bend,turn:0,pitch:.04,roll:0}:move?.arm(s);
       const mix=side?1:move?.blend||0;
+      if(motion?.posture){
+        elbow(false,null,0,motion.reach(s));
+        wrist.pose(null);
+        continue;
+      }
       elbow(close,pose,mix);
       if(close){wrist.pose(null);continue}
       if(fit)fit.clearArm(shoulder,s);
@@ -275,6 +287,7 @@ export function character(scene,c){
     }
     cane?.(!motion&&!move&&phase===null);
     face(time,mood,active,{...options,stride});
+    if(motion?.down)head.quaternion.slerp(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),.19),motion.down);
     if(motion)head.quaternion.premultiply(upper.quaternion);
     if(fit){fit.outerLayer(tail);fit.outerLayer(veil)}
   }};
