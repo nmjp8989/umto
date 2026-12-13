@@ -1,8 +1,9 @@
+import {khanda} from './badges.js';
 import {hasProfile,wrappedStyle} from './wraps.js?v=20';
 import {haircut,dastar,styledMoustache} from './grooming.js?v=19';
 import {spectacles,earrings} from './accessories.js?v=19';
 import {portrait} from './portrait.js?v=8';
-import {coiffure,chunni} from './drape.js?v=17';
+import {coiffure,chunni} from './drape.js?v=27';
 import {beardLayers,moustacheLayers} from './hair.js?v=11';
 import * as T from './vendor/three.module.min.js';
 import {mouth,eyePair} from './features.js?v=19';
@@ -353,6 +354,10 @@ export function createHead(parent,c,b){
     }
     hair=facialHair(head,c);
   }
+  if(c.story&&c.headwear==='layered')khanda(head,'#f8ecda',0,1.18,1.1,.73);
+  if(c.story&&c.headwear==='chunni'&&['braid','twin'].includes(c.hair)){
+    for(const s of c.hair==='twin'?[-1,1]:[1])frontBraid(head,c,s);
+  }
   spectacles(head,c);earrings(head,c);
   const lips=mouth(head,skin,c.female,c);
   return (time,mood,active,options)=>{
@@ -401,7 +406,7 @@ function beadEyes(head,c){
     const baby=c.youth==='baby';
     const ball=oval(eye,c.eyeColour,0,0,0,.095+.031*size,.101+.064*size,.074);
     ball.material.roughness=.38;
-    if(baby||c.bead>.99&&c.eyeSize>.95){
+    if(baby||c.story||c.bead>.99&&c.eyeSize>.95){
       oval(eye,'#fff9ed',0,0,-.014,.251,.216,.104);
       ball.position.z=.083;
       ball.scale.set(.166,.182,.051);
@@ -418,9 +423,21 @@ function beadEyes(head,c){
       eye.position.x=x+f.look*.061;
       eye.position.y=.095+f.up*.05;
       eye.position.z=(c.female?.945:.99)-.46*eye.position.x**2;
-      const scale=!baby&&size>.95?.83:1;
+      const scale=c.story?.55+.24*size:!baby&&size>.95?.83:1;
       eye.scale.set(scale,scale*Math.max(.085,side.aperture*(1+.12*(c.lidHeight||0))),1);
       brow.position.y=side.brow*.115+(baby?.014:0);
     };
   });
+}
+
+function frontBraid(head,c,s){
+  const plait=group(head,'front braid'),color=c.hairColour;
+  const path=new T.CatmullRomCurve3([[.975,-.22,.242],[.892,-.911,.599],[.787,-1.51,.94],[.655,-2.18,1.149],[.581,-2.74,1.03]].map(([x,y,z])=>new T.Vector3(s*x,y,z)));
+  for(let j=0;j<19;j++){
+    const t=j/18,p=path.getPointAt(t),r=.146-.052*t;
+    oval(plait,shade(color,j%2?.81:1),p.x+.039*(j%2?1:-1),p.y,p.z,r,r*1.45,r).rotation.z=(j%2?1:-1)*.61;
+  }
+  const end=path.getPointAt(1);
+  oval(plait,c.trimColour,end.x,end.y,end.z,.122,.061,.13);
+  oval(plait,color,end.x,end.y-.173,end.z,.108,.15,.104);
 }

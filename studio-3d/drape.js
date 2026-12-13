@@ -32,7 +32,7 @@ export function chunni(head,c,b){
   const n=144,m=90;
   for(let j=0;j<=m;j++){
     const [y,w,d,angle,z]=curves.map(curve=>curve.getPoint(j/m).y);
-    const seam=layered?24:12;
+    const seam=layered?(c.story?9:24):12;
     const arc=j<seam?angle:Math.PI-1.47*Math.sqrt(1-Math.exp(-.031*(j-seam)));
     for(let i=0;i<=n;i++){
       const u=i*2/n-1,edge=Math.abs(u);

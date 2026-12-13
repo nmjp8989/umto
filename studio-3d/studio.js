@@ -5,7 +5,7 @@ import {builds} from './builds.js?v=19';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=26';
+import {character} from './body.js?v=27';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys as baseKeys} from './identities.js';
@@ -14,6 +14,7 @@ const faceKeys=[...baseKeys,...extraFaceKeys];
 Object.assign(labels,{bead:"Bead eyes",lidCurve:'Lid curve',lidHeight:'Eye opening',lidBalance:'Lid balance',browSlope:'Brow tilt',earWidth:'Ear width',earAngle:'Ear angle',cupid:'Cupid’s bow',crease:'Smile / eye lines',foreheadLines:'Frown / forehead lines'});
 const el=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
+import {kaurFamily} from './kaur.js';
 import {family} from './family.js';
 const male=globalThis.UmtoMalkiat;
 const children=['kid','baby'].map(id=>{
@@ -27,11 +28,12 @@ const children=['kid','baby'].map(id=>{
 children.push({id:'teen',name:'Teen',changes:{...children[0].changes,youth:'teen',bodyType:'wiry',headSize:98,cut:'quiff',eyeSize:.24}},
   {id:'elder',name:'Elder',changes:{...male.changes,bodyType:'compact',ageDetail:1,foreheadLines:.67,crease:1,beardColour:'#c1beb6',moustacheColour:'#c1beb6',beard:'rounded',headwear:'golPagg'}});
 const clayFamily=family(male,simran);
-const cast=[male,simran,...children,...clayFamily];
+const groups=[['Originals',[male,simran,...children]],['Clay family',clayFamily],['Kaur family',kaurFamily(male,simran)]];
+const cast=groups.flatMap(([,members])=>members);
 const preset=cast.find(item=>item.id===params.get('character'))||male;
 const female=!!preset.changes.female;
 const youth=preset.changes.youth;
-for(const item of [...children,...clayFamily])el('character').add(new Option(item.name,item.id));
+for(const item of cast.slice(2))el('character').add(new Option(item.name,item.id));
 const types=female?femaleBuilds:builds;
 const keys=female?['skinColour','headwearColour','hairColour','shirtColour','trouserColour','shoeColour','keskiColour','trimColour']:globalThis.UmtoPaletteKeys;
 const extras={
@@ -96,7 +98,7 @@ function refreshCast(){
   menu.replaceChildren(new Option('Current look',''));
   for(const entry of savedCast())menu.add(new Option(entry.name,entry.id));
   menu.value=current?.id||'';
-  el('name').textContent=current?.name||preset.name;
+  el('name').textContent=current?.name||(preset.age?preset.name+' · Age '+preset.age:preset.name);
 }
 el('savedModel').onchange=e=>{
   const entry=savedCast().find(x=>x.id===e.target.value);
@@ -405,31 +407,36 @@ const castBar=document.createElement('div');
 castBar.id='cast';
 const castQueue=[];
 const collections=document.createElement('div');
-collections.className='switch';
+collections.className='switch cast-tabs';
 el('character').parentElement.before(collections);
-const groups=['Originals','Clay family'];
+const portraits=new Map();
 function showGroup(index){
   [...collections.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
-  [...castBar.children].forEach((b,i)=>b.hidden=(i<6?0:1)!==index);
-  castQueue.sort(([a],[b])=>Number(!!b.changes.clay===!!index)-Number(!!a.changes.clay===!!index));
+  const visible=groups[index][1];
+  castQueue.length=0;
+  for(const [item,img] of portraits){
+    img.parentElement.hidden=!visible.includes(item);
+    if(!img.parentElement.hidden&&!img.src)castQueue.push([item,img]);
+  }
 }
-groups.forEach((name,i)=>{
+groups.forEach(([name],i)=>{
   const b=document.createElement('button');
-  b.textContent=name;b.onclick=()=>showGroup(i);collections.append(b);
+  b.textContent=name;b.onclick=()=>{showGroup(i);browse(activeAsset,el('assetTitle').textContent)};collections.append(b);
 });
 el('character').parentElement.hidden=true;
 el('character').parentElement.before(castBar);
 cast.forEach((item,i)=>{
   const button=document.createElement('button'),img=new Image();
   img.alt='';
-  button.append(img,['Male','Female','Kid','Baby','Teen','Elder'][i]||item.name);
+  button.append(img,['Male','Female','Kid','Baby','Teen','Elder'][i]||item.name.split(' ')[0]);
+  if(item.age){button.title=item.name+' · Age '+item.age;button.setAttribute('aria-label',button.title)}
   button.setAttribute('aria-pressed',item===preset);
   button.onclick=()=>{if(item!==preset){el('character').value=item.id;el('character').onchange({target:el('character')})}};
   castBar.append(button);
-  castQueue.push([item,img]);
+  portraits.set(item,img);
 });
-showGroup(preset.changes.clay?1:0);
-if(config.clay){el('framing').children[0].click();el('view').children[0].click()}
+showGroup(groups.findIndex(([,list])=>list.includes(preset)));
+if(config.clay||config.story){el('framing').children[0].click();el('view').children[0].click()}
 function eye(eyeSize,eyeTilt,lidCurve,lidHeight,lidBalance){
   return {bead:0,eyeSize,eyeTilt,lidCurve,lidHeight,lidBalance};
 }

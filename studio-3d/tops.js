@@ -1,3 +1,4 @@
+import {khanda} from './badges.js';
 import {group,loft,oval,shade,patch,stroke} from './geometry.js?v=3';
 import {fitVest} from './builds.js?v=8';
 import {sleeves} from './suits.js?v=26';
@@ -57,14 +58,24 @@ export function fittedTop(parent,c,b){
   };
 }
 export function topSleeve(parent,c,s){
-  sleeves(parent,{...c,suit:shortSleeve(c)?'patiala':'straight',trimColour:shade(c.shirtColour,.72)},s);
+  sleeves(parent,{...c,suit:shortSleeve(c)?'patiala':'straight',trimColour:c.suit==='sports'?c.trouserColour:c.top==='polo'?c.headwearColour:shade(c.shirtColour,.72)},s);
 }
 
 export const longTop=c=>['kurta','pocketKurta','waistcoat'].includes(c.top);
-export const shortSleeve=c=>c.suit==='daisy'||['tee','pocketKurta','belted'].includes(c.top);
+export const shortSleeve=c=>c.suit==='sports'||c.suit==='daisy'||['tee','polo','pocketKurta'].includes(c.top)||(c.top==='belted'&&!c.story);
 
 // Build decorations on the same rest surface as the shirt before fitting.
 function details(top,c,color,trim){
+  if(c.top==='polo'||c.suit==='sports'){
+    const navy=c.suit==='sports'?c.trouserColour:c.headwearColour;
+    if(c.top==='polo'){
+      for(const s of [-1,1])loft(top,navy,[[5.85,.008,.02,s*.46,.655],[6.05,.19,.06,s*.37,.616],[6.29,.106,.044,s*.38,.381]]);
+      for(const y of [5.66,5.87])oval(top,trim,0,y,.748,.043,.043,.036);
+    }
+    khanda(top,navy,.534,c.suit==='sports'?4.69:5.38,.743,.92);
+  }
+  if(c.story&&c.top==='kurta')patch(top,trim,.564,5.342,.665,.432,.5,.034,.06).rotation.y=.32;
+  if(c.story&&c.top==='belted')stroke(top,'#64352b',[[.502,5.492,.735],[.502,5.768,.723]],.023,.92);
   if(c.suit==='daisy'){
     stroke(top,'#538344',[[0,4.24,.771],[.02,4.63,.773],[0,5.18,.778]],.038,.85);
     for(const s of [-1,1])oval(top,'#679443',s*.204,4.629,.75,.224,.075,.032).rotation.z=s*.635;

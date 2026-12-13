@@ -103,3 +103,7 @@ aside [hidden]{display:none}
 #assetGrid img{aspect-ratio:1.15;object-fit:contain}
 #assets #colors,#assets #colourways{grid-column:1/-1}
 @media(max-width:780px){#assetGrid{max-height:32dvh}#assets #categories{max-height:42dvh}}
+
+.cast-tabs button{padding:8px 3px;font-size:12px}
+#cast{grid-template-columns:repeat(4,minmax(0,1fr))}
+#cast button{overflow-wrap:anywhere;font-size:clamp(10px,1vw,11px)}
