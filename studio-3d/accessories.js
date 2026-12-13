@@ -48,6 +48,15 @@ export function jewellery(upper,c,b){
     const t=i/16-1;
     return [.61*t,5.39+.88*t*t,.826-.388*t*t];
   });
+  if(c.necklace==='khanda'){
+    const silver='#ece5da';
+    stroke(chain,silver,path.map(([x,y,z])=>[x,y-.67,z+.103]),.016,1);
+    ring(chain,0,4.595,.894,.105,.014,silver);
+    stroke(chain,silver,[[0,4.396,.89],[0,4.595,.9],[0,4.738,.898]],.026,.51);
+    for(const s of [-1,1])stroke(chain,silver,[[s*.063,4.43,.893],[-s*.128,4.538,.9],[-s*.136,4.693,.9]],.018,.36);
+    fitVest(chain,b);
+    return;
+  }
   stroke(chain,'#edb853',path,.023,1);
   if(beads)for(const point of path)oval(chain,'#fff1de',...point,.062,.062,.062);
   else oval(chain,'#f6c96c',0,5.29,.848,.116,.147,.044);

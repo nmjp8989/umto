@@ -5,16 +5,16 @@ import {builds} from './builds.js?v=19';
 import {facialControls} from './performance.js?v=8';
 import {inkPass} from './toon.js?v=8';
 import * as T from './vendor/three.module.min.js';
-import {character} from './body.js?v=25';
+import {character} from './body.js?v=26';
 import {dispose} from './geometry.js?v=3';
 
 import {faces,labels,faceKeys as baseKeys} from './identities.js';
-const extraFaceKeys=['lidCurve','lidHeight','lidBalance','browSlope','earWidth','earAngle','cupid','crease','foreheadLines'];
+const extraFaceKeys=['bead','lidCurve','lidHeight','lidBalance','browSlope','earWidth','earAngle','cupid','crease','foreheadLines'];
 const faceKeys=[...baseKeys,...extraFaceKeys];
-Object.assign(labels,{lidCurve:'Lid curve',lidHeight:'Eye opening',lidBalance:'Lid balance',browSlope:'Brow tilt',earWidth:'Ear width',earAngle:'Ear angle',cupid:'Cupid’s bow',crease:'Smile / eye lines',foreheadLines:'Frown / forehead lines'});
+Object.assign(labels,{bead:"Bead eyes",lidCurve:'Lid curve',lidHeight:'Eye opening',lidBalance:'Lid balance',browSlope:'Brow tilt',earWidth:'Ear width',earAngle:'Ear angle',cupid:'Cupid’s bow',crease:'Smile / eye lines',foreheadLines:'Frown / forehead lines'});
 const el=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const female=params.get('character')===simran.id;
+import {family} from './family.js';
 const male=globalThis.UmtoMalkiat;
 const children=['kid','baby'].map(id=>{
   const baby=id==='baby';
@@ -26,16 +26,18 @@ const children=['kid','baby'].map(id=>{
 });
 children.push({id:'teen',name:'Teen',changes:{...children[0].changes,youth:'teen',bodyType:'wiry',headSize:98,cut:'quiff',eyeSize:.24}},
   {id:'elder',name:'Elder',changes:{...male.changes,bodyType:'compact',ageDetail:1,foreheadLines:.67,crease:1,beardColour:'#c1beb6',moustacheColour:'#c1beb6',beard:'rounded',headwear:'golPagg'}});
-const cast=[male,simran,...children];
+const clayFamily=family(male,simran);
+const cast=[male,simran,...children,...clayFamily];
 const preset=cast.find(item=>item.id===params.get('character'))||male;
+const female=!!preset.changes.female;
 const youth=preset.changes.youth;
-for(const item of children)el('character').add(new Option(item.name,item.id));
+for(const item of [...children,...clayFamily])el('character').add(new Option(item.name,item.id));
 const types=female?femaleBuilds:builds;
 const keys=female?['skinColour','headwearColour','hairColour','shirtColour','trouserColour','shoeColour','keskiColour','trimColour']:globalThis.UmtoPaletteKeys;
 const extras={
   glasses:['Glasses',{none:'None',round:'Round',square:'Square',shades:'Sunglasses'}],
   earrings:['Earrings',{none:'None',stud:'Studs',hoop:'Hoops',...(female?{jhumka:'Jhumka'}:{})}],
-  necklace:['Necklace',{none:'None',pendant:'Pendant',pearls:'Pearls'}],
+  necklace:['Necklace',{none:'None',pendant:'Pendant',khanda:'Khanda',pearls:'Pearls'}],
   kara:['Kara',{none:'None',steel:'Steel',gold:'Gold'}],
   footwear:['Shoes',{auto:'Original',trainer:'Trainers',loafer:'Loafers',jutti:'Jutti'}],
   ...female?{}:{bottom:['Pants',{auto:'Match top',jeans:'Jeans',plain:'Pajama',cargo:'Cargo'}]}
@@ -85,7 +87,7 @@ for(const [id,title] of Object.entries(dumallas))hats.add(new Option(title,id),a
 const defaults={glasses:'none',earrings:female?'jhumka':'none',kara:'none',necklace:'none',bottom:'auto',footwear:'auto',shastar:'none',fiftyColour:'#f2e7ce',cut:'swept',top:'vest',...Object.fromEntries(Object.keys(labels).map(k=>[k,0])),id:preset.id,finish:'toon',asymmetry:0,eyeSpacing:0,noseBridge:0,cheekbones:0,build:1,faceWidth:1,noseWidth:1,beardLength:1,watch:true,...preset.changes};
 defaults.moustacheColour??=defaults.beardColour||'#241b17';
 defaults.eyeColour??='#563123';
-defaults.browColour=defaults.hairColour&&female?defaults.hairColour:defaults.beardColour||'#38241e';
+defaults.browColour??=defaults.hairColour&&female?defaults.hairColour:defaults.beardColour||'#38241e';
 const palette=[...new Set([...keys,...(female||youth?[]:['moustacheColour']),'eyeColour','browColour','fiftyColour'])];
 const config={...defaults};
 let current=savedCast().find(x=>x.id===params.get('model')&&x.look.id===preset.id);
@@ -112,8 +114,8 @@ function storeCharacter(copy){
 }
 el('saveModel').onclick=()=>storeCharacter(false);
 el('copyModel').onclick=()=>storeCharacter(true);
-const ranges={headSize:['Head size',88,108],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],eyeSpacing:['Eye spacing',-100,100],noseBridge:['Nose bridge',-100,100],cheekbones:['Cheekbones',-100,100],asymmetry:['Asymmetry',-100,100],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
-for(const [key,label] of Object.entries(labels))ranges[key]=[label,key==='ageDetail'?0:-100,100];
+const ranges={headSize:['Head size',88,123],faceWidth:['Face width',88,112],noseWidth:['Nose width',75,125],eyeSpacing:['Eye spacing',-100,100],noseBridge:['Nose bridge',-100,100],cheekbones:['Cheekbones',-100,100],asymmetry:['Asymmetry',-100,100],beardLength:['Beard length',75,121],build:['Shoulders',91,112]};
+for(const [key,label] of Object.entries(labels))ranges[key]=[label,key==='ageDetail'||key==='bead'?0:-100,100];
 if(female||youth)delete ranges.beardLength;
 for(const [id,b] of Object.entries(types))el('bodyType').add(new Option(b.label,id));
 try{
@@ -402,19 +404,34 @@ if(female)gallery.append(el('colourways'));
 const castBar=document.createElement('div');
 castBar.id='cast';
 const castQueue=[];
+const collections=document.createElement('div');
+collections.className='switch';
+el('character').parentElement.before(collections);
+const groups=['Originals','Clay family'];
+function showGroup(index){
+  [...collections.children].forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  [...castBar.children].forEach((b,i)=>b.hidden=(i<6?0:1)!==index);
+  castQueue.sort(([a],[b])=>Number(!!b.changes.clay===!!index)-Number(!!a.changes.clay===!!index));
+}
+groups.forEach((name,i)=>{
+  const b=document.createElement('button');
+  b.textContent=name;b.onclick=()=>showGroup(i);collections.append(b);
+});
 el('character').parentElement.hidden=true;
 el('character').parentElement.before(castBar);
 cast.forEach((item,i)=>{
   const button=document.createElement('button'),img=new Image();
   img.alt='';
-  button.append(img,['Male','Female','Kid','Baby','Teen','Elder'][i]);
+  button.append(img,['Male','Female','Kid','Baby','Teen','Elder'][i]||item.name);
   button.setAttribute('aria-pressed',item===preset);
   button.onclick=()=>{if(item!==preset){el('character').value=item.id;el('character').onchange({target:el('character')})}};
   castBar.append(button);
   castQueue.push([item,img]);
 });
+showGroup(preset.changes.clay?1:0);
+if(config.clay){el('framing').children[0].click();el('view').children[0].click()}
 function eye(eyeSize,eyeTilt,lidCurve,lidHeight,lidBalance){
-  return {eyeSize,eyeTilt,lidCurve,lidHeight,lidBalance};
+  return {bead:0,eyeSize,eyeTilt,lidCurve,lidHeight,lidBalance};
 }
 function brow(browArch,browWeight,browSlope){
   return {browArch,browWeight,browSlope};
@@ -440,6 +457,7 @@ const shapesByPart={
   creases:{None:{crease:0},'Crow’s feet':{crease:1},'Smile lines':{crease:-1}},
   lines:{Frown:{foreheadLines:-1},None:{foreheadLines:0},Single:{foreheadLines:.33},Double:{foreheadLines:.67},Triple:{foreheadLines:1}},
   eyes:{
+    Bright:{...eye(1,0,0,.64,0),bead:1},Bead:{...eye(0,0,0,0,0),bead:1},Oval:{...eye(.8,0,0,0,0),bead:1},
     Alert:eye(.74,.55,-.35,1,.86),Sleepy:eye(-.25,-.82,.6,-.89,-.67),
     Narrow:eye(-.8,.12,.76,-.65,.18),Curious:eye(.53,-.65,-.84,.61,.85),
     Round:eye(1,0,-.7,.48,0),Almond:eye(-.35,.45,.48,-.1,0),
@@ -525,7 +543,7 @@ function browse(key,title){
       try{
         sample.pose(0,'Smile',false);
         const y=sample.dimensions.headY-(look.female?.171:.06);
-        lens.position.set(1,y,9.6);lens.lookAt(0,y,0);
+        lens.position.set(1,y,look.headSize>110?11.8:9.6);lens.lookAt(0,y,0);
         previewRenderer.render(stage,lens);
         img.src=previewRenderer.domElement.toDataURL();
       }finally{dispose(sample.root)}

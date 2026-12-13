@@ -22,6 +22,10 @@ export function salwar(leg,c,s){
   return pants;
 }
 export function jutti(foot,c){
+  if(c.hooked||c.top==='pocketKurta'){
+    loft(foot,c.shoeColour,[[.06,.06,.08,0,.79],[.14,.155,.175,0,.815],
+      [.25,.107,.09,0,.924],[.385,.047,.049,0,.913],[.43,.012,.01,0,.884]]);
+  }
   loft(foot,shade(c.shoeColour,.56),[[.03,.312,.63,0,.195],[.073,.345,.674,0,.2],[.111,.33,.676,0,.21]]);
   loft(foot,c.shoeColour,[[.09,.341,.667,0,.21],[.19,.345,.675,0,.216],[.278,.311,.578,0,.171],[.325,.246,.36,0,.024]]);
   oval(foot,c.skinColour,0,.298,.04,.228,.159,.317);
@@ -41,7 +45,7 @@ export function sleeves(parent,c,s){
 export function kameez(parent,c,b){
   const top=group(parent,'kameez'),cloth=c.shirtColour,gold=c.trimColour;
   const flare=c.suit==='anarkali',short=c.suit==='patiala';
-  const hem=flare?1.29:short?3.01:c.suit==='straight'?2.13:2.57;
+  const hem=flare?1.29:short?3.01:c.suit==='straight'?(c.clay?3.02:2.13):2.57;
   const w=flare?1.68:short?1.29:1.477,d=flare?1.41:short?.977:1.05;
   function pleat(p,u){
     const k=1-T.MathUtils.smoothstep(p[1],hem,4.61);
@@ -58,7 +62,7 @@ export function kameez(parent,c,b){
     const u=Math.atan2(rest.getX(i),rest.getZ(i));
     rest.setY(i,rest.getY(i)-hem-.042*Math.sin(6*u));
   }
-  skirt.geometry.setAttribute('woven',rest);
+  if(!c.clay)skirt.geometry.setAttribute('woven',rest);
   skirt.material.userData.thread=new T.Color(gold);
   const borders=[];
   for(const [h,height] of [[.008,.042],[.163,.025]]){

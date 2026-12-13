@@ -304,7 +304,13 @@ export function createHead(parent,c,b){
     }
   }
   const skinPose=skinMotion(face,c);
-  const eyes=eyePair(head,c);
+  const eyes=c.bead>.5?beadEyes(head,c):eyePair(head,c);
+  if(c.hooked){
+    loft(head,skin,[[-.432,.025,.03,0,1.28],[-.34,.123,.143,0,1.225],
+      [-.19,.152,.197,0,1.155],[.12,.104,.115,0,1.017],[.38,.061,.04,0,.965]],
+      p=>{p[0]*=c.noseWidth;p[2]+=(c.noseBridge-1)*.07});
+    oval(head,'#68412c',.61,-.291,.841,.03,.038,.027);
+  }
   for(const side of [-1,1]){
     const ear=group(head,'ear',side*1.077,-.137,-.047);
     ear.scale.setScalar(1+.14*(c.earSize||0));
@@ -337,7 +343,8 @@ export function createHead(parent,c,b){
     }else cloth=coiffure(head,c.headwear==='shoulders'?{...c,headwear:'none'}:c);
     if(['layered','chunni'].includes(c.headwear))cloth=chunni(head,c,b);
   }else{
-    if(c.headwear==='none')haircut(head,c);
+    if(c.headwear==='patka')patka(head,c.headwearColour);
+    else if(c.headwear==='none')haircut(head,c);
     else if(hasProfile(c.headwear))fitWrap(wrappedStyle(head,c.headwearColour,c.headwear,c),c.headwearColour);
     else{
     const wrap=c.headwear==='turban'?dastar:c.headwear==='keski'?keski:parna;
@@ -370,4 +377,50 @@ export function createHead(parent,c,b){
       .048*f.look+(active?.031*Math.sin(time*.89):0),f.lean);
     cloth?.(time,step,active);
   };
+}
+
+function patka(head,color){
+  const cap=group(head,'patka',0,.105,0);
+  loft(cap,color,[[.14,1.035,1],[.26,1.119,1.09],[.69,1.128,1.107],
+    [1.16,.984,.987],[1.46,.592,.62],[1.56,.02,.02]],(p,u,t)=>{
+    p[1]+=.48*Math.cos(u)*(1-t)**2;
+  });
+  for(let i=0;i<3;i++){
+    const h=.18+i*.105;
+    loft(cap,shade(color,.85+i*.06),[[h,1.055,1.045],[h+.092,1.137,1.1],[h+.17,1.11,1.095]],
+      (p,u)=>{p[1]+=(.45-.035*i)*Math.cos(u)+.055*Math.sin(u)});
+  }
+  oval(cap,color,0,1.72,.12,.495,.397,.5);
+  for(const h of [1.49,1.56])oval(cap,shade(color,.8),0,h,.12,.51,.08,.51);
+}
+
+function beadEyes(head,c){
+  return [-1,1].map((s,i)=>{
+    const x=s*(.37+.075*(c.eyeSpacing||0)),size=c.eyeSize||0;
+    const eye=group(head,'bead eye',x,.095,.91);
+    const baby=c.youth==='baby';
+    const ball=oval(eye,c.eyeColour,0,0,0,.095+.031*size,.101+.064*size,.074);
+    ball.material.roughness=.38;
+    if(baby||c.bead>.99&&c.eyeSize>.95){
+      oval(eye,'#fff9ed',0,0,-.014,.251,.216,.104);
+      ball.position.z=.083;
+      ball.scale.set(.166,.182,.051);
+      oval(eye,'#1f1411',0,.012,.128,.1,.115,.023);
+      oval(eye,'#fffefa',-.049,.082,.15,.033,.033,.01);
+    }else oval(eye,'#f9ecdb',-.028,.04,.067,.013,.013,.009);
+    const slope=c.browSlope||0,arch=c.browArch||0;
+    const brow=stroke(head,c.browColour||c.hairColour||c.beardColour,
+      [[s*.14,.375-.1*slope,.987],[s*.31,.433+.05*arch,.954],
+       [s*.52,.427+.09*slope+.06*arch,.879],[s*.68,.302+.12*slope,.756]],
+      .062+.021*(c.browWeight||0),.25);
+    return f=>{
+      const side=f.sides[i];
+      eye.position.x=x+f.look*.061;
+      eye.position.y=.095+f.up*.05;
+      eye.position.z=(c.female?.945:.99)-.46*eye.position.x**2;
+      const scale=!baby&&size>.95?.83:1;
+      eye.scale.set(scale,scale*Math.max(.085,side.aperture*(1+.12*(c.lidHeight||0))),1);
+      brow.position.y=side.brow*.115+(baby?.014:0);
+    };
+  });
 }

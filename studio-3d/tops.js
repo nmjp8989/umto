@@ -1,6 +1,6 @@
-import {group,loft,oval,shade} from './geometry.js?v=3';
+import {group,loft,oval,shade,patch,stroke} from './geometry.js?v=3';
 import {fitVest} from './builds.js?v=8';
-import {sleeves} from './suits.js?v=8';
+import {sleeves} from './suits.js?v=26';
 
 // Coordinates are relative to the unscaled shirt. fitVest fits the collar
 // to the torso while the upper neck stays aligned with the jaw.
@@ -15,7 +15,7 @@ export function neckline(parent,c,vest=false){
 }
 
 export function fittedTop(parent,c,b){
-  const top=group(parent,'fitted top'),color=c.shirtColour,kurta=c.top==='kurta';
+  const top=group(parent,'fitted top'),color=c.shirtColour,kurta=longTop(c);
   const hem=kurta?2.58:3.88;
   const flare=kurta?1.33:1.217,depth=kurta?.946:.791;
   const shell=loft(top,color,[[hem,flare,depth],[hem+.09,flare-.004,depth],[4.18,1.16,.748],
@@ -41,6 +41,7 @@ export function fittedTop(parent,c,b){
     if(formal)loft(top,'#91394c',[[5.42,.022,.03,0,.84],[5.6,.092,.034,0,.837],[6.02,.051,.032,0,.721],[6.15,.107,.045,0,.643]]);
     for(let i=0;i<3;i++)oval(top,'#d9b073',0,4.26+i*.31,.834,.046,.046,.027);
   }
+  details(top,c,color,trim);
   fitVest(top,b);
   const pos=shell.geometry.attributes.position,base=pos.array.slice();
   // Pin the chest. Free the lower panels progressively below the waist.
@@ -56,5 +57,67 @@ export function fittedTop(parent,c,b){
   };
 }
 export function topSleeve(parent,c,s){
-  sleeves(parent,{...c,suit:c.top==='tee'?'patiala':'straight',trimColour:shade(c.shirtColour,.72)},s);
+  sleeves(parent,{...c,suit:shortSleeve(c)?'patiala':'straight',trimColour:shade(c.shirtColour,.72)},s);
+}
+
+export const longTop=c=>['kurta','pocketKurta','waistcoat'].includes(c.top);
+export const shortSleeve=c=>c.suit==='daisy'||['tee','pocketKurta','belted'].includes(c.top);
+
+// Build decorations on the same rest surface as the shirt before fitting.
+function details(top,c,color,trim){
+  if(c.suit==='daisy'){
+    stroke(top,'#538344',[[0,4.24,.771],[.02,4.63,.773],[0,5.18,.778]],.038,.85);
+    for(const s of [-1,1])oval(top,'#679443',s*.204,4.629,.75,.224,.075,.032).rotation.z=s*.635;
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4,x=.262*Math.sin(a);
+      oval(top,'#fff3d8',x,5.23+.262*Math.cos(a),.776-.24*x*x,.112,.203,.038).rotation.z=-a;
+    }
+    oval(top,'#ffb426',0,5.23,.82,.15,.15,.061);
+  }
+  if(c.top==='hoodie'){
+    oval(top,trim,0,6.2,-.34,.97,.55,.53);
+    loft(top,trim,[[3.854,1.16,.786],[3.94,1.223,.816],[4.05,1.207,.8]]);
+    loft(top,shade(color,1.14),[[4.18,.768,.098,0,.703],[4.29,.743,.105,0,.694],
+      [4.633,.543,.093,0,.709],[4.808,.452,.078,0,.711]]);
+    for(const s of [-1,1]){
+      stroke(top,color,[[0,5.87,.733],[s*.47,6.17,.514],[s*.813,6.35,-.13],[s*.64,6.46,-.45]],.16,.6);
+      stroke(top,'#ff9e1f',[[s*.245,6.021,.728],[s*.281,5.68,.803],[s*.286,5.26,.82]],.026,1);
+      oval(top,'#ff9e1f',s*.286,5.32,.82,.049,.051,.046);
+    }
+  }
+  if(c.top==='waistcoat'){
+    const grey=c.headwearColour;
+    // Cut away the front opening, following the curve of the chest.
+    const vest=loft(top,grey,[[3.74,1.294,.904],[4.24,1.237,.832],[4.78,1.215,.838],
+      [5.48,1.319,.849],[5.86,1.38,.796],[6.07,1.24,.697],[6.26,.747,.56]],
+      null,128);
+    // Remap each ring onto a partial ellipse. Omit both caps and the
+    // closing strip so the kurta remains visible between the lapels.
+    const geometry=vest.geometry,positions=geometry.attributes.position,visible=[];
+    for(let row=0;row<positions.count;row+=128){
+      const w=positions.getX(row+32),d=positions.getZ(row);
+      const t=row/(positions.count-128),gap=.49-.15*t;
+      for(let j=0;j<128;j++){
+        const a=gap+j*(2*Math.PI-2*gap)/127,k=row+j;
+        positions.setXYZ(k,w*Math.sin(a),positions.getY(k)+.08*(1-t)**5*Math.cos(a),d*Math.cos(a));
+        if(row&&j<127)visible.push(k-128,k-127,k,k,k-127,k+1);
+      }
+    }
+    geometry.setIndex(visible);
+    geometry.computeVertexNormals();
+    vest.material.side=2;
+    for(const [y,z] of [[4.09,.8],[4.56,.79],[5.03,.79],[5.5,.804]])
+      oval(top,shade(grey,.65),-.562,y,z,.057,.057,.042);
+  }
+  if(['pocketKurta','belted'].includes(c.top)){
+    for(const s of [-1,1])loft(top,color,[[5.818,.01,.024,s*.629,.62],
+      [6.072,.189,.052,s*.447,.601],[6.284,.082,.037,s*.414,.32]]);
+    patch(top,color,.558,5.327,.673,.457,.535,.044,.083).rotation.y=.32;
+    if(c.top==='belted'){
+      loft(top,'#3a3026',[[3.77,1.212,.794],[3.86,1.237,.817],[3.964,1.235,.813]]);
+      patch(top,'#b8afa0',0,3.874,.817,.352,.21,.034);
+      patch(top,'#47392f',0,3.874,.859,.254,.128,.012);
+      for(let i=0;i<4;i++)oval(top,trim,0,4.34+i*.427,.767,.049,.049,.032);
+    }
+  }
 }

@@ -1,17 +1,17 @@
 import {garmentFit} from './garment.js?v=25';
 import {humanoid} from './humanoid.js?v=24';
-import {jewellery,kara} from './accessories.js?v=19';
-import {fittedTop,topSleeve,neckline} from './tops.js?v=25';
+import {jewellery,kara} from './accessories.js?v=26';
+import {longTop,shortSleeve,fittedTop,topSleeve,neckline} from './tops.js?v=26';
 import {bindElbow} from './elbow.js?v=23';
 import {gesture} from './gestures.js?v=22';
 import {shoulderDrape} from './folds.js?v=8';
-import {kameez,salwar,jutti,sleeves} from './suits.js?v=25';
+import {kameez,salwar,jutti,sleeves} from './suits.js?v=26';
 import {proportions,fitVest} from './builds.js?v=19';
 import {shadeCharacter} from './toon.js?v=10';
 import * as T from './vendor/three.module.min.js';
 import {radiusAt, wristFrame, addWatch, relaxedHand} from './hands.js?v=8';
 import {group,oval,loft,stroke,patch,shade} from './geometry.js?v=3';
-import {createHead} from './head.js?v=20';
+import {createHead} from './head.js?v=26';
 
 function lowerBody(parent,c,b,rig){
   const {hips,lower:root}=rig;
@@ -19,14 +19,14 @@ function lowerBody(parent,c,b,rig){
   const waistband=group(root,'waist',0,-3.57,0);
   const legs=[];
   const pants=c.trouserColour,boot=c.shoeColour;
-  if(!c.female)loft(waistband,pants,[[3.26,.73,.393],[3.5,1.046,.634],[3.88,1.115,.657],[4.29,1.035,.609]]);
+  if(!c.female||c.suit==="daisy")loft(waistband,pants,[[3.26,.73,.393],[3.5,1.046,.634],[3.88,1.115,.657],[4.29,1.035,.609]]);
   for(const s of [-1,1]){
     const {leg:pivot,knee,foot:ankle}=rig.sides[legs.length];
     const leg=group(pivot,'cargo',0,-3.57,0);
-    const thigh=c.female?salwar(leg,c,s):loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
+    const thigh=(c.female&&c.suit!=='daisy')||(c.clay&&c.bottom==='plain'&&longTop(c))?salwar(leg,c.female?c:{...c,suit:'salwar'},s):loft(leg,pants,[[.495,.342,.35,s*.098],[.626,.395,.414,s*.097],[.745,.376,.389,s*.102],[.83,.396,.406,s*.097],[1.41,.381,.41,s*.09],[1.97,.40,.414,s*.05,.07],[2.104,.438,.444,s*.04,.058],[2.23,.422,.431,s*.039,.04],[2.89,.487,.52,s*.017],[3.51,.548,.61,0,0],[3.8,.49,.53]]);
     rig.sides[legs.length].trousers=thigh;
     let hem;
-    if(!c.female&&c.bottom==='jeans'){
+    if(c.suit==="daisy"||!c.female&&c.bottom==='jeans'){
       const pos=thigh.geometry.attributes.position;
       for(let i=0;i<pos.count;i++){
         const y=pos.getY(i),k=1-.11*(1-T.MathUtils.smoothstep(y,1,3.2));
@@ -42,7 +42,7 @@ function lowerBody(parent,c,b,rig){
       patch(pocket,shade(pants,1.16),0,.184,.061,.449,.138,.033);
       oval(pocket,'#b49565',0,.17,.102,.035,.035,.015);
     }
-    const foot=group(ankle,'boot',0,-b.ankle,0);
+    const foot=group(ankle,'boot',0,-b.ankle*(c.clay?b.legs/b.shoeSize:1),0);
     // Cancel nonuniform body scaling in the shoe's local frame. The sole
     // remains rigid as the ankle rotates, with the opening fixed to the shin.
     const socket=group(ankle,'shoe socket');
@@ -50,7 +50,7 @@ function lowerBody(parent,c,b,rig){
     socket.add(foot);
     const orientation=new T.Quaternion(),rotation=new T.Matrix4();
     const basis=new T.Matrix4();
-    const cuff=c.female?.29:.495;
+    const cuff=c.female&&c.suit!=='daisy'?.29:.495;
     // A short ankle bridges low-cut shoes and the trouser hem.
     loft(knee,c.skinColour,[[b.ankle-2.11,.159,.174,s*.097],
       [b.ankle-1.96,.18,.193,s*.097],[cuff-1.84,.186,.204,s*.097]]);
@@ -170,10 +170,10 @@ function arm(parent,s,c,b){
       p[0]+=(v.x-p[0])*blend;p[1]+=(v.y-p[1])*blend;p[2]+=(v.z-p[2])*blend;
     });
   sleeve.name='arm skin';
-  const fitted=!c.female&&['tee','kurta','jacket','suit'].includes(c.top);
+  const fitted=!c.female&&(longTop(c)||['tee','jacket','suit','hoodie','belted'].includes(c.top));
   if(c.female||fitted){
     // Tuck the covered part into the sleeve, leaving the exposed wrist unchanged.
-    const p=sleeve.geometry.attributes.position,cuff=c.suit==='patiala'||c.top==='tee'?-.88:-1.78;
+    const p=sleeve.geometry.attributes.position,cuff=c.suit==='patiala'||shortSleeve(c)?-.88:-1.78;
     for(let i=0;i<p.count;i++){
       const y=p.getY(i),w=.48*T.MathUtils.smoothstep(y,cuff-.015,cuff+.14);
       const center=s*Math.min(.23,.22*Math.abs(y));
@@ -182,14 +182,15 @@ function arm(parent,s,c,b){
     }
     sleeve.geometry.computeVertexNormals();
   }
-  if(c.female)sleeves(shoulder,c,s);
+  if(c.suit==='daisy')topSleeve(shoulder,c,s);
+  else if(c.female)sleeves(shoulder,c,s);
   else if(fitted)topSleeve(shoulder,c,s);
   else{
     loft(shoulder,'#36463f',[[-.475,.352,.383,s*.152],[-.391,.38,.4,s*.145],[-.028,.398,.45,s*.038],[.247,.31,.367,-s*.049],[.32,.185,.227,-s*.068],[.339,.029,.04,-s*.07]]);
     loft(shoulder,'#263b34',[[-.506,.362,.389,s*.157],[-.47,.37,.401,s*.157],[-.413,.383,.409,s*.148]]);
   }
   if(s===-1&&c.watch)addWatch(forearm,s);
-  if(s===1)kara(forearm,c.kara);
+  if(s===1||(c.clay&&!c.watch))kara(forearm,c.kara);
   const wrist=relaxedHand(forearm,s,skin);
   return {shoulder,elbow:bindElbow(shoulder,forearm,s,b),wrist};
 }
@@ -197,15 +198,15 @@ function arm(parent,s,c,b){
 export function character(scene,c){
   const root=group(scene,c.id);
   const b=proportions(c);
-  b.ankle=c.female?.29:.495;
-  b.shoeSize=T.MathUtils.clamp(b.legs,.68,1.12);
-  const headY=8.12+b.rise-(c.female?.529:c.youth==='teen'?.46:0);
+  b.ankle=(c.footwear==='jutti'||(c.female&&c.suit!=='daisy')) ? .29 : .495;
+  b.shoeSize=T.MathUtils.clamp(b.legs,c.clay?.94:.68,1.12);
+  const headY=8.12+b.rise-(c.female?.529:c.youth==='teen'?.46:c.clay?(c.youth==='baby'?.43:.22):0);
   const rig=humanoid({...b,headY});
   const legs=lowerBody(root,c,b,rig);
   const upper=group(root,'chest');
-  const dress=c.female?kameez(upper,c,b):['tee','kurta','jacket','suit'].includes(c.top)?fittedTop(upper,c,b):vest(upper,c,b);
+  const dress=c.suit==='daisy'?fittedTop(upper,c,b):c.female?kameez(upper,c,b):(longTop(c)||['tee','jacket','suit','hoodie','belted'].includes(c.top))?fittedTop(upper,c,b):vest(upper,c,b);
   const scarf=c.female&&['chunni','layered','shoulders'].includes(c.headwear)?shoulderDrape(upper,c,b):null;
-  const garment=c.female||c.top==='kurta'?garmentFit(b,rig,upper,c):null;
+  const garment=(c.female&&c.suit!=='daisy')||longTop(c)?garmentFit(b,rig,upper,c):null;
   const arms=[arm(upper,-1,c,b),arm(upper,1,c,b)];
   jewellery(upper,c,b);
   const face=createHead(root,c,b);
