@@ -1,0 +1,13 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Little Panth • The walk to school</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ffdfa9;font:600 14px system-ui;color:#fff}canvas{position:fixed;inset:0;touch-action:none;cursor:crosshair}header,footer,nav,section{display:flex;align-items:center;gap:6px;flex-wrap:wrap}header,footer{position:fixed;left:50%;transform:translateX(-50%);background:#122c45f5;border:1px solid #ffffff33;box-shadow:0 6px 26px #48240a30;padding:10px;border-radius:17px;width:max-content;max-width:96%;justify-content:center}header{top:12px}footer{bottom:12px;flex-direction:column}strong{letter-spacing:1.4px;padding:0 10px}a,button,select{color:white;background:#ffffff14;border:0;padding:10px 12px;font:inherit;border-radius:10px;text-decoration:none;cursor:pointer}option{color:#153452}button:hover,a:hover,select:hover{background:#436382}.active,#play{color:#153452;background:#ffce70}nav,section{justify-content:center}input{width:180px;accent-color:#ffce70}small{color:#e3ebef;text-align:center}#status{position:fixed;top:23%;left:50%;transform:translateX(-50%);background:#133452;padding:10px;border-radius:10px}span{font-variant-numeric:tabular-nums}
+@media(max-width:680px){body{font-size:12px}button,a,select{padding:7px}input{width:98px}strong{display:none}header,footer{padding:6px}small{font-size:10px}}
+</style>
+<canvas id=view></canvas>
+<header><strong>LITTLE PANTH</strong><select id=cast aria-label="Character"></select><button id=cam>View · Follow</button><a href="../timeline/">Timeline ↗</a></header>
+<div id=status>Preparing village…</div>
+<footer><nav id=places></nav>
+<section><button id=play>▶ Walk to school</button><input id=time type=range min=0 step=.01 value=0 aria-label="Walk to school timeline"><span id=clock></span><button id=seat>Sit</button></section>
+<small>Tap the ground or use WASD / arrows to walk · Drag to look around · Scroll to zoom</small></footer>
+<script type=module src="./world.js"></script></html>
