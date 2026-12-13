@@ -1,10 +1,11 @@
+import { conversationSets, planes } from './panth-places.js?v=1';
 import { paintedBackgrounds } from './background-catalog.js?v=1';
 export const defaultSet = 'raster-village-courtyard-wide';
 export const defaultGround = 626;
 export const walkUnitsPerFrame = 4.2;
 const W = 1280, H = 720;
 const NS = 'http://www.w3.org/2000/svg';
-const byId = Object.fromEntries(paintedBackgrounds.map(({ id, ...entry }) => [id, Object.freeze({
+const byId = Object.fromEntries([...conversationSets,...paintedBackgrounds].map(({ id, ...entry }) => [id, Object.freeze({
   ...entry, image: new URL('../backgrounds/anchor-sets/' + entry.path, import.meta.url).href
 })]));
 export function buildBackgrounds(legacy) {
@@ -58,6 +59,19 @@ export function mountBackground(layer, entry, failed) {
     return null;
   }
   const strip = svgNode('g', { 'pointer-events': 'none' });
+  if (entry.seam) {
+    // Clip the original plane before transforming it. Overlap the edges
+    // by one source pixel to avoid hairline cracks at fractional zoom.
+    for (const [top,bottom] of planes(entry,[0,0,W,H])) {
+      const plane=svgNode('g',{});
+      const crop=svgNode('svg',{x:0,y:top,width:W,height:bottom-top+1,overflow:'hidden'});
+      const image=svgNode('image',{x:0,y:-top,width:W,height:H,href:entry.image});
+      if (!top) image.addEventListener('error',()=>failed?.(entry.label),{once:true});
+      crop.append(image);plane.append(crop);strip.append(plane);
+    }
+    layer.append(strip);
+    return strip;
+  }
   const width = entry.repeat ? tilePeriod(entry) : W;
   for (let i = 0; i < (entry.repeat ? 2 : 1); i++) {
     const image = svgNode('image', {
@@ -70,7 +84,13 @@ export function mountBackground(layer, entry, failed) {
   layer.append(strip);
   return strip;
 }
-export function updateBackground(strip, entry, distance) {
+export function updateBackground(strip, entry, distance, box=[0,0,W,H]) {
+  if(strip && entry.seam) {
+    planes(entry,box).forEach(([, ,matrix],i)=>{
+      strip.children[i].setAttribute('transform','matrix('+matrix.join(' ')+')');
+    });
+    return;
+  }
   if (strip && entry.repeat) strip.setAttribute('transform', 'translate(' + -tileOffset(distance, tilePeriod(entry)) + ' 0)');
 }
 export function shiftGround(scene, oldEntry, newEntry, clampY) {

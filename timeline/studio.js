@@ -1,3 +1,4 @@
+import {tour} from './panth-places.js?v=1';
 import {savedCast} from '../studio-3d/cast.js?v=19';
 const models=new Map(savedCast().map(entry=>[entry.id,entry]));
 let modelView;
@@ -10,7 +11,7 @@ import { interactions, isInteraction, facingOptions, thumbnailFor, paintInteract
 import { fps, minimumClip, maximumFrames, maxScenes, maxActors, motionLabels, expressionKeys, cameraLabels, cameraMoves, viewLabels, visualStyleLabels,
   clamp, newId, makeScene, makeActor, makeCamera, sampleProject, evaluateActor, evaluateCamera,
   projectFrames, sceneAt, sceneOffset, sorted, fitClip, openSpace, parseProject, actorPosition, groundY, stagePoint } from './project.js?v=22';
-import { buildBackgrounds, backgroundGround, thumbnail, categories, scrollingLead, walkingDistance, mountBackground, updateBackground, shiftGround } from './backgrounds.js?v=1';
+import { buildBackgrounds, backgroundGround, thumbnail, categories, scrollingLead, walkingDistance, mountBackground, updateBackground, shiftGround } from './backgrounds.js?v=2';
 import { dialogueAudio, lipPose, maxVoiceBytes, maxProjectVoiceChars, voiceCues } from './dialogue.js?v=jaw-1';
 import { animal, animalAction, animalCatalogue, motorcycle, sideVehicle, props } from './assets.js?v=5';
 import { mergeStoryVoices } from './story-voices.js?v=2';
@@ -22,6 +23,7 @@ const scrollLeader = scene => scrollingLead(scene, sets[scene.set]);
 const scrollsActor = actor => scrollLeader(currentScene())?.id === actor.id;
 const camera = window.UmtoCamera;
 const stories = Object.freeze({
+  'panth-places': { title: 'Little Panth · 2.5D locations' },
   painted: { title: 'Painted sunrise comparison', file: './stories/painted.json?v=1' },
   cinematic: { title: 'Cinematic shot reel', file: './stories/cinematic.json?v=2' },
   'seed-choice': { title: 'ਸਿੱਕੇ ਜਾਂ ਬੀਜ? · Pilot', file: './stories/seed-choice.json?v=1' },
@@ -231,9 +233,9 @@ function draw() {
     });
     mountedSet = scene.set;
   }
-  updateBackground(backgroundStrip, entry, walkingDistance(leader, currentFrame));
   const shot = placementEdit ? { kind: 'wide', move: 'cut', box: camera.framing('wide') } :
     stageDrag?.shot ?? evaluateCamera(scene, currentFrame, camera, leader?.id);
+  updateBackground(backgroundStrip, entry, walkingDistance(leader, currentFrame), shot.box);
   const hint = el('placement-hint');
   hint.hidden = !placementEdit;
   if (placementEdit) hint.textContent = 'Drag the layer on the stage to set the ' + (placementEdit.edge === 'from' ? 'start' : 'end') + ' position.';
@@ -263,6 +265,21 @@ function draw() {
   const mounts = new Map(scene.actors.filter(actor => actor.rider).map(actor => [actor.rider, actor.id]));
   const riders = new Map(samples.filter(sample => mounts.has(sample.id)).map(sample => [mounts.get(sample.id), sample]));
   const cast = samples.filter(sample => !mounts.has(sample.id)).map(sample => [actorFor(sample), sample]);
+  const shadows=el('contact-shadows');
+  const grounded=entry.seam?samples.filter(a=>models.has(a.preset)):[];
+  while(shadows.childElementCount>grounded.length)shadows.lastChild.remove();
+  grounded.forEach((sample,i)=>{
+    let mark=shadows.children[i];
+    if(!mark){
+      mark=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      mark.setAttribute('fill','url(#panth-shadow)');
+      shadows.append(mark);
+    }
+    mark.setAttribute('cx',sample.x);
+    mark.setAttribute('cy',sample.y-2);
+    mark.setAttribute('rx',sample.motion==='pose-cross'?88:60);
+    mark.setAttribute('ry',12);
+  });
   const nodes = cast.map(([character]) => character.node.svg);
   if (nodes.length !== actorLayer.children.length || nodes.some((node, i) => node !== actorLayer.children[i])) {
     actorLayer.replaceChildren(...nodes);
@@ -577,6 +594,7 @@ function renderBackgroundPicker(scene) {
   }
   el('background-note').textContent = entry.legacy
     ? 'Existing vector background retained for this project. Choose a painted location to replace it.'
+    : entry.seam ? '2.5D · Pan or zoom with the camera track to see parallax. Keep both actors on the open floor.'
     : entry.repeat
       ? 'Add a Walk action without custom endpoints to scroll with the first walking character. Other characters retain their authored positions.'
       : 'Painted background · actors start at the suggested ground level.';
@@ -1403,7 +1421,7 @@ el('save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   saveStatus('Project file downloaded');
 };
-for (const [buttonId, slug] of [['open-painted', 'painted'], ['open-cinema', 'cinematic'], ['open-seeds', 'seed-choice'], ['open-story', 'hundred-rupee-ride'], ['open-healthy-story', 'the-real-victory']]) {
+for (const [buttonId, slug] of [['open-panth','panth-places'],['open-painted', 'painted'], ['open-cinema', 'cinematic'], ['open-seeds', 'seed-choice'], ['open-story', 'hundred-rupee-ride'], ['open-healthy-story', 'the-real-victory']]) {
   const button = el(buttonId);
   button.textContent = storyId === slug ? 'Return to regular workspace' : 'Open story: ' + stories[slug].title;
   button.onclick = () => {
@@ -1753,25 +1771,32 @@ try {
   }
   actions[propMove] = 'Move prop';
   Object.assign(actions, interactions);
-  if(models.size){
-    try{
-      ({modelView}=await import('./models.js?v=28'));
-      if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL 2 required');
-      const bank=await import('../studio-3d/motion-bank.js?v=23');
-      for(const [id,[label,duration]] of Object.entries(postures)){
-        actions[id]=label;
-        actionDurations[id]=duration;
-      }
-      await bank.restore();
-      for(const clip of bank.motions.values()){
-        modelActions.add(clip.id);
-        actions[clip.id]=(clip.source?'Quaternius · ':'FBX · ')+clip.name;
-        actionDurations[clip.id]=clip.duration;
-      }
-    }catch(error){
-      console.warn('3D looks unavailable',error);
-      models.clear();
+  try{
+    if(!document.createElement('canvas').getContext('webgl2'))throw Error('WebGL 2 required');
+    // Built-in leads keep downloaded location tours portable across browsers.
+    const [{kaurFamily},{simran}]=await Promise.all([
+      import('../studio-3d/kaur.js'),import('../studio-3d/simran.js?v=19'),import('../characters/malkiat.js')
+    ]);
+    for(const actor of kaurFamily(globalThis.UmtoMalkiat,simran).slice(0,2)){
+      const id='model-panth-'+actor.id.slice(5);
+      models.set(id,{id,name:actor.name,look:{id:actor.id,build:1,faceWidth:1,noseWidth:1,
+        beardLength:1,top:'vest',cut:'swept',...actor.changes}});
     }
+    ({modelView}=await import('./models.js?v=28'));
+    const bank=await import('../studio-3d/motion-bank.js?v=23');
+    for(const [id,[label,duration]] of Object.entries(postures)){
+      actions[id]=label;
+      actionDurations[id]=duration;
+    }
+    await bank.restore();
+    for(const clip of bank.motions.values()){
+      modelActions.add(clip.id);
+      actions[clip.id]=(clip.source?'Quaternius · ':'FBX · ')+clip.name;
+      actionDurations[clip.id]=clip.duration;
+    }
+  }catch(error){
+    console.warn('3D looks unavailable',error);
+    models.clear();
   }
   people = new Map([
     ...[...models].map(([id,entry])=>[id,'3D · '+entry.name]),
@@ -1779,7 +1804,11 @@ try {
     ...[...animals, ...props].map(([id, entry]) => [id, entry.name])
   ]);
 
-  if (storyMode) {
+  if(storyId==='panth-places'){
+    project=parseProject(JSON.stringify(tour(models.has('model-panth-gurleen'))),validation());
+    sceneId=project.scenes[0].id;
+    document.title=stories[storyId].title+' · Umto Timeline Studio';
+  } else if (storyMode) {
     const response = await fetch(new URL(storyFile, import.meta.url));
     if (!response.ok) throw Error('Story project could not load');
     project = parseProject(await response.text(), validation());
@@ -1789,7 +1818,7 @@ try {
   restoreAutosave();
   cinema.preload(project);
   selection = reelSelection();
-  if (storyMode && !['seed-choice','cinematic','painted'].includes(storyId)) {
+  if (storyMode && !['panth-places','seed-choice','cinematic','painted'].includes(storyId)) {
     try {
       const response = await fetch(new URL('./stories/' + storyId + '-voices.json', import.meta.url), { cache: 'no-cache' });
       if (response.ok) {

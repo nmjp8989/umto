@@ -8,7 +8,7 @@
 <script defer src="../scenes/catalog.js"></script>
 <script defer src="../missions/delivery-camera.js"></script>
 <script defer src="../missions/native-character-player.js"></script>
-<script type="module" src="studio.js?v=cast-28"></script>
+<script type="module" src="studio.js?v=cast-29"></script>
 </head>
 <body>
 <header class="masthead">
@@ -22,7 +22,7 @@
   </div>
   <details class="project-menu">
    <summary>Project <span aria-hidden="true">⌄</span></summary>
-   <div class="menu"><button id="open" type="button">Open project…</button><button id="open-painted" type="button">Painted sunrise comparison</button><button id="open-cinema" type="button">Cinematic shot reel</button><button id="open-seeds" type="button">Open pilot</button><button id="open-story" type="button">Open story: The Hundred-Rupee Ride</button><button id="open-healthy-story" type="button">Open story: The Real Victory</button><button id="story-premium" type="button" hidden disabled>All characters: Premium Toon</button><button id="story-clear" type="button" hidden disabled>All characters: Clear Line</button><button id="save" type="button">Download project</button></div>
+   <div class="menu"><button id="open" type="button">Open project…</button><button id="open-panth" type="button">Little Panth locations</button><button id="open-painted" type="button">Painted sunrise comparison</button><button id="open-cinema" type="button">Cinematic shot reel</button><button id="open-seeds" type="button">Open pilot</button><button id="open-story" type="button">Open story: The Hundred-Rupee Ride</button><button id="open-healthy-story" type="button">Open story: The Real Victory</button><button id="story-premium" type="button" hidden disabled>All characters: Premium Toon</button><button id="story-clear" type="button" hidden disabled>All characters: Clear Line</button><button id="save" type="button">Download project</button></div>
   </details>
   <input id="file" type="file" accept=".json,application/json" hidden>
  </div>
@@ -54,7 +54,7 @@
   <div class="stage">
    <canvas id="cinematic-stage" width="1280" height="720" hidden aria-label="Landscape shot"></canvas>
    <div id="cinema-error" role="status" hidden></div>
-   <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated scene preview"><g id="set"></g><g id="interaction-back" pointer-events="none"></g><g id="actor"></g><g id="interaction-front" pointer-events="none"></g></svg>
+   <svg id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated scene preview"><defs><radialGradient id="panth-shadow"><stop stop-color="#502718" stop-opacity=".44"/><stop offset="1" stop-color="#502718" stop-opacity="0"/></radialGradient></defs><g id="set"></g><g id="contact-shadows" pointer-events="none"></g><g id="interaction-back" pointer-events="none"></g><g id="actor"></g><g id="interaction-front" pointer-events="none"></g></svg>
    <p id="story-subtitle" lang="pa" hidden></p>
    <p id="loading" role="status">Loading characters…</p>
   </div>
