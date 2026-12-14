@@ -1,0 +1,47 @@
+name: Shaheedi remembrance English recording
+on:
+  push:
+    branches: [audio/shaheedi-1675-en]
+    paths: ['.github/workflows/shaheedi-en.yml']
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Record English narration
+        env:
+          KEY: ${{ secrets.GEMINI_API_KEY }}
+          KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+          KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+        shell: python
+        run: |
+          import os,json,base64,wave,urllib.request as u,time
+          for i,script in enumerate(["Would you give your life for someone else’s right to pray? In sixteen seventy-five, Sri Guru Tegh Bahadur Sahib Ji Maharaj, the Ninth Guru of the Sikhs, gave His answer.\n\nShah Jahan built the Taj Mahal. His son Aurangzeb imprisoned him, and ordered the deaths of two of his own brothers. Under Aurangzeb’s rule, Hindu temples were destroyed. In Kashmir, Pandits faced pressure to abandon their faith.\n\nSikh tradition tells us that after praying for deliverance, a delegation led by Pandit Kirpa Ram set out across the mountains. Their destination was Anandpur Sahib.","Guru Sahib Ji listened in silence. To stand against such tyranny, He said, would take the sacrifice of a great and pure soul.\n\nThen a child spoke. His nine-year-old son, Gobind Rai Ji, who would become Guru Gobind Singh Ji, asked, “Father, who in this world is greater and purer than You?”\n\nImagine the courage of that child. He understood what his words would cost.\n\nGuru Sahib Ji sent the Pandits back with a message for the Emperor. If you can persuade Guru Tegh Bahadur Ji to give up His faith, then we too will follow.","On the road to Delhi, Guru Sahib Ji was arrested. In Delhi, three devoted Sikhs were tortured and put to death. Bhai Mati Das Ji. Bhai Dayala Ji. Bhai Sati Das Ji. Each remained steadfast.\n\nThen, in November, sixteen seventy-five, at Chandni Chowk, Sri Guru Tegh Bahadur Sahib Ji Maharaj gave His head to protect the right of Hindus to wear the tilak and the janeu, and to worship freely.\n\nToday, Gurdwara Sis Ganj Sahib stands where Guru Sahib Ji was martyred. People of every faith walk through its doors.\n\nHow do we honour His sacrifice? When someone else is told they cannot pray, who among us will stand beside them?"]):
+              prompt="Read this transcript exactly once in English, as a moving Sikh remembrance speech. Deep resonant mature male voice, natural Indian English, precise Punjabi names. Quiet intensity, solemn, dignified, measured pauses, build emotion without shouting. No music.\n\n"+script
+              data=json.dumps(dict(contents=[dict(parts=[dict(text=prompt)])],generationConfig=dict(responseModalities=["AUDIO"],speechConfig=dict(voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName="Alnilam")))))).encode()
+              keys=[os.getenv('KEY'+k) for k in ['4','5','','2','3'] if os.getenv('KEY'+k)]
+              for j,model in enumerate(['gemini-3.8-flash-tts']*3+['gemini-2.5-flash-preview-tts']*3+['gemini-3.8-flash-lite-tts']*2):
+                  try:
+                      req=u.Request('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',data,{'Content-Type':'application/json','x-goog-api-key':keys[j%len(keys)]})
+                      r=json.load(u.urlopen(req,timeout=150))
+                      pcm=base64.b64decode(r['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+                      print(i,model,len(pcm)/48000,flush=True)
+                      if len(pcm)<960000: continue
+                      with wave.open(str(i)+'.wav','wb') as f:
+                          f.setparams((1,2,24000,0,'NONE','NONE'))
+                          f.writeframes(pcm)
+                      break
+                  except Exception as e:
+                      print(type(e).__name__,getattr(e,'code',None),flush=True)
+                      time.sleep(2)
+              else: raise RuntimeError("Recording unavailable")
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Shaheedi-English
+          path: '*.wav'
+          retention-days: 3
