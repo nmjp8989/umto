@@ -20,8 +20,8 @@ jobs:
         shell: python
         run: |
           import os,json,base64,wave,urllib.request as u,time
-          for i,script in enumerate(["Would you give your life to protect a religion you do not practise?\n\nIn sixteen seventy-five, ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਜੀ did exactly that.\n\nToday, more than one billion Hindus call this faith their own. Had Guru Sahib Ji not made that supreme sacrifice, how many would be free to practise their religion today?\n\nImagine being forbidden to teach your children the prayers your parents taught you. And imagine someone from another faith stepping forward and offering His own life to protect that freedom.\n\nਗੁਰੂ ਸਾਹਿਬ gave His life to protect Hindus from forced conversion to Islam under Aurangzeb’s rule.\n\nDoes the Sun ask your religion before giving you warmth?\n\nDoes the Moon ask your caste before giving you light?\n\nDoes a river ask your faith before quenching your thirst?\n\nThen how could the Guru, the very embodiment of that Divine Light, belong to only one community?\n\nਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ, in ਆਸਾ ਦੀ ਵਾਰ, questioned the spiritual value of wearing the ਜਨੇਊ, a sacred thread made of cotton and worn by some Hindus.\n\nਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ taught that the true sacred thread is woven from compassion, contentment, self-restraint and truth.\n\nThe First Guru refused to wear the ਜਨੇਊ.\n\nThe Ninth Guru gave His life to defend another’s right to wear it.\n\nThe same Divine Light. The same eternal truth.\n\nWhen a Hindu child lights a lamp and whispers a prayer, remember the Guru who gave His head so that prayer could never be silenced.\n\nAnd when someone else's freedom is threatened, will we stand beside them?\n\nਧੰਨ ਧੰਨ ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਸਾਹਿਬ ਜੀ ਮਹਾਰਾਜ।"]):
-              prompt="Narrate in a native North Indian English accent, a Punjabi Sikh male speaker from Punjab, warm resonant and reverent, clear natural Punjabi pronunciation for Gurmukhi words. Pace 140 words per minute. Speak only the transcript below once.\n\nTRANSCRIPT:\n"+script
+          for i,script in enumerate(["Let us remember today the supreme sacrifice of ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਸਾਹਿਬ ਜੀ ਮਹਾਰਾਜ and seek His divine blessings.\n\nGlorious is the Guru.\n\nGlorious is His sacrifice.\n\nEternal is His glory."]):
+              prompt="Narrate in a native North Indian English accent, a Punjabi Sikh male speaker from Punjab, warm resonant and reverent, clear natural Punjabi pronunciation for Gurmukhi words. Pace 110 words per minute. Speak only the transcript below once.\n\nTRANSCRIPT:\n"+script
               data=json.dumps(dict(contents=[dict(parts=[dict(text=prompt)])],generationConfig=dict(responseModalities=["AUDIO"],speechConfig=dict(voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName=["Alnilam","Charon"][i])))))).encode()
               keys=[os.getenv('KEY'+k) for k in ['4','5','','2','3'] if os.getenv('KEY'+k)]
               for j,model in enumerate(['gemini-3.8-flash-tts']*3+['gemini-2.5-flash-preview-tts']*3+['gemini-3.8-flash-lite-tts']*2):
@@ -30,7 +30,7 @@ jobs:
                       r=json.load(u.urlopen(req,timeout=150))
                       pcm=base64.b64decode(r['candidates'][0]['content']['parts'][0]['inlineData']['data'])
                       print(i,model,len(pcm)/48000,flush=True)
-                      if len(pcm)<3000000: continue
+                      if len(pcm)<520000: continue
                       with wave.open(str(i)+'.wav','wb') as f:
                           f.setparams((1,2,24000,0,'NONE','NONE'))
                           f.writeframes(pcm)
