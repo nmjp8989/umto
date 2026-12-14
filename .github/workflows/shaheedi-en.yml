@@ -20,8 +20,8 @@ jobs:
         shell: python
         run: |
           import os,json,base64,wave,urllib.request as u,time
-          for i,script in enumerate(["Let us remember today the supreme sacrifice of ਸ੍ਰੀ ਗੁਰੂ ਤੇਗ਼ ਬਹਾਦਰ ਸਾਹਿਬ ਜੀ ਮਹਾਰਾਜ and seek His divine blessings.\n\nGlorious is the Guru.\n\nGlorious is His sacrifice.\n\nEternal is His glory."]):
-              prompt="Narrate in a native North Indian English accent, a Punjabi Sikh male speaker from Punjab, warm resonant and reverent, clear natural Punjabi pronunciation for Gurmukhi words. Pace 110 words per minute. Speak only the transcript below once.\n\nTRANSCRIPT:\n"+script
+          for i,script in enumerate(["क्या आप किसी ऐसे धर्म की रक्षा के लिए अपने प्राण दे देंगे, जिसे आप खुद नहीं मानते? सन् सोलह सौ पचहत्तर में श्री गुरु तेग बहादुर जी ने ठीक यही किया। आज दुनिया में सौ करोड़ से भी अधिक हिंदू हैं। अगर गुरु साहिब जी ने वह महान बलिदान न दिया होता, तो आज कितने लोग आज़ादी से अपने धर्म का पालन कर पाते? ज़रा सोचिए, आपको अपने बच्चों को वही प्रार्थना सिखाने से रोक दिया जाए, जो आपके माता-पिता ने आपको सिखाई थी। और फिर किसी दूसरे धर्म के गुरु आगे आएँ, और आपकी इस आज़ादी के लिए अपने प्राण न्योछावर कर दें। औरंगज़ेब के शासन में हिंदुओं को जबरन धर्म परिवर्तन से बचाने के लिए गुरु साहिब जी ने अपना शीश दे दिया। क्या सूरज आपको गर्मी देने से पहले आपका धर्म पूछता है? क्या चाँद रोशनी देने से पहले आपकी जाति पूछता है? क्या नदी आपकी प्यास बुझाने से पहले आपकी आस्था पूछती है? तो फिर उस दिव्य ज्योति के स्वरूप, गुरु साहिब जी, केवल एक ही समुदाय के कैसे हो सकते हैं? श्री गुरु नानक देव जी ने आसा दी वार में सूती धागे से बने जनेऊ के आध्यात्मिक महत्व पर प्रश्न उठाया। यह वह पवित्र धागा है जिसे कई हिंदू धारण करते हैं। गुरु नानक देव जी ने सिखाया कि सच्चे जनेऊ की कपास दया है, उसका धागा संतोष है, उसकी गाँठ संयम है, और उसकी ऐंठन सत्य है। पहले गुरु ने स्वयं जनेऊ पहनने से इनकार किया। नौवें गुरु ने दूसरों के जनेऊ पहनने के अधिकार की रक्षा के लिए अपना शीश दे दिया। वही दिव्य ज्योति। वही सनातन सत्य। जब कोई हिंदू बच्चा दीप जलाकर धीरे से प्रार्थना करता है, तो उन गुरु साहिब जी को याद कीजिए जिन्होंने अपना शीश दे दिया, ताकि उस प्रार्थना की आवाज़ कभी दबाई न जा सके। और जब किसी दूसरे की आज़ादी ख़तरे में हो, तो क्या हम उसके साथ खड़े होंगे? आइए, आज हम श्री गुरु तेग बहादुर साहिब जी महाराज के सर्वोच्च बलिदान को याद करें और उनका आशीर्वाद माँगें। धन्य हैं गुरु साहिब जी। धन्य है उनका बलिदान। अनंत है उनकी महिमा।"]):
+              prompt="Speak only the transcript once in natural Hindi, reverent Indian male documentary narrator with warm Punjabi inflection. Slow expressive pauses, 132 words per minute.\n\nTRANSCRIPT:\n"+script
               data=json.dumps(dict(contents=[dict(parts=[dict(text=prompt)])],generationConfig=dict(responseModalities=["AUDIO"],speechConfig=dict(voiceConfig=dict(prebuiltVoiceConfig=dict(voiceName=["Alnilam","Charon"][i])))))).encode()
               keys=[os.getenv('KEY'+k) for k in ['4','5','','2','3'] if os.getenv('KEY'+k)]
               for j,model in enumerate(['gemini-3.8-flash-tts']*3+['gemini-2.5-flash-preview-tts']*3+['gemini-3.8-flash-lite-tts']*2):
@@ -30,7 +30,7 @@ jobs:
                       r=json.load(u.urlopen(req,timeout=150))
                       pcm=base64.b64decode(r['candidates'][0]['content']['parts'][0]['inlineData']['data'])
                       print(i,model,len(pcm)/48000,flush=True)
-                      if len(pcm)<520000: continue
+                      if len(pcm)<3900000: continue
                       with wave.open(str(i)+'.wav','wb') as f:
                           f.setparams((1,2,24000,0,'NONE','NONE'))
                           f.writeframes(pcm)
