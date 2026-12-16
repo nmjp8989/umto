@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "c53be31b0dbf4c4fd34e92f10577495cde7a4d450a169128d00f1bd4a69c4a56",
+    "voice": "Aoede",
+    "text": "ਰਸੋਈ ਦੀ ਬਾਰੀ ਵਿੱਚ ਦੋ ਘੜੇ ਪਏ ਸਨ। ਇੱਕ ਸੀ ਮਿੱਟੀ ਦਾ ਤੇ ਦੂਜਾ ਪਿੱਤਲ ਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "c0ae79b8a37a73b0983e321cfba079b2ffb2b1139b09fa5642695268b214e0b2",
+    "voice": "Charon",
+    "text": "ਬਾਹਰ ਵੇਖ ਤਾਂ ਸਹੀ, ਕਿੰਨੀ ਸੋਹਣੀ ਧੁੱਪ ਨਿਕਲੀ ਏ। ਚੱਲ, ਆਪਾਂ ਨਦੀ ਤੱਕ ਘੁੰਮ ਆਈਏ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "017490fcbd0745dbcb72b7676f4671ccae47bac02f41c65fcd62a0159a837b34",
+    "voice": "Aoede",
+    "text": "ਮਿੱਟੀ ਦੇ ਘੜੇ ਨੇ ਬਾਹਰ ਝਾਤੀ ਮਾਰੀ। ਨਦੀ ਵੱਲ ਜਾਂਦੀ ਪਗਡੰਡੀ ਉੱਤੇ ਰੋੜੇ ਹੀ ਰੋੜੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "480cfa9bd1464c4f1319d64fd31914438a314b197f4fe8f910a19bd1da95ae0d",
+    "voice": "Orus",
+    "text": "ਮੈਂ ਤਾਂ ਇੱਥੇ ਹੀ ਠੀਕ ਹਾਂ। ਮੇਰੇ ਪੈਰ ਛੋਟੇ ਨੇ। ਜੇ ਮੈਂ ਠੇਡਾ ਖਾ ਕੇ ਡਿੱਗ ਪਿਆ ਫੇਰ?",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "94fbd1e62ec80e16e7c70645c9176aaf2da94ff97ec58b7209867f2694f97a3d",
+    "voice": "Aoede",
+    "text": "ਪਿੱਤਲ ਦੇ ਘੜੇ ਨੇ ਆਪਣਾ ਚਮਕਦਾ ਪਾਸਾ ਵਿਖਾਇਆ। ਉਹਨੂੰ ਆਪਣੀ ਮਜ਼ਬੂਤੀ ਉੱਤੇ ਬੜਾ ਮਾਣ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "6323a4a29b3bfff392dc437b5f4031e59f8538ae8d70c655ac45ad25df091ebe",
+    "voice": "Charon",
+    "text": "ਤੂੰ ਮੇਰੇ ਨਾਲ ਲੱਗ ਕੇ ਤੁਰੀਂ। ਜੇ ਕੋਈ ਪੱਥਰ ਆਇਆ ਤਾਂ ਮੈਂ ਤੇਰੇ ਅੱਗੇ ਖੜ੍ਹ ਜਾਵਾਂਗਾ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "5860489d069847981070ef48c800f78369605399b04a5612d433adb79e909a3e",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਆਪਣੇ ਤਿੰਨ ਤਿੰਨ ਨਿੱਕੇ ਪੈਰਾਂ ਉੱਤੇ ਤੁਰ ਪਏ। ਇੱਕ ਸੱਜੇ ਡੋਲੇ ਤੇ ਦੂਜਾ ਖੱਬੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "67799b8f8984e0e21fd7eb7efed5f6b8d34fd54e64bf125366832daeb2d2384d",
+    "voice": "Orus",
+    "text": "ਹੌਲੀ ਚੱਲ ਵੀਰਾ, ਜਦੋਂ ਤੂੰ ਮੇਰੇ ਵੱਲ ਝੁਕਦਾ ਏਂ ਤਾਂ ਮੈਨੂੰ ਬੜਾ ਡਰ ਲੱਗਦਾ ਏ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "90ab1268665b626ba0f2663547377c68b0f0ffb9858481fe8e769e81c8a324db",
+    "voice": "Aoede",
+    "text": "ਅਗਲੇ ਹੀ ਕਦਮ ਉੱਤੇ ਪਿੱਤਲ ਦਾ ਘੜਾ ਡੋਲਿਆ। ਟੱਕ ਦੀ ਆਵਾਜ਼ ਆਈ। ਮਿੱਟੀ ਦੇ ਘੜੇ ਵਿੱਚ ਤਰੇੜ ਪੈ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "c40524a20977c4be13aabf37130515c78b1eafc55c2f585b11bcd87b752cd2c3",
+    "voice": "Charon",
+    "text": "ਹਾਏ ਓਏ, ਮੈਂ ਤਾਂ ਤੈਨੂੰ ਪੱਥਰਾਂ ਤੋਂ ਬਚਾਉਣ ਲੱਗਾ ਸੀ। ਸੱਟ ਤਾਂ ਮੈਥੋਂ ਹੀ ਲੱਗ ਗਈ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "b8d0ba7f5a66fa260c61f83b7d5f592cfdf909ed25131d4822e3020d32b21d17",
+    "voice": "Aoede",
+    "text": "ਪਿੱਤਲ ਦਾ ਘੜਾ ਪਿੱਛੇ ਹਟ ਗਿਆ। ਦੋਵੇਂ ਰੁਕ ਗਏ। ਹੁਣ ਵਿਚਕਾਰ ਖੁੱਲ੍ਹੀ ਥਾਂ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "25fdc9e14ea2c28008b05b778dfdb82351214b292cb36b1c5ca9292808caaeaa",
+    "voice": "Orus",
+    "text": "ਜੇ ਮੇਰਾ ਖ਼ਿਆਲ ਰੱਖਣਾ ਏ ਤਾਂ ਮੇਰੀ ਗੱਲ ਵੀ ਸੁਣਿਆ ਕਰ। ਹਰ ਕਿਸੇ ਦਾ ਰਾਹ ਵੱਖਰਾ ਹੁੰਦਾ ਏ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

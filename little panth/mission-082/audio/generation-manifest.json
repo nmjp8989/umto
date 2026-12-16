@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "1c242d850d59edbd605b24979b2a25c1800211d1ad2ecd067cf0646c542e3a6e",
+    "voice": "Aoede",
+    "text": "ਚੁੱਲ੍ਹੇ ਦੀ ਗਰਮ ਸੁਆਹ ਵਿੱਚ ਸ਼ਾਹਬਲੂਤ ਦੇ ਫਲ ਭੁੱਜ ਰਹੇ ਸਨ। ਮਹਿਕ ਆਈ ਤਾਂ ਬਾਂਦਰ ਤੇ ਬਿੱਲੀ ਨੇੜੇ ਆ ਬੈਠੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "f445a5705ff05aa0cca0c14375af2db4ea0da0cb570c264f0a298a7bdc40ed3a",
+    "voice": "Puck",
+    "text": "ਬਿੱਲੀ ਭੈਣੇ, ਤੇਰੇ ਪੰਜੇ ਕਿੰਨੇ ਕਮਾਲ ਦੇ ਨੇ। ਕਾਸ਼ ਮੇਰੇ ਕੋਲ ਵੀ ਅਜਿਹੇ ਪੰਜੇ ਹੁੰਦੇ।",
+    "speaker": "monkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "8bdfb5278b5153a93bc6c309a5aa249adb2bfc70c57db68c7a91c1f36bd6ae98",
+    "voice": "Aoede",
+    "text": "ਬਾਂਦਰ ਨੇ ਆਖਿਆ ਕਿ ਅਜਿਹੇ ਹੁਸ਼ਿਆਰ ਪੰਜੇ ਤਾਂ ਸੁਆਹ ਵਿੱਚੋਂ ਇੱਕ ਇੱਕ ਫਲ ਸੌਖਿਆਂ ਹੀ ਕੱਢ ਲੈਣਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "2bc19214a453fc84392a686447ca995238b142b03649d3db1f6cb00860452443",
+    "voice": "Leda",
+    "text": "ਅੱਛਾ ਜੀ, ਜੇ ਮੈਂ ਸਾਰੇ ਫਲ ਬਾਹਰ ਕੱਢ ਦਿੱਤੇ ਤਾਂ ਅੱਧੇ ਮੇਰੇ ਹੋਣਗੇ। ਮਨਜ਼ੂਰ ਏ?",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "e5e4d8f1e5b01553cc37758d84ccbd95ad69238165a389cc24f238d1f4ac4789",
+    "voice": "Aoede",
+    "text": "ਬਾਂਦਰ ਨੇ ਹਾਂ ਵਿੱਚ ਸਿਰ ਹਿਲਾਇਆ। ਬਿੱਲੀ ਨੇ ਸੁਆਹ ਪਰ੍ਹੇ ਕੀਤੀ। ਇੱਕ ਫਲ ਰੁੜ੍ਹ ਕੇ ਬਾਹਰ ਆ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "541519aff32a48dafd9c0fb6518aafcbe5e1f1f711688bb38d7be8d77e689037",
+    "voice": "Leda",
+    "text": "ਉਈ ਮਾਂ, ਕਿੰਨਾ ਗਰਮ ਏ! ਤੂੰ ਇਹਨੂੰ ਠੰਢਾ ਹੋਣ ਦੇ। ਮੈਂ ਦੂਜਾ ਕੱਢਦੀ ਹਾਂ।",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "ea6032f3180a7dc58040ff80578a470a1611d64573d936dc5b2e49ab0261d723",
+    "voice": "Aoede",
+    "text": "ਬਿੱਲੀ ਦੂਜੇ ਫਲ ਵੱਲ ਮੁੜੀ। ਪਿੱਛੇ ਬਾਂਦਰ ਪਹਿਲਾ ਫਲ ਖਾ ਗਿਆ। ਫੇਰ ਦੂਜਾ ਵੀ ਤੇ ਤੀਜਾ ਵੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "b919feca1e477065472a83a087e7f11d854e6f5238f90f5008932c5729245cdd",
+    "voice": "Puck",
+    "text": "ਵਾਹ ਭੈਣੇ ਵਾਹ, ਤੇਰੇ ਵਰਗਾ ਤਾਂ ਕੋਈ ਵੀ ਨਹੀਂ। ਬੱਸ ਇੱਕ ਹੋਰ ਰਹਿ ਗਿਆ ਏ।",
+    "speaker": "monkey",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "e9ec0529046930ffb2b93838592841825ccd013b542fb959f545bfc5038b195e",
+    "voice": "Aoede",
+    "text": "ਬੂਹਾ ਖੜਕਿਆ। ਬਾਂਦਰ ਝੱਟ ਉੱਥੋਂ ਖਿਸਕ ਗਿਆ। ਬਿੱਲੀ ਨੇ ਪਿੱਛੇ ਮੁੜ ਕੇ ਵੇਖਿਆ ਤਾਂ ਉੱਥੇ ਸਿਰਫ਼ ਛਿੱਲੜ ਪਏ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "58b762e4659575b156dd3fbe30af504a5906c4d8f55891df20b3c92e49d101fe",
+    "voice": "Leda",
+    "text": "ਮੇਰਾ ਪੰਜਾ ਵੀ ਸੜ ਗਿਆ ਤੇ ਮੇਰੇ ਹਿੱਸੇ ਇੱਕ ਫਲ ਵੀ ਨਾ ਆਇਆ!",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "130b8af517029f87cc402e31d63d62a69dd480d32e2f8fda9236b0c0c6951e3c",
+    "voice": "Aoede",
+    "text": "ਬਿੱਲੀ ਚੁੱਲ੍ਹੇ ਤੋਂ ਦੂਰ ਜਾ ਬੈਠੀ। ਹੁਣ ਉਹਨੂੰ ਸਮਝ ਆਈ ਕਿ ਬਾਂਦਰ ਉਹਦੀ ਐਨੀ ਸਿਫ਼ਤ ਕਿਉਂ ਕਰ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "afd3172f1f2bd3d1ff22eb6e76bdfb33a3cb393cc9f901710d408d74fb4189b1",
+    "voice": "Leda",
+    "text": "ਜੇ ਕੋਈ ਮੇਰੀ ਵਡਿਆਈ ਕਰ ਕੇ ਮੈਥੋਂ ਖ਼ਤਰੇ ਵਾਲਾ ਕੰਮ ਕਰਾਵੇ ਤਾਂ ਮੈਂ ਸਾਫ਼ ਨਾਂਹ ਕਰ ਦਿਆਂਗੀ।",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "186b24e91342935c3f6f78a92459e1b4e618b3693e33017df66f917832347def",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਵੱਡਾ ਸਾਰਾ ਚੂਹਾ ਸ਼ਾਹੀ ਸੜਕ ਦੇ ਵਿਚਕਾਰ ਆਕੜ ਕੇ ਤੁਰ ਰਿਹਾ ਸੀ। ਉਹਨੇ ਮੁੱਛਾਂ ਸੰਵਾਰੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "b06486728135ecec30fff2e40a3a7d1e01e0382444d08ba7b0113bdf35262ab1",
+    "voice": "Leda",
+    "text": "ਅੱਜ ਤਾਂ ਮੇਰੀ ਤੋਰ ਵੇਖ ਕੇ ਹਰ ਕੋਈ ਪੁੱਛੇਗਾ ਕਿ ਇਹ ਕਿਹੜਾ ਸਰਦਾਰ ਆ ਰਿਹਾ ਏ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "8abd2301453030fc6e68f8e150738ffd36aa68c1d5a7586ae4e7766e47fe1f7b",
+    "voice": "Aoede",
+    "text": "ਅਚਾਨਕ ਧਰਤੀ ਥਰਥਰਾਈ। ਦੂਰੋਂ ਰਾਜੇ ਦਾ ਹਾਥੀ ਤੁਰਿਆ ਆ ਰਿਹਾ ਸੀ। ਲੋਕ ਉਹਨੂੰ ਵੇਖਣ ਲਈ ਆ ਜੁੜੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "6ebea4e8230b4c9bba2890b1407ef61db89c2b5d6171b58cd1c585234afc7894",
+    "voice": "Leda",
+    "text": "ਲਓ ਜੀ, ਸਾਰੇ ਉੱਧਰ ਕੀ ਵੇਖ ਰਹੇ ਨੇ? ਮੈਂ ਵੀ ਤਾਂ ਇਸੇ ਸੜਕ ਉੱਤੇ ਤੁਰ ਰਿਹਾ ਹਾਂ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "6b7afa5a0391c712ed4ba216e18aaa924a7c4268a18f139ebeb56a25ab184513",
+    "voice": "Aoede",
+    "text": "ਚੂਹੇ ਨੇ ਹਾਥੀ ਦੇ ਪੈਰ ਗਿਣੇ। ਫੇਰ ਨੀਵਾਂ ਹੋ ਕੇ ਆਪਣੇ ਨਿੱਕੇ ਨਿੱਕੇ ਪੰਜੇ ਵੇਖੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "5e0ab36ea84d44f01565668caa7df96c821d991b08cd6da119bfde9dad8ec09c",
+    "voice": "Leda",
+    "text": "ਚਾਰ ਪੈਰ ਉਹਦੇ ਨੇ ਤੇ ਚਾਰ ਮੇਰੇ। ਦੋ ਕੰਨ ਤੇ ਦੋ ਅੱਖਾਂ ਮੇਰੀਆਂ ਵੀ ਨੇ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "249bb57e000c46e643eb592aa3fb98d2acd22b82d7c62155b4ed7c4baa9e6b21",
+    "voice": "Aoede",
+    "text": "ਹਾਥੀ ਆਪਣੀ ਚਾਲੇ ਲੰਘਦਾ ਗਿਆ। ਚੂਹਾ ਅੱਡੀਆਂ ਚੁੱਕ ਕੇ ਜਿੰਨਾ ਉੱਚਾ ਹੋ ਸਕਿਆ, ਹੋ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "e45fc34c2d15f60be18cebd7354b28c74fdf9cefccd8e7aeb75ce621bd60060d",
+    "voice": "Leda",
+    "text": "ਓ ਭਾਈ, ਮੇਰੇ ਵੱਲ ਵੀ ਤਾਂ ਵੇਖੋ। ਮੈਂ ਕਿਸ ਗੱਲੋਂ ਉਸ ਹਾਥੀ ਨਾਲੋਂ ਘੱਟ ਹਾਂ?",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "57e14525e60ca9b41b8669bab133ef9b3eb8a927f1dcf884d0390c9dd09976cf",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਜੋੜੀ ਅੱਖਾਂ ਸੱਚਮੁੱਚ ਚੂਹੇ ਵੱਲ ਮੁੜੀਆਂ। ਸ਼ਾਹੀ ਬਿੱਲੀ ਦੱਬੇ ਪੈਰੀਂ ਉਹਦੇ ਨੇੜੇ ਆ ਰਹੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "5652edb9ff6f3f25bb9e8c004e23ea5fee5d8e4c2af551d59d329889e8eccbf6",
+    "voice": "Leda",
+    "text": "ਕੌਣ ਆਖਦਾ ਏ ਕਿ ਤੈਨੂੰ ਕਿਸੇ ਨੇ ਨਹੀਂ ਵੇਖਿਆ? ਮੈਨੂੰ ਤਾਂ ਤੂੰ ਸਾਫ਼ ਦਿੱਸ ਰਿਹਾ ਏਂ।",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "d9c802e5a3a3a988309f808f61b9f810361f126e0a57e4cea1dc686a8ece5b2c",
+    "voice": "Aoede",
+    "text": "ਚੂਹਾ ਫੁਰਤੀ ਨਾਲ ਪੱਥਰ ਦੀ ਦਰਾੜ ਵਿੱਚ ਵੜ ਗਿਆ। ਬਿੱਲੀ ਦਾ ਪੰਜਾ ਵੀ ਅੰਦਰ ਨਾ ਜਾ ਸਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "d97be09e599faf84ef8ae33de7affce2b9774ab1b8e1f22f91632a5d4dd5a93d",
+    "voice": "Leda",
+    "text": "ਸ਼ੁਕਰ ਏ ਮੈਂ ਨਿੱਕਾ ਹਾਂ। ਅੱਜ ਤਾਂ ਮੇਰੀ ਆਪਣੀ ਫੁਰਤੀ ਕੰਮ ਆਈ। ਹਾਥੀ ਨਾਲ ਮੁਕਾਬਲਾ ਕਾਹਦਾ?",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

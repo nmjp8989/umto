@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "86c92bdf779e83b3023fd3d4209d9d174ed639513a424854a7dc12f82d585cd9",
+    "voice": "Aoede",
+    "text": "ਰੁੱਖ ਵਿੱਚ ਸ਼ਹਿਦ ਦਾ ਛੱਤਾ ਸੀ। ਮੱਖੀਆਂ ਸ਼ਹਿਦ ਲੈਣ ਆਈਆਂ ਤਾਂ ਭਰਿੰਡਾਂ ਨੇ ਰਾਹ ਰੋਕ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "9550147c92397dc4a2ae7fe2869b076802065e9cb2f82a02e62f429498dbc400",
+    "voice": "Puck",
+    "text": "ਖ਼ਬਰਦਾਰ, ਇਸ ਛੱਤੇ ਨੂੰ ਹੱਥ ਨਾ ਲਾਇਓ। ਇਹ ਸਾਡਾ ਏ। ਅਸੀਂ ਇਹਨੂੰ ਬਣਾਇਆ ਏ।",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "e6f259282f4dec5ae0a95d484c5e06f7c34ca9cc8c03555b694ffa9ddb257de0",
+    "voice": "Aoede",
+    "text": "ਗੱਲ ਭੂੰਡ ਕੋਲ ਪਹੁੰਚੀ। ਗਵਾਹਾਂ ਨੇ ਦੱਸਿਆ ਕਿ ਛੱਤਾ ਬਣਾਉਣ ਵਾਲਿਆਂ ਦੇ ਖੰਭ ਸਨ ਤੇ ਸਰੀਰ ਉੱਤੇ ਧਾਰੀਆਂ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "ff50cc9e3539226e797b0a46a4cdfc0a10f5f8742a30f13a8960abbd0d54344c",
+    "voice": "Charon",
+    "text": "ਖੰਭ ਵੀ ਤੇ ਧਾਰੀਆਂ ਵੀ? ਇਹ ਨਿਸ਼ਾਨੀਆਂ ਤਾਂ ਤੁਹਾਡੇ ਦੋਹਾਂ ਵਿੱਚ ਨੇ। ਹੁਣ ਮੈਂ ਫ਼ੈਸਲਾ ਕਿਵੇਂ ਕਰਾਂ?",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "64c25225ef9f4df194dc08ac8844fe2557f161914897c21263b76d8d78be923d",
+    "voice": "Aoede",
+    "text": "ਦਿਨ ਲੰਘਦੇ ਗਏ। ਛੇ ਹਫ਼ਤੇ ਬੀਤ ਗਏ। ਛੱਤੇ ਵਿੱਚੋਂ ਸ਼ਹਿਦ ਚੋਣ ਲੱਗ ਪਿਆ। ਇੱਕ ਬਜ਼ੁਰਗ ਮੱਖੀ ਅੱਗੇ ਆਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "4b6fe4f5b7779cd025669f079c43d9c49f297375bd1cd563a80c7142d0f7a20a",
+    "voice": "Leda",
+    "text": "ਜੱਜ ਸਾਹਿਬ, ਜੇ ਆਪਾਂ ਹੋਰ ਉਡੀਕਦੇ ਰਹੇ ਤਾਂ ਸਾਰਾ ਸ਼ਹਿਦ ਹੀ ਵਗ ਜਾਣਾ ਏ।",
+    "speaker": "ant",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "c2832f5f604110581f03d91a3f45965708a8ea5fc59748a9baecf789f9b0d4c1",
+    "voice": "Aoede",
+    "text": "ਮੱਖੀ ਨੇ ਨੇੜੇ ਦੀ ਟਾਹਣੀ ਉੱਤੇ ਦੋ ਖਾਲੀ ਥਾਵਾਂ ਵਿਖਾਈਆਂ। ਇੱਕ ਆਪਣੇ ਲਈ ਤੇ ਇੱਕ ਭਰਿੰਡਾਂ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "8d44b59b2b1feb2439ad57723222720e2a343e99e757830f31174e2388dba2cc",
+    "voice": "Leda",
+    "text": "ਦੋਹਾਂ ਨੂੰ ਨਵਾਂ ਛੱਤਾ ਬਣਾਉਣ ਦਿਓ। ਫੇਰ ਵੇਖਿਓ ਕੌਣ ਉਹਦੇ ਖਾਨਿਆਂ ਵਿੱਚ ਇਹੋ ਜਿਹਾ ਸ਼ਹਿਦ ਭਰਦਾ ਏ।",
+    "speaker": "ant",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "0f42036a11418e9061c4153576c90d4e3855f9c2444be89b24cbb0871a528763",
+    "voice": "Aoede",
+    "text": "ਮੱਖੀਆਂ ਝੱਟ ਕੰਮ ਕਰਨ ਲਈ ਤਿਆਰ ਹੋ ਗਈਆਂ। ਪਰ ਭਰਿੰਡਾਂ ਇੱਕ ਦੂਜੀ ਦੇ ਮੂੰਹ ਵੱਲ ਵੇਖਣ ਲੱਗੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "ecce9a1032890ef20691c731b8578364bf6234103bfb1a2c8d5a9f4f35357f9b",
+    "voice": "Puck",
+    "text": "ਨਾ ਜੀ ਨਾ, ਅਸੀਂ ਇਹ ਪਰਖ ਨਹੀਂ ਦੇਣੀ। ਸਾਨੂੰ ਤਾਂ ਬੱਸ ਉਹ ਪਹਿਲਾ ਛੱਤਾ ਹੀ ਦੇ ਦਿਓ।",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "6604f65ec86faa969154bbb649b951c8e22593b64815a1a4bb4f133fd9776794",
+    "voice": "Aoede",
+    "text": "ਭੂੰਡ ਨੇ ਭਰਿੰਡਾਂ ਦੀ ਗੱਲ ਸੁਣੀ ਤੇ ਛੱਤਾ ਮੱਖੀਆਂ ਨੂੰ ਦੇ ਦਿੱਤਾ। ਮੱਖੀਆਂ ਖ਼ੁਸ਼ੀ ਨਾਲ ਗੂੰਜ ਉੱਠੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "b360336935539f3b33e32862109d159032ddc219d54124e57ed161d82f631af9",
+    "voice": "Charon",
+    "text": "ਜਿਹੜੀ ਗੱਲ ਇੰਨੇ ਗਵਾਹ ਨਾ ਦੱਸ ਸਕੇ, ਉਹ ਕੰਮ ਕਰ ਕੇ ਵਿਖਾਉਣ ਦੀ ਤਿਆਰੀ ਨੇ ਦੱਸ ਦਿੱਤੀ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

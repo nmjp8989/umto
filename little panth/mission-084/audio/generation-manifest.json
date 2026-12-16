@@ -1,0 +1,9 @@
+{
+  "s1-1": {
+    "hash": "72b5604c57e1291c916dcdaaa091e56c7f300af7b3cf25ced39d74d3b12a6dd7",
+    "voice": "Aoede",
+    "text": "ਉਕਾਬ ਉਦਾਸ ਬੈਠੀ ਸੀ। ਇੱਲ ਆਈ ਤੇ ਕਾਰਨ ਪੁੱਛਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

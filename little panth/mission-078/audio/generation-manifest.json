@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "41c31aeef27348f4fa57b4530ce7ab3fa9fbe1c2b2766e5e0e3a1b6fddf42011",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਨੌਜਵਾਨ ਨੇ ਦੋਸਤਾਂ ਨਾਲ ਮੇਲੇ ਘੁੰਮਦਿਆਂ ਸਾਰੇ ਪੈਸੇ ਖ਼ਰਚ ਦਿੱਤੇ। ਬੱਸ ਇੱਕ ਗਰਮ ਕੋਟ ਬਚਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "8692c583d3b5eccea2af92a1facb5add6386691e73866d1f0f951436288003ca",
+    "voice": "Iapetus",
+    "text": "ਅੱਜ ਫੇਰ ਸਾਰੇ ਬਾਜ਼ਾਰ ਜਾ ਰਹੇ ਨੇ। ਪਰ ਮੇਰੀ ਜੇਬ ਵਿੱਚ ਤਾਂ ਇੱਕ ਪੈਸਾ ਵੀ ਨਹੀਂ।",
+    "speaker": "traveller",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "76e2bb9cc83ada3e805a0d25c620af740e28b4932c5a0f2ce2cdbf220350c830",
+    "voice": "Aoede",
+    "text": "ਉਸੇ ਵੇਲੇ ਇੱਕ ਅਬਾਬੀਲ ਨੀਵੇਂ ਹੋ ਕੇ ਲੰਘੀ। ਨੌਜਵਾਨ ਨੇ ਉਹਦੀ ਕੈਂਚੀ ਵਰਗੀ ਪੂਛ ਪਛਾਣ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "98c44382da6703df378a98bf827467c48bb6a57b7b205864d72697e2b4291974",
+    "voice": "Iapetus",
+    "text": "ਵਾਹ ਜੀ ਵਾਹ, ਅਬਾਬੀਲ ਵਾਪਸ ਆ ਗਈ। ਹੁਣ ਤਾਂ ਜ਼ਰੂਰ ਸਿਆਲ ਮੁੱਕ ਗਿਆ ਹੋਣਾ ਏ।",
+    "speaker": "traveller",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "257f46ee0697f56427cf4b3061cc775329fa28aec947aa3cdf73a2657cb67dc8",
+    "voice": "Aoede",
+    "text": "ਉਹਨੇ ਦਰਖ਼ਤਾਂ ਵੱਲ ਵੀ ਨਾ ਵੇਖਿਆ। ਟਾਹਣੀਆਂ ਹਾਲੇ ਨੰਗੀਆਂ ਸਨ। ਉਹ ਸਿੱਧਾ ਕੱਪੜਿਆਂ ਵਾਲੀ ਹੱਟੀ ਪਹੁੰਚ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "c63c426a1f4b3b9751d1aea12943a1b06b5b1f3b3a63196b5a2b83e180db4ad5",
+    "voice": "Iapetus",
+    "text": "ਭਾਈ ਜੀ, ਇਹ ਕੋਟ ਖ਼ਰੀਦ ਲਓ। ਗਰਮੀਆਂ ਵਿੱਚ ਭਲਾ ਮੈਂ ਇਹਦਾ ਕੀ ਕਰਨਾ ਏ?",
+    "speaker": "traveller",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "64a430a9c1ab168cf47c48a7b02341f0ce2af01897489a1c8cf759543d33038b",
+    "voice": "Aoede",
+    "text": "ਕੋਟ ਵਿਕ ਗਿਆ। ਪੈਸੇ ਵੀ ਮੁੱਕ ਗਏ। ਦੋ ਦਿਨਾਂ ਮਗਰੋਂ ਅਜਿਹੀ ਠੰਢੀ ਹਵਾ ਵਗੀ ਕਿ ਪਾਣੀ ਜੰਮ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "40de1f305a57d1e12ce3fb3915492ed3e2e50f990e1fe918559efd304cbea8c7",
+    "voice": "Iapetus",
+    "text": "ਬਾਪ ਰੇ, ਮੇਰੇ ਤਾਂ ਦੰਦ ਵੱਜ ਰਹੇ ਨੇ। ਕਾਸ਼ ਅੱਜ ਮੇਰੇ ਕੋਲ ਮੇਰਾ ਕੋਟ ਹੁੰਦਾ।",
+    "speaker": "traveller",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "4483dc5e3145bf61ba891c5391cc2df5f9a89cd3a066161c2860bce1bf0616b7",
+    "voice": "Aoede",
+    "text": "ਛੱਜੇ ਹੇਠੋਂ ਹਲਕੀ ਜਿਹੀ ਚੀਂ ਚੀਂ ਸੁਣਾਈ ਦਿੱਤੀ। ਉਹੀ ਅਬਾਬੀਲ ਖੰਭ ਸੁੰਗੇੜੀ ਠੰਢ ਨਾਲ ਕੰਬ ਰਹੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "7d7b458fcd168d70076d9de807a1a7b78debcc3a8ed2a0a58b317f71390af6ab",
+    "voice": "Kore",
+    "text": "ਮੈਂ ਵੀ ਨਿੱਘੀ ਧੁੱਪ ਵੇਖ ਕੇ ਛੇਤੀ ਆ ਗਈ। ਹਾਲੇ ਤਾਂ ਕੀੜੇ ਵੀ ਨਹੀਂ ਨਿਕਲੇ।",
+    "speaker": "swallow",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "bcc364fd401a449a3a21ed72abba3d946f22c55b1cb41bd6cffb6249cec19805",
+    "voice": "Aoede",
+    "text": "ਨੌਜਵਾਨ ਛੱਜੇ ਹੇਠਾਂ ਖੜ੍ਹ ਗਿਆ। ਉਹਨੇ ਪਹਿਲੀ ਵਾਰੀ ਸੁੱਕੀਆਂ ਟਾਹਣੀਆਂ ਤੇ ਜੰਮੀ ਹੋਈ ਧਰਤੀ ਵੱਲ ਤੱਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "d2841a4c6aea8be0f15704af78c9bacf7b91509c7264b9b499f4b958340ef53d",
+    "voice": "Iapetus",
+    "text": "ਇੱਕ ਅਬਾਬੀਲ ਦੇ ਆਉਣ ਨਾਲ ਬਹਾਰ ਨਹੀਂ ਆ ਜਾਂਦੀ। ਅੱਗੇ ਤੋਂ ਸਾਰੇ ਨਿਸ਼ਾਨ ਵੇਖ ਕੇ ਫ਼ੈਸਲਾ ਕਰਾਂਗਾ।",
+    "speaker": "traveller",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

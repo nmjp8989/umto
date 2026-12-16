@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "d446ae567af44a3aca0d5fcbe32bac129319dc0e9eda84a220c2d5764c848852",
+    "voice": "Aoede",
+    "text": "ਕਣਕ ਦੀਆਂ ਹਰੀਆਂ ਬੱਲੀਆਂ ਵਿਚਕਾਰ ਇੱਕ ਚੰਡੋਲ ਦਾ ਆਲ੍ਹਣਾ ਸੀ। ਬੱਚੇ ਅਜੇ ਉੱਡਣਾ ਸਿੱਖ ਰਹੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "e4408d3f0fc0a4c2fc0710e79dbf4376aa7adf39b3d7c341bd8e5a999257e281",
+    "voice": "Kore",
+    "text": "ਮੈਂ ਚੋਗਾ ਲੈਣ ਚੱਲੀ ਹਾਂ। ਜੇ ਕਿਸਾਨ ਆਵੇ ਤਾਂ ਧਿਆਨ ਨਾਲ ਸੁਣਨਾ ਕਿ ਉਹ ਕੀ ਕਹਿੰਦਾ ਏ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "06ba63bd4e6c4936a16b40dacf7e96a46d370fb0c1e6c008c4b65fb93b13511f",
+    "voice": "Aoede",
+    "text": "ਦੁਪਹਿਰ ਨੂੰ ਕਿਸਾਨ ਪੈਲੀ ਵਿੱਚ ਆਇਆ। ਉਹਨੇ ਇੱਕ ਬੱਲੀ ਮਲ ਕੇ ਦਾਣੇ ਵੇਖੇ ਤੇ ਆਪਣੇ ਪੁੱਤ ਨੂੰ ਆਖਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "8f1aa631eb109cca1bc09243f86c54f3bf21ab684deab593eaeb439c57803b51",
+    "voice": "Fenrir",
+    "text": "ਪੁੱਤਰਾ, ਕਣਕ ਪੱਕ ਗਈ ਏ। ਅੱਜ ਗੁਆਂਢੀਆਂ ਨੂੰ ਆਖ ਆਵੀਂ ਕਿ ਭਲਕੇ ਵਾਢੀ ਲਈ ਆ ਜਾਣ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "968e6ad539d9ba947c78341575ed82a6324963cf63440bf3f898a56e73bf553d",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਮ ਨੂੰ ਮਾਂ ਪਰਤੀ ਤਾਂ ਦੋਵੇਂ ਬੱਚੇ ਇਕੱਠੇ ਬੋਲ ਪਏ। ਕਿਸਾਨ ਦੀ ਗੱਲ ਸੁਣ ਕੇ ਮਾਂ ਮੁਸਕਰਾਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "6547415f3611d82967372bc6c98e501bcad1723ae69876d577cf83bb7354a56d",
+    "voice": "Orus",
+    "text": "ਮਾਂ, ਤੂੰ ਹੱਸ ਕਿਉਂ ਰਹੀ ਏਂ? ਕੱਲ੍ਹ ਨੂੰ ਸਾਰੀ ਕਣਕ ਵੱਢੀ ਜਾਊ। ਆਪਾਂ ਕਿੱਥੇ ਰਹਾਂਗੇ?",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "fe98c1fd077c2b3b3505812baa2221ca97f93e8f9069e840a3ff4eb809b35400",
+    "voice": "Aoede",
+    "text": "ਮਾਂ ਨੇ ਆਖਿਆ ਕਿ ਅਜੇ ਸਮਾਂ ਹੈ। ਅਗਲਾ ਦਿਨ ਲੰਘ ਗਿਆ। ਇੱਕ ਵੀ ਗੁਆਂਢੀ ਨਾ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "09d0aa656a62a316651a27de91b85846f87ead1c01854a7bb9748a911eaf695c",
+    "voice": "Kore",
+    "text": "ਵੇਖਿਆ ਬੱਚਿਓ, ਸਾਰਿਆਂ ਨੂੰ ਆਪੋ ਆਪਣੇ ਖੇਤਾਂ ਦਾ ਕੰਮ ਏ। ਚਲੋ, ਅੱਜ ਉੱਡਣ ਦਾ ਅਭਿਆਸ ਕਰੀਏ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "943a5b3481d5f1c4adda6ab647c3a761c89c582502ae746df8ef2933b3283ba8",
+    "voice": "Aoede",
+    "text": "ਹੋਰ ਦੋ ਦਿਨਾਂ ਵਿੱਚ ਦਾਣੇ ਝੜਨ ਲੱਗ ਪਏ। ਕਿਸਾਨ ਨੇ ਹੇਠਾਂ ਡਿੱਗੇ ਦਾਣੇ ਵੇਖੇ ਤੇ ਸਿਰ ਹਿਲਾਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "6ca2f2f62baafc7f8ec9777f49e674551a17663957c13ff03df3c6e11b7d2746",
+    "voice": "Fenrir",
+    "text": "ਬੱਸ ਪੁੱਤਰਾ, ਹੁਣ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਉਡੀਕਣਾ। ਕੱਲ੍ਹ ਸਵੇਰੇ ਆਪਾਂ ਆਪ ਹੀ ਵਾਢੀ ਸ਼ੁਰੂ ਕਰਾਂਗੇ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "6da0d4b3faea034e7e9a3c3b012f961ac10457a26fde74c1ba0193c2097e655f",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਆਂ ਨੇ ਮਾਂ ਨੂੰ ਨਵੀਂ ਗੱਲ ਦੱਸੀ। ਇਸ ਵਾਰ ਮਾਂ ਨੇ ਝੱਟ ਖੰਭ ਖੋਲ੍ਹ ਲਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "8c9847017c1fc1e074b6ad6b41fa6d8003b975bff3360c7610ad708f25e5456c",
+    "voice": "Kore",
+    "text": "ਹੁਣ ਚੱਲੀਏ। ਜਦੋਂ ਕੋਈ ਆਪ ਕੰਮ ਕਰਨ ਦੀ ਠਾਣ ਲਵੇ ਤਾਂ ਸਮਝੋ ਕੰਮ ਸ਼ੁਰੂ ਹੋ ਗਿਆ। ਉੱਡੋ ਮੇਰੇ ਨਾਲ!",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}

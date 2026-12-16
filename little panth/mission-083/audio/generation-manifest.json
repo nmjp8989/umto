@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "6bc3f895490ae051cc80f6a20ba06e99956ff0543a1b2a753e6f2bcef277158d",
+    "voice": "Aoede",
+    "text": "ਪਹਾੜੀ ਕੋਲ ਬਲਦ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ। ਅਚਾਨਕ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਇੱਕ ਸ਼ੇਰ ਨਿਕਲ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "24f369831ae9efb98eb48f1e8935205dd4a7902d2626226d5f9944880f0e59d8",
+    "voice": "Iapetus",
+    "text": "ਔਹ ਸਾਹਮਣੇ ਗੁਫ਼ਾ ਏ। ਜੇ ਮੈਂ ਛੇਤੀ ਉੱਥੇ ਪਹੁੰਚ ਜਾਵਾਂ ਤਾਂ ਮੇਰੀ ਜਾਨ ਬਚ ਸਕਦੀ ਏ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-1": {
+    "hash": "6b4c9b6039b5d98466bf95035701c87b57f1f2ae9c46b9c2c4a54d5701aaa759",
+    "voice": "Aoede",
+    "text": "ਬਲਦ ਭੱਜ ਕੇ ਗੁਫ਼ਾ ਅੰਦਰ ਵੜ ਗਿਆ। ਉੱਥੇ ਇੱਕ ਬੱਕਰਾ ਸੀ ਜਿਹੜਾ ਆਪਣੇ ਇੱਜੜ ਤੋਂ ਪਿੱਛੇ ਰਹਿ ਗਿਆ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s2-2": {
+    "hash": "74c212a1503f29f540dae7aaa61d948cd2b052716c300db6e1626ff102881a93",
+    "voice": "Iapetus",
+    "text": "ਓਏ, ਤੂੰ ਕੌਣ ਏਂ? ਇਹ ਤਾਂ ਸਾਡੀ ਥਾਂ ਏ। ਚੱਲ, ਹੁਣੇ ਬਾਹਰ ਨਿਕਲ ਇੱਥੋਂ।",
+    "speaker": "goat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-1": {
+    "hash": "a6a80536e30784a82de63837c466eb33fefd359736941cde6cffac2ce0148cef",
+    "voice": "Aoede",
+    "text": "ਬੱਕਰੇ ਨੇ ਸਿਰ ਨਿਵਾਇਆ ਤੇ ਬਲਦ ਦੇ ਪਾਸੇ ਨੂੰ ਸਿੰਗਾਂ ਨਾਲ ਧੱਕਾ ਦਿੱਤਾ। ਬਲਦ ਇੱਕ ਕਦਮ ਪਿੱਛੇ ਹਟ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s3-2": {
+    "hash": "7d124206dbdce2bbd76befc75ed431d9bd648442e321364a3c981c304a990c7a",
+    "voice": "Iapetus",
+    "text": "ਵੀਰਾ, ਜ਼ਰਾ ਬਾਹਰ ਤਾਂ ਵੇਖ। ਸ਼ੇਰ ਹਾਲੇ ਵੀ ਗੁਫ਼ਾ ਦੇ ਮੂੰਹ ਕੋਲ ਘੁੰਮ ਰਿਹਾ ਏ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-1": {
+    "hash": "f5d1c8d49f19a1089a69edee04fda7c7ed6009351d022ac53c7545aab498d158",
+    "voice": "Aoede",
+    "text": "ਬੱਕਰੇ ਨੇ ਵੇਖਿਆ ਕਿ ਇੰਨਾ ਵੱਡਾ ਬਲਦ ਚੁੱਪਚਾਪ ਖੜ੍ਹਾ ਏ। ਉਹ ਆਪਣੀ ਤਾਕਤ ਉੱਤੇ ਆਕੜਨ ਲੱਗ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s4-2": {
+    "hash": "575ba1e60de7b27e741d277b0f283df0582672b22ed9bf2715a8793a2e53806d",
+    "voice": "Iapetus",
+    "text": "ਹਾ ਹਾ, ਤੇਰੇ ਐਡੇ ਵੱਡੇ ਸਿੰਗ ਕਿਸ ਕੰਮ ਦੇ? ਤੂੰ ਤਾਂ ਮੇਰੇ ਕੋਲੋਂ ਹੀ ਡਰ ਗਿਆ।",
+    "speaker": "goat",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-1": {
+    "hash": "48f09e64de8670c6c3bd8c2ce5ce3971920b0da820f8f0dd9c24e0398481d941",
+    "voice": "Aoede",
+    "text": "ਬਲਦ ਦੀ ਨਜ਼ਰ ਬਾਹਰ ਸੀ। ਗੁਫ਼ਾ ਦੇ ਮੂੰਹ ਉੱਤੇ ਸ਼ੇਰ ਦਾ ਪਰਛਾਵਾਂ ਫੇਰ ਲੰਘਿਆ। ਬਲਦ ਹੌਲੀ ਜਿਹੀ ਬੋਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s5-2": {
+    "hash": "edcc64055878cbb74e12cb2d05d38ec4675f41767707361248f907393f3e7bcb",
+    "voice": "Iapetus",
+    "text": "ਮੈਂ ਤੈਥੋਂ ਨਹੀਂ ਡਰਦਾ। ਜੇ ਆਪਾਂ ਇੱਥੇ ਲੜ ਪਏ ਤਾਂ ਫ਼ਾਇਦਾ ਕਿਹਨੂੰ ਹੋਵੇਗਾ? ਉਸ ਸ਼ੇਰ ਨੂੰ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-1": {
+    "hash": "35c49fa28c5760e30488e13f564cedbef0609128bc9645d03dd000ec171695f9",
+    "voice": "Aoede",
+    "text": "ਬੱਕਰੇ ਨੇ ਪਹਿਲੀ ਵਾਰੀ ਬਾਹਰ ਝਾਤੀ ਮਾਰੀ। ਸ਼ੇਰ ਵੇਖ ਕੇ ਉਹਦੇ ਕੰਨ ਖੜ੍ਹੇ ਹੋ ਗਏ। ਉਹ ਪਾਸੇ ਹਟ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s6-2": {
+    "hash": "651bd8df693d7ddd86befff792fd40186155dbebae4da619ecb4989c02d52f8e",
+    "voice": "Iapetus",
+    "text": "ਮੈਂ ਤੇਰੇ ਸਬਰ ਨੂੰ ਕਮਜ਼ੋਰੀ ਸਮਝ ਬੈਠਾ। ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦੇ। ਆ, ਇੱਥੇ ਦੋਹਾਂ ਲਈ ਥਾਂ ਏ।",
+    "speaker": "goat",
+    "model": "gemini-3.8-flash-lite-tts"
+  }
+}
