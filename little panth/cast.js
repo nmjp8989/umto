@@ -4,8 +4,8 @@
 'use strict';
 const library=new URL('../animals/',document.currentScript.src);
 const sources=new Map();
-const files={cat:'cat/mission-035',hare:'hare/mission-007',goose:'goose/mission-026',hen:'chicken/character'};
-const roots={goose:'goose-pattern',hen:'asset-chicken',fly:'housefly'};
+const files={lion:'lion/mission-006',monkey:'monkey/mission-022',goat:'goat/mission-015',elephant:'elephant/mission-025',cat:'cat/mission-035',hare:'hare/mission-007',goose:'goose/mission-026',hen:'chicken/character'};
+const roots={monkey:'cap-monkey-template',goat:'goat-art',goose:'goose-pattern',hen:'asset-chicken',fly:'housefly'};
 const keys={mouse:'mouse6',cat:'cat35',hen:'chicken',fly:'housefly'};
 async function prepare(names){
  await Promise.all([...new Set(names)].map(async kind=>{
@@ -37,3 +37,4 @@ function mount(group,kind,id){
 }
 window.LPCast={prepare,mount};
 })();
+

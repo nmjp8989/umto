@@ -15,7 +15,7 @@
  <g id="swallow-tail" transform="rotate(-9 -37 -44)">
  <path id="swallow-tail-skin" d="M-35-43C-57-45-85-47 -122 -48 Q-130 -49 -132 -45 L-87 -26 L-127 -10 Q-133 -8 -131 -15 C-100-35-67-43-38-56Z" fill="url(#swallow-back)" stroke="#344f63" stroke-width="1.5"/>
  <path id="swallow-tail-far" d="M-38-49C-67-53-100-51 -132 -45 Q-136 -49 -125 -49 Q-87-50-39-39Z" fill="url(#swallow-far)" stroke="#344f63" stroke-width="1.0"/>
- <path id="swallow-tail-near" d="M-37-43C-63-42-95-29 -131 -15 Q-135 -8 -127 -10 Q-93-17-66-26-35-33Z" fill="url(#swallow-back)" stroke="#344f63" stroke-width="1.15"/>
+ <path id="swallow-tail-near" d="M-37-43C-63-42-95-29 -131 -15 Q-135 -8 -127 -10 C-93-17-66-26-35-33Z" fill="url(#swallow-back)" stroke="#344f63" stroke-width="1.15"/>
  <path id="swallow-tail-line" d="M-44-45Q-88-46 -125 -46 M-44-39Q-84-27 -126 -12" fill="none" stroke="#9ab7c0" stroke-width="1.15" opacity=".68"/>
  <path id="swallow-tail-patch" d="M-68-41Q-77-38-87-35L-79-31Q-69-33-64-36Z M-71-45Q-79-46-87-46L-84-42Q-76-41-71-42Z" fill="#e5dfce" opacity=".88"/>
  </g>

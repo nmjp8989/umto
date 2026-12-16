@@ -5,7 +5,7 @@ function tailGeometry(spread=0){
  const a=spread*7,b=spread*9;
  return {
  skin:"M-35-43C-57-45-85-47 "+xy(-122,-48-a)+" Q"+xy(-130,-49-a)+" "+xy(-132,-45-a)+" L"+xy(-87,-26)+" L"+xy(-127,-10+b)+" Q"+xy(-133,-8+b)+" "+xy(-131,-15+b)+" C-100-35-67-43-38-56Z",
- near:"M-37-43C-63-42-95-29 "+xy(-131,-15+b)+" Q"+xy(-135,-8+b)+" "+xy(-127,-10+b)+" Q-93-17-66-26-35-33Z",
+ near:"M-37-43C-63-42-95-29 "+xy(-131,-15+b)+" Q"+xy(-135,-8+b)+" "+xy(-127,-10+b)+" C-93-17-66-26-35-33Z",
  far:"M-38-49C-67-53-100-51 "+xy(-132,-45-a)+" Q"+xy(-136,-49-a)+" "+xy(-125,-49-a)+" Q-87-50-39-39Z",
  line:"M-44-45Q-88-46 "+xy(-125,-46-a)+" M-44-39Q-84-27 "+xy(-126,-12+b),
  patch:"M-68-41Q-77-38-87-35L-79-31Q-69-33-64-36Z M-71-45Q-79-46-87-46L-84-42Q-76-41-71-42Z"
@@ -81,3 +81,4 @@ function apply(p,r,m,t){
 g.UmtoSwallow=Object.freeze({pose,mouth,apply});
 if(g.UmtoAnimalRigs)g.UmtoAnimalRigs.swallow=apply;
 })(globalThis);
+
