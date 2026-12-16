@@ -1,9 +1,6 @@
 name: Record Little Panth 077–086 (audio artifacts only)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['little panth/mission-086/dialogue.json']
 permissions:
   contents: read
   actions: read
