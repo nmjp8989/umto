@@ -1,9 +1,6 @@
 name: Align recovered Little Panth recordings 077–083
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/little-panth-077-086-install.yml']
 permissions:
   contents: write
   actions: read
