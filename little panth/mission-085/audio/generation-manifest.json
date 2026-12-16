@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "d29feac4df31d506a5f622661675b67e2958ac7c8fb6aff35c22ea05c2140489",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਮ ਵੇਲੇ ਇੱਕ ਚਮਗਿੱਦੜ ਟਾਹਣੀ ਤੋਂ ਤਿਲਕ ਕੇ ਹੇਠਾਂ ਡਿੱਗ ਪਿਆ। ਝਾੜੀ ਵਿੱਚੋਂ ਇੱਕ ਨੇਵਲਾ ਨਿਕਲ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "05fff384e1a2396ac1913aa997f0fed5a2788c54ffa1018d9579cc9fcd9b5f6a",
+    "voice": "Kore",
+    "text": "ਆਹਾ, ਅੱਜ ਤਾਂ ਇੱਕ ਚੂਹਾ ਆਪ ਹੀ ਮੇਰੇ ਕੋਲ ਆ ਡਿੱਗਿਆ। ਹੁਣ ਤੂੰ ਕਿੱਥੇ ਜਾਵੇਂਗਾ?",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "af4a53add8f6fde2b279a27d57a03fa96602ba2554a1c5583444731b23019bf3",
+    "voice": "Aoede",
+    "text": "ਚਮਗਿੱਦੜ ਨੇ ਉਹਦੀ ਗੱਲ ਧਿਆਨ ਨਾਲ ਸੁਣੀ। ਫੇਰ ਹੌਲੀ ਹੌਲੀ ਆਪਣੇ ਦੋਵੇਂ ਖੰਭ ਖੋਲ੍ਹ ਕੇ ਵਿਖਾਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "f74fc6ea2af5aa084062dbeff80fb90336ba6c72a46140d9aac80b9a444799e2",
+    "voice": "Leda",
+    "text": "ਜ਼ਰਾ ਗੌਰ ਨਾਲ ਵੇਖ ਭਰਾ। ਕੀ ਤੂੰ ਕਦੇ ਕਿਸੇ ਚੂਹੇ ਨੂੰ ਇੰਝ ਖੰਭ ਖੋਲ੍ਹ ਕੇ ਉੱਡਦਿਆਂ ਵੇਖਿਆ ਏ?",
+    "speaker": "sparrow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "9e07c6bd40d485cbd600ed31c0780f361c91cc4a1de579be60937b2218bac0c1",
+    "voice": "Aoede",
+    "text": "ਨੇਵਲੇ ਨੇ ਪਿੱਛੇ ਹਟ ਕੇ ਰਾਹ ਛੱਡ ਦਿੱਤਾ। ਚਮਗਿੱਦੜ ਨੇ ਖੰਭ ਮਾਰੇ ਤੇ ਉੱਚੀ ਟਾਹਣੀ ਵੱਲ ਉੱਡ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "8d49f88522182952d16020adecc7a573ca18c4ff5a4720fba04e6c34e50289d0",
+    "voice": "Kore",
+    "text": "ਗੱਲ ਤਾਂ ਤੇਰੀ ਠੀਕ ਏ। ਮੈਂ ਤਾਂ ਚੂਹੇ ਲੱਭ ਰਿਹਾ ਸੀ। ਤੂੰ ਜਿੱਥੇ ਮਰਜ਼ੀ ਉੱਡ ਜਾ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "6fdf9566c2bc86efe408f3aaf7eb006db643537872f927386355b894ff771661",
+    "voice": "Aoede",
+    "text": "ਕੁਝ ਦਿਨਾਂ ਪਿੱਛੋਂ ਚਮਗਿੱਦੜ ਫੇਰ ਹੇਠਾਂ ਆ ਡਿੱਗਿਆ। ਇਸ ਵਾਰੀ ਇੱਕ ਹੋਰ ਨੇਵਲਾ ਆਇਆ। ਇਹਨੂੰ ਪੰਛੀਆਂ ਨਾਲ ਚਿੜ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "91ac9ff7d35672077a60120421fe458412e72af4caeadb5dc68ce730096ece39",
+    "voice": "Fenrir",
+    "text": "ਖੜ੍ਹਾ ਰਹਿ, ਮੈਂ ਤੇਰੇ ਖੰਭ ਵੇਖ ਲਏ ਨੇ। ਮੇਰੇ ਕੋਲੋਂ ਕੋਈ ਪੰਛੀ ਬਚ ਕੇ ਨਹੀਂ ਜਾਂਦਾ।",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "7ea604ddea39e340ce5216ab57f4650c1bedfa712f160f08d24edb2e1f9cbff7",
+    "voice": "Aoede",
+    "text": "ਇਸ ਵਾਰੀ ਚਮਗਿੱਦੜ ਨੇ ਖੰਭ ਸਮੇਟ ਲਏ। ਉਹਨੇ ਆਪਣੀ ਛਾਤੀ ਉੱਤੇ ਉੱਗੇ ਨਰਮ ਨਰਮ ਵਾਲ ਵਿਖਾਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "40bef57e22cf57fff444e8fd07b894fccf0acad8cfd7a4de1129c7dab4be6d30",
+    "voice": "Leda",
+    "text": "ਮੇਰੇ ਸਰੀਰ ਉੱਤੇ ਵਾਲ ਨੇ। ਪੰਛੀਆਂ ਵਾਂਗ ਮੇਰੇ ਪਰ ਕਿੱਥੇ ਨੇ? ਮੇਰੇ ਖੰਭ ਤਾਂ ਚਮੜੀ ਦੇ ਨੇ।",
+    "speaker": "sparrow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "ceb918847c75cbae58143aa9988378febde3c93bd07d313c964cb37b57c154f2",
+    "voice": "Aoede",
+    "text": "ਦੂਜੇ ਨੇਵਲੇ ਨੇ ਵੀ ਰਾਹ ਛੱਡ ਦਿੱਤਾ। ਚਮਗਿੱਦੜ ਹਵਾ ਵਿੱਚ ਉੱਡਿਆ ਤੇ ਆਪਣੇ ਘਰ ਵੱਲ ਤੁਰ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "95411624d7e5d139a83a85b07446401e48931a35bd9bc21c2532ae7bc4720e85",
+    "voice": "Leda",
+    "text": "ਚੰਗਾ ਹੋਇਆ ਮੈਂ ਪਹਿਲਾਂ ਦੋਹਾਂ ਦੀ ਗੱਲ ਸੁਣੀ। ਹਰ ਔਖ ਦਾ ਇੱਕੋ ਜਵਾਬ ਨਹੀਂ ਹੁੰਦਾ।",
+    "speaker": "sparrow",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

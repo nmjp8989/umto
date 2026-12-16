@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "53ae9a6121e4cb667d41d36a92d8dc55b9cb57557be2f545deca1187205f8d54",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਭੁੱਖਾ ਚੂਹਾ ਦਾਣੇ ਲੱਭ ਰਿਹਾ ਸੀ। ਉਹਨੂੰ ਅਨਾਜ ਨਾਲ ਭਰੀ ਟੋਕਰੀ ਦਿੱਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "8d9395f8ac938b934c908e758e59ff8f4420e964d715102ed0afe02fae783cf0",
+    "voice": "Leda",
+    "text": "ਇਹਦੇ ਢੱਕਣ ਨੂੰ ਤਾਂ ਮੈਂ ਚੁੱਕ ਨਹੀਂ ਸਕਦਾ। ਪਰ ਔਹ ਹੇਠਾਂ ਇੱਕ ਛੋਟੀ ਜਿਹੀ ਮੋਰੀ ਏ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "74780ddd6b7be845cb9f1c27c3352a5a6c8cffbcfc307a25830ad79002acecc4",
+    "voice": "Aoede",
+    "text": "ਚੂਹੇ ਨੇ ਪਹਿਲਾਂ ਨੱਕ ਅੰਦਰ ਪਾਇਆ। ਫੇਰ ਸਿਰ ਲੰਘਾਇਆ। ਥੋੜ੍ਹਾ ਜਿਹਾ ਜ਼ੋਰ ਲਾਇਆ ਤਾਂ ਪੂਰਾ ਅੰਦਰ ਲੰਘ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "c824fd0bc7fb64ad82e78770f411bbd2078630235b39b1e8edecc59f8252e890",
+    "voice": "Leda",
+    "text": "ਵਾਹ, ਏਨੇ ਸਾਰੇ ਦਾਣੇ! ਅੱਜ ਤਾਂ ਮੇਰੀ ਕਈ ਦਿਨਾਂ ਦੀ ਭੁੱਖ ਦੂਰ ਹੋ ਜਾਵੇਗੀ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "ab052bdfa4b47c6a8c619f933b200a1c51fabe9d47e866e90e88f258aec1ff2b",
+    "voice": "Aoede",
+    "text": "ਚੂਹੇ ਨੇ ਕਣਕ ਖਾਧੀ ਤੇ ਫੇਰ ਮੱਕੀ ਖਾਧੀ। ਢਿੱਡ ਭਰ ਗਿਆ ਪਰ ਉਹਦਾ ਜੀਅ ਅਜੇ ਵੀ ਨਾ ਭਰਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "cc85a5d2908475695f4a4e95218619ffc0a71ec1b98f221f0ca4fa6f7a473dc0",
+    "voice": "Leda",
+    "text": "ਬੱਸ ਇੱਕ ਦਾਣਾ ਹੋਰ। ਫੇਰ ਚੱਲਾਂਗਾ। ਅੱਛਾ, ਔਹ ਸੁਨਹਿਰੀ ਦਾਣਾ ਵੀ ਖਾ ਹੀ ਲਵਾਂ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "270bd889c0416982ec72a3fade8419520a36a2a174588d6223470f26b36daa79",
+    "voice": "Aoede",
+    "text": "ਬਾਹਰ ਖੜਕਾ ਹੋਇਆ। ਚੂਹਾ ਮੋਰੀ ਵੱਲ ਭੱਜਿਆ। ਨੱਕ ਲੰਘ ਗਿਆ। ਸਿਰ ਵੀ ਲੰਘ ਗਿਆ। ਪਰ ਢਿੱਡ ਅੜ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "160a8237cf150e3832f786e4ff09cac367c25a404e8c4c65161c50d9f2087a20",
+    "voice": "Leda",
+    "text": "ਇਹ ਕੀ ਹੋ ਗਿਆ? ਮੈਂ ਇਸੇ ਮੋਰੀ ਵਿੱਚੋਂ ਆਇਆ ਸੀ। ਹੁਣ ਇਹ ਛੋਟੀ ਕਿਵੇਂ ਹੋ ਗਈ?",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "e4b86663ed29bbffdaa51d9dccebdf6f1e9d1d492aa7ec90c0a123e4ad05c064",
+    "voice": "Aoede",
+    "text": "ਬਾਹਰ ਇੱਕ ਨੇਵਲਾ ਖੜ੍ਹਾ ਸੀ। ਉਹਨੇ ਚੂਹੇ ਦੀ ਗੱਲ ਸੁਣੀ ਤੇ ਟੋਕਰੀ ਦੀਆਂ ਤੀਲਾਂ ਵੱਲ ਵੇਖ ਕੇ ਹੱਸ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "c5f058364b85298b3a6b899188429a3024628e2335d5a17adc754bec6afcb9b4",
+    "voice": "Kore",
+    "text": "ਭੋਲਿਆ, ਮੋਰੀ ਤਾਂ ਓਨੀ ਹੀ ਏ। ਤੂੰ ਆਪਣੇ ਢਿੱਡ ਵੱਲ ਤਾਂ ਵੇਖ। ਕਿੰਨਾ ਫੁੱਲ ਗਿਆ ਏ!",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "559e596418bfd91a9039341274d96c8ee922132ae871f610f76730a0fdf994aa",
+    "voice": "Aoede",
+    "text": "ਨੇਵਲੇ ਨੇ ਆਖਿਆ ਕਿ ਹੁਣ ਖਾਧਾ ਪਚਣ ਦੀ ਉਡੀਕ ਕਰਨੀ ਪਵੇਗੀ। ਚੂਹਾ ਦਾਣਿਆਂ ਤੋਂ ਦੂਰ ਜਾ ਬੈਠਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "ddf7a6a723aff889ec0507ba43786dbbe527e68685919640427140575e543edf",
+    "voice": "Leda",
+    "text": "ਜੇ ਮੈਂ ਢਿੱਡ ਭਰਨ ਉੱਤੇ ਹੀ ਰੁਕ ਜਾਂਦਾ ਤਾਂ ਹੁਣ ਤੱਕ ਘਰ ਹੁੰਦਾ। ਅੱਗੇ ਤੋਂ ਮੈਂ ਲੋੜ ਜੋਗਾ ਹੀ ਖਾਵਾਂਗਾ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

@@ -5,5 +5,82 @@
     "text": "ਉਕਾਬ ਉਦਾਸ ਬੈਠੀ ਸੀ। ਇੱਲ ਆਈ ਤੇ ਕਾਰਨ ਪੁੱਛਿਆ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-lite-tts"
+  },
+  "s1-2": {
+    "hash": "b16ef534be831c3aae2020fe086ffb9d29d6d40eb18fee137598fad979dddde1",
+    "voice": "Charon",
+    "text": "ਮੈਨੂੰ ਅਜਿਹਾ ਸਾਥੀ ਚਾਹੀਦਾ ਏ ਜਿਹੜਾ ਔਖੇ ਵੇਲੇ ਵੀ ਘਰ ਲਈ ਖਾਣਾ ਲਿਆ ਸਕੇ।",
+    "speaker": "eagle",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "b1576a1de1c7657d01ad2abed05007ea691dd17a50eb51969cf932637f88ad63",
+    "voice": "Aoede",
+    "text": "ਇੱਲ ਨੇ ਆਪਣੇ ਖੰਭ ਖੋਲ੍ਹੇ ਤੇ ਪੂਰੀ ਟਾਹਣੀ ਉੱਤੇ ਛਾਂ ਹੋ ਗਈ। ਫੇਰ ਉਹ ਬੜੀ ਆਕੜ ਨਾਲ ਬੋਲੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "5d2d9491038926acd0cd473c5ead82374b13d40ee8acab613c2d9f8e6491543b",
+    "voice": "Puck",
+    "text": "ਮੈਂ ਤਾਂ ਐਨੀ ਤਾਕਤਵਰ ਹਾਂ ਕਿ ਸ਼ੁਤਰਮੁਰਗ ਨੂੰ ਵੀ ਪੰਜਿਆਂ ਵਿੱਚ ਖੰਭ ਵਾਂਗ ਚੁੱਕ ਲਿਆਵਾਂ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "a86c1720529a2194c0dcfe9dcf02bbe3fe7ce59d8035e315130e67e2bf5f9059",
+    "voice": "Aoede",
+    "text": "ਉਕਾਬ ਨੇ ਕਦੇ ਕਿਸੇ ਪੰਛੀ ਨੂੰ ਐਨਾ ਭਾਰ ਚੁੱਕਦਿਆਂ ਨਹੀਂ ਵੇਖਿਆ ਸੀ। ਫੇਰ ਵੀ ਉਹਨੇ ਇੱਲ ਦੀ ਗੱਲ ਮੰਨ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "8227eed7f653f70c39e935127214b7f6555838bf6594b18096d12684ed86c12e",
+    "voice": "Charon",
+    "text": "ਚੰਗਾ, ਅੱਜ ਤੋਂ ਆਪਾਂ ਸਾਥੀ ਹਾਂ। ਮੈਂ ਆਲ੍ਹਣਾ ਸੰਭਾਲਦੀ ਹਾਂ ਤੇ ਤੂੰ ਖਾਣਾ ਲੈ ਆ।",
+    "speaker": "eagle",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "8135f7741e47374a595dafbd4c53a6dff7fd53f20b218fb1e02311d0d22e6976",
+    "voice": "Aoede",
+    "text": "ਇੱਲ ਪਹਾੜੀਆਂ ਉੱਤੋਂ ਲੰਘੀ। ਹੇਠਾਂ ਖੇਤ ਵਿੱਚ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਚੂਹਾ ਦਿੱਸਿਆ। ਇੱਲ ਨੇ ਚੱਕਰ ਕੱਟਿਆ ਤੇ ਨੀਵੀਂ ਹੋ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "cbbd6d3837d7dc324e335b7b0c969d45520102ca4b7d728cb8ed5fb64c3537da",
+    "voice": "Puck",
+    "text": "ਹਾਏ, ਮੈਂ ਉਕਾਬ ਨੂੰ ਕੀ ਆਖ ਬੈਠੀ! ਮੈਥੋਂ ਤਾਂ ਮਸਾਂ ਇਹ ਚੂਹਾ ਹੀ ਚੁੱਕ ਹੋਣਾ ਏ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "f36059aa24c42bfca95e83fe1a1018d1fbb4b2367c36874a71c890d54262a0c8",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਮ ਪਈ ਤਾਂ ਇੱਲ ਪਰਤ ਆਈ। ਉਕਾਬ ਨੇ ਉਹਦੇ ਪੰਜਿਆਂ ਕੋਲ ਵੇਖਿਆ। ਉੱਥੇ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਚੂਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "3819a3e7408646b8ca005ffac7cafe24d6a5a5df03ec4327ea028782538cd271",
+    "voice": "Charon",
+    "text": "ਇਹ ਏ ਤੇਰਾ ਸ਼ੁਤਰਮੁਰਗ? ਮੈਨੂੰ ਤਾਂ ਤੇਰੇ ਵਾਅਦੇ ਤੇ ਤੇਰੇ ਕੰਮ ਵਿੱਚ ਬੜਾ ਫ਼ਰਕ ਦਿੱਸਦਾ ਏ।",
+    "speaker": "eagle",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "d8de14853ab26bd20cb55d6c1cd55d21497a94e1864b5d6946ed81b09e2b8b75",
+    "voice": "Aoede",
+    "text": "ਇੱਲ ਨੇ ਨਜ਼ਰਾਂ ਝੁਕਾ ਲਈਆਂ। ਉਕਾਬ ਨੂੰ ਛੋਟੇ ਸ਼ਿਕਾਰ ਦਾ ਦੁੱਖ ਨਹੀਂ ਸੀ। ਦੁੱਖ ਸੀ ਭਰੋਸਾ ਟੁੱਟਣ ਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "41c5797a36871b72e51106081575c03f9c52033986a1e8d3d90bd498b4faa0f3",
+    "voice": "Puck",
+    "text": "ਮੈਂ ਤੇਰਾ ਸਾਥ ਲੈਣ ਲਈ ਵੱਡੀਆਂ ਗੱਲਾਂ ਕੀਤੀਆਂ। ਮੈਨੂੰ ਓਨਾ ਹੀ ਵਾਅਦਾ ਕਰਨਾ ਚਾਹੀਦਾ ਸੀ ਜਿੰਨਾ ਨਿਭਾ ਸਕਦੀ ਸੀ।",
+    "speaker": "jackdaw",
+    "model": "gemini-3.8-flash-tts"
   }
 }
