@@ -47,13 +47,43 @@ function landscape(n){
  ${n===6?rock(221,631,1.64)+rock(450,628,.92):''}`;
 }
 let bridge;
+// Sample a spine by distance, so the tail follows the head without a spinning
+// or collapsing silhouette. Depth selects the far side of the eagle's neck.
+function route(knots){
+ const table=[];
+ let length=0;
+ for(let i=0;i<knots.length-1;i++){
+   const a=knots[Math.max(i-1,0)],b=knots[i],c=knots[i+1],d=knots[Math.min(i+2,knots.length-1)];
+   for(let j=i?1:0;j<=20;j++){
+     const q=j/20;
+     const v=b.map((z,k)=>z+.5*q*(c[k]-a[k]+q*(2*a[k]-5*z+4*c[k]-d[k]+q*(3*(z-c[k])+d[k]-a[k]))));
+     const last=table.at(-1);
+     if(last)length+=Math.hypot(...v.map((val,k)=>val-last.v[k]));
+     table.push({length,v});
+   }
+ }
+ return {length,sample(distance){
+   let lo=0,hi=table.length-1;
+   while(hi-lo>1){const mid=(lo+hi)>>1;if(table[mid].length<distance)lo=mid;else hi=mid;}
+   const a=table[lo],b=table[hi],q=clamp((distance-a.length)/(b.length-a.length));
+   return a.v.map((v,i)=>mix(v,b.v[i],q));
+ }};
+}
+const wrap=[[-74,-29,12],[-40,-43,17],[-4,-48,21],[30,-45,25],[55,-52,16],
+ [61,-63,0],[49,-74,-17],[26,-79,-24],[6,-80,-14],[1,-77,0],[8,-70,17],[30,-65,24],[54,-67,17]];
+const collar=route(wrap);
+const approachPath=route([[-660,99,12],[-510,100,12],[-440,88,12],[-364,100,12],
+ [-292,93,12],[-228,96,12],[-181,74,12],[-147,21,12],[-112,-7,12],...wrap]);
+const escapePath=route([...wrap,[76,-58,13],[87,-30,12],[113,-6,12],[171,-3,12],
+ [227,-9,12],[279,-3,12],[359,-7,12],[425,-5,12],[531,-7,12],[608,-6,12]]);
+const segments=64;
 class Stage{
  constructor(svg){
   this.svg=svg;this.reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const layer=svg.querySelector('#new-actor');
   layer.innerHTML=`<g fill="#59491f" opacity=".24"><ellipse id="humanShadow" rx="60" ry="10"/><ellipse id="birdShadow" rx="67" ry="9"/></g>
    <g id="orient"><g id="farmer" data-actor="farmer"></g></g><g id="held"/>
-   <g id="eagleArt" data-actor="eagle"></g>
+   <defs><clipPath id="retreat"><path d="M0 0H1280V520H924L883 570L867 618V720H0Z"/></clipPath></defs><g id="rearCoil"/><g id="eagleArt" data-actor="eagle"></g>
    <g id="snakeArt" data-actor="snake"><g id="skin"></g></g>
    <g id="cup" data-prop="cup">
     <path d="M-21-23Q-51-27-41-10Q-36-1-20-6" fill="none" stroke="#733b26" stroke-width="7"/>
@@ -73,11 +103,11 @@ class Stage{
   const head=this.s.parts['snake-head'];
   p.skin.append(head);this.s.root.style.display='none';
   this.paths=[];
-  for(let j=0;j<26;j++){
+  for(let j=0;j<segments;j++){
     const seg=document.createElementNS(svg.namespaceURI,'path');
     seg.setAttribute('fill','none');seg.setAttribute('stroke-linecap','round');
-    seg.setAttribute('stroke',j%4===0?'#47764c':'#578856');
-    seg.setAttribute('stroke-width',3+15*Math.min(1,j/13));
+    seg.setAttribute('stroke',j%6===0?'#4d814c':'#578b50');
+    seg.setAttribute('stroke-width',2+12*Math.min(1,j/24));
     p.skin.insertBefore(seg,head);this.paths.push(seg);
   }
  }
@@ -96,29 +126,28 @@ class Stage{
   const voice=active&&Number.isInteger(wi)?UmtoNativeCharacterPlayer.voiceFrame(line,wi,t):null;
   const arc=q=>Math.sin(Math.PI*q);
   let x=654,y=493,face=1,air=false,fx=265,fy=611,walk=null,reach=0,hx=0,hy=0;
-  let cupX=705,cupY=506,angle=0,fill=0,coil=0,sx=285,sy=597;
+  let cupX=705,cupY=506,angle=0,fill=0,sx=285,sy=597;
   let cx=640,cy=360,width=1280;
   function frame(X,Y,W,q=1){cx=mix(cx,X,q);cy=mix(cy,Y,q);width=mix(width,W,q);}
   if(n===1){
-    const approach=beat(7,13);
-    sx=mix(259,512,approach);sy=mix(606,563,approach);coil=beat(11,18);
-    frame(527,411,986);frame(641,413,462,beat(7,17));
+    
+    frame(501,421,979);frame(641,424,508,beat(9,17));
   }else if(n===2){
     const up=beat(0,5),down=beat(11,20);
-    x=654+245*up-283*down;y=493-217*up+321*down;air=up>.01&&down<.995;coil=1;
+    x=654+245*up-283*down;y=493-217*up+321*down;air=up>.01&&down<.995;
     fx=267+98*down;walk=down>0&&down<1?down*.93:null;
     frame(653,355,1079);frame(604,347,1170,beat(4,12));frame(495,429,803,down);
   }else if(n===3){
-    const closer=beat(0,5),loose=beat(6,10),away=beat(10,19);
+    const closer=beat(0,5),away=beat(12,19);
     fx=365+126*closer;walk=closer>0&&closer<1?closer*1.15:null;
     x=616+379*away;y=597-75*away-161*arc(away);air=away>.008&&away<.99;
     reach=beat(2,6)*(1-beat(9,12));hx=591;hy=528;
-    coil=1-loose;sx=551+190*beat(9,17);sy=607;
+    
     frame(518,450,762);frame(562,438,683,closer);frame(736,392,985,beat(9,15));
   }else if(n===4){
     const passing=beat(0,8),creep=beat(7,14),retreat=beat(18,20);
     x=995;y=522;face=-1;fx=491+899*passing;walk=passing>0&&passing<1?passing*6.7:null;
-    sx=415+171*creep-220*retreat;sy=607;
+    sx=415+176*creep-220*retreat;sy=607;
     frame(763,407,1080);frame(680,458,392,beat(5,13));frame(868,440,595,beat(18,20));
   }else if(n===5){
     const approach=beat(0,7),dip=beat(5,9),lift=beat(10,15),grab=beat(15,18),leave=beat(18,22);
@@ -176,21 +205,53 @@ class Stage{
   show(p.cup,n>=4);tx(p.cup,at(cupX,cupY)+' rotate('+angle+')');p.water.style.opacity=fill;
   show(p.splash,(n===6||n===5)&&t>word(8)&&t<word(11));
   tx(p.splash,at(n===5?cupX:213,577-25*arc(beat(8,11))));
-  show(p.snakeArt,n<5);show(p.drop,n===4&&t>=word(16)&&t<word(19));
+  show(p.snakeArt,n<5);show(p.rearCoil,n<5);show(p.drop,n===4&&t>=word(16)&&t<word(19));
   if(n===4)tx(p.drop,at(705,mix(442,471,beat(16,19)**2)));
   if(n<5){
-    this.s.paint('slither',ms);
-    const points=[],rise=n===4?beat(9,15)*(1-beat(18,20)):0;
-    for(let j=0;j<=26;j++){
-      const f=j/26,theta=f*6.7-3.7;
-      const flatX=sx-121+210*f+rise*2*f;
-      const flatY=sy-10+Math.sin(f*11-ms/212)*5-31*f**6-rise*140*f**2;
-      const tightX=x+12+41*Math.cos(theta)+60*f**9;
-      const tightY=y+bob-62+16*Math.sin(theta)-14*f;
-      points.push([mix(flatX,tightX,coil),mix(flatY,tightY,coil)]);
+    // Slip behind the landing rock once the eagle has been released.
+    if(n===3)p.skin.setAttribute('clip-path','url(#retreat)');
+    else p.skin.removeAttribute('clip-path');
+    this.s.paint(n===2?'idle':'slither',ms);
+    const path=n===1?approachPath:n===3?escapePath:collar;
+    const advance=n===1?mix(approachPath.length-collar.length-267,approachPath.length,beat(7,18)):
+      n===3?collar.length+321*beat(6,12)+238*beat(12,20):collar.length;
+    // Once the farmer releases the last bend, the ground route stays in
+    // place while the eagle rises. Only the wrapped portion inherits wing bob.
+    const points=[];
+    const rise=n===4?beat(9,15)*(1-beat(18,20)):0;
+    const ground=n===4?route([[sx-300,sy-13,12],[sx-184,sy-7,12],[sx-100,sy-15,12],
+      [sx-47,sy-8,12],[sx+2,sy-18,12],[sx+43,sy-16-82*rise,12],
+      [sx+65,sy-23-128*rise,12],[sx+91,sy-42-131*rise,12]]):null;
+    for(let j=0;j<=segments;j++){
+      const f=j/segments,d=advance-collar.length*(1-f);
+      const [px,py,z]=ground?ground.sample(ground.length-collar.length*(1-f)):path.sample(d);
+      const free=n===3?smooth((d-collar.length)/56):0;
+      const anchored=n===1?smooth((d-approachPath.length+collar.length+50)/50):1-free;
+      const ox=ground?0:n===3?616:x;
+      const oy=ground?0:n===3?597:y;
+      const sway=still?0:(1-anchored+Number(!!ground))*Math.sin(11*f-ms/265)*3.3*Math.sin(Math.PI*f);
+      points.push([ox+px,oy+py+(ground?0:bob*anchored)+sway,z]);
     }
-    this.paths.forEach((seg,i)=>seg.setAttribute('d','M'+points[i].join(' ')+'L'+points[i+1].join(' ')));
-    const end=points[26];tx(this.s.parts['snake-head'],at(end[0],end[1],.82)+' rotate('+(rise*21-8)+')');
+    const head=this.s.parts['snake-head'];
+    const front=[],back=[];
+    this.paths.forEach((seg,i)=>{
+      const [a,b,z]=points[i],[c,d,w]=points[i+1];
+      seg.setAttribute('d','M'+a+' '+b+'L'+c+' '+d);
+      (z+w<0?back:front).push(seg);
+    });
+    const [a,b,z]=points[segments],prev=points[segments-2];
+    const angle=n===4?mix(-9,17,rise):Math.atan2(b-prev[1],Math.abs(a-prev[0]))*180/Math.PI;
+    tx(head,at(a,b,.79)+' rotate('+Math.max(-45,Math.min(32,angle))+')');
+    (z<0?back:front).push(head);
+    for(const [parent,list] of [[p.rearCoil,back],[p.skin,front]]){
+      for(const node of list)if(node.parentNode!==parent)parent.append(node);
+      // Restore tail-to-head paint order on seeks and reverse scrubbing.
+      let next=null;
+      for(let i=list.length-1;i>=0;i--){
+        if(list[i].nextSibling!==next)parent.insertBefore(list[i],next);
+        next=list[i];
+      }
+    }
   }
  }
 }
