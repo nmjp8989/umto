@@ -1,9 +1,6 @@
 name: Complete Punjabi recording and alignment for 084–086
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/little-panth-084-086-resume.yml']
 permissions:
   contents: write
   actions: read
