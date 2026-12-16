@@ -416,8 +416,9 @@
       "id": "loc-050",
       "title": "The Rat and the Elephant",
       "sourceUrl": "https://read.gov/aesop/050.html",
-      "status": "pending",
-      "queueOrder": 23
+      "status": "in-progress",
+      "queueOrder": 23,
+      "mission": "079"
     },
     {
       "id": "loc-051",
@@ -645,8 +646,9 @@
       "id": "loc-076",
       "title": "The Monkey and the Cat",
       "sourceUrl": "https://read.gov/aesop/076.html",
-      "status": "pending",
-      "queueOrder": 26
+      "status": "in-progress",
+      "queueOrder": 26,
+      "mission": "082"
     },
     {
       "id": "loc-077",
@@ -752,8 +754,9 @@
       "id": "loc-090",
       "title": "The Two Pots",
       "sourceUrl": "https://read.gov/aesop/090.html",
-      "status": "pending",
-      "queueOrder": 21
+      "status": "in-progress",
+      "queueOrder": 21,
+      "mission": "077"
     },
     {
       "id": "loc-091",
@@ -782,8 +785,9 @@
       "id": "loc-093",
       "title": "The Mouse and the Weasel",
       "sourceUrl": "https://read.gov/aesop/093.html",
-      "status": "pending",
-      "queueOrder": 30
+      "status": "in-progress",
+      "queueOrder": 30,
+      "mission": "086"
     },
     {
       "id": "loc-094",
@@ -810,8 +814,9 @@
       "id": "loc-097",
       "title": "The Spendthrift and the Swallow",
       "sourceUrl": "https://read.gov/aesop/097.html",
-      "status": "pending",
-      "queueOrder": 22
+      "status": "in-progress",
+      "queueOrder": 22,
+      "mission": "078"
     },
     {
       "id": "loc-098",
@@ -880,8 +885,9 @@
       "id": "loc-105",
       "title": "The Bull and the Goat",
       "sourceUrl": "https://read.gov/aesop/105.html",
-      "status": "pending",
-      "queueOrder": 27
+      "status": "in-progress",
+      "queueOrder": 27,
+      "mission": "083"
     },
     {
       "id": "loc-106",
@@ -963,8 +969,9 @@
       "id": "loc-115",
       "title": "The Bat and the Weasels",
       "sourceUrl": "https://read.gov/aesop/115.html",
-      "status": "pending",
-      "queueOrder": 29
+      "status": "in-progress",
+      "queueOrder": 29,
+      "mission": "085"
     },
     {
       "id": "loc-116",
@@ -1068,8 +1075,9 @@
       "id": "loc-128",
       "title": "The Eagle and the Kite",
       "sourceUrl": "https://read.gov/aesop/128.html",
-      "status": "pending",
-      "queueOrder": 28
+      "status": "in-progress",
+      "queueOrder": 28,
+      "mission": "084"
     },
     {
       "id": "loc-129",
@@ -1096,15 +1104,17 @@
       "id": "loc-132",
       "title": "The Bees, Wasps, and the Hornet",
       "sourceUrl": "https://read.gov/aesop/132.html",
-      "status": "pending",
-      "queueOrder": 25
+      "status": "in-progress",
+      "queueOrder": 25,
+      "mission": "081"
     },
     {
       "id": "loc-133",
       "title": "The Lark and Her Young Ones",
       "sourceUrl": "https://read.gov/aesop/133.html",
-      "status": "pending",
-      "queueOrder": 24
+      "status": "in-progress",
+      "queueOrder": 24,
+      "mission": "080"
     },
     {
       "id": "loc-134",

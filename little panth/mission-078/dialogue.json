@@ -1,0 +1,178 @@
+{
+  "mission": 78,
+  "title": "ਖ਼ਰਚੀਲਾ ਨੌਜਵਾਨ ਤੇ ਅਬਾਬੀਲ",
+  "englishTitle": "The Spendthrift and the Swallow",
+  "score": "orchard",
+  "source": {
+    "title": "The Spendthrift and the Swallow",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling",
+    "url": "https://read.gov/aesop/097.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "traveller": "Youth",
+    "swallow": "Swallow"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Last warm coat",
+      "review": "Check “Last warm coat” against the narration, then youth’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "First arrival",
+      "review": "Check “First arrival” against the narration, then youth’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "A hasty sale",
+      "review": "Check “A hasty sale” against the narration, then youth’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Frost returns",
+      "review": "Check “Frost returns” against the narration, then youth’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Under the eaves",
+      "review": "Check “Under the eaves” against the narration, then swallow’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Look again",
+      "review": "Check “Look again” against the narration, then youth’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਨੌਜਵਾਨ ਨੇ ਦੋਸਤਾਂ ਨਾਲ ਮੇਲੇ ਘੁੰਮਦਿਆਂ ਸਾਰੇ ਪੈਸੇ ਖ਼ਰਚ ਦਿੱਤੇ। ਬੱਸ ਇੱਕ ਗਰਮ ਕੋਟ ਬਚਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "traveller",
+      "actor": "youth",
+      "pa": "ਅੱਜ ਫੇਰ ਸਾਰੇ ਬਾਜ਼ਾਰ ਜਾ ਰਹੇ ਨੇ। ਪਰ ਮੇਰੀ ਜੇਬ ਵਿੱਚ ਤਾਂ ਇੱਕ ਪੈਸਾ ਵੀ ਨਹੀਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਸੇ ਵੇਲੇ ਇੱਕ ਅਬਾਬੀਲ ਨੀਵੇਂ ਹੋ ਕੇ ਲੰਘੀ। ਨੌਜਵਾਨ ਨੇ ਉਹਦੀ ਕੈਂਚੀ ਵਰਗੀ ਪੂਛ ਪਛਾਣ ਲਈ।"
+    },
+    "s2-2": {
+      "speaker": "traveller",
+      "actor": "youth",
+      "pa": "ਵਾਹ ਜੀ ਵਾਹ, ਅਬਾਬੀਲ ਵਾਪਸ ਆ ਗਈ। ਹੁਣ ਤਾਂ ਜ਼ਰੂਰ ਸਿਆਲ ਮੁੱਕ ਗਿਆ ਹੋਣਾ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਦਰਖ਼ਤਾਂ ਵੱਲ ਵੀ ਨਾ ਵੇਖਿਆ। ਟਾਹਣੀਆਂ ਹਾਲੇ ਨੰਗੀਆਂ ਸਨ। ਉਹ ਸਿੱਧਾ ਕੱਪੜਿਆਂ ਵਾਲੀ ਹੱਟੀ ਪਹੁੰਚ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "traveller",
+      "actor": "youth",
+      "pa": "ਭਾਈ ਜੀ, ਇਹ ਕੋਟ ਖ਼ਰੀਦ ਲਓ। ਗਰਮੀਆਂ ਵਿੱਚ ਭਲਾ ਮੈਂ ਇਹਦਾ ਕੀ ਕਰਨਾ ਏ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੋਟ ਵਿਕ ਗਿਆ। ਪੈਸੇ ਵੀ ਮੁੱਕ ਗਏ। ਦੋ ਦਿਨਾਂ ਮਗਰੋਂ ਅਜਿਹੀ ਠੰਢੀ ਹਵਾ ਵਗੀ ਕਿ ਪਾਣੀ ਜੰਮ ਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "traveller",
+      "actor": "youth",
+      "pa": "ਬਾਪ ਰੇ, ਮੇਰੇ ਤਾਂ ਦੰਦ ਵੱਜ ਰਹੇ ਨੇ। ਕਾਸ਼ ਅੱਜ ਮੇਰੇ ਕੋਲ ਮੇਰਾ ਕੋਟ ਹੁੰਦਾ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਛੱਜੇ ਹੇਠੋਂ ਹਲਕੀ ਜਿਹੀ ਚੀਂ ਚੀਂ ਸੁਣਾਈ ਦਿੱਤੀ। ਉਹੀ ਅਬਾਬੀਲ ਖੰਭ ਸੁੰਗੇੜੀ ਠੰਢ ਨਾਲ ਕੰਬ ਰਹੀ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "swallow",
+      "actor": "swallow",
+      "pa": "ਮੈਂ ਵੀ ਨਿੱਘੀ ਧੁੱਪ ਵੇਖ ਕੇ ਛੇਤੀ ਆ ਗਈ। ਹਾਲੇ ਤਾਂ ਕੀੜੇ ਵੀ ਨਹੀਂ ਨਿਕਲੇ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਨੌਜਵਾਨ ਛੱਜੇ ਹੇਠਾਂ ਖੜ੍ਹ ਗਿਆ। ਉਹਨੇ ਪਹਿਲੀ ਵਾਰੀ ਸੁੱਕੀਆਂ ਟਾਹਣੀਆਂ ਤੇ ਜੰਮੀ ਹੋਈ ਧਰਤੀ ਵੱਲ ਤੱਕਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "traveller",
+      "actor": "youth",
+      "pa": "ਇੱਕ ਅਬਾਬੀਲ ਦੇ ਆਉਣ ਨਾਲ ਬਹਾਰ ਨਹੀਂ ਆ ਜਾਂਦੀ। ਅੱਗੇ ਤੋਂ ਸਾਰੇ ਨਿਸ਼ਾਨ ਵੇਖ ਕੇ ਫ਼ੈਸਲਾ ਕਰਾਂਗਾ।"
+    }
+  }
+}

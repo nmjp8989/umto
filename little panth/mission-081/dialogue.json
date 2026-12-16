@@ -1,0 +1,179 @@
+{
+  "mission": 81,
+  "title": "ਸ਼ਹਿਦ ਦੀਆਂ ਮੱਖੀਆਂ, ਭਰਿੰਡਾਂ ਤੇ ਭੂੰਡ",
+  "englishTitle": "The Bees, Wasps, and the Hornet",
+  "score": "orchard",
+  "source": {
+    "title": "The Bees, Wasps, and the Hornet",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling",
+    "url": "https://read.gov/aesop/132.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "gnat": "Wasp",
+    "elder": "Hornet",
+    "ant": "Bee"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "A disputed comb",
+      "review": "Check “A disputed comb” against the narration, then wasp’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "The witnesses",
+      "review": "Check “The witnesses” against the narration, then hornet’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Six weeks",
+      "review": "Check “Six weeks” against the narration, then bee’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "A practical test",
+      "review": "Check “A practical test” against the narration, then bee’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "An objection",
+      "review": "Check “An objection” against the narration, then wasp’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "The verdict",
+      "review": "Check “The verdict” against the narration, then hornet’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰੁੱਖ ਵਿੱਚ ਸ਼ਹਿਦ ਦਾ ਛੱਤਾ ਸੀ। ਮੱਖੀਆਂ ਸ਼ਹਿਦ ਲੈਣ ਆਈਆਂ ਤਾਂ ਭਰਿੰਡਾਂ ਨੇ ਰਾਹ ਰੋਕ ਲਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "gnat",
+      "actor": "wasp",
+      "pa": "ਖ਼ਬਰਦਾਰ, ਇਸ ਛੱਤੇ ਨੂੰ ਹੱਥ ਨਾ ਲਾਇਓ। ਇਹ ਸਾਡਾ ਏ। ਅਸੀਂ ਇਹਨੂੰ ਬਣਾਇਆ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੱਲ ਭੂੰਡ ਕੋਲ ਪਹੁੰਚੀ। ਗਵਾਹਾਂ ਨੇ ਦੱਸਿਆ ਕਿ ਛੱਤਾ ਬਣਾਉਣ ਵਾਲਿਆਂ ਦੇ ਖੰਭ ਸਨ ਤੇ ਸਰੀਰ ਉੱਤੇ ਧਾਰੀਆਂ ਸਨ।"
+    },
+    "s2-2": {
+      "speaker": "elder",
+      "actor": "hornet",
+      "pa": "ਖੰਭ ਵੀ ਤੇ ਧਾਰੀਆਂ ਵੀ? ਇਹ ਨਿਸ਼ਾਨੀਆਂ ਤਾਂ ਤੁਹਾਡੇ ਦੋਹਾਂ ਵਿੱਚ ਨੇ। ਹੁਣ ਮੈਂ ਫ਼ੈਸਲਾ ਕਿਵੇਂ ਕਰਾਂ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦਿਨ ਲੰਘਦੇ ਗਏ। ਛੇ ਹਫ਼ਤੇ ਬੀਤ ਗਏ। ਛੱਤੇ ਵਿੱਚੋਂ ਸ਼ਹਿਦ ਚੋਣ ਲੱਗ ਪਿਆ। ਇੱਕ ਬਜ਼ੁਰਗ ਮੱਖੀ ਅੱਗੇ ਆਈ।"
+    },
+    "s3-2": {
+      "speaker": "ant",
+      "actor": "bee",
+      "pa": "ਜੱਜ ਸਾਹਿਬ, ਜੇ ਆਪਾਂ ਹੋਰ ਉਡੀਕਦੇ ਰਹੇ ਤਾਂ ਸਾਰਾ ਸ਼ਹਿਦ ਹੀ ਵਗ ਜਾਣਾ ਏ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੱਖੀ ਨੇ ਨੇੜੇ ਦੀ ਟਾਹਣੀ ਉੱਤੇ ਦੋ ਖਾਲੀ ਥਾਵਾਂ ਵਿਖਾਈਆਂ। ਇੱਕ ਆਪਣੇ ਲਈ ਤੇ ਇੱਕ ਭਰਿੰਡਾਂ ਲਈ।"
+    },
+    "s4-2": {
+      "speaker": "ant",
+      "actor": "bee",
+      "pa": "ਦੋਹਾਂ ਨੂੰ ਨਵਾਂ ਛੱਤਾ ਬਣਾਉਣ ਦਿਓ। ਫੇਰ ਵੇਖਿਓ ਕੌਣ ਉਹਦੇ ਖਾਨਿਆਂ ਵਿੱਚ ਇਹੋ ਜਿਹਾ ਸ਼ਹਿਦ ਭਰਦਾ ਏ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੱਖੀਆਂ ਝੱਟ ਕੰਮ ਕਰਨ ਲਈ ਤਿਆਰ ਹੋ ਗਈਆਂ। ਪਰ ਭਰਿੰਡਾਂ ਇੱਕ ਦੂਜੀ ਦੇ ਮੂੰਹ ਵੱਲ ਵੇਖਣ ਲੱਗੀਆਂ।"
+    },
+    "s5-2": {
+      "speaker": "gnat",
+      "actor": "wasp",
+      "pa": "ਨਾ ਜੀ ਨਾ, ਅਸੀਂ ਇਹ ਪਰਖ ਨਹੀਂ ਦੇਣੀ। ਸਾਨੂੰ ਤਾਂ ਬੱਸ ਉਹ ਪਹਿਲਾ ਛੱਤਾ ਹੀ ਦੇ ਦਿਓ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੂੰਡ ਨੇ ਭਰਿੰਡਾਂ ਦੀ ਗੱਲ ਸੁਣੀ ਤੇ ਛੱਤਾ ਮੱਖੀਆਂ ਨੂੰ ਦੇ ਦਿੱਤਾ। ਮੱਖੀਆਂ ਖ਼ੁਸ਼ੀ ਨਾਲ ਗੂੰਜ ਉੱਠੀਆਂ।"
+    },
+    "s6-2": {
+      "speaker": "elder",
+      "actor": "hornet",
+      "pa": "ਜਿਹੜੀ ਗੱਲ ਇੰਨੇ ਗਵਾਹ ਨਾ ਦੱਸ ਸਕੇ, ਉਹ ਕੰਮ ਕਰ ਕੇ ਵਿਖਾਉਣ ਦੀ ਤਿਆਰੀ ਨੇ ਦੱਸ ਦਿੱਤੀ।"
+    }
+  }
+}

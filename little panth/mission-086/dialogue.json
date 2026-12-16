@@ -1,0 +1,178 @@
+{
+  "mission": 86,
+  "title": "ਚੂਹਾ ਤੇ ਨੇਵਲਾ",
+  "englishTitle": "The Mouse and the Weasel",
+  "score": "orchard",
+  "source": {
+    "title": "The Mouse and the Weasel",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling",
+    "url": "https://read.gov/aesop/093.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mouse": "Mouse",
+    "fox": "Weasel"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "A tiny opening",
+      "review": "Check “A tiny opening” against the narration, then mouse’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Just enough room",
+      "review": "Check “Just enough room” against the narration, then mouse’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "One more grain",
+      "review": "Check “One more grain” against the narration, then mouse’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Stuck inside",
+      "review": "Check “Stuck inside” against the narration, then mouse’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Same opening",
+      "review": "Check “Same opening” against the narration, then weasel’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Time to wait",
+      "review": "Check “Time to wait” against the narration, then mouse’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਭੁੱਖਾ ਚੂਹਾ ਦਾਣੇ ਲੱਭ ਰਿਹਾ ਸੀ। ਉਹਨੂੰ ਅਨਾਜ ਨਾਲ ਭਰੀ ਟੋਕਰੀ ਦਿੱਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਇਹਦੇ ਢੱਕਣ ਨੂੰ ਤਾਂ ਮੈਂ ਚੁੱਕ ਨਹੀਂ ਸਕਦਾ। ਪਰ ਔਹ ਹੇਠਾਂ ਇੱਕ ਛੋਟੀ ਜਿਹੀ ਮੋਰੀ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚੂਹੇ ਨੇ ਪਹਿਲਾਂ ਨੱਕ ਅੰਦਰ ਪਾਇਆ। ਫੇਰ ਸਿਰ ਲੰਘਾਇਆ। ਥੋੜ੍ਹਾ ਜਿਹਾ ਜ਼ੋਰ ਲਾਇਆ ਤਾਂ ਪੂਰਾ ਅੰਦਰ ਲੰਘ ਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਵਾਹ, ਏਨੇ ਸਾਰੇ ਦਾਣੇ! ਅੱਜ ਤਾਂ ਮੇਰੀ ਕਈ ਦਿਨਾਂ ਦੀ ਭੁੱਖ ਦੂਰ ਹੋ ਜਾਵੇਗੀ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚੂਹੇ ਨੇ ਕਣਕ ਖਾਧੀ ਤੇ ਫੇਰ ਮੱਕੀ ਖਾਧੀ। ਢਿੱਡ ਭਰ ਗਿਆ ਪਰ ਉਹਦਾ ਜੀਅ ਅਜੇ ਵੀ ਨਾ ਭਰਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਬੱਸ ਇੱਕ ਦਾਣਾ ਹੋਰ। ਫੇਰ ਚੱਲਾਂਗਾ। ਅੱਛਾ, ਔਹ ਸੁਨਹਿਰੀ ਦਾਣਾ ਵੀ ਖਾ ਹੀ ਲਵਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਾਹਰ ਖੜਕਾ ਹੋਇਆ। ਚੂਹਾ ਮੋਰੀ ਵੱਲ ਭੱਜਿਆ। ਨੱਕ ਲੰਘ ਗਿਆ। ਸਿਰ ਵੀ ਲੰਘ ਗਿਆ। ਪਰ ਢਿੱਡ ਅੜ ਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਇਹ ਕੀ ਹੋ ਗਿਆ? ਮੈਂ ਇਸੇ ਮੋਰੀ ਵਿੱਚੋਂ ਆਇਆ ਸੀ। ਹੁਣ ਇਹ ਛੋਟੀ ਕਿਵੇਂ ਹੋ ਗਈ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਾਹਰ ਇੱਕ ਨੇਵਲਾ ਖੜ੍ਹਾ ਸੀ। ਉਹਨੇ ਚੂਹੇ ਦੀ ਗੱਲ ਸੁਣੀ ਤੇ ਟੋਕਰੀ ਦੀਆਂ ਤੀਲਾਂ ਵੱਲ ਵੇਖ ਕੇ ਹੱਸ ਪਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "fox",
+      "actor": "weasel",
+      "pa": "ਭੋਲਿਆ, ਮੋਰੀ ਤਾਂ ਓਨੀ ਹੀ ਏ। ਤੂੰ ਆਪਣੇ ਢਿੱਡ ਵੱਲ ਤਾਂ ਵੇਖ। ਕਿੰਨਾ ਫੁੱਲ ਗਿਆ ਏ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਨੇਵਲੇ ਨੇ ਆਖਿਆ ਕਿ ਹੁਣ ਖਾਧਾ ਪਚਣ ਦੀ ਉਡੀਕ ਕਰਨੀ ਪਵੇਗੀ। ਚੂਹਾ ਦਾਣਿਆਂ ਤੋਂ ਦੂਰ ਜਾ ਬੈਠਾ।"
+    },
+    "s6-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਜੇ ਮੈਂ ਢਿੱਡ ਭਰਨ ਉੱਤੇ ਹੀ ਰੁਕ ਜਾਂਦਾ ਤਾਂ ਹੁਣ ਤੱਕ ਘਰ ਹੁੰਦਾ। ਅੱਗੇ ਤੋਂ ਮੈਂ ਲੋੜ ਜੋਗਾ ਹੀ ਖਾਵਾਂਗਾ।"
+    }
+  }
+}

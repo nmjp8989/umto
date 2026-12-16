@@ -1,0 +1,178 @@
+{
+  "mission": 82,
+  "title": "ਬਾਂਦਰ ਤੇ ਬਿੱਲੀ",
+  "englishTitle": "The Monkey and the Cat",
+  "score": "orchard",
+  "source": {
+    "title": "The Monkey and the Cat",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling",
+    "url": "https://read.gov/aesop/076.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "monkey": "Monkey",
+    "cat": "Cat"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "By the fire",
+      "review": "Check “By the fire” against the narration, then monkey’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "A flattering offer",
+      "review": "Check “A flattering offer” against the narration, then cat’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "The first chestnut",
+      "review": "Check “The first chestnut” against the narration, then cat’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "One by one",
+      "review": "Check “One by one” against the narration, then monkey’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Empty shells",
+      "review": "Check “Empty shells” against the narration, then cat’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "A costly compliment",
+      "review": "Check “A costly compliment” against the narration, then cat’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚੁੱਲ੍ਹੇ ਦੀ ਗਰਮ ਸੁਆਹ ਵਿੱਚ ਸ਼ਾਹਬਲੂਤ ਦੇ ਫਲ ਭੁੱਜ ਰਹੇ ਸਨ। ਮਹਿਕ ਆਈ ਤਾਂ ਬਾਂਦਰ ਤੇ ਬਿੱਲੀ ਨੇੜੇ ਆ ਬੈਠੇ।"
+    },
+    "s1-2": {
+      "speaker": "monkey",
+      "actor": "monkey",
+      "pa": "ਬਿੱਲੀ ਭੈਣੇ, ਤੇਰੇ ਪੰਜੇ ਕਿੰਨੇ ਕਮਾਲ ਦੇ ਨੇ। ਕਾਸ਼ ਮੇਰੇ ਕੋਲ ਵੀ ਅਜਿਹੇ ਪੰਜੇ ਹੁੰਦੇ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਾਂਦਰ ਨੇ ਆਖਿਆ ਕਿ ਅਜਿਹੇ ਹੁਸ਼ਿਆਰ ਪੰਜੇ ਤਾਂ ਸੁਆਹ ਵਿੱਚੋਂ ਇੱਕ ਇੱਕ ਫਲ ਸੌਖਿਆਂ ਹੀ ਕੱਢ ਲੈਣਗੇ।"
+    },
+    "s2-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਅੱਛਾ ਜੀ, ਜੇ ਮੈਂ ਸਾਰੇ ਫਲ ਬਾਹਰ ਕੱਢ ਦਿੱਤੇ ਤਾਂ ਅੱਧੇ ਮੇਰੇ ਹੋਣਗੇ। ਮਨਜ਼ੂਰ ਏ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਾਂਦਰ ਨੇ ਹਾਂ ਵਿੱਚ ਸਿਰ ਹਿਲਾਇਆ। ਬਿੱਲੀ ਨੇ ਸੁਆਹ ਪਰ੍ਹੇ ਕੀਤੀ। ਇੱਕ ਫਲ ਰੁੜ੍ਹ ਕੇ ਬਾਹਰ ਆ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਉਈ ਮਾਂ, ਕਿੰਨਾ ਗਰਮ ਏ! ਤੂੰ ਇਹਨੂੰ ਠੰਢਾ ਹੋਣ ਦੇ। ਮੈਂ ਦੂਜਾ ਕੱਢਦੀ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਿੱਲੀ ਦੂਜੇ ਫਲ ਵੱਲ ਮੁੜੀ। ਪਿੱਛੇ ਬਾਂਦਰ ਪਹਿਲਾ ਫਲ ਖਾ ਗਿਆ। ਫੇਰ ਦੂਜਾ ਵੀ ਤੇ ਤੀਜਾ ਵੀ।"
+    },
+    "s4-2": {
+      "speaker": "monkey",
+      "actor": "monkey",
+      "pa": "ਵਾਹ ਭੈਣੇ ਵਾਹ, ਤੇਰੇ ਵਰਗਾ ਤਾਂ ਕੋਈ ਵੀ ਨਹੀਂ। ਬੱਸ ਇੱਕ ਹੋਰ ਰਹਿ ਗਿਆ ਏ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੂਹਾ ਖੜਕਿਆ। ਬਾਂਦਰ ਝੱਟ ਉੱਥੋਂ ਖਿਸਕ ਗਿਆ। ਬਿੱਲੀ ਨੇ ਪਿੱਛੇ ਮੁੜ ਕੇ ਵੇਖਿਆ ਤਾਂ ਉੱਥੇ ਸਿਰਫ਼ ਛਿੱਲੜ ਪਏ ਸਨ।"
+    },
+    "s5-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਮੇਰਾ ਪੰਜਾ ਵੀ ਸੜ ਗਿਆ ਤੇ ਮੇਰੇ ਹਿੱਸੇ ਇੱਕ ਫਲ ਵੀ ਨਾ ਆਇਆ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਿੱਲੀ ਚੁੱਲ੍ਹੇ ਤੋਂ ਦੂਰ ਜਾ ਬੈਠੀ। ਹੁਣ ਉਹਨੂੰ ਸਮਝ ਆਈ ਕਿ ਬਾਂਦਰ ਉਹਦੀ ਐਨੀ ਸਿਫ਼ਤ ਕਿਉਂ ਕਰ ਰਿਹਾ ਸੀ।"
+    },
+    "s6-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਜੇ ਕੋਈ ਮੇਰੀ ਵਡਿਆਈ ਕਰ ਕੇ ਮੈਥੋਂ ਖ਼ਤਰੇ ਵਾਲਾ ਕੰਮ ਕਰਾਵੇ ਤਾਂ ਮੈਂ ਸਾਫ਼ ਨਾਂਹ ਕਰ ਦਿਆਂਗੀ।"
+    }
+  }
+}

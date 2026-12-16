@@ -1,0 +1,178 @@
+{
+  "mission": 83,
+  "title": "ਬਲਦ ਤੇ ਬੱਕਰਾ",
+  "englishTitle": "The Bull and the Goat",
+  "score": "orchard",
+  "source": {
+    "title": "The Bull and the Goat",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling",
+    "url": "https://read.gov/aesop/105.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "ox": "Bull",
+    "goat": "Goat"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "The chase",
+      "review": "Check “The chase” against the narration, then bull’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Shelter",
+      "review": "Check “Shelter” against the narration, then goat’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "A push",
+      "review": "Check “A push” against the narration, then bull’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Mistaken courage",
+      "review": "Check “Mistaken courage” against the narration, then goat’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Watching the entrance",
+      "review": "Check “Watching the entrance” against the narration, then bull’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "A step aside",
+      "review": "Check “A step aside” against the narration, then goat’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਹਾੜੀ ਕੋਲ ਬਲਦ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ। ਅਚਾਨਕ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਇੱਕ ਸ਼ੇਰ ਨਿਕਲ ਆਇਆ।"
+    },
+    "s1-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਔਹ ਸਾਹਮਣੇ ਗੁਫ਼ਾ ਏ। ਜੇ ਮੈਂ ਛੇਤੀ ਉੱਥੇ ਪਹੁੰਚ ਜਾਵਾਂ ਤਾਂ ਮੇਰੀ ਜਾਨ ਬਚ ਸਕਦੀ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਲਦ ਭੱਜ ਕੇ ਗੁਫ਼ਾ ਅੰਦਰ ਵੜ ਗਿਆ। ਉੱਥੇ ਇੱਕ ਬੱਕਰਾ ਸੀ ਜਿਹੜਾ ਆਪਣੇ ਇੱਜੜ ਤੋਂ ਪਿੱਛੇ ਰਹਿ ਗਿਆ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "goat",
+      "actor": "goat",
+      "pa": "ਓਏ, ਤੂੰ ਕੌਣ ਏਂ? ਇਹ ਤਾਂ ਸਾਡੀ ਥਾਂ ਏ। ਚੱਲ, ਹੁਣੇ ਬਾਹਰ ਨਿਕਲ ਇੱਥੋਂ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਕਰੇ ਨੇ ਸਿਰ ਨਿਵਾਇਆ ਤੇ ਬਲਦ ਦੇ ਪਾਸੇ ਨੂੰ ਸਿੰਗਾਂ ਨਾਲ ਧੱਕਾ ਦਿੱਤਾ। ਬਲਦ ਇੱਕ ਕਦਮ ਪਿੱਛੇ ਹਟ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਵੀਰਾ, ਜ਼ਰਾ ਬਾਹਰ ਤਾਂ ਵੇਖ। ਸ਼ੇਰ ਹਾਲੇ ਵੀ ਗੁਫ਼ਾ ਦੇ ਮੂੰਹ ਕੋਲ ਘੁੰਮ ਰਿਹਾ ਏ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਕਰੇ ਨੇ ਵੇਖਿਆ ਕਿ ਇੰਨਾ ਵੱਡਾ ਬਲਦ ਚੁੱਪਚਾਪ ਖੜ੍ਹਾ ਏ। ਉਹ ਆਪਣੀ ਤਾਕਤ ਉੱਤੇ ਆਕੜਨ ਲੱਗ ਪਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "goat",
+      "actor": "goat",
+      "pa": "ਹਾ ਹਾ, ਤੇਰੇ ਐਡੇ ਵੱਡੇ ਸਿੰਗ ਕਿਸ ਕੰਮ ਦੇ? ਤੂੰ ਤਾਂ ਮੇਰੇ ਕੋਲੋਂ ਹੀ ਡਰ ਗਿਆ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਲਦ ਦੀ ਨਜ਼ਰ ਬਾਹਰ ਸੀ। ਗੁਫ਼ਾ ਦੇ ਮੂੰਹ ਉੱਤੇ ਸ਼ੇਰ ਦਾ ਪਰਛਾਵਾਂ ਫੇਰ ਲੰਘਿਆ। ਬਲਦ ਹੌਲੀ ਜਿਹੀ ਬੋਲਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਮੈਂ ਤੈਥੋਂ ਨਹੀਂ ਡਰਦਾ। ਜੇ ਆਪਾਂ ਇੱਥੇ ਲੜ ਪਏ ਤਾਂ ਫ਼ਾਇਦਾ ਕਿਹਨੂੰ ਹੋਵੇਗਾ? ਉਸ ਸ਼ੇਰ ਨੂੰ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਕਰੇ ਨੇ ਪਹਿਲੀ ਵਾਰੀ ਬਾਹਰ ਝਾਤੀ ਮਾਰੀ। ਸ਼ੇਰ ਵੇਖ ਕੇ ਉਹਦੇ ਕੰਨ ਖੜ੍ਹੇ ਹੋ ਗਏ। ਉਹ ਪਾਸੇ ਹਟ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "goat",
+      "actor": "goat",
+      "pa": "ਮੈਂ ਤੇਰੇ ਸਬਰ ਨੂੰ ਕਮਜ਼ੋਰੀ ਸਮਝ ਬੈਠਾ। ਮੈਨੂੰ ਮਾਫ਼ ਕਰ ਦੇ। ਆ, ਇੱਥੇ ਦੋਹਾਂ ਲਈ ਥਾਂ ਏ।"
+    }
+  }
+}

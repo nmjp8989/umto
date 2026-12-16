@@ -1,0 +1,178 @@
+{
+  "mission": 79,
+  "title": "ਚੂਹਾ ਤੇ ਹਾਥੀ",
+  "englishTitle": "The Rat and the Elephant",
+  "score": "orchard",
+  "source": {
+    "title": "The Rat and the Elephant",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling",
+    "url": "https://read.gov/aesop/050.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mouse": "Rat",
+    "cat": "Cat"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "A grand road",
+      "review": "Check “A grand road” against the narration, then rat’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "The procession",
+      "review": "Check “The procession” against the narration, then rat’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Four feet each",
+      "review": "Check “Four feet each” against the narration, then rat’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "A louder boast",
+      "review": "Check “A louder boast” against the narration, then rat’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Someone is looking",
+      "review": "Check “Someone is looking” against the narration, then cat’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "A small refuge",
+      "review": "Check “A small refuge” against the narration, then rat’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਵੱਡਾ ਸਾਰਾ ਚੂਹਾ ਸ਼ਾਹੀ ਸੜਕ ਦੇ ਵਿਚਕਾਰ ਆਕੜ ਕੇ ਤੁਰ ਰਿਹਾ ਸੀ। ਉਹਨੇ ਮੁੱਛਾਂ ਸੰਵਾਰੀਆਂ।"
+    },
+    "s1-2": {
+      "speaker": "mouse",
+      "actor": "rat",
+      "pa": "ਅੱਜ ਤਾਂ ਮੇਰੀ ਤੋਰ ਵੇਖ ਕੇ ਹਰ ਕੋਈ ਪੁੱਛੇਗਾ ਕਿ ਇਹ ਕਿਹੜਾ ਸਰਦਾਰ ਆ ਰਿਹਾ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਚਾਨਕ ਧਰਤੀ ਥਰਥਰਾਈ। ਦੂਰੋਂ ਰਾਜੇ ਦਾ ਹਾਥੀ ਤੁਰਿਆ ਆ ਰਿਹਾ ਸੀ। ਲੋਕ ਉਹਨੂੰ ਵੇਖਣ ਲਈ ਆ ਜੁੜੇ।"
+    },
+    "s2-2": {
+      "speaker": "mouse",
+      "actor": "rat",
+      "pa": "ਲਓ ਜੀ, ਸਾਰੇ ਉੱਧਰ ਕੀ ਵੇਖ ਰਹੇ ਨੇ? ਮੈਂ ਵੀ ਤਾਂ ਇਸੇ ਸੜਕ ਉੱਤੇ ਤੁਰ ਰਿਹਾ ਹਾਂ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚੂਹੇ ਨੇ ਹਾਥੀ ਦੇ ਪੈਰ ਗਿਣੇ। ਫੇਰ ਨੀਵਾਂ ਹੋ ਕੇ ਆਪਣੇ ਨਿੱਕੇ ਨਿੱਕੇ ਪੰਜੇ ਵੇਖੇ।"
+    },
+    "s3-2": {
+      "speaker": "mouse",
+      "actor": "rat",
+      "pa": "ਚਾਰ ਪੈਰ ਉਹਦੇ ਨੇ ਤੇ ਚਾਰ ਮੇਰੇ। ਦੋ ਕੰਨ ਤੇ ਦੋ ਅੱਖਾਂ ਮੇਰੀਆਂ ਵੀ ਨੇ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਾਥੀ ਆਪਣੀ ਚਾਲੇ ਲੰਘਦਾ ਗਿਆ। ਚੂਹਾ ਅੱਡੀਆਂ ਚੁੱਕ ਕੇ ਜਿੰਨਾ ਉੱਚਾ ਹੋ ਸਕਿਆ, ਹੋ ਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "mouse",
+      "actor": "rat",
+      "pa": "ਓ ਭਾਈ, ਮੇਰੇ ਵੱਲ ਵੀ ਤਾਂ ਵੇਖੋ। ਮੈਂ ਕਿਸ ਗੱਲੋਂ ਉਸ ਹਾਥੀ ਨਾਲੋਂ ਘੱਟ ਹਾਂ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਜੋੜੀ ਅੱਖਾਂ ਸੱਚਮੁੱਚ ਚੂਹੇ ਵੱਲ ਮੁੜੀਆਂ। ਸ਼ਾਹੀ ਬਿੱਲੀ ਦੱਬੇ ਪੈਰੀਂ ਉਹਦੇ ਨੇੜੇ ਆ ਰਹੀ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਕੌਣ ਆਖਦਾ ਏ ਕਿ ਤੈਨੂੰ ਕਿਸੇ ਨੇ ਨਹੀਂ ਵੇਖਿਆ? ਮੈਨੂੰ ਤਾਂ ਤੂੰ ਸਾਫ਼ ਦਿੱਸ ਰਿਹਾ ਏਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚੂਹਾ ਫੁਰਤੀ ਨਾਲ ਪੱਥਰ ਦੀ ਦਰਾੜ ਵਿੱਚ ਵੜ ਗਿਆ। ਬਿੱਲੀ ਦਾ ਪੰਜਾ ਵੀ ਅੰਦਰ ਨਾ ਜਾ ਸਕਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "mouse",
+      "actor": "rat",
+      "pa": "ਸ਼ੁਕਰ ਏ ਮੈਂ ਨਿੱਕਾ ਹਾਂ। ਅੱਜ ਤਾਂ ਮੇਰੀ ਆਪਣੀ ਫੁਰਤੀ ਕੰਮ ਆਈ। ਹਾਥੀ ਨਾਲ ਮੁਕਾਬਲਾ ਕਾਹਦਾ?"
+    }
+  }
+}

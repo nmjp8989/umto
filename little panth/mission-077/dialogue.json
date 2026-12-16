@@ -1,0 +1,178 @@
+{
+  "mission": 77,
+  "title": "ਮਿੱਟੀ ਦਾ ਘੜਾ ਤੇ ਪਿੱਤਲ ਦਾ ਘੜਾ",
+  "englishTitle": "The Two Pots",
+  "score": "orchard",
+  "source": {
+    "title": "The Two Pots",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling",
+    "url": "https://read.gov/aesop/090.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "elder": "Brass",
+    "boy": "Clay"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "The invitation",
+      "review": "Check “The invitation” against the narration, then brass’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "A narrow path",
+      "review": "Check “A narrow path” against the narration, then clay’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "A promise",
+      "review": "Check “A promise” against the narration, then brass’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Three short feet",
+      "review": "Check “Three short feet” against the narration, then clay’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "The bump",
+      "review": "Check “The bump” against the narration, then brass’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Room to move",
+      "review": "Check “Room to move” against the narration, then clay’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਸੋਈ ਦੀ ਬਾਰੀ ਵਿੱਚ ਦੋ ਘੜੇ ਪਏ ਸਨ। ਇੱਕ ਸੀ ਮਿੱਟੀ ਦਾ ਤੇ ਦੂਜਾ ਪਿੱਤਲ ਦਾ।"
+    },
+    "s1-2": {
+      "speaker": "elder",
+      "actor": "brass",
+      "pa": "ਬਾਹਰ ਵੇਖ ਤਾਂ ਸਹੀ, ਕਿੰਨੀ ਸੋਹਣੀ ਧੁੱਪ ਨਿਕਲੀ ਏ। ਚੱਲ, ਆਪਾਂ ਨਦੀ ਤੱਕ ਘੁੰਮ ਆਈਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਿੱਟੀ ਦੇ ਘੜੇ ਨੇ ਬਾਹਰ ਝਾਤੀ ਮਾਰੀ। ਨਦੀ ਵੱਲ ਜਾਂਦੀ ਪਗਡੰਡੀ ਉੱਤੇ ਰੋੜੇ ਹੀ ਰੋੜੇ ਸਨ।"
+    },
+    "s2-2": {
+      "speaker": "boy",
+      "actor": "clay",
+      "pa": "ਮੈਂ ਤਾਂ ਇੱਥੇ ਹੀ ਠੀਕ ਹਾਂ। ਮੇਰੇ ਪੈਰ ਛੋਟੇ ਨੇ। ਜੇ ਮੈਂ ਠੇਡਾ ਖਾ ਕੇ ਡਿੱਗ ਪਿਆ ਫੇਰ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਿੱਤਲ ਦੇ ਘੜੇ ਨੇ ਆਪਣਾ ਚਮਕਦਾ ਪਾਸਾ ਵਿਖਾਇਆ। ਉਹਨੂੰ ਆਪਣੀ ਮਜ਼ਬੂਤੀ ਉੱਤੇ ਬੜਾ ਮਾਣ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "elder",
+      "actor": "brass",
+      "pa": "ਤੂੰ ਮੇਰੇ ਨਾਲ ਲੱਗ ਕੇ ਤੁਰੀਂ। ਜੇ ਕੋਈ ਪੱਥਰ ਆਇਆ ਤਾਂ ਮੈਂ ਤੇਰੇ ਅੱਗੇ ਖੜ੍ਹ ਜਾਵਾਂਗਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਆਪਣੇ ਤਿੰਨ ਤਿੰਨ ਨਿੱਕੇ ਪੈਰਾਂ ਉੱਤੇ ਤੁਰ ਪਏ। ਇੱਕ ਸੱਜੇ ਡੋਲੇ ਤੇ ਦੂਜਾ ਖੱਬੇ।"
+    },
+    "s4-2": {
+      "speaker": "boy",
+      "actor": "clay",
+      "pa": "ਹੌਲੀ ਚੱਲ ਵੀਰਾ, ਜਦੋਂ ਤੂੰ ਮੇਰੇ ਵੱਲ ਝੁਕਦਾ ਏਂ ਤਾਂ ਮੈਨੂੰ ਬੜਾ ਡਰ ਲੱਗਦਾ ਏ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਗਲੇ ਹੀ ਕਦਮ ਉੱਤੇ ਪਿੱਤਲ ਦਾ ਘੜਾ ਡੋਲਿਆ। ਟੱਕ ਦੀ ਆਵਾਜ਼ ਆਈ। ਮਿੱਟੀ ਦੇ ਘੜੇ ਵਿੱਚ ਤਰੇੜ ਪੈ ਗਈ।"
+    },
+    "s5-2": {
+      "speaker": "elder",
+      "actor": "brass",
+      "pa": "ਹਾਏ ਓਏ, ਮੈਂ ਤਾਂ ਤੈਨੂੰ ਪੱਥਰਾਂ ਤੋਂ ਬਚਾਉਣ ਲੱਗਾ ਸੀ। ਸੱਟ ਤਾਂ ਮੈਥੋਂ ਹੀ ਲੱਗ ਗਈ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਿੱਤਲ ਦਾ ਘੜਾ ਪਿੱਛੇ ਹਟ ਗਿਆ। ਦੋਵੇਂ ਰੁਕ ਗਏ। ਹੁਣ ਵਿਚਕਾਰ ਖੁੱਲ੍ਹੀ ਥਾਂ ਸੀ।"
+    },
+    "s6-2": {
+      "speaker": "boy",
+      "actor": "clay",
+      "pa": "ਜੇ ਮੇਰਾ ਖ਼ਿਆਲ ਰੱਖਣਾ ਏ ਤਾਂ ਮੇਰੀ ਗੱਲ ਵੀ ਸੁਣਿਆ ਕਰ। ਹਰ ਕਿਸੇ ਦਾ ਰਾਹ ਵੱਖਰਾ ਹੁੰਦਾ ਏ।"
+    }
+  }
+}

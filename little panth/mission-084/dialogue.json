@@ -1,0 +1,178 @@
+{
+  "mission": 84,
+  "title": "ਉਕਾਬ ਤੇ ਇੱਲ",
+  "englishTitle": "The Eagle and the Kite",
+  "score": "orchard",
+  "source": {
+    "title": "The Eagle and the Kite",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling",
+    "url": "https://read.gov/aesop/128.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "eagle": "Eagle",
+    "jackdaw": "Kite"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Above the valley",
+      "review": "Check “Above the valley” against the narration, then eagle’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "A bold claim",
+      "review": "Check “A bold claim” against the narration, then kite’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Partners",
+      "review": "Check “Partners” against the narration, then eagle’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Across the hills",
+      "review": "Check “Across the hills” against the narration, then kite’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "The return",
+      "review": "Check “The return” against the narration, then eagle’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "An honest answer",
+      "review": "Check “An honest answer” against the narration, then kite’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਕਾਬ ਉਦਾਸ ਬੈਠੀ ਸੀ। ਇੱਲ ਆਈ ਤੇ ਕਾਰਨ ਪੁੱਛਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "eagle",
+      "actor": "eagle",
+      "pa": "ਮੈਨੂੰ ਅਜਿਹਾ ਸਾਥੀ ਚਾਹੀਦਾ ਏ ਜਿਹੜਾ ਔਖੇ ਵੇਲੇ ਵੀ ਘਰ ਲਈ ਖਾਣਾ ਲਿਆ ਸਕੇ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਲ ਨੇ ਆਪਣੇ ਖੰਭ ਖੋਲ੍ਹੇ ਤੇ ਪੂਰੀ ਟਾਹਣੀ ਉੱਤੇ ਛਾਂ ਹੋ ਗਈ। ਫੇਰ ਉਹ ਬੜੀ ਆਕੜ ਨਾਲ ਬੋਲੀ।"
+    },
+    "s2-2": {
+      "speaker": "jackdaw",
+      "actor": "kite",
+      "pa": "ਮੈਂ ਤਾਂ ਐਨੀ ਤਾਕਤਵਰ ਹਾਂ ਕਿ ਸ਼ੁਤਰਮੁਰਗ ਨੂੰ ਵੀ ਪੰਜਿਆਂ ਵਿੱਚ ਖੰਭ ਵਾਂਗ ਚੁੱਕ ਲਿਆਵਾਂ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਕਾਬ ਨੇ ਕਦੇ ਕਿਸੇ ਪੰਛੀ ਨੂੰ ਐਨਾ ਭਾਰ ਚੁੱਕਦਿਆਂ ਨਹੀਂ ਵੇਖਿਆ ਸੀ। ਫੇਰ ਵੀ ਉਹਨੇ ਇੱਲ ਦੀ ਗੱਲ ਮੰਨ ਲਈ।"
+    },
+    "s3-2": {
+      "speaker": "eagle",
+      "actor": "eagle",
+      "pa": "ਚੰਗਾ, ਅੱਜ ਤੋਂ ਆਪਾਂ ਸਾਥੀ ਹਾਂ। ਮੈਂ ਆਲ੍ਹਣਾ ਸੰਭਾਲਦੀ ਹਾਂ ਤੇ ਤੂੰ ਖਾਣਾ ਲੈ ਆ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਲ ਪਹਾੜੀਆਂ ਉੱਤੋਂ ਲੰਘੀ। ਹੇਠਾਂ ਖੇਤ ਵਿੱਚ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਚੂਹਾ ਦਿੱਸਿਆ। ਇੱਲ ਨੇ ਚੱਕਰ ਕੱਟਿਆ ਤੇ ਨੀਵੀਂ ਹੋ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "jackdaw",
+      "actor": "kite",
+      "pa": "ਹਾਏ, ਮੈਂ ਉਕਾਬ ਨੂੰ ਕੀ ਆਖ ਬੈਠੀ! ਮੈਥੋਂ ਤਾਂ ਮਸਾਂ ਇਹ ਚੂਹਾ ਹੀ ਚੁੱਕ ਹੋਣਾ ਏ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ਾਮ ਪਈ ਤਾਂ ਇੱਲ ਪਰਤ ਆਈ। ਉਕਾਬ ਨੇ ਉਹਦੇ ਪੰਜਿਆਂ ਕੋਲ ਵੇਖਿਆ। ਉੱਥੇ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਚੂਹਾ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "eagle",
+      "actor": "eagle",
+      "pa": "ਇਹ ਏ ਤੇਰਾ ਸ਼ੁਤਰਮੁਰਗ? ਮੈਨੂੰ ਤਾਂ ਤੇਰੇ ਵਾਅਦੇ ਤੇ ਤੇਰੇ ਕੰਮ ਵਿੱਚ ਬੜਾ ਫ਼ਰਕ ਦਿੱਸਦਾ ਏ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਲ ਨੇ ਨਜ਼ਰਾਂ ਝੁਕਾ ਲਈਆਂ। ਉਕਾਬ ਨੂੰ ਛੋਟੇ ਸ਼ਿਕਾਰ ਦਾ ਦੁੱਖ ਨਹੀਂ ਸੀ। ਦੁੱਖ ਸੀ ਭਰੋਸਾ ਟੁੱਟਣ ਦਾ।"
+    },
+    "s6-2": {
+      "speaker": "jackdaw",
+      "actor": "kite",
+      "pa": "ਮੈਂ ਤੇਰਾ ਸਾਥ ਲੈਣ ਲਈ ਵੱਡੀਆਂ ਗੱਲਾਂ ਕੀਤੀਆਂ। ਮੈਨੂੰ ਓਨਾ ਹੀ ਵਾਅਦਾ ਕਰਨਾ ਚਾਹੀਦਾ ਸੀ ਜਿੰਨਾ ਨਿਭਾ ਸਕਦੀ ਸੀ।"
+    }
+  }
+}

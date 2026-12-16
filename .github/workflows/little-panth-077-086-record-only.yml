@@ -1,0 +1,101 @@
+name: Record Little Panth 077–086 (audio artifacts only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['little panth/mission-086/dialogue.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: little-panth-077-086-record-only
+  cancel-in-progress: false
+jobs:
+  record:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare recorder and Punjabi alignment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/lp-venv"
+          "$RUNNER_TEMP/lp-venv/bin/python" -m pip install --disable-pip-version-check imageio-ffmpeg==0.6.0 numpy==2.2.6 sherpa-onnx==1.13.0
+          base=https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/resolve/main
+          curl -fsSL --retry 3 "$base/pa/model.int8.onnx" -o "$RUNNER_TEMP/pa.onnx"
+          curl -fsSL --retry 3 "$base/tokens.txt" -o "$RUNNER_TEMP/pa-tokens.txt"
+      - name: Record Punjabi clips across the five approved projects
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
+          GEMINI_API_KEY3: ${{ secrets.GEMINI_API_KEY3 }}
+          GEMINI_API_KEY4: ${{ secrets.GEMINI_API_KEY4 }}
+          GEMINI_API_KEY5: ${{ secrets.GEMINI_API_KEY5 }}
+        run: |
+          py="$RUNNER_TEMP/lp-venv/bin/python"
+          slots=(GEMINI_API_KEY GEMINI_API_KEY2 GEMINI_API_KEY3 GEMINI_API_KEY4 GEMINI_API_KEY5)
+          values=()
+          for slot in "${slots[@]}"; do
+            [[ -n "${!slot}" ]] || { echo "Missing recording credential slot: $slot"; exit 1; }
+            for prior in "${values[@]}"; do
+              [[ "$prior" != "${!slot}" ]] || { echo 'Two recording slots contain the same credential.'; exit 1; }
+            done
+            values+=("${!slot}")
+          done
+          unset GEMINI_API_KEY GEMINI_API_KEY2 GEMINI_API_KEY3 GEMINI_API_KEY4 GEMINI_API_KEY5
+          log="$RUNNER_TEMP/lp-recording.log"
+          cursor=0
+          for id in 077 078 079 080 081 082 083 084 085 086; do
+            first=1
+            echo "::group::Mission $id"
+            for ((clip=first; clip<=12; clip++)); do
+              recorded=false
+              for ((tries=0; tries<5; tries++)); do
+                idx=$cursor
+                cursor=$(((cursor+1)%5))
+                echo "Mission $id clip $clip: trying project slot $((idx+1)) of 5."
+                if GEMINI_API_KEY4="${values[idx]}" "$py" tools/build_little_panth_audio.py --mission "mission-$id" --model gemini-3.8-flash-lite-tts --max-new-lines 1 --request-delay 15 > "$log" 2>&1; then
+                  sed -E '/^Gemini credential priority:/d; s/GEMINI_API_KEY4/selected project/g; s/on all five configured Gemini API key slots/on the selected project/g' "$log"
+                  recorded=true
+                  break
+                fi
+                sed -E '/^Gemini credential priority:/d; s/GEMINI_API_KEY4/selected project/g; s/on all five configured Gemini API key slots/on the selected project/g' "$log"
+                if ! grep -Fq 'no usable Gemini key remains' "$log"; then exit 1; fi
+                echo "Project slot $((idx+1)) unavailable after cooldown; trying the next project."
+              done
+              "$recorded" || { echo "All recording projects unavailable on mission $id clip $clip."; exit 1; }
+            done
+            echo "::endgroup::"
+          done
+      - name: Align and verify all ten stories
+        run: |
+          py="$RUNNER_TEMP/lp-venv/bin/python"
+          mkdir -p "$RUNNER_TEMP/lp-verified-audio"
+          for id in 077 078 079 080 081 082 083 084 085 086; do
+            root="little panth/mission-$id"
+            "$py" tools/little-panth-004-align.py "$RUNNER_TEMP/pa.onnx" "$RUNNER_TEMP/pa-tokens.txt" --mission "mission-$id"
+            "$py" tools/verify_little_panth_queue_audio.py "$root"
+            mkdir -p "$RUNNER_TEMP/lp-verified-audio/mission-$id"
+            cp "$root"/audio/s[1-6]-[12].mp3 "$root"/audio/generation-manifest.json "$root"/audio/word-timings.json "$RUNNER_TEMP/lp-verified-audio/mission-$id/"
+          done
+      - name: Preserve generated clips if recording or alignment stops
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: little-panth-077-086-resume-partial-audio
+          path: |
+            little panth/mission-07[7-9]/audio/s[1-6]-[12].mp3
+            little panth/mission-08[0-6]/audio/s[1-6]-[12].mp3
+            little panth/mission-07[7-9]/audio/generation-manifest.json
+            little panth/mission-08[0-6]/audio/generation-manifest.json
+          retention-days: 5
+          if-no-files-found: ignore
+      - name: Save verified audio as a workflow artifact
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: little-panth-077-086-verified-audio
+          path: ${{ runner.temp }}/lp-verified-audio/
+          retention-days: 5
+          if-no-files-found: ignore

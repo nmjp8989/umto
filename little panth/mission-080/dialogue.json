@@ -1,0 +1,179 @@
+{
+  "mission": 80,
+  "title": "ਚੰਡੋਲ ਤੇ ਉਹਦੇ ਬੱਚੇ",
+  "englishTitle": "The Lark and Her Young Ones",
+  "score": "orchard",
+  "source": {
+    "title": "The Lark and Her Young Ones",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original child-friendly Punjabi retelling",
+    "url": "https://read.gov/aesop/133.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mother": "Lark",
+    "farmer": "Farmer",
+    "boy": "Chick"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "A hidden nest",
+      "review": "Check “A hidden nest” against the narration, then lark’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "A call for help",
+      "review": "Check “A call for help” against the narration, then farmer’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "No hurry yet",
+      "review": "Check “No hurry yet” against the narration, then chick’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "An empty field",
+      "review": "Check “An empty field” against the narration, then lark’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "A different plan",
+      "review": "Check “A different plan” against the narration, then farmer’s reaction and eyeline.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Time to fly",
+      "review": "Check “Time to fly” against the narration, then lark’s reaction and eyeline.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਣਕ ਦੀਆਂ ਹਰੀਆਂ ਬੱਲੀਆਂ ਵਿਚਕਾਰ ਇੱਕ ਚੰਡੋਲ ਦਾ ਆਲ੍ਹਣਾ ਸੀ। ਬੱਚੇ ਅਜੇ ਉੱਡਣਾ ਸਿੱਖ ਰਹੇ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "mother",
+      "actor": "lark",
+      "pa": "ਮੈਂ ਚੋਗਾ ਲੈਣ ਚੱਲੀ ਹਾਂ। ਜੇ ਕਿਸਾਨ ਆਵੇ ਤਾਂ ਧਿਆਨ ਨਾਲ ਸੁਣਨਾ ਕਿ ਉਹ ਕੀ ਕਹਿੰਦਾ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੁਪਹਿਰ ਨੂੰ ਕਿਸਾਨ ਪੈਲੀ ਵਿੱਚ ਆਇਆ। ਉਹਨੇ ਇੱਕ ਬੱਲੀ ਮਲ ਕੇ ਦਾਣੇ ਵੇਖੇ ਤੇ ਆਪਣੇ ਪੁੱਤ ਨੂੰ ਆਖਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਪੁੱਤਰਾ, ਕਣਕ ਪੱਕ ਗਈ ਏ। ਅੱਜ ਗੁਆਂਢੀਆਂ ਨੂੰ ਆਖ ਆਵੀਂ ਕਿ ਭਲਕੇ ਵਾਢੀ ਲਈ ਆ ਜਾਣ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ਾਮ ਨੂੰ ਮਾਂ ਪਰਤੀ ਤਾਂ ਦੋਵੇਂ ਬੱਚੇ ਇਕੱਠੇ ਬੋਲ ਪਏ। ਕਿਸਾਨ ਦੀ ਗੱਲ ਸੁਣ ਕੇ ਮਾਂ ਮੁਸਕਰਾਈ।"
+    },
+    "s3-2": {
+      "speaker": "boy",
+      "actor": "chick",
+      "pa": "ਮਾਂ, ਤੂੰ ਹੱਸ ਕਿਉਂ ਰਹੀ ਏਂ? ਕੱਲ੍ਹ ਨੂੰ ਸਾਰੀ ਕਣਕ ਵੱਢੀ ਜਾਊ। ਆਪਾਂ ਕਿੱਥੇ ਰਹਾਂਗੇ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਾਂ ਨੇ ਆਖਿਆ ਕਿ ਅਜੇ ਸਮਾਂ ਹੈ। ਅਗਲਾ ਦਿਨ ਲੰਘ ਗਿਆ। ਇੱਕ ਵੀ ਗੁਆਂਢੀ ਨਾ ਆਇਆ।"
+    },
+    "s4-2": {
+      "speaker": "mother",
+      "actor": "lark",
+      "pa": "ਵੇਖਿਆ ਬੱਚਿਓ, ਸਾਰਿਆਂ ਨੂੰ ਆਪੋ ਆਪਣੇ ਖੇਤਾਂ ਦਾ ਕੰਮ ਏ। ਚਲੋ, ਅੱਜ ਉੱਡਣ ਦਾ ਅਭਿਆਸ ਕਰੀਏ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹੋਰ ਦੋ ਦਿਨਾਂ ਵਿੱਚ ਦਾਣੇ ਝੜਨ ਲੱਗ ਪਏ। ਕਿਸਾਨ ਨੇ ਹੇਠਾਂ ਡਿੱਗੇ ਦਾਣੇ ਵੇਖੇ ਤੇ ਸਿਰ ਹਿਲਾਇਆ।"
+    },
+    "s5-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਬੱਸ ਪੁੱਤਰਾ, ਹੁਣ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਉਡੀਕਣਾ। ਕੱਲ੍ਹ ਸਵੇਰੇ ਆਪਾਂ ਆਪ ਹੀ ਵਾਢੀ ਸ਼ੁਰੂ ਕਰਾਂਗੇ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਚਿਆਂ ਨੇ ਮਾਂ ਨੂੰ ਨਵੀਂ ਗੱਲ ਦੱਸੀ। ਇਸ ਵਾਰ ਮਾਂ ਨੇ ਝੱਟ ਖੰਭ ਖੋਲ੍ਹ ਲਏ।"
+    },
+    "s6-2": {
+      "speaker": "mother",
+      "actor": "lark",
+      "pa": "ਹੁਣ ਚੱਲੀਏ। ਜਦੋਂ ਕੋਈ ਆਪ ਕੰਮ ਕਰਨ ਦੀ ਠਾਣ ਲਵੇ ਤਾਂ ਸਮਝੋ ਕੰਮ ਸ਼ੁਰੂ ਹੋ ਗਿਆ। ਉੱਡੋ ਮੇਰੇ ਨਾਲ!"
+    }
+  }
+}
