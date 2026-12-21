@@ -1,0 +1,179 @@
+{
+  "mission": 138,
+  "title": "ਦੋ ਰਾਹੀ ਤੇ ਸਮੁੰਦਰ",
+  "englishTitle": "The Travelers and the Sea",
+  "score": "orchard",
+  "source": {
+    "title": "The Travelers and the Sea",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/066.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "friend": "Friend",
+    "harpreet": "Man"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Sea",
+      "review": "Check framing and movement during sea.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Speck",
+      "review": "Check framing and movement during speck.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Ship",
+      "review": "Check framing and movement during ship.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Chest",
+      "review": "Check framing and movement during chest.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Log",
+      "review": "Check framing and movement during log.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Wave",
+      "review": "Check framing and movement during wave.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਆਸ ਰੱਖੋ ਪਰ ਆਪਣੀ ਕਲਪਨਾ ਨੂੰ ਸੱਚ ਮੰਨਣ ਦੀ ਕਾਹਲੀ ਨਾ ਕਰੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ਾਮ ਵੇਲੇ ਦੋ ਰਾਹੀ ਸਮੁੰਦਰ ਕੰਢੇ ਤੁਰ ਰਹੇ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਜ਼ਰਾ ਦੂਰ ਵੇਖ। ਜਿੱਥੇ ਪਾਣੀ ਤੇ ਅਸਮਾਨ ਮਿਲਦੇ ਨੇ ਉੱਥੇ ਇੱਕ ਕਾਲਾ ਜਿਹਾ ਬਿੰਦੂ ਹਿੱਲਦਾ ਪਿਆ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਹਾਂ ਨੇ ਅੱਖਾਂ ਉੱਤੇ ਹੱਥ ਰੱਖ ਕੇ ਵੇਖਿਆ। ਬਿੰਦੂ ਕਦੇ ਲਹਿਰ ਉੱਤੇ ਚੜ੍ਹਦਾ ਤੇ ਕਦੇ ਪਾਣੀ ਪਿੱਛੇ ਲੁਕ ਜਾਂਦਾ।"
+    },
+    "s2-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਮੈਨੂੰ ਤਾਂ ਕੋਈ ਵੱਡਾ ਜਹਾਜ਼ ਲੱਗਦਾ ਏ। ਸ਼ਾਇਦ ਦੂਰ ਦੇ ਦੇਸ਼ ਤੋਂ ਰੇਸ਼ਮ ਤੇ ਮਸਾਲੇ ਲੈ ਕੇ ਆ ਰਿਹਾ ਹੋਵੇ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹ ਉਡੀਕਣ ਲੱਗੇ। ਚੀਜ਼ ਨੇੜੇ ਆਈ ਤਾਂ ਨਾ ਕੋਈ ਉੱਚਾ ਮਸਤੂਲ ਦਿਸਿਆ ਤੇ ਨਾ ਹੀ ਕੋਈ ਚਿੱਟਾ ਪਾਲ।"
+    },
+    "s3-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਜਹਾਜ਼ ਤਾਂ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਹ ਤਾਂ ਕਿਸੇ ਮਛੇਰੇ ਦੀ ਛੋਟੀ ਜਿਹੀ ਬੇੜੀ ਜਾਪਦੀ ਏ। ਬੰਦਾ ਕਿੱਥੇ ਏ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਵੱਡੀ ਲਹਿਰ ਨੇ ਚੀਜ਼ ਨੂੰ ਹੋਰ ਨੇੜੇ ਕਰ ਦਿੱਤਾ। ਹੁਣ ਉਹ ਚੌਰਸ ਜਿਹੀ ਲੱਗਦੀ ਸੀ। ਦੋਹਾਂ ਦੀਆਂ ਅੱਖਾਂ ਚਮਕ ਉੱਠੀਆਂ।"
+    },
+    "s4-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਇਹ ਤਾਂ ਸੰਦੂਕ ਏ! ਕਿਸੇ ਜਹਾਜ਼ ਤੋਂ ਡਿੱਗਿਆ ਹੋਵੇਗਾ। ਜੇ ਅੰਦਰ ਸੋਨੇ ਦੇ ਸਿੱਕੇ ਹੋਏ ਤਾਂ ਅੱਧੇ ਤੇਰੇ ਅੱਧੇ ਮੇਰੇ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਜੁੱਤੀਆਂ ਲਾਹ ਕੇ ਪਾਣੀ ਵੱਲ ਦੌੜੇ। ਲਹਿਰ ਪਿੱਛੇ ਹਟੀ ਤਾਂ ਭਿੱਜੀ ਹੋਈ ਲੱਕੜ ਦਾ ਇੱਕ ਮੁੱਢ ਰੇਤ ਉੱਤੇ ਰਹਿ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਲੈ ਬਈ ਆਪਣਾ ਅੱਧਾ ਖ਼ਜ਼ਾਨਾ ਚੁੱਕ ਲੈ! ਸੁੱਕ ਗਿਆ ਤਾਂ ਅੱਗ ਬਾਲਣ ਦੇ ਕੰਮ ਆਵੇਗਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਹੱਸਦੇ ਹੋਏ ਅੱਗੇ ਤੁਰ ਪਏ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਆਸ ਰੱਖੋ ਪਰ ਆਪਣੀ ਕਲਪਨਾ ਨੂੰ ਸੱਚ ਮੰਨਣ ਦੀ ਕਾਹਲੀ ਨਾ ਕਰੋ।"
+    }
+  }
+}

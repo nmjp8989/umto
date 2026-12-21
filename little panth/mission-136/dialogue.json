@@ -1,0 +1,180 @@
+{
+  "mission": 136,
+  "title": "ਤਸਵੀਰ ਚੁੱਕਣ ਵਾਲਾ ਖੋਤਾ",
+  "englishTitle": "The Ass Carrying the Image",
+  "score": "orchard",
+  "source": {
+    "title": "The Ass Carrying the Image",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/053.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "harpreet": "Man",
+    "elder": "Elder",
+    "donkey": "Donkey"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Load",
+      "review": "Check framing and movement during load.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Bow",
+      "review": "Check framing and movement during bow.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Proud ears",
+      "review": "Check framing and movement during proud ears.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Refusal",
+      "review": "Check framing and movement during refusal.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Image unloaded",
+      "review": "Check framing and movement during image unloaded.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Honour follows",
+      "review": "Check framing and movement during honour follows.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਕਿਸੇ ਹੋਰ ਨੂੰ ਮਿਲਦਾ ਮਾਣ ਆਪਣੇ ਨਾਂ ਨਹੀਂ ਲਾਉਣਾ ਚਾਹੀਦਾ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਨਗਰ ਵਿੱਚ ਤਿਉਹਾਰ ਸੀ। ਲੋਕਾਂ ਨੇ ਇੱਕ ਪਵਿੱਤਰ ਤਸਵੀਰ ਫੁੱਲਾਂ ਨਾਲ ਸਜਾਈ ਤੇ ਬੜੇ ਧਿਆਨ ਨਾਲ ਖੋਤੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਟਿਕਾ ਦਿੱਤੀ।"
+    },
+    "s1-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਹੌਲੀ ਹੌਲੀ ਤੁਰੀਂ ਮੇਰੇ ਸਾਥੀ। ਇਹ ਤਸਵੀਰ ਅਸੀਂ ਸਾਹਮਣੇ ਵਾਲੀ ਪਹਾੜੀ ਉੱਤੇ ਬਣੇ ਮੰਦਰ ਤੱਕ ਲੈ ਕੇ ਜਾਣੀ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": " ਜਿਵੇਂ ਹੀ ਤਸਵੀਰ ਨੇੜੇ ਆਉਂਦੀ ਉਹ ਹੱਥ ਜੋੜ ਕੇ ਸਿਰ ਝੁਕਾ ਲੈਂਦੇ।"
+    },
+    "s2-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਆਓ ਜੀ ਰਾਹ ਛੱਡ ਦਿਓ। ਆਹ ਫੁੱਲ ਤਸਵੀਰ ਅੱਗੇ ਰੱਖਣੇ ਨੇ। ਕੋਈ ਫੁੱਲ ਪੈਰ ਹੇਠਾਂ ਨਾ ਆਵੇ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਪਹਿਲਾਂ ਇੱਕ ਬੰਦੇ ਨੂੰ ਸਿਰ ਝੁਕਾਉਂਦਿਆਂ ਵੇਖਿਆ ਫੇਰ ਦੂਜੇ ਨੂੰ। ਉਹਨੇ ਕੰਨ ਸਿੱਧੇ ਕੀਤੇ ਤੇ ਧੌਣ ਅਕੜਾ ਲਈ।"
+    },
+    "s3-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਕੱਲ੍ਹ ਤੱਕ ਤਾਂ ਮੈਨੂੰ ਕੋਈ ਪੁੱਛਦਾ ਵੀ ਨਹੀਂ ਸੀ। ਅੱਜ ਸਾਰਾ ਨਗਰ ਮੇਰਾ ਆਦਰ ਕਰਨ ਲਈ ਖੜ੍ਹਾ ਏ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਗਲੇ ਮੋੜ ਉੱਤੇ ਖੋਤਾ ਰੁਕ ਗਿਆ। ਮਾਲਕ ਨੇ ਤੁਰਨ ਲਈ ਕਿਹਾ ਪਰ ਉਹਨੇ ਇੱਕ ਕਦਮ ਵੀ ਅੱਗੇ ਨਾ ਪੁੱਟਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਪਹਿਲਾਂ ਤੂੰ ਵੀ ਮੇਰੇ ਅੱਗੇ ਸਿਰ ਝੁਕਾ। ਬਾਕੀ ਸਾਰੇ ਮੇਰਾ ਸਤਿਕਾਰ ਕਰਦੇ ਨੇ ਤਾਂ ਤੂੰ ਕਿਉਂ ਨਹੀਂ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੰਦਰ ਕੋਲ ਸੇਵਕਾਂ ਨੇ ਤਸਵੀਰ ਉਤਾਰ ਕੇ ਉੱਚੀ ਥਾਂ ਰੱਖ ਦਿੱਤੀ। ਲੋਕ ਖੋਤੇ ਕੋਲੋਂ ਲੰਘ ਕੇ ਤਸਵੀਰ ਅੱਗੇ ਜਾ ਖੜ੍ਹੇ ਹੋਏ।"
+    },
+    "s5-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਹੁਣ ਵੇਖ ਲੈ ਮਿੱਤਰਾ। ਜਿੱਧਰ ਤਸਵੀਰ ਗਈ ਸਾਰਿਆਂ ਦਾ ਧਿਆਨ ਵੀ ਉੱਧਰ ਹੀ ਚਲਾ ਗਿਆ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਚੁੱਪਚਾਪ ਸਿਰ ਨੀਵਾਂ ਕਰ ਲਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਕਿਸੇ ਹੋਰ ਨੂੰ ਮਿਲਦਾ ਮਾਣ ਆਪਣੇ ਨਾਂ ਨਹੀਂ ਲਾਉਣਾ ਚਾਹੀਦਾ।"
+    }
+  }
+}

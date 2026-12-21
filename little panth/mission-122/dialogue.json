@@ -1,0 +1,180 @@
+{
+  "mission": 122,
+  "title": "ਸ਼ੇਰ, ਰਿੱਛ ਤੇ ਲੂੰਬੜੀ",
+  "englishTitle": "The Lion, the Bear, and the Fox",
+  "score": "orchard",
+  "source": {
+    "title": "The Lion, the Bear, and the Fox",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/062.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "bear": "Bear",
+    "host": "Lion",
+    "fox": "Fox"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Kid in clearing",
+      "review": "Check framing and movement during kid in clearing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Opposing claims",
+      "review": "Check framing and movement during opposing claims.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Dust and clash",
+      "review": "Check framing and movement during dust and clash.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Exhausted",
+      "review": "Check framing and movement during exhausted.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Fox slips through",
+      "review": "Check framing and movement during fox slips through.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Empty paws",
+      "review": "Check framing and movement during empty paws.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਆਪਸ ਵਿੱਚ ਲੜਦੇ ਰਹੋਗੇ ਤਾਂ ਤੁਹਾਡੀ ਮਿਹਨਤ ਦਾ ਲਾਭ ਕੋਈ ਹੋਰ ਲੈ ਜਾਵੇਗਾ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੈਦਾਨ ਵਿਚਕਾਰ ਇੱਕ ਮੇਮਣਾ ਆਪਣੀ ਮਾਂ ਤੋਂ ਵਿਛੜ ਗਿਆ ਸੀ। ਉਹਦੀ ਆਵਾਜ਼ ਸੁਣ ਕੇ ਦੋ ਪਾਸਿਆਂ ਤੋਂ ਪੈਰਾਂ ਦੀ ਧਮਕ ਆਈ।"
+    },
+    "s1-2": {
+      "speaker": "bear",
+      "actor": "bear",
+      "pa": "ਆਹ ਤਾਂ ਮੈਨੂੰ ਸਵੇਰ ਦਾ ਲੱਭਦਾ ਫਿਰਦਾ ਖਾਣਾ ਮਿਲ ਗਿਆ! ਹੁਣ ਮੈਂ ਹੋਰ ਕਿਤੇ ਨਹੀਂ ਜਾਣਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਪਾਸੇ ਰਿੱਛ ਸੀ ਤੇ ਦੂਜੇ ਪਾਸੇ ਸ਼ੇਰ। ਦੋਵੇਂ ਇੱਕੋ ਵੇਲੇ ਮੇਮਣੇ ਕੋਲ ਪਹੁੰਚੇ। ਦੋਹਾਂ ਨੇ ਅੱਗੇ ਪੰਜਾ ਰੱਖ ਦਿੱਤਾ।"
+    },
+    "s2-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਪਹਿਲਾਂ ਮੈਂ ਇਹਦੀ ਆਵਾਜ਼ ਸੁਣੀ ਸੀ। ਮੇਰਾ ਹਿੱਸਾ ਮੈਨੂੰ ਲੈਣ ਦੇ ਤੇ ਤੂੰ ਜੰਗਲ ਵੱਲ ਮੁੜ ਜਾ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਿੱਛ ਮੰਨਿਆ ਨਹੀਂ। ਦੋਵੇਂ ਇੱਕ ਦੂਜੇ ਨੂੰ ਪਿੱਛੇ ਧੱਕਣ ਲੱਗੇ। ਸੁੱਕੀ ਧਰਤੀ ਤੋਂ ਧੂੜ ਉੱਡ ਕੇ ਅਸਮਾਨ ਵੱਲ ਚੜ੍ਹੀ।"
+    },
+    "s3-2": {
+      "speaker": "bear",
+      "actor": "bear",
+      "pa": "ਤੂੰ ਆਪਣੇ ਆਪ ਨੂੰ ਬੜਾ ਤਾਕਤਵਰ ਸਮਝਦਾ ਏਂ। ਅੱਜ ਵੇਖਦੇ ਹਾਂ ਪਹਿਲਾਂ ਕਿਹੜਾ ਥੱਕਦਾ ਏ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੁਪਹਿਰ ਹੋ ਗਈ। ਹੁਣ ਨਾ ਸ਼ੇਰ ਕੋਲ ਉੱਠਣ ਦਾ ਜ਼ੋਰ ਸੀ ਤੇ ਨਾ ਰਿੱਛ ਕੋਲ ਪੰਜਾ ਚੁੱਕਣ ਦਾ।"
+    },
+    "s4-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਰਤਾ ਸਾਹ ਤਾਂ ਲੈ ਲੈਣ ਦੇ। ਮੇਰੇ ਤੋਂ ਤਾਂ ਆਪਣੀ ਪੂਛ ਵੀ ਨਹੀਂ ਹਿਲਾਈ ਜਾਂਦੀ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਝਾੜੀ ਪਿੱਛੋਂ ਲੂੰਬੜੀ ਆਈ। ਉਹ ਆਰਾਮ ਨਾਲ ਦੋਹਾਂ ਵਿਚਕਾਰੋਂ ਲੰਘੀ ਤੇ ਮੇਮਣੇ ਨੂੰ ਆਪਣੇ ਨਾਲ ਲੈ ਗਈ।"
+    },
+    "s5-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਤੁਸੀਂ ਪਹਿਲਾਂ ਆਪਣਾ ਫ਼ੈਸਲਾ ਕਰ ਲਓ। ਓਨੀ ਦੇਰ ਮੈਂ ਇਸ ਨਿੱਕੇ ਜਿਹੇ ਮਹਿਮਾਨ ਨੂੰ ਲੈ ਜਾਂਦੀ ਹਾਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਖਾਲੀ ਥਾਂ ਵੱਲ ਵੇਖਦੇ ਰਹਿ ਗਏ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਆਪਸ ਵਿੱਚ ਲੜਦੇ ਰਹੋਗੇ ਤਾਂ ਤੁਹਾਡੀ ਮਿਹਨਤ ਦਾ ਲਾਭ ਕੋਈ ਹੋਰ ਲੈ ਜਾਵੇਗਾ।"
+    }
+  }
+}

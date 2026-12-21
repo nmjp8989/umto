@@ -1,0 +1,180 @@
+{
+  "mission": 154,
+  "title": "ਚੱਕੀ ਵਾਲਾ, ਉਹਦਾ ਪੁੱਤਰ ਤੇ ਖੋਤਾ",
+  "englishTitle": "The Miller, His Son, and the Ass",
+  "score": "orchard",
+  "source": {
+    "title": "The Miller, His Son, and the Ass",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/136.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "girl": "Girl",
+    "boy": "Boy",
+    "elder": "Elder"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Walk",
+      "review": "Check framing and movement during walk.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Boy rides",
+      "review": "Check framing and movement during boy rides.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Miller rides",
+      "review": "Check framing and movement during miller rides.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Both ride",
+      "review": "Check framing and movement during both ride.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Carry at bridge",
+      "review": "Check framing and movement during carry at bridge.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Decide",
+      "review": "Check framing and movement during decide.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਸਾਰਿਆਂ ਨੂੰ ਖ਼ੁਸ਼ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਵਿੱਚ ਆਪਣੀ ਸਮਝ ਨਾ ਗੁਆਓ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚੱਕੀ ਵਾਲਾ ਤੇ ਉਹਦਾ ਪੁੱਤਰ ਖੋਤਾ ਵੇਚਣ ਲਈ ਮੰਡੀ ਚੱਲੇ। ਦੋਵੇਂ ਪੈਦਲ ਤੁਰ ਰਹੇ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "girl",
+      "actor": "girl",
+      "pa": "ਵੇਖੋ ਜੀ ਵੇਖੋ! ਸਵਾਰੀ ਨਾਲ ਲੈ ਕੇ ਜਾਂਦੇ ਨੇ ਤੇ ਆਪ ਮਿੱਟੀ ਵਿੱਚ ਪੈਦਲ ਤੁਰਦੇ ਨੇ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਿਉ ਨੇ ਗੱਲ ਸੁਣੀ ਤੇ ਪੁੱਤਰ ਨੂੰ ਖੋਤੇ ਉੱਤੇ ਬਿਠਾ ਦਿੱਤਾ। ਅਗਲੇ ਮੋੜ ਉੱਤੇ ਕੁਝ ਬਜ਼ੁਰਗ ਬੈਠੇ ਸਨ। ਉਹ ਸਿਰ ਹਿਲਾਉਣ ਲੱਗੇ।"
+    },
+    "s2-2": {
+      "speaker": "boy",
+      "actor": "boy",
+      "pa": "ਬਾਪੂ ਇਹ ਆਖਦੇ ਨੇ ਕਿ ਪੁੱਤਰ ਸਵਾਰੀ ਕਰਦਾ ਏ ਤੇ ਬੁੱਢਾ ਪਿਉ ਪੈਦਲ ਤੁਰਦਾ ਏ। ਤੁਸੀਂ ਬੈਠ ਜਾਓ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪੁੱਤਰ ਹੇਠਾਂ ਉਤਰਿਆ ਤੇ ਪਿਉ ਖੋਤੇ ਉੱਤੇ ਬੈਠ ਗਿਆ। ਹੁਣ ਖੂਹ ਕੋਲ ਖੜ੍ਹੇ ਲੋਕਾਂ ਨੇ ਮੁੰਡੇ ਵੱਲ ਇਸ਼ਾਰਾ ਕੀਤਾ।"
+    },
+    "s3-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਹੁਣ ਇਹਨਾਂ ਨੂੰ ਤੇਰੇ ਉੱਤੇ ਤਰਸ ਆਉਂਦਾ ਏ! ਚੱਲ ਪੁੱਤਰਾ ਤੂੰ ਵੀ ਮੇਰੇ ਪਿੱਛੇ ਬੈਠ ਜਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਬੈਠੇ ਤਾਂ ਰਾਹੀਆਂ ਨੇ ਖੋਤੇ ਉੱਤੇ ਤਰਸ ਕਰਨਾ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤਾ। ਪਿਉ ਪੁੱਤਰ ਘਬਰਾ ਕੇ ਹੇਠਾਂ ਉਤਰ ਆਏ।"
+    },
+    "s4-2": {
+      "speaker": "boy",
+      "actor": "boy",
+      "pa": "ਬਾਪੂ ਹੁਣ ਇੱਕੋ ਕੰਮ ਬਾਕੀ ਰਹਿ ਗਿਆ ਏ। ਆਪਾਂ ਖੋਤੇ ਨੂੰ ਚੁੱਕ ਕੇ ਪੁਲ ਪਾਰ ਕਰਵਾ ਦੇਈਏ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਹਾਂ ਨੇ ਡੰਡਾ ਲੱਭਿਆ। ਖੋਤੇ ਨੇ ਡੰਡਾ ਵੇਖਿਆ ਤਾਂ ਕੰਨ ਚੁੱਕੇ ਤੇ ਪੁਲ ਉੱਤੋਂ ਦੌੜ ਕੇ ਦੂਜੇ ਪਾਸੇ ਨਿਕਲ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਲੋਕਾਂ ਦੀਆਂ ਗੱਲਾਂ ਸੁਣਦਿਆਂ ਆਪਾਂ ਆਪਣੀ ਸਮਝ ਤਾਂ ਘਰ ਹੀ ਛੱਡ ਆਏ। ਹੁਣ ਆਪਾਂ ਖੋਤੇ ਪਿੱਛੇ ਦੌੜਨਾ ਪਊ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਖਾਲੀ ਡੰਡਾ ਸੁੱਟ ਕੇ ਖੋਤੇ ਪਿੱਛੇ ਭੱਜੇ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਸਾਰਿਆਂ ਨੂੰ ਖ਼ੁਸ਼ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਵਿੱਚ ਆਪਣੀ ਸਮਝ ਨਾ ਗੁਆਓ।"
+    }
+  }
+}

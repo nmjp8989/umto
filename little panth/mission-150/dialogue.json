@@ -1,0 +1,179 @@
+{
+  "mission": 150,
+  "title": "ਮੁੰਡਾ ਤੇ ਬਿੱਛੂ ਬੂਟੀ",
+  "englishTitle": "The Boy and the Nettles",
+  "score": "orchard",
+  "source": {
+    "title": "The Boy and the Nettles",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/121.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "boy": "Boy",
+    "mother": "Mother"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Trail",
+      "review": "Check framing and movement during trail.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Sting",
+      "review": "Check framing and movement during sting.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Home",
+      "review": "Check framing and movement during home.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Explanation",
+      "review": "Check framing and movement during explanation.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Gloves and work",
+      "review": "Check framing and movement during gloves and work.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Resolve",
+      "review": "Check framing and movement during resolve.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਪਹਿਲਾਂ ਸੁਰੱਖਿਅਤ ਤਰੀਕਾ ਲੱਭੋ ਤੇ ਫੇਰ ਪੂਰੇ ਹੌਸਲੇ ਨਾਲ ਕੰਮ ਕਰੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਵਿਹੜੇ ਦੀ ਵਾੜ ਕੋਲ ਇੱਕ ਮੁੰਡਾ ਆਪਣੀ ਗੇਂਦ ਲੱਭ ਰਿਹਾ ਸੀ। ਹਰੇ ਪੱਤਿਆਂ ਵਿਚਕਾਰ ਉਹਨੂੰ ਲਾਲ ਰੰਗ ਦੀ ਝਲਕ ਦਿਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "boy",
+      "actor": "boy",
+      "pa": "ਲੱਭ ਗਈ! ਆਹ ਵੱਡੇ ਪੱਤੇ ਪਿੱਛੇ ਮੇਰੀ ਗੇਂਦ ਪਈ ਏ। ਬੱਸ ਹੱਥ ਵਧਾ ਕੇ ਚੁੱਕ ਲੈਂਦਾ ਹਾਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਦੀਆਂ ਉਂਗਲਾਂ ਇੱਕ ਜੰਗਲੀ ਬੂਟੀ ਨਾਲ ਛੋਹ ਗਈਆਂ। ਹੱਥ ਵਿੱਚ ਚੁਭਣ ਹੋਈ। ਮੁੰਡਾ ਘਰ ਵੱਲ ਦੌੜਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "boy",
+      "actor": "boy",
+      "pa": "ਮਾਂ ਮੇਰੇ ਹੱਥ ਉੱਤੇ ਕੀ ਲੜ ਗਿਆ? ਮੈਂ ਤਾਂ ਬੂਟੀ ਨੂੰ ਮਾੜਾ ਜਿਹਾ ਛੂਹਿਆ ਸੀ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਾਂ ਨੇ ਉਹਦੀ ਗੱਲ ਸੁਣੀ। ਉਹਨੇ ਖਿੜਕੀ ਵਿੱਚੋਂ ਵਾੜ ਵੱਲ ਵੇਖਿਆ ਤੇ ਦੂਰੋਂ ਹੀ ਦੰਦਿਆਂ ਵਾਲੇ ਪੱਤੇ ਪਛਾਣ ਲਏ।"
+    },
+    "s3-2": {
+      "speaker": "mother",
+      "actor": "mother",
+      "pa": "ਉਹ ਬਿੱਛੂ ਬੂਟੀ ਏ ਪੁੱਤਰਾ। ਉਹਦੇ ਪੱਤਿਆਂ ਉੱਤੇ ਨਿੱਕੇ ਨਿੱਕੇ ਵਾਲ ਹੁੰਦੇ ਨੇ। ਆਪਾਂ ਉਹਨੂੰ ਹੱਥ ਨਹੀਂ ਲਾਉਣਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੁੰਡੇ ਨੇ ਸੋਚਿਆ ਕਿ ਹੁਣ ਗੇਂਦ ਕਦੇ ਨਹੀਂ ਮਿਲੇਗੀ। ਮਾਂ ਨੇ ਵਿਹੜੇ ਵਿੱਚ ਪਿਆ ਲੰਮਾ ਝਾੜੂ ਵਿਖਾਇਆ।"
+    },
+    "s4-2": {
+      "speaker": "mother",
+      "actor": "mother",
+      "pa": "ਕੰਮ ਔਖਾ ਲੱਗੇ ਤਾਂ ਪਹਿਲਾਂ ਸਹੀ ਸੰਦ ਚੁਣੀਦਾ ਏ। ਤੂੰ ਦੂਰ ਖਲੋ ਕੇ ਮੈਨੂੰ ਗੇਂਦ ਵਾਲੀ ਥਾਂ ਦੱਸੀਂ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਾਂ ਨੇ ਮੋਟੇ ਦਸਤਾਨੇ ਪਾਏ। ਝਾੜੂ ਦੋਹਾਂ ਹੱਥਾਂ ਨਾਲ ਫੜਿਆ ਤੇ ਇੱਕ ਪੱਕੇ ਹੂੰਝੇ ਨਾਲ ਗੇਂਦ ਬਾਹਰ ਰੋੜ੍ਹ ਦਿੱਤੀ।"
+    },
+    "s5-2": {
+      "speaker": "boy",
+      "actor": "boy",
+      "pa": "ਆਹ ਆ ਗਈ! ਜੇ ਮੈਂ ਡਰ ਕੇ ਕੋਸ਼ਿਸ਼ ਹੀ ਛੱਡ ਦਿੰਦਾ ਤਾਂ ਗੇਂਦ ਉੱਥੇ ਹੀ ਪਈ ਰਹਿਣੀ ਸੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇਸ ਵਾਰੀ ਮੁੰਡਾ ਖੁੱਲ੍ਹੇ ਮੈਦਾਨ ਵਿੱਚ ਖੇਡਣ ਚਲਾ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਪਹਿਲਾਂ ਸੁਰੱਖਿਅਤ ਤਰੀਕਾ ਲੱਭੋ ਤੇ ਫੇਰ ਪੂਰੇ ਹੌਸਲੇ ਨਾਲ ਕੰਮ ਕਰੋ।"
+    }
+  }
+}

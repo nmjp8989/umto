@@ -1,0 +1,179 @@
+{
+  "mission": 142,
+  "title": "ਕਿਸਾਨ ਤੇ ਸੱਪ",
+  "englishTitle": "The Farmer and the Snake",
+  "score": "orchard",
+  "source": {
+    "title": "The Farmer and the Snake",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/094.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "farmer": "Farmer",
+    "snake": "Snake"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Snow",
+      "review": "Check framing and movement during snow.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Frozen",
+      "review": "Check framing and movement during frozen.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Warmth",
+      "review": "Check framing and movement during warmth.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Movement",
+      "review": "Check framing and movement during movement.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Lunge",
+      "review": "Check framing and movement during lunge.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Distance",
+      "review": "Check framing and movement during distance.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਤਰਸ ਦੇ ਨਾਲ ਸਿਆਣਪ ਵੀ ਵਰਤੋ। ਖ਼ਤਰੇ ਤੋਂ ਦੂਰ ਰਹਿ ਕੇ ਮਾਹਰ ਦੀ ਮਦਦ ਲਵੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪੋਹ ਦੀ ਸਵੇਰ ਸੀ। ਕਿਸਾਨ ਪੈਰ ਰੱਖਦਾ ਖੂਹ ਵੱਲ ਜਾ ਰਿਹਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਅੱਜ ਤਾਂ ਘਾਹ ਦੀ ਇੱਕ ਇੱਕ ਪੱਤੀ ਉੱਤੇ ਬਰਫ਼ ਚਮਕਦੀ ਏ। ਆਹ ਡੰਡੀ ਵਿਚਕਾਰ ਕੀ ਪਿਆ ਏ?"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੂੰ ਸੁੱਕੀ ਟਾਹਣੀ ਵਰਗੀ ਚੀਜ਼ ਦਿਸੀ। ਨੇੜਿਓਂ ਵੇਖਿਆ ਤਾਂ ਉਹ ਇੱਕ ਸੱਪ ਸੀ। ਠੰਢ ਨਾਲ ਉਹਦਾ ਸਰੀਰ ਆਕੜਿਆ ਪਿਆ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਵਿਚਾਰਾ ਹਿੱਲ ਵੀ ਨਹੀਂ ਸਕਦਾ। ਜੇ ਇੱਥੇ ਪਿਆ ਰਿਹਾ ਤਾਂ ਧੁੱਪ ਨਿਕਲਣ ਤੱਕ ਪਤਾ ਨਹੀਂ ਕੀ ਹੋਵੇਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਿਸਾਨ ਨੂੰ ਤਰਸ ਆਇਆ। ਉਹਨੇ ਆਪਣੀ ਗਰਮ ਚਾਦਰ ਸੱਪ ਦੁਆਲੇ ਕਰ ਦਿੱਤਾ ਤੇ ਕੋਲ ਹੀ ਬੈਠ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਮੇਰੀ ਚਾਦਰ ਦਾ ਨਿੱਘ ਮਿਲੇਗਾ ਤਾਂ ਤੈਨੂੰ ਸੁਰਤ ਆ ਜਾਵੇਗੀ। ਫੇਰ ਤੂੰ ਆਪਣੀ ਖੁੱਡ ਵੱਲ ਚਲਾ ਜਾਵੀਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁਝ ਸਮੇਂ ਮਗਰੋਂ ਸੱਪ ਦੀ ਪੂਛ ਹਿੱਲੀ। ਉਹਨੇ ਸਿਰ ਚੁੱਕਿਆ ਤੇ ਜੀਭ ਬਾਹਰ ਕੱਢੀ। ਕਿਸਾਨ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਅੱਗੇ ਝੁਕਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "snake",
+      "actor": "snake",
+      "pa": "ਆਹ ਮੇਰੇ ਏਨਾ ਨੇੜੇ ਕੌਣ ਬੈਠਾ ਏ? ਮੇਰਾ ਰਾਹ ਛੱਡੋ। ਮੈਨੂੰ ਡਰ ਲੱਗਦਾ ਏ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸੱਪ ਨੇ ਝੱਟ ਵਾਰ ਕੀਤਾ। ਉਹਦੇ ਦੰਦ ਚਾਦਰ ਦੇ ਮੋਟੇ ਕਿਨਾਰੇ ਵਿੱਚ ਲੱਗੇ। ਕਿਸਾਨ ਘਬਰਾ ਕੇ ਪਿੱਛੇ ਹਟ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਮੈਂ ਤਾਂ ਤੇਰੀ ਮਦਦ ਕਰਨੀ ਚਾਹੁੰਦਾ ਸਾਂ। ਮੈਨੂੰ ਇਹ ਵੀ ਸੋਚਣਾ ਚਾਹੀਦਾ ਸੀ ਕਿ ਤੂੰ ਡਰ ਸਕਦਾ ਏਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸੱਪ ਦੂਰ ਚਲਾ ਗਿਆ। ਕਿਸਾਨ ਨੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਤਰਸ ਦੇ ਨਾਲ ਸਿਆਣਪ ਵੀ ਵਰਤੋ। ਖ਼ਤਰੇ ਤੋਂ ਦੂਰ ਰਹਿ ਕੇ ਮਾਹਰ ਦੀ ਮਦਦ ਲਵੋ।"
+    }
+  }
+}

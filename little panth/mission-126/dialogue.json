@@ -1,0 +1,179 @@
+{
+  "mission": 126,
+  "title": "ਰਾਹੀ ਤੇ ਜੰਗਲ ਦਾ ਵਾਸੀ",
+  "englishTitle": "The Man and the Satyr",
+  "score": "orchard",
+  "source": {
+    "title": "The Man and the Satyr",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/029.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "boar": "Spirit",
+    "harpreet": "Man"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Snow",
+      "review": "Check framing and movement during snow.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Warm palms",
+      "review": "Check framing and movement during warm palms.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Table",
+      "review": "Check framing and movement during table.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Hot bowl",
+      "review": "Check framing and movement during hot bowl.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Cool soup",
+      "review": "Check framing and movement during cool soup.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Door",
+      "review": "Check framing and movement during door.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਦੋ ਗੱਲਾਂ ਉਲਟ ਲੱਗਣ ਤਾਂ ਫ਼ੈਸਲਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦੋਹਾਂ ਦਾ ਕਾਰਨ ਪੁੱਛੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਰਦੀਆਂ ਦੀ ਸ਼ਾਮ ਸੀ। ਜੰਗਲ ਵਿੱਚ ਬਰਫ਼ ਪੈਣ ਲੱਗੀ। ਇੱਕ ਰਾਹੀ ਨੂੰ ਟਾਹਣੀਆਂ ਹੇਠਾਂ ਸਿੰਗਾਂ ਵਾਲਾ ਵਣਵਾਸੀ ਮਿਲਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "boar",
+      "actor": "spirit",
+      "pa": "ਮਿੱਤਰਾ ਤੇਰੇ ਮੋਢਿਆਂ ਉੱਤੇ ਤਾਂ ਬਰਫ਼ ਜੰਮ ਗਈ ਏ। ਆ ਮੇਰੀ ਝੌਂਪੜੀ ਵਿੱਚ ਅੱਗ ਕੋਲ ਬੈਠ ਜਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਹੀ ਨੇ ਆਪਣੇ ਦੋਵੇਂ ਹੱਥ ਮੂੰਹ ਕੋਲ ਲਿਆਂਦੇ। ਉਹਨੇ ਹਥੇਲੀਆਂ ਉੱਤੇ ਹੌਲੀ ਹੌਲੀ ਸਾਹ ਛੱਡਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਮੇਰੀਆਂ ਉਂਗਲਾਂ ਠੰਢ ਨਾਲ ਸੁੰਨ ਹੋ ਗਈਆਂ ਨੇ। ਮੈਂ ਆਪਣਾ ਗਰਮ ਸਾਹ ਮਾਰ ਕੇ ਇਹਨਾਂ ਨੂੰ ਨਿੱਘਾ ਕਰ ਰਿਹਾ ਹਾਂ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਵਣਵਾਸੀ ਨੇ ਅੱਗ ਉੱਤੇ ਰੱਖੀ ਹਾਂਡੀ ਵਿੱਚ ਕੜਛੀ ਫੇਰੀ। ਦੋ ਕਟੋਰੇ ਭਰੇ ਤੇ ਇੱਕ ਆਪਣੇ ਮਹਿਮਾਨ ਅੱਗੇ ਰੱਖ ਦਿੱਤਾ।"
+    },
+    "s3-2": {
+      "speaker": "boar",
+      "actor": "spirit",
+      "pa": "ਲੈ ਭਰਾ ਦੂਰੋਂ ਤੁਰ ਕੇ ਆਇਆ ਏਂ। ਆਹ ਸਬਜ਼ੀਆਂ ਦਾ ਸੂਪ ਪੀ ਲੈ। ਤੈਨੂੰ ਅੰਦਰੋਂ ਵੀ ਨਿੱਘ ਆ ਜਾਵੇਗਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਹੀ ਨੇ ਕਟੋਰਾ ਚੁੱਕਿਆ। ਭਾਫ਼ ਉਹਦੇ ਨੱਕ ਨੂੰ ਲੱਗੀ। ਉਹਨੇ ਬੁੱਲ੍ਹ ਗੋਲ ਕਰ ਕੇ ਸੂਪ ਉੱਤੇ ਫੂਕਾਂ ਮਾਰਨੀਆਂ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੀਆਂ।"
+    },
+    "s4-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਬੜਾ ਗਰਮ ਏ! ਰਤਾ ਫੂਕਾਂ ਮਾਰ ਕੇ ਠੰਢਾ ਕਰ ਲਵਾਂ ਨਹੀਂ ਤਾਂ ਮੇਰੀ ਜੀਭ ਸੜ ਜਾਵੇਗੀ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਵਣਵਾਸੀ ਇੱਕ ਕਦਮ ਪਿੱਛੇ ਹਟ ਗਿਆ। ਉਹਨੇ ਝੌਂਪੜੀ ਦਾ ਬੂਹਾ ਖੋਲ੍ਹ ਦਿੱਤਾ।"
+    },
+    "s5-2": {
+      "speaker": "boar",
+      "actor": "spirit",
+      "pa": "ਇੱਕੋ ਮੂੰਹ ਨਾਲ ਕਦੇ ਗਰਮ ਤੇ ਕਦੇ ਠੰਢਾ! ਮੈਂ ਤੇਰੀ ਕਿਹੜੀ ਗੱਲ ਮੰਨਾਂ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਹੀ ਕਾਰਨ ਦੱਸਦਾ ਰਿਹਾ ਪਰ ਵਣਵਾਸੀ ਨੇ ਸੁਣਿਆ ਹੀ ਨਹੀਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਦੋ ਗੱਲਾਂ ਉਲਟ ਲੱਗਣ ਤਾਂ ਫ਼ੈਸਲਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦੋਹਾਂ ਦਾ ਕਾਰਨ ਪੁੱਛੋ।"
+    }
+  }
+}

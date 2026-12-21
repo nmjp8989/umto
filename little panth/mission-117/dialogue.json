@@ -1,0 +1,181 @@
+{
+  "mission": 117,
+  "title": "ਬਘਿਆੜ ਤੇ ਭੇਡਾਂ",
+  "englishTitle": "The Wolves and the Sheep",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolves and the Sheep",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/144.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "dog": "Dog",
+    "wolf": "Wolf",
+    "lamb": "Lamb",
+    "child-crab": "Little"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Guard patrol",
+      "review": "Check framing and movement during guard patrol.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Truce at fence",
+      "review": "Check framing and movement during truce at fence.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Plea",
+      "review": "Check framing and movement during plea.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Dog leaves",
+      "review": "Check framing and movement during dog leaves.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Pack advances",
+      "review": "Check framing and movement during pack advances.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Recall",
+      "review": "Check framing and movement during recall.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਮਿੱਠੀਆਂ ਗੱਲਾਂ ਸੁਣ ਕੇ ਆਪਣੇ ਪਰਖੇ ਹੋਏ ਦੋਸਤਾਂ ਦਾ ਸਾਥ ਨਾ ਛੱਡੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਟਿੱਲੇ ਹੇਠਾਂ ਭੇਡਾਂ ਦਾ ਇੱਜੜ ਚਰਦਾ ਸੀ। ਰਾਖਾ ਕੁੱਤਾ ਸਵੇਰ ਤੋਂ ਸ਼ਾਮ ਤੱਕ ਵਾੜ ਦੇ ਦੁਆਲੇ ਗੇੜੇ ਕੱਢਦਾ ਰਹਿੰਦਾ।"
+    },
+    "s1-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਤੁਸੀਂ ਆਰਾਮ ਨਾਲ ਘਾਹ ਚਰੋ। ਮੈਂ ਔਹਨਾਂ ਝਾੜੀਆਂ ਪਿੱਛੇ ਹਿੱਲਦੇ ਕੰਨਾਂ ਉੱਤੇ ਅੱਖ ਰੱਖੀ ਹੋਈ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਝਾੜੀਆਂ ਪਿੱਛੇ ਦੋ ਬਘਿਆੜ ਸਨ। ਜਦੋਂ ਵੀ ਉਹ ਪੈਰ ਅੱਗੇ ਧਰਦੇ ਕੁੱਤਾ ਭੌਂਕ ਕੇ ਦੋਹਾਂ ਨੂੰ ਭਜਾ ਦਿੰਦਾ।"
+    },
+    "s2-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਅੱਜ ਆਪਾਂ ਦੌੜ ਕੇ ਨਹੀਂ ਜਾਣਾ। ਮੈਂ ਮਿੱਠੀਆਂ ਗੱਲਾਂ ਨਾਲ ਵਾੜ ਦਾ ਰਾਹ ਖੋਲ੍ਹਾਂਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੇ ਚਿੱਟਾ ਫੁੱਲ ਮੂੰਹ ਵਿੱਚ ਫੜਿਆ ਤੇ ਭੇਡਾਂ ਕੋਲ ਗਿਆ। ਉਹਨੇ ਬੜੇ ਪਿਆਰ ਨਾਲ ਫੁੱਲ ਹੇਠਾਂ ਰੱਖਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਅਸੀਂ ਤੁਹਾਡੇ ਦੋਸਤ ਬਣਨਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਪਰ ਤੁਹਾਡਾ ਕੁੱਤਾ ਸਾਨੂੰ ਕਦੇ ਗੱਲ ਹੀ ਨਹੀਂ ਕਰਨ ਦਿੰਦਾ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੇਡਾਂ ਨੇ ਆਪਸ ਵਿੱਚ ਸਲਾਹ ਕੀਤੀ। ਉਹਨਾਂ ਨੇ ਕੁੱਤੇ ਨੂੰ ਕਿਹਾ ਕਿ ਅੱਜ ਤੋਂ ਉਹ ਘਰ ਜਾ ਕੇ ਆਰਾਮ ਕਰੇ।"
+    },
+    "s4-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਹੁਣ ਸਾਡੀ ਬਘਿਆੜਾਂ ਨਾਲ ਦੋਸਤੀ ਹੋ ਗਈ ਏ। ਤੈਨੂੰ ਧੁੱਪ ਵਿੱਚ ਖਲੋਣ ਦੀ ਲੋੜ ਨਹੀਂ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਤਾ ਪਹਾੜੀ ਪਿੱਛੇ ਪਹੁੰਚਿਆ ਹੀ ਸੀ ਕਿ ਦੋਵੇਂ ਬਘਿਆੜ ਵਾੜ ਵਿੱਚੋਂ ਲੰਘ ਕੇ ਭੇਡਾਂ ਉੱਤੇ ਝਪਟ ਪਏ।"
+    },
+    "s5-2": {
+      "speaker": "child-crab",
+      "actor": "little",
+      "pa": "ਵੀਰੇ ਮੁੜ ਆ! ਸਾਨੂੰ ਬਚਾ ਲੈ! ਇਹ ਤਾਂ ਫੁੱਲ ਉੱਤੋਂ ਦੀ ਲੰਘ ਕੇ ਸਾਡੇ ਮਗਰ ਪੈ ਗਏ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਆਵਾਜ਼ ਸੁਣ ਕੇ ਕੁੱਤਾ ਮੁੜਿਆ। ਭੇਡਾਂ ਉਹਦੇ ਪਿੱਛੇ ਇਕੱਠੀਆਂ ਹੋ ਗਈਆਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਮਿੱਠੀਆਂ ਗੱਲਾਂ ਸੁਣ ਕੇ ਆਪਣੇ ਪਰਖੇ ਹੋਏ ਦੋਸਤਾਂ ਦਾ ਸਾਥ ਨਾ ਛੱਡੋ।"
+    }
+  }
+}

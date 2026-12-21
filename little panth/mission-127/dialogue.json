@@ -1,0 +1,180 @@
+{
+  "mission": 127,
+  "title": "ਸਹੇ ਦੇ ਲੰਮੇ ਕੰਨ",
+  "englishTitle": "The Hare and His Ears",
+  "score": "orchard",
+  "source": {
+    "title": "The Hare and His Ears",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/030.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "host": "Lion",
+    "hare": "Hare",
+    "goat": "Goat"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Horns",
+      "review": "Check framing and movement during horns.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Ban",
+      "review": "Check framing and movement during ban.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Ear shadows",
+      "review": "Check framing and movement during ear shadows.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Inspection",
+      "review": "Check framing and movement during inspection.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Explanation",
+      "review": "Check framing and movement during explanation.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Run",
+      "review": "Check framing and movement during run.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਬਿਨਾਂ ਸੋਚੇ ਲਾਇਆ ਹੁਕਮ ਬੇਕਸੂਰਾਂ ਦੇ ਮਨ ਵਿੱਚ ਵੀ ਡਰ ਪਾ ਦਿੰਦਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਦਿਨ ਸ਼ੇਰ ਦੀ ਬੱਕਰੀ ਨਾਲ ਟੱਕਰ ਹੋ ਗਈ। ਬੱਕਰੀ ਦਾ ਸਿੰਗ ਲੱਗਿਆ ਤਾਂ ਸ਼ੇਰ ਦਰਦ ਨਾਲ ਉੱਚੀ ਦਹਾੜ ਮਾਰਨ ਲੱਗਾ।"
+    },
+    "s1-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਬੱਸ ਬਹੁਤ ਹੋ ਗਿਆ! ਅੱਜ ਤੋਂ ਮੇਰੇ ਜੰਗਲ ਵਿੱਚ ਸਿੰਗਾਂ ਵਾਲਾ ਕੋਈ ਜਾਨਵਰ ਨਹੀਂ ਰਹੇਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸੰਦੇਸ਼ ਸਾਰੇ ਜੰਗਲ ਵਿੱਚ ਪਹੁੰਚ ਗਿਆ। ਹਿਰਨ ਤੇ ਬੱਕਰੀਆਂ ਦੂਰ ਜਾਣ ਲੱਗੇ। ਇੱਕ ਸਹੇ ਨੇ ਇਹ ਖ਼ਬਰ ਸੁਣ ਕੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "hare",
+      "actor": "hare",
+      "pa": "ਚੰਗਾ ਹੋਇਆ ਮੇਰੇ ਸਿੰਗ ਨਹੀਂ। ਮੈਂ ਤਾਂ ਆਪਣੀ ਖੁੱਡ ਵਿੱਚ ਆਰਾਮ ਨਾਲ ਸੌਂ ਸਕਦਾ ਹਾਂ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਵੇਰੇ ਸਹਾ ਬਾਹਰ ਨਿਕਲਿਆ। ਸੂਰਜ ਪਿੱਛੇ ਸੀ। ਉਹਦੇ ਅੱਗੇ ਪੱਥਰ ਉੱਤੇ ਦੋ ਲੰਮੀਆਂ ਨੋਕਾਂ ਵਾਲਾ ਪਰਛਾਵਾਂ ਬਣ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "hare",
+      "actor": "hare",
+      "pa": "ਓਏ ਇਹ ਕੀ! ਮੇਰੇ ਪਰਛਾਵੇਂ ਦੇ ਸਿਰ ਉੱਤੇ ਸਿੰਗ ਕਿੱਥੋਂ ਆ ਗਏ? "
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਇੱਕ ਕੰਨ ਝੁਕਾਇਆ। ਪਰਛਾਵੇਂ ਦੀ ਇੱਕ ਨੋਕ ਵੀ ਝੁਕ ਗਈ। ਦੂਜਾ ਕੰਨ ਚੁੱਕਿਆ ਤਾਂ ਦੂਜੀ ਨੋਕ ਖੜ੍ਹੀ ਹੋ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "goat",
+      "actor": "goat",
+      "pa": "ਹੱਸਣ ਵਾਲੀ ਗੱਲ ਏ! ਤੇਰੇ ਕੰਨ ਤਾਂ ਮਖਮਲ ਵਰਗੇ ਨਰਮ ਨੇ। ਇਹਨਾਂ ਨੂੰ ਸਿੰਗ ਕੌਣ ਆਖੇਗਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਹੇ ਨੇ ਆਪਣੀ ਖੁੱਡ ਵੱਲ ਵੇਖਿਆ। ਫੇਰ ਦੂਰ ਬੈਠੇ ਸ਼ੇਰ ਵੱਲ ਤੱਕਿਆ। ਉਹਨੇ ਵੀ ਜੰਗਲ ਛੱਡਣ ਦਾ ਮਨ ਬਣਾ ਲਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "hare",
+      "actor": "hare",
+      "pa": "ਜੇ ਗੁੱਸੇ ਵਿੱਚ ਸ਼ੇਰ ਇਹਨਾਂ ਨੂੰ ਸਿੰਗ ਕਹਿ ਦੇਵੇ ਤਾਂ ਮੇਰੀ ਗੱਲ ਸੁਣਨ ਲਈ ਕੌਣ ਰੁਕੇਗਾ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਹਾ ਆਪਣੇ ਲੰਮੇ ਕੰਨ ਝੁਕਾ ਕੇ ਦੂਰ ਦੌੜ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਬਿਨਾਂ ਸੋਚੇ ਲਾਇਆ ਹੁਕਮ ਬੇਕਸੂਰਾਂ ਦੇ ਮਨ ਵਿੱਚ ਵੀ ਡਰ ਪਾ ਦਿੰਦਾ ਹੈ।"
+    }
+  }
+}

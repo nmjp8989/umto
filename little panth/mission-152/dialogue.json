@@ -1,0 +1,178 @@
+{
+  "mission": 152,
+  "title": "ਚਰਵਾਹਾ ਤੇ ਸ਼ੇਰ",
+  "englishTitle": "The Shepherd and the Lion",
+  "score": "orchard",
+  "source": {
+    "title": "The Shepherd and the Lion",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/131.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "farmer": "Farmer"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Count",
+      "review": "Check framing and movement during count.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Missing",
+      "review": "Check framing and movement during missing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Tracks",
+      "review": "Check framing and movement during tracks.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Wish",
+      "review": "Check framing and movement during wish.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Lion",
+      "review": "Check framing and movement during lion.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Retreat",
+      "review": "Check framing and movement during retreat.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਕੋਈ ਇੱਛਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਉਹ ਪੂਰੀ ਹੋਈ ਤਾਂ ਕੀ ਹੋਵੇਗਾ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ਾਮ ਨੂੰ ਚਰਵਾਹੇ ਨੇ ਆਪਣੀਆਂ ਭੇਡਾਂ ਗਿਣੀਆਂ। ਹਰ ਭੇਡ ਦੇ ਵਾੜੇ ਵਿੱਚ ਵੜਨ ਨਾਲ ਉਹ ਇੱਕ ਕੰਕਰ ਕਟੋਰੇ ਵਿੱਚ ਪਾਉਂਦਾ ਗਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਆਹ ਅਖੀਰਲਾ ਕੰਕਰ ਮੇਰੇ ਹੱਥ ਵਿੱਚ ਕਿਉਂ ਰਹਿ ਗਿਆ? ਮੈਂ ਤਾਂ ਸਵੇਰੇ ਸਾਰੇ ਕੰਕਰ ਗਿਣ ਕੇ ਜੇਬ ਵਿੱਚ ਪਾਏ ਸਨ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਫੇਰ ਗਿਣਿਆ। ਇੱਕ ਲੇਲਾ ਘੱਟ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਜ਼ਰੂਰ ਕੋਈ ਚੋਰ ਆਇਆ ਹੋਵੇਗਾ। ਅੱਜ ਮੈਂ ਪਤਾ ਲਾ ਕੇ ਹੀ ਮੁੜਾਂਗਾ ਕਿ ਮੇਰਾ ਲੇਲਾ ਕੌਣ ਲੈ ਗਿਆ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਿੱਟੀ ਵਿੱਚ ਪੈਰਾਂ ਦੇ ਨਿਸ਼ਾਨ ਸਨ। ਚਰਵਾਹਾ ਉਹਨਾਂ ਪਿੱਛੇ ਤੁਰ ਪਿਆ। ਨਿੱਕੇ ਖੁਰਾਂ ਕੋਲ ਵੱਡੇ ਪੰਜੇ ਦਾ ਨਿਸ਼ਾਨ ਦਿਸਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਕਿੰਨਾ ਵੱਡਾ ਪੈਰ ਏ! ਲੱਗਦਾ ਏ ਚੋਰ ਪਹਾੜੀ ਵਾਲੀ ਗੁਫ਼ਾ ਵੱਲ ਗਿਆ ਏ। ਮੈਂ ਵੀ ਉੱਧਰ ਹੀ ਚੱਲਦਾ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੁਫ਼ਾ ਕੋਲ ਆ ਕੇ ਉਹਨੇ ਅੱਖਾਂ ਮੀਟ ਲਈਆਂ। ਉਹਨੇ ਮਨ ਵਿੱਚ ਸੁੱਖਣਾ ਸੁੱਖੀ ਕਿ ਇੱਕ ਵਾਰੀ ਚੋਰ ਸਾਹਮਣੇ ਆ ਜਾਵੇ।"
+    },
+    "s4-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਜੇ ਅੱਜ ਮੈਨੂੰ ਚੋਰ ਦਿਸ ਪਵੇ ਤਾਂ ਮੈਂ ਕੱਲ੍ਹ ਇੱਕ ਪੂਰੀ ਬੋਰੀ ਅਨਾਜ ਲੋੜਵੰਦਾਂ ਨੂੰ ਵੰਡਾਂਗਾ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੁਫ਼ਾ ਵਿੱਚੋਂ ਦਹਾੜ ਸੁਣੀ। ਅੱਖਾਂ ਖੋਲ੍ਹੀਆਂ ਤਾਂ ਵੱਡਾ ਸ਼ੇਰ ਸਾਹਮਣੇ ਖੜ੍ਹਾ ਸੀ। ਚਰਵਾਹੇ ਦੇ ਹੱਥੋਂ ਕੰਕਰ ਡਿੱਗ ਪਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਮੈਂ ਤਾਂ ਦੋ ਬੋਰੀਆਂ ਵੰਡ ਦਿਆਂਗਾ! ਬੱਸ ਹੁਣ ਕਿਸੇ ਤਰ੍ਹਾਂ ਇਹ ਚੋਰ ਮੇਰੇ ਸਾਹਮਣਿਓਂ ਚਲਾ ਜਾਵੇ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚਰਵਾਹਾ ਪਿੱਛੇ ਹਟ ਕੇ ਦੂਰ ਚਲਾ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਕੋਈ ਇੱਛਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਉਹ ਪੂਰੀ ਹੋਈ ਤਾਂ ਕੀ ਹੋਵੇਗਾ।"
+    }
+  }
+}

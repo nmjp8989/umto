@@ -1,0 +1,179 @@
+{
+  "mission": 120,
+  "title": "ਬਘਿਆੜ ਤੇ ਸ਼ੇਰ",
+  "englishTitle": "The Wolf and the Lion",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Lion",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/067.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "wolf": "Wolf",
+    "host": "Lion"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Taken lamb",
+      "review": "Check framing and movement during taken lamb.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Lion emerges",
+      "review": "Check framing and movement during lion emerges.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Path blocked",
+      "review": "Check framing and movement during path blocked.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Claim",
+      "review": "Check framing and movement during claim.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Question",
+      "review": "Check framing and movement during question.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Lamb runs",
+      "review": "Check framing and movement during lamb runs.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਬੇਈਮਾਨੀ ਨਾਲ ਹਾਸਲ ਕੀਤੀ ਚੀਜ਼ ਉੱਤੇ ਆਪਣਾ ਹੱਕ ਨਹੀਂ ਜਤਾ ਸਕਦੇ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਬਘਿਆੜ ਨੇ ਚਰਵਾਹੇ ਦੀ ਵਾੜ ਵਿੱਚ ਇੱਕ ਛੋਟੀ ਜਿਹੀ ਮੋਰੀ ਲੱਭ ਲਈ। ਉਹ ਇੱਕ ਲੇਲਾ ਚੋਰੀ ਕਰ ਕੇ ਲੈ ਤੁਰਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਕਿਸੇ ਨੇ ਮੈਨੂੰ ਵੇਖਿਆ ਵੀ ਨਹੀਂ! ਹੁਣ ਬੱਸ ਜੰਗਲ ਪਾਰ ਕਰ ਲਵਾਂ ਤੇ ਮੇਰੀ ਖੁੱਡ ਆ ਜਾਵੇਗੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲੇਲਾ ਮਾਂ ਨੂੰ ਆਵਾਜ਼ਾਂ ਮਾਰ ਰਿਹਾ ਸੀ। ਰੁੱਖਾਂ ਦੀ ਛਾਂ ਵਿੱਚ ਸੁੱਤੇ ਇੱਕ ਸ਼ੇਰ ਦੀ ਅੱਖ ਖੁੱਲ੍ਹ ਗਈ।"
+    },
+    "s2-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਇਹ ਕਿਹੜਾ ਲੇਲਾ ਏ ਜਿਹੜਾ ਭੇਡਾਂ ਦਾ ਇੱਜੜ ਛੱਡ ਕੇ ਬਘਿਆੜ ਦੇ ਨਾਲ ਤੁਰਿਆ ਆਉਂਦਾ ਏ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਪਗਡੰਡੀ ਉੱਤੇ ਆ ਖੜ੍ਹਾ ਹੋਇਆ। ਬਘਿਆੜ ਨੇ ਸੱਜੇ ਲੰਘਣਾ ਚਾਹਿਆ ਤਾਂ ਸ਼ੇਰ ਵੀ ਸੱਜੇ ਹੋ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਜ਼ਰਾ ਠਹਿਰ ਜਾ। ਇਹ ਲੇਲਾ ਇੱਥੇ ਹੀ ਛੱਡ ਦੇ ਤੇ ਤੂੰ ਆਪਣੇ ਰਾਹ ਤੁਰਿਆ ਜਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੇ ਲੇਲਾ ਛੱਡਿਆ ਤੇ ਦੌੜ ਕੇ ਦੂਰ ਇੱਕ ਚੱਟਾਨ ਪਿੱਛੇ ਜਾ ਖੜ੍ਹਾ ਹੋਇਆ। ਉੱਥੋਂ ਉਹਦੀ ਹਿੰਮਤ ਵਧ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਇਹ ਤਾਂ ਸਰਾਸਰ ਧੱਕਾ ਏ! ਤੂੰ ਮੇਰੀ ਚੀਜ਼ ਮੇਰੇ ਕੋਲੋਂ ਖੋਹ ਲਈ। ਇਹ ਕਿਹੜਾ ਇਨਸਾਫ਼ ਹੋਇਆ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਨੇ ਮੁੜ ਕੇ ਉਹਦੇ ਵੱਲ ਤੱਕਿਆ। ਲੇਲਾ ਹੌਲੀ ਹੌਲੀ ਵਾੜ ਵਾਲੇ ਰਾਹ ਵੱਲ ਖਿਸਕਣ ਲੱਗਾ।"
+    },
+    "s5-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਤੇਰੀ ਚੀਜ਼? ਤੂੰ ਇਹਨੂੰ ਖ਼ਰੀਦਿਆ ਸੀ ਜਾਂ ਚਰਵਾਹੇ ਨੇ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਤੈਨੂੰ ਤੋਹਫ਼ੇ ਵਿੱਚ ਦਿੱਤਾ ਸੀ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਚੁੱਪ ਹੋ ਗਿਆ। ਲੇਲਾ ਮਾਂ ਕੋਲ ਮੁੜ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਬੇਈਮਾਨੀ ਨਾਲ ਹਾਸਲ ਕੀਤੀ ਚੀਜ਼ ਉੱਤੇ ਆਪਣਾ ਹੱਕ ਨਹੀਂ ਜਤਾ ਸਕਦੇ।"
+    }
+  }
+}

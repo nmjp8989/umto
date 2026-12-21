@@ -1,0 +1,179 @@
+{
+  "mission": 130,
+  "title": "ਖੋਤਾ ਤੇ ਉਹਦਾ ਮਾਲਕ",
+  "englishTitle": "The Ass and His Driver",
+  "score": "orchard",
+  "source": {
+    "title": "The Ass and His Driver",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/041.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "donkey": "Donkey",
+    "harpreet": "Man"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Slope",
+      "review": "Check framing and movement during slope.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Short cut",
+      "review": "Check framing and movement during short cut.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Reins",
+      "review": "Check framing and movement during reins.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Loose stones",
+      "review": "Check framing and movement during loose stones.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Slip",
+      "review": "Check framing and movement during slip.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Bend",
+      "review": "Check framing and movement during bend.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਤਜਰਬੇਕਾਰ ਸਾਥੀ ਦੀ ਸਲਾਹ ਨੂੰ ਜ਼ਿੱਦ ਵਿੱਚ ਆ ਕੇ ਨਾ ਠੁਕਰਾਓ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਹਾੜੀ ਰਸਤੇ ਉੱਤੇ ਇੱਕ ਖੋਤਾ ਤੇ ਉਹਦਾ ਮਾਲਕ ਘਰ ਨੂੰ ਮੁੜ ਰਹੇ ਸਨ। ਹੇਠਾਂ ਘਾਟੀ ਵਿੱਚ ਨਿੱਕੇ ਨਿੱਕੇ ਮਕਾਨ ਦਿਸਦੇ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਔਹ ਸਾਡਾ ਘਰ! ਛੱਤ ਉੱਤੇ ਲਾਲ ਝੰਡਾ ਵੀ ਦਿਸਦਾ ਏ। ਹੁਣ ਤਾਂ ਘਰ ਨੇੜੇ ਹੀ ਹੋਵੇਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਹ ਸੱਜੇ ਮੁੜ ਕੇ ਲੰਮਾ ਚੱਕਰ ਕੱਟਦਾ ਸੀ। ਖੋਤਾ ਰੁਕ ਗਿਆ। ਉਹਨੇ ਚੱਟਾਨ ਦੇ ਕੰਢੇ ਤੋਂ ਹੇਠਾਂ ਝਾਤੀ ਮਾਰੀ।"
+    },
+    "s2-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਆਪਾਂ ਐਵੇਂ ਚੱਕਰ ਕਿਉਂ ਕੱਟੀਏ? ਜੇ ਮੈਂ ਇੱਥੋਂ ਸਿੱਧਾ ਹੇਠਾਂ ਉਤਰਾਂ ਤਾਂ ਝੱਟ ਘਰ ਪਹੁੰਚ ਜਾਵਾਂ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਾਲਕ ਨੇ ਲਗਾਮ ਖਿੱਚੀ। ਉਹਨੇ ਖੋਤੇ ਨੂੰ ਤੰਗ ਰਾਹ ਉੱਤੇ ਪਏ ਪੱਥਰ ਵਿਖਾਏ। ਕੁਝ ਪੱਥਰ ਤਾਂ ਹਿੱਲ ਵੀ ਰਹੇ ਸਨ।"
+    },
+    "s3-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਦੂਰੋਂ ਵੇਖ ਕੇ ਢਲਾਣ ਦਾ ਪਤਾ ਨਹੀਂ ਲੱਗਦਾ। ਤੂੰ ਪਹਿਲਾਂ ਮੇਰੇ ਨਾਲ ਪੱਕੀ ਪਗਡੰਡੀ ਵੱਲ ਮੁੜ ਪੈ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਜ਼ਿੱਦ ਵਿੱਚ ਧੌਣ ਅੱਗੇ ਕੱਢੀ। ਇੱਕ ਪੈਰ ਕੰਢੇ ਉੱਤੇ ਰੱਖਿਆ ਤਾਂ ਛੋਟਾ ਜਿਹਾ ਪੱਥਰ ਥੱਲੇ ਰੁੜ੍ਹ ਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਪੱਥਰ ਦੀ ਕੀ ਗੱਲ ਏ? ਮੇਰੇ ਚਾਰ ਮਜ਼ਬੂਤ ਪੈਰ ਨੇ। ਮੈਂ ਤਾਂ ਕਿਸੇ ਪੱਥਰ ਵਾਂਗ ਨਹੀਂ ਰੁੜ੍ਹਨਾ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਗਲਾ ਪੈਰ ਧਰਦਿਆਂ ਹੀ ਮਿੱਟੀ ਖਿਸਕ ਗਈ। ਖੋਤਾ ਤਿਲਕਦਾ ਹੋਇਆ ਹੇਠਲੀ ਝਾੜੀ ਵਿੱਚ ਜਾ ਅਟਕਿਆ। ਮਾਲਕ ਦੌੜ ਕੇ ਨੇੜੇ ਆਇਆ।"
+    },
+    "s5-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਮੈਨੂੰ ਉੱਪਰ ਖਿੱਚ ਲੈ! ਹੁਣ ਸਮਝ ਆਈ ਕਿ ਰਾਹ ਬਣਾਉਣ ਵਾਲਿਆਂ ਨੇ ਮੋੜ ਕਿਉਂ ਰੱਖਿਆ ਸੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਲੰਮੇ ਰਾਹ ਘਰ ਮੁੜੇ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਤਜਰਬੇਕਾਰ ਸਾਥੀ ਦੀ ਸਲਾਹ ਨੂੰ ਜ਼ਿੱਦ ਵਿੱਚ ਆ ਕੇ ਨਾ ਠੁਕਰਾਓ।"
+    }
+  }
+}

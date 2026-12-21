@@ -1,0 +1,179 @@
+{
+  "mission": 119,
+  "title": "ਜ਼ਖ਼ਮੀ ਬਘਿਆੜ ਤੇ ਭੇਡ",
+  "englishTitle": "The Wolf and the Sheep",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Sheep",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/064.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "wolf": "Wolf",
+    "lamb": "Lamb"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Injured paw",
+      "review": "Check framing and movement during injured paw.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Call",
+      "review": "Check framing and movement during call.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Water request",
+      "review": "Check framing and movement during water request.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Food nearby",
+      "review": "Check framing and movement during food nearby.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Sheep steps back",
+      "review": "Check framing and movement during sheep steps back.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Safe bank",
+      "review": "Check framing and movement during safe bank.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਮਦਦ ਕਰਦਿਆਂ ਵੀ ਆਪਣੀ ਸੁਰੱਖਿਆ ਦਾ ਖ਼ਿਆਲ ਰੱਖੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਰਿੱਛ ਨਾਲ ਹੋਈ ਲੜਾਈ ਵਿੱਚ ਬਘਿਆੜ ਦਾ ਪੰਜਾ ਦੁਖਣ ਲੱਗ ਪਿਆ। ਉਹ ਨਦੀ ਤੋਂ ਥੋੜ੍ਹੀ ਦੂਰ ਰੁੱਖ ਹੇਠਾਂ ਪਿਆ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਆਹ ਨਦੀ ਦੀ ਕਲ ਕਲ ਤਾਂ ਸਾਫ਼ ਸੁਣਦੀ ਏ ਪਰ ਪਾਣੀ ਤੱਕ ਤੁਰਿਆ ਨਹੀਂ ਜਾਂਦਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉੱਧਰੋਂ ਇੱਕ ਭੇਡ ਲੰਘੀ। ਬਘਿਆੜ ਨੇ ਪੰਜਾ ਹਿਲਾ ਕੇ ਉਹਨੂੰ ਆਵਾਜ਼ ਮਾਰੀ। ਭੇਡ ਕੁਝ ਦੂਰ ਹੀ ਰੁਕ ਗਈ।"
+    },
+    "s2-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਤੈਨੂੰ ਕੀ ਹੋਇਆ ਏ? ਅੱਜ ਤੂੰ ਮੇਰੇ ਪਿੱਛੇ ਦੌੜਨ ਦੀ ਥਾਂ ਮੈਨੂੰ ਆਵਾਜ਼ਾਂ ਕਿਉਂ ਮਾਰ ਰਿਹਾ ਏਂ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੇ ਸੁੱਕੀ ਜੀਭ ਬੁੱਲ੍ਹਾਂ ਉੱਤੇ ਫੇਰੀ ਤੇ ਨਦੀ ਵੱਲ ਇਸ਼ਾਰਾ ਕੀਤਾ। ਉਹਦੀ ਆਵਾਜ਼ ਬੜੀ ਹੌਲੀ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਭੈਣੇ ਇੱਕ ਮਿਹਰਬਾਨੀ ਕਰ। ਕਿਸੇ ਵੱਡੇ ਪੱਤੇ ਵਿੱਚ ਮੇਰੇ ਲਈ ਥੋੜ੍ਹਾ ਜਿਹਾ ਠੰਢਾ ਪਾਣੀ ਲੈ ਆ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੇਡ ਨੇ ਨਦੀ ਕੰਢੇ ਉੱਗੇ ਚੌੜੇ ਪੱਤੇ ਵੇਖੇ। ਜਾਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹਨੇ ਬਘਿਆੜ ਨੂੰ ਇੱਕ ਹੋਰ ਸਵਾਲ ਪੁੱਛਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਪਾਣੀ ਤਾਂ ਮੈਂ ਲੈ ਆਵਾਂਗੀ। ਪਰ ਜੇ ਭੁੱਖ ਲੱਗੀ ਤਾਂ ਖਾਣੇ ਦਾ ਇੰਤਜ਼ਾਮ ਕਿੱਥੋਂ ਕਰੇਂਗਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਦੀਆਂ ਅੱਖਾਂ ਭੇਡ ਉੱਤੇ ਟਿਕ ਗਈਆਂ। ਉਹ ਮੁਸਕਰਾਇਆ ਤੇ ਆਖਣ ਲੱਗਾ ਕਿ ਖਾਣਾ ਤਾਂ ਉਹਦੇ ਬਹੁਤ ਨੇੜੇ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਅੱਛਾ ਜੀ! ਮੈਂ ਪਾਣੀ ਲੈ ਕੇ ਨੇੜੇ ਆਵਾਂ ਤੇ ਤੂੰ ਮੈਨੂੰ ਹੀ ਖਾ ਲਵੇਂ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੇਡ ਨੇ ਦੂਰੋਂ ਹੀ ਚਰਵਾਹੇ ਨੂੰ ਬੁਲਾਇਆ ਤੇ ਆਪ ਪਿੱਛੇ ਹਟ ਗਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਮਦਦ ਕਰਦਿਆਂ ਵੀ ਆਪਣੀ ਸੁਰੱਖਿਆ ਦਾ ਖ਼ਿਆਲ ਰੱਖੋ।"
+    }
+  }
+}

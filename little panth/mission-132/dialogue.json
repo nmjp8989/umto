@@ -1,0 +1,181 @@
+{
+  "mission": 132,
+  "title": "ਕਿਸਾਨ ਤੇ ਲਮਢੀਂਗ",
+  "englishTitle": "The Farmer and the Stork",
+  "score": "orchard",
+  "source": {
+    "title": "The Farmer and the Stork",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/044.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "heron": "Crane",
+    "stork": "Stork",
+    "swallow": "Bird",
+    "farmer": "Farmer"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Invitation",
+      "review": "Check framing and movement during invitation.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Sown rows",
+      "review": "Check framing and movement during sown rows.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Grain",
+      "review": "Check framing and movement during grain.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Net rises",
+      "review": "Check framing and movement during net rises.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Appeal",
+      "review": "Check framing and movement during appeal.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Release",
+      "review": "Check framing and movement during release.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਲੋਕ ਤੁਹਾਡੇ ਸਾਥੀਆਂ ਦੇ ਕੰਮ ਵੇਖ ਕੇ ਤੁਹਾਡੇ ਬਾਰੇ ਵੀ ਰਾਏ ਬਣਾ ਲੈਂਦੇ ਹਨ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਲਮਢੀਂਗ ਨਦੀ ਕਿਨਾਰੇ ਛੋਟੇ ਕੀੜੇ ਲੱਭ ਰਿਹਾ ਸੀ। ਉੱਪਰੋਂ ਲੰਘਦੀਆਂ ਦੋ ਕੂੰਜਾਂ ਨੇ ਉਹਨੂੰ ਆਵਾਜ਼ ਮਾਰ ਕੇ ਕੋਲ ਬੁਲਾਇਆ।"
+    },
+    "s1-2": {
+      "speaker": "heron",
+      "actor": "crane",
+      "pa": "ਅੱਜ ਸਾਡੇ ਨਾਲ ਚੱਲ। ਔਹ ਪੈਲੀ ਵਿੱਚ ਐਨਾ ਦਾਣਾ ਪਿਆ ਏ ਕਿ ਸਾਰਾ ਦਿਨ ਭਾਲਣਾ ਨਹੀਂ ਪਵੇਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲਮਢੀਂਗ ਉਹਨਾਂ ਨਾਲ ਤੁਰ ਪਿਆ। ਕਿਸਾਨ ਨੇ ਉਸੇ ਸਵੇਰ ਬੀਜ ਪਾਏ ਸਨ।"
+    },
+    "s2-2": {
+      "speaker": "stork",
+      "actor": "stork",
+      "pa": "ਇਹ ਤਾਂ ਕਿਸੇ ਦੀ ਬੀਜੀ ਹੋਈ ਕਣਕ ਏ। ਮੈਂ ਕੀੜੇ ਲੱਭ ਲਵਾਂਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੂੰਜਾਂ ਹੱਸ ਕੇ ਦਾਣੇ ਚੁਗਣ ਲੱਗੀਆਂ। ਲਮਢੀਂਗ ਉਹਨਾਂ ਕੋਲ ਹੀ ਮਿੱਟੀ ਫਰੋਲਦਾ ਰਿਹਾ। ਤਿੰਨਾਂ ਨੇ ਹੇਠਾਂ ਪਈਆਂ ਡੋਰੀਆਂ ਵੱਲ ਧਿਆਨ ਨਾ ਦਿੱਤਾ।"
+    },
+    "s3-2": {
+      "speaker": "swallow",
+      "actor": "bird",
+      "pa": "ਆਹ ਕਿਹੜੀ ਚੀਜ਼ ਮੇਰੇ ਪੈਰ ਨਾਲ ਲੱਗੀ ਏ? ਮੈਂ ਪੈਰ ਚੁੱਕਦੀ ਹਾਂ ਤਾਂ ਇਹ ਵੀ ਉੱਪਰ ਆ ਜਾਂਦੀ ਏ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਚਾਨਕ ਜਾਲ ਉੱਪਰ ਉੱਠਿਆ। ਤਿੰਨੇ ਪੰਛੀ ਫਸ ਗਏ। ਕਿਸਾਨ ਦੂਰੋਂ ਤੁਰਦਾ ਆਇਆ ਤੇ ਖਾਲੀ ਹੋਈਆਂ ਕਿਆਰੀਆਂ ਵੱਲ ਤੱਕਣ ਲੱਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਇੱਥੇ ਤਾਂ ਮੈਂ ਪੂਰੀ ਮੁੱਠੀ ਬੀਜ ਪਾਇਆ ਸੀ। ਹੁਣ ਮਿੱਟੀ ਵਿੱਚ ਇੱਕ ਦਾਣਾ ਵੀ ਨਹੀਂ ਦਿਸਦਾ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲਮਢੀਂਗ ਨੇ ਆਪਣੇ ਲੰਮੇ ਖੰਭ ਵਿਖਾਏ। ਉਹਨੇ ਦੱਸਿਆ ਕਿ ਉਹ ਕੂੰਜ ਨਹੀਂ ਸੀ ਤੇ ਉਹਨੇ ਇੱਕ ਦਾਣਾ ਵੀ ਨਹੀਂ ਚੁਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "stork",
+      "actor": "stork",
+      "pa": "ਮੈਨੂੰ ਛੱਡ ਦਿਓ ਜੀ। ਮੇਰੀ ਗ਼ਲਤੀ ਤਾਂ ਬੱਸ ਏਨੀ ਸੀ ਕਿ ਮੈਂ ਇਹਨਾਂ ਨਾਲ ਆ ਗਿਆ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਿਸਾਨ ਨੇ ਜਾਲ ਖੋਲ੍ਹਦਿਆਂ ਉਹਨੂੰ ਸੰਗਤ ਚੁਣਨ ਦੀ ਸਲਾਹ ਦਿੱਤੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਲੋਕ ਤੁਹਾਡੇ ਸਾਥੀਆਂ ਦੇ ਕੰਮ ਵੇਖ ਕੇ ਤੁਹਾਡੇ ਬਾਰੇ ਵੀ ਰਾਏ ਬਣਾ ਲੈਂਦੇ ਹਨ।"
+    }
+  }
+}

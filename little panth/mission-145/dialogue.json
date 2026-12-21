@@ -1,0 +1,179 @@
+{
+  "mission": 145,
+  "title": "ਤਾਰੇ ਪੜ੍ਹਨ ਵਾਲਾ",
+  "englishTitle": "The Astrologer",
+  "score": "orchard",
+  "source": {
+    "title": "The Astrologer",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/100.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "harpreet": "Man",
+    "friend": "Friend"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Stars",
+      "review": "Check framing and movement during stars.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Path",
+      "review": "Check framing and movement during path.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Ditch",
+      "review": "Check framing and movement during ditch.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Call",
+      "review": "Check framing and movement during call.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Rescue",
+      "review": "Check framing and movement during rescue.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Lantern",
+      "review": "Check framing and movement during lantern.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਦੂਰ ਦੀ ਸੋਚਦਿਆਂ ਆਪਣੇ ਅਗਲੇ ਕਦਮ ਦਾ ਧਿਆਨ ਵੀ ਰੱਖੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਬੰਦਾ ਹਰ ਰਾਤ ਅਸਮਾਨ ਵੱਲ ਤੱਕਦਾ ਤੁਰਿਆ ਜਾਂਦਾ ਸੀ। ਉਹਦਾ ਕਹਿਣਾ ਸੀ ਕਿ ਤਾਰਿਆਂ ਵਿੱਚ ਆਉਣ ਵਾਲੇ ਸਮੇਂ ਦੀਆਂ ਗੱਲਾਂ ਲਿਖੀਆਂ ਨੇ।"
+    },
+    "s1-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਔਹ ਚਮਕਦੇ ਤਾਰੇ ਕੋਲ ਇੱਕ ਹੋਰ ਤਾਰਾ ਦਿਸਦਾ ਏ। ਵੇਖਾਂ ਅੱਜ ਇਹ ਮੈਨੂੰ ਕਿਹੜੀ ਖ਼ਬਰ ਦਿੰਦੇ ਨੇ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": " ਚੰਦ ਬੱਦਲ ਪਿੱਛੇ ਲੁਕ ਗਿਆ ਪਰ ਉਹਦੀਆਂ ਅੱਖਾਂ ਉੱਪਰ ਹੀ ਟਿਕੀਆਂ ਰਹੀਆਂ।"
+    },
+    "s2-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਜੇ ਇਹ ਤਿੰਨੇ ਤਾਰੇ ਇੱਕ ਸਿੱਧੀ ਲਕੀਰ ਵਿੱਚ ਆ ਜਾਣ ਤਾਂ ਸ਼ਾਇਦ ਕੱਲ੍ਹ ਮੀਂਹ ਪਵੇਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਹ ਵਿੱਚ ਇੱਕ ਡੂੰਘਾ ਟੋਆ ਸੀ। ਅਗਲਾ ਪੈਰ ਧਰਦਿਆਂ ਉਹਨੂੰ ਹੇਠਾਂ ਧਰਤੀ ਨਾ ਮਿਲੀ। ਉਹ ਸਿੱਧਾ ਟੋਏ ਵਿੱਚ ਜਾ ਡਿੱਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਓਏ ਕੋਈ ਹੈ! ਮੈਨੂੰ ਬਾਹਰ ਕੱਢੋ! ਇੱਥੇ ਤਾਂ ਗੋਡਿਆਂ ਤੱਕ ਪਾਣੀ ਏ ਤੇ ਕੰਧਾਂ ਬੜੀਆਂ ਤਿਲਕਣੀਆਂ ਨੇ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲਾਗੇ ਰਹਿੰਦਾ ਇੱਕ ਬੰਦਾ ਲਾਲਟੈਣ ਲੈ ਕੇ ਆਇਆ। ਉਹਨੇ ਹੇਠਾਂ ਚਾਨਣ ਕੀਤਾ ਤਾਂ ਤਾਰਿਆਂ ਵਾਲਾ ਬੰਦਾ ਚਿੱਕੜ ਵਿੱਚ ਖੜ੍ਹਾ ਸੀ।"
+    },
+    "s4-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਤੂੰ ਤਾਂ ਪਿੰਡ ਦੇ ਸਾਰਿਆਂ ਨੂੰ ਅੱਗੇ ਆਉਣ ਵਾਲੀਆਂ ਗੱਲਾਂ ਦੱਸਦਾ ਏਂ। ਤੈਨੂੰ ਆਪਣੇ ਅੱਗੇ ਟੋਆ ਨਹੀਂ ਦਿਸਿਆ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਹਗੀਰ ਨੇ ਰੱਸੀ ਹੇਠਾਂ ਲਮਕਾਈ। ਦੋਹਾਂ ਨੇ ਰਲ ਕੇ ਜ਼ੋਰ ਲਾਇਆ ਤੇ ਭਿੱਜਿਆ ਹੋਇਆ ਬੰਦਾ ਬਾਹਰ ਆ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਅੱਜ ਤਾਂ ਮੈਨੂੰ ਅਸਮਾਨ ਦੇ ਹਜ਼ਾਰਾਂ ਤਾਰਿਆਂ ਨਾਲੋਂ ਤੇਰੀ ਇੱਕ ਛੋਟੀ ਲਾਲਟੈਣ ਨੇ ਵੱਧ ਚਾਨਣ ਦਿੱਤਾ ਏ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੁੜਦਿਆਂ ਉਹਨੇ ਨਜ਼ਰ ਰਾਹ ਉੱਤੇ ਰੱਖੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਦੂਰ ਦੀ ਸੋਚਦਿਆਂ ਆਪਣੇ ਅਗਲੇ ਕਦਮ ਦਾ ਧਿਆਨ ਵੀ ਰੱਖੋ।"
+    }
+  }
+}

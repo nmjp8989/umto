@@ -1,0 +1,180 @@
+{
+  "mission": 124,
+  "title": "ਚਿਨਾਰ ਦਾ ਰੁੱਖ",
+  "englishTitle": "The Plane Tree",
+  "score": "orchard",
+  "source": {
+    "title": "The Plane Tree",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/009.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "harpreet": "Man",
+    "friend": "Friend",
+    "oak": "Tree"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Hot road",
+      "review": "Check framing and movement during hot road.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Shade crossing",
+      "review": "Check framing and movement during shade crossing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Fan",
+      "review": "Check framing and movement during fan.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "No fruit",
+      "review": "Check framing and movement during no fruit.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Leaves speak",
+      "review": "Check framing and movement during leaves speak.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Gratitude",
+      "review": "Check framing and movement during gratitude.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਜਿਹੜੀ ਸਹੂਲਤ ਬਿਨਾਂ ਮੰਗਿਆਂ ਮਿਲੇ ਉਹਦੀ ਕਦਰ ਕਰਨੀ ਨਾ ਭੁੱਲੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਾੜ੍ਹ ਦੀ ਦੁਪਹਿਰ ਸੀ। ਦੋ ਰਾਹੀ ਲੰਮੀ ਸੜਕ ਉੱਤੇ ਤੁਰੇ ਜਾ ਰਹੇ ਸਨ। ਧੁੱਪ ਨਾਲ ਮਿੱਟੀ ਵੀ ਤਪ ਰਹੀ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਮੇਰੀ ਜੁੱਤੀ ਵਿੱਚੋਂ ਵੀ ਸੇਕ ਲੰਘਦਾ ਏ। "
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੋੜ ਮੁੜਦਿਆਂ ਹੀ ਚਿਨਾਰ ਦਾ ਇੱਕ ਵੱਡਾ ਰੁੱਖ ਦਿਸਿਆ। ਉਹਦੀਆਂ ਸੰਘਣੀਆਂ ਟਾਹਣੀਆਂ ਨੇ ਅੱਧਾ ਰਾਹ ਛਾਂ ਨਾਲ ਢਕਿਆ ਹੋਇਆ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਆ ਜਾ! ਆਪਣੀ ਗੱਠੜੀ ਇੱਥੇ ਰੱਖ ਦੇ। ਵੇਖੀਂ ਧੁੱਪ ਵਿੱਚੋਂ ਛਾਂ ਵਿੱਚ ਪੈਰ ਰੱਖਦਿਆਂ ਹੀ ਕਿੰਨਾ ਫ਼ਰਕ ਪੈਂਦਾ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਹਾਂ ਨੇ ਰੁੱਖ ਹੇਠਾਂ ਸਾਹ ਲਿਆ। ਹਵਾ ਚੱਲੀ ਤਾਂ ਚੌੜੇ ਪੱਤੇ ਪੱਖਿਆਂ ਵਾਂਗ ਝੁੱਲਣ ਲੱਗੇ। ਇੱਕ ਰਾਹੀ ਉੱਪਰ ਤੱਕਣ ਲੱਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਏਨਾ ਵੱਡਾ ਰੁੱਖ ਏ। ਕਿਤੇ ਕੋਈ ਅੰਬ ਕੋਈ ਬੇਰ ਕੋਈ ਖਾਣ ਵਾਲਾ ਫਲ ਤਾਂ ਲੱਭਦਾ ਹੀ ਨਹੀਂ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੂਜੇ ਨੇ ਵੀ ਟਾਹਣੀਆਂ ਵੱਲ ਅੱਖਾਂ ਗੱਡ ਲਈਆਂ। ਸੱਜੇ ਵੇਖਿਆ ਖੱਬੇ ਵੇਖਿਆ। ਹਰ ਪਾਸੇ ਬੱਸ ਹਰੇ ਪੱਤੇ ਹੀ ਪੱਤੇ ਸਨ।"
+    },
+    "s4-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਠੀਕ ਕਹਿੰਦਾ ਏਂ ਮਿੱਤਰਾ। ਏਨੀ ਸਾਰੀ ਥਾਂ ਮੱਲੀ ਬੈਠਾ ਏ ਪਰ ਸਾਡੇ ਕਿਸ ਕੰਮ ਆਇਆ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਚਾਨਕ ਪੱਤਿਆਂ ਵਿੱਚੋਂ ਸਰਸਰਾਹਟ ਸੁਣੀ। ਚਿਨਾਰ ਨੇ ਆਪਣੀ ਇੱਕ ਟਾਹਣੀ ਹੌਲੀ ਜਿਹੀ ਉੱਪਰ ਚੁੱਕੀ। ਧੁੱਪ ਸਿੱਧੀ ਰਾਹੀਆਂ ਦੇ ਮੂੰਹ ਉੱਤੇ ਪਈ।"
+    },
+    "s5-2": {
+      "speaker": "oak",
+      "actor": "tree",
+      "pa": "ਮੇਰੀ ਛਾਂ ਵਿੱਚ ਬੈਠ ਕੇ ਮੈਨੂੰ ਹੀ ਬੇਕਾਰ ਆਖ ਰਹੇ ਓ? ਹੁਣ ਦੱਸੋ ਕਿਹੋ ਜਿਹੀ ਲੱਗੀ ਧੁੱਪ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਹਾਂ ਨੇ ਸ਼ਰਮਿੰਦੇ ਹੋ ਕੇ ਰੁੱਖ ਦਾ ਧੰਨਵਾਦ ਕੀਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਜਿਹੜੀ ਸਹੂਲਤ ਬਿਨਾਂ ਮੰਗਿਆਂ ਮਿਲੇ ਉਹਦੀ ਕਦਰ ਕਰਨੀ ਨਾ ਭੁੱਲੋ।"
+    }
+  }
+}

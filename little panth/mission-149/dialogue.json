@@ -1,0 +1,180 @@
+{
+  "mission": 149,
+  "title": "ਕੰਜੂਸ ਤੇ ਸੋਨਾ",
+  "englishTitle": "The Miser",
+  "score": "orchard",
+  "source": {
+    "title": "The Miser",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/112.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "elder": "Elder",
+    "harpreet": "Man",
+    "friend": "Friend"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Coins",
+      "review": "Check framing and movement during coins.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Bury",
+      "review": "Check framing and movement during bury.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Count",
+      "review": "Check framing and movement during count.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Theft",
+      "review": "Check framing and movement during theft.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Empty pit",
+      "review": "Check framing and movement during empty pit.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Stone",
+      "review": "Check framing and movement during stone.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਦੌਲਤ ਦੀ ਅਸਲ ਕੀਮਤ ਉਹਦੇ ਚੰਗੇ ਇਸਤੇਮਾਲ ਵਿੱਚ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਕੰਜੂਸ ਬੰਦੇ ਕੋਲ ਸੋਨੇ ਦੇ ਸਿੱਕਿਆਂ ਦੀ ਥੈਲੀ ਸੀ। ਉਹ ਨਾ ਆਪ ਕੁਝ ਖ਼ਰੀਦਦਾ ਸੀ ਤੇ ਨਾ ਕਿਸੇ ਦੇ ਕੰਮ ਆਉਂਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਇਹ ਸਿੱਕੇ ਮੇਰੀਆਂ ਅੱਖਾਂ ਤੋਂ ਦੂਰ ਰੱਖਣੇ ਵੀ ਔਖੇ ਨੇ। "
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਤ ਨੂੰ ਉਹ ਬਾਗ਼ ਵਿੱਚ ਗਿਆ। ਇੱਕ ਰੁੱਖ ਹੇਠਾਂ ਟੋਆ ਪੁੱਟਿਆ। ਥੈਲੀ ਅੰਦਰ ਰੱਖੀ ਤੇ ਉੱਪਰ ਮਿੱਟੀ ਪਾ ਕੇ ਪੱਤੇ ਵਿਛਾ ਦਿੱਤੇ।"
+    },
+    "s2-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਆਹ ਪੱਥਰ ਨਿਸ਼ਾਨੀ ਲਈ ਰੱਖ ਦਿੰਦਾ ਹਾਂ। ਸਵੇਰੇ ਉੱਠ ਕੇ ਵੇਖ ਲਵਾਂਗਾ ਕਿ ਸਭ ਠੀਕ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਰ ਸਵੇਰ ਉਹ ਮਿੱਟੀ ਹਟਾ ਕੇ ਸਿੱਕੇ ਗਿਣਦਾ। ਫੇਰ ਉਹਨਾਂ ਨੂੰ ਉਸੇ ਥਾਂ ਦੱਬ ਦਿੰਦਾ। ਇੱਕ ਦਿਨ ਕਿਸੇ ਨੇ ਉਹਨੂੰ ਵੇਖ ਲਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਇਹ ਬਜ਼ੁਰਗ ਰੋਜ਼ ਇੱਕੋ ਰੁੱਖ ਹੇਠਾਂ ਕੀ ਗਿਣਦਾ ਏ? ਅੱਜ ਰਾਤ ਜਾ ਕੇ ਵੇਖਾਂਗਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਨੇਰਾ ਹੋਇਆ ਤਾਂ ਚੋਰ ਆਇਆ ਤੇ ਥੈਲੀ ਲੈ ਗਿਆ। ਸਵੇਰੇ ਕੰਜੂਸ ਨੂੰ ਖਾਲੀ ਟੋਆ ਮਿਲਿਆ। ਉਹ ਉੱਚੀ ਉੱਚੀ ਰੋਣ ਲੱਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਮੇਰੀ ਸਾਰੀ ਦੌਲਤ ਚਲੀ ਗਈ! ਹੁਣ ਮੈਂ ਹਰ ਸਵੇਰ ਇੱਥੇ ਆ ਕੇ ਕੀ ਵੇਖਿਆ ਕਰਾਂਗਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਗੁਆਂਢੀ ਨੇ ਪੁੱਛਿਆ ਕਿ ਉਹਨੇ ਸਿੱਕਿਆਂ ਨਾਲ ਕੀ ਖ਼ਰੀਦਣਾ ਸੀ। ਕੰਜੂਸ ਬੋਲਿਆ ਕਿ ਖ਼ਰਚਣ ਦਾ ਤਾਂ ਕਦੇ ਸੋਚਿਆ ਹੀ ਨਹੀਂ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਫੇਰ ਆਹ ਪੱਥਰ ਟੋਏ ਵਿੱਚ ਰੱਖ ਲੈ। ਜੇ ਬੱਸ ਵੇਖਣਾ ਹੀ ਸੀ ਤਾਂ ਇਹ ਵੀ ਉਹੀ ਕੰਮ ਕਰੇਗਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਜ਼ੁਰਗ ਚੁੱਪਚਾਪ ਪੱਥਰ ਵੱਲ ਵੇਖਦਾ ਰਿਹਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਦੌਲਤ ਦੀ ਅਸਲ ਕੀਮਤ ਉਹਦੇ ਚੰਗੇ ਇਸਤੇਮਾਲ ਵਿੱਚ ਹੈ।"
+    }
+  }
+}

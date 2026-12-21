@@ -1,0 +1,179 @@
+{
+  "mission": 134,
+  "title": "ਦੋ ਰਾਹੀ ਤੇ ਬਟੂਆ",
+  "englishTitle": "The Travelers and the Purse",
+  "score": "orchard",
+  "source": {
+    "title": "The Travelers and the Purse",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/046.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "friend": "Friend",
+    "harpreet": "Man"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Path",
+      "review": "Check framing and movement during path.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Purse glints",
+      "review": "Check framing and movement during purse glints.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "My gold",
+      "review": "Check framing and movement during my gold.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Owner calls",
+      "review": "Check framing and movement during owner calls.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Our trouble",
+      "review": "Check framing and movement during our trouble.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Return",
+      "review": "Check framing and movement during return.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਸੁਖ ਇਕੱਲੇ ਰੱਖ ਕੇ ਦੁੱਖ ਵੰਡਣ ਦੀ ਆਸ ਨਹੀਂ ਕਰਨੀ ਚਾਹੀਦੀ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋ ਸਾਥੀ ਮੇਲੇ ਨੂੰ ਜਾ ਰਹੇ ਸਨ। ਇੱਕ ਕੋਲ ਪਾਣੀ ਸੀ ਤੇ ਦੂਜੇ ਕੋਲ ਰੋਟੀਆਂ। ਦੋਵੇਂ ਰਾਹ ਵਿੱਚ ਵੰਡ ਕੇ ਖਾਂਦੇ ਪੀਂਦੇ ਗਏ।"
+    },
+    "s1-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਅੱਧੀ ਰੋਟੀ ਤੇਰੀ ਅੱਧੀ ਮੇਰੀ। ਰਲ ਕੇ ਤੁਰੀਏ ਤਾਂ ਲੰਮਾ ਰਾਹ ਵੀ ਛੇਤੀ ਮੁੱਕ ਜਾਂਦਾ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੋੜ ਉੱਤੇ ਪਹਿਲੇ ਰਾਹੀ ਨੂੰ ਧੂੜ ਵਿੱਚ ਕੋਈ ਚਮਕਦੀ ਚੀਜ਼ ਦਿਸੀ। ਉਹਨੇ ਝੁਕ ਕੇ ਚੁੱਕੀ ਤਾਂ ਸਿੱਕਿਆਂ ਨਾਲ ਭਰਿਆ ਬਟੂਆ ਨਿਕਲਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਵਾਹ ਬਈ ਵਾਹ! ਅੱਜ ਤਾਂ ਮੇਰੀ ਕਿਸਮਤ ਹੀ ਖੁੱਲ੍ਹ ਗਈ। ਮੈਨੂੰ ਕਿੰਨੇ ਸਾਰੇ ਸਿੱਕੇ ਲੱਭੇ ਨੇ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਾਥੀ ਨੇ ਮੁਸਕਰਾ ਕੇ ਬਟੂਏ ਵੱਲ ਤੱਕਿਆ। ਉਹਨੇ ਯਾਦ ਕਰਾਇਆ ਕਿ ਸਵੇਰ ਤੋਂ ਦੋਵੇਂ ਹਰ ਚੀਜ਼ ਸਾਂਝੀ ਕਰਦੇ ਆਏ ਸਨ।"
+    },
+    "s3-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਤੂੰ ਇਹ ਕਿਉਂ ਨਹੀਂ ਆਖਦਾ ਕਿ ਸਾਨੂੰ ਬਟੂਆ ਲੱਭਿਆ ਏ? "
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਹਿਲੇ ਨੇ ਬਟੂਆ ਕੱਸ ਕੇ ਫੜ ਲਿਆ। ਉਹਨੇ ਕਿਹਾ ਕਿ ਜਿਹਦੀ ਨਜ਼ਰ ਪਹਿਲਾਂ ਪਈ ਸੀ ਬਟੂਆ ਵੀ ਉਹਦਾ ਹੀ ਸੀ।"
+    },
+    "s4-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਇਹ ਮੇਰਾ ਬਟੂਆ ਏ! ਤੂੰ ਤਾਂ ਓਧਰ ਰੁੱਖ ਵੱਲ ਵੇਖਦਾ ਪਿਆ ਸੈਂ। ਤੈਨੂੰ ਕੀ ਪਤਾ ਸੀ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਿੱਛੋਂ ਇੱਕ ਬਜ਼ੁਰਗ ਬਟੂਆ ਲੱਭਦਾ ਆਇਆ। ਉਹਨੇ ਉੱਚੀ ਆਵਾਜ਼ ਮਾਰੀ। ਪਹਿਲਾ ਘਬਰਾ ਕੇ ਬੋਲਿਆ ਕਿ ਹੁਣ ਆਪਾਂ ਫਸ ਗਏ।"
+    },
+    "s5-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਪਹਿਲਾਂ ਤਾਂ ਤੂੰ ਮੇਰਾ ਮੇਰਾ ਆਖਦਾ ਸੈਂ। ਮੁਸੀਬਤ ਵੇਖ ਕੇ ਅਚਾਨਕ ਆਪਾਂ ਦੋਵੇਂ ਕਿਵੇਂ ਹੋ ਗਏ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਹਿਲੇ ਨੇ ਬਟੂਆ ਉਹਦੇ ਅਸਲੀ ਮਾਲਕ ਨੂੰ ਮੋੜ ਦਿੱਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਸੁਖ ਇਕੱਲੇ ਰੱਖ ਕੇ ਦੁੱਖ ਵੰਡਣ ਦੀ ਆਸ ਨਹੀਂ ਕਰਨੀ ਚਾਹੀਦੀ।"
+    }
+  }
+}

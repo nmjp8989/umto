@@ -1,0 +1,181 @@
+{
+  "mission": 135,
+  "title": "ਬੱਚੇ ਤੇ ਡੱਡੂ",
+  "englishTitle": "The Boys and the Frogs",
+  "score": "orchard",
+  "source": {
+    "title": "The Boys and the Frogs",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/051.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "boy": "Boy",
+    "girl": "Girl",
+    "child-crab": "Small",
+    "frog": "Frog"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Pool",
+      "review": "Check framing and movement during pool.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Skip",
+      "review": "Check framing and movement during skip.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Ripples",
+      "review": "Check framing and movement during ripples.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Near miss",
+      "review": "Check framing and movement during near miss.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Frog appeals",
+      "review": "Check framing and movement during frog appeals.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Stone lowered",
+      "review": "Check framing and movement during stone lowered.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਧਿਆਨ ਰੱਖੋ ਕਿ ਤੁਹਾਡੀ ਖੇਡ ਕਿਸੇ ਹੋਰ ਲਈ ਮੁਸੀਬਤ ਨਾ ਬਣੇ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਕੂਲ ਤੋਂ ਘਰ ਮੁੜਦੇ ਦੋ ਬੱਚੇ ਛੱਪੜ ਕੋਲ ਰੁਕ ਗਏ। ਕਿਨਾਰੇ ਉੱਤੇ ਚਪਟੇ ਪੱਥਰ ਧੁੱਪ ਵਿੱਚ ਚਮਕ ਰਹੇ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "boy",
+      "actor": "boy",
+      "pa": "ਵੇਖ ਮੇਰੇ ਹੱਥ ਵਿੱਚ ਕਿੰਨਾ ਪਤਲਾ ਪੱਥਰ ਏ। ਇਹ ਪਾਣੀ ਉੱਤੇ ਛਾਲਾਂ ਮਾਰਦਾ ਦੂਜੇ ਪਾਸੇ ਜਾ ਸਕਦਾ ਏ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੁੰਡੇ ਨੇ ਪੱਥਰ ਸੁੱਟਿਆ। ਪਾਣੀ ਉੱਤੇ ਟੱਪ ਟੱਪ ਦੀ ਆਵਾਜ਼ ਆਈ। ਇੱਕ ਦੋ ਤਿੰਨ!"
+    },
+    "s2-2": {
+      "speaker": "girl",
+      "actor": "girl",
+      "pa": "ਤਿੰਨ ਛਾਲਾਂ! ਮੈਨੂੰ ਤਾਂ ਲੱਗਿਆ ਸੀ ਪਹਿਲੀ ਵਾਰੀ ਹੀ ਡੁੱਬ ਜਾਵੇਗਾ। ਚੱਲ ਹੁਣ ਮੇਰੀ ਵਾਰੀ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੂਜਾ ਪੱਥਰ ਪੱਤਿਆਂ ਕੋਲ ਡਿੱਗਿਆ। ਲਹਿਰਾਂ ਨਾਲ ਇੱਕ ਪੱਤਾ ਉਲਟ ਗਿਆ। ਹੇਠੋਂ ਨਿੱਕਾ ਜਿਹਾ ਡੱਡੂ ਘਬਰਾ ਕੇ ਬਾਹਰ ਨਿਕਲਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "child-crab",
+      "actor": "small",
+      "pa": "ਮਾਂ ਮੈਨੂੰ ਲੁਕਣ ਲਈ ਥਾਂ ਨਹੀਂ ਲੱਭਦੀ! ਜਿੱਧਰ ਵੀ ਤੈਰਦਾ ਹਾਂ ਉੱਧਰ ਹੀ ਪੱਥਰ ਆ ਡਿੱਗਦਾ ਏ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਚਿਆਂ ਨੇ ਪਾਣੀ ਵਿੱਚ ਹਲਚਲ ਵੇਖੀ। ਮੁੰਡੇ ਨੇ ਇੱਕ ਹੋਰ ਪੱਥਰ ਚੁੱਕਿਆ। ਇੰਨੇ ਨੂੰ ਵੱਡਾ ਡੱਡੂ ਪੱਤੇ ਉੱਤੇ ਚੜ੍ਹ ਆਇਆ।"
+    },
+    "s4-2": {
+      "speaker": "frog",
+      "actor": "frog",
+      "pa": "ਬੱਚਿਓ ਰੁਕ ਜਾਓ! ਤੁਹਾਨੂੰ ਉੱਪਰੋਂ ਬੱਸ ਪਾਣੀ ਦਿਸਦਾ ਏ। ਥੱਲੇ ਸਾਡੇ ਨਿੱਕੇ ਨਿੱਕੇ ਬੱਚੇ ਖੇਡ ਰਹੇ ਨੇ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੁੰਡੇ ਦਾ ਹੱਥ ਹਵਾ ਵਿੱਚ ਰੁਕ ਗਿਆ। ਉਹਨੇ ਪੱਤੇ ਹੇਠੋਂ ਦੋ ਨਿੱਕੀਆਂ ਅੱਖਾਂ ਆਪਣੇ ਵੱਲ ਤੱਕਦੀਆਂ ਵੇਖੀਆਂ।"
+    },
+    "s5-2": {
+      "speaker": "boy",
+      "actor": "boy",
+      "pa": "ਸਾਨੂੰ ਤਾਂ ਬੱਸ ਛਾਲਾਂ ਗਿਣਨ ਦਾ ਚਾਅ ਸੀ। ਤੁਹਾਨੂੰ ਸੱਟ ਲੱਗ ਸਕਦੀ ਏ ਇਹ ਅਸੀਂ ਸੋਚਿਆ ਹੀ ਨਹੀਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਹਾਂ ਨੇ ਪੱਥਰ ਰੱਖ ਦਿੱਤੇ ਤੇ ਕਿਨਾਰੇ ਬੈਠ ਕੇ ਡੱਡੂਆਂ ਦੀਆਂ ਛਾਲਾਂ ਗਿਣੀਆਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਧਿਆਨ ਰੱਖੋ ਕਿ ਤੁਹਾਡੀ ਖੇਡ ਕਿਸੇ ਹੋਰ ਲਈ ਮੁਸੀਬਤ ਨਾ ਬਣੇ।"
+    }
+  }
+}

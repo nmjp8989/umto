@@ -1,0 +1,180 @@
+{
+  "mission": 144,
+  "title": "ਆਜੜੀ ਤੇ ਜੰਗਲੀ ਬੱਕਰੀਆਂ",
+  "englishTitle": "The Goatherd and the Wild Goats",
+  "score": "orchard",
+  "source": {
+    "title": "The Goatherd and the Wild Goats",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/096.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "farmer": "Farmer",
+    "goat": "Goat",
+    "camel": "Guest"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Storm",
+      "review": "Check framing and movement during storm.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Shelter",
+      "review": "Check framing and movement during shelter.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Unequal hay",
+      "review": "Check framing and movement during unequal hay.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Old friend",
+      "review": "Check framing and movement during old friend.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Departure",
+      "review": "Check framing and movement during departure.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Answer",
+      "review": "Check framing and movement during answer.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਨਵੇਂ ਦੋਸਤ ਬਣਾਉਂਦਿਆਂ ਪੁਰਾਣੇ ਸਾਥੀਆਂ ਨੂੰ ਨਾ ਭੁੱਲੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": " ਆਜੜੀ ਆਪਣੀਆਂ ਬੱਕਰੀਆਂ ਲੈ ਕੇ ਪਹਾੜੀ ਤੋਂ ਹੇਠਾਂ ਉਤਰ ਰਿਹਾ ਸੀ। ਅਚਾਨਕ ਮੀਂਹ ਪੈਣ ਲੱਗ ਪਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਛੇਤੀ ਚੱਲੋ! ਔਹ ਚੱਟਾਨ ਹੇਠਾਂ ਵੱਡੀ ਗੁਫ਼ਾ ਏ। ਆਪਾਂ ਸਾਰੇ ਉੱਥੇ ਰਾਤ ਕੱਟ ਲਵਾਂਗੇ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੁਫ਼ਾ ਵਿੱਚ ਕੁਝ ਜੰਗਲੀ ਬੱਕਰੀਆਂ ਪਹਿਲਾਂ ਹੀ ਖੜ੍ਹੀਆਂ ਸਨ। ਉਹਨਾਂ ਦੇ ਲੰਮੇ ਸਿੰਗ ਤੇ ਚਮਕਦਾਰ ਵਾਲ ਵੇਖ ਕੇ ਆਜੜੀ ਖ਼ੁਸ਼ ਹੋ ਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਜੇ ਇਹ ਵੀ ਮੇਰੇ ਇੱਜੜ ਵਿੱਚ ਰਲ ਜਾਣ ਤਾਂ ਮੇਰੀਆਂ ਬੱਕਰੀਆਂ ਦੀ ਗਿਣਤੀ ਦੁੱਗਣੀ ਹੋ ਜਾਵੇ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਸੁੱਕੇ ਘਾਹ ਦੀ ਪੰਡ ਖੋਲ੍ਹੀ। ਆਪਣੀਆਂ ਬੱਕਰੀਆਂ ਨੂੰ ਥੋੜ੍ਹਾ ਜਿਹਾ ਘਾਹ ਦਿੱਤਾ ਤੇ ਵੱਡੀ ਢੇਰੀ ਨਵੀਆਂ ਅੱਗੇ ਰੱਖ ਦਿੱਤੀ।"
+    },
+    "s3-2": {
+      "speaker": "goat",
+      "actor": "goat",
+      "pa": "ਅਸੀਂ ਤਾਂ ਸਵੇਰ ਤੋਂ ਤੇਰੇ ਨਾਲ ਤੁਰੀਆਂ ਆ ਰਹੀਆਂ ਹਾਂ। ਸਾਨੂੰ ਵੀ ਭੁੱਖ ਲੱਗੀ ਏ। ਸਾਡਾ ਹਿੱਸਾ ਕਿੱਥੇ ਗਿਆ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਆਜੜੀ ਨੇ ਉਹਨਾਂ ਦੀ ਗੱਲ ਵੱਲ ਧਿਆਨ ਨਾ ਦਿੱਤਾ। ਉਹ ਸਾਰੀ ਰਾਤ ਜੰਗਲੀ ਬੱਕਰੀਆਂ ਅੱਗੇ ਘਾਹ ਰੱਖਦਾ ਰਿਹਾ।"
+    },
+    "s4-2": {
+      "speaker": "camel",
+      "actor": "guest",
+      "pa": "ਅਸੀਂ ਇੱਥੇ ਇੱਕ ਰਾਤ ਦੇ ਮਹਿਮਾਨ ਹਾਂ। ਤੇਰੀਆਂ ਪੁਰਾਣੀਆਂ ਸਾਥਣਾਂ ਤਾਂ ਸਾਰੀ ਰਾਤ ਭੁੱਖੀਆਂ ਹੀ ਖੜ੍ਹੀਆਂ ਰਹੀਆਂ ਨੇ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਵੇਰੇ ਮੀਂਹ ਰੁਕਿਆ ਤਾਂ ਜੰਗਲੀ ਬੱਕਰੀਆਂ ਪਹਾੜੀ ਵੱਲ ਮੁੜ ਪਈਆਂ। ਆਜੜੀ ਨੇ ਉਹਨਾਂ ਨੂੰ ਨਾਲ ਤੁਰਨ ਲਈ ਆਵਾਜ਼ ਮਾਰੀ।"
+    },
+    "s5-2": {
+      "speaker": "camel",
+      "actor": "guest",
+      "pa": "ਕੱਲ੍ਹ ਹੋਰ ਨਵੀਆਂ ਆ ਗਈਆਂ ਤਾਂ ਤੂੰ ਸਾਡਾ ਹਿੱਸਾ ਵੀ ਖੋਹ ਲਵੇਂਗਾ। ਅਸੀਂ ਆਪਣੇ ਘਰ ਹੀ ਚੰਗੀਆਂ ਹਾਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਆਜੜੀ ਨੇ ਬਚਿਆ ਘਾਹ ਆਪਣੀਆਂ ਬੱਕਰੀਆਂ ਅੱਗੇ ਰੱਖਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਨਵੇਂ ਦੋਸਤ ਬਣਾਉਂਦਿਆਂ ਪੁਰਾਣੇ ਸਾਥੀਆਂ ਨੂੰ ਨਾ ਭੁੱਲੋ।"
+    }
+  }
+}

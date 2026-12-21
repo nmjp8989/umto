@@ -1,0 +1,181 @@
+{
+  "mission": 155,
+  "title": "ਜੂਪੀਟਰ ਤੇ ਬਾਂਦਰੀ",
+  "englishTitle": "Jupiter and the Monkey",
+  "score": "orchard",
+  "source": {
+    "title": "Jupiter and the Monkey",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/139.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "elder": "Hero",
+    "friend-mouse": "Rabbit",
+    "monkey": "Monkey",
+    "child-crab": "Infant"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Gathering",
+      "review": "Check framing and movement during gathering.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Contest",
+      "review": "Check framing and movement during contest.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Prizes",
+      "review": "Check framing and movement during prizes.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Infant",
+      "review": "Check framing and movement during infant.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Embrace",
+      "review": "Check framing and movement during embrace.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Home",
+      "review": "Check framing and movement during home.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਮਾਂ ਦਾ ਪਿਆਰ ਕਿਸੇ ਮੁਕਾਬਲੇ ਜਾਂ ਇਨਾਮ ਦਾ ਮੁਹਤਾਜ ਨਹੀਂ ਹੁੰਦਾ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜੰਗਲ ਵਿੱਚ ਇੱਕ ਅਨੋਖੇ ਮੇਲੇ ਦਾ ਐਲਾਨ ਹੋਇਆ। ਪੁਰਾਣੀ ਕਹਾਣੀ ਦੇ ਦੇਵਤੇ ਜੂਪੀਟਰ ਨੇ ਸਾਰੇ ਜਾਨਵਰਾਂ ਨੂੰ ਆਪਣੇ ਬੱਚੇ ਲਿਆਉਣ ਲਈ ਆਖਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "elder",
+      "actor": "hero",
+      "pa": "ਅੱਜ ਸਾਰੇ ਬੱਚਿਆਂ ਦਾ ਸੁਆਗਤ ਏ। ਜਿਸ ਬੱਚੇ ਨੂੰ ਸਭ ਤੋਂ ਸੋਹਣਾ ਚੁਣਿਆ ਗਿਆ ਉਹਨੂੰ ਸੁਨਹਿਰੀ ਮੈਡਲ ਮਿਲੇਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖਰਗੋਸ਼ ਨੇ ਆਪਣੇ ਨਰਮ ਕੰਨ ਸਵਾਰੇ। ਨਿੱਕੇ ਮੇਮਣੇ ਨੇ ਛਾਲ ਮਾਰੀ।"
+    },
+    "s2-2": {
+      "speaker": "friend-mouse",
+      "actor": "rabbit",
+      "pa": "ਵੇਖੋ ਮੇਰੇ ਕੰਨਾਂ ਦੇ ਅੰਦਰ ਗੁਲਾਬੀ ਰੰਗ ਕਿੰਨਾ ਸੋਹਣਾ ਲੱਗਦਾ ਏ। ਮੈਂ ਤਾਂ ਮੈਡਲ ਇੱਥੇ ਹੀ ਲਟਕਾਵਾਂਗਾ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੈਦਾਨ ਦੇ ਦੂਜੇ ਪਾਸੇ ਇੱਕ ਬਾਂਦਰੀ ਆਪਣੇ ਬੱਚੇ ਨੂੰ ਲੈ ਕੇ ਆਈ। ਨਿੱਕਾ ਬਾਂਦਰ ਮਾਂ ਪਿੱਛੇ ਲੁਕ ਕੇ ਸਭ ਨੂੰ ਵੇਖ ਰਿਹਾ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "monkey",
+      "actor": "monkey",
+      "pa": "ਆ ਜਾ ਮੇਰੇ ਲਾਲ! ਪਹਿਲਾਂ ਤੂੰ ਮੇਰੇ ਨਾਲ ਤੁਰ। ਜਦੋਂ ਤੇਰਾ ਜੀਅ ਕਰੇ ਉਦੋਂ ਅੱਗੇ ਜਾ ਕੇ ਖੇਡ ਲਵੀਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਚਾ ਬਾਹਰ ਆਇਆ। ਉਹਦੇ ਵਾਲ ਖੜ੍ਹੇ ਸਨ ਤੇ ਕੰਨ ਬਾਹਰ ਨਿਕਲੇ ਹੋਏ ਸਨ। ਕੁਝ ਜਾਨਵਰ ਹੱਸ ਪਏ। ਬੱਚੇ ਨੇ ਮਾਂ ਵੱਲ ਤੱਕਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "child-crab",
+      "actor": "infant",
+      "pa": "ਮਾਂ ਜੇ ਮੈਨੂੰ ਮੈਡਲ ਨਾ ਮਿਲਿਆ ਤਾਂ ਕੀ ਤੈਨੂੰ ਵੀ ਮੇਰੇ ਕੰਨ ਮਾੜੇ ਲੱਗਣਗੇ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਾਂ ਨੇ ਝੱਟ ਬੱਚੇ ਨੂੰ ਬਾਹਾਂ ਵਿੱਚ ਲੈ ਲਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "monkey",
+      "actor": "monkey",
+      "pa": "ਮੇਰੇ ਲਈ ਤਾਂ ਤੂੰ ਦੁਨੀਆ ਦਾ ਸਭ ਤੋਂ ਸੋਹਣਾ ਬੱਚਾ ਏਂ। ਮੇਰੇ ਪਿਆਰ ਲਈ ਤੈਨੂੰ ਕੋਈ ਮੈਡਲ ਨਹੀਂ ਚਾਹੀਦਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਚਾ ਹੱਸ ਕੇ ਮਾਂ ਦੇ ਮੋਢੇ ਉੱਤੇ ਚੜ੍ਹ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਮਾਂ ਦਾ ਪਿਆਰ ਕਿਸੇ ਮੁਕਾਬਲੇ ਜਾਂ ਇਨਾਮ ਦਾ ਮੁਹਤਾਜ ਨਹੀਂ ਹੁੰਦਾ।"
+    }
+  }
+}

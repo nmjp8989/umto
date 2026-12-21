@@ -1,0 +1,179 @@
+{
+  "mission": 137,
+  "title": "ਰੋਡਸ ਦੀ ਲੰਮੀ ਛਾਲ",
+  "englishTitle": "The Leap at Rhodes",
+  "score": "orchard",
+  "source": {
+    "title": "The Leap at Rhodes",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/057.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "harpreet": "Man",
+    "friend": "Friend"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Harbour",
+      "review": "Check framing and movement during harbour.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Boast",
+      "review": "Check framing and movement during boast.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Wide span",
+      "review": "Check framing and movement during wide span.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Challenge",
+      "review": "Check framing and movement during challenge.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Short leap",
+      "review": "Check framing and movement during short leap.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Footprints",
+      "review": "Check framing and movement during footprints.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਵੱਡੀਆਂ ਗੱਲਾਂ ਕਰਨ ਨਾਲੋਂ ਕੰਮ ਕਰ ਕੇ ਵਿਖਾਉਣਾ ਚੰਗਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਮੁੰਦਰ ਪਾਰੋਂ ਇੱਕ ਮੁਸਾਫ਼ਰ ਆਪਣੇ ਪਿੰਡ ਮੁੜਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਮੈਂ ਵੱਡੇ ਵੱਡੇ ਜਹਾਜ਼ ਵੇਖੇ ਨੇ। ਪਰ ਰੋਡਸ ਦੇ ਟਾਪੂ ਉੱਤੇ ਜਿਹੜਾ ਕਮਾਲ ਮੈਂ ਕੀਤਾ ਉਹ ਕਿਸੇ ਨੇ ਨਹੀਂ ਕੀਤਾ ਹੋਣਾ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਸਤ ਨੇ ਪੁੱਛਿਆ ਕਿ ਉੱਥੇ ਅਜਿਹਾ ਕੀ ਹੋਇਆ ਸੀ। ਮੁਸਾਫ਼ਰ ਨੇ ਧਰਤੀ ਉੱਤੇ ਪੈਰ ਨਾਲ ਇੱਕ ਲੰਮੀ ਲਕੀਰ ਖਿੱਚੀ।"
+    },
+    "s2-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਇੱਕ ਦਿਨ ਸਾਰੇ ਖਿਡਾਰੀ ਮੈਦਾਨ ਵਿੱਚ ਇਕੱਠੇ ਹੋਏ। ਮੈਂ ਏਨੀ ਲੰਮੀ ਛਾਲ ਮਾਰੀ ਕਿ ਸਾਰੇ ਮੂੰਹ ਅੱਡ ਕੇ ਵੇਖਦੇ ਰਹਿ ਗਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਇੱਕ ਪੱਥਰ ਆਪਣੇ ਪੈਰਾਂ ਕੋਲ ਰੱਖਿਆ। ਦੂਜੇ ਪੱਥਰ ਲਈ ਉਹ ਕਈ ਕਦਮ ਦੂਰ ਤੱਕ ਤੁਰਦਾ ਹੀ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਐਨੀ ਲੰਮੀ ਛਾਲ? ਇੱਥੋਂ ਤਾਂ ਮੈਨੂੰ ਦੂਜਾ ਪੱਥਰ ਵੀ ਮਸਾਂ ਦਿਸਦਾ ਏ। ਸੱਚੀਂ ਤੂੰ ਉੱਥੇ ਪਹੁੰਚ ਗਿਆ ਸੈਂ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੁਸਾਫ਼ਰ ਨੇ ਛਾਤੀ ਚੌੜੀ ਕੀਤੀ। ਉਹਨੇ ਕਿਹਾ ਕਿ ਜੇ ਕਿਸੇ ਨੂੰ ਸ਼ੱਕ ਸੀ ਤਾਂ ਰੋਡਸ ਦੇ ਲੋਕਾਂ ਤੋਂ ਪੁੱਛ ਸਕਦਾ ਸੀ।"
+    },
+    "s4-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਏਨੀ ਦੂਰ ਜਾਣ ਦੀ ਕੀ ਲੋੜ ਏ? ਇਹੋ ਥਾਂ ਰੋਡਸ ਸਮਝ ਲੈ। ਆਹ ਰਹੇ ਪੱਥਰ ਤੇ ਆਹ ਤੇਰੀਆਂ ਲੱਤਾਂ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੁਸਾਫ਼ਰ ਨੇ ਦੌੜ ਲਾਈ। ਬਾਹਾਂ ਝੁਲਾਈਆਂ ਤੇ ਛਾਲ ਮਾਰ ਦਿੱਤੀ। ਰੇਤ ਵਿੱਚ ਪੈਰਾਂ ਦੇ ਨਿਸ਼ਾਨ ਪਹਿਲੇ ਪੱਥਰ ਕੋਲ ਹੀ ਬਣੇ।"
+    },
+    "s5-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਲੱਗਦਾ ਏ ਅੱਜ ਮੇਰੀਆਂ ਗੱਲਾਂ ਮੇਰੇ ਪੈਰਾਂ ਨਾਲੋਂ ਕਿਤੇ ਵੱਧ ਦੂਰ ਨਿਕਲ ਗਈਆਂ ਨੇ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਸਤ ਨੇ ਹੱਸ ਕੇ ਦੋਵੇਂ ਪੱਥਰ ਚੁੱਕ ਲਏ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਵੱਡੀਆਂ ਗੱਲਾਂ ਕਰਨ ਨਾਲੋਂ ਕੰਮ ਕਰ ਕੇ ਵਿਖਾਉਣਾ ਚੰਗਾ ਹੈ।"
+    }
+  }
+}

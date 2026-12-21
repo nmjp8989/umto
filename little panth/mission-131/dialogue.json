@@ -1,0 +1,180 @@
+{
+  "mission": 131,
+  "title": "ਬਲਦ ਤੇ ਗੱਡੇ ਦੇ ਪਹੀਏ",
+  "englishTitle": "The Oxen and the Wheels",
+  "score": "orchard",
+  "source": {
+    "title": "The Oxen and the Wheels",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/042.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "ox": "Bull",
+    "gnat": "Wheel",
+    "camel": "Team"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Ox team",
+      "review": "Check framing and movement during ox team.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Wheel hub",
+      "review": "Check framing and movement during wheel hub.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Rut",
+      "review": "Check framing and movement during rut.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Squeak",
+      "review": "Check framing and movement during squeak.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Heavy yoke",
+      "review": "Check framing and movement during heavy yoke.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Roll",
+      "review": "Check framing and movement during roll.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਸਭ ਤੋਂ ਉੱਚੀ ਸ਼ਿਕਾਇਤ ਕਰਨ ਵਾਲੇ ਉੱਤੇ ਹੀ ਸਭ ਤੋਂ ਵੱਧ ਭਾਰ ਨਹੀਂ ਹੁੰਦਾ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋ ਬਲਦ ਬੋਰੀਆਂ ਨਾਲ ਭਰਿਆ ਗੱਡਾ ਖਿੱਚ ਰਹੇ ਸਨ। ਉਹਨਾਂ ਦੇ ਮੋਢਿਆਂ ਉੱਤੇ ਪੰਜਾਲੀ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਸਾਥੀ ਆਪਣਾ ਕਦਮ ਮੇਰੇ ਨਾਲ ਮਿਲਾ ਕੇ ਰੱਖੀਂ। ਅੱਗੇ ਚੜ੍ਹਾਈ ਏ ਤੇ ਅੱਜ ਭਾਰ ਵੀ ਬਹੁਤ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੱਡੇ ਦੇ ਦੋਵੇਂ ਪਹੀਏ ਘੁੰਮ ਰਹੇ ਸਨ। ਹਰ ਗੇੜ ਨਾਲ ਧੁਰੇ ਕੋਲੋਂ ਚੀਂ ਚੀਂ ਦੀ ਆਵਾਜ਼ ਆਉਣ ਲੱਗ ਪਈ।"
+    },
+    "s2-2": {
+      "speaker": "gnat",
+      "actor": "wheel",
+      "pa": "ਹਾਏ ਮੇਰੀ ਕਮਰ! ਮੈਂ ਸਵੇਰ ਦਾ ਘੁੰਮਦਾ ਪਿਆ ਹਾਂ। ਕੋਈ ਮੇਰੀ ਵੀ ਤਾਂ ਗੱਲ ਸੁਣ ਲਵੇ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਹ ਵਿੱਚ ਖੱਡਾ ਆਇਆ। ਬਲਦਾਂ ਨੇ ਧੌਣਾਂ ਝੁਕਾ ਕੇ ਜ਼ੋਰ ਲਾਇਆ। ਪਹੀਆ ਖੱਡੇ ਵਿੱਚੋਂ ਨਿਕਲਿਆ ਤਾਂ ਹੋਰ ਉੱਚੀ ਆਵਾਜ਼ ਕਰਨ ਲੱਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "gnat",
+      "actor": "wheel",
+      "pa": "ਆਹ ਵੇਖੋ ਮੇਰੇ ਨਾਲ ਕੀ ਹੋਇਆ! ਪਹਿਲਾਂ ਥੱਲੇ ਡਿੱਗਿਆ ਫੇਰ ਉੱਪਰ ਚੜ੍ਹਿਆ। ਸਾਰੀ ਮੁਸੀਬਤ ਮੇਰੇ ਸਿਰ ਏ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਲਦਾਂ ਦੇ ਮੱਥਿਆਂ ਉੱਤੇ ਪਸੀਨਾ ਚਮਕਣ ਲੱਗਾ। ਉਹਨਾਂ ਨੇ ਫੇਰ ਵੀ ਗੱਡਾ ਰੁਕਣ ਨਾ ਦਿੱਤਾ। ਇੱਕ ਬਲਦ ਨੇ ਕੰਨ ਹਿਲਾਏ।"
+    },
+    "s4-2": {
+      "speaker": "camel",
+      "actor": "team",
+      "pa": "ਸਵੇਰ ਤੋਂ ਰੌਲਾ ਸੁਣਦੇ ਆ ਰਹੇ ਹਾਂ। ਤੈਨੂੰ ਪਤਾ ਵੀ ਏ ਕਿ ਇਹ ਸਾਰਾ ਭਾਰ ਖਿੱਚਦਾ ਕੌਣ ਏ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਹੀਏ ਨੇ ਅੱਗੇ ਤੱਕਿਆ। ਬਲਦਾਂ ਦੇ ਖੁਰ ਮਿੱਟੀ ਵਿੱਚ ਡੂੰਘੇ ਨਿਸ਼ਾਨ ਛੱਡ ਰਹੇ ਸਨ। ਪੰਜਾਲੀ ਮੋਢਿਆਂ ਉੱਤੇ ਕੱਸੀ ਹੋਈ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਤੂੰ ਸਾਡੀਆਂ ਆਵਾਜ਼ਾਂ ਨਹੀਂ ਸੁਣੀਆਂ ਤਾਂ ਕੀ ਹੋਇਆ? ਸਾਡੀ ਮਿਹਨਤ ਤਾਂ ਵੇਖ ਸਕਦਾ ਏਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੱਡਾ ਚੜ੍ਹਾਈ ਲੰਘ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਸਭ ਤੋਂ ਉੱਚੀ ਸ਼ਿਕਾਇਤ ਕਰਨ ਵਾਲੇ ਉੱਤੇ ਹੀ ਸਭ ਤੋਂ ਵੱਧ ਭਾਰ ਨਹੀਂ ਹੁੰਦਾ।"
+    }
+  }
+}

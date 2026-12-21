@@ -1,0 +1,180 @@
+{
+  "mission": 140,
+  "title": "ਕਿਸਾਨ ਤੇ ਕੂੰਜਾਂ",
+  "englishTitle": "The Farmer and the Cranes",
+  "score": "orchard",
+  "source": {
+    "title": "The Farmer and the Cranes",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/088.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "heron": "Crane",
+    "swallow": "Bird",
+    "farmer": "Farmer"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Plant",
+      "review": "Check framing and movement during plant.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Flock lands",
+      "review": "Check framing and movement during flock lands.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Empty sling",
+      "review": "Check framing and movement during empty sling.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Return",
+      "review": "Check framing and movement during return.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Rattle",
+      "review": "Check framing and movement during rattle.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Fly out",
+      "review": "Check framing and movement during fly out.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਖਾਲੀ ਧਮਕੀਆਂ ਨਾਲੋਂ ਸੋਚ ਕੇ ਚੁੱਕਿਆ ਕਦਮ ਵੱਧ ਅਸਰ ਕਰਦਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਿਸਾਨ ਨੇ ਖੇਤ ਵਾਹ ਕੇ ਮਿੱਟੀ ਨਰਮ ਕੀਤੀ। ਉਹ ਮੁੱਠੀ ਵਿੱਚੋਂ ਬੀਜ ਖਿਲਾਰਦਾ ਗਿਆ। ਦੋ ਕੂੰਜਾਂ ਉੱਪਰੋਂ ਸਭ ਕੁਝ ਵੇਖ ਰਹੀਆਂ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "heron",
+      "actor": "crane",
+      "pa": "ਵੇਖ ਕਿੰਨੇ ਦਾਣੇ ਖਿਲਾਰੇ ਨੇ! ਜਿਵੇਂ ਹੀ ਕਿਸਾਨ ਘਰ ਵੱਲ ਤੁਰੇਗਾ ਆਪਾਂ ਹੇਠਾਂ ਉਤਰ ਕੇ ਦਾਅਵਤ ਕਰਾਂਗੀਆਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਿਸਾਨ ਪੈਲੀ ਪਾਰ ਕਰ ਕੇ ਘਰ ਮੁੜਿਆ। ਕੂੰਜਾਂ ਨੇ ਖੰਭ ਖੋਲ੍ਹੇ ਤੇ ਲੰਮੀਆਂ ਲੱਤਾਂ ਅੱਗੇ ਕਰ ਕੇ ਖੇਤ ਵਿੱਚ ਉੱਤਰ ਆਈਆਂ।"
+    },
+    "s2-2": {
+      "speaker": "swallow",
+      "actor": "bird",
+      "pa": "ਤੂੰ ਉਸ ਪਾਸੇ ਤੋਂ ਚੁਗਣਾ ਸ਼ੁਰੂ ਕਰ। "
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਿਸਾਨ ਨੂੰ ਦਾਣੇ ਚੁਗਣ ਦੀ ਆਵਾਜ਼ ਸੁਣੀ। ਉਹ ਮੁੜ ਆਇਆ ਤੇ ਖਾਲੀ ਗੋਪੀਆ ਸਿਰ ਉੱਤੇ ਘੁਮਾ ਕੇ ਉੱਚੀ ਹਾਕ ਮਾਰੀ।"
+    },
+    "s3-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਹੱਟੋ ਬਈ ਹੱਟੋ! ਜੇ ਹੁਣੇ ਸਾਰਾ ਬੀਜ ਖਾ ਲਿਆ ਤਾਂ ਵਾਢੀ ਵੇਲੇ ਮੇਰੇ ਕੋਲ ਕੀ ਬਚੇਗਾ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਹਿਲੀ ਵਾਰੀ ਦੋਵੇਂ ਡਰ ਕੇ ਉੱਡ ਗਈਆਂ। ਅਗਲੀ ਵਾਰੀ ਥੋੜ੍ਹਾ ਜਿਹਾ ਉੱਡ ਕੇ ਫੇਰ ਉਸੇ ਥਾਂ ਉੱਤਰ ਆਈਆਂ।"
+    },
+    "s4-2": {
+      "speaker": "heron",
+      "actor": "crane",
+      "pa": "ਇਹ ਤਾਂ ਖਾਲੀ ਰੱਸੀ ਘੁਮਾਉਂਦਾ ਏ। ਨਾ ਕੋਈ ਚੀਜ਼ ਕੋਲੋਂ ਲੰਘੀ ਨਾ ਖੜਕਾ ਹੋਇਆ। ਆਪਾਂ ਕਿਉਂ ਭੱਜੀਏ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇਸ ਵਾਰੀ ਕਿਸਾਨ ਨੇ ਸਾਰੇ ਖੇਤ ਵਿੱਚ ਚਮਕਦੀਆਂ ਪੱਟੀਆਂ ਬੰਨ੍ਹੀਆਂ। ਡੱਬਿਆਂ ਵਿੱਚ ਕੰਕਰ ਪਾ ਕੇ ਉਹਨਾਂ ਨੂੰ ਵੀ ਡੋਰੀ ਨਾਲ ਜੋੜ ਦਿੱਤਾ।"
+    },
+    "s5-2": {
+      "speaker": "swallow",
+      "actor": "bird",
+      "pa": "ਆਹ ਕੀ ਹੋਇਆ! ਜਿੱਥੇ ਪੈਰ ਰੱਖੀਏ ਉੱਥੇ ਹੀ ਖੜ ਖੜ ਹੋਣ ਲੱਗ ਜਾਂਦੀ ਏ। ਚੱਲ ਨਦੀ ਵੱਲ ਚੱਲੀਏ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਵਾ ਵਗਦੀ ਰਹੀ ਤੇ ਬੀਜ ਸੁਰੱਖਿਅਤ ਰਹੇ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਖਾਲੀ ਧਮਕੀਆਂ ਨਾਲੋਂ ਸੋਚ ਕੇ ਚੁੱਕਿਆ ਕਦਮ ਵੱਧ ਅਸਰ ਕਰਦਾ ਹੈ।"
+    }
+  }
+}

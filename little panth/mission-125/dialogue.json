@@ -1,0 +1,179 @@
+{
+  "mission": 125,
+  "title": "ਮਾਂ ਤੇ ਬਘਿਆੜ",
+  "englishTitle": "The Mother and the Wolf",
+  "score": "orchard",
+  "source": {
+    "title": "The Mother and the Wolf",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/024.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "wolf": "Wolf",
+    "mother": "Mother"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Cottage",
+      "review": "Check framing and movement during cottage.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Crying boy",
+      "review": "Check framing and movement during crying boy.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Wolf waits",
+      "review": "Check framing and movement during wolf waits.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Comfort",
+      "review": "Check framing and movement during comfort.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Dogs arrive",
+      "review": "Check framing and movement during dogs arrive.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Wolf flees",
+      "review": "Check framing and movement during wolf flees.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਹਰ ਸੁਣੀ ਗੱਲ ਨੂੰ ਸੱਚ ਮੰਨਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹਦਾ ਮਤਲਬ ਸਮਝੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਿੰਡ ਦੇ ਅਖੀਰਲੇ ਘਰ ਕੋਲ ਸਵੇਰ ਵੇਲੇ ਇੱਕ ਬਘਿਆੜ ਆਇਆ। ਅੰਦਰੋਂ ਇੱਕ ਬੱਚੇ ਦੇ ਰੋਣ ਦੀ ਆਵਾਜ਼ ਆ ਰਹੀ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਜ਼ਰਾ ਖਿੜਕੀ ਕੋਲ ਜਾ ਕੇ ਸੁਣਾਂ ਅੰਦਰ ਕੀ ਹੋ ਰਿਹਾ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਚੇ ਦੀ ਲੱਕੜ ਵਾਲੀ ਗੱਡੀ ਦਾ ਪਹੀਆ ਲਹਿ ਗਿਆ ਸੀ। ਮਾਂ ਨੇ ਚੁੱਪ ਕਰਾਇਆ ਪਰ ਉਹ ਹੋਰ ਰੋਣ ਲੱਗ ਪਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "mother",
+      "actor": "mother",
+      "pa": "ਹਾਏ ਪੁੱਤਰਾ ਹੁਣ ਚੁੱਪ ਵੀ ਕਰ ਜਾ! ਨਹੀਂ ਤਾਂ ਮੈਂ ਤੈਨੂੰ ਬਾਹਰ ਬਘਿਆੜ ਨੂੰ ਦੇ ਦੇਣਾ ਏ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਾਂ ਨੇ ਤਾਂ ਗੱਲ ਐਵੇਂ ਹੀ ਆਖੀ ਸੀ। ਬਘਿਆੜ ਨੇ ਸੱਚ ਮੰਨ ਲਿਆ। ਉਹ ਬੂਹੇ ਤੋਂ ਥੋੜ੍ਹੀ ਦੂਰ ਬੈਠ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਅੱਜ ਤਾਂ ਭੱਜਣ ਦੀ ਲੋੜ ਹੀ ਨਹੀਂ ਪੈਣੀ। ਬੂਹਾ ਖੁੱਲ੍ਹੇਗਾ ਤੇ ਮਾਂ ਆਪ ਬੱਚੇ ਨੂੰ ਬਾਹਰ ਲੈ ਆਵੇਗੀ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਵੇਰ ਤੋਂ ਦੁਪਹਿਰ ਹੋਈ। ਮਾਂ ਨੇ ਗੱਡੀ ਦਾ ਪਹੀਆ ਜੋੜ ਦਿੱਤਾ। ਬੱਚਾ ਹੱਸਿਆ ਤਾਂ ਮਾਂ ਨੇ ਉਹਨੂੰ ਕੋਲ ਬੁਲਾਇਆ।"
+    },
+    "s4-2": {
+      "speaker": "mother",
+      "actor": "mother",
+      "pa": "ਤੂੰ ਮੇਰਾ ਪਿਆਰਾ ਪੁੱਤਰ ਏਂ। ਜੇ ਕੋਈ ਬਘਿਆੜ ਇੱਧਰ ਆਇਆ ਤਾਂ ਆਪਾਂ ਕੁੱਤਿਆਂ ਨੂੰ ਸੱਦ ਕੇ ਭਜਾ ਦਿਆਂਗੇ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਦੇ ਕੰਨ ਖੜ੍ਹੇ ਹੋ ਗਏ। ਗਲੀ ਵਿੱਚੋਂ ਰਾਖਾ ਕੁੱਤਾ ਮੁੜਿਆ ਤੇ ਬੂਹੇ ਕੋਲ ਬੈਠੇ ਬਘਿਆੜ ਨੂੰ ਵੇਖ ਲਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਸਵੇਰੇ ਤਾਂ ਹੋਰ ਗੱਲ ਹੁੰਦੀ ਸੀ! ਹੁਣ ਮੇਰੀਆਂ ਲੱਤਾਂ ਹੀ ਮੈਨੂੰ ਇੱਥੋਂ ਬਚਾ ਕੇ ਲੈ ਜਾਣਗੀਆਂ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਸਾਰਾ ਦਿਨ ਗੁਆ ਕੇ ਭੁੱਖਾ ਮੁੜਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਹਰ ਸੁਣੀ ਗੱਲ ਨੂੰ ਸੱਚ ਮੰਨਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹਦਾ ਮਤਲਬ ਸਮਝੋ।"
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "mission": 146,
+  "title": "ਆਦਮੀ ਤੇ ਸ਼ੇਰ",
+  "englishTitle": "The Man and the Lion",
+  "score": "orchard",
+  "source": {
+    "title": "The Man and the Lion",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/107.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "harpreet": "Man",
+    "host": "Lion"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Walk",
+      "review": "Check framing and movement during walk.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Dispute",
+      "review": "Check framing and movement during dispute.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Statue",
+      "review": "Check framing and movement during statue.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Proof",
+      "review": "Check framing and movement during proof.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Reverse",
+      "review": "Check framing and movement during reverse.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Two views",
+      "review": "Check framing and movement during two views.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਕਹਾਣੀ ਸੁਣਦਿਆਂ ਇਹ ਵੀ ਸੋਚੋ ਕਿ ਕਹਾਣੀ ਸੁਣਾ ਕੌਣ ਰਿਹਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਆਦਮੀ ਤੇ ਸ਼ੇਰ ਇਕੱਠੇ ਤੁਰਦੇ ਸਨ। ਗੱਲਾਂ ਕਰਦਿਆਂ ਦੋਹਾਂ ਵਿੱਚ ਤਾਕਤ ਦੀ ਬਹਿਸ ਛਿੜ ਗਈ।"
+    },
+    "s1-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਅਸੀਂ ਦਰਿਆਵਾਂ ਉੱਤੇ ਪੁਲ ਬਣਾ ਲੈਂਦੇ ਹਾਂ। ਪਹਾੜਾਂ ਵਿੱਚੋਂ ਰਾਹ ਕੱਢ ਲੈਂਦੇ ਹਾਂ। ਸਾਡੇ ਵਰਗਾ ਤਕੜਾ ਹੋਰ ਕੌਣ ਏ?"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਨੇ ਆਪਣੇ ਪੰਜੇ ਵੱਲ ਤੱਕਿਆ। ਉਹਨੇ ਤਣੇ ਉੱਤੇ ਝਰੀਟਾਂ ਵਿਖਾਈਆਂ।"
+    },
+    "s2-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਮੇਰੀ ਇੱਕ ਦਹਾੜ ਨਾਲ ਸਾਰਾ ਜੰਗਲ ਕੰਬਦਾ ਏ। ਤੂੰ ਬਿਨਾਂ ਕਿਸੇ ਸੰਦ ਤੋਂ ਅਜਿਹੇ ਨਿਸ਼ਾਨ ਬਣਾ ਕੇ ਵਿਖਾ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਹ ਵਿੱਚ ਪੱਥਰ ਦਾ ਇੱਕ ਬੁੱਤ ਆਇਆ। ਬੁੱਤ ਵਿੱਚ ਇੱਕ ਆਦਮੀ ਨੇ ਸ਼ੇਰ ਨੂੰ ਹੇਠਾਂ ਦੱਬਿਆ ਹੋਇਆ ਸੀ। ਰਾਹੀ ਖ਼ੁਸ਼ ਹੋ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਲੈ ਹੁਣ ਤਾਂ ਤੇਰੀਆਂ ਅੱਖਾਂ ਸਾਹਮਣੇ ਸਬੂਤ ਵੀ ਆ ਗਿਆ! ਵੇਖ ਕੌਣ ਉੱਪਰ ਏ ਤੇ ਕੌਣ ਥੱਲੇ ਏ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਨੇ ਬੁੱਤ ਦੇ ਦੁਆਲੇ ਚੱਕਰ ਲਾਇਆ। ਉਹਨੇ ਪੱਥਰ ਉੱਤੇ ਛੈਣੀ ਦੇ ਨਿਸ਼ਾਨ ਵੇਖੇ ਤੇ ਆਦਮੀ ਤੋਂ ਇੱਕ ਗੱਲ ਪੁੱਛੀ।"
+    },
+    "s4-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਪਹਿਲਾਂ ਇਹ ਦੱਸ ਕਿ ਇਹ ਬੁੱਤ ਬਣਾਇਆ ਕਿਹਨੇ ਸੀ? ਕਿਸੇ ਸ਼ੇਰ ਨੇ ਜਾਂ ਤੇਰੇ ਵਰਗੇ ਕਿਸੇ ਆਦਮੀ ਨੇ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਆਦਮੀ ਨੇ ਦੱਸਿਆ ਕਿ ਬੁੱਤ ਪਿੰਡ ਦੇ ਕਾਰੀਗਰ ਨੇ ਬਣਾਇਆ ਸੀ। ਸ਼ੇਰ ਨੇ ਹੱਸ ਕੇ ਰੇਤ ਵਿੱਚ ਆਪਣਾ ਚਿੱਤਰ ਬਣਾਇਆ।"
+    },
+    "s5-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਜੇ ਛੈਣੀ ਮੇਰੇ ਪੰਜੇ ਵਿੱਚ ਹੁੰਦੀ ਤਾਂ ਸ਼ਾਇਦ ਇਸ ਬੁੱਤ ਵਿੱਚ ਸ਼ੇਰ ਉੱਪਰ ਹੁੰਦਾ ਤੇ ਆਦਮੀ ਹੇਠਾਂ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਹਾਂ ਨੇ ਇੱਕੋ ਘਟਨਾ ਦੀਆਂ ਦੋ ਤਸਵੀਰਾਂ ਵੇਖੀਆਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਕਹਾਣੀ ਸੁਣਦਿਆਂ ਇਹ ਵੀ ਸੋਚੋ ਕਿ ਕਹਾਣੀ ਸੁਣਾ ਕੌਣ ਰਿਹਾ ਹੈ।"
+    }
+  }
+}

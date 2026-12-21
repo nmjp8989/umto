@@ -1,0 +1,180 @@
+{
+  "mission": 139,
+  "title": "ਬਘਿਆੜ ਤੇ ਚਰਵਾਹਾ",
+  "englishTitle": "The Wolf and the Shepherd",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Shepherd",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/086.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "farmer": "Farmer",
+    "wolf": "Wolf",
+    "child-crab": "Little"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Distant wolf",
+      "review": "Check framing and movement during distant wolf.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Watch",
+      "review": "Check framing and movement during watch.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Habituation",
+      "review": "Check framing and movement during habituation.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Departure",
+      "review": "Check framing and movement during departure.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Scatter",
+      "review": "Check framing and movement during scatter.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Return",
+      "review": "Check framing and movement during return.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਵੱਡੀ ਜ਼ਿੰਮੇਵਾਰੀ ਸੌਂਪਣ ਤੋਂ ਪਹਿਲਾਂ ਪਰਖੋ ਕਿ ਸਾਥੀ ਭਰੋਸੇ ਦੇ ਯੋਗ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਰ ਸਵੇਰ ਜਦੋਂ ਚਰਵਾਹਾ ਭੇਡਾਂ ਨੂੰ ਚਰਾਉਣ ਲੈ ਜਾਂਦਾ ਇੱਕ ਬਘਿਆੜ ਦੂਰ ਪੱਥਰ ਕੋਲ ਆ ਬੈਠਦਾ।"
+    },
+    "s1-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਅੱਜ ਫੇਰ ਆ ਗਿਆ ਏਂ! ਤੈਨੂੰ ਨੇੜੇ ਨਹੀਂ ਆਉਣ ਦੇਣਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਈ ਦਿਨ ਲੰਘ ਗਏ। ਬਘਿਆੜ ਨੇ ਕਿਸੇ ਭੇਡ ਨੂੰ ਹੱਥ ਨਾ ਲਾਇਆ। ਇੱਕ ਦਿਨ ਉਹ ਇੱਜੜ ਦੇ ਨਾਲ ਨਾਲ ਤੁਰਨ ਲੱਗਾ।"
+    },
+    "s2-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਮੈਂ ਤਾਂ ਆਪਣੇ ਰਾਹ ਤੁਰ ਰਿਹਾ ਹਾਂ। ਤੂੰ ਹਰ ਵਾਰੀ ਮੈਨੂੰ ਵੇਖ ਕੇ ਆਪਣੀ ਲਾਠੀ ਕਿਉਂ ਚੁੱਕ ਲੈਂਦਾ ਏਂ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹੌਲੀ ਹੌਲੀ ਚਰਵਾਹੇ ਦਾ ਡਰ ਦੂਰ ਹੋ ਗਿਆ। ਹੁਣ ਉਹ ਬਘਿਆੜ ਨੂੰ ਵੇਖ ਕੇ ਵੀ ਆਰਾਮ ਨਾਲ ਰੁੱਖ ਹੇਠਾਂ ਬੈਠ ਜਾਂਦਾ।"
+    },
+    "s3-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਜਦੋਂ ਦਾ ਇਹ ਆਇਆ ਏ ਕੋਈ ਹੋਰ ਜਾਨਵਰ ਵੀ ਇੱਧਰ ਨਹੀਂ ਆਇਆ। ਇਹ ਤਾਂ ਮੇਰਾ ਕੰਮ ਸੌਖਾ ਕਰਦਾ ਏ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਦੁਪਹਿਰ ਚਰਵਾਹੇ ਨੂੰ ਪਿੰਡ ਜਾਣਾ ਪੈ ਗਿਆ। ਉਹਨੇ ਇੱਜੜ ਗਿਣਿਆ ਤੇ ਬਘਿਆੜ ਨੂੰ ਕੋਲ ਬੁਲਾ ਕੇ ਇੱਕ ਕੰਮ ਸੌਂਪਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਮੈਂ ਥੋੜ੍ਹੀ ਦੇਰ ਲਈ ਘਰ ਚੱਲਿਆ ਹਾਂ। ਤੂੰ ਭੇਡਾਂ ਦਾ ਧਿਆਨ ਰੱਖੀਂ। ਕੋਈ ਵੀ ਨਦੀ ਵੱਲ ਨਾ ਜਾਵੇ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚਰਵਾਹਾ ਮੋੜ ਮੁੜਿਆ ਹੀ ਸੀ ਕਿ ਬਘਿਆੜ ਭੇਡਾਂ ਪਿੱਛੇ ਦੌੜ ਪਿਆ। ਇੱਜੜ ਖਿੱਲਰ ਗਿਆ। ਛੋਟਾ ਲੇਲਾ ਝਾੜੀਆਂ ਵਿੱਚ ਲੁਕ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "child-crab",
+      "actor": "little",
+      "pa": "ਬਾਕੀ ਭੇਡਾਂ ਕਿੱਥੇ ਗਈਆਂ? ਜਿਹਨੇ ਸਾਡੀ ਰਾਖੀ ਕਰਨੀ ਸੀ ਉਹੀ ਸਾਡੇ ਪਿੱਛੇ ਪੈ ਗਿਆ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚਰਵਾਹਾ ਮੁੜਿਆ ਤਾਂ ਕਈ ਭੇਡਾਂ ਗਾਇਬ ਸਨ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਵੱਡੀ ਜ਼ਿੰਮੇਵਾਰੀ ਸੌਂਪਣ ਤੋਂ ਪਹਿਲਾਂ ਪਰਖੋ ਕਿ ਸਾਥੀ ਭਰੋਸੇ ਦੇ ਯੋਗ ਹੈ।"
+    }
+  }
+}

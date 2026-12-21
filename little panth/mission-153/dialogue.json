@@ -1,0 +1,179 @@
+{
+  "mission": 153,
+  "title": "ਖੋਤਾ ਤੇ ਉਹਦੀ ਛਾਂ",
+  "englishTitle": "The Ass and His Shadow",
+  "score": "orchard",
+  "source": {
+    "title": "The Ass and His Shadow",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/135.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "elder": "Elder",
+    "harpreet": "Man"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Hire",
+      "review": "Check framing and movement during hire.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Heat",
+      "review": "Check framing and movement during heat.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Shadow",
+      "review": "Check framing and movement during shadow.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Dispute",
+      "review": "Check framing and movement during dispute.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Ass leaves",
+      "review": "Check framing and movement during ass leaves.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "No shade",
+      "review": "Check framing and movement during no shade.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਛੋਟੀ ਗੱਲ ਉੱਤੇ ਝਗੜਦਿਆਂ ਕਿਤੇ ਵੱਡੀ ਚੀਜ਼ ਨਾ ਗੁਆ ਬੈਠੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਮੁਸਾਫ਼ਰ ਨੇ ਦੂਰ ਦੇ ਪਿੰਡ ਜਾਣ ਲਈ ਖੋਤਾ ਕਿਰਾਏ ਉੱਤੇ ਲਿਆ। ਖੋਤੇ ਦਾ ਮਾਲਕ ਵੀ ਰਾਹ ਵਿਖਾਉਣ ਲਈ ਨਾਲ ਤੁਰ ਪਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਅੱਗੇ ਕਈ ਕੋਹ ਤੱਕ ਇੱਕ ਵੀ ਛਾਂ ਵਾਲਾ ਰੁੱਖ ਨਹੀਂ ਆਉਣਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੁਪਹਿਰ ਤੱਕ ਸੂਰਜ ਸਿਰ ਉੱਤੇ ਆ ਗਿਆ। ਮੁਸਾਫ਼ਰ ਨੇ ਰੁਕ ਕੇ ਪਾਣੀ ਦੀ ਘੁੱਟ ਭਰੀ।"
+    },
+    "s2-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਰਤਾ ਸਾਹ ਲੈ ਲਈਏ। ਮੈਂ ਆਹ ਖੋਤੇ ਦੀ ਛਾਂ ਵਿੱਚ ਬੈਠ ਜਾਂਦਾ ਹਾਂ। ਇੱਥੇ ਤਾਂ ਧਰਤੀ ਵੀ ਠੰਢੀ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਛਾਂ ਨਿੱਕੀ ਸੀ। ਮਾਲਕ ਵੀ ਉੱਥੇ ਆ ਗਿਆ। ਉਹਨੇ ਮੁਸਾਫ਼ਰ ਨੂੰ ਪਾਸੇ ਹੋਣ ਲਈ ਕਿਹਾ ਤੇ ਆਪਣੀ ਚਾਦਰ ਵਿਛਾ ਲਈ।"
+    },
+    "s3-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਇਹ ਮੇਰਾ ਖੋਤਾ ਏ। ਮੈਂ ਤੈਨੂੰ ਸਫ਼ਰ ਲਈ ਖੋਤਾ ਦਿੱਤਾ ਸੀ। ਉਹਦੀ ਛਾਂ ਦਾ ਤਾਂ ਕੋਈ ਸੌਦਾ ਨਹੀਂ ਹੋਇਆ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੁਸਾਫ਼ਰ ਝੱਟ ਖੜ੍ਹਾ ਹੋ ਗਿਆ। ਉਹਨੇ ਜੇਬ ਵਿੱਚੋਂ ਕਿਰਾਏ ਦੀ ਪਰਚੀ ਕੱਢੀ ਤੇ ਮਾਲਕ ਦੇ ਮੂੰਹ ਅੱਗੇ ਹਿਲਾਉਣ ਲੱਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਜਦੋਂ ਮੈਂ ਸਾਰੇ ਦਿਨ ਦਾ ਕਿਰਾਇਆ ਦਿੱਤਾ ਏ ਤਾਂ ਖੋਤੇ ਦੇ ਨਾਲ ਉਹਦੀ ਛਾਂ ਵੀ ਮੇਰੀ ਹੋਈ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਹਾਂ ਨੇ ਪਿੱਠਾਂ ਖੋਤੇ ਵੱਲ ਕਰ ਲਈਆਂ। ਖੋਤੇ ਨੂੰ ਦੂਰ ਹਰਾ ਘਾਹ ਦਿਸਿਆ। ਉਹ ਹੌਲੀ ਹੌਲੀ ਰਾਹ ਛੱਡ ਕੇ ਤੁਰ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਚੰਗਾ ਚੱਲ ਅੱਧੀ ਛਾਂ ਤੂੰ ਲੈ ਲੈ ਤੇ ਅੱਧੀ ਮੈਂ ਲੈ ਲੈਂਦਾ ਹਾਂ। ਪਰ ਛਾਂ ਗਈ ਕਿੱਥੇ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨਾਂ ਨੇ ਪਿੱਛੇ ਵੇਖਿਆ। ਨਾ ਖੋਤਾ ਸੀ ਨਾ ਛਾਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਛੋਟੀ ਗੱਲ ਉੱਤੇ ਝਗੜਦਿਆਂ ਕਿਤੇ ਵੱਡੀ ਚੀਜ਼ ਨਾ ਗੁਆ ਬੈਠੋ।"
+    }
+  }
+}

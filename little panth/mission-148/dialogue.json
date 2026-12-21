@@ -1,0 +1,179 @@
+{
+  "mission": 148,
+  "title": "ਆਜੜੀ ਤੇ ਬੱਕਰੀ",
+  "englishTitle": "The Goatherd and the Goat",
+  "score": "orchard",
+  "source": {
+    "title": "The Goatherd and the Goat",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/111.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "goat": "Goat",
+    "farmer": "Farmer"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Stray",
+      "review": "Check framing and movement during stray.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Calls",
+      "review": "Check framing and movement during calls.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Thrown stone",
+      "review": "Check framing and movement during thrown stone.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Broken horn",
+      "review": "Check framing and movement during broken horn.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Plea",
+      "review": "Check framing and movement during plea.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Truth",
+      "review": "Check framing and movement during truth.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਗ਼ਲਤੀ ਲੁਕਾਉਣ ਦੀ ਥਾਂ ਆਪਣੀ ਜ਼ਿੰਮੇਵਾਰੀ ਮੰਨੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ਾਮ ਹੋਣ ਲੱਗੀ ਤਾਂ ਆਜੜੀ ਨੇ ਇੱਜੜ ਨੂੰ ਘਰ ਵੱਲ ਮੋੜਿਆ। ਇੱਕ ਬੱਕਰੀ ਨੂੰ ਪਹਾੜੀ ਪਿੱਛੇ ਹਰੇ ਪੱਤੇ ਦਿਸ ਪਏ।"
+    },
+    "s1-2": {
+      "speaker": "goat",
+      "actor": "goat",
+      "pa": "ਬੱਸ ਉੱਪਰ ਵਾਲੀ ਨਰਮ ਟਾਹਣੀ ਦੇ ਦੋ ਪੱਤੇ ਹੋਰ ਖਾ ਲਵਾਂ। ਫੇਰ ਭੱਜ ਕੇ ਸਾਰਿਆਂ ਨਾਲ ਰਲ ਜਾਵਾਂਗੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਆਜੜੀ ਨੇ ਸੀਟੀ ਵਜਾਈ। ਬੱਕਰੀ ਨੇ ਕੰਨ ਹਿਲਾਇਆ ਪਰ ਪੱਤੇ ਚੱਬਣੇ ਨਾ ਛੱਡੇ। ਆਜੜੀ ਫੇਰ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਬੋਲਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਛੇਤੀ ਆ ਜਾ! ਹਨੇਰਾ ਹੋ ਗਿਆ ਤਾਂ ਰਾਹ ਵੀ ਨਹੀਂ ਦਿਸਣਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਕਰੀ ਨੇ ਧੌਣ ਹੋਰ ਉੱਚੀ ਕਰ ਲਈ। ਆਜੜੀ ਦਾ ਸਬਰ ਮੁੱਕ ਗਿਆ। ਉਹਨੇ ਗੁੱਸੇ ਵਿੱਚ ਛੋਟਾ ਜਿਹਾ ਪੱਥਰ ਚੁੱਕ ਕੇ ਸੁੱਟ ਦਿੱਤਾ।"
+    },
+    "s3-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਮੈਂ ਤਾਂ ਇਹਨੂੰ ਡਰਾ ਕੇ ਵਾਪਸ ਬੁਲਾਉਣਾ ਚਾਹੁੰਦਾ ਸਾਂ। ਹਾਏ! ਪੱਥਰ ਤਾਂ ਸਿੱਧਾ ਇਹਦੇ ਸਿੰਗ ਉੱਤੇ ਜਾ ਲੱਗਿਆ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਟੱਕ ਦੀ ਆਵਾਜ਼ ਆਈ। ਸਿੰਗ ਦੀ ਨੋਕ ਟੁੱਟ ਕੇ ਘਾਹ ਵਿੱਚ ਡਿੱਗ ਪਈ। ਆਜੜੀ ਦੌੜ ਕੇ ਬੱਕਰੀ ਕੋਲ ਆਇਆ।"
+    },
+    "s4-2": {
+      "speaker": "goat",
+      "actor": "goat",
+      "pa": "ਮੈਨੂੰ ਤਾਂ ਬੜੀ ਸੱਟ ਲੱਗੀ ਏ। ਤੂੰ ਮੈਨੂੰ ਕੋਲ ਆ ਕੇ ਵੀ ਬੁਲਾ ਸਕਦਾ ਸੈਂ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਆਜੜੀ ਨੇ ਟੁੱਟੀ ਨੋਕ ਚੁੱਕ ਕੇ ਜੇਬ ਵਿੱਚ ਪਾ ਲਈ। ਉਹਨੂੰ ਹੁਣ ਆਪਣੇ ਮਾਲਕ ਦੇ ਸਵਾਲਾਂ ਤੋਂ ਡਰ ਲੱਗਣ ਲੱਗਾ।"
+    },
+    "s5-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਬੱਸ ਇੱਕ ਮਿਹਰਬਾਨੀ ਕਰੀਂ। ਘਰ ਮੇਰੇ ਮਾਲਕ ਨੂੰ ਇਹ ਗੱਲ ਨਾ ਦੱਸੀਂ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਕਰੀ ਬੋਲੀ ਕਿ ਮੇਰੇ ਬੋਲਣ ਦੀ ਲੋੜ ਹੀ ਕੀ ਏ? ਮੇਰਾ ਟੁੱਟਿਆ ਸਿੰਗ ਆਪ ਦੱਸ ਦੇਵੇਗਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਗ਼ਲਤੀ ਲੁਕਾਉਣ ਦੀ ਥਾਂ ਆਪਣੀ ਜ਼ਿੰਮੇਵਾਰੀ ਮੰਨੋ।"
+    }
+  }
+}

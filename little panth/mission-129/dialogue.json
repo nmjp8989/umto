@@ -1,0 +1,179 @@
+{
+  "mission": 129,
+  "title": "ਹਰਕਿਊਲੀਸ ਤੇ ਗੱਡੀਵਾਨ",
+  "englishTitle": "Hercules and the Wagoner",
+  "score": "orchard",
+  "source": {
+    "title": "Hercules and the Wagoner",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/038.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "harpreet": "Man",
+    "elder": "Hero"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Cart moves",
+      "review": "Check framing and movement during cart moves.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Rut",
+      "review": "Check framing and movement during rut.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Push appeal",
+      "review": "Check framing and movement during push appeal.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Advice",
+      "review": "Check framing and movement during advice.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Heave",
+      "review": "Check framing and movement during heave.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Wheel clears",
+      "review": "Check framing and movement during wheel clears.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਮਦਦ ਦੀ ਉਡੀਕ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ ਹਿੱਸੇ ਦਾ ਜ਼ੋਰ ਲਾਓ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰਾਤ ਭਰ ਮੀਂਹ ਪਿਆ ਸੀ। ਸਵੇਰੇ ਇੱਕ ਗੱਡੀਵਾਨ ਅਨਾਜ ਦੀਆਂ ਬੋਰੀਆਂ ਲੱਦ ਕੇ ਮੰਡੀ ਵੱਲ ਤੁਰਿਆ। ਕੱਚੇ ਰਾਹ ਵਿੱਚ ਚਿੱਕੜ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਹੌਲੀ ਚੱਲੀਂ ਮੇਰੇ ਸੋਹਣੇ ਘੋੜਿਆ। ਬੱਸ ਇਹ ਪਾਣੀ ਵਾਲਾ ਟੋਇਆ ਲੰਘ ਲਈਏ ਫੇਰ ਪੱਕੀ ਸੜਕ ਆ ਜਾਵੇਗੀ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੱਡੀ ਦਾ ਇੱਕ ਪਹੀਆ ਡੂੰਘੀ ਲੀਹ ਵਿੱਚ ਉੱਤਰ ਗਿਆ। ਘੋੜੇ ਨੇ ਜ਼ੋਰ ਲਾਇਆ ਪਰ ਪਹੀਆ ਹੋਰ ਹੇਠਾਂ ਧਸ ਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਹਾਏ ਮੇਰੀ ਕਿਸਮਤ! ਅੱਜ ਹੀ ਮੰਡੀ ਜਾਣਾ ਸੀ ਤੇ ਅੱਜ ਹੀ ਗੱਡੀ ਇੱਥੇ ਆ ਕੇ ਫਸ ਗਈ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੱਡੀਵਾਨ ਹੇਠਾਂ ਉਤਰਿਆ। ਉਹਨੇ ਬਾਹਾਂ ਉੱਪਰ ਚੁੱਕੀਆਂ ਤੇ ਪੁਰਾਣੀਆਂ ਕਹਾਣੀਆਂ ਦੇ ਬਲਵਾਨ ਹਰਕਿਊਲੀਸ ਨੂੰ ਆਵਾਜ਼ ਮਾਰਨ ਲੱਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਓ ਹਰਕਿਊਲੀਸ! ਤੇਰੇ ਲਈ ਤਾਂ ਇਹ ਗੱਡੀ ਖਿਡੌਣੇ ਵਰਗੀ ਏ। ਆ ਕੇ ਮੇਰਾ ਪਹੀਆ ਕੱਢ ਦੇ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਦਲਾਂ ਵਿੱਚੋਂ ਭਾਰੀ ਆਵਾਜ਼ ਗੂੰਜੀ। ਗੱਡੀਵਾਨ ਨੇ ਉੱਪਰ ਤੱਕਿਆ। ਜਵਾਬ ਉਹਨੂੰ ਆਪਣੀ ਆਸ ਤੋਂ ਬਿਲਕੁਲ ਵੱਖਰਾ ਮਿਲਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "elder",
+      "actor": "hero",
+      "pa": "ਪਹਿਲਾਂ ਪਹੀਏ ਅੱਗੋਂ ਮਿੱਟੀ ਹਟਾ। ਫੇਰ ਆਪਣਾ ਮੋਢਾ ਲਾ ਕੇ ਧੱਕਾ ਦੇ ਤੇ ਘੋੜੇ ਨੂੰ ਵੀ ਹੱਲਾਸ਼ੇਰੀ ਦੇ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੱਡੀਵਾਨ ਨੇ ਲੀਹ ਸਾਫ਼ ਕੀਤੀ। ਆਪ ਗੱਡੀ ਪਿੱਛੇ ਖਲੋ ਕੇ ਜ਼ੋਰ ਲਾਇਆ। ਉਸੇ ਵੇਲੇ ਘੋੜੇ ਨੇ ਅੱਗੇ ਕਦਮ ਪੁੱਟਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਸ਼ਾਬਾਸ਼ ਮੇਰੇ ਸਾਥੀ! ਬੱਸ ਰਤਾ ਕੁ ਹੋਰ! ਆਹ ਵੇਖ ਪਹੀਆ ਤਾਂ ਘੁੰਮਣ ਵੀ ਲੱਗ ਪਿਆ ਏ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੱਡੀ ਚਿੱਕੜ ਵਿੱਚੋਂ ਨਿਕਲ ਕੇ ਸੜਕ ਉੱਤੇ ਆ ਗਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਮਦਦ ਦੀ ਉਡੀਕ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ ਹਿੱਸੇ ਦਾ ਜ਼ੋਰ ਲਾਓ।"
+    }
+  }
+}

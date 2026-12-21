@@ -1,0 +1,180 @@
+{
+  "mission": 143,
+  "title": "ਬਿਮਾਰ ਹਿਰਨ",
+  "englishTitle": "The Sick Stag",
+  "score": "orchard",
+  "source": {
+    "title": "The Sick Stag",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/095.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "stag": "Stag",
+    "friend-mouse": "Rabbit",
+    "goat": "Goat"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Weak stag",
+      "review": "Check framing and movement during weak stag.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Stockpile",
+      "review": "Check framing and movement during stockpile.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Guests",
+      "review": "Check framing and movement during guests.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Nibble",
+      "review": "Check framing and movement during nibble.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Bare ground",
+      "review": "Check framing and movement during bare ground.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Replenish",
+      "review": "Check framing and movement during replenish.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਚੰਗੀਆਂ ਗੱਲਾਂ ਦੇ ਨਾਲ ਉਹ ਕੰਮ ਵੀ ਕਰੋ ਜਿਸ ਨਾਲ ਦੂਜੇ ਦੀ ਅਸਲ ਮਦਦ ਹੋਵੇ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਹਿਰਨ ਬਿਮਾਰ ਹੋ ਗਿਆ। ਥੋੜ੍ਹਾ ਜਿਹਾ ਤੁਰਦਾ ਤਾਂ ਸਾਹ ਚੜ੍ਹ ਜਾਂਦਾ।"
+    },
+    "s1-2": {
+      "speaker": "stag",
+      "actor": "stag",
+      "pa": "ਅੱਜ ਤਾਂ ਨਦੀ ਤੱਕ ਜਾਣਾ ਵੀ ਔਖਾ ਏ। ਮੈਂ ਆਪਣਾ ਖਾਣਾ ਇੱਥੇ ਛਾਂ ਵਿੱਚ ਹੀ ਇਕੱਠਾ ਕਰ ਲਵਾਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਕੁਝ ਤਾਜ਼ੇ ਪੱਤੇ ਤੇ ਨਰਮ ਘਾਹ ਲਿਆ ਕੇ ਰੁੱਖ ਹੇਠਾਂ ਰੱਖ ਲਏ।"
+    },
+    "s2-2": {
+      "speaker": "stag",
+      "actor": "stag",
+      "pa": "ਜਦੋਂ ਤੱਕ ਮੈਂ ਫੇਰ ਦੌੜਨ ਜੋਗਾ ਹੋਵਾਂਗਾ ਓਦੋਂ ਤੱਕ ਇਹ ਘਾਹ ਮੇਰੇ ਲਈ ਬਥੇਰਾ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਿਰਨ ਦੀ ਬਿਮਾਰੀ ਦੀ ਖ਼ਬਰ ਫੈਲ ਗਈ। ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਖਰਗੋਸ਼ ਆਇਆ। ਉਹਦੇ ਪਿੱਛੇ ਪਿੱਛੇ ਇੱਕ ਬੱਕਰੀ ਵੀ ਪਹੁੰਚ ਗਈ।"
+    },
+    "s3-2": {
+      "speaker": "friend-mouse",
+      "actor": "rabbit",
+      "pa": "ਕਿਵੇਂ ਏਂ ਮਿੱਤਰਾ? ਤੇਰਾ ਪਤਾ ਲੈਣ ਲਈ ਮੈਂ ਦੂਰੋਂ ਦੌੜਿਆ ਆਇਆ ਹਾਂ। ਰਾਹ ਵਿੱਚ ਕੁਝ ਖਾਧਾ ਵੀ ਨਹੀਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੱਲਾਂ ਕਰਦਿਆਂ ਖਰਗੋਸ਼ ਨੇ ਘਾਹ ਦੀਆਂ ਪੱਤੀਆਂ ਚੱਬਣੀਆਂ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੀਆਂ। ਬੱਕਰੀ ਨੂੰ ਵੀ ਹਰੇ ਪੱਤੇ ਬੜੇ ਸੁਆਦ ਲੱਗੇ।"
+    },
+    "s4-2": {
+      "speaker": "goat",
+      "actor": "goat",
+      "pa": "ਤੂੰ ਬੱਸ ਆਰਾਮ ਕਰ। ਅਸੀਂ ਥੋੜ੍ਹੀ ਦੇਰ ਬੈਠ ਕੇ ਤੁਰ ਜਾਣਾ ਏ। ਵਾਹ ਇਹ ਪੱਤੇ ਕਿੰਨੇ ਮਿੱਠੇ ਨੇ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਜਲਦੀ ਠੀਕ ਹੋਣ ਦੀਆਂ ਦੁਆਵਾਂ ਦੇ ਕੇ ਤੁਰ ਗਏ। ਹਿਰਨ ਨੇ ਸਿਰ ਚੁੱਕਿਆ ਤਾਂ ਅੱਗੇ ਖਾਲੀ ਧਰਤੀ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "stag",
+      "actor": "stag",
+      "pa": "ਮੇਰੀ ਸਿਹਤ ਬਾਰੇ ਤਾਂ ਸਾਰੇ ਪੁੱਛ ਗਏ। ਪਰ ਹੁਣ ਮੇਰੇ ਲਈ ਖਾਣਾ ਲੈਣ ਕੌਣ ਜਾਵੇਗਾ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖਰਗੋਸ਼ ਨੇ ਦੂਰੋਂ ਗੱਲ ਸੁਣੀ ਤੇ ਘਾਹ ਦੀ ਨਵੀਂ ਪੰਡ ਲਿਆਇਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਚੰਗੀਆਂ ਗੱਲਾਂ ਦੇ ਨਾਲ ਉਹ ਕੰਮ ਵੀ ਕਰੋ ਜਿਸ ਨਾਲ ਦੂਜੇ ਦੀ ਅਸਲ ਮਦਦ ਹੋਵੇ।"
+    }
+  }
+}

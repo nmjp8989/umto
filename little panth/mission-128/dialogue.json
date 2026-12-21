@@ -1,0 +1,179 @@
+{
+  "mission": 128,
+  "title": "ਮਛੇਰਾ ਤੇ ਨਿੱਕੀ ਮੱਛੀ",
+  "englishTitle": "The Fisherman and the Little Fish",
+  "score": "orchard",
+  "source": {
+    "title": "The Fisherman and the Little Fish",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/031.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "harpreet": "Man",
+    "gnat": "Fish"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Cast",
+      "review": "Check framing and movement during cast.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Float sinks",
+      "review": "Check framing and movement during float sinks.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Fish rises",
+      "review": "Check framing and movement during fish rises.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Promise",
+      "review": "Check framing and movement during promise.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Weigh",
+      "review": "Check framing and movement during weigh.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Basket",
+      "review": "Check framing and movement during basket.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਅੱਜ ਦਾ ਪੱਕਾ ਲਾਭ ਕੱਲ੍ਹ ਦੇ ਅਣਜਾਣ ਵਾਅਦੇ ਨਾਲੋਂ ਚੰਗਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਵੇਰ ਤੋਂ ਨਦੀ ਕੰਢੇ ਇੱਕ ਮਛੇਰਾ ਬੈਠਾ ਸੀ। ਉਹਨੇ ਕਈ ਵਾਰ ਕੁੰਡੀ ਪਾਣੀ ਵਿੱਚ ਪਾਈ ਪਰ ਟੋਕਰੀ ਅਜੇ ਖਾਲੀ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਅੱਜ ਤਾਂ ਲਹਿਰਾਂ ਵੀ ਚੁੱਪ ਨੇ। ਘਰ ਸਾਰੇ ਉਡੀਕਦੇ ਹੋਣਗੇ ਕਿ ਬਾਪੂ ਖਾਣ ਲਈ ਕੀ ਲੈ ਕੇ ਆਉਂਦਾ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਚਾਨਕ ਲਾਲ ਫੁੰਦਨਾ ਪਾਣੀ ਵਿੱਚ ਡੁੱਬਿਆ। ਡੋਰ ਤਣ ਗਈ। ਮਛੇਰੇ ਨੇ ਹੌਲੀ ਹੌਲੀ ਹੱਥ ਪਿੱਛੇ ਖਿੱਚਿਆ ਤੇ ਡੰਡੀ ਉੱਚੀ ਕਰ ਲਈ।"
+    },
+    "s2-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਆਹ ਤਾਂ ਕਿਸੇ ਨੇ ਬੜੀ ਸੋਹਣੀ ਖਿੱਚ ਮਾਰੀ ਏ! ਵੇਖੀਏ ਮੇਰੀ ਡੋਰ ਦੇ ਦੂਜੇ ਸਿਰੇ ਉੱਤੇ ਕੌਣ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਾਣੀ ਵਿੱਚੋਂ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਸੁਨਹਿਰੀ ਮੱਛੀ ਨਿਕਲੀ। ਉਹਦੀ ਪੂਛ ਤੋਂ ਬੂੰਦਾਂ ਮੋਤੀਆਂ ਵਾਂਗ ਹੇਠਾਂ ਡਿੱਗਣ ਲੱਗੀਆਂ।"
+    },
+    "s3-2": {
+      "speaker": "gnat",
+      "actor": "fish",
+      "pa": "ਮਛੇਰੇ ਜੀ ਮੇਰੀ ਗੱਲ ਸੁਣੋ! ਮੈਂ ਤਾਂ ਤੁਹਾਡੀ ਹਥੇਲੀ ਤੋਂ ਵੀ ਨਿੱਕੀ ਹਾਂ। ਮੇਰੇ ਨਾਲ ਕਿਹਦਾ ਢਿੱਡ ਭਰੇਗਾ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੱਛੀ ਨੇ ਦੱਸਿਆ ਕਿ ਨਦੀ ਦੇ ਮੋੜ ਉੱਤੇ ਉਹਨੂੰ ਬੜਾ ਖਾਣਾ ਮਿਲਦਾ ਸੀ। ਉੱਥੇ ਉਹ ਛੇਤੀ ਵੱਡੀ ਹੋ ਜਾਵੇਗੀ।"
+    },
+    "s4-2": {
+      "speaker": "gnat",
+      "actor": "fish",
+      "pa": "ਅੱਜ ਮੈਨੂੰ ਪਾਣੀ ਵਿੱਚ ਛੱਡ ਦਿਓ। ਅਗਲੇ ਸਾਲ ਫੜਿਓ। ਉਦੋਂ ਮੈਂ ਤੁਹਾਡੀ ਸਾਰੀ ਟੋਕਰੀ ਭਰ ਦਿਆਂਗੀ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਛੇਰੇ ਨੇ ਨਦੀ ਦੀ ਚੌੜਾਈ ਵੇਖੀ। ਦੂਰ ਤੱਕ ਪਾਣੀ ਹੀ ਪਾਣੀ ਸੀ। ਉਹਨੇ ਆਪਣੀ ਨਿੱਕੀ ਜਿਹੀ ਕੁੰਡੀ ਵੇਖੀ।"
+    },
+    "s5-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਅਗਲੇ ਸਾਲ ਤੂੰ ਕਿੱਥੇ ਹੋਵੇਂਗੀ? ਏਨੀ ਵੱਡੀ ਨਦੀ ਵਿੱਚ ਤੈਨੂੰ ਦੁਬਾਰਾ ਕਿਵੇਂ ਲੱਭਾਂਗਾ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਆਪਣੀ ਨਿੱਕੀ ਜਿਹੀ ਕਮਾਈ ਟੋਕਰੀ ਵਿੱਚ ਰੱਖ ਲਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਅੱਜ ਦਾ ਪੱਕਾ ਲਾਭ ਕੱਲ੍ਹ ਦੇ ਅਣਜਾਣ ਵਾਅਦੇ ਨਾਲੋਂ ਚੰਗਾ ਹੈ।"
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "mission": 121,
+  "title": "ਖੋਤਾ, ਲੂੰਬੜੀ ਤੇ ਸ਼ੇਰ",
+  "englishTitle": "The Ass, the Fox, and the Lion",
+  "score": "orchard",
+  "source": {
+    "title": "The Ass, the Fox, and the Lion",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/060.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "donkey": "Donkey",
+    "fox": "Fox",
+    "host": "Lion"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Companions",
+      "review": "Check framing and movement during companions.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Lion silhouette",
+      "review": "Check framing and movement during lion silhouette.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Whisper",
+      "review": "Check framing and movement during whisper.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Pit",
+      "review": "Check framing and movement during pit.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Lion turns",
+      "review": "Check framing and movement during lion turns.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Escape",
+      "review": "Check framing and movement during escape.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਸਾਥੀ ਨਾਲ ਦਗ਼ਾ ਕਰਨ ਵਾਲੇ ਨੂੰ ਆਪ ਵੀ ਧੋਖਾ ਮਿਲ ਸਕਦਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਤੇ ਲੂੰਬੜੀ ਦੀ ਬੜੀ ਪੱਕੀ ਦੋਸਤੀ ਸੀ। ਇੱਕ ਸਵੇਰ ਦੋਵੇਂ ਇਕੱਠੇ ਨਿਕਲੇ। ਖੋਤੇ ਨੂੰ ਜੰਗਲ ਦਾ ਰਾਹ ਨਵਾਂ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਜੇ ਕਿਤੇ ਔਖੀ ਥਾਂ ਆ ਗਈ ਤਾਂ ਮੈਨੂੰ ਦੱਸ ਦੇਵੀਂ। ਮੈਂ ਤੇਰੇ ਪੈਰਾਂ ਦੇ ਨਿਸ਼ਾਨ ਵੇਖ ਕੇ ਤੁਰਾਂਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁਝ ਦੂਰ ਗਏ ਤਾਂ ਸਾਹਮਣੇ ਸ਼ੇਰ ਦਿਸਿਆ। ਖੋਤੇ ਦੇ ਕੰਨ ਖੜ੍ਹੇ ਹੋ ਗਏ। ਲੂੰਬੜੀ ਉਹਨੂੰ ਉੱਥੇ ਹੀ ਰੁਕਣ ਲਈ ਆਖ ਗਈ।"
+    },
+    "s2-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਤੂੰ ਰਤਾ ਵੀ ਨਾ ਘਬਰਾਈਂ। ਮੈਂ ਹੁਣੇ ਸ਼ੇਰ ਨਾਲ ਗੱਲ ਕਰ ਕੇ ਕੋਈ ਰਾਹ ਲੱਭਦੀ ਹਾਂ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਕੋਲ ਪਹੁੰਚ ਕੇ ਲੂੰਬੜੀ ਨੇ ਪਿੱਛੇ ਵੇਖਿਆ। ਉਹਨੇ ਹੌਲੀ ਜਿਹੀ ਆਪਣੀ ਸ਼ਰਤ ਦੱਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਜੇ ਤੁਸੀਂ ਮੈਨੂੰ ਜਾਣ ਦਿਓ ਤਾਂ ਮੈਂ ਆਪਣੇ ਸਾਥੀ ਨੂੰ ਅਜਿਹੀ ਥਾਂ ਲੈ ਜਾਵਾਂਗੀ ਜਿੱਥੋਂ ਉਹ ਭੱਜ ਨਹੀਂ ਸਕੇਗਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਮੁੜੀ ਤੇ ਖੋਤੇ ਨੂੰ ਪੱਤਿਆਂ ਵਾਲੇ ਰਸਤੇ ਪਾ ਦਿੱਤਾ। ਪੱਤਿਆਂ ਹੇਠਾਂ ਡੂੰਘਾ ਟੋਆ ਸੀ। ਖੋਤਾ ਧੜੰਮ ਕਰ ਕੇ ਡਿੱਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਮਿੱਤਰਾ ਮੈਨੂੰ ਬਾਹਰ ਕੱਢ! ਤੈਨੂੰ ਤਾਂ ਪਤਾ ਸੀ ਕਿ ਇੱਥੇ ਟੋਆ ਏ। ਫੇਰ ਮੈਨੂੰ ਇੱਧਰ ਕਿਉਂ ਲਿਆਂਦਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਤੁਰਨ ਲੱਗੀ ਤਾਂ ਸ਼ੇਰ ਨੇ ਉਹਦਾ ਵੀ ਰਾਹ ਰੋਕ ਲਿਆ। ਹੁਣ ਲੂੰਬੜੀ ਦੇ ਪੈਰ ਕੰਬਣ ਲੱਗੇ।"
+    },
+    "s5-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਜਦੋਂ ਤੂੰ ਆਪਣੇ ਦੋਸਤ ਨਾਲ ਕੀਤਾ ਵਾਅਦਾ ਤੋੜ ਸਕਦੀ ਏਂ ਤਾਂ ਮੈਥੋਂ ਕੀ ਆਸ ਰੱਖਦੀ ਏਂ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਆਪਣੀ ਜਾਨ ਬਚਾਉਣ ਲਈ ਭੱਜੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਸਾਥੀ ਨਾਲ ਦਗ਼ਾ ਕਰਨ ਵਾਲੇ ਨੂੰ ਆਪ ਵੀ ਧੋਖਾ ਮਿਲ ਸਕਦਾ ਹੈ।"
+    }
+  }
+}

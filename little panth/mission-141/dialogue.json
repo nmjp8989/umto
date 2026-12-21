@@ -1,0 +1,180 @@
+{
+  "mission": 141,
+  "title": "ਕਿਸਾਨ ਤੇ ਉਹਦੇ ਪੁੱਤਰ",
+  "englishTitle": "The Farmer and His Sons",
+  "score": "orchard",
+  "source": {
+    "title": "The Farmer and His Sons",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/089.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "elder": "Elder",
+    "harpreet": "Man",
+    "friend": "Friend"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Inheritance",
+      "review": "Check framing and movement during inheritance.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Treasure",
+      "review": "Check framing and movement during treasure.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Dig",
+      "review": "Check framing and movement during dig.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Sow",
+      "review": "Check framing and movement during sow.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Rain",
+      "review": "Check framing and movement during rain.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Crop",
+      "review": "Check framing and movement during crop.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਆਪਣੇ ਹੱਥਾਂ ਦੀ ਮਿਹਨਤ ਵੀ ਇੱਕ ਅਨਮੋਲ ਖ਼ਜ਼ਾਨਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਬਜ਼ੁਰਗ ਕਿਸਾਨ ਦੇ ਦੋ ਪੁੱਤਰ ਸਨ। ਉਹਨਾਂ ਨੂੰ ਲੱਗਦਾ ਸੀ ਕਿ ਖੇਤੀ ਵਿੱਚ ਮਿਹਨਤ ਬਹੁਤ ਏ ਤੇ ਕਮਾਈ ਥੋੜ੍ਹੀ ਏ।"
+    },
+    "s1-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਪੁੱਤਰੋ ਇਹ ਜ਼ਮੀਨ ਕਦੇ ਨਾ ਵੇਚਿਓ। ਤੁਹਾਡੇ ਦਾਦੇ ਨੇ ਦੱਸਿਆ ਸੀ ਕਿ ਇਸੇ ਖੇਤ ਵਿੱਚ ਇੱਕ ਖ਼ਜ਼ਾਨਾ ਦੱਬਿਆ ਹੋਇਆ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਹਾਂ ਨੇ ਝੱਟ ਪੁੱਛਿਆ ਕਿ ਖ਼ਜ਼ਾਨਾ ਕਿਹੜੇ ਪਾਸੇ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "elder",
+      "actor": "elder",
+      "pa": "ਪੱਕੀ ਥਾਂ ਤਾਂ ਮੈਨੂੰ ਵੀ ਨਹੀਂ ਪਤਾ। ਕਣਕ ਵੱਢਣ ਪਿੱਛੋਂ ਮਿੱਟੀ ਦਾ ਇੱਕ ਇੱਕ ਢੇਲਾ ਪਲਟ ਕੇ ਵੇਖ ਲਿਓ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਵਾਢੀ ਪਿੱਛੋਂ ਦੋਵੇਂ ਕਹੀਆਂ ਲੈ ਕੇ ਖੇਤ ਵਿੱਚ ਆ ਗਏ। ਸਵੇਰ ਤੋਂ ਸ਼ਾਮ ਤੱਕ ਉਹਨਾਂ ਨੇ ਡੂੰਘੀ ਪੁਟਾਈ ਕੀਤੀ।"
+    },
+    "s3-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਮੈਂ ਖੂਹ ਵਾਲਾ ਪਾਸਾ ਸਾਰਾ ਪੁੱਟ ਲਿਆ ਏ। ਤੈਨੂੰ ਕੁਝ ਮਿਲਿਆ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੂਜੇ ਪਾਸੇ ਵੀ ਸੋਨਾ ਨਾ ਮਿਲਿਆ। ਪਰ ਸਾਰੀ ਮਿੱਟੀ ਨਰਮ ਹੋ ਗਈ ਸੀ। ਦੋਹਾਂ ਨੇ ਸੋਚਿਆ ਕਿ ਹੁਣ ਬੀਜ ਪਾ ਹੀ ਦੇਈਏ।"
+    },
+    "s4-2": {
+      "speaker": "friend",
+      "actor": "friend",
+      "pa": "ਮੀਂਹ ਵੀ ਆਉਣ ਵਾਲਾ ਏ। ਬੀਜ ਅੱਜ ਪਾ ਦਿੱਤਾ ਤਾਂ ਕੱਲ੍ਹ ਸਾਨੂੰ ਪਾਣੀ ਲਾਉਣ ਦੀ ਵੀ ਲੋੜ ਨਹੀਂ ਪੈਣੀ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੀਂਹ ਪਿਆ। ਹਰੇ ਬੂਟੇ ਨਿਕਲੇ। ਮਹੀਨੇ ਲੰਘੇ ਤਾਂ ਸਾਰੇ ਖੇਤ ਵਿੱਚ ਸੁਨਹਿਰੀ ਬੱਲੀਆਂ ਭਾਰ ਨਾਲ ਹੇਠਾਂ ਝੁਕ ਗਈਆਂ।"
+    },
+    "s5-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਐਤਕੀਂ ਤਾਂ ਪਿਛਲੇ ਸਾਲ ਨਾਲੋਂ ਦੁੱਗਣੀਆਂ ਬੋਰੀਆਂ ਭਰ ਗਈਆਂ! ਹੁਣ ਸਮਝ ਆਈ ਬਾਪੂ ਕਿਹੜੇ ਖ਼ਜ਼ਾਨੇ ਦੀ ਗੱਲ ਕਰਦਾ ਸੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਪੁੱਤਰਾਂ ਨੇ ਅਗਲੀ ਫ਼ਸਲ ਲਈ ਕਹੀਆਂ ਸੰਭਾਲ ਲਈਆਂ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਆਪਣੇ ਹੱਥਾਂ ਦੀ ਮਿਹਨਤ ਵੀ ਇੱਕ ਅਨਮੋਲ ਖ਼ਜ਼ਾਨਾ ਹੈ।"
+    }
+  }
+}

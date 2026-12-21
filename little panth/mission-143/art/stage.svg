@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Little Panth animated scene"><defs>
+<linearGradient id="lpSky" x2="0%" y2="100%"><stop stop-color="#81b5ba"/><stop offset=".70" stop-color="#f8e5af"/><stop offset="1" stop-color="#f5cf9b"/></linearGradient>
+<linearGradient id="lpGrass" x2="0%" y2="100%"><stop stop-color="#b8bf80"/><stop offset="1" stop-color="#90a362"/></linearGradient>
+<linearGradient id="lpSand" x2="0%" y2="100%"><stop stop-color="#e6c99b"/><stop offset="1" stop-color="#c5a477"/></linearGradient>
+<linearGradient id="lpWater" x2="0%" y2="100%"><stop stop-color="#9ec6b3"/><stop offset="1" stop-color="#65aba8"/></linearGradient>
+<linearGradient id="lpWall" x2="0%" y2="100%"><stop stop-color="#ceac83"/><stop offset="1" stop-color="#e0b988"/></linearGradient>
+</defs><g id="new-bg"/><g id="new-shade"/><g id="new-actor"/></svg>

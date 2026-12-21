@@ -1,0 +1,180 @@
+{
+  "mission": 133,
+  "title": "ਭੇਡ ਤੇ ਸੂਰ",
+  "englishTitle": "The Sheep and the Pig",
+  "score": "orchard",
+  "source": {
+    "title": "The Sheep and the Pig",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/045.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "friend-mouse": "Pig",
+    "farmer": "Farmer",
+    "lamb": "Lamb"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Pig arrives",
+      "review": "Check framing and movement during pig arrives.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Discovery",
+      "review": "Check framing and movement during discovery.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Herding",
+      "review": "Check framing and movement during herding.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Sheep stare",
+      "review": "Check framing and movement during sheep stare.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Reason",
+      "review": "Check framing and movement during reason.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Empathy",
+      "review": "Check framing and movement during empathy.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਕਿਸੇ ਦੇ ਡਰ ਉੱਤੇ ਹੱਸਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹਦੀ ਹਾਲਤ ਸਮਝੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੇਤ ਦੀ ਵਾੜ ਹੇਠੋਂ ਇੱਕ ਸੂਰ ਲੰਘ ਆਇਆ। ਅੰਦਰ ਨਰਮ ਘਾਹ ਸੀ। ਭੇਡਾਂ ਦਾ ਇੱਜੜ ਚੁੱਪਚਾਪ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "friend-mouse",
+      "actor": "pig",
+      "pa": "ਆਹ ਥਾਂ ਤਾਂ ਬੜੀ ਠੰਢੀ ਏ। ਮੈਂ ਵੀ ਰਤਾ ਇੱਥੇ ਮਿੱਟੀ ਵਿੱਚ ਲੇਟ ਕੇ ਆਰਾਮ ਕਰ ਲਵਾਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੁਪਹਿਰ ਨੂੰ ਚਰਵਾਹਾ ਭੇਡਾਂ ਗਿਣਨ ਆਇਆ। ਚਿੱਟੀ ਉੱਨ ਵਿਚਕਾਰ ਇੱਕ ਗੁਲਾਬੀ ਪਿੱਠ ਵੇਖ ਕੇ ਉਹ ਰੁਕ ਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "farmer",
+      "actor": "farmer",
+      "pa": "ਆਹ ਮਹਿਮਾਨ ਕਿੱਥੋਂ ਆ ਗਿਆ? ਤੈਨੂੰ ਤਾਂ ਸਵੇਰੇ ਮੈਂ ਪਿੰਡ ਦੇ ਦੂਜੇ ਪਾਸੇ ਵੇਖਿਆ ਸੀ। ਚੱਲ ਮੇਰੇ ਨਾਲ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸੂਰ ਨੇ ਚਰਵਾਹੇ ਨੂੰ ਨੇੜੇ ਆਉਂਦਾ ਵੇਖਿਆ ਤਾਂ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਚੀਕਣ ਲੱਗਾ। ਕਦੇ ਸੱਜੇ ਭੱਜੇ ਕਦੇ ਖੱਬੇ ਮੁੜੇ।"
+    },
+    "s3-2": {
+      "speaker": "friend-mouse",
+      "actor": "pig",
+      "pa": "ਮੈਨੂੰ ਇੱਥੇ ਹੀ ਰਹਿਣ ਦਿਓ! ਮੈਂ ਤੁਹਾਡਾ ਘਾਹ ਨਹੀਂ ਖਾਧਾ। ਮੈਂ ਤਾਂ ਬੱਸ ਥੋੜ੍ਹੀ ਦੇਰ ਆਰਾਮ ਕਰਨ ਆਇਆ ਸਾਂ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਭੇਡ ਨੇ ਸਿਰ ਚੁੱਕਿਆ। ਉਹਨੇ ਸੂਰ ਨੂੰ ਕੋਲੋਂ ਲੰਘਦਿਆਂ ਰੋਕਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਸਾਨੂੰ ਵੀ ਇਹ ਅਕਸਰ ਫੜਦਾ ਏ। ਅਸੀਂ ਤਾਂ ਕਦੇ ਏਨਾ ਰੌਲਾ ਨਹੀਂ ਪਾਇਆ। ਤੂੰ ਵੀ ਬਹਾਦਰ ਬਣ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸੂਰ ਨੇ ਸਾਹ ਲਿਆ। ਉਹਨੇ ਭੇਡ ਦੀ ਨਵੀਂ ਉੱਗੀ ਉੱਨ ਵੱਲ ਤੱਕਿਆ ਤੇ ਆਪਣੀ ਸਾਫ਼ ਪਿੱਠ ਵਿਖਾਈ।"
+    },
+    "s5-2": {
+      "speaker": "friend-mouse",
+      "actor": "pig",
+      "pa": "ਤੇਰੀ ਤਾਂ ਇਹ ਉੱਨ ਲਾਹ ਕੇ ਤੈਨੂੰ ਛੱਡ ਦਿੰਦਾ ਏ। ਮੇਰੇ ਕੋਲ ਉੱਨ ਨਹੀਂ। ਮੈਨੂੰ ਆਪਣੀ ਜਾਨ ਦਾ ਡਰ ਏ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੇਡ ਨੂੰ ਆਪਣੀ ਗੱਲ ਉੱਤੇ ਸ਼ਰਮ ਆਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਕਿਸੇ ਦੇ ਡਰ ਉੱਤੇ ਹੱਸਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹਦੀ ਹਾਲਤ ਸਮਝੋ।"
+    }
+  }
+}

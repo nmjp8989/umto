@@ -1,0 +1,180 @@
+{
+  "mission": 123,
+  "title": "ਸ਼ੇਰ ਦਾ ਹਿੱਸਾ",
+  "englishTitle": "The Lion's Share",
+  "score": "orchard",
+  "source": {
+    "title": "The Lion's Share",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/141.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "fox": "Fox",
+    "host": "Lion",
+    "wolf": "Wolf"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Agree",
+      "review": "Check framing and movement during agree.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Four portions",
+      "review": "Check framing and movement during four portions.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Crown claim",
+      "review": "Check framing and movement during crown claim.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Strongest",
+      "review": "Check framing and movement during strongest.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Threat",
+      "review": "Check framing and movement during threat.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "No shares",
+      "review": "Check framing and movement during no shares.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਜਿਹੜਾ ਆਪਣੀ ਤਾਕਤ ਨਾਲ ਸਭ ਕੁਝ ਖੋਹ ਲਵੇ ਉਹਦੇ ਨਾਲ ਸਾਂਝ ਸੋਚ ਕੇ ਪਾਓ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ, ਬਘਿਆੜ, ਗਿੱਦੜ ਤੇ ਲੂੰਬੜੀ ਖਾਣਾ ਲੱਭਣ ਲਈ ਇਕੱਠੇ ਨਿਕਲੇ। ਤੁਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਾਰਿਆਂ ਨੇ ਇੱਕ ਗੱਲ ਪੱਕੀ ਕਰ ਲਈ।"
+    },
+    "s1-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਅੱਜ ਜਿਹਨੂੰ ਵੀ ਕੁਝ ਮਿਲਿਆ ਉਹ ਬਾਕੀਆਂ ਨੂੰ ਆਵਾਜ਼ ਮਾਰੇਗਾ। ਆਪਾਂ ਚਾਰੇ ਬਰਾਬਰ ਵੰਡ ਕੇ ਖਾਵਾਂਗੇ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੂੰ ਸ਼ਿਕਾਰ ਮਿਲਿਆ। ਉਹਨੇ ਵਾਅਦੇ ਮੁਤਾਬਕ ਸਾਥੀਆਂ ਨੂੰ ਸੱਦਿਆ। ਸ਼ੇਰ ਅੱਗੇ ਆਇਆ ਤੇ ਵੰਡ ਕਰਨ ਬੈਠ ਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਇੱਕ ਮੈਂ ਤਿੰਨ ਤੁਸੀਂ। ਆਹ ਚਾਰ ਪੱਤੇ ਵਿਛਾ ਲਏ ਨੇ। ਵੇਖ ਲਓ ਮੈਂ ਚਾਰੇ ਹਿੱਸੇ ਬਰਾਬਰ ਰੱਖੇ ਨੇ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗਿੱਦੜ ਨੇ ਆਪਣਾ ਪੱਤਾ ਚੁੱਕਣ ਲਈ ਪੰਜਾ ਵਧਾਇਆ। ਸ਼ੇਰ ਨੇ ਪਹਿਲਾ ਪੱਤਾ ਖਿੱਚ ਕੇ ਆਪਣੇ ਅੱਗੇ ਕਰ ਲਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਰਾਜੇ ਦਾ ਹਿੱਸਾ ਕੱਢੀਦਾ ਏ। ਹੁਣ ਰਾਜਾ ਤਾਂ ਮੈਂ ਹੀ ਹਾਂ। ਇਹ ਹੋਇਆ ਮੇਰਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੂਜਾ ਪੱਤਾ ਵੀ ਸ਼ੇਰ ਨੇ ਆਪਣੇ ਵੱਲ ਖਿਸਕਾ ਲਿਆ। ਲੂੰਬੜੀ ਨੇ ਹੈਰਾਨ ਹੋ ਕੇ ਬਘਿਆੜ ਵੱਲ ਤੱਕਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਇਹ ਮੇਰੀ ਤਾਕਤ ਦਾ ਹਿੱਸਾ ਏ। ਤੀਜਾ ਮੇਰੀ ਬਹਾਦਰੀ ਦਾ। ਕਿਸੇ ਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਸ ਇੱਕ ਪੱਤਾ ਵਿਚਕਾਰ ਰਹਿ ਗਿਆ। ਬਘਿਆੜ ਅੱਗੇ ਵਧਿਆ ਤਾਂ ਸ਼ੇਰ ਨੇ ਆਪਣੇ ਲੰਮੇ ਨਹੁੰ ਵਿਖਾਏ।"
+    },
+    "s5-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਗੱਲ ਤਾਂ ਚਾਰ ਹਿੱਸਿਆਂ ਦੀ ਹੋਈ ਸੀ। ਇਹ ਕਿੱਥੇ ਲਿਖਿਆ ਸੀ ਕਿ ਚਾਰੇ ਤੂੰ ਇਕੱਲਾ ਹੀ ਰੱਖ ਲਵੇਂਗਾ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਤਿੰਨੇ ਸਾਥੀ ਭੁੱਖੇ ਹੀ ਮੁੜ ਗਏ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਜਿਹੜਾ ਆਪਣੀ ਤਾਕਤ ਨਾਲ ਸਭ ਕੁਝ ਖੋਹ ਲਵੇ ਉਹਦੇ ਨਾਲ ਸਾਂਝ ਸੋਚ ਕੇ ਪਾਓ।"
+    }
+  }
+}

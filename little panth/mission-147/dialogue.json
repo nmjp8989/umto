@@ -1,0 +1,180 @@
+{
+  "mission": 147,
+  "title": "ਖੋਤਾ ਤੇ ਲਾਡਲਾ ਕੁੱਤਾ",
+  "englishTitle": "The Ass and the Lap Dog",
+  "score": "orchard",
+  "source": {
+    "title": "The Ass and the Lap Dog",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/108.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "harpreet": "Man",
+    "donkey": "Donkey",
+    "dog": "Dog"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Welcome",
+      "review": "Check framing and movement during welcome.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Envy",
+      "review": "Check framing and movement during envy.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Rush",
+      "review": "Check framing and movement during rush.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Hooves",
+      "review": "Check framing and movement during hooves.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Startle",
+      "review": "Check framing and movement during startle.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Carry",
+      "review": "Check framing and movement during carry.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਦੂਜਿਆਂ ਦੀ ਨਕਲ ਕਰਨ ਦੀ ਥਾਂ ਆਪਣੇ ਗੁਣ ਪਛਾਣੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਘਰ ਵਿੱਚ ਖੋਤਾ ਤੇ ਛੋਟਾ ਕੁੱਤਾ ਰਹਿੰਦੇ ਸਨ। ਮਾਲਕ ਬਾਹਰੋਂ ਮੁੜਦਾ ਤਾਂ ਕੁੱਤਾ ਪੂਛ ਹਿਲਾਉਂਦਾ ਉਹਦੇ ਕੋਲ ਦੌੜਿਆ ਜਾਂਦਾ।"
+    },
+    "s1-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਆ ਗਿਆ ਮੇਰਾ ਨਿੱਕਾ ਦੋਸਤ! ਤੈਨੂੰ ਮੇਰੇ ਕਦਮਾਂ ਦੀ ਆਵਾਜ਼ ਗਲੀ ਦੇ ਮੋੜ ਤੋਂ ਹੀ ਆ ਜਾਂਦੀ ਏ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਤਾ ਪਿਛਲੇ ਪੈਰਾਂ ਉੱਤੇ ਖੜ੍ਹਾ ਹੋ ਕੇ ਅਗਲੇ ਪੰਜੇ ਮਾਲਕ ਦੇ ਗੋਡਿਆਂ ਉੱਤੇ ਰੱਖ ਦਿੰਦਾ। ਮਾਲਕ ਹੱਸ ਕੇ ਉਹਨੂੰ ਪਿਆਰ ਕਰਦਾ।"
+    },
+    "s2-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਮੈਂ ਸਾਰਾ ਦਿਨ ਬੋਰੀਆਂ ਢੋਂਦਾ ਹਾਂ। ਇਹ ਦੋ ਛਾਲਾਂ ਮਾਰਦਾ ਏ ਤੇ ਇਹਨੂੰ ਬਿਸਕੁਟ ਵੀ ਮਿਲ ਜਾਂਦਾ ਏ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਸੋਚਿਆ ਕਿ ਅੱਜ ਉਹ ਵੀ ਕੁੱਤੇ ਵਾਂਗ ਮਾਲਕ ਦਾ ਸੁਆਗਤ ਕਰੇਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਪੂਛ ਮੇਰੀ ਵੀ ਏ। ਲੱਤਾਂ ਵੀ ਚਾਰ ਨੇ। ਕੁੱਤੇ ਨਾਲੋਂ ਉੱਚੀ ਆਵਾਜ਼ ਤਾਂ ਮੈਂ ਆਰਾਮ ਨਾਲ ਕੱਢ ਸਕਦਾ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਾਲਕ ਵਿਹੜੇ ਵਿੱਚ ਆਇਆ। ਖੋਤਾ ਹੀਂਗਦਾ ਹੋਇਆ ਦੌੜਿਆ ਤੇ ਅਗਲੇ ਦੋਵੇਂ ਖੁਰ ਚੁੱਕ ਕੇ ਮਾਲਕ ਵੱਲ ਵਧਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "harpreet",
+      "actor": "man",
+      "pa": "ਓ ਹੋ! ਜ਼ਰਾ ਠਹਿਰ! ਤੇਰਾ ਤਾਂ ਇੱਕ ਖੁਰ ਹੀ ਮੇਰੇ ਸਾਰੇ ਪੈਰ ਜਿੰਨਾ ਭਾਰਾ ਏ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਾਲਕ ਪਿੱਛੇ ਹਟਿਆ। ਕੋਲ ਪਈ ਟੋਕਰੀ ਉਲਟ ਗਈ। ਖੋਤਾ ਹੈਰਾਨ ਹੋ ਕੇ ਕੁੱਤੇ ਵੱਲ ਵੇਖਣ ਲੱਗਾ।"
+    },
+    "s5-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਤੂੰ ਮੇਰੀ ਨਕਲ ਕਿਉਂ ਕਰਦਾ ਏਂ? ਕੱਲ੍ਹ ਜਦੋਂ ਤੂੰ ਸਾਰਾ ਅਨਾਜ ਘਰ ਲਿਆਂਦਾ ਸੀ ਮਾਲਕ ਨੇ ਕਿੰਨੇ ਪਿਆਰ ਨਾਲ ਤੇਰੀ ਪਿੱਠ ਥਾਪੜੀ ਸੀ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਟੋਕਰੀ ਸਿੱਧੀ ਕੀਤੀ ਤੇ ਮਾਲਕ ਕੋਲ ਸਿਰ ਝੁਕਾਇਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਦੂਜਿਆਂ ਦੀ ਨਕਲ ਕਰਨ ਦੀ ਥਾਂ ਆਪਣੇ ਗੁਣ ਪਛਾਣੋ।"
+    }
+  }
+}

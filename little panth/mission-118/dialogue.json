@@ -1,0 +1,179 @@
+{
+  "mission": 118,
+  "title": "ਬਘਿਆੜ ਤੇ ਲੇਲਾ",
+  "englishTitle": "The Wolf and the Lamb",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Lamb",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/063.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "lamb": "Lamb",
+    "wolf": "Wolf"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Water flows",
+      "review": "Check framing and movement during water flows.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Upstream accuser",
+      "review": "Check framing and movement during upstream accuser.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Trace a leaf",
+      "review": "Check framing and movement during trace a leaf.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Last year",
+      "review": "Check framing and movement during last year.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Impossible charge",
+      "review": "Check framing and movement during impossible charge.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Retreat",
+      "review": "Check framing and movement during retreat.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਜਿਹੜਾ ਧੱਕਾ ਕਰਨਾ ਚਾਹੇ ਉਹ ਸੱਚ ਸੁਣ ਕੇ ਵੀ ਬਹਾਨੇ ਲੱਭ ਲੈਂਦਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਵੇਰ ਵੇਲੇ ਇੱਕ ਨਿੱਕਾ ਲੇਲਾ ਪਾਣੀ ਪੀਣ ਲਈ ਚਸ਼ਮੇ ਕੋਲ ਗਿਆ। ਇੱਕ ਪੀਲਾ ਪੱਤਾ ਪਾਣੀ ਨਾਲ ਰੁੜ੍ਹਦਾ ਉਹਦੇ ਕੋਲ ਆਇਆ।"
+    },
+    "s1-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਕਿੰਨੀ ਦੂਰੋਂ ਤਰਦਾ ਆਇਆ ਏਂ ਪੱਤਿਆ! ਉੱਪਰ ਪੱਥਰਾਂ ਕੋਲੋਂ ਸਿੱਧਾ ਮੇਰੇ ਪੈਰਾਂ ਤੱਕ ਆ ਪਹੁੰਚਿਆ ਏਂ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉੱਪਰ ਪੱਥਰਾਂ ਕੋਲ ਬਘਿਆੜ ਖੜ੍ਹਾ ਸੀ। ਉਹਨੇ ਲੇਲੇ ਨੂੰ ਵੇਖਿਆ ਤੇ ਫੜਨ ਲਈ ਕੋਈ ਬਹਾਨਾ ਲੱਭਣ ਲੱਗਾ।"
+    },
+    "s2-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਓਏ! ਤੂੰ ਮੇਰਾ ਪਾਣੀ ਗੰਦਾ ਕਿਉਂ ਕਰ ਰਿਹਾ ਏਂ? ਮੈਨੂੰ ਸਾਫ਼ ਪਾਣੀ ਵੀ ਨਹੀਂ ਪੀਣ ਦੇਣਾ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲੇਲੇ ਨੇ ਪੱਤੇ ਵੱਲ ਵੇਖਿਆ। ਪਾਣੀ ਬਘਿਆੜ ਵਾਲੇ ਪਾਸਿਓਂ ਆ ਰਿਹਾ ਸੀ ਤੇ ਹੇਠਾਂ ਖੇਤਾਂ ਵੱਲ ਜਾ ਰਿਹਾ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਜੀ ਤੁਸੀਂ ਤਾਂ ਮੇਰੇ ਤੋਂ ਉੱਪਰ ਖੜ੍ਹੇ ਹੋ। ਮੇਰੇ ਪੈਰਾਂ ਦੀ ਮਿੱਟੀ ਉਲਟੀ ਧਾਰ ਕਿਵੇਂ ਚੜ੍ਹ ਸਕਦੀ ਏ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੇ ਵੇਖਿਆ ਕਿ ਗੱਲ ਨਹੀਂ ਬਣੀ। ਉਹ ਕਿਨਾਰੇ ਉੱਤੇ ਕੁਝ ਕਦਮ ਹੋਰ ਅੱਗੇ ਆਇਆ ਤੇ ਘੁਰਕਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਚੰਗਾ ਫੇਰ ਮੈਨੂੰ ਇਹ ਦੱਸ। ਪਿਛਲੇ ਸਾਲ ਤੂੰ ਇਸੇ ਥਾਂ ਖਲੋ ਕੇ ਮੈਨੂੰ ਮੰਦੇ ਬੋਲ ਕਿਉਂ ਬੋਲੇ ਸਨ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲੇਲੇ ਨੇ ਕੰਬਦੀ ਆਵਾਜ਼ ਵਿੱਚ ਆਪਣੀ ਉਮਰ ਦੱਸੀ। ਉਹਨੂੰ ਤਾਂ ਜੰਮੇ ਨੂੰ ਅਜੇ ਛੇ ਮਹੀਨੇ ਵੀ ਨਹੀਂ ਸਨ ਹੋਏ।"
+    },
+    "s5-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਤੂੰ ਨਹੀਂ ਤਾਂ ਤੇਰਾ ਕੋਈ ਭਰਾ ਹੋਵੇਗਾ। ਮੈਨੂੰ ਹੁਣ ਹੋਰ ਕੁਝ ਨਹੀਂ ਸੁਣਨਾ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਝਪਟਿਆ ਤੇ ਲੇਲਾ ਇੱਜੜ ਵੱਲ ਭੱਜਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਜਿਹੜਾ ਧੱਕਾ ਕਰਨਾ ਚਾਹੇ ਉਹ ਸੱਚ ਸੁਣ ਕੇ ਵੀ ਬਹਾਨੇ ਲੱਭ ਲੈਂਦਾ ਹੈ।"
+    }
+  }
+}
