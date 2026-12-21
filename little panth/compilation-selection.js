@@ -2,10 +2,12 @@
 'use strict';
 const $=id=>document.getElementById(id),store=window.LPProduction,picks=[...document.querySelectorAll('.episode-pick')],toggle=$('select-all-toggle'),button=$('export-video'),name=$('compilation-name');
 if(!picks.length)return;
-const key='little-panth-compilation-selection',nameKey=key+'-name';
+const series=new URLSearchParams(location.search).get('series');
+const included=p=>series==='aesop'?p.closest('tr').dataset.source.startsWith('Aesop'):series==='087-096'?+p.value>=87&&+p.value<=96:true;
+const key='little-panth-compilation-selection'+(series?'-'+series:''),nameKey=key+'-name';
 let loaded=false,storageOK=true,activeTab='review';
 try{const saved=new Set(JSON.parse(sessionStorage.getItem(key)||'[]'));for(const p of picks)p.checked=saved.has(p.value);name.value=sessionStorage.getItem(nameKey)||'';}catch{}
-const row=p=>p.closest('tr'),selected=()=>picks.filter(p=>p.checked&&!p.disabled),approved=()=>picks.filter(p=>store.review(p.value).approved);
+const row=p=>p.closest('tr'),selected=()=>picks.filter(p=>p.checked&&!p.disabled),approved=()=>picks.filter(p=>included(p)&&store.review(p.value).approved);
 function duration(seconds){return Math.floor(seconds/60)+'m '+String(seconds%60).padStart(2,'0')+'s';}
 const privateStudio=Boolean(document.querySelector('meta[name="lp-private-studio"]'));
 function historyLink(e){
@@ -52,7 +54,7 @@ for(const p of picks){
  cell.append(reject);
  row(p).querySelector('.exported-in').before(cell);
 }
-function inTab(p,tab){const v=store.review(p.value);
+function inTab(p,tab){if(!included(p))return false;const v=store.review(p.value);
  if(tab==='export')return store.exportedIn(p.value).length>0;
  if(tab==='rejected')return !!v.rejected;
  return !v.rejected&&(tab==='approved'?v.approved:!v.approved);}
@@ -65,7 +67,7 @@ function refresh(){
  const chosen=selected(),eligible=approved(),seconds=Math.round(chosen.reduce((s,p)=>s+Number(row(p).dataset.seconds||0),0)+(chosen.length?4.5+3*(chosen.length-1):0)),label=chosen.length+' episode'+(chosen.length===1?'':'s')+' selected · '+duration(seconds),clean=store.normalize(name.value),duplicate=clean&&store.usedName(clean);
  name.setCustomValidity(name.value&&!store.validName(clean)?'Use letters, numbers, hyphens or underscores.':duplicate?'This filename is already in the history.':'');
  $('selection-top').textContent=label;$('selection-bottom').textContent=label;button.disabled=!loaded||!chosen.length||!store.validName(clean)||duplicate;const visibleEligible=eligible.filter(p=>inTab(p,activeTab)),visibleChosen=visibleEligible.filter(p=>p.checked);toggle.disabled=!visibleEligible.length;toggle.checked=visibleEligible.length>0&&visibleChosen.length===visibleEligible.length;toggle.indeterminate=visibleChosen.length>0&&visibleChosen.length<visibleEligible.length;
- const checked=picks.filter(p=>store.review(p.value).checked).length,unused=eligible.filter(p=>!store.exportedIn(p.value).length);
+ const checked=picks.filter(p=>included(p)&&store.review(p.value).checked).length,unused=eligible.filter(p=>!store.exportedIn(p.value).length);
  $('review-totals').textContent=checked+' checked · '+eligible.length+' approved · '+unused.length+' approved and unused · '+picks.filter(p=>inTab(p,'rejected')).length+' rejected · '+picks.filter(p=>inTab(p,'review')).length+' to review';
  $('tracker-state').textContent=(store.online()?'Repository history loaded. ':'Using saved local history. ')+(store.pending()?store.pending()+' unsynced change(s) saved in this browser. Save to GitHub for shared persistence.':'No unsynced changes.')+(!storageOK?' Local storage unavailable: save before leaving.':'');
  $('sync-tracker').disabled=!loaded||!store.pending();

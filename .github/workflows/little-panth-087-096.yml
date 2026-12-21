@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths: ['.github/workflows/little-panth-087-096.yml']
   workflow_dispatch:
+  schedule:
+    - cron: '24 9 21-24 12 *'
 permissions:
   contents: write
 concurrency:
@@ -17,7 +19,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: main
+      - id: pending
+        run: |
+          if [[ $(date -u +%Y%m) == 202612 || "${{ github.event_name }}" != schedule ]]; then
+            if [[ $(find "little panth"/mission-0{87..96} -name word-timings.json | wc -l) != 10 ]]; then echo 'run=true' >> "$GITHUB_OUTPUT"; fi
+          fi
       - name: Prepare recorder and Punjabi alignment
+        if: steps.pending.outputs.run == 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/lp-venv"
           "$RUNNER_TEMP/lp-venv/bin/python" -m pip install --disable-pip-version-check imageio-ffmpeg==0.6.0 numpy==2.2.6 sherpa-onnx==1.13.0
@@ -25,6 +33,7 @@ jobs:
           curl -fsSL --retry 3 "$base/pa/model.int8.onnx" -o "$RUNNER_TEMP/pa.onnx"
           curl -fsSL --retry 3 "$base/tokens.txt" -o "$RUNNER_TEMP/pa-tokens.txt"
       - name: Record Punjabi clips across the five approved projects
+        if: steps.pending.outputs.run == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY2: ${{ secrets.GEMINI_API_KEY2 }}
@@ -34,6 +43,8 @@ jobs:
         run: |
           py="$RUNNER_TEMP/lp-venv/bin/python"
           slots=(GEMINI_API_KEY GEMINI_API_KEY2 GEMINI_API_KEY3 GEMINI_API_KEY4 GEMINI_API_KEY5)
+          model=gemini-3.8-flash-tts
+          if [[ "${{ github.event_name }}" == schedule ]]; then model=gemini-3.8-flash-lite-tts; fi
           for i in {0..4}; do
             (
               slot="${slots[i]}"
@@ -41,13 +52,14 @@ jobs:
               unset "${slots[@]}"
               for num in $((87+i)) $((92+i)); do
                 id="mission-0$num"
-                GEMINI_API_KEY4="$key" "$py" tools/build_little_panth_audio.py --mission "$id" --model gemini-3.8-flash-lite-tts --max-new-lines 12 --request-delay 15 || exit 1
+                GEMINI_API_KEY4="$key" "$py" tools/build_little_panth_audio.py --mission "$id" --model "$model" --max-new-lines 12 --request-delay 15 || exit 1
               done
             ) &
             jobs[i]=$!
           done
           for job in "${jobs[@]}"; do wait "$job" || echo "::warning::Recording slot paused"; done
       - name: Align completed episodes and verify every word
+        if: steps.pending.outputs.run == 'true'
         run: |
           py="$RUNNER_TEMP/lp-venv/bin/python"
           for num in {87..96}; do
@@ -59,7 +71,7 @@ jobs:
             fi
           done
       - name: Preserve recordings for cache-safe retries
-        if: always()
+        if: always() && steps.pending.outputs.run == 'true'
         run: |
           for num in {87..96}; do
             root="little panth/mission-0$num/audio"
@@ -70,7 +82,12 @@ jobs:
           done
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save Gemini Punjabi narration and alignment for Little Panth 087–096'
-            git pull --rebase origin main
-            git push origin HEAD:main
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              git push origin HEAD:main && break
+              [[ $attempt != 3 ]] || exit 1
+            done
           fi
           python3 tools/verify_little_panth_queue_audio.py "little panth"/mission-0{87..96}

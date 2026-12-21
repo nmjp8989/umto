@@ -6,7 +6,7 @@
     "url": "https://read.gov/aesop/001.html",
     "scope": "146 entries in the Library of Congress online contents; one defined baseline, not every fable attributed to Aesop in every edition."
   },
-  "nextMission": "087",
+  "nextMission": "097",
   "selectionRule": "On 'next one', select the pending entry with the lowest queueOrder. Never choose an excluded, hold, in-progress or produced entry. Check source plot and aliases against full current catalogue and removed history before starting. Reserve the entry as in-progress with its mission number before generating assets. Change to produced only when the mission and catalogue are committed; track narration/review separately. If rejected, record excluded and reason, reuse mission number only after removing the old files. Keep queue order and stable IDs; do not insert or reorder pending entries without explicit owner instruction.",
   "productionStandard": "Approximately 50% cinema and 50% book view by playback time; expressive native Umto animation and motivated cinematic movements in both. Child-friendly Punjabi narration and word highlights. Do not equate produced with reviewed/approved or audio complete.",
   "entries": [
@@ -65,10 +65,12 @@
       "id": "loc-008",
       "title": "The Gnat and the Bull",
       "sourceUrl": "https://read.gov/aesop/008.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 31,
       "note": "The gnat rests on a bull's horn; unlike Mission 053, no contest or spiderweb.",
-      "mission": "087"
+      "mission": "087",
+      "existingTitle": "The Gnat and the Bull",
+      "productionReview": "To review"
     },
     {
       "id": "loc-009",
@@ -81,9 +83,11 @@
       "id": "loc-010",
       "title": "The Owl and the Grasshopper",
       "sourceUrl": "https://read.gov/aesop/010.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 32,
-      "mission": "088"
+      "mission": "088",
+      "existingTitle": "The Owl and the Grasshopper",
+      "productionReview": "To review"
     },
     {
       "id": "loc-011",
@@ -273,9 +277,11 @@
       "id": "loc-032",
       "title": "The Wolf and the Kid",
       "sourceUrl": "https://read.gov/aesop/032.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 36,
-      "mission": "092"
+      "mission": "092",
+      "existingTitle": "The Wolf and the Kid",
+      "productionReview": "To review"
     },
     {
       "id": "loc-033",
@@ -303,9 +309,11 @@
       "id": "loc-035",
       "title": "The Dog, the Cock, and the Fox",
       "sourceUrl": "https://read.gov/aesop/035.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 35,
-      "mission": "091"
+      "mission": "091",
+      "existingTitle": "The Dog, the Cock, and the Fox",
+      "productionReview": "To review"
     },
     {
       "id": "loc-036",
@@ -676,9 +684,11 @@
       "id": "loc-079",
       "title": "The Rabbit, the Weasel, and the Cat",
       "sourceUrl": "https://read.gov/aesop/079.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 34,
-      "mission": "090"
+      "mission": "090",
+      "existingTitle": "The Rabbit, the Weasel, and the Cat",
+      "productionReview": "To review"
     },
     {
       "id": "loc-080",
@@ -707,9 +717,11 @@
       "id": "loc-083",
       "title": "The Ass and the Grasshoppers",
       "sourceUrl": "https://read.gov/aesop/083.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 33,
-      "mission": "089"
+      "mission": "089",
+      "existingTitle": "The Ass and the Grasshoppers",
+      "productionReview": "To review"
     },
     {
       "id": "loc-084",
@@ -789,10 +801,12 @@
       "id": "loc-092",
       "title": "The Fighting Bulls and the Frog",
       "sourceUrl": "https://read.gov/aesop/092.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 38,
       "note": "Fighting bulls threaten frogs in the marsh; distinct from Mission 045's inflated frog.",
-      "mission": "094"
+      "mission": "094",
+      "existingTitle": "The Fighting Bulls and the Frog",
+      "productionReview": "To review"
     },
     {
       "id": "loc-093",
@@ -863,9 +877,11 @@
       "id": "loc-101",
       "title": "Three Bullocks and a Lion",
       "sourceUrl": "https://read.gov/aesop/101.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 39,
-      "mission": "095"
+      "mission": "095",
+      "existingTitle": "Three Bullocks and a Lion",
+      "productionReview": "To review"
     },
     {
       "id": "loc-102",
@@ -1017,9 +1033,11 @@
       "id": "loc-118",
       "title": "The Mischievous Dog",
       "sourceUrl": "https://read.gov/aesop/118.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 40,
-      "mission": "096"
+      "mission": "096",
+      "existingTitle": "The Mischievous Dog",
+      "productionReview": "To review"
     },
     {
       "id": "loc-119",
@@ -1170,9 +1188,11 @@
       "id": "loc-137",
       "title": "The Wolf, the Kid, and the Goat",
       "sourceUrl": "https://read.gov/aesop/137.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 37,
-      "mission": "093"
+      "mission": "093",
+      "existingTitle": "The Wolf, the Kid, and the Goat",
+      "productionReview": "To review"
     },
     {
       "id": "loc-138",

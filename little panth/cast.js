@@ -4,9 +4,9 @@
 'use strict';
 const library=new URL('../animals/',document.currentScript.src);
 const sources=new Map();
-const files={lion:'lion/mission-006',monkey:'monkey/mission-022',goat:'goat/mission-015',elephant:'elephant/mission-025',cat:'cat/mission-035',hare:'hare/mission-007',goose:'goose/mission-026',hen:'chicken/character'};
-const roots={monkey:'cap-monkey-template',goat:'goat-art',goose:'goose-pattern',hen:'asset-chicken',fly:'housefly'};
-const keys={mouse:'mouse6',cat:'cat35',hen:'chicken',fly:'housefly'};
+const files={grasshopper:'grasshopper/mission-033',wolf:'wolf/mission-013',lion:'lion/mission-006',monkey:'monkey/mission-022',goat:'goat/mission-015',elephant:'elephant/mission-025',cat:'cat/mission-035',hare:'hare/mission-007',goose:'goose/mission-026',hen:'chicken/character'};
+const roots={'baby-goat':'goatkid',monkey:'cap-monkey-template',goat:'goat-art',goose:'goose-pattern',hen:'asset-chicken',fly:'housefly'};
+const keys={grasshopper:'hopper','baby-goat':'goatkid',mouse:'mouse6',cat:'cat35',hen:'chicken',fly:'housefly'};
 async function prepare(names){
  await Promise.all([...new Set(names)].map(async kind=>{
    const file=files[kind]||kind+'/character';
