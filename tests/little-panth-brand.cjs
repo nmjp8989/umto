@@ -15,7 +15,7 @@ for(let i=0;i<11;i++)assert.ok(template.includes('data-motion="l'+i+'"'));
 for(const id of ['s','r0','r1','r2','anim-boy-upper','anim-girl-upper','anim-boy-head','anim-girl-head','anim-girl-mouth','anim-ribbon','anim-girl-happy-l'])assert.ok(template.includes('data-motion="'+id+'"'));
 for(const intro of [true,false]){
  const t=api.timing(intro),initial=api.poses(0,intro),early=api.poses(.09,intro),held=api.poses(1,intro,true);
- assert.equal(t.duration,intro?4.5:3);
+ assert.equal(t.duration,intro?6:4);
  assert.equal(api.progressAt(0,intro),0);
  assert.equal(api.progressAt(t.duration,intro),1);
  assert.equal(api.poses(1,intro).all.opacity,0);
@@ -24,8 +24,8 @@ for(const intro of [true,false]){
  assert.ok(early.l0.opacity>early.l10.opacity);
  for(const key of Object.keys(held))assert.equal(held[key].transform,'',key+' settles into a static preview pose');
  assert.equal(api.poses(.55,false)['anim-girl-mouth'].transform,'');
- assert.equal(api.poses(.55,true)['anim-boy-mouth'].transform,'');
- assert.notEqual(api.poses(.55,true)['anim-girl-mouth'].transform,'');
+ assert.equal(api.poses(.4,true)['anim-boy-mouth'].transform,'');
+ assert.notEqual(api.poses(.4,true)['anim-girl-mouth'].transform,'');
  assert.notEqual(api.poses(.45,intro)['anim-boy-head'].transform,api.poses(.55,intro)['anim-boy-head'].transform);
  const f=api.frame(template,.45,intro);
  assert.ok(!/data-motion=|NaN|undefined/.test(f));

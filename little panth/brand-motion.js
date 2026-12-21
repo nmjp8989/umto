@@ -12,7 +12,7 @@ globalThis.LPLogoMotion=(function createMotion(){
  const centres=[88,170,235,325,395,464,560,655,751,832,913];
  const letterIds=[['letterL'],['letterIDot','letterIStem'],[],[],['letterSmallL'],['letterE'],['letterP'],['letterA'],['letterN'],['letterT'],['letterH']];
  let rules={};
- function timing(intro){return intro?{duration:4.5,animation:2.15,fade:.5,voiceAt:1.35}:{duration:3,animation:1.25,fade:.4,voiceAt:.82};}
+ function timing(intro){return intro?{duration:6,animation:2.15,fade:.5,voiceAt:1.35}:{duration:4,animation:1.25,fade:.4,voiceAt:.82};}
  function progressAt(seconds,intro){return clamp(seconds/timing(intro).duration);}
  function transform(x,y,dx=0,dy=0,sx=1,sy=sx,angle=0){
   if(dx===0&&dy===0&&sx===1&&sy===1&&angle===0)return '';
