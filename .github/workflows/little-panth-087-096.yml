@@ -1,13 +1,11 @@
 name: Little Panth 087–096 Punjabi recordings
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/little-panth-087-096.yml']
   workflow_dispatch:
   schedule:
     - cron: '24 9 21-24 12 *'
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: little-panth-087-096
   cancel-in-progress: false
@@ -71,6 +69,8 @@ jobs:
             fi
           done
       - name: Preserve recordings for cache-safe retries
+        env:
+          GH_TOKEN: ${{ github.token }}
         if: always() && steps.pending.outputs.run == 'true'
         run: |
           for num in {87..96}; do
@@ -81,6 +81,8 @@ jobs:
             fi
           done
           if ! git diff --cached --quiet; then
+            python3 tools/little_panth_grove_times.py
+            git add "little panth/index.html" "little panth/all-missions.html"
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save Gemini Punjabi narration and alignment for Little Panth 087–096'
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -89,5 +91,7 @@ jobs:
               git push origin HEAD:main && break
               [[ $attempt != 3 ]] || exit 1
             done
+            # Bot-authored pushes do not trigger a branch-based Pages build.
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
           fi
           python3 tools/verify_little_panth_queue_audio.py "little panth"/mission-0{87..96}

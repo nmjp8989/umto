@@ -53,7 +53,8 @@ function setArt(n){
    P('M962 312h159v99H962Z','#ffdfa2','#855638',9)+line('M1040 312v98M962 358h159','#925a35',6);
  if(pond)s+=P('M0 532Q380 485 602 547T1280 501V720H0Z','url(#lpWater)')+many(30,i=>E(i*89%1280,566+i*37%152,11+i%5*7,2,'#faf5d670'))+
    many(2,i=>E(392+i*244,624,104,15,'#658745')+E(392+i*244,618,101,12,'#9fbb57'));
- if(m===89)s+=P('M510 588Q517 459 691 445Q633 552 510 588Z','#6c9a42','#52753c',4)+line('M505 590L677 457','#aec95d',5);
+ if(m===94)s+=many(9,i=>G(at(1125+21*i,575+(i%3)*24),line('M0 0Q-10 -57 1 -111','#617a48',5)+line('M1 -115L5 -147','#835031',14)));
+ if(m===89)s+= P('M510 588Q517 459 691 445Q633 552 510 588Z','#6c9a42','#52753c',4)+line('M505 590L677 457','#aec95d',5);
  if(m===96)s+=many(9,i=>P('M'+(i*155)+' 508v-103l18 -17 18 17v103Z','#b67e47'))+line('M0 434H1280M0 487H1280','#9a603e',15);
  return s+many(13,i=>flower(i*109,680+(i%4)*17,.63+i%3*.22,i));
 }
@@ -128,10 +129,10 @@ class Stage{
    const x=mix(1050,hx,land)+leave*254+(n===5?480*q(.48,2):0);
    const y=mix(490,hy,land)-pulse(.12,1.87)*(n===0?157:0)+leave*(168+12*sway)-(n===5?202*q(.48,2):0);
    const air=land<1||leave>0;
-   draw('gnat',x,y,(n===5&&b>.5?1:-1)*.34,air?'fly':'groom',T,air?4*sway:0);
+   draw('gnat',x,y,(n===5&&b>.5?1:-1)*.34*(n===5?1-.65*q(.5,2):1),air?'fly':'groom',T,air?4*sway:0);
    if(n===2)front+=many(6,i=>G(at((T*.18+i*247)%1560-145,226+i*56),P('M0 0Q17 -18 37 -6Q21 9 0 0','#a58331')));
    focus=n===0?[x-99,y-52,873]:n<3?[hx,hy-12,397]:[712,357,771];
-   reply=n===0?focus:n<3?[hx+54,hy+16,n?498:730]:n===5?wide:[755,365,585];
+   reply=n===0?focus:n===1?[690,312,650]:n<3?[hx+54,hy+16,n?498:730]:n===5?wide:[755,365,585];
    break;
  }
  case 88:{
@@ -186,7 +187,7 @@ class Stage{
    }
    front+=G('translate(206 0) scale('+(door*.9+.1)+' 1)',P('M0 573V385Q115 245 237 395V573Z','#b07744','#754024',9)+line('M45 377V558M115 336V558M188 375V558','#80502c',8)+E(199,486,13,13,'#efc45b'));
    focus=n===0?[move(0,1.5,490,831),431,984]:n===1?[437,453,753]:n===4?[824,457,882]:[640,394,1240];
-   reply=n===4?[803,447,836]:n===5?[1046,466,790]:n===3?[901,423,735]:n===0?[956,439,614]:[540,463,810];
+   reply=n===4?[773,447,958]:n===5?[1046,466,790]:n===3?[901,423,735]:n===0?[956,439,614]:[540,463,810];
    break;
  }
  case 91:{
@@ -216,7 +217,7 @@ class Stage{
    const kidX=n===2?move(.19,.56,708,512):n===3?512+sway*48:n===4?495:n===5?move(0,.95,503,700):708;
    draw('kid',kidX,(n===4?move(.03,.31,580,426):580)-hop*92,(n<2||n===5?-1:1)*1.12,n<2?'graze':dance?'jump':n===2&&b<.56?'idle':'idle',dance?T%1450:T,hop*9);
    if(n>=2&&n<=4){
-     const x=n===2?move(.37,.87,1380,923):n===4?move(.6,1.64,923,1460):923;
+     const x=n===2?move(.37,.87,1380,923):n===4?move(.62,1.99,923,1432):923;
      const p=draw('wolf',x,575,n===4&&b>.58?1.26:-1.26,n===2&&b<.87?'walk':n===4&&b>.6?'run':'idle');
      if(n===3||n===4&&b<.58){
        const lift=n===3?1-q(.09,.37):0;
@@ -225,14 +226,14 @@ class Stage{
      }
    }
    if(n===4){
-     travel('dog',-169,1193,548,.84,.03,1.72,'run','bark');
+     travel('dog',-169,1144,548,.84,.03,1.72,'run','bark');
      travel('guard',-350,923,684,.85,.12,1.82,'run');
    }
    if(n===5)travel('dog',1227,982,565,.86,.1,.84,'walk','sit');
    back+=tuft(720,590,1.29,'#699149')+tuft(994,591,1.7,'#567539');
    front+=P('M0 0H1280V720H0Z',n===0?'#6741590d':'#43355e29');
    focus=n===3?[672,431,782]:n===4?wide:[615,428,1099];
-   reply=n===1?[689,481,534]:n===4?[853,416,1092]:n===0?[307,436,742]:[670,433,840];
+   reply=n===1?[689,481,534]:n===4?[982,453,926]:n===0?[307,436,742]:[670,433,840];
    break;
  }
  case 93:{
@@ -247,13 +248,14 @@ class Stage{
      if(n===3)draw('wolf',477,577,1.04);
      if(n===4)draw('wolf',move(1.61,2,477,-173),577,b<1.61?1.04:-1.04,b<1.61?'idle':'run');
    }
+   if(n===3)back+=P('M462 573L516 551L803 563L706 571Z','#522e2544');
    if(n===1)front+=E(102,506,105,82,'#557745')+tuft(188,554,2,'#739749');
    draw('kid',n===3?move(.15,.83,918,1012):n===5?move(.85,1.54,1012,897):n===4?1012:918,579,-1.04);
    front+=G('translate('+(624+knock*5)+' 0) scale('+(1-.92*open)+' 1)',P('M0 553V315Q95 237 190 315V553Z','#a96437','#603727',7)+many(4,i=>line('M'+(22+46*i)+' 311V550','#834326',4))+E(157,439,13,13,'#eac566')+
    G('translate(177 388) rotate('+(open*-67)+')',P('M-51 -7H39V8H-51Z','#514439','#362a25',3)+E(-32,0,5,5,'#d7a356')));
-   if(foot)front+=G('translate(518 566) scale('+(1.76*foot)+' 1) translate(120 0)',P('M-120 -9Q-61 -23 -26 -17Q9 -24 23 0Q20 11 -15 9L-120 6Z',n===4?'#43434b':'#fff6df','#4c3930',3)+line('M0 6L-5 -3M12 4L6 -4','#987960',3));
+   if(foot)front+=G('translate(518 566) scale('+(1.38*foot)+' 1) translate(120 0)',P('M-120 -9Q-61 -23 -26 -17Q9 -24 23 0Q20 11 -15 9L-120 6Z',n===4?'#43434b':'#fff6df','#4c3930',3)+line('M0 6L-5 -3M12 4L6 -4','#987960',3));
    if(knock)front+=G(at(621,424),line('M-17 -9L-40 -33M-22 0H-55M-14 9L-36 28','#fff6ac',7),knock);
-   focus=n===1?[292,419,747]:n>=4?[706,524,518]:[692,422,915];
+   focus=n===1?[292,419,747]:n>=4?[675,509,767]:[692,422,915];
    reply=n===1?[187,428,526]:n===2?[535,439,671]:n===3?[913,455,608]:[675,416,925];
    if(n===5)focus=[578,434,1020];
    break;
@@ -266,17 +268,17 @@ class Stage{
      draw('middle',921-151*hit-jolt,471,-.61,hit<1?'walk':'threat');
      if(n===1)back+=dust(619,470,q(.29,.78));
    }else{
-     const step=n===4?q(.19,.89):1;
+     const step=n===4?q(.3,1.68):1;
      const end=n===5?q(.28,.95):0;
      draw('middle',1019-533*step-714*end,477+119*step,-.87,(step>0&&step<1||end>0&&end<1)?'run':'idle');
    }
    for(const [id,x,k] of [['frog',392,1.06],['small',636,-.73]]){
-     const jump=n===4?q(id==='small'?.57:.5,id==='small'?.91:.8):n===5?1:0;
-     const xx=x+356*jump,yy=613+54*jump-167*Math.sin(Math.PI*jump)-(n===5?29*q(.5,.88):0);
+     const jump=n===4?q(id==='small'?.86:.76,id==='small'?1.21:1.1):n===5?1:0;
+     const xx=x+356*jump,yy=613+54*jump-118*Math.sin(Math.PI*jump)+(n===5?88-117*q(.26,.85):88*q(1.68,1.97));
      draw(id,xx,yy,jump>0&&jump<1?Math.abs(k):k,jump>0&&jump<1?'hop':'idle',330+480*jump);
      if(jump===1)front+=E(xx,664,88,22,'#79b2aa')+E(xx,650,91,3,'#daeee1');
    }
-   if(n===4)front+=splash(420,608,q(.77,1.18))+splash(787,660,q(.78,1.1));
+   if(n===4)front+=splash(420,608,q(1.48,1.93))+splash(787,660,q(1.09,1.48));
    if(n===5)front+=many(4,i=>E(448,601+i*14,71+i*26+8*sway,3,'#e7f2da'));
    focus=n===1?[641,382,685]:n===4?wide:n===5?[619,506,1082]:[559,441,1036];
    reply=n===4?wide:n===5?[877,585,804]:[518,511,683];
@@ -284,17 +286,17 @@ class Stage{
  }
  case 95:{
    const split=n===3?q(.1,1.68):+(n>=4);
-   const returnHome=n===5?q(.26,.9):0;
+   const returnHome=n===5?q(.53,1.26):0;
    const chase=n===5?131*q(.01,.59):0;
    const spread=split-returnHome;
    if(n<2||n>=3){
-     const x=n===0?move(.1,1.51,46,249):n===1?move(0,.56,249,417):n===3?move(1.12,2,-177,152):n===4?move(0,1.8,152,368):move(0,.62,368,487)-688*q(.82,1.72);
+     const x=n===0?move(.1,1.51,46,249):n===1?move(0,.56,249,264):n===3?move(1.12,2,-177,152):n===4?move(0,1.8,152,368):move(0,.62,368,487)-688*q(.82,1.72);
      const retreat=n===1&&b>.76||n===5&&b>.81;
-     draw('lion',x-(n===1?595*q(.76,1.63):0),550,retreat?-.69:.69,retreat&&b<1.72||n===5&&b<.62?'run':n===1&&b>.56?'roar':n===3&&b<1.12||n===0&&b>1.51||n===4&&b>1.8||n===5?'idle':'walk');
+     draw('lion',x-(n===1?536*q(.76,1.63):0),550,retreat?-.69:.69,retreat&&b<1.72||n===5&&b<.62?'run':n===1&&b>.56?'roar':n===3&&b<1.12||n===0&&b>1.51||n===4&&b>1.8||n===5?'idle':'walk');
    }
    const x=659+chase;
-   draw('bull',x-87-779*spread,449,.64*(spread>.01&&n===5?1:-1),n===0?'graze':n===3&&b>.1&&b<1.68||n===5&&b>.26&&b<.91?'run':n===1?'threat':'idle');
-   draw('middle',1014+410*spread,510,n===3?.69:-.69,n===0?'graze':n===3&&b>.1&&b<1.68||n===5&&b>.26&&b<.9?'walk':n===2?'paw':'idle');
+   draw('bull',x-87-779*spread,449-(n===5?102*pulse(.22,1.32):0),.64*(spread>.01&&n===5?1:-1),n===0?'graze':n===3&&b>.1&&b<1.68||n===5&&b>.53&&b<1.26?'run':n===1?'threat':'idle');
+   draw('middle',1014+410*spread,510,n===3?.69:-.69,n===0?'graze':n===3&&b>.1&&b<1.68||n===5&&b>.53&&b<1.26?'walk':n===2?'paw':'idle');
    draw('third',x+40,626,n===5&&b<.64?.72:-.72,n===5&&b<.64?'run':n===1||n===5?'threat':n===0?'ruminate':'idle');
    if(n===1)front+=dust(589,619,q(.24,.77));
    focus=n===4?[481,457,966]:wide;
@@ -309,7 +311,7 @@ class Stage{
    if(n===3&&b>.77)tx(p['dog-head'],p['dog-head'].getAttribute('transform')+' rotate('+(-24*pulse(.77,1.92))+')');
    if(n===0||n===3||n===5)travel('rabbit',n===5?72:603,n===5?236:1493,583,.85,n===5?.02:.25,n===5?.86:1.22,'hop');
    if(n===5)travel('elderdog',1168,770,575,.92,.19,1.25,'walk','sit');
-   else if(n===4)draw('elderdog',936,575,-.92,'sit');
+   else if(n===1||n===4)draw('elderdog',936,575,-.92,'sit');
    if(n){
      const attach=n===1?q(.17,.58):1,drag=walk?Math.abs(Math.sin(T/151)):0;
      const xx=x-171-9*drag,yy=577-16*drag;
@@ -327,10 +329,36 @@ class Stage{
  const frame=still?wide:camera.map((v,i)=>mix(v,wide[i],out*(n===5?1:.45)));
  this.svg.setAttribute('viewBox',UmtoCamera.box(...frame).join(' '));
  tx(this.cloud,at(still?0:(frame[0]-640)*.19+T/182,0));
+ if(m===91&&n===1||m===92){
+   back+=many(19,i=>{
+     const k=.5+.5*Math.sin(T/671+i*46);
+     return G(at(47+i*137%1180+13*sway,201+(i*93)%288+21*Math.sin(i+T/920)),E(0,0,12,12,'#fff27935')+E(0,0,3,3,'#fff9a9'),k);
+   });
+ }
+ if(m===94)back+=many(12,i=>E(53+i*107+16*Math.sin(T/900+i),565+(i*39)%98,22+10*Math.sin(T/680+i),2,'#effae57c'));
  this.back.innerHTML=back;
  if(!still)front+=many(17,i=>E((i*173+T*.026)%1320,186+i*51%427+18*Math.sin(T/1200+i),1+i%3,1+i%3,'#fff7b277'));
  this.front.innerHTML=front+many(7,i=>G('translate('+(i*217)+' 722) rotate('+(still?0:5*Math.sin(T/912+i))+')',tuft(0,0,m===94?.54:1.85+i%3*.48,'#4e7743')));
  }
 }
-window.LittlePanthStage={Stage,eventsFor:()=>[],prepare:()=>LPCast.prepare(casts[m-87].split(' '))};
+// Cue times follow each recorded narrator/character cut, including after seeks.
+const cues={
+  87:['wings .15','step .34','gust .06','wings .11','step .19','wings .62'],
+  88:['chirp .14','chirp .33','chirp .24','chirp .22','spring .16','wings .06 spring .16'],
+  89:['step .16 step .35','chirp .2','spring .13','sip .52','step .32','chirp 1.05'],
+  90:['spring .18','twig .47','spring .09','step .44','ribbon .82','spring .1 twig .77'],
+  91:['step .21 step .36','wings .38','chirp .32','step .26','twig .56','bark .19 bark .39'],
+  92:['step .33','gust .1','twig .44','flute .42 flute 1.12','bark .08 bark .35','step .21'],
+  93:['twig .83','ribbon .22','twig .31 twig .38 twig .45','step .38','ribbon .19','twig 1.12'],
+  94:['step .46','drum .43','plop .3','step .6','plop 1.09 plop 1.54','plop .52'],
+  95:['step .43','step .23 step .93','step .33','gust .27','twig .28','step .26 step .38 step .59'],
+  96:['bark .19','twig .54','twig .18 twig .35 twig .52 twig .69','twig .2 twig .43','step .26','spring .11']
+};
+function eventsFor(sc){
+ const cut=sc.lines[1].start;
+ return Array.from(cues[m][+sc.id.slice(1)-1].matchAll(/(\w+) ([.0-9]+)/g),([,sound,b])=>({
+   sound,ms:Math.round(b<=1?b*cut:cut+(b-1)*(sc.duration-cut))
+ }));
+}
+window.LittlePanthStage={requireAllVoices:true,Stage,eventsFor,prepare:()=>LPCast.prepare(casts[m-87].split(' '))};
 })();

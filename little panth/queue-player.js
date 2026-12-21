@@ -198,6 +198,10 @@
     stage = new Stage(stageElement);
 
     const voiceIds = Object.keys(data.lines).filter(id => manifest[id]?.text === data.lines[id].pa && /^gemini-/i.test(manifest[id]?.model || ''));
+    // Play a continuous read-along during production, without dropping the
+    // narrator mid-scene when the recorder has only saved a partial batch.
+    if (stageModule.requireAllVoices && !reviewing && !compiling &&
+        Object.keys(data.lines).some(id => !timings[id]?.words?.length)) voiceIds.length = 0;
     const originalScore = data.score === 'original' || data.score === 'orchard';
     await sound.load(voiceIds, originalScore ? null : undefined, data.score);
     scenes = compile(data, manifest, timings);
