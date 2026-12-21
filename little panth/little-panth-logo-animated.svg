@@ -245,8 +245,8 @@
       <path d="M 314 171 L 336 171 L 338 218 L 312 218 Z"/>
       <rect x="319" y="165" width="11" height="10"/>
       <g class="anim-girl-head">
-        <path class="anim-ribbon" d="M 307 143 C 298 142, 293 146, 295 151 C 299 154, 305 152, 309 148 Z"/>
-        <ellipse cx="325" cy="139" rx="20" ry="17"/>
+        <path class="anim-ribbon" d="M307 145 Q298 143 293 153 L288 158 Q296 159 301 154 Q299 160 300 167 Q310 161 309 147Z"/>
+        <path d="M304 147 Q302 145 304 140 Q304 129 314 124 Q318 120 325 121 Q336 120 342 129 Q346 133 345 140 L344 146 Q340 142 332 142 Q319 142 311 148 L308 151Z"/>
         <circle cx="306" cy="153" r="4.5"/>
         <ellipse cx="325" cy="152" rx="18.5" ry="16"/>
       </g>
@@ -374,7 +374,11 @@
 
       <!-- Animated 3/4 Head and Face -->
       <g class="anim-girl-head">
-        <path class="anim-ribbon" d="M 307 143 C 298 142, 293 146, 295 151 C 299 154, 305 152, 309 148 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="0.7" stroke-linejoin="round"/>
+        <g class="anim-ribbon" stroke-linejoin="round">
+          <path d="M307 145 Q298 143 293 153 L288 158 Q296 159 301 154 Q299 160 300 167 Q310 161 309 147Z" fill="#FFBE08" stroke="#2B1810" stroke-width=".75"/>
+          <path d="M292 157 Q301 154 305 147 L302 154 Q296 158 292 157 M301 165 Q305 160 306 150 L308 149 Q309 159 301 165" fill="#E98605"/>
+        </g>
+        <path d="M302 144 Q303 141 307 143 L310 148 Q307 153 302 150 Q300 148 302 144Z" fill="#FFCE17" stroke="#2B1810" stroke-width=".75"/>
         <circle cx="306" cy="153" r="4.5" fill="#F2B89B" stroke="#2B1810" stroke-width="0.7"/>
         <ellipse cx="325" cy="152" rx="18.5" ry="16" fill="#FAD2B8" stroke="#2B1810" stroke-width="0.75"/>
 
@@ -407,11 +411,15 @@
           <path d="M 326 160.2 Q 329 158.8 332 160.2 C 331.2 162, 326.8 162, 326 160.2 Z" fill="#FF708D"/>
         </g>
 
-        <!-- Pink Patka -->
-        <path d="M 305.5 147 C 305.5 126, 314 122, 325 122 C 336 122, 344.5 126, 344.5 147 C 333 142, 316 142, 305.5 147 Z" fill="#EE2A7B" stroke="#2B1810" stroke-width="0.75" stroke-linejoin="round"/>
-        <path d="M 307 139 Q 325 134 343 139" fill="none" stroke="#2B1810" stroke-width="0.6" stroke-linecap="round"/>
-        <path d="M 310 131.5 Q 325 127 340 131.5" fill="none" stroke="#2B1810" stroke-width="0.6" stroke-linecap="round"/>
-        <path d="M 308 147 Q 325 142 342 147" fill="none" stroke="#2B1810" stroke-width="0.7" stroke-linecap="round"/>
+        <!-- Yellow rumal gathered at the back, with a folded front edge -->
+        <g stroke-linejoin="round" stroke-linecap="round">
+          <path d="M304 147 Q302 145 304 140 Q304 129 314 124 Q318 120 325 121 Q336 120 342 129 Q346 133 345 140 L344 146 Q340 142 332 142 Q319 142 311 148 L308 151Z" fill="#FFCC18" stroke="#2B1810" stroke-width=".8"/>
+          <path d="M305 141 Q309 126 327 125 Q317 127 314 132 Q321 128 330 129 Q314 132 305 141" fill="#FFE980"/>
+          <path d="M304 144 Q315 132 334 131 Q319 134 315 139 Q324 135 338 136 Q317 137 308 148Z" fill="#EE9704"/>
+          <path d="M304 147 Q322 133 345 137 L344 146 Q340 142 332 142 Q319 142 311 148 L308 151Z" fill="#FFDB41" stroke="#2B1810" stroke-width=".75"/>
+          <path d="M306 147 Q316 142 326 141 Q316 143 308 150Z" fill="#F49A03"/>
+          <path d="M324 139 Q335 137 343 139" fill="none" stroke="#FFF5AA" stroke-width="1.15"/>
+        </g>
       </g>
     </g>
   </g>
