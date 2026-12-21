@@ -38,17 +38,35 @@ function youtubeLink(e){
 }
 function paintHistory(){for(const p of picks){const cell=row(p).querySelector('.exported-in'),records=store.exportedIn(p.value);cell.replaceChildren();if(!records.length){cell.textContent='—';continue;}for(const e of records){cell.append(historyLink(e));const zip=zipLink(e);if(zip)cell.append(zip);const note=document.createElement('small');note.textContent=e.kind==='github'?'MP4 render':'Browser recording';cell.append(note);}}
 const records=store.exports();$('history-count').textContent='('+records.length+')';$('history-list').replaceChildren(...records.map(e=>{const li=document.createElement('li');li.append(historyLink(e),document.createTextNode(' · '+e.episodes.length+' stories · '+duration(e.seconds||0)+' · '+String(e.createdAt).slice(0,10)));const zip=zipLink(e);if(zip)li.append(document.createTextNode(' · '),zip);const yt=youtubeLink(e);if(yt)li.append(document.createTextNode(' · '),yt);return li;}));if(!records.length){const li=document.createElement('li');li.textContent='No official compilations yet.';$('history-list').append(li);}}
-const tabs=['review','approved','export'];
-function inTab(p,tab){const isApproved=store.review(p.value).approved;return tab==='export'?store.exportedIn(p.value).length>0:tab==='approved'?isApproved:!isApproved;}
-function paintTabs(){const counts={review:0,approved:0,export:0};for(const p of picks){for(const t of tabs)if(inTab(p,t))counts[t]++;row(p).hidden=!inTab(p,activeTab);}for(const t of tabs){const b=$('tab-'+t);b.setAttribute('aria-selected',String(t===activeTab));b.tabIndex=t===activeTab?0:-1;b.querySelector('span').textContent='('+counts[t]+')';}$('story-list').setAttribute('aria-labelledby','tab-'+activeTab);$('tab-empty').hidden=counts[activeTab]>0;document.querySelector('.export-history').hidden=activeTab!=='export';document.querySelector('.selection-tools').hidden=activeTab==='review';document.querySelector('.export-bar').hidden=activeTab==='review';}
-for(const t of tabs){const b=$('tab-'+t);b.onclick=()=>{activeTab=t;refresh();};b.onkeydown=e=>{const i=tabs.indexOf(t),next=e.key==='ArrowRight'?tabs[(i+1)%3]:e.key==='ArrowLeft'?tabs[(i+2)%3]:e.key==='Home'?tabs[0]:e.key==='End'?tabs[2]:null;if(next){e.preventDefault();$('tab-'+next).click();$('tab-'+next).focus();}};}
+const tabs=['review','approved','rejected','export'];
+for(const p of picks){
+ const cell=document.createElement('td'),reject=document.createElement('input');
+ cell.className='check-cell';
+ reject.type='checkbox';reject.className='reject-check';reject.disabled=true;
+ reject.setAttribute('aria-label','Reject episode '+p.value);
+ reject.onchange=()=>{
+   const old=store.review(p.value);
+   storageOK=store.setReview(p.value,old.checked,false,reject.checked);
+   refresh();
+ };
+ cell.append(reject);
+ row(p).querySelector('.exported-in').before(cell);
+}
+function inTab(p,tab){const v=store.review(p.value);
+ if(tab==='export')return store.exportedIn(p.value).length>0;
+ if(tab==='rejected')return !!v.rejected;
+ return !v.rejected&&(tab==='approved'?v.approved:!v.approved);}
+function paintTabs(){const counts={review:0,approved:0,rejected:0,export:0};for(const p of picks){for(const t of tabs)if(inTab(p,t))counts[t]++;row(p).hidden=!inTab(p,activeTab);}for(const t of tabs){const b=$('tab-'+t);b.setAttribute('aria-selected',String(t===activeTab));b.tabIndex=t===activeTab?0:-1;b.querySelector('span').textContent='('+counts[t]+')';}$('story-list').setAttribute('aria-labelledby','tab-'+activeTab);$('tab-empty').hidden=counts[activeTab]>0;document.querySelector('.export-history').hidden=activeTab!=='export';document.querySelector('.selection-tools').hidden=activeTab==='review'||activeTab==='rejected';document.querySelector('.export-bar').hidden=activeTab==='review'||activeTab==='rejected';}
+for(const t of tabs){const b=$('tab-'+t);b.onclick=()=>{activeTab=t;refresh();};b.onkeydown=e=>{const i=tabs.indexOf(t),next=e.key==='ArrowRight'?tabs[(i+1)%tabs.length]:e.key==='ArrowLeft'?tabs[(i+tabs.length-1)%tabs.length]:e.key==='Home'?tabs[0]:e.key==='End'?tabs.at(-1):null;if(next){e.preventDefault();$('tab-'+next).click();$('tab-'+next).focus();}};}
 function refresh(){
- for(const p of picks){const v=store.review(p.value),r=row(p),check=r.querySelector('.review-check'),approval=r.querySelector('.approve-check');check.checked=v.checked;check.disabled=!loaded;approval.checked=v.approved;approval.disabled=!loaded||!v.checked;p.disabled=!loaded||!v.approved;if(p.disabled)p.checked=false;const status=r.querySelector('.status-note'),needsReview=Boolean(v.approved&&r.dataset.revisedAt&&String(v.changedAt||'')<r.dataset.revisedAt);status.dataset.needsReview=String(needsReview);status.textContent=needsReview?'Updated artwork — review again':v.approved?'Approved':v.checked?'Awaiting approval':'To review';status.title=needsReview?'Artwork or animation changed after approval. Review the story, then untick and tick Approved again to confirm the updated version.':'';}
+ for(const p of picks){const v=store.review(p.value),r=row(p),check=r.querySelector('.review-check'),approval=r.querySelector('.approve-check');const reject=r.querySelector('.reject-check');
+ reject.checked=!!v.rejected;reject.disabled=!loaded;
+ check.checked=v.checked;check.disabled=!loaded||reject.checked;approval.checked=v.approved;approval.disabled=!loaded||!v.checked||reject.checked;p.disabled=!loaded||!v.approved;if(p.disabled)p.checked=false;const status=r.querySelector('.status-note'),needsReview=Boolean(v.approved&&r.dataset.revisedAt&&String(v.changedAt||'')<r.dataset.revisedAt);status.dataset.needsReview=String(needsReview);status.dataset.rejected=String(reject.checked);status.textContent=reject.checked?'Rejected':needsReview?'Updated artwork — review again':v.approved?'Approved':v.checked?'Awaiting approval':'To review';status.title=needsReview?'Artwork or animation changed after approval. Review the story, then untick and tick Approved again to confirm the updated version.':'';}
  const chosen=selected(),eligible=approved(),seconds=Math.round(chosen.reduce((s,p)=>s+Number(row(p).dataset.seconds||0),0)+(chosen.length?4.5+3*(chosen.length-1):0)),label=chosen.length+' episode'+(chosen.length===1?'':'s')+' selected · '+duration(seconds),clean=store.normalize(name.value),duplicate=clean&&store.usedName(clean);
  name.setCustomValidity(name.value&&!store.validName(clean)?'Use letters, numbers, hyphens or underscores.':duplicate?'This filename is already in the history.':'');
  $('selection-top').textContent=label;$('selection-bottom').textContent=label;button.disabled=!loaded||!chosen.length||!store.validName(clean)||duplicate;const visibleEligible=eligible.filter(p=>inTab(p,activeTab)),visibleChosen=visibleEligible.filter(p=>p.checked);toggle.disabled=!visibleEligible.length;toggle.checked=visibleEligible.length>0&&visibleChosen.length===visibleEligible.length;toggle.indeterminate=visibleChosen.length>0&&visibleChosen.length<visibleEligible.length;
  const checked=picks.filter(p=>store.review(p.value).checked).length,unused=eligible.filter(p=>!store.exportedIn(p.value).length);
- $('review-totals').textContent=checked+' checked · '+eligible.length+' approved · '+unused.length+' approved and unused · '+(picks.length-checked)+' to review';
+ $('review-totals').textContent=checked+' checked · '+eligible.length+' approved · '+unused.length+' approved and unused · '+picks.filter(p=>inTab(p,'rejected')).length+' rejected · '+picks.filter(p=>inTab(p,'review')).length+' to review';
  $('tracker-state').textContent=(store.online()?'Repository history loaded. ':'Using saved local history. ')+(store.pending()?store.pending()+' unsynced change(s) saved in this browser. Save to GitHub for shared persistence.':'No unsynced changes.')+(!storageOK?' Local storage unavailable: save before leaving.':'');
  $('sync-tracker').disabled=!loaded||!store.pending();
  try{sessionStorage.setItem(key,JSON.stringify(chosen.map(p=>p.value)));sessionStorage.setItem(nameKey,name.value);}catch{}

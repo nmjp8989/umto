@@ -76,9 +76,12 @@ def validate(req,db,known):
     if not isinstance(reviews,dict) or len(reviews)>len(known):fail("Invalid review changes")
     for i,v in reviews.items():
         if i not in known or not isinstance(v,dict) or type(v.get("checked")) is not bool or type(v.get("approved")) is not bool or v["approved"] and not v["checked"]:fail("Approval requires a checked episode: "+str(i))
+        if type(v.get("rejected",False)) is not bool or v.get("rejected") and v["approved"]:
+            fail("A rejected episode cannot be approved: "+i)
         stamp=valid_date(v.get("changedAt"))
         old=db["reviews"].get(i)
         clean={"checked":v["checked"],"approved":v["approved"],"changedAt":stamp}
+        if v.get("rejected"):clean["rejected"]=True
         if old and old["changedAt"]==stamp and old!=clean:fail("Review conflict: refresh tracker before saving "+i)
         if not old or old["changedAt"]<stamp:db["reviews"][i]=clean
     browser=req.get("browserExports",[])

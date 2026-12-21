@@ -22,7 +22,7 @@ function reloadDraft(){
  for(const entry of saved.exports)if(!ids.has(entry.id)){draft.exports.push(entry);ids.add(entry.id);}
 }
 function review(id){const local=draft.reviews[id],remote=shared.reviews[id];const v=local&&(!remote||local.changedAt>=remote.changedAt)?local:remote;return v||{checked:false,approved:false,changedAt:''};}
-function setReview(id,checked,approved){if(!validId(id))throw Error('Invalid episode');draft.reviews[id]={checked:!!checked,approved:!!checked&&!!approved,changedAt:stamp()};return persist();}
+function setReview(id,checked,approved,rejected=false){if(!validId(id))throw Error('Invalid episode');draft.reviews[id]={checked:!!checked,approved:!!checked&&!!approved&&!rejected,...(rejected?{rejected:true}:{}),changedAt:stamp()};return persist();}
 function exportsList(){const records=new Map(shared.exports.map(e=>[e.id,e]));for(const e of draft.exports)if(!records.has(e.id))records.set(e.id,e);return [...records.values()].sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));}
 function exportedIn(id){return exportsList().filter(e=>e.episodes?.includes(id));}
 function usedName(name){return exportsList().some(e=>e.name.toLowerCase()===normalize(name).toLowerCase());}
