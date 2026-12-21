@@ -1,0 +1,178 @@
+{
+  "mission": 96,
+  "title": "ਸ਼ਰਾਰਤੀ ਕੁੱਤਾ",
+  "englishTitle": "The Mischievous Dog",
+  "score": "orchard",
+  "source": {
+    "title": "The Mischievous Dog",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/118.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "dog": "Dog",
+    "elder": "Elderdog"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Visitors retreat",
+      "review": "Check Visitors retreat and dog timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Clog fitting",
+      "review": "Check clog fitting and elderdog timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Noisy drag",
+      "review": "Check noisy drag and dog timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Empty path",
+      "review": "Check empty path and dog timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Old dog and lesson",
+      "review": "Check old dog and lesson and elderdog timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Gentle wait",
+      "review": "Check gentle wait and dog timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਿੰਡ ਦਾ ਕੁੱਤਾ ਚੁੱਪਚਾਪ ਰਾਹੀਆਂ ਪਿੱਛੇ ਜਾ ਕੇ ਅੱਡੀਆਂ ਉੱਤੇ ਝਪਟਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਹਾ ਹਾ! ਵੇਖਿਆ ਕਿਵੇਂ ਛਾਲ ਮਾਰ ਕੇ ਭੱਜਿਆ? ਕਿਸੇ ਨੂੰ ਮੇਰੇ ਆਉਣ ਦੀ ਭਿਣਕ ਵੀ ਨਹੀਂ ਪੈਂਦੀ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮਾਲਕ ਨੇ ਉਹਦੇ ਗਲ਼ ਦੇ ਪਟੇ ਨਾਲ ਲੱਕੜ ਦਾ ਇੱਕ ਭਾਰਾ ਟੁਕੜਾ ਬੰਨ੍ਹ ਦਿੱਤਾ। ਤੁਰਦਿਆਂ ਲੱਕੜ ਖੜਕਦੀ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "elder",
+      "actor": "elderdog",
+      "pa": "ਹੁਣ ਦੂਰੋਂ ਹੀ ਪਤਾ ਲੱਗ ਜਾਂਦਾ ਏ ਕਿ ਤੂੰ ਆ ਰਿਹਾ ਏਂ। ਲੋਕ ਵੇਲੇ ਸਿਰ ਪਾਸੇ ਹੋ ਸਕਦੇ ਨੇ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਤੇ ਨੇ ਸੋਚਿਆ ਕਿ ਮਾਲਕ ਨੇ ਉਹਨੂੰ ਕੋਈ ਇਨਾਮ ਦਿੱਤਾ ਏ। ਉਹ ਧੌਣ ਉੱਚੀ ਕਰ ਕੇ ਤੁਰਨ ਲੱਗਾ।"
+    },
+    "s3-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਠੱਕ ਠੱਕ ਠੱਕ! ਸੁਣਿਆ ਮੇਰਾ ਨਵਾਂ ਸਾਜ਼? ਸਾਰੇ ਪਿੰਡ ਵਿੱਚ ਇਹ ਸਿਰਫ਼ ਮੇਰੇ ਕੋਲ ਏ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹ ਗਲੀ ਵਿੱਚੋਂ ਲੰਘਿਆ ਤਾਂ ਸਾਰੇ ਰਾਹ ਛੱਡ ਗਏ। ਕੋਈ ਵੀ ਕੋਲ ਨਹੀਂ ਆਇਆ।"
+    },
+    "s4-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਅਜੀਬ ਗੱਲ ਏ। ਸਾਰੇ ਮੈਨੂੰ ਵੇਖਦੇ ਤਾਂ ਨੇ, ਪਰ ਕੋਈ ਮੇਰੇ ਨਾਲ ਖੇਡਣ ਕਿਉਂ ਨਹੀਂ ਆਉਂਦਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪੁਰਾਣਾ ਸਾਥੀ ਛਾਂ ਵਿੱਚ ਬੈਠਾ ਸੀ। ਉਸ ਨੇ ਲੱਕੜ ਵੱਲ ਵੇਖਿਆ ਤੇ ਗੱਲ ਸਮਝਾਈ।"
+    },
+    "s5-2": {
+      "speaker": "elder",
+      "actor": "elderdog",
+      "pa": "ਇਹ ਇਨਾਮ ਨਹੀਂ, ਚੇਤਾਵਨੀ ਏ। ਤੂੰ ਡਰਾਉਣਾ ਛੱਡ ਦੇ। ਫੇਰ ਵੇਖੀਂ, ਕੌਣ ਤੇਰੇ ਕੋਲੋਂ ਭੱਜਦਾ ਏ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਗਲੀ ਵਾਰ ਕੋਈ ਲੰਘਿਆ ਤਾਂ ਕੁੱਤਾ ਪਾਸੇ ਖੜ੍ਹ ਗਿਆ। ਉਹਦਾ ਮਿੱਤਰ ਕੋਲ ਆ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਅੱਜ ਲੱਕੜ ਬਿਲਕੁਲ ਨਹੀਂ ਖੜਕੀ, ਪਰ ਮੇਰੇ ਕੋਲ ਇੱਕ ਦੋਸਤ ਖੜ੍ਹਾ ਏ। ਇਹੀ ਮੇਰਾ ਅਸਲੀ ਇਨਾਮ ਏ!"
+    }
+  }
+}

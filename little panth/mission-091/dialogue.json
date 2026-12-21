@@ -1,0 +1,179 @@
+{
+  "mission": 91,
+  "title": "ਕੁੱਤਾ, ਕੁੱਕੜ ਤੇ ਲੂੰਬੜੀ",
+  "englishTitle": "The Dog, the Cock, and the Fox",
+  "score": "orchard",
+  "source": {
+    "title": "The Dog, the Cock, and the Fox",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/035.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "dog": "Dog",
+    "rooster": "Rooster",
+    "fox": "Fox"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Road walk",
+      "review": "Check Road walk and dog timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Branch hop and den",
+      "review": "Check branch hop and den and rooster timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Rosy dawn crow",
+      "review": "Check rosy dawn crow and rooster timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Fox invitation",
+      "review": "Check fox invitation and fox timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Dog emerges",
+      "review": "Check dog emerges and rooster timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Chase through leaves",
+      "review": "Check chase through leaves and dog timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਕੁੱਤਾ ਤੇ ਇੱਕ ਕੁੱਕੜ ਪੱਕੇ ਆੜੀ ਸਨ। ਇੱਕ ਦਿਨ ਦੋਵੇਂ ਦੁਨੀਆ ਵੇਖਣ ਲਈ ਘਰੋਂ ਤੁਰ ਪਏ।"
+    },
+    "s1-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਤੂੰ ਅੱਗੇ ਅੱਗੇ ਤੁਰੀਂ। ਜਿੱਥੇ ਰਾਹ ਵੰਡਿਆ ਗਿਆ, ਉੱਥੇ ਆਪਾਂ ਰੁਕ ਕੇ ਸਲਾਹ ਕਰ ਲਵਾਂਗੇ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਤੁਰਦਿਆਂ ਤੁਰਦਿਆਂ ਸ਼ਾਮ ਪੈ ਗਈ। ਜੰਗਲ ਵਿੱਚ ਇੱਕ ਵੱਡਾ ਰੁੱਖ ਸੀ। ਉਹਦੇ ਮੁੱਢ ਵਿੱਚ ਖੋੜ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "rooster",
+      "actor": "rooster",
+      "pa": "ਤੇਰੇ ਲਈ ਹੇਠਾਂ ਕਮਰਾ ਤੇ ਮੇਰੇ ਲਈ ਉੱਤੇ ਮੰਜਾ! ਅੱਜ ਦੀ ਰਾਤ ਆਪਾਂ ਇੱਥੇ ਹੀ ਕੱਟੀਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਤਾ ਖੋੜ ਵਿੱਚ ਵੜ ਗਿਆ। ਕੁੱਕੜ ਟਾਹਣੀ ਉੱਤੇ ਸੌਂ ਗਿਆ। ਸਵੇਰ ਦੀ ਪਹਿਲੀ ਕਿਰਨ ਨਾਲ ਉਹ ਜਾਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "rooster",
+      "actor": "rooster",
+      "pa": "ਕੁੱਕੜੂੰ ਘੜੂੰ! ਉੱਠੋ ਜੀ, ਸਵੇਰ ਹੋ ਗਈ! ਓਹੋ, ਮੈਂ ਤਾਂ ਭੁੱਲ ਹੀ ਗਿਆ ਕਿ ਆਪਾਂ ਘਰ ਨਹੀਂ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਾਂਗ ਸੁਣ ਕੇ ਇੱਕ ਭੁੱਖੀ ਲੂੰਬੜੀ ਦੌੜੀ ਆਈ। ਉਸ ਨੇ ਉੱਪਰ ਵੇਖਿਆ ਤੇ ਮਿੱਠੀ ਆਵਾਜ਼ ਵਿੱਚ ਬੋਲੀ।"
+    },
+    "s4-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਜੀ ਆਇਆਂ ਨੂੰ! ਸਾਡੇ ਜੰਗਲ ਵਿੱਚ ਪਹਿਲੀ ਵਾਰੀ ਆਏ ਓ? ਹੇਠਾਂ ਆਓ, ਆਪਾਂ ਗਲ਼ੇ ਮਿਲੀਏ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਕੜ ਨੇ ਲੂੰਬੜੀ ਦੀਆਂ ਨਜ਼ਰਾਂ ਪਛਾਣ ਲਈਆਂ। ਉਹਨੇ ਟਾਹਣੀ ਤੋਂ ਝੁਕ ਕੇ ਮੁੱਢ ਵੱਲ ਇਸ਼ਾਰਾ ਕੀਤਾ।"
+    },
+    "s5-2": {
+      "speaker": "rooster",
+      "actor": "rooster",
+      "pa": "ਜ਼ਰੂਰ ਜੀ! ਪਹਿਲਾਂ ਹੇਠਾਂ ਮੇਰੇ ਚੌਕੀਦਾਰ ਨੂੰ ਜਗਾ ਲਓ। ਉਹ ਤੁਹਾਡੇ ਲਈ ਬੂਹਾ ਖੋਲ੍ਹ ਦੇਵੇਗਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਨੇ ਖੋੜ ਵਿੱਚ ਨੱਕ ਪਾਇਆ। ਕੁੱਤਾ ਭੌਂਕਦਾ ਬਾਹਰ ਨਿਕਲਿਆ ਤਾਂ ਲੂੰਬੜੀ ਹਵਾ ਨਾਲ ਗੱਲਾਂ ਕਰਨ ਲੱਗੀ।"
+    },
+    "s6-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਵਾਹ ਮਿੱਤਰਾ! ਤੇਰੀ ਸੂਝ ਤੇ ਮੇਰੀ ਭੌਂਕ ਨੇ ਮਿਲ ਕੇ ਆਪਣੀ ਸਵੇਰ ਬਚਾ ਲਈ!"
+    }
+  }
+}

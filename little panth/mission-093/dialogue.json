@@ -1,0 +1,179 @@
+{
+  "mission": 93,
+  "title": "ਬਘਿਆੜ, ਮੇਮਣਾ ਤੇ ਬੱਕਰੀ",
+  "englishTitle": "The Wolf, the Kid, and the Goat",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf, the Kid, and the Goat",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/137.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mother": "Mother",
+    "wolf": "Wolf",
+    "child-crab": "Kid"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Door closes",
+      "review": "Check Door closes and mother timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Lurking wolf",
+      "review": "Check lurking wolf and wolf timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Knock and listening",
+      "review": "Check knock and listening and wolf timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Paw under door",
+      "review": "Check paw under door and kid timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Departing wolf",
+      "review": "Check departing wolf and kid timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Mother opens",
+      "review": "Check mother opens and mother timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਵੇਰੇ ਬੱਕਰੀ ਬਾਜ਼ਾਰ ਜਾਣ ਲੱਗੀ। ਉਹਨੇ ਆਪਣੇ ਮੇਮਣੇ ਨੂੰ ਅੰਦਰ ਬਿਠਾਇਆ ਤੇ ਬੂਹੇ ਦੀ ਕੁੰਡੀ ਵਿਖਾਈ।"
+    },
+    "s1-2": {
+      "speaker": "mother",
+      "actor": "mother",
+      "pa": "ਪੁੱਤ, ਬੂਹਾ ਬੰਦ ਰੱਖੀਂ। ਆਪਣਾ ਗੁਪਤ ਬੋਲ ਏ, ਬਘਿਆੜ ਰਹੇ ਦੂਰ। ਮੇਰੇ ਆਉਣ ਤੱਕ ਕਿਸੇ ਨੂੰ ਅੰਦਰ ਨਾ ਆਉਣ ਦੇਈਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਿੱਛੇ ਬਘਿਆੜ ਲੁਕਿਆ ਬੈਠਾ ਸੀ। ਉਹਨੇ ਕੰਨ ਲਾ ਕੇ ਗੱਲ ਸੁਣ ਲਈ।"
+    },
+    "s2-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਬਘਿਆੜ ਰਹੇ ਦੂਰ! ਵਾਹ, ਕਿੰਨਾ ਸੌਖਾ ਬੋਲ ਏ। ਬੱਸ ਬੱਕਰੀ ਨੂੰ ਮੋੜ ਮੁੜ ਲੈਣ ਦੇ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਕਰੀ ਦੇ ਜਾਂਦਿਆਂ ਹੀ ਬਘਿਆੜ ਬੂਹੇ ਕੋਲ ਆ ਗਿਆ। ਉਹਨੇ ਹੌਲੀ ਹੌਲੀ ਬੂਹਾ ਖੜਕਾਇਆ ਤੇ ਆਵਾਜ਼ ਪਤਲੀ ਕਰ ਲਈ।"
+    },
+    "s3-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਬਘਿਆੜ ਰਹੇ ਦੂਰ! ਪੁੱਤ, ਮੈਂ ਆ ਗਈ ਹਾਂ। ਛੇਤੀ ਕੁੰਡੀ ਖੋਲ੍ਹ, ਮੇਰੇ ਹੱਥਾਂ ਵਿੱਚ ਸਾਮਾਨ ਏ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੇਮਣੇ ਨੇ ਬੂਹੇ ਦੀ ਝੀਥ ਵਿੱਚੋਂ ਵੇਖਿਆ। ਬਾਹਰ ਲੰਮਾ ਪਰਛਾਵਾਂ ਸੀ। ਉਹ ਕੁੰਡੀ ਕੋਲੋਂ ਪਿੱਛੇ ਹਟ ਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "child-crab",
+      "actor": "kid",
+      "pa": "ਬੋਲ ਤਾਂ ਠੀਕ ਏ, ਪਰ ਪਹਿਲਾਂ ਆਪਣਾ ਚਿੱਟਾ ਪੈਰ ਬੂਹੇ ਹੇਠੋਂ ਵਿਖਾਓ। ਫੇਰ ਮੈਂ ਖੋਲ੍ਹਾਂਗਾ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੇ ਆਪਣਾ ਪੈਰ ਅੱਗੇ ਕੀਤਾ। ਕਾਲੇ ਵਾਲ ਵੇਖਦਿਆਂ ਹੀ ਮੇਮਣਾ ਬੋਲ ਪਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "child-crab",
+      "actor": "kid",
+      "pa": "ਮੇਰੀ ਮਾਂ ਦੇ ਪੈਰ ਦੁੱਧ ਵਰਗੇ ਚਿੱਟੇ ਨੇ। ਤੂੰ ਮੇਰੀ ਮਾਂ ਨਹੀਂ। ਮੈਂ ਬੂਹਾ ਨਹੀਂ ਖੋਲ੍ਹਣਾ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨਿਰਾਸ਼ ਹੋ ਕੇ ਚਲਾ ਗਿਆ। ਅਸਲੀ ਮਾਂ ਮੁੜੀ ਤਾਂ ਮੇਮਣੇ ਨੇ ਉਹਦਾ ਚਿੱਟਾ ਪੈਰ ਵੇਖ ਕੇ ਕੁੰਡੀ ਖੋਲ੍ਹੀ।"
+    },
+    "s6-2": {
+      "speaker": "mother",
+      "actor": "mother",
+      "pa": "ਸ਼ਾਬਾਸ਼ ਪੁੱਤ! ਬੋਲ ਤਾਂ ਕੋਈ ਵੀ ਸੁਣ ਸਕਦਾ ਸੀ। ਚੰਗਾ ਹੋਇਆ ਤੂੰ ਇੱਕ ਹੋਰ ਨਿਸ਼ਾਨੀ ਪੁੱਛ ਲਈ।"
+    }
+  }
+}

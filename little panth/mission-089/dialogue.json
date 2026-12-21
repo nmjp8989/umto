@@ -1,0 +1,178 @@
+{
+  "mission": 89,
+  "title": "ਖੋਤਾ ਤੇ ਟਿੱਡੇ",
+  "englishTitle": "The Ass and the Grasshoppers",
+  "score": "orchard",
+  "source": {
+    "title": "The Ass and the Grasshoppers",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/083.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "donkey": "Donkey",
+    "grasshopper": "Hopper"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Grass song track",
+      "review": "Check Grass song track and donkey timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Listening ear",
+      "review": "Check listening ear and donkey timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Dew macro",
+      "review": "Check dew macro and hopper timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Drink insert",
+      "review": "Check drink insert and donkey timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Slow walk",
+      "review": "Check slow walk and donkey timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Real grass bite and chorus",
+      "review": "Check real grass bite and chorus and donkey timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਵੇਰੇ ਇੱਕ ਖੋਤਾ ਪੈਲੀ ਦੀ ਵੱਟ ਉੱਤੇ ਤੁਰਿਆ ਜਾ ਰਿਹਾ ਸੀ। ਅਚਾਨਕ ਉਹਦੇ ਕੰਨ ਖੜ੍ਹੇ ਹੋ ਗਏ।"
+    },
+    "s1-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਆਹ ਮਿੱਠੀ ਮਿੱਠੀ ਧੁਨ ਕਿੱਧਰੋਂ ਆਉਂਦੀ ਏ? ਜਦੋਂ ਮੈਂ ਰੁਕਦਾ ਹਾਂ ਤਾਂ ਇਹ ਵੀ ਰੁਕ ਜਾਂਦੀ ਏ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਹੌਲੀ ਜਿਹੀ ਘਾਹ ਵਿੱਚ ਝਾਤੀ ਮਾਰੀ। ਦੋ ਟਿੱਡੇ ਵਾਰੀ ਵਾਰੀ ਗਾ ਰਹੇ ਸਨ।"
+    },
+    "s2-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਮਿੱਤਰੋ, ਤੁਸੀਂ ਕਿਹੜੀ ਚੀਜ਼ ਖਾਂਦੇ ਹੋ ਜਿਹੜੀ ਤੁਹਾਡੀ ਆਵਾਜ਼ ਇੰਨੀ ਸੁਰੀਲੀ ਏ? ਮੈਨੂੰ ਵੀ ਦੱਸੋ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਟਿੱਡਿਆਂ ਨੇ ਇੱਕ ਦੂਜੇ ਵੱਲ ਵੇਖਿਆ। ਇੱਕ ਸ਼ਰਾਰਤੀ ਟਿੱਡੇ ਨੂੰ ਮਜ਼ਾਕ ਸੁੱਝਿਆ। ਉਹ ਪੱਤੇ ਉੱਤੇ ਚੜ੍ਹ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "grasshopper",
+      "actor": "hopper",
+      "pa": "ਔਹ ਵੇਖ, ਪੱਤੇ ਦੀ ਨੋਕ ਉੱਤੇ ਮੋਤੀ ਵਾਂਗ ਚਮਕਦੀ ਤ੍ਰੇਲ! ਅਸੀਂ ਤਾਂ ਬੱਸ ਉਹੀ ਪੀਂਦੇ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਹਰਾ ਭਰਾ ਘਾਹ ਛੱਡ ਦਿੱਤਾ। ਉਹ ਇੱਕ ਪੱਤੇ ਤੋਂ ਦੂਜੇ ਪੱਤੇ ਤੱਕ ਤ੍ਰੇਲ ਦੀਆਂ ਬੂੰਦਾਂ ਚੱਟਦਾ ਰਿਹਾ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਲਓ ਜੀ, ਹੁਣ ਸੁਣੋ ਮੇਰਾ ਮਿੱਠਾ ਗੀਤ। ਹੀਂ ਹੌਂ! ਹੈਂ, ਇਹ ਤਾਂ ਉਹੀ ਪੁਰਾਣੀ ਆਵਾਜ਼ ਏ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੁਪਹਿਰ ਚੜ੍ਹੀ ਤਾਂ ਤ੍ਰੇਲ ਸੁੱਕ ਗਈ। ਖੋਤੇ ਦੇ ਢਿੱਡ ਵਿੱਚ ਚੂਹੇ ਦੌੜਨ ਲੱਗੇ। ਲੱਤਾਂ ਕੰਬਣ ਲੱਗੀਆਂ।"
+    },
+    "s5-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਟਿੱਡੇ ਦਾ ਢਿੱਡ ਤਾਂ ਮੇਰੇ ਇੱਕ ਦੰਦ ਨਾਲੋਂ ਵੀ ਛੋਟਾ ਏ। ਉਹਦਾ ਖਾਣਾ ਮੈਨੂੰ ਕਿਵੇਂ ਪੁੱਗੇਗਾ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਰੱਜ ਕੇ ਘਾਹ ਖਾਧਾ। ਹੁਣ ਟਿੱਡੇ ਗਾਉਂਦੇ ਤਾਂ ਉਹ ਕੰਨ ਹਿਲਾ ਕੇ ਤਾਲ ਦਿੰਦਾ।"
+    },
+    "s6-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਗਾਉਣ ਦਾ ਆਪਣਾ ਸੁਆਦ ਏ ਤੇ ਸੁਣਨ ਦਾ ਆਪਣਾ। ਮੇਰੀ ਹੀਂ ਹੌਂ ਵੀ ਮਾੜੀ ਨਹੀਂ!"
+    }
+  }
+}

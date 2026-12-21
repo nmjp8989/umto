@@ -1,0 +1,180 @@
+{
+  "mission": 95,
+  "title": "ਤਿੰਨ ਬਲਦ ਤੇ ਸ਼ੇਰ",
+  "englishTitle": "Three Bullocks and a Lion",
+  "score": "orchard",
+  "source": {
+    "title": "Three Bullocks and a Lion",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/101.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "lion": "Lion",
+    "ox": "Bull",
+    "camel": "Middle",
+    "host": "Third"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Three graze",
+      "review": "Check Three graze and lion timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Defensive cluster",
+      "review": "Check defensive cluster and bull timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Quarrel",
+      "review": "Check quarrel and middle timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Scatter",
+      "review": "Check scatter and third timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Chase",
+      "review": "Check chase and lion timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Regroup",
+      "review": "Check regroup and bull timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਤਿੰਨ ਬਲਦ ਇਕੱਠੇ ਚਰਦੇ ਸਨ। ਇੱਕ ਘਾਹ ਚਰਦਾ ਤਾਂ ਦੂਜੇ ਨਿਗਾਹ ਰੱਖਦੇ।"
+    },
+    "s1-2": {
+      "speaker": "lion",
+      "actor": "lion",
+      "pa": "ਜਦੋਂ ਵੀ ਮੈਂ ਕਿਸੇ ਇੱਕ ਦੇ ਨੇੜੇ ਜਾਂਦਾ ਹਾਂ, ਬਾਕੀ ਦੋ ਆ ਜਾਂਦੇ ਨੇ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅੱਜ ਸ਼ੇਰ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਤੇਜ਼ੀ ਨਾਲ ਨਿਕਲਿਆ। ਪਹਿਲੇ ਬਲਦ ਨੇ ਖੁਰ ਨਾਲ ਜ਼ਮੀਨ ਉੱਤੇ ਠਾਹ ਕੀਤੀ।"
+    },
+    "s2-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਆ ਗਿਆ ਭਰਾਵੋ! ਮੇਰੀ ਪਿੱਠ ਵੱਲ ਧਿਆਨ ਰੱਖਿਓ। ਆਪਾਂ ਤਿੰਨੇ ਇਕੱਠੇ ਰਹੇ ਤਾਂ ਇਹ ਨੇੜੇ ਨਹੀਂ ਆਵੇਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਤਿੰਨਾਂ ਦੇ ਸਿੰਗ ਵੇਖ ਕੇ ਸ਼ੇਰ ਪਿੱਛੇ ਮੁੜ ਗਿਆ। ਅਗਲੀ ਸਵੇਰ ਕੂਲੇ ਘਾਹ ਦੀ ਇੱਕ ਪੱਟੀ ਉੱਤੇ ਝਗੜਾ ਹੋ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "camel",
+      "actor": "middle",
+      "pa": "ਮੈਂ ਇੱਥੇ ਪਹਿਲਾਂ ਆਇਆ ਸੀ। ਤੁਸੀਂ ਦੋਵੇਂ ਹਮੇਸ਼ਾ ਮੇਰੇ ਹਿੱਸੇ ਦਾ ਘਾਹ ਵੀ ਖਾ ਜਾਂਦੇ ਹੋ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਬਲਦ ਪਹਾੜੀ ਵੱਲ ਤੁਰ ਗਿਆ। ਦੂਜਾ ਰੁੱਖ ਹੇਠਾਂ ਚਲਾ ਗਿਆ। ਤੀਜਾ ਵਿਚਕਾਰ ਇਕੱਲਾ ਰਹਿ ਗਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "host",
+      "actor": "third",
+      "pa": "ਹੁਣ ਮੇਰਾ ਘਾਹ ਕੋਈ ਨਹੀਂ ਖਾਵੇਗਾ। ਪਰ ਆਹ ਝਾੜੀ ਪਿੱਛੇ ਕਿਹੜੀ ਚੀਜ਼ ਹਿੱਲ ਰਹੀ ਏ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਚੁੱਪਚਾਪ ਨੇੜੇ ਆਇਆ। ਬਲਦ ਨੇ ਖੁਰ ਮਾਰਿਆ। ਇਸ ਵਾਰੀ ਉਹਦੇ ਕੋਲ ਕੋਈ ਨਹੀਂ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "lion",
+      "actor": "lion",
+      "pa": "ਅੱਜ ਕਿੱਥੇ ਨੇ ਤੇਰੇ ਮਿੱਤਰ? ਕੱਲ੍ਹ ਤੱਕ ਤਾਂ ਤੁਹਾਡੇ ਤਿੰਨਾਂ ਵਿਚਕਾਰ ਹਵਾ ਵੀ ਨਹੀਂ ਸੀ ਲੰਘਦੀ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਲਦ ਜਾਨ ਬਚਾ ਕੇ ਭੱਜਿਆ। ਉਹਦੇ ਸਾਥੀ ਆਵਾਜ਼ ਸੁਣ ਕੇ ਮੁੜੇ। ਤਿੰਨੇ ਫੇਰ ਮੋਢੇ ਨਾਲ ਮੋਢਾ ਜੋੜ ਕੇ ਖੜ੍ਹੇ ਹੋ ਗਏ।"
+    },
+    "s6-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਘਾਹ ਵੰਡ ਲਵਾਂਗੇ ਮਿੱਤਰੋ। ਮੁੱਠੀ ਭਰ ਘਾਹ ਪਿੱਛੇ ਆਪਾਂ ਆਪਣੀ ਸਭ ਤੋਂ ਵੱਡੀ ਤਾਕਤ ਗੁਆ ਬੈਠੇ ਸੀ।"
+    }
+  }
+}

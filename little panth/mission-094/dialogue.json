@@ -1,0 +1,178 @@
+{
+  "mission": 94,
+  "title": "ਲੜਦੇ ਬਲਦ ਤੇ ਡੱਡੂ",
+  "englishTitle": "The Fighting Bulls and the Frog",
+  "score": "orchard",
+  "source": {
+    "title": "The Fighting Bulls and the Frog",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/092.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "frog": "Small",
+    "elder": "Frog"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Marsh wide",
+      "review": "Check Marsh wide and small timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Horns meet",
+      "review": "Check horns meet and frog timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Frog warning",
+      "review": "Check frog warning and small timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Fleeing bull",
+      "review": "Check fleeing bull and frog timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Hoof splash and leap",
+      "review": "Check hoof splash and leap and small timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Ripples",
+      "review": "Check ripples and frog timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਰੇ ਮੈਦਾਨ ਦੇ ਨਾਲ ਇੱਕ ਛੱਪੜ ਸੀ। ਛੱਪੜ ਦੇ ਕੰਢੇ ਦੋ ਡੱਡੂ ਧੁੱਪ ਸੇਕ ਰਹੇ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "frog",
+      "actor": "small",
+      "pa": "ਬਾਬਾ ਜੀ, ਔਹ ਵੇਖੋ! ਦੋਵੇਂ ਬਲਦ ਮਿੱਟੀ ਕਿਉਂ ਪੁੱਟ ਰਹੇ ਨੇ? ਕਿੰਨੀ ਧੂੜ ਉੱਡ ਰਹੀ ਏ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਲਦਾਂ ਨੇ ਸਿਰ ਨਿਵਾਏ ਤੇ ਸਿੰਗ ਭਿੜ ਗਏ। ਧੜੰਮ ਦੀ ਆਵਾਜ਼ ਆਈ। ਵੱਡਾ ਡੱਡੂ ਕੰਬਣ ਲੱਗ ਪਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "elder",
+      "actor": "frog",
+      "pa": "ਛੋਟੇ, ਇਹ ਤਾਂ ਚਰਾਗਾਹ ਲਈ ਲੜ ਪਏ ਨੇ। ਚੱਲ ਛੇਤੀ, ਆਪਾਂ ਡੂੰਘੇ ਪਾਣੀ ਵੱਲ ਚੱਲੀਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਛੋਟੇ ਡੱਡੂ ਨੇ ਮੈਦਾਨ ਵੱਲ ਵੇਖਿਆ ਤੇ ਫੇਰ ਆਪਣੇ ਠੰਢੇ ਪਾਣੀ ਵੱਲ। ਉਹਨੂੰ ਹਾਸਾ ਆ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "frog",
+      "actor": "small",
+      "pa": "ਬਾਬਾ ਜੀ, ਲੜਾਈ ਤਾਂ ਉੱਤੇ ਮੈਦਾਨ ਵਿੱਚ ਏ। ਆਪਾਂ ਹੇਠਾਂ ਛੱਪੜ ਵਿੱਚ ਹਾਂ। ਸਾਨੂੰ ਕੀ ਖ਼ਤਰਾ ਏ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਵੱਡੇ ਡੱਡੂ ਨੇ ਕੰਢੇ ਵੱਲ ਜਾਂਦੀ ਇੱਕ ਪਤਲੀ ਜਿਹੀ ਪਗਡੰਡੀ ਵਿਖਾਈ। ਉਹ ਸਿੱਧੀ ਸਰਕੜਿਆਂ ਵਿੱਚ ਆਉਂਦੀ ਸੀ।"
+    },
+    "s4-2": {
+      "speaker": "elder",
+      "actor": "frog",
+      "pa": "ਜਿਹੜਾ ਹਾਰੇਗਾ, ਉਹਨੂੰ ਦੂਜਾ ਮੈਦਾਨ ਵਿੱਚੋਂ ਕੱਢ ਦੇਵੇਗਾ। ਸੋਚ, ਭੱਜਣ ਲਈ ਉਹਨੂੰ ਕਿਹੜਾ ਰਾਹ ਮਿਲੇਗਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੰਨੇ ਨੂੰ ਇੱਕ ਬਲਦ ਪਿੱਛੇ ਹਟਿਆ। ਫੇਰ ਮੁੜ ਕੇ ਸਿੱਧਾ ਛੱਪੜ ਵੱਲ ਦੌੜਿਆ। ਧਰਤੀ ਕੰਬ ਉੱਠੀ।"
+    },
+    "s5-2": {
+      "speaker": "frog",
+      "actor": "small",
+      "pa": "ਹਾਏ, ਇਹ ਤਾਂ ਇੱਧਰ ਹੀ ਆ ਰਿਹਾ ਏ! ਛਾਲ ਮਾਰੋ! ਸਾਰੇ ਜਣੇ ਪਾਣੀ ਵਿੱਚ ਛਾਲ ਮਾਰੋ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਛਪਾਕ! ਭਾਰਾ ਖੁਰ ਠੀਕ ਉੱਥੇ ਪਿਆ ਜਿੱਥੇ ਦੋਵੇਂ ਬੈਠੇ ਸਨ। ਪਾਣੀ ਵਿੱਚੋਂ ਦੋ ਸਿਰ ਬਾਹਰ ਨਿਕਲੇ।"
+    },
+    "s6-2": {
+      "speaker": "elder",
+      "actor": "frog",
+      "pa": "ਵੇਖਿਆ ਪੁੱਤ, ਵੱਡਿਆਂ ਦੀ ਲੜਾਈ ਦਾ ਸੇਕ ਕਈ ਵਾਰੀ ਦੂਰ ਬੈਠੇ ਨਿੱਕਿਆਂ ਨੂੰ ਵੀ ਲੱਗ ਜਾਂਦਾ ਏ।"
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "mission": 92,
+  "title": "ਬਘਿਆੜ ਤੇ ਮੇਮਣਾ",
+  "englishTitle": "The Wolf and the Kid",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Kid",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/032.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mother": "Mother",
+    "child-crab": "Kid",
+    "wolf": "Wolf"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Flock leaves",
+      "review": "Check Flock leaves and mother timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Twilight and searching",
+      "review": "Check twilight and searching and kid timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Wolf reveal",
+      "review": "Check wolf reveal and kid timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Piping and dance",
+      "review": "Check piping and dance and kid timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Dogs charge",
+      "review": "Check dogs charge and wolf timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Reunion",
+      "review": "Check reunion and kid timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ਾਮ ਨੂੰ ਬੱਕਰੀਆਂ ਦਾ ਇੱਜੜ ਘਰ ਵੱਲ ਤੁਰ ਪਿਆ। ਇੱਕ ਮੇਮਣਾ ਹਾਲੇ ਵੀ ਕੂਲਾ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "mother",
+      "actor": "mother",
+      "pa": "ਵੇ ਪੁੱਤ, ਹਨੇਰਾ ਹੋਣ ਲੱਗਾ ਏ। ਛੇਤੀ ਆ ਜਾ। ਪਿੱਛੇ ਇਕੱਲੇ ਰਹਿਣਾ ਚੰਗੀ ਗੱਲ ਨਹੀਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੇਮਣੇ ਨੇ ਆਪਣੇ ਨਵੇਂ ਨਵੇਂ ਸਿੰਗ ਹਿਲਾਏ ਤੇ ਮਾਂ ਦੀ ਆਵਾਜ਼ ਸੁਣ ਕੇ ਵੀ ਘਾਹ ਚਰਦਾ ਰਿਹਾ।"
+    },
+    "s2-2": {
+      "speaker": "child-crab",
+      "actor": "kid",
+      "pa": "ਮੇਰੇ ਵੀ ਤਾਂ ਸਿੰਗ ਨਿਕਲ ਆਏ ਨੇ। ਮੈਂ ਹੁਣ ਵੱਡਾ ਹੋ ਗਿਆ ਹਾਂ। ਰਾਹ ਮੈਨੂੰ ਪਤਾ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜਦੋਂ ਉਹਨੇ ਸਿਰ ਚੁੱਕਿਆ, ਮੈਦਾਨ ਖਾਲੀ ਸੀ। ਠੰਢੀ ਹਵਾ ਵਗੀ। ਝਾੜੀ ਪਿੱਛੋਂ ਇੱਕ ਬਘਿਆੜ ਨਿਕਲਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "child-crab",
+      "actor": "kid",
+      "pa": "ਬਘਿਆੜ ਜੀ, ਮੇਰੀ ਇੱਕ ਆਖ਼ਰੀ ਰੀਝ ਏ। ਤੁਸੀਂ ਕੋਈ ਧੁਨ ਵਜਾਓ, ਮੈਂ ਜ਼ਰਾ ਨੱਚ ਲਵਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੂੰ ਆਪਣੀ ਬੰਸਰੀ ਉੱਤੇ ਬੜਾ ਮਾਣ ਸੀ। ਉਹਨੇ ਬੰਸਰੀ ਬੁੱਲ੍ਹਾਂ ਨਾਲ ਲਾਈ। ਮੇਮਣਾ ਛਾਲਾਂ ਮਾਰਨ ਲੱਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "child-crab",
+      "actor": "kid",
+      "pa": "ਵਾਹ ਜੀ ਵਾਹ! ਜ਼ਰਾ ਹੋਰ ਉੱਚੀ ਵਜਾਓ। ਐਨੀ ਮਿੱਠੀ ਧੁਨ ਤਾਂ ਦੂਰ ਤੱਕ ਸੁਣਾਈ ਦੇਣੀ ਚਾਹੀਦੀ ਏ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਧੁਨ ਚਰਵਾਹੇ ਦੇ ਕੁੱਤਿਆਂ ਤੱਕ ਪਹੁੰਚੀ। ਦੋਵੇਂ ਕੰਨ ਖੜ੍ਹੇ ਕਰ ਕੇ ਆਵਾਜ਼ ਵੱਲ ਦੌੜੇ। ਬਘਿਆੜ ਤ੍ਰਭਕ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਹਾਏ, ਇਹ ਭੌਂਕਣ ਦੀ ਆਵਾਜ਼! ਮੈਂ ਵੀ ਕਿੱਥੇ ਬੰਸਰੀ ਵਜਾਉਣ ਬੈਠ ਗਿਆ! ਇੱਥੋਂ ਭੱਜਾਂ ਛੇਤੀ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਜੰਗਲ ਵੱਲ ਭੱਜ ਗਿਆ। ਕੁੱਤੇ ਮੇਮਣੇ ਨੂੰ ਉਹਦੀ ਮਾਂ ਕੋਲ ਲੈ ਗਏ। ਮਾਂ ਨੇ ਉਹਨੂੰ ਪਿਆਰ ਕੀਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "child-crab",
+      "actor": "kid",
+      "pa": "ਮਾਂ, ਅੱਜ ਤਾਂ ਜੁਗਤ ਕੰਮ ਆ ਗਈ। ਅੱਗੇ ਤੋਂ ਮੈਂ ਇੱਜੜ ਦੇ ਨਾਲ ਹੀ ਘਰ ਆਵਾਂਗਾ।"
+    }
+  }
+}

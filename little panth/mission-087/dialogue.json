@@ -1,0 +1,178 @@
+{
+  "mission": 87,
+  "title": "ਮੱਛਰ ਤੇ ਬਲਦ",
+  "englishTitle": "The Gnat and the Bull",
+  "score": "orchard",
+  "source": {
+    "title": "The Gnat and the Bull",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/008.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "gnat": "Gnat",
+    "ox": "Bull"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Meadow wide to horn landing",
+      "review": "Check Meadow wide to horn landing and gnat timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Tip contact insert",
+      "review": "Check tip contact insert and bull timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Wind and tail reaction",
+      "review": "Check wind and tail reaction and gnat timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Lift-off track",
+      "review": "Check lift-off track and gnat timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Bull close",
+      "review": "Check bull close and bull timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Shrinking gnat wide",
+      "review": "Check shrinking gnat wide and gnat timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਵੇਰ ਦੀ ਧੁੱਪ ਵਿੱਚ ਇੱਕ ਮੱਛਰ ਫੁੱਲਾਂ ਉੱਤੇ ਘੁੰਮਦਾ ਘੁੰਮਦਾ ਥੱਕ ਗਿਆ। ਹੇਠਾਂ ਇੱਕ ਬਲਦ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "gnat",
+      "actor": "gnat",
+      "pa": "ਆਹਾ, ਕਿੰਨਾ ਸੋਹਣਾ ਸਿੰਗ ਏ! ਇੱਥੇ ਬੈਠ ਕੇ ਸਾਰਾ ਮੈਦਾਨ ਦਿਸੇਗਾ। ਥੋੜ੍ਹਾ ਚਿਰ ਸੁਸਤਾ ਲਵਾਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੱਛਰ ਨੇ ਸਿੰਗ ਦੀ ਨੋਕ ਉੱਤੇ ਪੈਰ ਟਿਕਾਏ ਤੇ ਆਪਣੇ ਨਿੱਕੇ ਨਿੱਕੇ ਖੰਭ ਸਮੇਟ ਲਏ।"
+    },
+    "s2-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਅੱਜ ਤਾਂ ਘਾਹ ਬੜਾ ਸੁਆਦ ਏ। ਰਾਤੀਂ ਮੀਂਹ ਜੋ ਪਿਆ ਸੀ। ਮਿੱਟੀ ਵੀ ਕਿੰਨੀ ਸੋਹਣੀ ਮਹਿਕਦੀ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਵਾ ਦਾ ਬੁੱਲਾ ਆਇਆ। ਘਾਹ ਲਹਿਰਾਇਆ। ਬਲਦ ਨੇ ਪੂਛ ਹਿਲਾਈ ਤਾਂ ਮੱਛਰ ਨੂੰ ਇੱਕ ਖ਼ਿਆਲ ਆਇਆ।"
+    },
+    "s3-2": {
+      "speaker": "gnat",
+      "actor": "gnat",
+      "pa": "ਹਾਏ ਰੱਬਾ, ਮੈਂ ਤਾਂ ਇਜਾਜ਼ਤ ਵੀ ਨਹੀਂ ਲਈ। ਵਿਚਾਰਾ ਮੇਰੇ ਭਾਰ ਹੇਠ ਕਿੰਨਾ ਔਖਾ ਹੋਇਆ ਹੋਵੇਗਾ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੱਛਰ ਉੱਡ ਕੇ ਬਲਦ ਦੀ ਅੱਖ ਸਾਹਮਣੇ ਆ ਗਿਆ। ਉਸ ਨੇ ਜ਼ੋਰ ਲਾ ਕੇ ਆਵਾਜ਼ ਮਾਰੀ।"
+    },
+    "s4-2": {
+      "speaker": "gnat",
+      "actor": "gnat",
+      "pa": "ਬਲਦ ਜੀ, ਮੈਨੂੰ ਮਾਫ਼ ਕਰਨਾ। ਮੈਂ ਤੁਹਾਡੇ ਸਿੰਗ ਤੋਂ ਉੱਠ ਗਿਆ ਹਾਂ। ਹੁਣ ਤਾਂ ਸਿਰ ਹੌਲਾ ਲੱਗਦਾ ਹੋਵੇਗਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਲਦ ਨੇ ਚੱਬਣਾ ਛੱਡਿਆ। ਅੱਖਾਂ ਝਮਕੀਆਂ। ਉਸ ਨੂੰ ਆਪਣੇ ਸਾਹਮਣੇ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਬਿੰਦੂ ਦਿਸਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਭਰਾਵਾ, ਤੂੰ ਬੈਠਾ ਕਦੋਂ ਸੀ? ਮੈਨੂੰ ਤਾਂ ਤੇਰੇ ਆਉਣ ਦਾ ਵੀ ਪਤਾ ਨਹੀਂ ਲੱਗਾ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੱਛਰ ਹੱਸ ਪਿਆ। ਜਿਹੜੀ ਗੱਲ ਉਸ ਨੂੰ ਪਹਾੜ ਜਿੱਡੀ ਲੱਗਦੀ ਸੀ, ਬਲਦ ਲਈ ਕੁਝ ਵੀ ਨਹੀਂ ਸੀ।"
+    },
+    "s6-2": {
+      "speaker": "gnat",
+      "actor": "gnat",
+      "pa": "ਅਗਲੀ ਵਾਰੀ ਪਹਿਲਾਂ ਪੁੱਛ ਲਵਾਂਗਾ। ਆਪਣੇ ਬਾਰੇ ਮੈਂ ਕੁਝ ਜ਼ਿਆਦਾ ਹੀ ਸੋਚ ਬੈਠਾ ਸੀ।"
+    }
+  }
+}

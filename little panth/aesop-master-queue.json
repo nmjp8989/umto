@@ -65,9 +65,10 @@
       "id": "loc-008",
       "title": "The Gnat and the Bull",
       "sourceUrl": "https://read.gov/aesop/008.html",
-      "status": "pending",
+      "status": "in-progress",
       "queueOrder": 31,
-      "note": "The gnat rests on a bull's horn; unlike Mission 053, no contest or spiderweb."
+      "note": "The gnat rests on a bull's horn; unlike Mission 053, no contest or spiderweb.",
+      "mission": "087"
     },
     {
       "id": "loc-009",
@@ -80,8 +81,9 @@
       "id": "loc-010",
       "title": "The Owl and the Grasshopper",
       "sourceUrl": "https://read.gov/aesop/010.html",
-      "status": "pending",
-      "queueOrder": 32
+      "status": "in-progress",
+      "queueOrder": 32,
+      "mission": "088"
     },
     {
       "id": "loc-011",
@@ -271,8 +273,9 @@
       "id": "loc-032",
       "title": "The Wolf and the Kid",
       "sourceUrl": "https://read.gov/aesop/032.html",
-      "status": "pending",
-      "queueOrder": 36
+      "status": "in-progress",
+      "queueOrder": 36,
+      "mission": "092"
     },
     {
       "id": "loc-033",
@@ -300,8 +303,9 @@
       "id": "loc-035",
       "title": "The Dog, the Cock, and the Fox",
       "sourceUrl": "https://read.gov/aesop/035.html",
-      "status": "pending",
-      "queueOrder": 35
+      "status": "in-progress",
+      "queueOrder": 35,
+      "mission": "091"
     },
     {
       "id": "loc-036",
@@ -672,8 +676,9 @@
       "id": "loc-079",
       "title": "The Rabbit, the Weasel, and the Cat",
       "sourceUrl": "https://read.gov/aesop/079.html",
-      "status": "pending",
-      "queueOrder": 34
+      "status": "in-progress",
+      "queueOrder": 34,
+      "mission": "090"
     },
     {
       "id": "loc-080",
@@ -702,8 +707,9 @@
       "id": "loc-083",
       "title": "The Ass and the Grasshoppers",
       "sourceUrl": "https://read.gov/aesop/083.html",
-      "status": "pending",
-      "queueOrder": 33
+      "status": "in-progress",
+      "queueOrder": 33,
+      "mission": "089"
     },
     {
       "id": "loc-084",
@@ -783,9 +789,10 @@
       "id": "loc-092",
       "title": "The Fighting Bulls and the Frog",
       "sourceUrl": "https://read.gov/aesop/092.html",
-      "status": "pending",
+      "status": "in-progress",
       "queueOrder": 38,
-      "note": "Fighting bulls threaten frogs in the marsh; distinct from Mission 045's inflated frog."
+      "note": "Fighting bulls threaten frogs in the marsh; distinct from Mission 045's inflated frog.",
+      "mission": "094"
     },
     {
       "id": "loc-093",
@@ -856,8 +863,9 @@
       "id": "loc-101",
       "title": "Three Bullocks and a Lion",
       "sourceUrl": "https://read.gov/aesop/101.html",
-      "status": "pending",
-      "queueOrder": 39
+      "status": "in-progress",
+      "queueOrder": 39,
+      "mission": "095"
     },
     {
       "id": "loc-102",
@@ -1009,8 +1017,9 @@
       "id": "loc-118",
       "title": "The Mischievous Dog",
       "sourceUrl": "https://read.gov/aesop/118.html",
-      "status": "pending",
-      "queueOrder": 40
+      "status": "in-progress",
+      "queueOrder": 40,
+      "mission": "096"
     },
     {
       "id": "loc-119",
@@ -1161,8 +1170,9 @@
       "id": "loc-137",
       "title": "The Wolf, the Kid, and the Goat",
       "sourceUrl": "https://read.gov/aesop/137.html",
-      "status": "pending",
-      "queueOrder": 37
+      "status": "in-progress",
+      "queueOrder": 37,
+      "mission": "093"
     },
     {
       "id": "loc-138",

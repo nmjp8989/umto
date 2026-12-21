@@ -1,0 +1,179 @@
+{
+  "mission": 90,
+  "title": "ਖਰਗੋਸ਼, ਨੇਵਲਾ ਤੇ ਬਿੱਲੀ",
+  "englishTitle": "The Rabbit, the Weasel, and the Cat",
+  "score": "orchard",
+  "source": {
+    "title": "The Rabbit, the Weasel, and the Cat",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/079.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "hare": "Rabbit",
+    "host": "Weasel",
+    "cat": "Cat"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Unlatched burrow",
+      "review": "Check Unlatched burrow and rabbit timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Weasel appears",
+      "review": "Check weasel appears and weasel timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Argument two-shot",
+      "review": "Check argument two-shot and rabbit timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Cat approaches",
+      "review": "Check cat approaches and cat timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Paw closes and animals scatter",
+      "review": "Check paw closes and animals scatter and weasel timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Latch",
+      "review": "Check latch and rabbit timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖਰਗੋਸ਼ ਨੂੰ ਦੂਰ ਖੇਤ ਵਿੱਚ ਹਰਾ ਬਰਸੀਮ ਦਿਸਿਆ। ਕਾਹਲੀ ਵਿੱਚ ਉਹ ਆਪਣੇ ਘਰ ਦਾ ਬੂਹਾ ਖੁੱਲ੍ਹਾ ਛੱਡ ਗਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "hare",
+      "actor": "rabbit",
+      "pa": "ਮੈਂ ਤਾਂ ਬੱਸ ਦੋ ਮਿੰਟਾਂ ਵਿੱਚ ਮੁੜ ਆਉਣਾ ਏ। ਕੁੰਡੀ ਲਾਉਣ ਦੀ ਕੀ ਲੋੜ ਏ?"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉੱਧਰੋਂ ਇੱਕ ਨੇਵਲਾ ਲੰਘਿਆ। ਖੁੱਲ੍ਹਾ ਬੂਹਾ ਵੇਖ ਕੇ ਉਹ ਅੰਦਰ ਵੜ ਗਿਆ ਤੇ ਆਰਾਮ ਨਾਲ ਬੈਠ ਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "host",
+      "actor": "weasel",
+      "pa": "ਵਾਹ, ਕਿੰਨੀ ਠੰਢੀ ਛਾਂ ਏ! ਮੀਂਹ ਵੀ ਅੰਦਰ ਨਹੀਂ ਆ ਸਕਦਾ। ਅੱਜ ਤੋਂ ਮੈਂ ਇੱਥੇ ਹੀ ਰਹਿਣਾ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਮੁੜ ਕੇ ਖਰਗੋਸ਼ ਨੇ ਆਪਣੇ ਬੂਹੇ ਵਿੱਚੋਂ ਇੱਕ ਲੰਮਾ ਨੱਕ ਬਾਹਰ ਨਿਕਲਿਆ ਵੇਖਿਆ। ਉਹ ਹੈਰਾਨ ਰਹਿ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "hare",
+      "actor": "rabbit",
+      "pa": "ਭਾਈ ਸਾਹਿਬ, ਤੁਸੀਂ ਮੇਰੇ ਘਰ ਕੀ ਕਰਦੇ ਓ? ਇਹ ਬੂਹਾ ਤਾਂ ਮੈਂ ਆਪਣੇ ਹੱਥੀਂ ਬਣਾਇਆ ਸੀ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਨੇਵਲਾ ਬਾਹਰ ਆਉਣ ਨੂੰ ਤਿਆਰ ਨਹੀਂ ਸੀ। ਦੋਹਾਂ ਦੀ ਬਹਿਸ ਸੁਣ ਕੇ ਕੋਲ ਬੈਠੀ ਬਿੱਲੀ ਆ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਮੈਂ ਤੁਹਾਡਾ ਫ਼ੈਸਲਾ ਕਰ ਦਿੰਦੀ ਹਾਂ। ਰਤਾ ਨੇੜੇ ਆਓ। ਮੈਨੂੰ ਕੰਨਾਂ ਤੋਂ ਜ਼ਰਾ ਘੱਟ ਸੁਣਦਾ ਏ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਆਪਣੀ ਆਪਣੀ ਗੱਲ ਪਹਿਲਾਂ ਸੁਣਾਉਣ ਲਈ ਅੱਗੇ ਵਧੇ। ਬਿੱਲੀ ਨੇ ਹੌਲੀ ਜਿਹੀ ਪੂਛ ਹਿਲਾਈ।"
+    },
+    "s5-2": {
+      "speaker": "host",
+      "actor": "weasel",
+      "pa": "ਖਰਗੋਸ਼ਾ, ਪਿੱਛੇ ਹਟ! ਇਹਦੇ ਪੰਜੇ ਵੇਖ! ਇਹ ਤਾਂ ਸਾਨੂੰ ਦੋਹਾਂ ਨੂੰ ਫੜਨ ਲੱਗੀ ਏ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਵੱਖੋ ਵੱਖਰੇ ਪਾਸੇ ਭੱਜੇ। ਬਿੱਲੀ ਖਾਲੀ ਹੱਥ ਰਹਿ ਗਈ। ਨੇਵਲੇ ਨੇ ਖਰਗੋਸ਼ ਦਾ ਘਰ ਛੱਡ ਦਿੱਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "hare",
+      "actor": "rabbit",
+      "pa": "ਆਪਾਂ ਝਗੜਾ ਆਪ ਵੀ ਸੁਲਝਾ ਸਕਦੇ ਸੀ। ਜਿਸ ਨੂੰ ਸਾਡੇ ਝਗੜੇ ਦਾ ਫ਼ਾਇਦਾ ਹੋਵੇ, ਉਹ ਕਾਹਦਾ ਜੱਜ!"
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "mission": 88,
+  "title": "ਉੱਲੂ ਤੇ ਟਿੱਡਾ",
+  "englishTitle": "The Owl and the Grasshopper",
+  "score": "orchard",
+  "source": {
+    "title": "The Owl and the Grasshopper",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original Punjabi retelling for children",
+    "url": "https://read.gov/aesop/010.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mother": "Owl",
+    "grasshopper": "Hopper"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Hollow in dappled sun",
+      "review": "Check Hollow in dappled sun and owl timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Owl wake close",
+      "review": "Check owl wake close and hopper timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Grasshopper leaps",
+      "review": "Check grasshopper leaps and owl timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Owl coaxing",
+      "review": "Check owl coaxing and owl timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Pounce insert and jump",
+      "review": "Check pounce insert and jump and hopper timing.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Escape to quiet sunset",
+      "review": "Check escape to quiet sunset and hopper timing.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ]
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪੁਰਾਣੇ ਰੁੱਖ ਦੀ ਖੋੜ ਵਿੱਚ ਇੱਕ ਉੱਲੂ ਰਹਿੰਦਾ ਸੀ। ਸਾਰੀ ਰਾਤ ਸ਼ਿਕਾਰ ਕਰ ਕੇ ਉਹ ਦਿਨੇ ਸੌਂਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "mother",
+      "actor": "owl",
+      "pa": "ਹੁਣ ਮੇਰੀ ਖਿੜਕੀ ਕੋਲ ਇਹ ਕਿਹੜਾ ਸਾਜ਼ ਵੱਜਣ ਲੱਗ ਪਿਆ?"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹੇਠਲੀ ਟਾਹਣੀ ਉੱਤੇ ਇੱਕ ਹਰਾ ਟਿੱਡਾ ਮਸਤੀ ਵਿੱਚ ਗਾ ਰਿਹਾ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "grasshopper",
+      "actor": "hopper",
+      "pa": "ਚੀਂ ਚੀਂ, ਚਿਰਰ ਚਿਰਰ! ਧੁੱਪ ਨਿੱਘੀ ਏ, ਪੱਤੇ ਹਰੇ ਨੇ। ਅੱਜ ਤਾਂ ਮੈਂ ਨਵਾਂ ਗੀਤ ਬਣਾਇਆ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉੱਲੂ ਨੇ ਖੋੜ ਵਿੱਚੋਂ ਸਿਰ ਕੱਢਿਆ। ਉਸ ਦੀਆਂ ਅੱਖਾਂ ਨੀਂਦ ਨਾਲ ਵਾਰ ਵਾਰ ਬੰਦ ਹੋ ਰਹੀਆਂ ਸਨ।"
+    },
+    "s3-2": {
+      "speaker": "mother",
+      "actor": "owl",
+      "pa": "ਟਿੱਡਿਆ, ਬੇਨਤੀ ਏ, ਥੋੜ੍ਹੀ ਦੂਰ ਜਾ ਕੇ ਗਾ ਲੈ। ਮੈਂ ਰਾਤ ਭਰ ਜਾਗਦਾ ਰਿਹਾ ਹਾਂ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਟਿੱਡੇ ਨੇ ਗੱਲ ਅਣਸੁਣੀ ਕਰ ਦਿੱਤੀ ਤੇ ਹੋਰ ਉੱਚੀ ਗਾਉਣ ਲੱਗ ਪਿਆ। ਅਚਾਨਕ ਉੱਲੂ ਦੀ ਬੋਲੀ ਮਿੱਠੀ ਹੋ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "mother",
+      "actor": "owl",
+      "pa": "ਵਾਹ ਜੀ ਵਾਹ! ਮੇਰੇ ਕੋਲ ਇੱਕ ਮਿੱਠਾ ਰਸ ਏ। ਪੀ ਕੇ ਤੇਰੀ ਆਵਾਜ਼ ਹੋਰ ਵੀ ਸੁਰੀਲੀ ਹੋ ਜਾਵੇਗੀ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਆਪਣੀ ਸਿਫ਼ਤ ਸੁਣ ਕੇ ਟਿੱਡਾ ਖ਼ੁਸ਼ ਹੋ ਗਿਆ। ਇੱਕ ਛਾਲ ਮਾਰ ਕੇ ਉਹ ਖੋੜ ਦੇ ਕੋਲ ਪਹੁੰਚ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "grasshopper",
+      "actor": "hopper",
+      "pa": "ਉੱਲੂ ਜੀ, ਕਿੱਥੇ ਏ ਉਹ ਰਸ? ਓਏ ਹੋਏ, ਇਹ ਤਾਂ ਆਪਣੇ ਪੰਜੇ ਫੈਲਾ ਰਿਹਾ ਏ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉੱਲੂ ਝਪਟਿਆ। ਟਿੱਡਾ ਮਸਾਂ ਬਚ ਕੇ ਦੂਰ ਜਾ ਡਿੱਗਿਆ। ਹੁਣ ਉਸ ਨੂੰ ਉੱਲੂ ਦੀ ਮਿਠਾਸ ਸਮਝ ਆਈ।"
+    },
+    "s6-2": {
+      "speaker": "grasshopper",
+      "actor": "hopper",
+      "pa": "ਜਿਹੜਾ ਹੁਣੇ ਮੇਰੇ ਗੀਤ ਤੋਂ ਤੰਗ ਸੀ, ਉਹ ਅਚਾਨਕ ਮੇਰੀਆਂ ਤਾਰੀਫ਼ਾਂ ਕਿਉਂ ਕਰਨ ਲੱਗਾ? ਇਹ ਪਹਿਲਾਂ ਸੋਚਣਾ ਸੀ!"
+    }
+  }
+}
