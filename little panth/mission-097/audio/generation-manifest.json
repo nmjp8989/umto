@@ -1,0 +1,9 @@
+{
+  "s1-1": {
+    "hash": "c4fed6dd647922ddc14f5ed285f10adbee875cff73a28c919fd9255c36f8bb54",
+    "voice": "Aoede",
+    "text": "ਸਵੇਰੇ ਬਾਗ਼ ਵਿੱਚ ਇੱਕ ਗੁਲਾਬ ਖਿੜਿਆ। ਪੱਤੀਆਂ ਉੱਤੇ ਤ੍ਰੇਲ ਦੇ ਮੋਤੀ ਵੇਖ ਕੇ ਤਿਤਲੀ ਉੱਡਦੀ ਉੱਡਦੀ ਰੁਕ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

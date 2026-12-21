@@ -1,0 +1,23 @@
+{
+  "s1-1": {
+    "hash": "174a8c8db0c4cf862a2256ac43c0a02b845437d2399ee4e4fb2c14c560b9e1f4",
+    "voice": "Aoede",
+    "text": "ਇੱਕੋ ਵਿਹੜੇ ਵਿੱਚ ਦੋ ਕੁੱਕੜ ਰਹਿੰਦੇ ਸਨ। ਸਵੇਰੇ ਜਿਸ ਦੀ ਬਾਂਗ ਪਹਿਲਾਂ ਸੁਣਦੀ ਉਹ ਆਪਣੇ ਆਪ ਨੂੰ ਸਰਦਾਰ ਸਮਝਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "ffffa2d4fa2668d8a9e7a2e4eeca4ca0799b175a63ded2ba6e6a481ec09fd0e2",
+    "voice": "Puck",
+    "text": "ਅੱਜ ਸੂਰਜ ਮੇਰੀ ਬਾਂਗ ਸੁਣ ਕੇ ਚੜ੍ਹਿਆ ਏ। ਦਾਣੇ ਦੀ ਪਹਿਲੀ ਚੁੰਝ ਮੇਰੀ ਹੋਵੇਗੀ!",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "a8fbdc09dcfea4c8cc0a4a79d3bdbe4d6e2aaa31cdda5bd1472d4ae81165a4e1",
+    "voice": "Aoede",
+    "text": "ਦੂਜੇ ਨੇ ਖੰਭ ਫੁਲਾਏ ਤੇ ਅੱਗੇ ਵਧਿਆ। ਦੋਵੇਂ ਮਿੱਟੀ ਉਡਾਉਂਦੇ ਇੱਕ ਦੂਜੇ ਦੇ ਦੁਆਲੇ ਘੁੰਮਣ ਲੱਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

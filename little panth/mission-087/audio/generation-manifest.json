@@ -68,5 +68,19 @@
     "text": "ਭਰਾਵਾ, ਤੂੰ ਬੈਠਾ ਕਦੋਂ ਸੀ? ਮੈਨੂੰ ਤਾਂ ਤੇਰੇ ਆਉਣ ਦਾ ਵੀ ਪਤਾ ਨਹੀਂ ਲੱਗਾ!",
     "speaker": "ox",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "0294a794a50965abc3d1763aadabaa9693c31624a671a926bda2178b5526f8af",
+    "voice": "Aoede",
+    "text": "ਮੱਛਰ ਹੱਸ ਪਿਆ। ਜਿਹੜੀ ਗੱਲ ਉਸ ਨੂੰ ਪਹਾੜ ਜਿੱਡੀ ਲੱਗਦੀ ਸੀ, ਬਲਦ ਲਈ ਕੁਝ ਵੀ ਨਹੀਂ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "ae26851ffa123805a7d25e5ba1aa30a78aeb4c780db43c2c1c0f5402a9cff9ea",
+    "voice": "Puck",
+    "text": "ਅਗਲੀ ਵਾਰੀ ਪਹਿਲਾਂ ਪੁੱਛ ਲਵਾਂਗਾ। ਆਪਣੇ ਬਾਰੇ ਮੈਂ ਕੁਝ ਜ਼ਿਆਦਾ ਹੀ ਸੋਚ ਬੈਠਾ ਸੀ।",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-tts"
   }
 }

@@ -5,5 +5,82 @@
     "text": "ਪਿੰਡ ਦਾ ਕੁੱਤਾ ਚੁੱਪਚਾਪ ਰਾਹੀਆਂ ਪਿੱਛੇ ਜਾ ਕੇ ਅੱਡੀਆਂ ਉੱਤੇ ਝਪਟਦਾ ਸੀ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "e02c87761e077156f5d31ff32f53293de1a8304deaf1b42e1c078c8f7dafd62a",
+    "voice": "Orus",
+    "text": "ਹਾ ਹਾ! ਵੇਖਿਆ ਕਿਵੇਂ ਛਾਲ ਮਾਰ ਕੇ ਭੱਜਿਆ? ਕਿਸੇ ਨੂੰ ਮੇਰੇ ਆਉਣ ਦੀ ਭਿਣਕ ਵੀ ਨਹੀਂ ਪੈਂਦੀ!",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "8cc95722729f5e4cd60ac459d91777b1e77851935f6eb00df8590332346e84ff",
+    "voice": "Aoede",
+    "text": "ਮਾਲਕ ਨੇ ਉਹਦੇ ਗਲ਼ ਦੇ ਪਟੇ ਨਾਲ ਲੱਕੜ ਦਾ ਇੱਕ ਭਾਰਾ ਟੁਕੜਾ ਬੰਨ੍ਹ ਦਿੱਤਾ। ਤੁਰਦਿਆਂ ਲੱਕੜ ਖੜਕਦੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "eb0240e7a5a1bf408f17bc13964729573f1209816b614963c101b6e750323932",
+    "voice": "Charon",
+    "text": "ਹੁਣ ਦੂਰੋਂ ਹੀ ਪਤਾ ਲੱਗ ਜਾਂਦਾ ਏ ਕਿ ਤੂੰ ਆ ਰਿਹਾ ਏਂ। ਲੋਕ ਵੇਲੇ ਸਿਰ ਪਾਸੇ ਹੋ ਸਕਦੇ ਨੇ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "6d0629c5694dc039ba377736cc9a7a0ce45aebe14aac1afe8adf63518f131940",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤੇ ਨੇ ਸੋਚਿਆ ਕਿ ਮਾਲਕ ਨੇ ਉਹਨੂੰ ਕੋਈ ਇਨਾਮ ਦਿੱਤਾ ਏ। ਉਹ ਧੌਣ ਉੱਚੀ ਕਰ ਕੇ ਤੁਰਨ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "870b0660663468a7dcbf8d509e7d51d8725d9b17c538cf223f8bb2c26f721da3",
+    "voice": "Orus",
+    "text": "ਠੱਕ ਠੱਕ ਠੱਕ! ਸੁਣਿਆ ਮੇਰਾ ਨਵਾਂ ਸਾਜ਼? ਸਾਰੇ ਪਿੰਡ ਵਿੱਚ ਇਹ ਸਿਰਫ਼ ਮੇਰੇ ਕੋਲ ਏ!",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "22f101981a55a1b634d4cb9c3350bc5d94766772112bd1e954a9a21b9dfe6e01",
+    "voice": "Aoede",
+    "text": "ਉਹ ਗਲੀ ਵਿੱਚੋਂ ਲੰਘਿਆ ਤਾਂ ਸਾਰੇ ਰਾਹ ਛੱਡ ਗਏ। ਕੋਈ ਵੀ ਕੋਲ ਨਹੀਂ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "c1b68c44da3afed2ae926bd3fc25c4d50001b649a8a4042b48579e9712c2f565",
+    "voice": "Orus",
+    "text": "ਅਜੀਬ ਗੱਲ ਏ। ਸਾਰੇ ਮੈਨੂੰ ਵੇਖਦੇ ਤਾਂ ਨੇ, ਪਰ ਕੋਈ ਮੇਰੇ ਨਾਲ ਖੇਡਣ ਕਿਉਂ ਨਹੀਂ ਆਉਂਦਾ?",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "a0dc7fac5c7ed8ae33ef66bea321184f0df61c0064a56e9dcd419ea34ce87123",
+    "voice": "Aoede",
+    "text": "ਪੁਰਾਣਾ ਸਾਥੀ ਛਾਂ ਵਿੱਚ ਬੈਠਾ ਸੀ। ਉਸ ਨੇ ਲੱਕੜ ਵੱਲ ਵੇਖਿਆ ਤੇ ਗੱਲ ਸਮਝਾਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "2ea528b3bf84fa9a1712bdb636ff550b367da1443cef90b4a33edc93f55a5892",
+    "voice": "Charon",
+    "text": "ਇਹ ਇਨਾਮ ਨਹੀਂ, ਚੇਤਾਵਨੀ ਏ। ਤੂੰ ਡਰਾਉਣਾ ਛੱਡ ਦੇ। ਫੇਰ ਵੇਖੀਂ, ਕੌਣ ਤੇਰੇ ਕੋਲੋਂ ਭੱਜਦਾ ਏ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "c7428ef888eeb0e2347dbbf09ed463e6cb4b3e38dd42f423a9aa743d18c77e28",
+    "voice": "Aoede",
+    "text": "ਅਗਲੀ ਵਾਰ ਕੋਈ ਲੰਘਿਆ ਤਾਂ ਕੁੱਤਾ ਪਾਸੇ ਖੜ੍ਹ ਗਿਆ। ਉਹਦਾ ਮਿੱਤਰ ਕੋਲ ਆ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "808fe88c7154ae2d3d23be069eb51c933a3db4c3d60fc17ba1f8d18030b4beb1",
+    "voice": "Orus",
+    "text": "ਅੱਜ ਲੱਕੜ ਬਿਲਕੁਲ ਨਹੀਂ ਖੜਕੀ, ਪਰ ਮੇਰੇ ਕੋਲ ਇੱਕ ਦੋਸਤ ਖੜ੍ਹਾ ਏ। ਇਹੀ ਮੇਰਾ ਅਸਲੀ ਇਨਾਮ ਏ!",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
   }
 }

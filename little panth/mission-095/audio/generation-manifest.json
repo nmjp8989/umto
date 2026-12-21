@@ -12,5 +12,75 @@
     "text": "ਜਦੋਂ ਵੀ ਮੈਂ ਕਿਸੇ ਇੱਕ ਦੇ ਨੇੜੇ ਜਾਂਦਾ ਹਾਂ, ਬਾਕੀ ਦੋ ਆ ਜਾਂਦੇ ਨੇ।",
     "speaker": "lion",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "b95e957219edb479219e3d44ca6ed3ab365f593fffde682740aabc3f46e25842",
+    "voice": "Aoede",
+    "text": "ਅੱਜ ਸ਼ੇਰ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਤੇਜ਼ੀ ਨਾਲ ਨਿਕਲਿਆ। ਪਹਿਲੇ ਬਲਦ ਨੇ ਖੁਰ ਨਾਲ ਜ਼ਮੀਨ ਉੱਤੇ ਠਾਹ ਕੀਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "cd561de459b6f7da9e9d58aca37f6d9bf4499120c3368d847708f17e4b535284",
+    "voice": "Iapetus",
+    "text": "ਆ ਗਿਆ ਭਰਾਵੋ! ਮੇਰੀ ਪਿੱਠ ਵੱਲ ਧਿਆਨ ਰੱਖਿਓ। ਆਪਾਂ ਤਿੰਨੇ ਇਕੱਠੇ ਰਹੇ ਤਾਂ ਇਹ ਨੇੜੇ ਨਹੀਂ ਆਵੇਗਾ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "2a4c9b8e7209f52f0c371507985209ed68d8efc36323b72a4628cf30f9824972",
+    "voice": "Aoede",
+    "text": "ਤਿੰਨਾਂ ਦੇ ਸਿੰਗ ਵੇਖ ਕੇ ਸ਼ੇਰ ਪਿੱਛੇ ਮੁੜ ਗਿਆ। ਅਗਲੀ ਸਵੇਰ ਕੂਲੇ ਘਾਹ ਦੀ ਇੱਕ ਪੱਟੀ ਉੱਤੇ ਝਗੜਾ ਹੋ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "aaa6bb10cbcad3036160f2ab61dee588d324c1a0fb6678749a4e39fa75289d58",
+    "voice": "Orus",
+    "text": "ਮੈਂ ਇੱਥੇ ਪਹਿਲਾਂ ਆਇਆ ਸੀ। ਤੁਸੀਂ ਦੋਵੇਂ ਹਮੇਸ਼ਾ ਮੇਰੇ ਹਿੱਸੇ ਦਾ ਘਾਹ ਵੀ ਖਾ ਜਾਂਦੇ ਹੋ!",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "f21dc35e6988a24fa80051a86d5bdd315b69baad27eb88eb237ba5503a04d189",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਬਲਦ ਪਹਾੜੀ ਵੱਲ ਤੁਰ ਗਿਆ। ਦੂਜਾ ਰੁੱਖ ਹੇਠਾਂ ਚਲਾ ਗਿਆ। ਤੀਜਾ ਵਿਚਕਾਰ ਇਕੱਲਾ ਰਹਿ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "1f75862afdf47b58b1ba88745747ae64492f2dccd0698c9e1c5387124a0decd1",
+    "voice": "Fenrir",
+    "text": "ਹੁਣ ਮੇਰਾ ਘਾਹ ਕੋਈ ਨਹੀਂ ਖਾਵੇਗਾ। ਪਰ ਆਹ ਝਾੜੀ ਪਿੱਛੇ ਕਿਹੜੀ ਚੀਜ਼ ਹਿੱਲ ਰਹੀ ਏ?",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "9b12f645283be3e8a7d27a80697067ecd881acc445a313a50a1fba97ab90b03e",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਚੁੱਪਚਾਪ ਨੇੜੇ ਆਇਆ। ਬਲਦ ਨੇ ਖੁਰ ਮਾਰਿਆ। ਇਸ ਵਾਰੀ ਉਹਦੇ ਕੋਲ ਕੋਈ ਨਹੀਂ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "0982adcd60b52f414aff148bdad6b381de2c0d069939e1bf243105b01d20de38",
+    "voice": "Charon",
+    "text": "ਅੱਜ ਕਿੱਥੇ ਨੇ ਤੇਰੇ ਮਿੱਤਰ? ਕੱਲ੍ਹ ਤੱਕ ਤਾਂ ਤੁਹਾਡੇ ਤਿੰਨਾਂ ਵਿਚਕਾਰ ਹਵਾ ਵੀ ਨਹੀਂ ਸੀ ਲੰਘਦੀ!",
+    "speaker": "lion",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "d84de80e934e518b6b137ef720a287870e283a0b67c8a3d32ff80f44f50923c8",
+    "voice": "Aoede",
+    "text": "ਬਲਦ ਜਾਨ ਬਚਾ ਕੇ ਭੱਜਿਆ। ਉਹਦੇ ਸਾਥੀ ਆਵਾਜ਼ ਸੁਣ ਕੇ ਮੁੜੇ। ਤਿੰਨੇ ਫੇਰ ਮੋਢੇ ਨਾਲ ਮੋਢਾ ਜੋੜ ਕੇ ਖੜ੍ਹੇ ਹੋ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "4fba1fa59a1390a144507753904f03efaeb9948b6485e79f9f8bbed90a5f3ac0",
+    "voice": "Iapetus",
+    "text": "ਘਾਹ ਵੰਡ ਲਵਾਂਗੇ ਮਿੱਤਰੋ। ਮੁੱਠੀ ਭਰ ਘਾਹ ਪਿੱਛੇ ਆਪਾਂ ਆਪਣੀ ਸਭ ਤੋਂ ਵੱਡੀ ਤਾਕਤ ਗੁਆ ਬੈਠੇ ਸੀ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-tts"
   }
 }

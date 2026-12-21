@@ -12,5 +12,68 @@
     "text": "ਬਾਬਾ ਜੀ, ਔਹ ਵੇਖੋ! ਦੋਵੇਂ ਬਲਦ ਮਿੱਟੀ ਕਿਉਂ ਪੁੱਟ ਰਹੇ ਨੇ? ਕਿੰਨੀ ਧੂੜ ਉੱਡ ਰਹੀ ਏ!",
     "speaker": "frog",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "3db26e7ff4663f4ba3d70cd838d8da2a4f6f4d3458a4c6dfd907b02501b9d04e",
+    "voice": "Aoede",
+    "text": "ਬਲਦਾਂ ਨੇ ਸਿਰ ਨਿਵਾਏ ਤੇ ਸਿੰਗ ਭਿੜ ਗਏ। ਧੜੰਮ ਦੀ ਆਵਾਜ਼ ਆਈ। ਵੱਡਾ ਡੱਡੂ ਕੰਬਣ ਲੱਗ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "c59c51559c0bf2ccd1bf0e78dfe6ff884603f44cda1de58278ba411d9dc15b31",
+    "voice": "Charon",
+    "text": "ਛੋਟੇ, ਇਹ ਤਾਂ ਚਰਾਗਾਹ ਲਈ ਲੜ ਪਏ ਨੇ। ਚੱਲ ਛੇਤੀ, ਆਪਾਂ ਡੂੰਘੇ ਪਾਣੀ ਵੱਲ ਚੱਲੀਏ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "f679afe6c1940590a519a568a652917702304b59440e22f30be3b25e609d406b",
+    "voice": "Aoede",
+    "text": "ਛੋਟੇ ਡੱਡੂ ਨੇ ਮੈਦਾਨ ਵੱਲ ਵੇਖਿਆ ਤੇ ਫੇਰ ਆਪਣੇ ਠੰਢੇ ਪਾਣੀ ਵੱਲ। ਉਹਨੂੰ ਹਾਸਾ ਆ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "5758e1fa9df4da1fe93ed8f9edd617b0149dd2436bf0d4d290fd5e01d8cc4c38",
+    "voice": "Puck",
+    "text": "ਬਾਬਾ ਜੀ, ਲੜਾਈ ਤਾਂ ਉੱਤੇ ਮੈਦਾਨ ਵਿੱਚ ਏ। ਆਪਾਂ ਹੇਠਾਂ ਛੱਪੜ ਵਿੱਚ ਹਾਂ। ਸਾਨੂੰ ਕੀ ਖ਼ਤਰਾ ਏ?",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "0809bfb470d8bd18df0c3eecd026d78e54e885f8745628eef3a7049bb93b2843",
+    "voice": "Aoede",
+    "text": "ਵੱਡੇ ਡੱਡੂ ਨੇ ਕੰਢੇ ਵੱਲ ਜਾਂਦੀ ਇੱਕ ਪਤਲੀ ਜਿਹੀ ਪਗਡੰਡੀ ਵਿਖਾਈ। ਉਹ ਸਿੱਧੀ ਸਰਕੜਿਆਂ ਵਿੱਚ ਆਉਂਦੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "e3b58986f95a6a23eedc40d6eb37ba5f36a0e0ae6429e418de054e69f0c63654",
+    "voice": "Charon",
+    "text": "ਜਿਹੜਾ ਹਾਰੇਗਾ, ਉਹਨੂੰ ਦੂਜਾ ਮੈਦਾਨ ਵਿੱਚੋਂ ਕੱਢ ਦੇਵੇਗਾ। ਸੋਚ, ਭੱਜਣ ਲਈ ਉਹਨੂੰ ਕਿਹੜਾ ਰਾਹ ਮਿਲੇਗਾ?",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "3e98adea76426d6eacbc88d23d860e39ff9abfb5b6e6da0664f8b16b1c730438",
+    "voice": "Aoede",
+    "text": "ਇੰਨੇ ਨੂੰ ਇੱਕ ਬਲਦ ਪਿੱਛੇ ਹਟਿਆ। ਫੇਰ ਮੁੜ ਕੇ ਸਿੱਧਾ ਛੱਪੜ ਵੱਲ ਦੌੜਿਆ। ਧਰਤੀ ਕੰਬ ਉੱਠੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "f04bcde1033cd76e58d3c9e7de0ff773211ee7cf070d781460e19362d2f2658f",
+    "voice": "Puck",
+    "text": "ਹਾਏ, ਇਹ ਤਾਂ ਇੱਧਰ ਹੀ ਆ ਰਿਹਾ ਏ! ਛਾਲ ਮਾਰੋ! ਸਾਰੇ ਜਣੇ ਪਾਣੀ ਵਿੱਚ ਛਾਲ ਮਾਰੋ!",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "67396a2f33c4bfaa8e510c189428107b3619155a5e58029d1e5a74b388e5d2c7",
+    "voice": "Aoede",
+    "text": "ਛਪਾਕ! ਭਾਰਾ ਖੁਰ ਠੀਕ ਉੱਥੇ ਪਿਆ ਜਿੱਥੇ ਦੋਵੇਂ ਬੈਠੇ ਸਨ। ਪਾਣੀ ਵਿੱਚੋਂ ਦੋ ਸਿਰ ਬਾਹਰ ਨਿਕਲੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

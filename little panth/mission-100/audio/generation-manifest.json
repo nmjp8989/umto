@@ -1,0 +1,9 @@
+{
+  "s1-1": {
+    "hash": "80749852cd7f1f85e52e8740b0bd2a05d6dd18e312e6456edd686a1b9cccc158",
+    "voice": "Aoede",
+    "text": "ਜੰਗਲ ਵਿੱਚ ਨਵਾਂ ਰਾਜਾ ਚੁਣਨ ਲਈ ਸਭਾ ਲੱਗੀ। ਕੋਈ ਆਪਣੇ ਸਿੰਗ ਵਿਖਾਉਂਦਾ ਸੀ ਤੇ ਕੋਈ ਆਪਣੀ ਤੇਜ਼ ਚਾਲ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

@@ -12,5 +12,75 @@
     "text": "ਪੁੱਤ, ਬੂਹਾ ਬੰਦ ਰੱਖੀਂ। ਆਪਣਾ ਗੁਪਤ ਬੋਲ ਏ, ਬਘਿਆੜ ਰਹੇ ਦੂਰ। ਮੇਰੇ ਆਉਣ ਤੱਕ ਕਿਸੇ ਨੂੰ ਅੰਦਰ ਨਾ ਆਉਣ ਦੇਈਂ।",
     "speaker": "mother",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "3d21dd5feaab936a837734630e43c048031772bb40561441a4c758c41fc9aeb5",
+    "voice": "Aoede",
+    "text": "ਪਿੱਛੇ ਬਘਿਆੜ ਲੁਕਿਆ ਬੈਠਾ ਸੀ। ਉਹਨੇ ਕੰਨ ਲਾ ਕੇ ਗੱਲ ਸੁਣ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "f594c8aee043bbbc88e388fbec5fbe507c8dd563b4ceae52fdaffb338e6b9d30",
+    "voice": "Fenrir",
+    "text": "ਬਘਿਆੜ ਰਹੇ ਦੂਰ! ਵਾਹ, ਕਿੰਨਾ ਸੌਖਾ ਬੋਲ ਏ। ਬੱਸ ਬੱਕਰੀ ਨੂੰ ਮੋੜ ਮੁੜ ਲੈਣ ਦੇ।",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "717281a79fb5fede764d02f0718efc33a72ee2bc9f794298cf1309f60cbf80f0",
+    "voice": "Aoede",
+    "text": "ਬੱਕਰੀ ਦੇ ਜਾਂਦਿਆਂ ਹੀ ਬਘਿਆੜ ਬੂਹੇ ਕੋਲ ਆ ਗਿਆ। ਉਹਨੇ ਹੌਲੀ ਹੌਲੀ ਬੂਹਾ ਖੜਕਾਇਆ ਤੇ ਆਵਾਜ਼ ਪਤਲੀ ਕਰ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "76401958a258c6c1dd7ac740253c03c075db45ae0a361221ae736723c3ebd2b3",
+    "voice": "Fenrir",
+    "text": "ਬਘਿਆੜ ਰਹੇ ਦੂਰ! ਪੁੱਤ, ਮੈਂ ਆ ਗਈ ਹਾਂ। ਛੇਤੀ ਕੁੰਡੀ ਖੋਲ੍ਹ, ਮੇਰੇ ਹੱਥਾਂ ਵਿੱਚ ਸਾਮਾਨ ਏ।",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "3fe2b670ab1e3aad7b5d4ef777bc6c1efc185d33cc913ed0e0c9dd9c3dc00fc3",
+    "voice": "Aoede",
+    "text": "ਮੇਮਣੇ ਨੇ ਬੂਹੇ ਦੀ ਝੀਥ ਵਿੱਚੋਂ ਵੇਖਿਆ। ਬਾਹਰ ਲੰਮਾ ਪਰਛਾਵਾਂ ਸੀ। ਉਹ ਕੁੰਡੀ ਕੋਲੋਂ ਪਿੱਛੇ ਹਟ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "a7604ba254942e8da8c7604266cebef98e8481b93d8488d28d81b3d9cca0ff9d",
+    "voice": "Puck",
+    "text": "ਬੋਲ ਤਾਂ ਠੀਕ ਏ, ਪਰ ਪਹਿਲਾਂ ਆਪਣਾ ਚਿੱਟਾ ਪੈਰ ਬੂਹੇ ਹੇਠੋਂ ਵਿਖਾਓ। ਫੇਰ ਮੈਂ ਖੋਲ੍ਹਾਂਗਾ।",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "0cfddd89d9e6f8b79f1a4c5c3ef8ec799acf794669f2a690a6bb98b4b19b5797",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੇ ਆਪਣਾ ਪੈਰ ਅੱਗੇ ਕੀਤਾ। ਕਾਲੇ ਵਾਲ ਵੇਖਦਿਆਂ ਹੀ ਮੇਮਣਾ ਬੋਲ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "eaba17a58009e5d474f41034535b38859ab27bf0826c9a0577ede73232de63b3",
+    "voice": "Puck",
+    "text": "ਮੇਰੀ ਮਾਂ ਦੇ ਪੈਰ ਦੁੱਧ ਵਰਗੇ ਚਿੱਟੇ ਨੇ। ਤੂੰ ਮੇਰੀ ਮਾਂ ਨਹੀਂ। ਮੈਂ ਬੂਹਾ ਨਹੀਂ ਖੋਲ੍ਹਣਾ!",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "5640ec92ca9a11797d4d26265118da7abdd8cc7270d5b17f7b9ef2ae17b8cd24",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨਿਰਾਸ਼ ਹੋ ਕੇ ਚਲਾ ਗਿਆ। ਅਸਲੀ ਮਾਂ ਮੁੜੀ ਤਾਂ ਮੇਮਣੇ ਨੇ ਉਹਦਾ ਚਿੱਟਾ ਪੈਰ ਵੇਖ ਕੇ ਕੁੰਡੀ ਖੋਲ੍ਹੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "5c21b52e067a4bc36ee0b093a01e615d003cf59c3e351f28ae2ed85987f887c3",
+    "voice": "Kore",
+    "text": "ਸ਼ਾਬਾਸ਼ ਪੁੱਤ! ਬੋਲ ਤਾਂ ਕੋਈ ਵੀ ਸੁਣ ਸਕਦਾ ਸੀ। ਚੰਗਾ ਹੋਇਆ ਤੂੰ ਇੱਕ ਹੋਰ ਨਿਸ਼ਾਨੀ ਪੁੱਛ ਲਈ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-tts"
   }
 }

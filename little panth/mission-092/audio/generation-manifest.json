@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "31df6b34c8597deb6e93f6411b86640794a6606b916baf223368df4a9963bdca",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਮ ਨੂੰ ਬੱਕਰੀਆਂ ਦਾ ਇੱਜੜ ਘਰ ਵੱਲ ਤੁਰ ਪਿਆ। ਇੱਕ ਮੇਮਣਾ ਹਾਲੇ ਵੀ ਕੂਲਾ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "7f879fd2783b6961ac4e2c2fc7938f1a026e5b79426ebd9e9b5103b2610a30e9",
+    "voice": "Kore",
+    "text": "ਵੇ ਪੁੱਤ, ਹਨੇਰਾ ਹੋਣ ਲੱਗਾ ਏ। ਛੇਤੀ ਆ ਜਾ। ਪਿੱਛੇ ਇਕੱਲੇ ਰਹਿਣਾ ਚੰਗੀ ਗੱਲ ਨਹੀਂ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "636708a5ccb964b61c3ce77910d6a09a91dfacee7e4124303ea30cdf207d6dc9",
+    "voice": "Aoede",
+    "text": "ਮੇਮਣੇ ਨੇ ਆਪਣੇ ਨਵੇਂ ਨਵੇਂ ਸਿੰਗ ਹਿਲਾਏ ਤੇ ਮਾਂ ਦੀ ਆਵਾਜ਼ ਸੁਣ ਕੇ ਵੀ ਘਾਹ ਚਰਦਾ ਰਿਹਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "095cce53b84afbe84b5703c2c2fa8ea5530871af85edf2495d2216d50bc65813",
+    "voice": "Puck",
+    "text": "ਮੇਰੇ ਵੀ ਤਾਂ ਸਿੰਗ ਨਿਕਲ ਆਏ ਨੇ। ਮੈਂ ਹੁਣ ਵੱਡਾ ਹੋ ਗਿਆ ਹਾਂ। ਰਾਹ ਮੈਨੂੰ ਪਤਾ ਏ।",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "bc937f5e971d58774eefaa83d27d44f8c0f1b4c474febee04612eb8862529d6a",
+    "voice": "Aoede",
+    "text": "ਜਦੋਂ ਉਹਨੇ ਸਿਰ ਚੁੱਕਿਆ, ਮੈਦਾਨ ਖਾਲੀ ਸੀ। ਠੰਢੀ ਹਵਾ ਵਗੀ। ਝਾੜੀ ਪਿੱਛੋਂ ਇੱਕ ਬਘਿਆੜ ਨਿਕਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "cff73ae1ed9e780594478b6b6717e26a0ecfdecb204ba7be895423ce88dbc039",
+    "voice": "Puck",
+    "text": "ਬਘਿਆੜ ਜੀ, ਮੇਰੀ ਇੱਕ ਆਖ਼ਰੀ ਰੀਝ ਏ। ਤੁਸੀਂ ਕੋਈ ਧੁਨ ਵਜਾਓ, ਮੈਂ ਜ਼ਰਾ ਨੱਚ ਲਵਾਂ।",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "8d47d3bc0cbaa95b0e6278348195b43eba7c491560b577c0035fd32eec7ef32e",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੂੰ ਆਪਣੀ ਬੰਸਰੀ ਉੱਤੇ ਬੜਾ ਮਾਣ ਸੀ। ਉਹਨੇ ਬੰਸਰੀ ਬੁੱਲ੍ਹਾਂ ਨਾਲ ਲਾਈ। ਮੇਮਣਾ ਛਾਲਾਂ ਮਾਰਨ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "9e867afa2d4f2a9e6c2344a11b13e276c93e98708495b33660bdc717a353cc05",
+    "voice": "Puck",
+    "text": "ਵਾਹ ਜੀ ਵਾਹ! ਜ਼ਰਾ ਹੋਰ ਉੱਚੀ ਵਜਾਓ। ਐਨੀ ਮਿੱਠੀ ਧੁਨ ਤਾਂ ਦੂਰ ਤੱਕ ਸੁਣਾਈ ਦੇਣੀ ਚਾਹੀਦੀ ਏ!",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "b36b7513814b5a45e208a60dc7d69c601d49a5bc7a0ddd2161f363223d593e93",
+    "voice": "Aoede",
+    "text": "ਧੁਨ ਚਰਵਾਹੇ ਦੇ ਕੁੱਤਿਆਂ ਤੱਕ ਪਹੁੰਚੀ। ਦੋਵੇਂ ਕੰਨ ਖੜ੍ਹੇ ਕਰ ਕੇ ਆਵਾਜ਼ ਵੱਲ ਦੌੜੇ। ਬਘਿਆੜ ਤ੍ਰਭਕ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "b1463aed24dd7eee37cfc5d9d167105567b879933d0415bc49b3a38c2e4c1cfc",
+    "voice": "Fenrir",
+    "text": "ਹਾਏ, ਇਹ ਭੌਂਕਣ ਦੀ ਆਵਾਜ਼! ਮੈਂ ਵੀ ਕਿੱਥੇ ਬੰਸਰੀ ਵਜਾਉਣ ਬੈਠ ਗਿਆ! ਇੱਥੋਂ ਭੱਜਾਂ ਛੇਤੀ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "2fa916acebb384e4c7760c5f8b92d30dccad00996fbb81bb9f491731cf84d135",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਜੰਗਲ ਵੱਲ ਭੱਜ ਗਿਆ। ਕੁੱਤੇ ਮੇਮਣੇ ਨੂੰ ਉਹਦੀ ਮਾਂ ਕੋਲ ਲੈ ਗਏ। ਮਾਂ ਨੇ ਉਹਨੂੰ ਪਿਆਰ ਕੀਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "043b3e973ec32f0d568e7a5fe50bd95a76c9c1797bc74a2a074ece7e379ac26b",
+    "voice": "Puck",
+    "text": "ਮਾਂ, ਅੱਜ ਤਾਂ ਜੁਗਤ ਕੰਮ ਆ ਗਈ। ਅੱਗੇ ਤੋਂ ਮੈਂ ਇੱਜੜ ਦੇ ਨਾਲ ਹੀ ਘਰ ਆਵਾਂਗਾ।",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
