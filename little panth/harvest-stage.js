@@ -55,7 +55,7 @@ function articulation(line,wi,t){
 
 const m=+document.body.dataset.mission, repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join(''),
  at=(x,y,s=1)=>`translate(${x} ${y}) scale(${s})`, node=(g,tag='g')=>g.appendChild(document.createElementNS(ns,tag)),
- alias={chick:'lark',sibling:'lark',second:'weasel',worker:'bee'}, human=id=>['youth','farmer'].includes(id), pot=id=>['brass','clay'].includes(id);
+ alias={chick:'lark',sibling:'lark',second:'weasel',worker:'bee',rival:'wasp'}, human=id=>['youth','farmer'].includes(id), pot=id=>['brass','clay'].includes(id);
 let bridge;
 // Paths are in world space. Signed scale selects orientation. Timing windows
 // are fractions of the first spoken line (1) and the reply (2).
@@ -79,10 +79,9 @@ function block(n){
  else put('lark',n===2?115:425,n===2?266:530,.86,n===0||n===2||n===5?'fly':'perch',n===0||n===5?1007:425,n===0||n===5?176:530,n===0?1.55:n===5?.66:0,n===0?2:n===5?1.66:.45);
  for(let i=0;i<2;i++)put(i?'sibling':'chick',718+151*i,520,(n===5?1:-1)*.59,n===5?'fly':n===3?'hop':'idle',n===5?855+i*189:718+151*i,n===5?339+i*60:520,1.2+i*.25,1.98);break;
  case 81:
- put('hornet',656,332,.73,'hover',n===5?557:656,325,.15,.78);
- put('worker',129,463,.59,'fly',n===5?155:n===4?334:216,n===5?358:441,.08,.77);
- put('bee',332,514,.81,'fly',n===5?373:n===4?467:435,n===5?369:n===3?439:454,.09,.82);
- put('wasp',n===0?1081:939,466,-.68,'hover',n===0?727:n===4?1007:n===5?1440:936,448,.22,.94);break;
+ for(const id of Object.keys(orchardFlights[n]))
+   put(id,0,0,({hornet:.79,bee:1.06,worker:.84,wasp:.78,rival:.64})[id],id==='worker'||id==='bee'?'fly':'hover');
+ break;
  case 82:
  put('cat',n===5?431:n===0?235:431,591,n===5?-1.33:1.33,'walk',n===5?251:431,591,.12,.64);
  if(n<5)put('monkey',n===0?1059:863,578,n===4?1.75:-1.75,n===4?'run':n===0?'walk':n===1?'wave':'sit',n===4?1440:863,578,.07,.49);break;
@@ -140,21 +139,72 @@ function departure(id,b,T,still){
 function cell(x,y,fill,scale=1){
  return G('transform="'+at(x,y,scale)+'"',P('M0-20L17-10V10L0 20L-17 10V-10Z',fill,'#ffdf83',3)+P('M-11-6L0-13L8-8','none','#fff3b4',2));
 }
+// Each waypoint uses spoken-line time, position, look direction and approach arc.
+// Bees face left in their source rig. Both larger insects face right.
+const orchardFlights=[
+ {bee:[[0,1050,551,-1],[.53,505,370,-1,77],[.75,655,453,-1,30],[1.25,732,478,-1],[1.92,644,418,-1,32]],
+ worker:[[0,1210,412,-1],[.57,666,518,-1,12],[.85,830,551,-1,55],[1.8,862,436,-1]],
+ wasp:[[0,145,44,1],[.33,212,42,1],[.65,443,404,1,8],[1.12,500,428,1,42],[1.45,421,378,1],[1.86,492,422,1,47]]},
+ {hornet:[[0,1174,255,-1],[.36,654,349,-1,69],[.8,571,367,-1],[1.28,725,365,1,51],[1.84,623,332,-1,22]],
+ bee:[[0,310,571,1],[.52,443,482,1,25],[.84,393,507,1],[1.42,446,467,1],[2,392,510,1]],
+ worker:[[0,213,521,1],[.77,276,506,1,31],[1.83,281,555,1]],
+ wasp:[[0,1099,448,-1],[.73,868,474,-1,36],[1.25,925,505,-1],[2,851,490,-1]]},
+ {hornet:[[0,785,374,-1],[.78,661,344,-1,41],[1.51,722,425,-1],[2,656,361,-1]],
+ bee:[[0,105,529,1],[.63,158,483,1],[.94,459,462,1,19],[1.39,531,413,1,52],[1.75,395,463,-1],[2,457,451,1]],
+ worker:[[0,383,416,-1],[.88,337,564,-1],[1.73,351,413,-1,13]],
+ wasp:[[0,922,464,-1],[1,960,511,-1,38],[2,941,437,-1]]},
+ {hornet:[[0,641,333,-1],[.83,663,321,1,42],[1.56,623,338,-1]],
+ bee:[[0,241,482,1],[.41,378,540,1,65],[.78,792,534,1,91],[1.23,648,487,-1,24],[1.78,436,483,-1,70],[2,386,465,1]],
+ worker:[[0,206,551,1],[1.7,257,465,1,56]],
+ wasp:[[0,975,433,-1],[.81,1031,487,-1,56],[1.4,903,461,-1],[2,958,499,-1]]},
+ {hornet:[[0,652,329,-1],[.55,609,382,-1],[.97,687,311,1,49],[1.58,683,344,1],[2,647,349,-1]],
+ bee:[[0,249,425,1],[.16,344,568,1],[.35,326,543,1,17],[.54,355,544,1,11],[.79,302,440,1,25],[1.48,325,488,1],[2,265,456,1]],
+ worker:[[0,598,460,-1],[.08,533,472,-1],[.24,483,558,-1],[.43,501,534,-1,13],[.62,472,534,-1,9],[.91,527,435,-1,16],[1.8,548,482,-1]],
+ wasp:[[0,914,460,-1],[.4,821,514,-1,21],[.72,844,443,1,19],[1.08,886,503,-1],[1.51,806,439,-1,4],[1.95,929,494,-1,65]],
+ rival:[[0,1091,417,-1],[.62,1035,449,-1,24],[.96,1080,514,-1],[1.51,1041,481,-1,54],[2,1093,447,-1]]},
+ {hornet:[[0,661,351,1],[.39,742,386,1,48],[.73,602,360,-1,36],[1.36,611,425,-1],[2,602,365,-1,55]],
+ bee:[[0,290,473,1],[.52,328,466,1,23],[.85,404,336,-1,63],[1.29,331,424,-1],[1.74,248,456,1,4],[2,353,410,-1]],
+ worker:[[0,535,480,-1],[.63,342,515,-1,4],[.91,116,413,1,65],[1.44,135,283,1,22],[1.89,134,373,1]],
+ wasp:[[0,906,488,-1],[.33,995,519,1],[.78,1440,201,1,105]],
+ rival:[[0,1114,449,-1],[.26,1164,408,1],[.69,1490,474,1,77]]}
+];
+function orchardMove(n,id,b,T,still){
+ const path=orchardFlights[n][id];
+ let i=1;
+ while(i<path.length-1&&b>path[i][0])i++;
+ const [t0,x0,y0,d0]=path[i-1],[t1,x1,y1,d1,h=0]=path[i];
+ const q=ease(prog(b,[t0,t1])),arc=Math.sin(Math.PI*q);
+ const phase={bee:0,worker:2,wasp:4,rival:1,hornet:5}[id];
+ const work=n===4&&b<.66&&(id==='bee'||id==='worker');
+ const drift=still?0:work?.12:1;
+ const x=mix(x0,x1,q)+drift*9*Math.sin(T/411+phase);
+ const y=mix(y0,y1,q)-h*arc+drift*12*Math.cos(T/322+phase);
+ const facing=d0===d1?d0:(q<.5?d0:d1)*(1-.28*arc**8);
+ const bank=clamp(.5+(y1-y0-Math.PI*h*Math.cos(Math.PI*q))/340)-.5;
+ return {x,y,flip:(id==='bee'||id==='worker'?-1:1)*facing,angle:still?0:bank*arc*36*Math.sign(facing)+drift*3*Math.sin(T/246+phase),clock:still?0:500+phase*227+T*(1+.038*phase)};
+}
 function trialComb(n,b,T,cue){
  let art='';
  if(n===2){
    const fall=(T%1960)/1960;
+   // Six warm dusk pulses as the weeks pass, before the elder comes forward.
+   const dusk=T&&b<.54?Math.sin(Math.PI*b/.09)**2:0;
+   if(dusk)art+=G('opacity="'+(.19*dusk)+'"',P('M0 0H1280V720H0Z','#533356'));
    art+=P('M242 342Q253 365 265 341L256 365Z','#fdb229')+
-    G('transform="'+at(254,360+192*fall*fall,.6+.4*fall)+'"',P('M0 -20Q-20 9 0 12Q20 9 0 -20Z','#ffbb26','#cb7519',2)+E(-3,2,2,5,'#ffeb89'))+
-    E(254,578,11+31*cue(.1,1.89),6,'#ee9a19');
+    G('transform="'+at(254,360+211*fall*fall,.6+.4*fall)+'"',P('M0 -20Q-20 9 0 12Q20 9 0 -20Z','#ffbb26','#cb7519',2)+E(-3,2,2,5,'#ffeb89'))+
+    E(254,578,11+31*cue(.1,1.89),6,'#ee9a19')+
+    E(248,575,6+12*cue(.1,1.89),2,'#ffe585')+
+    repeat(2,i=>G('opacity="'+(1-clamp(fall*6))+'"',E(254+(i?1:-1)*155*fall,574-17*Math.sin(clamp(fall*6)*Math.PI),4,5,'#ffb823')));
  }
  if(n>=3){
    for(const x of [416,840]){
      art+=G('transform="'+at(x,523)+'"',P('M-101 38Q-81 4 0 13Q85 6 101 38Z','#ab743f','#64422d',4)+E(0,13,89,15,'#f6d299')+E(0,13,65,9,'#dca96e'));
    }
+   // Lay wax from the outside in. Honey fills each cup after contact.
    if(n>3)art+=repeat(7,i=>{
-     const build=n===5?1:cue(.03+i*.082,.21+i*.082);
-     return cell(416+[0,-35,35,-18,18,-53,53][i],i<3?516:486,build===1?'#f4a222':'#ce7d29',build);
+     const start=[.24,.13,.21,.51,.59,.32,.4][i],x=416+[0,-35,35,-18,18,-53,53][i],y=i<3?516:486;
+     const build=n===5?1:cue(start,start+.074),fill=n===5?1:cue(start+.12,start+.25);
+     return cell(x,y,'#bc6219',build)+G('transform="'+at(x,y,fill)+'"',E(0,1,14,13,'#ffb516')+P('M-10 0Q-6 -10 4 -8','none','#fff5ae',3));
    });
  }
  return art;
@@ -283,7 +333,15 @@ function scenery(n){
  }
  if(m===81){
  s+=P('M0 204Q550 119 1280 196','none','#835837',64)+P('M0 611Q650 517 1280 608','none','#845032',72);
- s+=P('M166 208Q285 175 421 203V228H166Z','#bb7425')+repeat(31,i=>G(`transform="${at(184+35*(i%7)+(Math.floor(i/7)%2)*17,215+30*Math.floor(i/7))}"`,P('M0-20L17-10V10L0 20L-17 10V-10Z',i%3?'#eda82e':'#ce751e','#ffdd79',4)));
+ s+=P('M67 187Q230 161 458 166M690 154Q874 151 1041 171M75 589Q230 564 316 566M737 573Q911 569 1123 587','none','#aa7040',9)+
+    P('M193 605Q328 582 461 592M787 180Q985 179 1097 197','none','#68412d',6)+
+    repeat(6,i=>G('transform="translate('+[55,119,991,1138,1199,58][i]+' '+[198,182,175,184,591,587][i]+') rotate('+[43,-50,30,139,-142,-44][i]+')"',
+      P('M0 0Q25 -42 89 -9Q48 28 0 0Z',i%2?'#60934b':'#769e4a','#456b39',2)+P('M0 0L68 -7','none','#b3cd72',3)));
+ s+=P('M166 208Q285 175 421 203V228H166Z','#bb7425')+repeat(31,i=>{
+   const x=184+35*(i%7)+(Math.floor(i/7)%2)*17,y=215+30*Math.floor(i/7);
+   return cell(x,y,['#ed9a17','#ffb41e','#df8017','#f5a01d','#ed8e14'][i*7%5])+
+     E(x+8,y+6,2,3,'#ffda64');
+ });
  }
  if(m===82)s+=P('M423 506V228H878V506Z','#a55f44')+P('M487 500V401C487 255 814 255 814 401V500Z','#442e30')+E(650,527,132,42,'#776465')+E(651,513,106,26,'#bc5631');
  if(m===83&&!n)s+=P('M946 596L918 375L984 205L1159 135L1280 176V602Z','#817065')+P('M972 593Q968 274 1143 277Q1276 294 1280 591Z','#42393b')+P('M918 375L984 205L1159 135L1026 262Z','#ad9580')+tuft(595,583,1.54,'#648740')+tuft(621,589,.85,'#a8ba59');
@@ -352,13 +410,10 @@ class Stage{
 
  if(mode==='spread')mode=b>.47?'fly':'idle';
  if(mode==='walk'||mode==='run')mode=moving?mode:'idle';
- if(m===81){
-   const work=n===4&&(id==='bee'||id==='worker');
-   if(!still){x+=(work?34:11)*Math.sin(T/637+x);y+=(work?22:12)*Math.sin(T/503+x*.03)}
-   if(n===5&&id==='wasp')tx(art,'scale(-1 1)');
-   if(n===5&&kind==='bee')y-=54*pulse(b,.7,1.6);
-   if(n===4&&id==='wasp')x+=38*pulse(b,.57,.95);
-   if(n===3&&id==='bee')x+=161*pulse(b,.27,.93);
+ const flight=m===81?orchardMove(n,id,b,T,still):null;
+ if(flight){
+   x=flight.x;y=flight.y;angle=flight.angle;
+   tx(art,'scale('+flight.flip+' 1)');
  }
  if(m===78&&air)y-=43*Math.sin(6*q);
  if(m===84&&n===3&&id==='kite')y-=75*Math.sin(q*Math.PI);
@@ -387,7 +442,7 @@ class Stage{
  a.man.paint({x,y,grips:[null,null],walk:moving?q*1.85:null,expression:m===78&&n>2?'concerned':talk?'happy':'calm',gesture:talk?'explain':'none',lean:talk?2:0},t,talk&&Number.isInteger(wi)?UmtoNativeCharacterPlayer.voiceFrame(line,wi,t):null,still);
  }else{
  if(talk&&m!==81&&mode!=='fly'&&mode!=='glide'&&kind!=='cat'&&!moving)mode='talk';
- const wingTime=kind==='lark'?T*(id==='chick'?1.13:id==='sibling'?1.22:1)+(id==='lark'?502:id==='chick'?596:740):T;
+ const wingTime=flight?flight.clock:kind==='lark'?T*(id==='chick'?1.13:id==='sibling'?1.22:1)+(id==='lark'?502:id==='chick'?596:740):T;
  const clock=mode!=='graze'?wingTime:kind==='bull'?4649*(1-cue(.27,.54)):1490*pulse(b,.29,.69);
  model.paint(still&&!(m===80&&air)?'idle':mode,clock);
  if(m===82&&kind==='monkey'&&!moving&&n===3)graspNut(model.root,act);
@@ -406,7 +461,10 @@ class Stage{
    }else for(const side of ['near','far'])set(model.parts['lark-foot-'+side],'opacity',1);
    UmtoLark.mouth(model.parts,lip);
  }
- if(m===81&&model.parts[kind+'-mouth'])set(model.parts[kind+'-mouth'],'opacity',lip);
+ if(m===81){
+   if(kind==='bee')set(model.parts['bee-mouth'],'opacity',lip);
+   else (kind==='hornet'?UmtoHornet:UmtoWasp).mouth(model.parts,lip);
+ }
  if(kind==='mouse'||kind==='bat')set(model.parts[kind+'-mouth'],'opacity',lip);
  if(kind==='eagle')tx(model.parts['eagle-lower-beak'],`rotate(${lip*13} 51 -82)`);
  if(kind==='cat'){
@@ -554,9 +612,15 @@ class Stage{
  }
  if(m===80&&(n===1||n===4)){cx=mix(479,592,cue(0,.9));cy=432;z=1.15+.31*cue(.54,1.18)}
  if(m===81){
-   const cutIn=cue(.14,.62)*(1-cue(1.4,1.95));
-   z=1.03+[.2,.28,.66,.14,.23,.43][n]*cutIn;
-   cx=mix(640,[551,652,389,638,673,422][n],cutIn);cy=356+18*cutIn;
+   const close=cue(.08,.64),reply=cue(.88,1.19),settle=cue(1.65,2);
+   // Follow the challenge, inspect the two work sites, then return to the prize.
+   const [X,Y,Z,A,B,C]=[
+     [539,315,1.42,582,349,1.59],[622,376,1.39,618,368,1.48],
+     [410,355,1.48,470,369,1.64],[634,400,1.24,614,404,1.47],
+     [644,379,1.24,851,361,1.52],[438,349,1.44,376,315,1.74]
+   ][n];
+   const push=close*(1-.35*settle);
+   z=mix(1,mix(Z,C,reply),push);cx=mix(640,mix(X,A,reply),push);cy=mix(360,mix(Y,B,reply),push);
  }
 
  if(m===84&&n===3){z=1.19;cx=ax;cy=350}
