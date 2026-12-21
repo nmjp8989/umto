@@ -221,6 +221,37 @@
         "updatedAt": "2026-12-21T04:24:38.994Z",
         "videoFingerprint": "e465e3e2e8a2ae8aa84e6c713af7f4c19a617f56f8569770292efea9153c366c"
       }
+    },
+    {
+      "artifactId": "17408140144",
+      "createdAt": "2026-12-21T04:37:30.109Z",
+      "episodes": [
+        "035",
+        "067",
+        "068",
+        "069",
+        "070",
+        "072",
+        "073",
+        "075",
+        "076"
+      ],
+      "filename": "vol6aesops.mp4",
+      "format": "mp4",
+      "id": "github-50728522571",
+      "kind": "github",
+      "name": "vol6aesops",
+      "runId": "50728522571",
+      "seconds": 851,
+      "sourceCommit": "1cb3973397701ab16cbe01fa16540bf271c96247",
+      "watermark": true,
+      "youtubeDescription": "Enjoy 9 animated Punjabi stories from Little Panth. Listen to the narration and follow the Gurmukhi text.\n\nStories in this collection:\nBelling the Cat (ਬਿੱਲੀ ਦੇ ਗਲ ਘੰਟੀ)\nThe Fox and the Crab (ਲੂੰਬੜੀ ਤੇ ਕੇਕੜਾ)\nThe Serpent and the Eagle (ਸੱਪ ਤੇ ਉਕਾਬ)\nThe Peacock (ਮੋਰ ਦੀ ਚਮਕਦਾਰ ਪੂਛ)\nThe Mule (ਖੱਚਰ ਦਾ ਘਮੰਡ)\nA Raven and a Swan (ਕਾਂ ਤੇ ਹੰਸ)\nThe Ass in the Lion's Skin (ਸ਼ੇਰ ਦੀ ਖੱਲ ਵਿੱਚ ਗਧਾ)\nThe Birds, the Beasts, and the Bat (ਪੰਛੀ, ਜਾਨਵਰ ਤੇ ਚਮਗਿੱਦੜ)\nThe Flies and the Honey (ਮੱਖੀਆਂ ਤੇ ਸ਼ਹਿਦ)\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਅਤੇ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਬੱਚਿਆਂ ਲਈ ਮਨੋਰੰਜਕ ਅਤੇ ਸਿੱਖਿਆਦਾਇਕ ਕਹਾਣੀਆਂ।\n\nPerfect for families practising Punjabi listening and Gurmukhi reading.\n\n#PunjabiStories #ReadAlongPunjabi #LittlePanth #PunjabiStory #BedtimeStories #Punjabi #Sikh #PunjabiKidsStory #PunjabiKahani #PunjabiKahaniyan #PunjabiKids #PunjabiCartoons #PunjabiAnimation #PunjabiFairyTales #PunjabiMoralStories #PunjabiLearning #LearnPunjabi #PunjabiForKids #PunjabiReading #Gurmukhi #LearnGurmukhi #PunjabiEducation #PunjabiCulture #PunjabiHeritage #SikhKids #SikhChildren #SikhStories #Sikhi #PunjabiParents #PunjabiFamilies #KidsStories #MoralStories #AnimatedStories #ReadAlong #StoryTime #KidsLearning #EducationalVideos #AesopsFables #AnimalStories #StoriesForKids #KidsAnimation #BedtimeStoriesForKids #PunjabiLanguage #PunjabiDiaspora #ਪੰਜਾਬੀ #ਪੰਜਾਬੀਕਹਾਣੀਆਂ #ਪੰਜਾਬੀਕਹਾਣੀ #ਬਾਲਕਹਾਣੀਆਂ #ਗੁਰਮੁਖੀ #ਪੰਜਾਬੀਸਿੱਖੋ",
+      "youtubeRequested": true,
+      "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, Aesop's fables in Punjabi, Aesop fables, Belling the Cat, ਬਿੱਲੀ ਦੇ ਗਲ ਘੰਟੀ, The Fox and the Crab, ਲੂੰਬੜੀ ਤੇ ਕੇਕੜਾ, The Serpent and the Eagle, ਸੱਪ ਤੇ ਉਕਾਬ, The Peacock, ਮੋਰ ਦੀ ਚਮਕਦਾਰ ਪੂਛ, The Mule, ਖੱਚਰ ਦਾ ਘਮੰਡ, A Raven and a Swan, ਕਾਂ ਤੇ ਹੰਸ, ਸ਼ੇਰ ਦੀ ਖੱਲ ਵਿੱਚ ਗਧਾ",
+      "youtubeTitle": "9 Read Along Punjabi Stories | Aesop's Fables | Little Panth - Part 6",
+      "youtubeUpload": {
+        "status": "pending"
+      }
     }
   ],
   "reviews": {
@@ -590,5 +621,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T04:24:38.994Z"
+  "updatedAt": "2026-12-21T04:37:30.109Z"
 }
