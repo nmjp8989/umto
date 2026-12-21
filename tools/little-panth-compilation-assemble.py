@@ -47,7 +47,7 @@ for index, i in enumerate(ids):
 (root/"concat.txt").write_text("\n".join(concat)+"\n")
 (root/"chapters.ffmeta").write_text("\n".join(meta)+"\n")
 out=release/"little-panth-compilation.mp4"
-subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(root/"concat.txt"),"-f","ffmetadata","-i",str(root/"chapters.ffmeta"),"-map","0:v:0","-map","0:a:0","-map_metadata","1","-map_chapters","1","-c","copy",*mp4_metadata(), "-movflags","+faststart",str(out)],check=True)
+subprocess.run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(root/"concat.txt"),"-f","ffmetadata","-i",str(root/"chapters.ffmeta"),"-map","0:v:0","-map","0:a:0","-map_metadata","1","-map_chapters","1","-c","copy",*mp4_metadata(ids), "-movflags","+faststart",str(out)],check=True)
 actual=ffprobe(out);duration=float(actual["format"]["duration"])
 if abs(duration-cursor/1000)>max(1.5,len(ids)*.15):raise SystemExit("Compilation duration differs from episodes plus branding")
 print("Rendered",len(ids),"episodes;",round(duration,1),"seconds")

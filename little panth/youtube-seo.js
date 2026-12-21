@@ -19,18 +19,19 @@ async function generate(ids){
   title=s.en+(s.pa?' | '+s.pa:'')+suffix;
   if(length(title)>100)title=s.en+suffix;
   if(length(title)>100)title=[...s.en].slice(0,100-length(suffix)).join('').trim()+suffix;
-  description='Enjoy '+label(s)+', '+(aesop?'a classic fable by Aesop':'an animated story')+' in Punjabi from Little Panth. Listen to the narration and read along with the Gurmukhi text.';
+  description=label(s)+' is '+(aesop?'an animated Aesop’s fable':'an animated story')+' in Punjabi for kids. Read along with Little Panth!';
  }else{
   title=n+' Read Along Punjabi Stories | '+(aesop?"Aesop's Fables":'Animated Stories for Kids')+' | Little Panth';
-  description='Enjoy '+n+' animated Punjabi stories from Little Panth. Listen to the narration and follow the Gurmukhi text.\n\nStories in this collection:\n'+stories.map(label).join('\n');
+  description='Read along with Little Panth in this collection of '+n+' animated '+(aesop?'Aesop’s fables':'stories')+' in Punjabi for kids.';
  }
- description+='\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਅਤੇ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਬੱਚਿਆਂ ਲਈ ਮਨੋਰੰਜਕ ਅਤੇ ਸਿੱਖਿਆਦਾਇਕ ਕਹਾਣੀਆਂ।\n\nPerfect for families practising Punjabi listening and Gurmukhi reading.';
+ description+='\n\nListen to the Punjabi narration and follow the Gurmukhi words on screen. Can you spot a word you know?\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਤੇ ਨਾਲੋ-ਨਾਲ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਤੁਹਾਨੂੰ ਕਿਹੜਾ ਨਵਾਂ ਸ਼ਬਦ ਸਿੱਖਣ ਨੂੰ ਮਿਲਿਆ?\n\nParents, try this at bedtime or during Punjabi reading practice. If your child is just starting to read, pause on a familiar word and say it together. Confident readers can retell the ending in Punjabi.\n\nFor more animated Punjabi stories for kids, search YouTube for “Little Panth” or subscribe to the channel.';
+ if(n>1)description+='\n\nStories in this collection:\n'+stories.map(label).join('\n');
  const suffix='\n\n#PunjabiStories #ReadAlongPunjabi #LittlePanth #PunjabiStory #BedtimeStories #Punjabi #Sikh #PunjabiKidsStory #PunjabiKahani #PunjabiKahaniyan #PunjabiKids #PunjabiCartoons #PunjabiAnimation #PunjabiFairyTales #PunjabiMoralStories #PunjabiLearning #LearnPunjabi #PunjabiForKids #PunjabiReading #Gurmukhi #LearnGurmukhi #PunjabiEducation #PunjabiCulture #PunjabiHeritage #SikhKids #SikhChildren #SikhStories #Sikhi #PunjabiParents #PunjabiFamilies #KidsStories #MoralStories #AnimatedStories #ReadAlong #StoryTime #KidsLearning #EducationalVideos #AesopsFables #AnimalStories #StoriesForKids #KidsAnimation #BedtimeStoriesForKids #PunjabiLanguage #PunjabiDiaspora #ਪੰਜਾਬੀ #ਪੰਜਾਬੀਕਹਾਣੀਆਂ #ਪੰਜਾਬੀਕਹਾਣੀ #ਬਾਲਕਹਾਣੀਆਂ #ਗੁਰਮੁਖੀ #ਪੰਜਾਬੀਸਿੱਖੋ';
  const budget=4000-bytes(suffix);
  while(bytes(description)>budget)description=description.slice(0,description.lastIndexOf('\n')<0?0:description.lastIndexOf('\n'));
  description+=suffix;
  const tags=[],seen=new Set();
- for(const t of [...base,...(aesop?["Aesop's fables in Punjabi",'Aesop fables']:[]),...stories.flatMap(s=>[s.en,s.pa])]){
+ for(const t of [...base,...(aesop?["Aesop's fables in Punjabi",'Aesop fables']:[]),...stories.flatMap(s=>[s.en,s.pa]),...["Punjabi bedtime stories for kids","Punjabi read aloud","Gurmukhi for beginners","Punjabi kahani for kids","ਪੰਜਾਬੀ ਬਾਲ ਕਹਾਣੀਆਂ"]]){
   if(!t||seen.has(t.toLowerCase())||cost([...tags,t])>500)continue;
   seen.add(t.toLowerCase());tags.push(t);
  }
