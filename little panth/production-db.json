@@ -187,6 +187,37 @@
         "updatedAt": "2026-12-11T23:36:28.931Z",
         "videoFingerprint": "4d7874b051ae0b1fc3e3d019123f48ebf1b1a6b3452d87dfd5c1853839997797"
       }
+    },
+    {
+      "artifactId": "17406913616",
+      "createdAt": "2026-12-21T04:23:49.855Z",
+      "episodes": [
+        "077",
+        "079",
+        "080",
+        "081",
+        "082",
+        "083",
+        "084",
+        "085",
+        "086"
+      ],
+      "filename": "vol5aesops.mp4",
+      "format": "mp4",
+      "id": "github-50726848977",
+      "kind": "github",
+      "name": "vol5aesops",
+      "runId": "50726848977",
+      "seconds": 832,
+      "sourceCommit": "7af2550251279dbc058362837afb2a2ced4781f2",
+      "watermark": true,
+      "youtubeDescription": "Enjoy 9 animated Punjabi stories from Little Panth. Listen to the narration and follow the Gurmukhi text.\n\nStories in this collection:\nThe Two Pots (ਮਿੱਟੀ ਦਾ ਘੜਾ ਤੇ ਪਿੱਤਲ ਦਾ ਘੜਾ)\nThe Rat and the Elephant (ਚੂਹਾ ਤੇ ਹਾਥੀ)\nThe Lark and Her Young Ones (ਚੰਡੋਲ ਤੇ ਉਹਦੇ ਬੱਚੇ)\nThe Bees, Wasps, and the Hornet (ਸ਼ਹਿਦ ਦੀਆਂ ਮੱਖੀਆਂ, ਭਰਿੰਡਾਂ ਤੇ ਭੂੰਡ)\nThe Monkey and the Cat (ਬਾਂਦਰ ਤੇ ਬਿੱਲੀ)\nThe Bull and the Goat (ਬਲਦ ਤੇ ਬੱਕਰਾ)\nThe Eagle and the Kite (ਉਕਾਬ ਤੇ ਇੱਲ)\nThe Bat and the Weasels (ਚਮਗਿੱਦੜ ਤੇ ਦੋ ਨੇਵਲੇ)\nThe Mouse and the Weasel (ਚੂਹਾ ਤੇ ਨੇਵਲਾ)\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਅਤੇ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਬੱਚਿਆਂ ਲਈ ਮਨੋਰੰਜਕ ਅਤੇ ਸਿੱਖਿਆਦਾਇਕ ਕਹਾਣੀਆਂ।\n\nPerfect for families practising Punjabi listening and Gurmukhi reading.\n\n#PunjabiStories #ReadAlongPunjabi #LittlePanth",
+      "youtubeRequested": true,
+      "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, Aesop's fables in Punjabi, Aesop fables, The Two Pots, ਮਿੱਟੀ ਦਾ ਘੜਾ ਤੇ ਪਿੱਤਲ ਦਾ ਘੜਾ, The Rat and the Elephant, ਚੂਹਾ ਤੇ ਹਾਥੀ, The Lark and Her Young Ones, ਚੰਡੋਲ ਤੇ ਉਹਦੇ ਬੱਚੇ, The Bees, Wasps, and the Hornet, ਸ਼ਹਿਦ ਦੀਆਂ ਮੱਖੀਆਂ, ਭਰਿੰਡਾਂ ਤੇ ਭੂੰਡ, The Monkey and the Cat",
+      "youtubeTitle": "9 Read Along Punjabi Stories | Aesop's Fables | Little Panth",
+      "youtubeUpload": {
+        "status": "pending"
+      }
     }
   ],
   "reviews": {
@@ -556,5 +587,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T04:16:43.989Z"
+  "updatedAt": "2026-12-21T04:23:49.855Z"
 }
