@@ -216,8 +216,10 @@
       "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, Aesop's fables in Punjabi, Aesop fables, The Two Pots, ਮਿੱਟੀ ਦਾ ਘੜਾ ਤੇ ਪਿੱਤਲ ਦਾ ਘੜਾ, The Rat and the Elephant, ਚੂਹਾ ਤੇ ਹਾਥੀ, The Lark and Her Young Ones, ਚੰਡੋਲ ਤੇ ਉਹਦੇ ਬੱਚੇ, The Bees, Wasps, and the Hornet, ਸ਼ਹਿਦ ਦੀਆਂ ਮੱਖੀਆਂ, ਭਰਿੰਡਾਂ ਤੇ ਭੂੰਡ, The Monkey and the Cat",
       "youtubeTitle": "9 Read Along Punjabi Stories | Aesop's Fables | Little Panth",
       "youtubeUpload": {
-        "status": "uploading",
-        "updatedAt": "2026-12-21T04:24:28.638Z"
+        "status": "private",
+        "thumbnail": true,
+        "updatedAt": "2026-12-21T04:24:38.994Z",
+        "videoFingerprint": "e465e3e2e8a2ae8aa84e6c713af7f4c19a617f56f8569770292efea9153c366c"
       }
     }
   ],
@@ -588,5 +590,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T04:24:28.638Z"
+  "updatedAt": "2026-12-21T04:24:38.994Z"
 }
