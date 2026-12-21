@@ -1,0 +1,58 @@
+{
+  "s1-1": {
+    "hash": "315f356148b5847d47fe57c03b509d4e6ae7a47e1c35b16fe562269477d97ee0",
+    "voice": "Aoede",
+    "text": "ਚਾਨਣੀ ਰਾਤ ਸੀ। ਦੋ ਤਿੱਤਰ ਇੱਕ ਉੱਚੇ ਰੁੱਖ ਦੀ ਟਾਹਣੀ ਉੱਤੇ ਪੰਜੇ ਜਮਾ ਕੇ ਸੌਣ ਦੀ ਤਿਆਰੀ ਕਰ ਰਹੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "44fc20130302d8c92ea5dfd477466aa5ff85d51b9a856541879d5ea9f135aa8a",
+    "voice": "Puck",
+    "text": "ਅੱਜ ਤਾਂ ਚੰਦ ਦੀ ਰੌਸ਼ਨੀ ਵਿੱਚ ਹੇਠਾਂ ਡਿੱਗਿਆ ਇੱਕ ਇੱਕ ਪੱਤਾ ਵੀ ਦਿਸਦਾ ਏ।",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "ca678fa8dc654f5ef6aefbaf5fd96d5bc6be31cb284f7aecabb83328d291f977",
+    "voice": "Aoede",
+    "text": "ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਇੱਕ ਲੂੰਬੜੀ ਨਿਕਲੀ। ਉਹਨੇ ਉੱਪਰ ਤੱਕਿਆ। ਟਾਹਣੀ ਉਹਦੀ ਛਾਲ ਤੋਂ ਕਿਤੇ ਉੱਚੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "c903cfe85d60fc1f919500de5713bb72cb97d57e9279df484925273ef5c85766",
+    "voice": "Kore",
+    "text": "ਮੇਰੇ ਪੰਜੇ ਉੱਥੇ ਨਹੀਂ ਪਹੁੰਚਦੇ ਤਾਂ ਕੀ ਹੋਇਆ? ਵੇਖਦੀ ਹਾਂ ਇਹਨਾਂ ਦੀ ਨਜ਼ਰ ਕਿੱਥੇ ਤੱਕ ਜਾਂਦੀ ਏ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "c374023839686984a0750279453bb19c4afa7987861368a35c7431c07e6bf14a",
+    "voice": "Aoede",
+    "text": "ਉਹ ਚਾਨਣ ਵਿੱਚ ਆ ਕੇ ਨੱਚਣ ਲੱਗੀ। ਕਦੇ ਸੱਜੇ ਛਾਲ ਮਾਰੇ ਕਦੇ ਖੱਬੇ। ਪੂਛ ਹਵਾ ਵਿੱਚ ਲਹਿਰਾਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "7e86ff79564c941b7d5ffd73b1dc88f213ddadf785d4bd2c623db4cd0d45b276",
+    "voice": "Leda",
+    "text": "ਵੇਖ ਵੇਖ! ਹੁਣ ਤਾਂ ਇਹ ਪਿਛਲੇ ਪੈਰਾਂ ਉੱਤੇ ਖੜ੍ਹ ਕੇ ਸਾਡੇ ਵੱਲ ਤੱਕ ਰਹੀ ਏ!",
+    "speaker": "sparrow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "9fd036fdb9aab9d31bd5340ebf9a0201ec2b4ded8d3c4ca6f65530f127028686",
+    "voice": "Aoede",
+    "text": "ਅਚਾਨਕ ਲੂੰਬੜੀ ਧੜੰਮ ਕਰ ਕੇ ਡਿੱਗ ਪਈ। ਤਿੱਤਰ ਹੋਰ ਝੁਕੇ ਤਾਂ ਉਹ ਝੱਟ ਉੱਠ ਕੇ ਫੇਰ ਘੁੰਮਣ ਲੱਗੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "d1f3fca7a44b57371e01a3929e03e36c2348d75082ccaaf4d132192ffe550deb",
+    "voice": "Puck",
+    "text": "ਮੇਰਾ ਤਾਂ ਸਿਰ ਘੁੰਮਣ ਲੱਗ ਪਿਆ ਏ। ਮੈਨੂੰ ਟਾਹਣੀ ਵੀ ਹਿੱਲਦੀ ਦਿਸਦੀ ਏ!",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

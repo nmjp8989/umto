@@ -1,0 +1,30 @@
+{
+  "s1-1": {
+    "hash": "3fb78c19c69880fd825810580e40bc6c0bafa67a7281f902403fefdf0dd470bc",
+    "voice": "Aoede",
+    "text": "ਅਨਾਜ ਵਾਲੀ ਕੋਠੜੀ ਵਿੱਚ ਇੱਕ ਬਿੱਲੀ ਦਾ ਪਹਿਰਾ ਸੀ। ਮਾੜੀ ਜਿਹੀ ਖੜਕ ਹੁੰਦੀ ਤਾਂ ਉਹ ਉੱਧਰ ਝਪਟ ਪੈਂਦੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "045161d1762ef34787713ff50a764e7a351d655ffc56f2792dbf4af6198e0c4c",
+    "voice": "Leda",
+    "text": "ਬਾਹਰ ਕਣਕ ਦੇ ਦਾਣੇ ਖਿੱਲਰੇ ਪਏ ਨੇ ਪਰ ਬਾਹਰ ਜਾਣ ਦੀ ਹਿੰਮਤ ਕਿਹੜਾ ਕਰੇ?",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "b5da0901b164556dfde7a361b7545fc45e31bb2b5952e59dffcfbebb66aee469",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਸਵੇਰ ਬਿੱਲੀ ਉੱਚੇ ਫੱਟੇ ਉੱਤੇ ਚੜ੍ਹ ਗਈ। ਉਹਨੇ ਸਿਰ ਹੇਠਾਂ ਲਮਕਾ ਲਿਆ ਤੇ ਅੱਖਾਂ ਮੀਟ ਲਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "d0aa977c741e74ae2b0cee574e66fad85f91b3b267c135ca23e1069e604c87df",
+    "voice": "Leda",
+    "text": "ਅੱਜ ਤਾਂ ਇਹ ਮੁੱਛ ਵੀ ਨਹੀਂ ਹਿਲਾਉਂਦੀ। ਚਲੋ ਛੇਤੀ ਛੇਤੀ ਦਾਣੇ ਇਕੱਠੇ ਕਰ ਲਈਏ!",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

@@ -5,5 +5,33 @@
     "text": "ਸਵੇਰੇ ਬਾਗ਼ ਵਿੱਚ ਇੱਕ ਗੁਲਾਬ ਖਿੜਿਆ। ਪੱਤੀਆਂ ਉੱਤੇ ਤ੍ਰੇਲ ਦੇ ਮੋਤੀ ਵੇਖ ਕੇ ਤਿਤਲੀ ਉੱਡਦੀ ਉੱਡਦੀ ਰੁਕ ਗਈ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "2a86860263553c74a95c64dff34f9a8cbcc61507605fcd02c1b604ba562bb06d",
+    "voice": "Kore",
+    "text": "ਤੇਰੇ ਕੋਲ ਬੈਠ ਕੇ ਤਾਂ ਮੇਰੇ ਖੰਭਾਂ ਉੱਤੇ ਵੀ ਗੁਲਾਬੀ ਰੰਗ ਚਮਕਣ ਲੱਗ ਪਿਆ ਏ!",
+    "speaker": "swallow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "3aa9dcc8dbaaafeaf1c25e9d0ff4816afde0a7b1eaa38ac668cfa33de458fed4",
+    "voice": "Aoede",
+    "text": "ਗੁਲਾਬ ਨੂੰ ਵੀ ਤਿਤਲੀ ਦੀਆਂ ਸੁਨਹਿਰੀ ਧਾਰੀਆਂ ਬੜੀਆਂ ਚੰਗੀਆਂ ਲੱਗੀਆਂ। ਦੋਹਾਂ ਨੇ ਪੱਕੀ ਦੋਸਤੀ ਕਰ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "a5a7b90a801e331ecce32dfa3c437553752ef42be711eb6852ec0f58241dff55",
+    "voice": "Charon",
+    "text": "ਕੱਲ੍ਹ ਸਵੇਰੇ ਪਹਿਲੀ ਕਿਰਨ ਨਾਲ ਮਿਲਾਂਗੇ। ਮੈਂ ਤੇਰੇ ਲਈ ਮਿੱਠਾ ਰਸ ਬਚਾ ਕੇ ਰੱਖਾਂਗਾ।",
+    "speaker": "sun",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "7a8911a32ce27903dd0ba076bd9aa3c35dca515246e9eb7a9699bb2466239b4b",
+    "voice": "Aoede",
+    "text": "ਅਗਲੇ ਦਿਨ ਤਿਤਲੀ ਨਿਕਲੀ ਤਾਂ ਸਹੀ ਪਰ ਰਾਹ ਵਿੱਚ ਪੀਲੇ ਫੁੱਲਾਂ ਦੀ ਕਿਆਰੀ ਵੇਖ ਕੇ ਉੱਥੇ ਹੀ ਖੇਡਣ ਲੱਗ ਪਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

@@ -5,5 +5,68 @@
     "text": "ਜੰਗਲ ਵਿੱਚ ਨਵਾਂ ਰਾਜਾ ਚੁਣਨ ਲਈ ਸਭਾ ਲੱਗੀ। ਕੋਈ ਆਪਣੇ ਸਿੰਗ ਵਿਖਾਉਂਦਾ ਸੀ ਤੇ ਕੋਈ ਆਪਣੀ ਤੇਜ਼ ਚਾਲ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "13933ef211e4d05d69301c63f8399c66f04d6bc47668d48c387afe562f7edeae",
+    "voice": "Puck",
+    "text": "ਪਹਿਲਾਂ ਮੇਰਾ ਨਾਚ ਵੇਖ ਲਓ। ਜੇ ਹਾਸਾ ਨਾ ਆਇਆ ਤਾਂ ਮੈਂ ਆਪਣੀ ਵਾਰੀ ਛੱਡ ਦਿਆਂਗਾ!",
+    "speaker": "monkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "e6bcbf129707f82c84ac6e211f3d8ac84f01efbb2e0b83605f877ca2041bd183",
+    "voice": "Aoede",
+    "text": "ਬਾਂਦਰ ਨੇ ਪੁੱਠੀਆਂ ਛਾਲਾਂ ਮਾਰੀਆਂ। ਕਦੇ ਢਿੱਡ ਉੱਤੇ ਹੱਥ ਰੱਖ ਕੇ ਤੁਰਿਆ ਤੇ ਕਦੇ ਦੁਮ ਉੱਤੇ ਬੈਠ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "2779b467da046a2f4824b97d712f3db358814e95ebd4c9b13a65c82b102811a0",
+    "voice": "Puck",
+    "text": "ਮੇਰੀਆਂ ਅੱਖਾਂ ਵਿੱਚੋਂ ਤਾਂ ਹੱਸਦਿਆਂ ਪਾਣੀ ਆ ਗਿਆ। ਬੱਸ ਇਹਨੂੰ ਹੀ ਰਾਜਾ ਬਣਾ ਦਿਓ!",
+    "speaker": "friend-mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "7e25364996b9358f0193886170a171fec0689ad0f5e0190a79b7124c99ffc814",
+    "voice": "Aoede",
+    "text": "ਸਾਰਿਆਂ ਨੇ ਤਾੜੀਆਂ ਮਾਰੀਆਂ। ਬਾਂਦਰ ਦੇ ਸਿਰ ਉੱਤੇ ਤਾਜ ਸਜ ਗਿਆ। ਇਕੱਲੀ ਲੂੰਬੜੀ ਸੋਚ ਵਿੱਚ ਪੈ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "57ead2e430dd17384104ff855b114a28bb9d1c1de4333ddf5d14f48e86811f68",
+    "voice": "Kore",
+    "text": "ਨੱਚਦਾ ਤਾਂ ਬਹੁਤ ਸੋਹਣਾ ਏ। ਪਰ ਔਖੇ ਵੇਲੇ ਸਾਡੀ ਰਾਖੀ ਕਿਵੇਂ ਕਰੇਗਾ?",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "ed6a273e5701689d1466cad35be279d18cd9dca19082f37e7438cb2dfe23dd29",
+    "voice": "Aoede",
+    "text": "ਅਗਲੇ ਦਿਨ ਲੂੰਬੜੀ ਨੇ ਇੱਕ ਜਾਲ ਵਿੱਚ ਖਾਣਾ ਪਿਆ ਵੇਖਿਆ। ਉਹ ਭੱਜ ਕੇ ਬਾਂਦਰ ਕੋਲ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "f224afcb976d136eacf74a7e033e9c80d1c50b382a9501e35379e3c84feb4fea",
+    "voice": "Kore",
+    "text": "ਮਹਾਰਾਜ! ਮੈਨੂੰ ਖ਼ਜ਼ਾਨਾ ਲੱਭਿਆ ਏ। ਤੁਹਾਡੇ ਹਿੱਸੇ ਦੀ ਚੀਜ਼ ਨੂੰ ਮੈਂ ਹੱਥ ਵੀ ਨਹੀਂ ਲਾਇਆ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "e11de7b0baca8305a4abcd0212e01cbfde50e3985f1e58cfac9f4197bc2d2c88",
+    "voice": "Aoede",
+    "text": "ਬਾਂਦਰ ਨੇ ਬਿਨਾਂ ਵੇਖਿਆਂ ਅੱਗੇ ਹੱਥ ਵਧਾਇਆ। ਰੱਸੀ ਖਿੱਚੀ ਗਈ ਤੇ ਜਾਲ ਉਹਦੇ ਦੁਆਲੇ ਕੱਸਿਆ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "f3888d88150dd31838c1744db87206eb31140125e6e39822df19aebdaca74913",
+    "voice": "Puck",
+    "text": "ਓਹ ਹੋ! ਖਾਣੇ ਦੀ ਕਾਹਲੀ ਵਿੱਚ ਮੈਂ ਹੇਠਾਂ ਵਿਛੀਆਂ ਰੱਸੀਆਂ ਤਾਂ ਵੇਖੀਆਂ ਹੀ ਨਹੀਂ!",
+    "speaker": "monkey",
+    "model": "gemini-3.8-flash-tts"
   }
 }

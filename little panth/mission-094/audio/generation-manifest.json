@@ -75,5 +75,12 @@
     "text": "ਛਪਾਕ! ਭਾਰਾ ਖੁਰ ਠੀਕ ਉੱਥੇ ਪਿਆ ਜਿੱਥੇ ਦੋਵੇਂ ਬੈਠੇ ਸਨ। ਪਾਣੀ ਵਿੱਚੋਂ ਦੋ ਸਿਰ ਬਾਹਰ ਨਿਕਲੇ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "8aa0a8236ef8cf018490b99a7efc34d4386c0e74b20c7ef7dc459f1ab963ea64",
+    "voice": "Charon",
+    "text": "ਵੇਖਿਆ ਪੁੱਤ, ਵੱਡਿਆਂ ਦੀ ਲੜਾਈ ਦਾ ਸੇਕ ਕਈ ਵਾਰੀ ਦੂਰ ਬੈਠੇ ਨਿੱਕਿਆਂ ਨੂੰ ਵੀ ਲੱਗ ਜਾਂਦਾ ਏ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-tts"
   }
 }
