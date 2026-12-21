@@ -1,0 +1,16 @@
+{
+  "s1-1": {
+    "hash": "6fa60590c4829da5a8c6ddea318d1b363f742fdca9d7dee65ca6a8c5d2c40ae1",
+    "voice": "Aoede",
+    "text": "ਹਰੇ ਮੈਦਾਨ ਦੇ ਨਾਲ ਇੱਕ ਛੱਪੜ ਸੀ। ਛੱਪੜ ਦੇ ਕੰਢੇ ਦੋ ਡੱਡੂ ਧੁੱਪ ਸੇਕ ਰਹੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "d621a871cca142e555ffd4b6cb33cf748d1dfc4bfb6fa206ee4f4f81029dd1cd",
+    "voice": "Puck",
+    "text": "ਬਾਬਾ ਜੀ, ਔਹ ਵੇਖੋ! ਦੋਵੇਂ ਬਲਦ ਮਿੱਟੀ ਕਿਉਂ ਪੁੱਟ ਰਹੇ ਨੇ? ਕਿੰਨੀ ਧੂੜ ਉੱਡ ਰਹੀ ਏ!",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

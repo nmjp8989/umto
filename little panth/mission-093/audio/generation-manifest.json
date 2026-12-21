@@ -1,0 +1,16 @@
+{
+  "s1-1": {
+    "hash": "14e5821017bd2da3e8cf8dd34e20af2a629fed16413d38f485e1cdf02546578b",
+    "voice": "Aoede",
+    "text": "ਸਵੇਰੇ ਬੱਕਰੀ ਬਾਜ਼ਾਰ ਜਾਣ ਲੱਗੀ। ਉਹਨੇ ਆਪਣੇ ਮੇਮਣੇ ਨੂੰ ਅੰਦਰ ਬਿਠਾਇਆ ਤੇ ਬੂਹੇ ਦੀ ਕੁੰਡੀ ਵਿਖਾਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "b816b2dd9bcaf3e7f23af71348c861f5680a472c5679a4c595d2dd7bc6a127f5",
+    "voice": "Kore",
+    "text": "ਪੁੱਤ, ਬੂਹਾ ਬੰਦ ਰੱਖੀਂ। ਆਪਣਾ ਗੁਪਤ ਬੋਲ ਏ, ਬਘਿਆੜ ਰਹੇ ਦੂਰ। ਮੇਰੇ ਆਉਣ ਤੱਕ ਕਿਸੇ ਨੂੰ ਅੰਦਰ ਨਾ ਆਉਣ ਦੇਈਂ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

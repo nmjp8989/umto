@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "81312107a7f72898cb287ac806b16efd329ba43c9849ab2750edd49d402f5d2f",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਕੁੱਤਾ ਤੇ ਇੱਕ ਕੁੱਕੜ ਪੱਕੇ ਆੜੀ ਸਨ। ਇੱਕ ਦਿਨ ਦੋਵੇਂ ਦੁਨੀਆ ਵੇਖਣ ਲਈ ਘਰੋਂ ਤੁਰ ਪਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "09508932b2103f7e28c225489fab780db68fff987c98dab78da01a753a90daaa",
+    "voice": "Orus",
+    "text": "ਤੂੰ ਅੱਗੇ ਅੱਗੇ ਤੁਰੀਂ। ਜਿੱਥੇ ਰਾਹ ਵੰਡਿਆ ਗਿਆ, ਉੱਥੇ ਆਪਾਂ ਰੁਕ ਕੇ ਸਲਾਹ ਕਰ ਲਵਾਂਗੇ।",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "cca6f8da7db78594574310849ec95bb202c640d90bfc0c965203fbf8667a44ea",
+    "voice": "Aoede",
+    "text": "ਤੁਰਦਿਆਂ ਤੁਰਦਿਆਂ ਸ਼ਾਮ ਪੈ ਗਈ। ਜੰਗਲ ਵਿੱਚ ਇੱਕ ਵੱਡਾ ਰੁੱਖ ਸੀ। ਉਹਦੇ ਮੁੱਢ ਵਿੱਚ ਖੋੜ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "9ee16f1e0dab1f1de0f57e9951101de785e4fb0a6d519eb7fcc5720c38e41059",
+    "voice": "Puck",
+    "text": "ਤੇਰੇ ਲਈ ਹੇਠਾਂ ਕਮਰਾ ਤੇ ਮੇਰੇ ਲਈ ਉੱਤੇ ਮੰਜਾ! ਅੱਜ ਦੀ ਰਾਤ ਆਪਾਂ ਇੱਥੇ ਹੀ ਕੱਟੀਏ।",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "74969db4dbfe6a9a43bef22c753fd72b6a1c4474983cfaf984fa25f105c6a0ad",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤਾ ਖੋੜ ਵਿੱਚ ਵੜ ਗਿਆ। ਕੁੱਕੜ ਟਾਹਣੀ ਉੱਤੇ ਸੌਂ ਗਿਆ। ਸਵੇਰ ਦੀ ਪਹਿਲੀ ਕਿਰਨ ਨਾਲ ਉਹ ਜਾਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "a11ebfa7b2e11ebcb41ce7f26bc914ef6e77050586b4b9f450316c5228a43270",
+    "voice": "Puck",
+    "text": "ਕੁੱਕੜੂੰ ਘੜੂੰ! ਉੱਠੋ ਜੀ, ਸਵੇਰ ਹੋ ਗਈ! ਓਹੋ, ਮੈਂ ਤਾਂ ਭੁੱਲ ਹੀ ਗਿਆ ਕਿ ਆਪਾਂ ਘਰ ਨਹੀਂ ਹਾਂ।",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "55599ecc69fd60391f512ada5947c0e8bc538450608dcbe1bb8411a947fac519",
+    "voice": "Aoede",
+    "text": "ਬਾਂਗ ਸੁਣ ਕੇ ਇੱਕ ਭੁੱਖੀ ਲੂੰਬੜੀ ਦੌੜੀ ਆਈ। ਉਸ ਨੇ ਉੱਪਰ ਵੇਖਿਆ ਤੇ ਮਿੱਠੀ ਆਵਾਜ਼ ਵਿੱਚ ਬੋਲੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "1b990cebfed73b5cc45cc44584d7ddd9f0e8d2ce1e4a87349da2d9871fc2c319",
+    "voice": "Kore",
+    "text": "ਜੀ ਆਇਆਂ ਨੂੰ! ਸਾਡੇ ਜੰਗਲ ਵਿੱਚ ਪਹਿਲੀ ਵਾਰੀ ਆਏ ਓ? ਹੇਠਾਂ ਆਓ, ਆਪਾਂ ਗਲ਼ੇ ਮਿਲੀਏ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "225f50eacd1de4555624f19a46a2c5c1393e7377f375a369328e0cad232d49aa",
+    "voice": "Aoede",
+    "text": "ਕੁੱਕੜ ਨੇ ਲੂੰਬੜੀ ਦੀਆਂ ਨਜ਼ਰਾਂ ਪਛਾਣ ਲਈਆਂ। ਉਹਨੇ ਟਾਹਣੀ ਤੋਂ ਝੁਕ ਕੇ ਮੁੱਢ ਵੱਲ ਇਸ਼ਾਰਾ ਕੀਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "ac84ff7a75e8a42d65e12fb87e1edbde1dff68b29a92aa4fe175f0390589ae75",
+    "voice": "Puck",
+    "text": "ਜ਼ਰੂਰ ਜੀ! ਪਹਿਲਾਂ ਹੇਠਾਂ ਮੇਰੇ ਚੌਕੀਦਾਰ ਨੂੰ ਜਗਾ ਲਓ। ਉਹ ਤੁਹਾਡੇ ਲਈ ਬੂਹਾ ਖੋਲ੍ਹ ਦੇਵੇਗਾ।",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "cfae74d32d84d8028ac233f9762a53e62d37456355fae787bbc04f5d139b5a2b",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜੀ ਨੇ ਖੋੜ ਵਿੱਚ ਨੱਕ ਪਾਇਆ। ਕੁੱਤਾ ਭੌਂਕਦਾ ਬਾਹਰ ਨਿਕਲਿਆ ਤਾਂ ਲੂੰਬੜੀ ਹਵਾ ਨਾਲ ਗੱਲਾਂ ਕਰਨ ਲੱਗੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "b55b5abb8d51e9231f1d71643106378d4519ac7278ed98dd01b5ee72e2fd36da",
+    "voice": "Orus",
+    "text": "ਵਾਹ ਮਿੱਤਰਾ! ਤੇਰੀ ਸੂਝ ਤੇ ਮੇਰੀ ਭੌਂਕ ਨੇ ਮਿਲ ਕੇ ਆਪਣੀ ਸਵੇਰ ਬਚਾ ਲਈ!",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "s1-1": {
+    "hash": "1419b492819673ae6024486c3671429e1618277b5cebd47c5a02f1ceb7cd5f97",
+    "voice": "Aoede",
+    "text": "ਸਵੇਰ ਦੀ ਧੁੱਪ ਵਿੱਚ ਇੱਕ ਮੱਛਰ ਫੁੱਲਾਂ ਉੱਤੇ ਘੁੰਮਦਾ ਘੁੰਮਦਾ ਥੱਕ ਗਿਆ। ਹੇਠਾਂ ਇੱਕ ਬਲਦ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "d53b0f6031a64d90d9a30b40db416552c71c7c0cbc727fadaff5d674d6965566",
+    "voice": "Puck",
+    "text": "ਆਹਾ, ਕਿੰਨਾ ਸੋਹਣਾ ਸਿੰਗ ਏ! ਇੱਥੇ ਬੈਠ ਕੇ ਸਾਰਾ ਮੈਦਾਨ ਦਿਸੇਗਾ। ਥੋੜ੍ਹਾ ਚਿਰ ਸੁਸਤਾ ਲਵਾਂ।",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "89810ee278b858f61a592e8c576b5b1ac54dbe8792ff3cd1ffa0eb6e4770d1b6",
+    "voice": "Aoede",
+    "text": "ਮੱਛਰ ਨੇ ਸਿੰਗ ਦੀ ਨੋਕ ਉੱਤੇ ਪੈਰ ਟਿਕਾਏ ਤੇ ਆਪਣੇ ਨਿੱਕੇ ਨਿੱਕੇ ਖੰਭ ਸਮੇਟ ਲਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "95047bad201b48f12faa20a35f7c3318b41a901fdd55c3f7efbeb6ee96172c22",
+    "voice": "Iapetus",
+    "text": "ਅੱਜ ਤਾਂ ਘਾਹ ਬੜਾ ਸੁਆਦ ਏ। ਰਾਤੀਂ ਮੀਂਹ ਜੋ ਪਿਆ ਸੀ। ਮਿੱਟੀ ਵੀ ਕਿੰਨੀ ਸੋਹਣੀ ਮਹਿਕਦੀ ਏ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "317480ae5306d0f103c5fc1e62cbe6f21f900e9b7fa9a8735a72d624ec1e882a",
+    "voice": "Aoede",
+    "text": "ਹਵਾ ਦਾ ਬੁੱਲਾ ਆਇਆ। ਘਾਹ ਲਹਿਰਾਇਆ। ਬਲਦ ਨੇ ਪੂਛ ਹਿਲਾਈ ਤਾਂ ਮੱਛਰ ਨੂੰ ਇੱਕ ਖ਼ਿਆਲ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "e40577a76ffcf527a202e6bca2de5267368bb1bc3094230df2891852224fab3f",
+    "voice": "Puck",
+    "text": "ਹਾਏ ਰੱਬਾ, ਮੈਂ ਤਾਂ ਇਜਾਜ਼ਤ ਵੀ ਨਹੀਂ ਲਈ। ਵਿਚਾਰਾ ਮੇਰੇ ਭਾਰ ਹੇਠ ਕਿੰਨਾ ਔਖਾ ਹੋਇਆ ਹੋਵੇਗਾ!",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "98e935dcdb83103d4d48593dbbbf3eb3c635c29777aa71abe93a45e91b0df832",
+    "voice": "Aoede",
+    "text": "ਮੱਛਰ ਉੱਡ ਕੇ ਬਲਦ ਦੀ ਅੱਖ ਸਾਹਮਣੇ ਆ ਗਿਆ। ਉਸ ਨੇ ਜ਼ੋਰ ਲਾ ਕੇ ਆਵਾਜ਼ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "7d7c592e243c92e500d2c308438b7e5c78c47db8f8deda7b5a272c6e061e511a",
+    "voice": "Puck",
+    "text": "ਬਲਦ ਜੀ, ਮੈਨੂੰ ਮਾਫ਼ ਕਰਨਾ। ਮੈਂ ਤੁਹਾਡੇ ਸਿੰਗ ਤੋਂ ਉੱਠ ਗਿਆ ਹਾਂ। ਹੁਣ ਤਾਂ ਸਿਰ ਹੌਲਾ ਲੱਗਦਾ ਹੋਵੇਗਾ?",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "4ef1c77875b6516096c456c8dc5a93f7c9a84229ab616e2a9d8ee3267d79ca08",
+    "voice": "Aoede",
+    "text": "ਬਲਦ ਨੇ ਚੱਬਣਾ ਛੱਡਿਆ। ਅੱਖਾਂ ਝਮਕੀਆਂ। ਉਸ ਨੂੰ ਆਪਣੇ ਸਾਹਮਣੇ ਇੱਕ ਨਿੱਕਾ ਜਿਹਾ ਬਿੰਦੂ ਦਿਸਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "b28ca284e44eba9881db5344f41b0c29e8e94156ecb68a431e5700432872abca",
+    "voice": "Iapetus",
+    "text": "ਭਰਾਵਾ, ਤੂੰ ਬੈਠਾ ਕਦੋਂ ਸੀ? ਮੈਨੂੰ ਤਾਂ ਤੇਰੇ ਆਉਣ ਦਾ ਵੀ ਪਤਾ ਨਹੀਂ ਲੱਗਾ!",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

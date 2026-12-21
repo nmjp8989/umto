@@ -1,0 +1,9 @@
+{
+  "s1-1": {
+    "hash": "d50aa08855a3c5a14b935057d7fd0df10c7b70d64208ee6fe2adbb3c882907b7",
+    "voice": "Aoede",
+    "text": "ਪਿੰਡ ਦਾ ਕੁੱਤਾ ਚੁੱਪਚਾਪ ਰਾਹੀਆਂ ਪਿੱਛੇ ਜਾ ਕੇ ਅੱਡੀਆਂ ਉੱਤੇ ਝਪਟਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "2702e11c86cfd6bab904c126ac913700f16d3c12c9e3766148076b3d81373c3d",
+    "voice": "Aoede",
+    "text": "ਪੁਰਾਣੇ ਰੁੱਖ ਦੀ ਖੋੜ ਵਿੱਚ ਇੱਕ ਉੱਲੂ ਰਹਿੰਦਾ ਸੀ। ਸਾਰੀ ਰਾਤ ਸ਼ਿਕਾਰ ਕਰ ਕੇ ਉਹ ਦਿਨੇ ਸੌਂਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "8eea40a806b8b65e4cf19fdfb1b423bdd86346619bb3475e5992a1b6b3f262f1",
+    "voice": "Kore",
+    "text": "ਹੁਣ ਮੇਰੀ ਖਿੜਕੀ ਕੋਲ ਇਹ ਕਿਹੜਾ ਸਾਜ਼ ਵੱਜਣ ਲੱਗ ਪਿਆ?",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "0149c8dd2aad24766e9a7153dc0c2de7a444cb02871f0e8b137a5b41ed1c6cae",
+    "voice": "Aoede",
+    "text": "ਹੇਠਲੀ ਟਾਹਣੀ ਉੱਤੇ ਇੱਕ ਹਰਾ ਟਿੱਡਾ ਮਸਤੀ ਵਿੱਚ ਗਾ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "670bb5ef1f1f1ae60489852d41f9f2f4936d591e2c3d63b0d34e822108b5d779",
+    "voice": "Puck",
+    "text": "ਚੀਂ ਚੀਂ, ਚਿਰਰ ਚਿਰਰ! ਧੁੱਪ ਨਿੱਘੀ ਏ, ਪੱਤੇ ਹਰੇ ਨੇ। ਅੱਜ ਤਾਂ ਮੈਂ ਨਵਾਂ ਗੀਤ ਬਣਾਇਆ ਏ।",
+    "speaker": "grasshopper",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "3df4628d91c09ef9aa2911e70e25c25adb998c1991c08eb1b3d62809fbf3fcfa",
+    "voice": "Aoede",
+    "text": "ਉੱਲੂ ਨੇ ਖੋੜ ਵਿੱਚੋਂ ਸਿਰ ਕੱਢਿਆ। ਉਸ ਦੀਆਂ ਅੱਖਾਂ ਨੀਂਦ ਨਾਲ ਵਾਰ ਵਾਰ ਬੰਦ ਹੋ ਰਹੀਆਂ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "025af08cd742e66fe1c84be84f5fba82b0731a9ee6063210b32e57c0680d6ac5",
+    "voice": "Kore",
+    "text": "ਟਿੱਡਿਆ, ਬੇਨਤੀ ਏ, ਥੋੜ੍ਹੀ ਦੂਰ ਜਾ ਕੇ ਗਾ ਲੈ। ਮੈਂ ਰਾਤ ਭਰ ਜਾਗਦਾ ਰਿਹਾ ਹਾਂ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "8f70450eded752a932fd0f2cd65403e0441840905cc5d071b4e3b12ead341ba6",
+    "voice": "Aoede",
+    "text": "ਟਿੱਡੇ ਨੇ ਗੱਲ ਅਣਸੁਣੀ ਕਰ ਦਿੱਤੀ ਤੇ ਹੋਰ ਉੱਚੀ ਗਾਉਣ ਲੱਗ ਪਿਆ। ਅਚਾਨਕ ਉੱਲੂ ਦੀ ਬੋਲੀ ਮਿੱਠੀ ਹੋ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "45e52e3fb1b8d899c8b9930f09ff66fdcb55a75288f9daa82a17e7cac753bd5b",
+    "voice": "Kore",
+    "text": "ਵਾਹ ਜੀ ਵਾਹ! ਮੇਰੇ ਕੋਲ ਇੱਕ ਮਿੱਠਾ ਰਸ ਏ। ਪੀ ਕੇ ਤੇਰੀ ਆਵਾਜ਼ ਹੋਰ ਵੀ ਸੁਰੀਲੀ ਹੋ ਜਾਵੇਗੀ।",
+    "speaker": "mother",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "24fd96bffde032ee8c7b463425024c6d41d1786d6b79dda091a56c5bf662c06c",
+    "voice": "Aoede",
+    "text": "ਆਪਣੀ ਸਿਫ਼ਤ ਸੁਣ ਕੇ ਟਿੱਡਾ ਖ਼ੁਸ਼ ਹੋ ਗਿਆ। ਇੱਕ ਛਾਲ ਮਾਰ ਕੇ ਉਹ ਖੋੜ ਦੇ ਕੋਲ ਪਹੁੰਚ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "740c5c8064862b3fbf4352199172318a93aa6693dd0619dec6aa60a47db07baf",
+    "voice": "Puck",
+    "text": "ਉੱਲੂ ਜੀ, ਕਿੱਥੇ ਏ ਉਹ ਰਸ? ਓਏ ਹੋਏ, ਇਹ ਤਾਂ ਆਪਣੇ ਪੰਜੇ ਫੈਲਾ ਰਿਹਾ ਏ!",
+    "speaker": "grasshopper",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "34200484c79e618b3cce4ee2340289326e6279610556fd6fc28848640f5c39b8",
+    "voice": "Aoede",
+    "text": "ਉੱਲੂ ਝਪਟਿਆ। ਟਿੱਡਾ ਮਸਾਂ ਬਚ ਕੇ ਦੂਰ ਜਾ ਡਿੱਗਿਆ। ਹੁਣ ਉਸ ਨੂੰ ਉੱਲੂ ਦੀ ਮਿਠਾਸ ਸਮਝ ਆਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "33e3c6c38e0d9e94303ef44672dc953e6c5758e605a5053aed9c93b341bda411",
+    "voice": "Puck",
+    "text": "ਜਿਹੜਾ ਹੁਣੇ ਮੇਰੇ ਗੀਤ ਤੋਂ ਤੰਗ ਸੀ, ਉਹ ਅਚਾਨਕ ਮੇਰੀਆਂ ਤਾਰੀਫ਼ਾਂ ਕਿਉਂ ਕਰਨ ਲੱਗਾ? ਇਹ ਪਹਿਲਾਂ ਸੋਚਣਾ ਸੀ!",
+    "speaker": "grasshopper",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

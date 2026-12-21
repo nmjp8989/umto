@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "086075ce0429b881ef0540ddeb74b20684c011d18c11de7b6a8670ce79f82c0d",
+    "voice": "Aoede",
+    "text": "ਖਰਗੋਸ਼ ਨੂੰ ਦੂਰ ਖੇਤ ਵਿੱਚ ਹਰਾ ਬਰਸੀਮ ਦਿਸਿਆ। ਕਾਹਲੀ ਵਿੱਚ ਉਹ ਆਪਣੇ ਘਰ ਦਾ ਬੂਹਾ ਖੁੱਲ੍ਹਾ ਛੱਡ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "93587348e915b630d3ecb120594c19d1d3366edc82339a6a2cbd348ab01dc058",
+    "voice": "Iapetus",
+    "text": "ਮੈਂ ਤਾਂ ਬੱਸ ਦੋ ਮਿੰਟਾਂ ਵਿੱਚ ਮੁੜ ਆਉਣਾ ਏ। ਕੁੰਡੀ ਲਾਉਣ ਦੀ ਕੀ ਲੋੜ ਏ?",
+    "speaker": "hare",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "03d27cfb520ca6bd7ad7bccd58c6449f756b7cceef9eb74295e9690bece13b2f",
+    "voice": "Aoede",
+    "text": "ਉੱਧਰੋਂ ਇੱਕ ਨੇਵਲਾ ਲੰਘਿਆ। ਖੁੱਲ੍ਹਾ ਬੂਹਾ ਵੇਖ ਕੇ ਉਹ ਅੰਦਰ ਵੜ ਗਿਆ ਤੇ ਆਰਾਮ ਨਾਲ ਬੈਠ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "8fb093cef4533630d63bfcbb264525bf31636e29244bfffc09596d2b7ee90fce",
+    "voice": "Fenrir",
+    "text": "ਵਾਹ, ਕਿੰਨੀ ਠੰਢੀ ਛਾਂ ਏ! ਮੀਂਹ ਵੀ ਅੰਦਰ ਨਹੀਂ ਆ ਸਕਦਾ। ਅੱਜ ਤੋਂ ਮੈਂ ਇੱਥੇ ਹੀ ਰਹਿਣਾ ਏ।",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "be0b1ad27c60efac6ec8141cf6a1cac812b8b2650d13aff9326844a1fdf90e35",
+    "voice": "Aoede",
+    "text": "ਮੁੜ ਕੇ ਖਰਗੋਸ਼ ਨੇ ਆਪਣੇ ਬੂਹੇ ਵਿੱਚੋਂ ਇੱਕ ਲੰਮਾ ਨੱਕ ਬਾਹਰ ਨਿਕਲਿਆ ਵੇਖਿਆ। ਉਹ ਹੈਰਾਨ ਰਹਿ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "603ced39699be0bf69af9d89ee5ebb49b892732f10a8cdeb7e48bc9f020a51e8",
+    "voice": "Iapetus",
+    "text": "ਭਾਈ ਸਾਹਿਬ, ਤੁਸੀਂ ਮੇਰੇ ਘਰ ਕੀ ਕਰਦੇ ਓ? ਇਹ ਬੂਹਾ ਤਾਂ ਮੈਂ ਆਪਣੇ ਹੱਥੀਂ ਬਣਾਇਆ ਸੀ!",
+    "speaker": "hare",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "89344f774e9e931a9bb49401cf8809deaad61a465191bec78cfb4304885a3187",
+    "voice": "Aoede",
+    "text": "ਨੇਵਲਾ ਬਾਹਰ ਆਉਣ ਨੂੰ ਤਿਆਰ ਨਹੀਂ ਸੀ। ਦੋਹਾਂ ਦੀ ਬਹਿਸ ਸੁਣ ਕੇ ਕੋਲ ਬੈਠੀ ਬਿੱਲੀ ਆ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "79c5cd10c69ac5987ebeaeb4bae62d5e3e32723cc87e69e1312c5aaace1acf89",
+    "voice": "Leda",
+    "text": "ਮੈਂ ਤੁਹਾਡਾ ਫ਼ੈਸਲਾ ਕਰ ਦਿੰਦੀ ਹਾਂ। ਰਤਾ ਨੇੜੇ ਆਓ। ਮੈਨੂੰ ਕੰਨਾਂ ਤੋਂ ਜ਼ਰਾ ਘੱਟ ਸੁਣਦਾ ਏ।",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "92aaf0c7caba08fac9f6f7ca4417b2619aa40b43e295c46ce16995220a5a05f9",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਆਪਣੀ ਆਪਣੀ ਗੱਲ ਪਹਿਲਾਂ ਸੁਣਾਉਣ ਲਈ ਅੱਗੇ ਵਧੇ। ਬਿੱਲੀ ਨੇ ਹੌਲੀ ਜਿਹੀ ਪੂਛ ਹਿਲਾਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "cfe7ed5499578ef13bd69cc01b150a85aa423af056b48c7b16b596401dbf7724",
+    "voice": "Fenrir",
+    "text": "ਖਰਗੋਸ਼ਾ, ਪਿੱਛੇ ਹਟ! ਇਹਦੇ ਪੰਜੇ ਵੇਖ! ਇਹ ਤਾਂ ਸਾਨੂੰ ਦੋਹਾਂ ਨੂੰ ਫੜਨ ਲੱਗੀ ਏ!",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "32601107c377cac4438481b1a04caafdfb37050108aa77f2882da047f8d92f5d",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਵੱਖੋ ਵੱਖਰੇ ਪਾਸੇ ਭੱਜੇ। ਬਿੱਲੀ ਖਾਲੀ ਹੱਥ ਰਹਿ ਗਈ। ਨੇਵਲੇ ਨੇ ਖਰਗੋਸ਼ ਦਾ ਘਰ ਛੱਡ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "6f32e4966dc85f4320e657ea1c703c283a1b8dc2c1f26a536db747e48c84c954",
+    "voice": "Iapetus",
+    "text": "ਆਪਾਂ ਝਗੜਾ ਆਪ ਵੀ ਸੁਲਝਾ ਸਕਦੇ ਸੀ। ਜਿਸ ਨੂੰ ਸਾਡੇ ਝਗੜੇ ਦਾ ਫ਼ਾਇਦਾ ਹੋਵੇ, ਉਹ ਕਾਹਦਾ ਜੱਜ!",
+    "speaker": "hare",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
