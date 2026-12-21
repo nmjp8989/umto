@@ -1,8 +1,8 @@
-name: Little Panth 087–116 Punjabi recordings
+name: Little Panth 087–155 Punjabi recordings
 on:
   workflow_dispatch:
   schedule:
-    - cron: '24 9 21-30 12 *'
+    - cron: '24 9,17 * * *'
 permissions:
   contents: write
   pages: write
@@ -19,9 +19,16 @@ jobs:
           ref: main
       - id: pending
         run: |
-          if [[ $(date -u +%Y%m) == 202612 || "${{ github.event_name }}" != schedule ]]; then
-            if [[ $(find "little panth"/mission-{087..116} -name word-timings.json | wc -l) != 30 ]]; then echo 'run=true' >> "$GITHUB_OUTPUT"; fi
-          fi
+          file="$RUNNER_TEMP/queue"
+          : > "$file"
+          for num in {087..155}; do
+            root="little panth/mission-$num"
+            [[ -f "$root/dialogue.json" ]] || continue
+            if [[ -f "$root/audio/word-timings.json" ]] && python3 tools/verify_little_panth_queue_audio.py "$root" >/dev/null; then continue; fi
+            echo "mission-$num" >> "$file"
+          done
+          if [[ -s "$file" ]]; then echo 'run=true' >> "$GITHUB_OUTPUT"; fi
+          echo "Stories awaiting recording or alignment: $(wc -l < "$file")" >> "$GITHUB_STEP_SUMMARY"
       - name: Prepare recorder and Punjabi alignment
         if: steps.pending.outputs.run == 'true'
         run: |
@@ -42,18 +49,9 @@ jobs:
           py="$RUNNER_TEMP/lp-venv/bin/python"
           slots=(GEMINI_API_KEY GEMINI_API_KEY2 GEMINI_API_KEY3 GEMINI_API_KEY4 GEMINI_API_KEY5)
           model=gemini-3.8-flash-tts
-          if [[ "${{ github.event_name }}" == schedule ]]; then model=gemini-3.8-flash-lite-tts; fi
-          # Complete the first set before allocating recording slots to 097–116.
-          start=87
-          last=96
-          if [[ $(find "little panth"/mission-{087..096} -name word-timings.json | wc -l) == 10 ]]; then
-            start=97
-            last=116
-          fi
-          mapfile -t remaining < <(for ((n=start; n<=last; n++)); do
-            printf -v id 'mission-%03d' "$n"
-            [[ -f "little panth/$id/audio/word-timings.json" ]] || echo "$id"
-          done)
+          if [[ $(date -u +%H) -lt 16 ]]; then model=gemini-3.8-flash-lite-tts; fi
+          # The first ten incomplete stories retain priority. Cached lines are never re-billed.
+          mapfile -t remaining < <(head -n 10 "$RUNNER_TEMP/queue")
           for i in {0..4}; do
             (
               slot="${slots[i]}"
@@ -71,23 +69,23 @@ jobs:
         if: steps.pending.outputs.run == 'true'
         run: |
           py="$RUNNER_TEMP/lp-venv/bin/python"
-          for num in {087..116}; do
-            id="mission-$num"
+          while read -r id; do
             root="little panth/$id"
-            [[ -d "$root/audio" && ! -f "$root/audio/word-timings.json" ]] || continue
+            [[ -d "$root/audio" ]] || continue
             if [[ $(find "$root/audio" -name '*.mp3' | wc -l) == 12 ]]; then
-              "$py" tools/little-panth-004-align.py "$RUNNER_TEMP/pa.onnx" "$RUNNER_TEMP/pa-tokens.txt" --mission "$id"
-              "$py" tools/verify_little_panth_queue_audio.py "$root"
+              rm -f "$root/audio/word-timings.json"
+              "$py" tools/little-panth-004-align.py "$RUNNER_TEMP/pa.onnx" "$RUNNER_TEMP/pa-tokens.txt" --mission "$id" </dev/null || { echo "::warning::Alignment paused for $id"; continue; }
+              "$py" tools/verify_little_panth_queue_audio.py "$root" || rm -f "$root/audio/word-timings.json"
             fi
-          done
+          done < "$RUNNER_TEMP/queue"
       - name: Preserve recordings for cache-safe retries
         env:
           GH_TOKEN: ${{ github.token }}
         if: always() && steps.pending.outputs.run == 'true'
         run: |
-          for num in {087..116}; do
+          for num in {087..155}; do
             root="little panth/mission-$num/audio"
-            if [[ -f "$root/generation-manifest.json" ]]; then
+            if [[ -f "$root/generation-manifest.json" ]] && compgen -G "$root/s[1-6]-[12].mp3" > /dev/null; then
               git add -f -- "$root"/s[1-6]-[12].mp3 "$root/generation-manifest.json"
               if [[ -f "$root/word-timings.json" ]]; then git add -f -- "$root/word-timings.json"; fi
             fi
@@ -95,7 +93,7 @@ jobs:
           if ! git diff --cached --quiet; then
             python3 tools/little_panth_grove_times.py
             git add "little panth/index.html" "little panth/all-missions.html"
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save Gemini Punjabi narration and alignment for Little Panth 087–116'
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Save Gemini Punjabi narration and alignment for Little Panth 087–155'
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             for attempt in 1 2 3; do
@@ -106,7 +104,8 @@ jobs:
             # Bot-authored pushes do not trigger a branch-based Pages build.
             gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
           fi
-          for root in "little panth"/mission-{087..116}; do
+          for root in "little panth"/mission-{087..155}; do
+            [[ -f "$root/dialogue.json" ]] || continue
             if [[ -f "$root/audio/word-timings.json" ]]; then
               python3 tools/verify_little_panth_queue_audio.py "$root"
             else

@@ -76,8 +76,9 @@
       "id": "loc-009",
       "title": "The Plane Tree",
       "sourceUrl": "https://read.gov/aesop/009.html",
-      "status": "pending",
-      "queueOrder": 68
+      "status": "in-progress",
+      "queueOrder": 68,
+      "mission": "124"
     },
     {
       "id": "loc-010",
@@ -214,8 +215,9 @@
       "id": "loc-024",
       "title": "The Mother and the Wolf",
       "sourceUrl": "https://read.gov/aesop/024.html",
-      "status": "pending",
-      "queueOrder": 69
+      "status": "in-progress",
+      "queueOrder": 69,
+      "mission": "125"
     },
     {
       "id": "loc-025",
@@ -259,22 +261,25 @@
       "id": "loc-029",
       "title": "The Man and the Satyr",
       "sourceUrl": "https://read.gov/aesop/029.html",
-      "status": "pending",
-      "queueOrder": 70
+      "status": "in-progress",
+      "queueOrder": 70,
+      "mission": "126"
     },
     {
       "id": "loc-030",
       "title": "The Hare and His Ears",
       "sourceUrl": "https://read.gov/aesop/030.html",
-      "status": "pending",
-      "queueOrder": 71
+      "status": "in-progress",
+      "queueOrder": 71,
+      "mission": "127"
     },
     {
       "id": "loc-031",
       "title": "The Fisherman and the Little Fish",
       "sourceUrl": "https://read.gov/aesop/031.html",
-      "status": "pending",
-      "queueOrder": 72
+      "status": "in-progress",
+      "queueOrder": 72,
+      "mission": "128"
     },
     {
       "id": "loc-032",
@@ -342,8 +347,9 @@
       "id": "loc-038",
       "title": "Hercules and the Wagoner",
       "sourceUrl": "https://read.gov/aesop/038.html",
-      "status": "pending",
-      "queueOrder": 73
+      "status": "in-progress",
+      "queueOrder": 73,
+      "mission": "129"
     },
     {
       "id": "loc-039",
@@ -364,15 +370,17 @@
       "id": "loc-041",
       "title": "The Ass and His Driver",
       "sourceUrl": "https://read.gov/aesop/041.html",
-      "status": "pending",
-      "queueOrder": 74
+      "status": "in-progress",
+      "queueOrder": 74,
+      "mission": "130"
     },
     {
       "id": "loc-042",
       "title": "The Oxen and the Wheels",
       "sourceUrl": "https://read.gov/aesop/042.html",
-      "status": "pending",
-      "queueOrder": 75
+      "status": "in-progress",
+      "queueOrder": 75,
+      "mission": "131"
     },
     {
       "id": "loc-043",
@@ -389,22 +397,25 @@
       "id": "loc-044",
       "title": "The Farmer and the Stork",
       "sourceUrl": "https://read.gov/aesop/044.html",
-      "status": "pending",
-      "queueOrder": 76
+      "status": "in-progress",
+      "queueOrder": 76,
+      "mission": "132"
     },
     {
       "id": "loc-045",
       "title": "The Sheep and the Pig",
       "sourceUrl": "https://read.gov/aesop/045.html",
-      "status": "pending",
-      "queueOrder": 77
+      "status": "in-progress",
+      "queueOrder": 77,
+      "mission": "133"
     },
     {
       "id": "loc-046",
       "title": "The Travelers and the Purse",
       "sourceUrl": "https://read.gov/aesop/046.html",
-      "status": "pending",
-      "queueOrder": 78
+      "status": "in-progress",
+      "queueOrder": 78,
+      "mission": "134"
     },
     {
       "id": "loc-047",
@@ -450,8 +461,9 @@
       "id": "loc-051",
       "title": "The Boys and the Frogs",
       "sourceUrl": "https://read.gov/aesop/051.html",
-      "status": "pending",
-      "queueOrder": 79
+      "status": "in-progress",
+      "queueOrder": 79,
+      "mission": "135"
     },
     {
       "id": "loc-052",
@@ -469,8 +481,9 @@
       "id": "loc-053",
       "title": "The Ass Carrying the Image",
       "sourceUrl": "https://read.gov/aesop/053.html",
-      "status": "pending",
-      "queueOrder": 80
+      "status": "in-progress",
+      "queueOrder": 80,
+      "mission": "136"
     },
     {
       "id": "loc-054",
@@ -513,8 +526,9 @@
       "id": "loc-057",
       "title": "The Leap at Rhodes",
       "sourceUrl": "https://read.gov/aesop/057.html",
-      "status": "pending",
-      "queueOrder": 81
+      "status": "in-progress",
+      "queueOrder": 81,
+      "mission": "137"
     },
     {
       "id": "loc-058",
@@ -541,9 +555,10 @@
       "id": "loc-060",
       "title": "The Ass, the Fox, and the Lion",
       "sourceUrl": "https://read.gov/aesop/060.html",
-      "status": "pending",
+      "status": "in-progress",
       "queueOrder": 65,
-      "note": "A fox betrays a donkey in an encounter with a lion; distinct from an unfair division of shared food."
+      "note": "A fox betrays a donkey in an encounter with a lion; distinct from an unfair division of shared food.",
+      "mission": "121"
     },
     {
       "id": "loc-061",
@@ -559,22 +574,25 @@
       "id": "loc-062",
       "title": "The Lion, the Bear, and the Fox",
       "sourceUrl": "https://read.gov/aesop/062.html",
-      "status": "pending",
-      "queueOrder": 66
+      "status": "in-progress",
+      "queueOrder": 66,
+      "mission": "122"
     },
     {
       "id": "loc-063",
       "title": "The Wolf and the Lamb",
       "sourceUrl": "https://read.gov/aesop/063.html",
-      "status": "pending",
-      "queueOrder": 62
+      "status": "in-progress",
+      "queueOrder": 62,
+      "mission": "118"
     },
     {
       "id": "loc-064",
       "title": "The Wolf and the Sheep",
       "sourceUrl": "https://read.gov/aesop/064.html",
-      "status": "pending",
-      "queueOrder": 63
+      "status": "in-progress",
+      "queueOrder": 63,
+      "mission": "119"
     },
     {
       "id": "loc-065",
@@ -587,15 +605,17 @@
       "id": "loc-066",
       "title": "The Travelers and the Sea",
       "sourceUrl": "https://read.gov/aesop/066.html",
-      "status": "pending",
-      "queueOrder": 82
+      "status": "in-progress",
+      "queueOrder": 82,
+      "mission": "138"
     },
     {
       "id": "loc-067",
       "title": "The Wolf and the Lion",
       "sourceUrl": "https://read.gov/aesop/067.html",
-      "status": "pending",
-      "queueOrder": 64
+      "status": "in-progress",
+      "queueOrder": 64,
+      "mission": "120"
     },
     {
       "id": "loc-068",
@@ -777,8 +797,9 @@
       "id": "loc-086",
       "title": "The Wolf and the Shepherd",
       "sourceUrl": "https://read.gov/aesop/086.html",
-      "status": "pending",
-      "queueOrder": 83
+      "status": "in-progress",
+      "queueOrder": 83,
+      "mission": "139"
     },
     {
       "id": "loc-087",
@@ -792,15 +813,17 @@
       "id": "loc-088",
       "title": "The Farmer and the Cranes",
       "sourceUrl": "https://read.gov/aesop/088.html",
-      "status": "pending",
-      "queueOrder": 84
+      "status": "in-progress",
+      "queueOrder": 84,
+      "mission": "140"
     },
     {
       "id": "loc-089",
       "title": "The Farmer and His Sons",
       "sourceUrl": "https://read.gov/aesop/089.html",
-      "status": "pending",
-      "queueOrder": 85
+      "status": "in-progress",
+      "queueOrder": 85,
+      "mission": "141"
     },
     {
       "id": "loc-090",
@@ -852,22 +875,25 @@
       "id": "loc-094",
       "title": "The Farmer and the Snake",
       "sourceUrl": "https://read.gov/aesop/094.html",
-      "status": "pending",
-      "queueOrder": 86
+      "status": "in-progress",
+      "queueOrder": 86,
+      "mission": "142"
     },
     {
       "id": "loc-095",
       "title": "The Sick Stag",
       "sourceUrl": "https://read.gov/aesop/095.html",
-      "status": "pending",
-      "queueOrder": 87
+      "status": "in-progress",
+      "queueOrder": 87,
+      "mission": "143"
     },
     {
       "id": "loc-096",
       "title": "The Goatherd and the Wild Goats",
       "sourceUrl": "https://read.gov/aesop/096.html",
-      "status": "pending",
-      "queueOrder": 88
+      "status": "in-progress",
+      "queueOrder": 88,
+      "mission": "144"
     },
     {
       "id": "loc-097",
@@ -903,8 +929,9 @@
       "id": "loc-100",
       "title": "The Astrologer",
       "sourceUrl": "https://read.gov/aesop/100.html",
-      "status": "pending",
-      "queueOrder": 89
+      "status": "in-progress",
+      "queueOrder": 89,
+      "mission": "145"
     },
     {
       "id": "loc-101",
@@ -973,15 +1000,17 @@
       "id": "loc-107",
       "title": "The Man and the Lion",
       "sourceUrl": "https://read.gov/aesop/107.html",
-      "status": "pending",
-      "queueOrder": 90
+      "status": "in-progress",
+      "queueOrder": 90,
+      "mission": "146"
     },
     {
       "id": "loc-108",
       "title": "The Ass and the Lap Dog",
       "sourceUrl": "https://read.gov/aesop/108.html",
-      "status": "pending",
-      "queueOrder": 91
+      "status": "in-progress",
+      "queueOrder": 91,
+      "mission": "147"
     },
     {
       "id": "loc-109",
@@ -1002,15 +1031,17 @@
       "id": "loc-111",
       "title": "The Goatherd and the Goat",
       "sourceUrl": "https://read.gov/aesop/111.html",
-      "status": "pending",
-      "queueOrder": 92
+      "status": "in-progress",
+      "queueOrder": 92,
+      "mission": "148"
     },
     {
       "id": "loc-112",
       "title": "The Miser",
       "sourceUrl": "https://read.gov/aesop/112.html",
-      "status": "pending",
-      "queueOrder": 93
+      "status": "in-progress",
+      "queueOrder": 93,
+      "mission": "149"
     },
     {
       "id": "loc-113",
@@ -1100,8 +1131,9 @@
       "id": "loc-121",
       "title": "The Boy and the Nettles",
       "sourceUrl": "https://read.gov/aesop/121.html",
-      "status": "pending",
-      "queueOrder": 94
+      "status": "in-progress",
+      "queueOrder": 94,
+      "mission": "150"
     },
     {
       "id": "loc-122",
@@ -1127,8 +1159,9 @@
       "id": "loc-124",
       "title": "Two Travelers and a Bear",
       "sourceUrl": "https://read.gov/aesop/124.html",
-      "status": "pending",
-      "queueOrder": 95
+      "status": "in-progress",
+      "queueOrder": 95,
+      "mission": "151"
     },
     {
       "id": "loc-125",
@@ -1194,8 +1227,9 @@
       "id": "loc-131",
       "title": "The Shepherd and the Lion",
       "sourceUrl": "https://read.gov/aesop/131.html",
-      "status": "pending",
-      "queueOrder": 96
+      "status": "in-progress",
+      "queueOrder": 96,
+      "mission": "152"
     },
     {
       "id": "loc-132",
@@ -1231,15 +1265,17 @@
       "id": "loc-135",
       "title": "The Ass and His Shadow",
       "sourceUrl": "https://read.gov/aesop/135.html",
-      "status": "pending",
-      "queueOrder": 97
+      "status": "in-progress",
+      "queueOrder": 97,
+      "mission": "153"
     },
     {
       "id": "loc-136",
       "title": "The Miller, His Son, and the Ass",
       "sourceUrl": "https://read.gov/aesop/136.html",
-      "status": "pending",
-      "queueOrder": 98
+      "status": "in-progress",
+      "queueOrder": 98,
+      "mission": "154"
     },
     {
       "id": "loc-137",
@@ -1263,8 +1299,9 @@
       "id": "loc-139",
       "title": "Jupiter and the Monkey",
       "sourceUrl": "https://read.gov/aesop/139.html",
-      "status": "pending",
-      "queueOrder": 99
+      "status": "in-progress",
+      "queueOrder": 99,
+      "mission": "155"
     },
     {
       "id": "loc-140",
@@ -1277,9 +1314,10 @@
       "id": "loc-141",
       "title": "The Lion's Share",
       "sourceUrl": "https://read.gov/aesop/141.html",
-      "status": "pending",
+      "status": "in-progress",
       "queueOrder": 67,
-      "note": "The lion claims every share of a joint undertaking; keep the plot distinct from entry 59."
+      "note": "The lion claims every share of a joint undertaking; keep the plot distinct from entry 59.",
+      "mission": "123"
     },
     {
       "id": "loc-142",
@@ -1303,8 +1341,9 @@
       "id": "loc-144",
       "title": "The Wolves and the Sheep",
       "sourceUrl": "https://read.gov/aesop/144.html",
-      "status": "pending",
-      "queueOrder": 61
+      "status": "in-progress",
+      "queueOrder": 61,
+      "mission": "117"
     },
     {
       "id": "loc-145",

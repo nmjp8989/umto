@@ -1,4 +1,4 @@
-"""Reflect verified 087–116 narration in both catalogues without touching reviews."""
+"""Reflect verified 087–155 narration in both catalogues without touching reviews."""
 from pathlib import Path
 import json
 import re
@@ -8,9 +8,10 @@ for name in ('index.html', 'all-missions.html'):
     page = root / name
     text = page.read_text()
     delta = 0
-    for number in range(87, 117):
+    for number in range(87, 156):
         code = f'{number:03}'
-        row = next(line for line in text.splitlines() if f'value="{code}"' in line)
+        row = next((line for line in text.splitlines() if f'value="{code}"' in line), None)
+        if row is None: continue
         seconds = int(re.search(r'data-seconds="(\d+)"', row)[1])
         timing = root / f'mission-{code}/audio/word-timings.json'
         ready = timing.exists()
