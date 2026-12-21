@@ -155,7 +155,7 @@ function riverBird({k,n,art,parts,beat,opening,t,still,u}){
  tx(food,`translate(${x} ${y}) rotate(${held?angle+32*(1-finish):0}) scale(${taste?1:1-finish})`);
 }
 
-// The open hood follows the skull while the hide rides on the moving shoulders.
+// The full hood follows the skull while the hide rides on the moving shoulders.
 const hide=P('M-88 -69 Q-87 -110 -49 -104 Q-10 -95 8 -105 L34 -137 L64 -119 Q73 -76 49 -39 L42 -47 L32 -34 L24 -44 Q5 -36 -12 -44 L-22 -38 L-30 -46 L-44 -41 L-51 -48 L-67 -43 L-70 -53 L-85 -47Z','#d69242','#844321',2.7)+
  P('M-84 -78 Q-74 -107 -45 -100 Q-2 -91 15 -106 Q-1 -75 -50 -82 Q-71 -84 -84 -78','#f5ba5d')+
  P('M-77 -61 Q-44 -49 -21 -55 M-56 -75 Q-35 -65 -13 -70','none','#b97032',3);
@@ -163,10 +163,19 @@ const hood=P('M83 -134 Q77 -153 61 -154 L64 -164 Q45 -164 34 -154 L25 -161 Q12 -
  P('M42 -146 Q6 -136 15 -108 L4 -111 Q1 -92 19 -82 L8 -81 Q15 -69 27 -69 L24 -61 Q42 -64 46 -81 L56 -77 Q30 -117 58 -139Z','#cb682d')+
  P('M35 -130 Q19 -114 31 -96 L23 -98 Q27 -86 39 -80 M-2 -114 Q-7 -108 3 -99','none','#ef9741',3)+
  E(75,-147,11,12,'#774021')+E(75,-147,8,9,'#f0ae51')+
- P('M39 -123 Q37 -154 63 -154 Q84 -153 89 -135 L96 -119 L85 -109 L78 -113 Q79 -130 67 -130 Q54 -129 55 -116 Q55 -104 69 -101 L73 -90 Q37 -93 39 -123Z','#efa846','#804022',2.5)+
+ P('M39 -123 Q37 -154 63 -154 Q84 -153 89 -135 L94 -118 Q110 -112 101 -96 Q102 -81 87 -80 L76 -81 L78 -74 L59 -83 L60 -77 Q35 -90 39 -123Z','#efa846','#804022',2.5)+
  E(42,-144,14,14,'#7c3d25')+E(42,-144,11.5,11.5,'#ffbe5e')+E(43,-143,7,7,'#bb6334')+
- P('M51 -132 Q64 -140 75 -130 M79 -134L84 -132','none','#653723',3)+
- P('M89 -122 Q100 -126 98 -117 L92 -111 L85 -116Z','#482a23')+
+ P('M46 -116 Q50 -90 74 -90 L65 -95 Q49 -99 46 -116','#f8c165')+
+ P('M56 -120 Q63 -133 77 -123 Q79 -110 65 -112 Q59 -113 56 -120Z','#683925')+
+ G('class="lion-gaze"',P('M59 -120 Q65 -129 76 -122 Q75 -112 65 -114Z','#fff2ce')+
+ E(70,-119,5,5.7,'#a35b20')+E(71,-119,3.5,5,'#38231b')+E(72,-121,1.6,1.6,'white'))+
+ P('M51 -132 Q64 -140 77 -129 M79 -134L84 -132','none','#653723',3)+
+ P('M71 -101 Q83 -116 99 -108 L102 -100 Q102 -82 87 -82 Q75 -82 71 -101Z','#ffe1a1')+
+ E(83,-101,14,10,'#ffedbc')+E(97,-101,6,8,'#fff0c7')+
+ P('M87 -114 Q95 -118 104 -114 Q106 -109 96 -104 Q89 -105 87 -114Z','#482a23')+
+ P('M91 -113L97 -114','none','#976048',1.7)+
+ P('M96 -105L95 -98 Q88 -89 77 -94 M95 -98Q98 -94 102 -96','none','#733d24',2)+
+ E(80,-103,1.3,1.3,'#9a653d')+E(85,-100,1.3,1.3,'#9a653d')+E(79,-98,1,1,'#9a653d')+
  P('M48 -105 L58 -102 L53 -100 M50 -98 L62 -96 L57 -93','none','#a75427',2);
 function dressDonkey(g,a,n,beat){
  const {parts}=a;
@@ -175,6 +184,11 @@ function dressDonkey(g,a,n,beat){
  const fold=1-wear-hang;
  const nod=n===1?15*Math.sin(Math.PI*wear):n===4?21*beat(9,13)*(1-beat(17,20)):0;
  const head=parts['donkey-head'];
+ // Keep the ear reveal independent of the muzzle, including during a bray.
+ for(const child of head.children){
+   if(child!==parts['donkey-ear-near']&&child!==parts['donkey-ear-far'])
+     set(child,'display',wear>.93?'none':'inline');
+ }
  tx(head,head.getAttribute('transform')+' rotate('+nod+' 51 -105)');
  for(const side of ['near','far']){
    const peek=n===4&&side==='near'?beat(6,10):0;
@@ -188,6 +202,8 @@ function dressDonkey(g,a,n,beat){
  const follow=(node,part)=>tx(node,wear===1?part.getAttribute('transform'):'');
  follow(g.firstChild,parts['donkey-trunk']);
  follow(g.lastChild,head);
+ const blink=wear===1&&parts['donkey-lid'].getAttribute('opacity')==='1';
+ set(g.querySelector('.lion-gaze'),'opacity',wear>.93&&!blink?1:0);
 }
 
 // The stream meets the wood first. The far edge grows away from that contact.
