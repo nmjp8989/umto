@@ -407,8 +407,9 @@
     },
     "058": {
       "approved": false,
-      "changedAt": "2026-12-11T22:14:29.268Z",
-      "checked": false
+      "changedAt": "2026-12-21T04:15:12.746Z",
+      "checked": false,
+      "rejected": true
     },
     "059": {
       "approved": true,
@@ -449,8 +450,111 @@
       "approved": true,
       "changedAt": "2026-12-11T23:26:37.807Z",
       "checked": true
+    },
+    "067": {
+      "approved": true,
+      "changedAt": "2026-12-16T04:13:09.382Z",
+      "checked": true
+    },
+    "068": {
+      "approved": true,
+      "changedAt": "2026-12-21T03:10:55.207Z",
+      "checked": true
+    },
+    "069": {
+      "approved": true,
+      "changedAt": "2026-12-21T03:12:42.665Z",
+      "checked": true
+    },
+    "070": {
+      "approved": true,
+      "changedAt": "2026-12-21T03:14:17.707Z",
+      "checked": true
+    },
+    "071": {
+      "approved": false,
+      "changedAt": "2026-12-21T03:53:27.066Z",
+      "checked": true,
+      "rejected": true
+    },
+    "072": {
+      "approved": true,
+      "changedAt": "2026-12-21T03:53:29.651Z",
+      "checked": true
+    },
+    "073": {
+      "approved": true,
+      "changedAt": "2026-12-21T04:08:41.599Z",
+      "checked": true
+    },
+    "074": {
+      "approved": false,
+      "changedAt": "2026-12-21T03:56:26.727Z",
+      "checked": true,
+      "rejected": true
+    },
+    "075": {
+      "approved": true,
+      "changedAt": "2026-12-21T03:56:18.468Z",
+      "checked": true
+    },
+    "076": {
+      "approved": true,
+      "changedAt": "2026-12-21T04:14:26.305Z",
+      "checked": true
+    },
+    "077": {
+      "approved": true,
+      "changedAt": "2026-12-21T03:10:33.773Z",
+      "checked": true
+    },
+    "078": {
+      "approved": false,
+      "changedAt": "2026-12-21T04:14:38.306Z",
+      "checked": false,
+      "rejected": true
+    },
+    "079": {
+      "approved": true,
+      "changedAt": "2026-12-21T03:58:22.493Z",
+      "checked": true
+    },
+    "080": {
+      "approved": true,
+      "changedAt": "2026-12-21T04:00:22.381Z",
+      "checked": true
+    },
+    "081": {
+      "approved": true,
+      "changedAt": "2026-12-21T04:12:18.869Z",
+      "checked": true
+    },
+    "082": {
+      "approved": true,
+      "changedAt": "2026-12-21T04:03:50.909Z",
+      "checked": true
+    },
+    "083": {
+      "approved": true,
+      "changedAt": "2026-12-21T04:10:34.576Z",
+      "checked": true
+    },
+    "084": {
+      "approved": true,
+      "changedAt": "2026-12-21T04:14:51.828Z",
+      "checked": true
+    },
+    "085": {
+      "approved": true,
+      "changedAt": "2026-12-21T03:40:00.581Z",
+      "checked": true
+    },
+    "086": {
+      "approved": true,
+      "changedAt": "2026-12-21T04:06:41.039Z",
+      "checked": true
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T23:36:28.931Z"
+  "updatedAt": "2026-12-21T04:16:43.989Z"
 }
