@@ -1,0 +1,179 @@
+{
+  "mission": 106,
+  "title": "ਚੂਹੇ ਤੇ ਨੇਵਲੇ",
+  "englishTitle": "The Mice and the Weasels",
+  "score": "orchard",
+  "source": {
+    "title": "The Mice and the Weasels",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/069.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "elder-mouse": "Rat",
+    "mouse": "Mouse"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Burrow council",
+      "review": "Check framing and movement during burrow council.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "March",
+      "review": "Check framing and movement during march.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Plume ceremony",
+      "review": "Check framing and movement during plume ceremony.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Weasel rush",
+      "review": "Check framing and movement during weasel rush.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Blocked doorway",
+      "review": "Check framing and movement during blocked doorway.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Discard plumes",
+      "review": "Check framing and movement during discard plumes.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਦਿਖਾਵੇ ਦੀ ਚੀਜ਼ ਜੇ ਕੰਮ ਵਿੱਚ ਰੁਕਾਵਟ ਬਣੇ ਤਾਂ ਉਹਦਾ ਕੀ ਫ਼ਾਇਦਾ?"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚੂਹਿਆਂ ਦੀ ਬਸਤੀ ਕੋਲ ਨੇਵਲਿਆਂ ਨੇ ਡੇਰਾ ਲਾਇਆ ਹੋਇਆ ਸੀ। ਜਦੋਂ ਨੇਵਲੇ ਆਉਂਦੇ ਚੂਹੇ ਘਬਰਾ ਕੇ ਵੱਖੋ ਵੱਖਰੇ ਪਾਸੇ ਭੱਜਦੇ।"
+    },
+    "s1-2": {
+      "speaker": "elder-mouse",
+      "actor": "rat",
+      "pa": "ਸਾਡੇ ਵਿੱਚੋਂ ਕੋਈ ਰਾਹ ਵਿਖਾਉਣ ਵਾਲਾ ਹੋਵੇ ਤਾਂ ਅਸੀਂ ਸਾਰੇ ਵੇਲੇ ਸਿਰ ਖੁੱਡਾਂ ਵਿੱਚ ਪਹੁੰਚ ਸਕਦੇ ਹਾਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਭਾ ਵਿੱਚ ਦੋ ਚੂਹੇ ਆਗੂ ਚੁਣੇ ਗਏ। ਸਵੇਰੇ ਉਹਨਾਂ ਨੇ ਬਾਕੀ ਚੂਹਿਆਂ ਨੂੰ ਕਤਾਰ ਬਣਾ ਕੇ ਤੁਰਨਾ ਸਿਖਾਇਆ।"
+    },
+    "s2-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਮੇਰੀ ਸੀਟੀ ਸੁਣਦਿਆਂ ਹੀ ਸੱਜੇ ਮੁੜਨਾ। ਫੇਰ ਕੰਧ ਦੇ ਨਾਲ ਨਾਲ ਆਪਣੀਆਂ ਖੁੱਡਾਂ ਵੱਲ ਦੌੜਨਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਆਗੂ ਨੂੰ ਫ਼ਿਕਰ ਪੈ ਗਿਆ ਕਿ ਭੀੜ ਵਿੱਚ ਉਹਨੂੰ ਪਛਾਣੇਗਾ ਕੌਣ। ਉਹ ਰੰਗਦਾਰ ਖੰਭ ਚੁੱਕ ਲਿਆਇਆ।"
+    },
+    "s3-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਇਹ ਵੇਖੋ! ਸਾਡੇ ਸਿਰਾਂ ਉੱਤੇ ਉੱਚੀਆਂ ਕਲਗੀਆਂ ਹੋਣਗੀਆਂ। ਸਭ ਤੋਂ ਪਿੱਛੇ ਵਾਲਾ ਵੀ ਸਾਨੂੰ ਵੇਖ ਸਕੇਗਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਕਲਗੀਆਂ ਬੰਨ੍ਹ ਕੇ ਮੜਕ ਨਾਲ ਤੁਰੇ। ਅਚਾਨਕ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਨੇਵਲੇ ਨਿਕਲੇ। ਆਗੂ ਨੇ ਛੇਤੀ ਨਾਲ ਸੀਟੀ ਵਜਾਈ।"
+    },
+    "s4-2": {
+      "speaker": "elder-mouse",
+      "actor": "rat",
+      "pa": "ਸਾਰੇ ਕੰਧ ਵੱਲ ਮੁੜੋ! ਛੇਤੀ ਕਰੋ! ਨੇਵਲੇ ਸਾਡੇ ਬਿਲਕੁਲ ਪਿੱਛੇ ਆ ਗਏ ਨੇ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਾਦੇ ਚੂਹੇ ਝੱਟ ਖੁੱਡਾਂ ਵਿੱਚ ਵੜ ਗਏ। ਆਗੂਆਂ ਦੇ ਸਿਰ ਦਰਵਾਜ਼ੇ ਵਿੱਚ ਅੜ ਗਏ। ਉਹਨਾਂ ਨੇ ਬਥੇਰਾ ਜ਼ੋਰ ਲਾਇਆ।"
+    },
+    "s5-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਓਏ ਮੇਰੀ ਕਲਗੀ ਫਸ ਗਈ! ਛੇਤੀ ਮੇਰੀ ਗੰਢ ਖੋਲ੍ਹੋ ਨਹੀਂ ਤਾਂ ਅੱਜ ਗਏ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਲਗੀਆਂ ਬਾਹਰ ਰਹਿ ਗਈਆਂ ਤਾਂ ਜਾ ਕੇ ਆਗੂ ਅੰਦਰ ਲੰਘੇ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਦਿਖਾਵੇ ਦੀ ਚੀਜ਼ ਜੇ ਕੰਮ ਵਿੱਚ ਰੁਕਾਵਟ ਬਣੇ ਤਾਂ ਉਹਦਾ ਕੀ ਫ਼ਾਇਦਾ?"
+    }
+  }
+}

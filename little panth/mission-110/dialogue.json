@@ -1,0 +1,180 @@
+{
+  "mission": 110,
+  "title": "ਕੁੱਤੇ ਤੇ ਲੂੰਬੜੀ",
+  "englishTitle": "The Dogs and the Fox",
+  "score": "orchard",
+  "source": {
+    "title": "The Dogs and the Fox",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/077.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "dog": "Dog",
+    "camel": "Guard",
+    "fox": "Fox"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Lion hide",
+      "review": "Check framing and movement during lion hide.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Dogs sniff",
+      "review": "Check framing and movement during dogs sniff.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Tug of war",
+      "review": "Check framing and movement during tug of war.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Fox arrives",
+      "review": "Check framing and movement during fox arrives.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Shadow scare",
+      "review": "Check framing and movement during shadow scare.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Release",
+      "review": "Check framing and movement during release.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਜਿਹੜਾ ਆਪਣਾ ਬਚਾਅ ਨਹੀਂ ਕਰ ਸਕਦਾ ਉਹਦੇ ਉੱਤੇ ਜ਼ੋਰ ਵਿਖਾਉਣਾ ਬਹਾਦਰੀ ਨਹੀਂ ਹੁੰਦੀ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜੰਗਲ ਦੇ ਰਾਹ ਵਿੱਚ ਦੋ ਕੁੱਤਿਆਂ ਨੂੰ ਭੂਰੀ ਜਿਹੀ ਚੀਜ਼ ਪਈ ਦਿਸੀ। ਗੋਲ ਗੋਲ ਵਾਲਾਂ ਵਿੱਚੋਂ ਕੰਨ ਦਿਸ ਰਹੇ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਰੁਕ ਜਾ! ਲੱਗਦਾ ਏ ਰਾਹ ਵਿਚਕਾਰ ਸ਼ੇਰ ਸੁੱਤਾ ਪਿਆ ਏ। ਹੌਲੀ ਜਿਹੀ ਪਿੱਛੇ ਮੁੜ ਚੱਲੀਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਕੁਝ ਚਿਰ ਉੱਥੇ ਹੀ ਖੜ੍ਹੇ ਰਹੇ। ਹਵਾ ਵਗੀ ਤਾਂ ਖੱਲ ਦਾ ਇੱਕ ਕੋਨਾ ਉੱਡਿਆ। ਹੇਠੋਂ ਸੁੱਕੇ ਪੱਤੇ ਦਿਸੇ।"
+    },
+    "s2-2": {
+      "speaker": "camel",
+      "actor": "guard",
+      "pa": "ਓਏ ਇਹ ਕੋਈ ਜਿਉਂਦਾ ਸ਼ੇਰ ਥੋੜ੍ਹਾ ਏ! ਇਹ ਤਾਂ ਸਿਰਫ਼ ਸ਼ੇਰ ਦੀ ਖੱਲ ਪਈ ਏ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹੁਣ ਦੋਹਾਂ ਦੀਆਂ ਪੂਛਾਂ ਉੱਚੀਆਂ ਹੋ ਗਈਆਂ। ਇੱਕ ਨੇ ਖੱਲ ਦਾ ਇੱਕ ਸਿਰਾ ਫੜਿਆ ਤੇ ਦੂਜੇ ਨੇ ਦੂਜਾ।"
+    },
+    "s3-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਵੇਖੀਂ ਮੈਂ ਇਹਨੂੰ ਕਿਵੇਂ ਖਿੱਚਦਾ ਹਾਂ। ਸਾਰੇ ਜੰਗਲ ਨੂੰ ਦੱਸਾਂਗੇ ਕਿ ਅਸੀਂ ਸ਼ੇਰ ਨਾਲ ਘੁਲ ਕੇ ਆਏ ਹਾਂ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਖੱਲ ਖਿੱਚਦੇ ਹੋਏ ਜ਼ੋਰ ਜ਼ੋਰ ਨਾਲ ਘੁਰਾ ਰਹੇ ਸਨ। ਉੱਧਰੋਂ ਲੰਘਦੀ ਲੂੰਬੜੀ ਇਹ ਤਮਾਸ਼ਾ ਵੇਖ ਕੇ ਰੁਕ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਵਾਹ ਬਹਾਦਰੋ! ਜੇ ਇਹ ਸ਼ੇਰ ਹੁਣੇ ਉੱਠ ਕੇ ਖੜ੍ਹਾ ਹੋ ਜਾਵੇ ਤਾਂ ਵੀ ਐਦਾਂ ਹੀ ਘੁਰਾਓਗੇ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਵਾ ਨਾਲ ਝਾੜੀ ਹਿੱਲੀ। ਵੱਡਾ ਸਾਰਾ ਪਰਛਾਵਾਂ ਖੱਲ ਉੱਤੇ ਪਿਆ। ਦੋਵੇਂ ਕੁੱਤੇ ਦੰਦ ਛੱਡ ਕੇ ਪਿੱਛੇ ਹਟ ਗਏ।"
+    },
+    "s5-2": {
+      "speaker": "camel",
+      "actor": "guard",
+      "pa": "ਮੈਨੂੰ ਤਾਂ ਲੱਗਿਆ ਇਹਦੀ ਪੂਛ ਹਿੱਲੀ ਏ! ਚੱਲ ਇੱਥੋਂ ਛੇਤੀ ਚੱਲੀਏ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਲੂੰਬੜੀ ਨੇ ਖੱਲ ਕੋਲੋਂ ਪੱਤੇ ਹਟਾਏ ਤੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਜਿਹੜਾ ਆਪਣਾ ਬਚਾਅ ਨਹੀਂ ਕਰ ਸਕਦਾ ਉਹਦੇ ਉੱਤੇ ਜ਼ੋਰ ਵਿਖਾਉਣਾ ਬਹਾਦਰੀ ਨਹੀਂ ਹੁੰਦੀ।"
+    }
+  }
+}

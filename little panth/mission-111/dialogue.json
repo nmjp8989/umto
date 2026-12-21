@@ -1,0 +1,179 @@
+{
+  "mission": 111,
+  "title": "ਕੁੱਤੇ ਤੇ ਭਿੱਜੀਆਂ ਖੱਲਾਂ",
+  "englishTitle": "The Dogs and the Hides",
+  "score": "orchard",
+  "source": {
+    "title": "The Dogs and the Hides",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/078.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "dog": "Dog",
+    "camel": "Guard"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "River discovery",
+      "review": "Check framing and movement during river discovery.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Leather below",
+      "review": "Check framing and movement during leather below.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Reach short",
+      "review": "Check framing and movement during reach short.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Lap at water",
+      "review": "Check framing and movement during lap at water.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Current refills",
+      "review": "Check framing and movement during current refills.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Walk away",
+      "review": "Check framing and movement during walk away.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਮਿਹਨਤ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਤੁਹਾਡਾ ਤਰੀਕਾ ਕੰਮ ਕਰ ਵੀ ਸਕਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋ ਭੁੱਖੇ ਕੁੱਤੇ ਖਾਣਾ ਲੱਭਦੇ ਲੱਭਦੇ ਨਦੀ ਦੇ ਕਿਨਾਰੇ ਆ ਪਹੁੰਚੇ। ਥੱਲੇ ਭੂਰੀਆਂ ਚੀਜ਼ਾਂ ਦਿਸੀਆਂ।"
+    },
+    "s1-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਆਹ ਵੇਖ! ਥੱਲੇ ਪੱਥਰਾਂ ਨਾਲ ਬੰਨ੍ਹੀਆਂ ਹੋਈਆਂ ਚੀਜ਼ਾਂ ਲਹਿਰਾਂ ਨਾਲ ਹਿੱਲ ਰਹੀਆਂ ਨੇ। ਇਹ ਕੀ ਹੋ ਸਕਦਾ ਏ?"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਕਾਰੀਗਰ ਨੇ ਚਮੜਾ ਤਿਆਰ ਕਰਨ ਲਈ ਖੱਲਾਂ ਪਾਣੀ ਵਿੱਚ ਭਿਉਂ ਕੇ ਰੱਖੀਆਂ ਸਨ। ਕੁੱਤਿਆਂ ਨੂੰ ਉਹਨਾਂ ਦੀ ਵਾਸ ਆਈ।"
+    },
+    "s2-2": {
+      "speaker": "camel",
+      "actor": "guard",
+      "pa": "ਜੇ ਇੱਕ ਖੱਲ ਵੀ ਕਿਨਾਰੇ ਤੱਕ ਆ ਜਾਵੇ ਤਾਂ ਆਪਾਂ ਦੋਹਾਂ ਨੂੰ ਚੱਬਣ ਲਈ ਬਥੇਰਾ ਮਿਲ ਜਾਊ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨਾਂ ਨੇ ਪੰਜੇ ਲੰਮੇ ਕੀਤੇ। ਨੱਕ ਪਾਣੀ ਵਿੱਚ ਡੁੱਬਣ ਲੱਗੇ ਪਰ ਖੱਲਾਂ ਤੱਕ ਕਿਸੇ ਦਾ ਪੰਜਾ ਨਹੀਂ ਪਹੁੰਚਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਪਾਣੀ ਬੜਾ ਡੂੰਘਾ ਏ। ਜੇ ਪਾਣੀ ਥੋੜ੍ਹਾ ਘਟ ਜਾਵੇ ਤਾਂ ਕੰਮ ਸੌਖਾ ਹੋ ਜਾਵੇ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੂਜੇ ਕੁੱਤੇ ਨੂੰ ਇੱਕ ਤਰਕੀਬ ਸੁੱਝੀ। ਉਹਨੇ ਕਿਨਾਰੇ ਉੱਤੇ ਇੱਕ ਕਾਲੇ ਪੱਥਰ ਕੋਲ ਪਾਣੀ ਦਾ ਨਿਸ਼ਾਨ ਵੇਖ ਲਿਆ।"
+    },
+    "s4-2": {
+      "speaker": "camel",
+      "actor": "guard",
+      "pa": "ਆਪਾਂ ਦੋਵੇਂ ਰਲ ਕੇ ਪਾਣੀ ਪੀ ਲਈਏ! ਨਿਸ਼ਾਨ ਤੋਂ ਪਤਾ ਲੱਗ ਜਾਵੇਗਾ ਕਿ ਕਿੰਨਾ ਪਾਣੀ ਘਟਿਆ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਚਪੜ ਚਪੜ ਪਾਣੀ ਪੀਣ ਲੱਗੇ। ਢਿੱਡ ਭਰ ਗਏ। ਫੇਰ ਵੀ ਪਾਣੀ ਪੱਥਰ ਦੇ ਉਸੇ ਨਿਸ਼ਾਨ ਤੱਕ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਔਹ ਉੱਪਰੋਂ ਤਾਂ ਹੋਰ ਪਾਣੀ ਰੁੜ੍ਹਿਆ ਆਉਂਦਾ ਏ! ਆਪਾਂ ਸਾਰੀ ਨਦੀ ਕਿਵੇਂ ਪੀ ਜਾਵਾਂਗੇ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਉੱਠੇ ਤੇ ਖਾਣਾ ਲੱਭਣ ਲਈ ਪਿੰਡ ਵੱਲ ਤੁਰ ਪਏ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਮਿਹਨਤ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਤੁਹਾਡਾ ਤਰੀਕਾ ਕੰਮ ਕਰ ਵੀ ਸਕਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।"
+    }
+  }
+}

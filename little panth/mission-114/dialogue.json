@@ -1,0 +1,181 @@
+{
+  "mission": 114,
+  "title": "ਬੁੱਢਾ ਸ਼ੇਰ",
+  "englishTitle": "The Old Lion",
+  "score": "orchard",
+  "source": {
+    "title": "The Old Lion",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/122.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "host": "Lion",
+    "boar": "Boar",
+    "ox": "Bull",
+    "donkey": "Donkey"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Old king",
+      "review": "Check framing and movement during old king.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Boar rush",
+      "review": "Check framing and movement during boar rush.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Bull stamps",
+      "review": "Check framing and movement during bull stamps.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Ass taunts",
+      "review": "Check framing and movement during ass taunts.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Pause",
+      "review": "Check framing and movement during pause.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Shade offered",
+      "review": "Check framing and movement during shade offered.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਬੇਸਹਾਰੇ ਉੱਤੇ ਵਾਰ ਕਰਨਾ ਕਾਇਰਤਾ ਹੈ। ਅਸਲੀ ਬਹਾਦਰੀ ਕਮਜ਼ੋਰ ਦਾ ਸਾਥ ਦੇਣਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਦੇ ਇੱਕ ਸ਼ੇਰ ਦੀ ਦਹਾੜ ਨਾਲ ਸਾਰਾ ਜੰਗਲ ਗੂੰਜਦਾ ਸੀ। ਹੁਣ ਉਹ ਬੁੱਢਾ ਹੋ ਗਿਆ ਸੀ। ਤੁਰਨ ਲੱਗਿਆਂ ਲੱਤਾਂ ਕੰਬਦੀਆਂ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਅੱਜ ਝਰਨੇ ਤੱਕ ਜਾਣ ਦੀ ਹਿੰਮਤ ਨਹੀਂ ਪੈਂਦੀ। ਇਸ ਰੁੱਖ ਹੇਠਾਂ ਬੈਠ ਕੇ ਥੋੜ੍ਹਾ ਸਾਹ ਲੈ ਲਵਾਂ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉੱਧਰੋਂ ਇੱਕ ਜੰਗਲੀ ਸੂਰ ਲੰਘਿਆ। ਉਹਨੂੰ ਯਾਦ ਆਇਆ ਕਿ ਸ਼ੇਰ ਨੇ ਉਹਨੂੰ ਪਾਣੀ ਕੋਲੋਂ ਭਜਾਇਆ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "boar",
+      "actor": "boar",
+      "pa": "ਪਹਿਲਾਂ ਤਾਂ ਤੂੰ ਮੈਨੂੰ ਨੇੜੇ ਨਹੀਂ ਸੀ ਆਉਣ ਦਿੰਦਾ। ਅੱਜ ਵੇਖਦਾ ਹਾਂ ਕਿਵੇਂ ਰੋਕਦਾ ਏਂ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸੂਰ ਦੰਦ ਵਿਖਾਉਂਦਾ ਸ਼ੇਰ ਵੱਲ ਦੌੜਿਆ। ਪਿੱਛੋਂ ਇੱਕ ਬਲਦ ਵੀ ਆ ਗਿਆ। ਉਹਨੇ ਮਿੱਟੀ ਵਿੱਚ ਜ਼ੋਰ ਨਾਲ ਖੁਰ ਮਾਰਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "ox",
+      "actor": "bull",
+      "pa": "ਤੇਰੀ ਇੱਕ ਦਹਾੜ ਸੁਣ ਕੇ ਅਸੀਂ ਦੂਰ ਭੱਜਦੇ ਸਾਂ। ਅੱਜ ਤੇਰੀ ਆਵਾਜ਼ ਕਿੱਥੇ ਗਈ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਖੋਤਾ ਵੀ ਉਹਨਾਂ ਕੋਲ ਆ ਖੜ੍ਹਾ ਹੋਇਆ। ਉਹਨੇ ਉੱਚੀ ਹੀਂਗ ਮਾਰੀ ਤੇ ਸ਼ੇਰ ਵੱਲ ਪਿਛਲੀਆਂ ਲੱਤਾਂ ਕਰ ਲਈਆਂ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਜਦੋਂ ਸਾਰੇ ਆਪਣੀ ਬਹਾਦਰੀ ਵਿਖਾ ਰਹੇ ਨੇ ਤਾਂ ਮੈਂ ਕਿਉਂ ਪਿੱਛੇ ਰਹਾਂ? ਹਟੋ ਮੈਨੂੰ ਵੀ ਥਾਂ ਦਿਓ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਨੇ ਉੱਠਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਪਰ ਲੱਤਾਂ ਨੇ ਸਾਥ ਨਾ ਦਿੱਤਾ। ਖੋਤੇ ਦਾ ਚੁੱਕਿਆ ਖੁਰ ਰੁਕ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਇਹ ਤਾਂ ਖੜ੍ਹਾ ਵੀ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਹਨੂੰ ਮਾਰ ਕੇ ਮੈਂ ਕਾਹਦਾ ਬਹਾਦਰ ਬਣ ਜਾਵਾਂਗਾ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤਾ ਪਾਸੇ ਹੋਇਆ। ਬਾਕੀਆਂ ਨੇ ਵੀ ਸ਼ੇਰ ਨੂੰ ਛਾਂ ਵਿੱਚ ਆਰਾਮ ਕਰਨ ਦਿੱਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਬੇਸਹਾਰੇ ਉੱਤੇ ਵਾਰ ਕਰਨਾ ਕਾਇਰਤਾ ਹੈ। ਅਸਲੀ ਬਹਾਦਰੀ ਕਮਜ਼ੋਰ ਦਾ ਸਾਥ ਦੇਣਾ ਹੈ।"
+    }
+  }
+}

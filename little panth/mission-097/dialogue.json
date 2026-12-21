@@ -1,0 +1,180 @@
+{
+  "mission": 97,
+  "title": "ਗੁਲਾਬ ਤੇ ਤਿਤਲੀ",
+  "englishTitle": "The Rose and the Butterfly",
+  "score": "orchard",
+  "source": {
+    "title": "The Rose and the Butterfly",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/119.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "swallow": "Butterfly",
+    "sun": "Rose",
+    "gnat": "Bee"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Dew on bud",
+      "review": "Check framing and movement during dew on bud.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Pact on rose",
+      "review": "Check framing and movement during pact on rose.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Butterfly detour",
+      "review": "Check framing and movement during butterfly detour.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Bee visits",
+      "review": "Check framing and movement during bee visits.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Both remember",
+      "review": "Check framing and movement during both remember.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Shared nectar",
+      "review": "Check framing and movement during shared nectar.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਦੂਜਿਆਂ ਤੋਂ ਵਾਅਦਾ ਨਿਭਾਉਣ ਦੀ ਆਸ ਰੱਖਦੇ ਹੋ ਤਾਂ ਪਹਿਲਾਂ ਆਪਣਾ ਵਾਅਦਾ ਨਿਭਾਓ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਵੇਰੇ ਬਾਗ਼ ਵਿੱਚ ਇੱਕ ਗੁਲਾਬ ਖਿੜਿਆ। ਪੱਤੀਆਂ ਉੱਤੇ ਤ੍ਰੇਲ ਦੇ ਮੋਤੀ ਵੇਖ ਕੇ ਤਿਤਲੀ ਉੱਡਦੀ ਉੱਡਦੀ ਰੁਕ ਗਈ।"
+    },
+    "s1-2": {
+      "speaker": "swallow",
+      "actor": "butterfly",
+      "pa": "ਤੇਰੇ ਕੋਲ ਬੈਠ ਕੇ ਤਾਂ ਮੇਰੇ ਖੰਭਾਂ ਉੱਤੇ ਵੀ ਗੁਲਾਬੀ ਰੰਗ ਚਮਕਣ ਲੱਗ ਪਿਆ ਏ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗੁਲਾਬ ਨੂੰ ਵੀ ਤਿਤਲੀ ਦੀਆਂ ਸੁਨਹਿਰੀ ਧਾਰੀਆਂ ਬੜੀਆਂ ਚੰਗੀਆਂ ਲੱਗੀਆਂ। ਦੋਹਾਂ ਨੇ ਪੱਕੀ ਦੋਸਤੀ ਕਰ ਲਈ।"
+    },
+    "s2-2": {
+      "speaker": "sun",
+      "actor": "rose",
+      "pa": "ਕੱਲ੍ਹ ਸਵੇਰੇ ਪਹਿਲੀ ਕਿਰਨ ਨਾਲ ਮਿਲਾਂਗੇ। ਮੈਂ ਤੇਰੇ ਲਈ ਮਿੱਠਾ ਰਸ ਬਚਾ ਕੇ ਰੱਖਾਂਗਾ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਗਲੇ ਦਿਨ ਤਿਤਲੀ ਨਿਕਲੀ ਤਾਂ ਸਹੀ ਪਰ ਰਾਹ ਵਿੱਚ ਪੀਲੇ ਫੁੱਲਾਂ ਦੀ ਕਿਆਰੀ ਵੇਖ ਕੇ ਉੱਥੇ ਹੀ ਖੇਡਣ ਲੱਗ ਪਈ।"
+    },
+    "s3-2": {
+      "speaker": "swallow",
+      "actor": "butterfly",
+      "pa": "ਬੱਸ ਇੱਕ ਫੁੱਲ ਹੋਰ! ਫੇਰ ਮੈਂ ਸਿੱਧੀ ਗੁਲਾਬ ਕੋਲ ਚਲੀ ਜਾਵਾਂਗੀ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉੱਧਰ ਗੁਲਾਬ ਕੋਲ ਇੱਕ ਮੱਖੀ ਆਈ। ਗੱਲਾਂ ਕਰਦਿਆਂ ਕਰਦਿਆਂ ਗੁਲਾਬ ਨੇ ਸਾਰਾ ਰਸ ਉਹਨੂੰ ਦੇ ਦਿੱਤਾ।"
+    },
+    "s4-2": {
+      "speaker": "gnat",
+      "actor": "bee",
+      "pa": "ਵਾਹ ਭਈ ਵਾਹ! ਅੱਜ ਤਾਂ ਤੇਰੇ ਫੁੱਲ ਵਿੱਚ ਮਿਠਾਸ ਹੀ ਮਿਠਾਸ ਏ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੁਪਹਿਰ ਢਲੇ ਤਿਤਲੀ ਮੁੜੀ। ਗੁਲਾਬ ਨੇ ਮੂੰਹ ਫੇਰ ਲਿਆ। ਤਿਤਲੀ ਨੇ ਖਾਲੀ ਪੱਤੀਆਂ ਅੰਦਰ ਝਾਤੀ ਮਾਰੀ।"
+    },
+    "s5-2": {
+      "speaker": "sun",
+      "actor": "rose",
+      "pa": "ਮੈਂ ਸਵੇਰ ਦਾ ਤੇਰਾ ਰਾਹ ਤੱਕਦਾ ਰਿਹਾ। ਪਰ ਆਪਣਾ ਵਾਅਦਾ ਤਾਂ ਮੈਂ ਵੀ ਭੁੱਲ ਗਿਆ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਗਲੀ ਸਵੇਰ ਦੋਵੇਂ ਵੇਲੇ ਸਿਰ ਮਿਲੇ। ਇਕੱਠੇ ਰਸ ਪੀਤਾ ਤੇ ਮੱਖੀ ਨੂੰ ਵੀ ਬੁਲਾ ਲਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਦੂਜਿਆਂ ਤੋਂ ਵਾਅਦਾ ਨਿਭਾਉਣ ਦੀ ਆਸ ਰੱਖਦੇ ਹੋ ਤਾਂ ਪਹਿਲਾਂ ਆਪਣਾ ਵਾਅਦਾ ਨਿਭਾਓ।"
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "mission": 115,
+  "title": "ਹਿਰਨ, ਭੇਡ ਤੇ ਬਘਿਆੜ",
+  "englishTitle": "The Stag, the Sheep, and the Wolf",
+  "score": "orchard",
+  "source": {
+    "title": "The Stag, the Sheep, and the Wolf",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/129.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "stag": "Stag",
+    "lamb": "Lamb",
+    "wolf": "Wolf"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Grain measure",
+      "review": "Check framing and movement during grain measure.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Loan request",
+      "review": "Check framing and movement during loan request.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Surety demanded",
+      "review": "Check framing and movement during surety demanded.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Wolf arrives",
+      "review": "Check framing and movement during wolf arrives.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Broken promise",
+      "review": "Check framing and movement during broken promise.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Grain secured",
+      "review": "Check framing and movement during grain secured.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਜ਼ਾਮਨੀ ਉਹਦੀ ਮੰਨੋ ਜਿਹੜਾ ਆਪ ਆਪਣੀ ਗੱਲ ਦਾ ਪੱਕਾ ਹੋਵੇ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੇਡ ਨੇ ਸਰਦੀਆਂ ਲਈ ਕਣਕ ਸਾਂਭ ਕੇ ਰੱਖੀ ਸੀ। ਇੱਕ ਦਿਨ ਹਿਰਨ ਖਾਲੀ ਕੁੱਪਾ ਲੈ ਕੇ ਆਇਆ।"
+    },
+    "s1-2": {
+      "speaker": "stag",
+      "actor": "stag",
+      "pa": "ਭੈਣ ਜੀ ਮੈਨੂੰ ਇੱਕ ਕੁੱਪਾ ਕਣਕ ਉਧਾਰ ਦੇ ਦਿਓ। ਨਵੀਂ ਫ਼ਸਲ ਆਉਂਦਿਆਂ ਹੀ ਮੋੜ ਦਿਆਂਗਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੇਡ ਨੇ ਆਪਣੇ ਭੜੋਲੇ ਵਿੱਚ ਝਾਤੀ ਮਾਰੀ। ਦਾਣੇ ਥੋੜ੍ਹੇ ਸਨ। ਕੁਝ ਦਾਣੇ ਉਹਨੇ ਆਪਣੇ ਨਿੱਕੇ ਲੇਲੇ ਲਈ ਰੱਖੇ ਹੋਏ ਸਨ।"
+    },
+    "s2-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਜੇ ਤੂੰ ਫ਼ਸਲ ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਜੰਗਲ ਛੱਡ ਗਿਆ ਤਾਂ ਮੇਰੀ ਕਣਕ ਕੌਣ ਮੋੜੇਗਾ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਿਰਨ ਨੇ ਖੁਰ ਨਾਲ ਧਰਤੀ ਉੱਤੇ ਗੋਲ ਚੱਕਰ ਬਣਾਇਆ। ਫੇਰ ਬੜੇ ਮਾਣ ਨਾਲ ਸਾਹਮਣੇ ਵਾਲੀ ਪਹਾੜੀ ਵੱਲ ਇਸ਼ਾਰਾ ਕੀਤਾ।"
+    },
+    "s3-2": {
+      "speaker": "stag",
+      "actor": "stag",
+      "pa": "ਮੇਰੇ ਇੱਕ ਮਿੱਤਰ ਨੇ ਜ਼ਿੰਮਾ ਲਿਆ ਏ। ਜੇ ਮੈਂ ਨਾ ਮੁੜਿਆ ਤਾਂ ਉਹ ਤੇਰਾ ਕੁੱਪਾ ਭਰ ਦੇਵੇਗਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਹਾੜੀ ਪਿੱਛੋਂ ਬਘਿਆੜ ਨਿਕਲਿਆ। ਹਿਰਨ ਨੇ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਉਹਨੂੰ ਕੋਲ ਬੁਲਾਇਆ। ਭੇਡ ਨੇ ਝੱਟ ਆਪਣੇ ਦਾਣੇ ਢਕ ਲਏ।"
+    },
+    "s4-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਹਾਂ ਜੀ ਹਾਂ! ਮੈਂ ਇਹਦੀ ਜ਼ਾਮਨੀ ਭਰਦਾ ਹਾਂ। ਹੁਣ ਤਾਂ ਕੁੱਪਾ ਭਰ ਕੇ ਦੇ ਦਿਓ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੇਡ ਨੂੰ ਪਿਛਲੇ ਸਾਲ ਦੀ ਗੱਲ ਯਾਦ ਆਈ। ਬਘਿਆੜ ਉਹਦੀ ਬੋਰੀ ਲੈ ਗਿਆ ਸੀ ਤੇ ਅੱਜ ਤੱਕ ਨਹੀਂ ਸੀ ਮੋੜੀ।"
+    },
+    "s5-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਤੇਰੇ ਪਿੱਛੇ ਮੈਂ ਦੌੜ ਨਹੀਂ ਸਕਦੀ ਤੇ ਤੇਰੇ ਮਿੱਤਰ ਨੇ ਤਾਂ ਆਪਣਾ ਉਧਾਰ ਵੀ ਨਹੀਂ ਮੋੜਿਆ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਿਰਨ ਖਾਲੀ ਕੁੱਪਾ ਲੈ ਕੇ ਮੁੜ ਗਿਆ। ਭੇਡ ਨੇ ਭੜੋਲਾ ਬੰਦ ਕਰ ਦਿੱਤਾ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਜ਼ਾਮਨੀ ਉਹਦੀ ਮੰਨੋ ਜਿਹੜਾ ਆਪ ਆਪਣੀ ਗੱਲ ਦਾ ਪੱਕਾ ਹੋਵੇ।"
+    }
+  }
+}

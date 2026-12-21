@@ -6,7 +6,7 @@
     "url": "https://read.gov/aesop/001.html",
     "scope": "146 entries in the Library of Congress online contents; one defined baseline, not every fable attributed to Aesop in every edition."
   },
-  "nextMission": "097",
+  "nextMission": "117",
   "selectionRule": "On 'next one', select the pending entry with the lowest queueOrder. Never choose an excluded, hold, in-progress or produced entry. Check source plot and aliases against full current catalogue and removed history before starting. Reserve the entry as in-progress with its mission number before generating assets. Change to produced only when the mission and catalogue are committed; track narration/review separately. If rejected, record excluded and reason, reuse mission number only after removing the old files. Keep queue order and stable IDs; do not insert or reorder pending entries without explicit owner instruction.",
   "productionStandard": "Approximately 50% cinema and 50% book view by playback time; expressive native Umto animation and motivated cinematic movements in both. Child-friendly Punjabi narration and word highlights. Do not equate produced with reviewed/approved or audio complete.",
   "entries": [
@@ -196,9 +196,11 @@
       "id": "loc-022",
       "title": "The Wolf in Sheep's Clothing",
       "sourceUrl": "https://read.gov/aesop/022.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 46,
-      "mission": "102"
+      "mission": "102",
+      "existingTitle": "The Wolf in Sheep's Clothing",
+      "productionReview": "To review"
     },
     {
       "id": "loc-023",
@@ -408,25 +410,31 @@
       "id": "loc-047",
       "title": "The Lion and the Ass",
       "sourceUrl": "https://read.gov/aesop/047.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 47,
-      "mission": "103"
+      "mission": "103",
+      "existingTitle": "The Lion and the Ass",
+      "productionReview": "To review"
     },
     {
       "id": "loc-048",
       "title": "The Frogs Who Wished for a King",
       "sourceUrl": "https://read.gov/aesop/048.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 48,
-      "mission": "104"
+      "mission": "104",
+      "existingTitle": "The Frogs Who Wished for a King",
+      "productionReview": "To review"
     },
     {
       "id": "loc-049",
       "title": "The Wolf and His Shadow",
       "sourceUrl": "https://read.gov/aesop/049.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 49,
-      "mission": "105"
+      "mission": "105",
+      "existingTitle": "The Wolf and His Shadow",
+      "productionReview": "To review"
     },
     {
       "id": "loc-050",
@@ -603,17 +611,21 @@
       "id": "loc-069",
       "title": "The Mice and the Weasels",
       "sourceUrl": "https://read.gov/aesop/069.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 50,
-      "mission": "106"
+      "mission": "106",
+      "existingTitle": "The Mice and the Weasels",
+      "productionReview": "To review"
     },
     {
       "id": "loc-070",
       "title": "The Wolf and the Lean Dog",
       "sourceUrl": "https://read.gov/aesop/070.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 51,
-      "mission": "107"
+      "mission": "107",
+      "existingTitle": "The Wolf and the Lean Dog",
+      "productionReview": "To review"
     },
     {
       "id": "loc-071",
@@ -626,9 +638,11 @@
       "id": "loc-072",
       "title": "The Dog and His Master's Dinner",
       "sourceUrl": "https://read.gov/aesop/072.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 52,
-      "mission": "108"
+      "mission": "108",
+      "existingTitle": "The Dog and His Master's Dinner",
+      "productionReview": "To review"
     },
     {
       "id": "loc-073",
@@ -660,9 +674,11 @@
       "id": "loc-075",
       "title": "The Wolf and the Ass",
       "sourceUrl": "https://read.gov/aesop/075.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 53,
-      "mission": "109"
+      "mission": "109",
+      "existingTitle": "The Wolf and the Ass",
+      "productionReview": "To review"
     },
     {
       "id": "loc-076",
@@ -678,17 +694,21 @@
       "id": "loc-077",
       "title": "The Dogs and the Fox",
       "sourceUrl": "https://read.gov/aesop/077.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 54,
-      "mission": "110"
+      "mission": "110",
+      "existingTitle": "The Dogs and the Fox",
+      "productionReview": "To review"
     },
     {
       "id": "loc-078",
       "title": "The Dogs and the Hides",
       "sourceUrl": "https://read.gov/aesop/078.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 55,
-      "mission": "111"
+      "mission": "111",
+      "existingTitle": "The Dogs and the Hides",
+      "productionReview": "To review"
     },
     {
       "id": "loc-079",
@@ -863,9 +883,11 @@
       "id": "loc-098",
       "title": "The Cat and the Birds",
       "sourceUrl": "https://read.gov/aesop/098.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 56,
-      "mission": "112"
+      "mission": "112",
+      "existingTitle": "The Cat and the Birds",
+      "productionReview": "To review"
     },
     {
       "id": "loc-099",
@@ -1026,9 +1048,11 @@
       "id": "loc-116",
       "title": "The Quack Toad",
       "sourceUrl": "https://read.gov/aesop/116.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 57,
-      "mission": "113"
+      "mission": "113",
+      "existingTitle": "The Quack Toad",
+      "productionReview": "To review"
     },
     {
       "id": "loc-117",
@@ -1055,9 +1079,11 @@
       "id": "loc-119",
       "title": "The Rose and the Butterfly",
       "sourceUrl": "https://read.gov/aesop/119.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 41,
-      "mission": "097"
+      "mission": "097",
+      "existingTitle": "The Rose and the Butterfly",
+      "productionReview": "To review"
     },
     {
       "id": "loc-120",
@@ -1081,17 +1107,21 @@
       "id": "loc-122",
       "title": "The Old Lion",
       "sourceUrl": "https://read.gov/aesop/122.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 58,
-      "mission": "114"
+      "mission": "114",
+      "existingTitle": "The Old Lion",
+      "productionReview": "To review"
     },
     {
       "id": "loc-123",
       "title": "The Fox and the Pheasants",
       "sourceUrl": "https://read.gov/aesop/123.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 43,
-      "mission": "099"
+      "mission": "099",
+      "existingTitle": "The Fox and the Pheasants",
+      "productionReview": "To review"
     },
     {
       "id": "loc-124",
@@ -1114,9 +1144,11 @@
       "id": "loc-126",
       "title": "The Fox and the Monkey",
       "sourceUrl": "https://read.gov/aesop/126.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 44,
-      "mission": "100"
+      "mission": "100",
+      "existingTitle": "The Fox and the Monkey",
+      "productionReview": "To review"
     },
     {
       "id": "loc-127",
@@ -1142,17 +1174,21 @@
       "id": "loc-129",
       "title": "The Stag, the Sheep, and the Wolf",
       "sourceUrl": "https://read.gov/aesop/129.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 59,
-      "mission": "115"
+      "mission": "115",
+      "existingTitle": "The Stag, the Sheep, and the Wolf",
+      "productionReview": "To review"
     },
     {
       "id": "loc-130",
       "title": "The Animals and the Plague",
       "sourceUrl": "https://read.gov/aesop/130.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 60,
-      "mission": "116"
+      "mission": "116",
+      "existingTitle": "The Animals and the Plague",
+      "productionReview": "To review"
     },
     {
       "id": "loc-131",
@@ -1185,9 +1221,11 @@
       "id": "loc-134",
       "title": "The Cat and the Old Rat",
       "sourceUrl": "https://read.gov/aesop/134.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 45,
-      "mission": "101"
+      "mission": "101",
+      "existingTitle": "The Cat and the Old Rat",
+      "productionReview": "To review"
     },
     {
       "id": "loc-135",
@@ -1292,9 +1330,11 @@
       "id": "loc-147",
       "title": "The Fighting Cocks and the Eagle",
       "sourceUrl": "https://read.gov/aesop/147.html",
-      "status": "in-progress",
+      "status": "produced",
       "queueOrder": 42,
-      "mission": "098"
+      "mission": "098",
+      "existingTitle": "The Fighting Cocks and the Eagle",
+      "productionReview": "To review"
     }
   ],
   "otherCreated": [

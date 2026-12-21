@@ -1,0 +1,180 @@
+{
+  "mission": 99,
+  "title": "ਲੂੰਬੜੀ ਤੇ ਤਿੱਤਰ",
+  "englishTitle": "The Fox and the Pheasants",
+  "score": "orchard",
+  "source": {
+    "title": "The Fox and the Pheasants",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/123.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "rooster": "Pheasant",
+    "fox": "Fox",
+    "sparrow": "Friend"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Moonlit roost",
+      "review": "Check framing and movement during moonlit roost.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Fox dance",
+      "review": "Check framing and movement during fox dance.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Tumble",
+      "review": "Check framing and movement during tumble.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Wobble",
+      "review": "Check framing and movement during wobble.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Dive to safety",
+      "review": "Check framing and movement during dive to safety.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Look away",
+      "review": "Check framing and movement during look away.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਖ਼ਤਰੇ ਉੱਤੇ ਨਜ਼ਰ ਰੱਖੋ ਪਰ ਆਪਣੀ ਸੁਰੱਖਿਆ ਦਾ ਧਿਆਨ ਪਹਿਲਾਂ ਰੱਖੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਚਾਨਣੀ ਰਾਤ ਸੀ। ਦੋ ਤਿੱਤਰ ਇੱਕ ਉੱਚੇ ਰੁੱਖ ਦੀ ਟਾਹਣੀ ਉੱਤੇ ਪੰਜੇ ਜਮਾ ਕੇ ਸੌਣ ਦੀ ਤਿਆਰੀ ਕਰ ਰਹੇ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "rooster",
+      "actor": "pheasant",
+      "pa": "ਅੱਜ ਤਾਂ ਚੰਦ ਦੀ ਰੌਸ਼ਨੀ ਵਿੱਚ ਹੇਠਾਂ ਡਿੱਗਿਆ ਇੱਕ ਇੱਕ ਪੱਤਾ ਵੀ ਦਿਸਦਾ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਇੱਕ ਲੂੰਬੜੀ ਨਿਕਲੀ। ਉਹਨੇ ਉੱਪਰ ਤੱਕਿਆ। ਟਾਹਣੀ ਉਹਦੀ ਛਾਲ ਤੋਂ ਕਿਤੇ ਉੱਚੀ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਮੇਰੇ ਪੰਜੇ ਉੱਥੇ ਨਹੀਂ ਪਹੁੰਚਦੇ ਤਾਂ ਕੀ ਹੋਇਆ? ਵੇਖਦੀ ਹਾਂ ਇਹਨਾਂ ਦੀ ਨਜ਼ਰ ਕਿੱਥੇ ਤੱਕ ਜਾਂਦੀ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹ ਚਾਨਣ ਵਿੱਚ ਆ ਕੇ ਨੱਚਣ ਲੱਗੀ। ਕਦੇ ਸੱਜੇ ਛਾਲ ਮਾਰੇ ਕਦੇ ਖੱਬੇ। ਪੂਛ ਹਵਾ ਵਿੱਚ ਲਹਿਰਾਏ।"
+    },
+    "s3-2": {
+      "speaker": "sparrow",
+      "actor": "friend",
+      "pa": "ਵੇਖ ਵੇਖ! ਹੁਣ ਤਾਂ ਇਹ ਪਿਛਲੇ ਪੈਰਾਂ ਉੱਤੇ ਖੜ੍ਹ ਕੇ ਸਾਡੇ ਵੱਲ ਤੱਕ ਰਹੀ ਏ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਚਾਨਕ ਲੂੰਬੜੀ ਧੜੰਮ ਕਰ ਕੇ ਡਿੱਗ ਪਈ। ਤਿੱਤਰ ਹੋਰ ਝੁਕੇ ਤਾਂ ਉਹ ਝੱਟ ਉੱਠ ਕੇ ਫੇਰ ਘੁੰਮਣ ਲੱਗੀ।"
+    },
+    "s4-2": {
+      "speaker": "rooster",
+      "actor": "pheasant",
+      "pa": "ਮੇਰਾ ਤਾਂ ਸਿਰ ਘੁੰਮਣ ਲੱਗ ਪਿਆ ਏ। ਮੈਨੂੰ ਟਾਹਣੀ ਵੀ ਹਿੱਲਦੀ ਦਿਸਦੀ ਏ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਤਿੱਤਰ ਦਾ ਪੰਜਾ ਤਿਲਕ ਗਿਆ। ਹੇਠਾਂ ਲੂੰਬੜੀ ਨੇ ਮੂੰਹ ਖੋਲ੍ਹਿਆ। ਦੂਜੇ ਤਿੱਤਰ ਨੇ ਉੱਚੀ ਆਵਾਜ਼ ਮਾਰੀ।"
+    },
+    "s5-2": {
+      "speaker": "sparrow",
+      "actor": "friend",
+      "pa": "ਖੰਭ ਖੋਲ੍ਹ! ਉਹਦੀ ਪੂਛ ਵੱਲ ਵੇਖਣਾ ਛੱਡ ਤੇ ਸਾਹਮਣੇ ਵਾਲੇ ਰੁੱਖ ਵੱਲ ਉੱਡ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੋਵੇਂ ਅਗਲੀ ਟਾਹਣੀ ਉੱਤੇ ਜਾ ਬੈਠੇ। ਹੁਣ ਲੂੰਬੜੀ ਇਕੱਲੀ ਹੀ ਨੱਚ ਰਹੀ ਸੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਖ਼ਤਰੇ ਉੱਤੇ ਨਜ਼ਰ ਰੱਖੋ ਪਰ ਆਪਣੀ ਸੁਰੱਖਿਆ ਦਾ ਧਿਆਨ ਪਹਿਲਾਂ ਰੱਖੋ।"
+    }
+  }
+}

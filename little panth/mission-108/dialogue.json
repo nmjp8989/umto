@@ -1,0 +1,179 @@
+{
+  "mission": 108,
+  "title": "ਕੁੱਤਾ ਤੇ ਮਾਲਕ ਦੀ ਰੋਟੀ",
+  "englishTitle": "The Dog and His Master's Dinner",
+  "score": "orchard",
+  "source": {
+    "title": "The Dog and His Master's Dinner",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/072.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "dog": "Dog",
+    "camel": "Guard"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Packed basket",
+      "review": "Check framing and movement during packed basket.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Faithful delivery",
+      "review": "Check framing and movement during faithful delivery.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Pack surrounds",
+      "review": "Check framing and movement during pack surrounds.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Taunts",
+      "review": "Check framing and movement during taunts.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Basket spills",
+      "review": "Check framing and movement during basket spills.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Empty basket",
+      "review": "Check framing and movement during empty basket.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਜਦੋਂ ਕੋਈ ਗ਼ਲਤ ਕੰਮ ਲਈ ਉਕਸਾਵੇ ਤਾਂ ਬਹਿਸ ਛੱਡ ਕੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਵੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਹਰ ਦੁਪਹਿਰ ਘਰੋਂ ਖੇਤ ਵਿੱਚ ਰੋਟੀ ਜਾਂਦੀ ਸੀ। ਜਾਣਦੇ ਓ ਕੌਣ ਲੈ ਕੇ ਜਾਂਦਾ ਸੀ? ਘਰ ਦਾ ਕੁੱਤਾ!"
+    },
+    "s1-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਟੋਕਰੀ ਦਾ ਹੱਥਾ ਮੇਰੇ ਦੰਦਾਂ ਵਿੱਚ ਬਿਲਕੁਲ ਠੀਕ ਆਉਂਦਾ ਏ। ਵੇਖੋ ਇੱਕ ਬੂੰਦ ਵੀ ਨਹੀਂ ਡੁੱਲ੍ਹਦੀ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗਰਮ ਰੋਟੀਆਂ ਤੇ ਸਬਜ਼ੀ ਦੀ ਮਹਿਕ ਉਹਦੇ ਨੱਕ ਤੱਕ ਪਹੁੰਚਦੀ। ਪਰ ਉਹ ਹਮੇਸ਼ਾ ਟੋਕਰੀ ਸਿੱਧੀ ਮਾਲਕ ਕੋਲ ਪਹੁੰਚਾਉਂਦਾ।"
+    },
+    "s2-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਮੇਰੇ ਲਈ ਘਰ ਵਿੱਚ ਵੱਖਰੀ ਰੋਟੀ ਰੱਖੀ ਏ। ਇਹ ਤਾਂ ਖੇਤ ਵਿੱਚ ਕੰਮ ਕਰਦਿਆਂ ਲਈ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਗਲੀ ਦੇ ਕੁੱਤਿਆਂ ਨੇ ਇਹ ਗੱਲ ਵੇਖ ਲਈ। ਅਗਲੇ ਦਿਨ ਉਹ ਸਾਰੇ ਮੋੜ ਉੱਤੇ ਇਕੱਠੇ ਹੋ ਕੇ ਖੜ੍ਹ ਗਏ।"
+    },
+    "s3-2": {
+      "speaker": "camel",
+      "actor": "guard",
+      "pa": "ਰੋਜ਼ ਏਨੀ ਦੂਰ ਭਾਰ ਚੁੱਕ ਕੇ ਜਾਂਦਾ ਏਂ। ਕਦੇ ਆਪਣੀ ਮਿਹਨਤ ਦਾ ਹਿੱਸਾ ਵੀ ਲੈ ਲਿਆ ਕਰ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਤੇ ਨੇ ਪਹਿਲਾਂ ਤਾਂ ਕਦਮ ਤੇਜ਼ ਕਰ ਲਏ। ਫੇਰ ਸੋਚਿਆ ਇਹਨਾਂ ਨੂੰ ਜਵਾਬ ਦੇ ਕੇ ਹੀ ਅੱਗੇ ਜਾਵਾਂਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "camel",
+      "actor": "guard",
+      "pa": "ਬੱਸ ਇੱਕ ਬੁਰਕੀ ਦੀ ਗੱਲ ਏ। ਐਨੀਆਂ ਰੋਟੀਆਂ ਵਿੱਚੋਂ ਕਿਹੜਾ ਕੋਈ ਗਿਣ ਕੇ ਵੇਖੇਗਾ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜਵਾਬ ਦੇਣ ਲਈ ਕੁੱਤੇ ਨੇ ਟੋਕਰੀ ਥੱਲੇ ਰੱਖ ਦਿੱਤੀ। ਢੱਕਣ ਖੁੱਲ੍ਹਿਆ। ਦੂਜਿਆਂ ਤੋਂ ਪਹਿਲਾਂ ਉਹਨੇ ਆਪ ਹੀ ਰੋਟੀ ਚੁੱਕ ਲਈ।"
+    },
+    "s5-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਆਹ ਇੱਕ ਮੇਰੀ! ਬਾਕੀ ਤੁਸੀਂ ਵੰਡ ਲਓ। ਹਾਏ ਰੱਬਾ! ਹੁਣ ਮੈਂ ਖੇਤ ਵਿੱਚ ਕੀ ਲੈ ਕੇ ਜਾਵਾਂਗਾ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖਾਲੀ ਟੋਕਰੀ ਚੁੱਕਦਿਆਂ ਉਹਨੂੰ ਆਪਣੀ ਗ਼ਲਤੀ ਸਮਝ ਆ ਗਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਜਦੋਂ ਕੋਈ ਗ਼ਲਤ ਕੰਮ ਲਈ ਉਕਸਾਵੇ ਤਾਂ ਬਹਿਸ ਛੱਡ ਕੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਵੋ।"
+    }
+  }
+}

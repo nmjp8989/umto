@@ -1,0 +1,180 @@
+{
+  "mission": 112,
+  "title": "ਬਿੱਲੀ ਤੇ ਪੰਛੀ",
+  "englishTitle": "The Cat and the Birds",
+  "score": "orchard",
+  "source": {
+    "title": "The Cat and the Birds",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/098.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "swallow": "Lark",
+    "cat": "Cat",
+    "sparrow": "Friend"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Sick birds",
+      "review": "Check framing and movement during sick birds.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Cat listens",
+      "review": "Check framing and movement during cat listens.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Glasses and bag",
+      "review": "Check framing and movement during glasses and bag.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Door knock",
+      "review": "Check framing and movement during door knock.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Claws seen",
+      "review": "Check framing and movement during claws seen.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Door shut",
+      "review": "Check framing and movement during door shut.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਭੇਸ ਵੇਖ ਕੇ ਭਰੋਸਾ ਨਾ ਕਰੋ। ਮਦਦ ਕਰਨ ਵਾਲੇ ਦੀ ਪਛਾਣ ਜ਼ਰੂਰ ਕਰੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਰੁੱਖ ਉੱਤੇ ਲੱਕੜ ਦਾ ਨਿੱਕਾ ਜਿਹਾ ਘਰ ਸੀ। ਅੰਦਰ ਦੋ ਪੰਛੀ ਬੈਠੇ ਸਨ। ਅੱਜ ਉਹਨਾਂ ਦਾ ਗਾਉਣ ਨੂੰ ਜੀਅ ਨਹੀਂ ਕਰਦਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "swallow",
+      "actor": "lark",
+      "pa": "ਮੇਰਾ ਗਲ਼ਾ ਅੱਜ ਬੜਾ ਦੁਖਦਾ ਏ। ਕਾਸ਼ ਕੋਈ ਚੰਗਾ ਵੈਦ ਸਾਡੇ ਘਰ ਆ ਜਾਂਦਾ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਰੁੱਖ ਹੇਠੋਂ ਲੰਘਦੀ ਬਿੱਲੀ ਨੇ ਇਹ ਗੱਲ ਸੁਣ ਲਈ। ਉਹਨੇ ਉੱਪਰ ਵੇਖਿਆ। ਬੂਹਾ ਅੰਦਰੋਂ ਬੰਦ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਜੇ ਮੈਂ ਬਿੱਲੀ ਬਣ ਕੇ ਜਾਵਾਂਗੀ ਤਾਂ ਇਹ ਬੂਹਾ ਨਹੀਂ ਖੋਲ੍ਹਣਗੇ। ਅੱਜ ਮੈਂ ਵੈਦ ਬਣ ਕੇ ਜਾਂਦੀ ਹਾਂ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਿੱਲੀ ਨੇ ਗੋਲ ਐਨਕਾਂ ਲਾਈਆਂ। ਇੱਕ ਪੁਰਾਣਾ ਬਸਤਾ ਲੱਭਿਆ। ਉਹਦੇ ਵਿੱਚ ਖਾਲੀ ਸ਼ੀਸ਼ੀਆਂ ਪਾ ਕੇ ਘਰ ਵੱਲ ਤੁਰ ਪਈ।"
+    },
+    "s3-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਹੌਲੀ ਤੁਰਾਂਗੀ। ਅਸਲੀ ਵੈਦ ਭਲਾ ਪੰਛੀ ਵੇਖ ਕੇ ਛਾਲਾਂ ਥੋੜ੍ਹਾ ਮਾਰਦੇ ਨੇ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਠੱਕ ਠੱਕ! ਪੰਛੀਆਂ ਨੇ ਝੀਥ ਵਿੱਚੋਂ ਬਾਹਰ ਤੱਕਿਆ। ਐਨਕਾਂ ਪਿੱਛੇ ਦੋ ਚਮਕਦੀਆਂ ਅੱਖਾਂ ਉਹਨਾਂ ਵੱਲ ਹੀ ਵੇਖ ਰਹੀਆਂ ਸਨ।"
+    },
+    "s4-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਬੱਚਿਓ ਬੂਹਾ ਖੋਲ੍ਹੋ। ਮੈਨੂੰ ਸੁਨੇਹਾ ਮਿਲਿਆ ਸੀ ਕਿ ਤੁਹਾਨੂੰ ਦਵਾਈ ਚਾਹੀਦੀ ਏ। ਹੁਣ ਕਿਵੇਂ ਓ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਪੰਛੀ ਨੇ ਵੇਖਿਆ। ਬਿੱਲੀ ਦੇ ਤਿੱਖੇ ਨਹੁੰ ਬਾਹਰ ਨਿਕਲੇ ਹੋਏ ਸਨ। ਉਹਨੇ ਸਾਥੀ ਨੂੰ ਕੂਹਣੀ ਮਾਰੀ।"
+    },
+    "s5-2": {
+      "speaker": "sparrow",
+      "actor": "friend",
+      "pa": "ਵੈਦ ਜੀ ਅਸੀਂ ਹੁਣ ਅੱਗੇ ਨਾਲੋਂ ਠੀਕ ਹਾਂ। ਜੇ ਤੁਸੀਂ ਦੂਰ ਰਹੋ ਤਾਂ ਹੋਰ ਵੀ ਠੀਕ ਰਹਾਂਗੇ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖਿੜਕੀ ਬੰਦ ਹੋ ਗਈ। ਬਿੱਲੀ ਆਪਣਾ ਬਸਤਾ ਚੁੱਕ ਕੇ ਮੁੜ ਗਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਭੇਸ ਵੇਖ ਕੇ ਭਰੋਸਾ ਨਾ ਕਰੋ। ਮਦਦ ਕਰਨ ਵਾਲੇ ਦੀ ਪਛਾਣ ਜ਼ਰੂਰ ਕਰੋ।"
+    }
+  }
+}

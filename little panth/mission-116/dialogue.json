@@ -1,0 +1,180 @@
+{
+  "mission": 116,
+  "title": "ਜੰਗਲ ਵਿੱਚ ਬਿਮਾਰੀ",
+  "englishTitle": "The Animals and the Plague",
+  "score": "orchard",
+  "source": {
+    "title": "The Animals and the Plague",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/130.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "donkey": "Donkey",
+    "host": "Lion",
+    "fox": "Fox"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Sick valley",
+      "review": "Check framing and movement during sick valley.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Council",
+      "review": "Check framing and movement during council.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Lion confession",
+      "review": "Check framing and movement during lion confession.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Fox excuses",
+      "review": "Check framing and movement during fox excuses.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Grass evidence",
+      "review": "Check framing and movement during grass evidence.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Scales tip",
+      "review": "Check framing and movement during scales tip.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਇਨਸਾਫ਼ ਲਈ ਸਭ ਨੂੰ ਇੱਕੋ ਤੱਕੜੀ ਵਿੱਚ ਤੋਲੋ। ਤਕੜਿਆਂ ਦਾ ਦੋਸ਼ ਕਮਜ਼ੋਰ ਉੱਤੇ ਨਾ ਲਾਓ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜੰਗਲ ਵਿੱਚ ਬਿਮਾਰੀ ਫੈਲ ਗਈ। ਜਾਨਵਰ ਰੁੱਖਾਂ ਹੇਠਾਂ ਪਏ ਸਨ।"
+    },
+    "s1-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਘਾਹ ਵੀ ਉਵੇਂ ਪਿਆ ਏ ਤੇ ਪਾਣੀ ਵੀ। ਅੱਜ ਤਾਂ ਕਿਸੇ ਦਾ ਖਾਣ ਨੂੰ ਜੀਅ ਨਹੀਂ ਕਰਦਾ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਨੇ ਸਭਾ ਸੱਦੀ। ਉਹਨੂੰ ਲੱਗਦਾ ਸੀ ਕਿ ਜ਼ਰੂਰ ਕਿਸੇ ਨੇ ਕੋਈ ਮਾੜਾ ਕੰਮ ਕੀਤਾ ਸੀ ਜਿਸ ਕਰਕੇ ਇਹ ਮੁਸੀਬਤ ਆਈ।"
+    },
+    "s2-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਆਪੋ ਆਪਣੀ ਗ਼ਲਤੀ ਦੱਸੋ। ਪਹਿਲਾਂ ਮੈਂ ਦੱਸਦਾ ਹਾਂ। ਮੈਂ ਕਈ ਵਾਰ ਬੇਕਸੂਰ ਭੇਡਾਂ ਦਾ ਸ਼ਿਕਾਰ ਕੀਤਾ ਏ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਦੀ ਗੱਲ ਅਜੇ ਮੁੱਕੀ ਵੀ ਨਹੀਂ ਸੀ ਕਿ ਲੂੰਬੜੀ ਅੱਗੇ ਆ ਗਈ। ਉਹਨੇ ਸਿਰ ਨਿਵਾਇਆ।"
+    },
+    "s3-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਮਹਾਰਾਜ ਤੁਹਾਡੀ ਕਾਹਦੀ ਗ਼ਲਤੀ? ਤੁਸੀਂ ਤਾਂ ਸਾਡੇ ਰਾਜੇ ਓ! ਤੁਹਾਨੂੰ ਭਲਾ ਕੌਣ ਦੋਸ਼ ਦੇ ਸਕਦਾ ਏ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਦੀ ਵਾਰੀ ਆਈ ਤਾਂ ਉਹਦੀਆਂ ਵੱਡੀਆਂ ਗ਼ਲਤੀਆਂ ਵੀ ਮਾਫ਼ ਹੋ ਗਈਆਂ। ਹੁਣ ਖੋਤਾ ਹੌਲੀ ਜਿਹੀ ਅੱਗੇ ਆਇਆ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਇੱਕ ਦਿਨ ਮੈਨੂੰ ਬੜੀ ਭੁੱਖ ਲੱਗੀ ਸੀ। ਮੈਂ ਕਿਸੇ ਦੇ ਖੇਤ ਵਿੱਚੋਂ ਬਿਨਾਂ ਪੁੱਛਿਆਂ ਥੋੜ੍ਹਾ ਘਾਹ ਖਾ ਲਿਆ ਸੀ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਾਰੇ ਇਕੱਠੇ ਰੌਲਾ ਪਾਉਣ ਲੱਗੇ। ਬਘਿਆੜ ਨੇ ਖੋਤੇ ਨੂੰ ਦੋਸ਼ੀ ਠਹਿਰਾ ਦਿੱਤਾ। ਖੋਤੇ ਦੀ ਗੱਲ ਸੁਣਨ ਲਈ ਕੋਈ ਤਿਆਰ ਨਹੀਂ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਮੇਰੀ ਇੱਕ ਬੁਰਕੀ ਦਾ ਏਨਾ ਵੱਡਾ ਦੋਸ਼? ਤੇ ਤਕੜਿਆਂ ਲਈ ਤੁਹਾਡਾ ਤਰਾਜੂ ਹੋਰ ਏ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕਿਸੇ ਕੋਲ ਸਬੂਤ ਨਹੀਂ ਸੀ ਕਿ ਬਿਮਾਰੀ ਖੋਤੇ ਕਰਕੇ ਫੈਲੀ ਸੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਇਨਸਾਫ਼ ਲਈ ਸਭ ਨੂੰ ਇੱਕੋ ਤੱਕੜੀ ਵਿੱਚ ਤੋਲੋ। ਤਕੜਿਆਂ ਦਾ ਦੋਸ਼ ਕਮਜ਼ੋਰ ਉੱਤੇ ਨਾ ਲਾਓ।"
+    }
+  }
+}

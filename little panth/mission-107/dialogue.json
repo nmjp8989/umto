@@ -1,0 +1,179 @@
+{
+  "mission": 107,
+  "title": "ਬਘਿਆੜ ਤੇ ਦੁਬਲਾ ਕੁੱਤਾ",
+  "englishTitle": "The Wolf and the Lean Dog",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Lean Dog",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/070.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "wolf": "Wolf",
+    "dog": "Dog"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Road encounter",
+      "review": "Check framing and movement during road encounter.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Feast promise",
+      "review": "Check framing and movement during feast promise.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Parting",
+      "review": "Check framing and movement during parting.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Return",
+      "review": "Check framing and movement during return.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Gate guardian",
+      "review": "Check framing and movement during gate guardian.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Flight",
+      "review": "Check framing and movement during flight.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਵਾਅਦੇ ਉੱਤੇ ਭਰੋਸਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਵਾਅਦਾ ਕਰਨ ਵਾਲੇ ਦਾ ਕੀ ਫ਼ਾਇਦਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਦੁਬਲਾ ਕੁੱਤਾ ਘਰ ਮੁੜ ਰਿਹਾ ਸੀ। ਅੱਗੋਂ ਭੁੱਖੇ ਬਘਿਆੜ ਨੇ ਉਹਦਾ ਰਾਹ ਰੋਕ ਲਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਬੜੀ ਦੇਰ ਬਾਅਦ ਕੋਈ ਲੱਭਿਆ ਏ। ਤੇਰੇ ਪਿੰਡ ਦੀ ਰੋਟੀ ਨਾਲੋਂ ਅੱਜ ਮੇਰੀ ਰੋਟੀ ਪਹਿਲਾਂ ਤਿਆਰ ਹੋਵੇਗੀ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਤੇ ਨੇ ਪਿੱਛੇ ਹਟ ਕੇ ਆਪਣੇ ਪਤਲੇ ਜਿਹੇ ਢਿੱਡ ਵੱਲ ਵੇਖਿਆ। ਫੇਰ ਉਹਨੇ ਬੜੀ ਨਰਮੀ ਨਾਲ ਗੱਲ ਸ਼ੁਰੂ ਕੀਤੀ।"
+    },
+    "s2-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਮੇਰੀਆਂ ਤਾਂ ਪਸਲੀਆਂ ਵੀ ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ ਨੇ। ਅੱਜ ਮੈਨੂੰ ਖਾ ਕੇ ਤੁਹਾਡਾ ਕਿਹੜਾ ਢਿੱਡ ਭਰ ਜਾਣਾ ਏ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਤੇ ਨੇ ਦੱਸਿਆ ਕਿ ਕੁਝ ਦਿਨਾਂ ਨੂੰ ਉਹਦੇ ਮਾਲਕ ਦੀ ਧੀ ਦਾ ਵਿਆਹ ਸੀ। ਸਾਰੇ ਪਿੰਡ ਦੀ ਦਾਅਵਤ ਹੋਣੀ ਸੀ।"
+    },
+    "s3-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਮੈਨੂੰ ਵੀ ਰੱਜ ਕੇ ਖਾਣਾ ਮਿਲੇਗਾ। ਵਿਆਹ ਮਗਰੋਂ ਆਉਣਾ ਫੇਰ ਵੇਖਣਾ ਮੈਂ ਕਿੰਨਾ ਮੋਟਾ ਹੋ ਗਿਆ ਹੋਵਾਂਗਾ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਦੇ ਮੂੰਹ ਵਿੱਚ ਪਾਣੀ ਆ ਗਿਆ। ਉਹਨੇ ਕੁੱਤੇ ਨੂੰ ਜਾਣ ਦਿੱਤਾ। ਵਿਆਹ ਲੰਘਿਆ ਤਾਂ ਉਹ ਫੇਰ ਪਿੰਡ ਆਇਆ।"
+    },
+    "s4-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਲੈ ਬਈ ਮਿੱਤਰਾ! ਮੈਂ ਆਪਣੀ ਗੱਲ ਰੱਖੀ ਏ। ਹੁਣ ਤੂੰ ਵੀ ਵਾੜੇ ਵਿੱਚੋਂ ਬਾਹਰ ਆ ਜਾ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁੱਤਾ ਪੱਕੇ ਫਾਟਕ ਪਿੱਛੇ ਬੈਠਾ ਸੀ। ਉਹਨੇ ਅੰਦਰ ਵੱਲ ਮੂੰਹ ਕਰ ਕੇ ਵੱਡੇ ਰਾਖੇ ਕੁੱਤੇ ਨੂੰ ਸੱਦ ਲਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "dog",
+      "actor": "dog",
+      "pa": "ਇੱਕ ਮਿੰਟ ਖਲੋਣਾ ਜੀ! ਸਾਡਾ ਚੌਕੀਦਾਰ ਆ ਰਿਹਾ ਏ। ਉਹੀ ਤੁਹਾਡੇ ਲਈ ਫਾਟਕ ਖੋਲ੍ਹੇਗਾ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭਾਰੀ ਭੌਂਕ ਸੁਣਦਿਆਂ ਹੀ ਬਘਿਆੜ ਪਿੰਡੋਂ ਬਾਹਰ ਭੱਜ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਵਾਅਦੇ ਉੱਤੇ ਭਰੋਸਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਵਾਅਦਾ ਕਰਨ ਵਾਲੇ ਦਾ ਕੀ ਫ਼ਾਇਦਾ ਹੈ।"
+    }
+  }
+}

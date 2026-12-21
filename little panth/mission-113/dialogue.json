@@ -1,0 +1,180 @@
+{
+  "mission": 113,
+  "title": "ਨਕਲੀ ਵੈਦ",
+  "englishTitle": "The Quack Toad",
+  "score": "orchard",
+  "source": {
+    "title": "The Quack Toad",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/116.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "frog": "Toad",
+    "friend-mouse": "Rabbit",
+    "fox": "Fox"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Market stand",
+      "review": "Check framing and movement during market stand.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Magic bottle",
+      "review": "Check framing and movement during magic bottle.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Fox inspects",
+      "review": "Check framing and movement during fox inspects.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Challenge",
+      "review": "Check framing and movement during challenge.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Spill",
+      "review": "Check framing and movement during spill.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Sign lowered",
+      "review": "Check framing and movement during sign lowered.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਵੱਡੇ ਦਾਅਵਿਆਂ ਉੱਤੇ ਯਕੀਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਬੂਤ ਮੰਗੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਛੱਪੜ ਕੰਢੇ ਇੱਕ ਵੱਡੇ ਡੱਡੂ ਨੇ ਪੱਤੇ ਉੱਤੇ ਦੁਕਾਨ ਸਜਾਈ। ਸਾਹਮਣੇ ਰੰਗ ਬਰੰਗੀਆਂ ਸ਼ੀਸ਼ੀਆਂ ਰੱਖੀਆਂ ਤੇ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਹੋਕਾ ਦਿੱਤਾ।"
+    },
+    "s1-2": {
+      "speaker": "frog",
+      "actor": "toad",
+      "pa": "ਆਓ ਜੀ ਆਓ! ਜੰਗਲ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਵੈਦ ਆ ਗਿਆ! ਮੇਰੇ ਕੋਲ ਹਰ ਮਰਜ਼ ਦੀ ਦਵਾਈ ਏ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਖਰਗੋਸ਼ ਉੱਥੇ ਰੁਕ ਗਿਆ। ਡੱਡੂ ਨੇ ਹਰੀ ਸ਼ੀਸ਼ੀ ਚੁੱਕੀ ਤੇ ਹਿਲਾਈ। ਅੰਦਰ ਛੋਟੇ ਛੋਟੇ ਬੁਲਬੁਲੇ ਉੱਪਰ ਆਉਣ ਲੱਗੇ।"
+    },
+    "s2-2": {
+      "speaker": "friend-mouse",
+      "actor": "rabbit",
+      "pa": "ਇਹਦੇ ਵਿੱਚ ਕੀ ਪਾਇਆ ਏ ਜੀ? ਕਿਵੇਂ ਪਤਾ ਕਿ ਇਹ ਹਰ ਬਿਮਾਰੀ ਠੀਕ ਕਰ ਦੇਵੇਗੀ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਡੱਡੂ ਨੇ ਜਵਾਬ ਦੇਣ ਦੀ ਥਾਂ ਸ਼ੀਸ਼ੀ ਹੋਰ ਉੱਚੀ ਚੁੱਕ ਲਈ। ਇੰਨੇ ਨੂੰ ਲੂੰਬੜੀ ਵੀ ਉੱਥੇ ਆ ਪਹੁੰਚੀ।"
+    },
+    "s3-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਵੈਦ ਜੀ ਪਹਿਲਾਂ ਇਹ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕਿਹਦੇ ਕੋਲੋਂ ਸਿੱਖਿਆ ਏ? ਕੋਈ ਪੁਰਾਣਾ ਕੰਮ ਹੀ ਵਿਖਾ ਦਿਓ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਡੱਡੂ ਨੇ ਐਲਾਨ ਕੀਤਾ ਕਿ ਉਹਦੀ ਦਵਾਈ ਦੀ ਇੱਕ ਬੂੰਦ ਨਾਲ ਮੁਰਝਾਇਆ ਫੁੱਲ ਵੀ ਖਿੜ ਸਕਦਾ ਸੀ। ਲੂੰਬੜੀ ਮੁਸਕਰਾਈ।"
+    },
+    "s4-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਆਹ ਤੁਹਾਡੇ ਕੋਲ ਹੀ ਇੱਕ ਫੁੱਲ ਮੁਰਝਾਇਆ ਪਿਆ ਏ। ਚਲੋ ਸਾਡੇ ਸਾਹਮਣੇ ਇਹਨੂੰ ਖਿੜਾ ਕੇ ਵਿਖਾਓ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਡੱਡੂ ਨੇ ਇੱਕ ਬੂੰਦ ਪਾਈ। ਫੇਰ ਦੂਜੀ। ਹੌਲੀ ਹੌਲੀ ਸਾਰੀ ਸ਼ੀਸ਼ੀ ਖਾਲੀ ਹੋ ਗਈ। ਫੁੱਲ ਉਵੇਂ ਹੀ ਝੁਕਿਆ ਰਿਹਾ।"
+    },
+    "s5-2": {
+      "speaker": "frog",
+      "actor": "toad",
+      "pa": "ਸੱਚ ਦੱਸਾਂ ਤਾਂ ਇਹ ਛੱਪੜ ਦਾ ਪਾਣੀ ਏ। ਮੈਂ ਇਹਨੂੰ ਕਦੇ ਅਜ਼ਮਾ ਕੇ ਨਹੀਂ ਵੇਖਿਆ ਸੀ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਡੱਡੂ ਨੇ ਫੱਟੀ ਲਾਹ ਲਈ। ਖਰਗੋਸ਼ ਨੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਵੱਡੇ ਦਾਅਵਿਆਂ ਉੱਤੇ ਯਕੀਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਬੂਤ ਮੰਗੋ।"
+    }
+  }
+}

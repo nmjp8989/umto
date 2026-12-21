@@ -1,0 +1,179 @@
+{
+  "mission": 104,
+  "title": "ਡੱਡੂਆਂ ਨੂੰ ਰਾਜਾ ਚਾਹੀਦਾ ਸੀ",
+  "englishTitle": "The Frogs Who Wished for a King",
+  "score": "orchard",
+  "source": {
+    "title": "The Frogs Who Wished for a King",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/048.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "frog": "Frog",
+    "child-crab": "Small"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Pond choir",
+      "review": "Check framing and movement during pond choir.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Falling log",
+      "review": "Check framing and movement during falling log.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Splash",
+      "review": "Check framing and movement during splash.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Diving board",
+      "review": "Check framing and movement during diving board.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Crane strikes",
+      "review": "Check framing and movement during crane strikes.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Reed refuge",
+      "review": "Check framing and movement during reed refuge.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਬਦਲਾਅ ਮੰਗਣ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਤੁਹਾਡੇ ਕੋਲ ਕਿਹੜੀਆਂ ਚੰਗੀਆਂ ਚੀਜ਼ਾਂ ਪਹਿਲਾਂ ਹੀ ਹਨ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਛੱਪੜ ਵਿੱਚ ਡੱਡੂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਤੈਰਦੇ ਤੇ ਗਾਉਂਦੇ ਸਨ। ਇੱਕ ਦਿਨ ਉਹਨਾਂ ਨੂੰ ਵਿਹਲੇ ਬੈਠਿਆਂ ਨਵੀਂ ਗੱਲ ਸੁੱਝੀ।"
+    },
+    "s1-2": {
+      "speaker": "frog",
+      "actor": "frog",
+      "pa": "ਰੋਜ਼ ਉਹੀ ਟਰ ਟਰ! ਸਾਡਾ ਵੀ ਕੋਈ ਰਾਜਾ ਹੋਵੇ ਜਿਹੜਾ ਰੋਜ਼ ਨਵੇਂ ਹੁਕਮ ਸੁਣਾਵੇ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਾਰੇ ਡੱਡੂਆਂ ਨੇ ਅਸਮਾਨ ਵੱਲ ਮੂੰਹ ਕਰ ਕੇ ਰਾਜਾ ਮੰਗਿਆ। ਉੱਪਰੋਂ ਲੱਕੜ ਦਾ ਇੱਕ ਮੋਟਾ ਮੁੱਢ ਡਿੱਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "child-crab",
+      "actor": "small",
+      "pa": "ਬਚੋ ਬਚੋ! ਕਿੰਨਾ ਵੱਡਾ ਰਾਜਾ ਆਇਆ ਏ! ਮੈਂ ਤਾਂ ਕਾਨਿਆਂ ਪਿੱਛੇ ਲੁਕਣ ਚੱਲਿਆ ਹਾਂ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਛਪਾਕ ਦੀ ਆਵਾਜ਼ ਮਗਰੋਂ ਲਹਿਰਾਂ ਕਿਨਾਰੇ ਤੱਕ ਗਈਆਂ। ਮੁੱਢ ਚੁੱਪਚਾਪ ਪਾਣੀ ਉੱਤੇ ਤਰਦਾ ਰਿਹਾ। ਨਿੱਕਾ ਡੱਡੂ ਨੇੜੇ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "child-crab",
+      "actor": "small",
+      "pa": "ਮਹਾਰਾਜ ਜੀ! ਜੇ ਮੈਂ ਤੁਹਾਡੀ ਪਿੱਠ ਉੱਤੇ ਬੈਠ ਜਾਵਾਂ ਤਾਂ ਤੁਸੀਂ ਗੁੱਸਾ ਤਾਂ ਨਹੀਂ ਕਰੋਗੇ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜਵਾਬ ਨਾ ਆਇਆ। ਸਾਰੇ ਮੁੱਢ ਉੱਤੇ ਚੜ੍ਹ ਕੇ ਛਾਲਾਂ ਮਾਰਨ ਲੱਗੇ। ਛੇਤੀ ਹੀ ਉਹਨਾਂ ਦਾ ਮਨ ਫੇਰ ਉੱਕਤਾਉਣ ਲੱਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "frog",
+      "actor": "frog",
+      "pa": "ਇਹ ਕਿਹੋ ਜਿਹਾ ਰਾਜਾ ਏ? ਸਾਨੂੰ ਕੋਈ ਤੁਰਦਾ ਫਿਰਦਾ ਤੇ ਰੋਅਬ ਵਾਲਾ ਰਾਜਾ ਭੇਜੋ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇਸ ਵਾਰੀ ਇੱਕ ਲੰਮੀਆਂ ਲੱਤਾਂ ਵਾਲਾ ਸਾਰਸ ਆਇਆ। ਉਹਨੇ ਆਉਂਦਿਆਂ ਹੀ ਚੁੰਝ ਨਾਲ ਡੱਡੂ ਫੜਨੇ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੇ।"
+    },
+    "s5-2": {
+      "speaker": "child-crab",
+      "actor": "small",
+      "pa": "ਭੱਜੋ! ਇਹ ਤਾਂ ਸਾਨੂੰ ਹੀ ਖਾ ਜਾਵੇਗਾ! ਕਿੱਥੇ ਗਿਆ ਸਾਡਾ ਪਹਿਲਾ ਰਾਜਾ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਾਰੇ ਕਾਨਿਆਂ ਵਿੱਚ ਲੁਕ ਕੇ ਪੁਰਾਣੇ ਸੁਖ ਦੇ ਦਿਨ ਯਾਦ ਕਰਨ ਲੱਗੇ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਬਦਲਾਅ ਮੰਗਣ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਤੁਹਾਡੇ ਕੋਲ ਕਿਹੜੀਆਂ ਚੰਗੀਆਂ ਚੀਜ਼ਾਂ ਪਹਿਲਾਂ ਹੀ ਹਨ।"
+    }
+  }
+}

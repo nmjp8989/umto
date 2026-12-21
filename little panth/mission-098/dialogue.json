@@ -1,0 +1,179 @@
+{
+  "mission": 98,
+  "title": "ਦੋ ਲੜਾਕੇ ਕੁੱਕੜ ਤੇ ਉਕਾਬ",
+  "englishTitle": "The Fighting Cocks and the Eagle",
+  "score": "orchard",
+  "source": {
+    "title": "The Fighting Cocks and the Eagle",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/147.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "rooster": "Rooster",
+    "host": "Rival"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Yard rivalry",
+      "review": "Check framing and movement during yard rivalry.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Duel",
+      "review": "Check framing and movement during duel.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Roof flight",
+      "review": "Check framing and movement during roof flight.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Crow",
+      "review": "Check framing and movement during crow.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Eagle dive",
+      "review": "Check framing and movement during eagle dive.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Quiet yard",
+      "review": "Check framing and movement during quiet yard.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਜਿੱਤ ਦੀ ਖ਼ੁਸ਼ੀ ਮਨਾਓ ਪਰ ਹੰਕਾਰ ਵਿੱਚ ਆਪਣੇ ਆਲੇ ਦੁਆਲੇ ਦਾ ਧਿਆਨ ਨਾ ਭੁੱਲੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕੋ ਵਿਹੜੇ ਵਿੱਚ ਦੋ ਕੁੱਕੜ ਰਹਿੰਦੇ ਸਨ। ਸਵੇਰੇ ਜਿਸ ਦੀ ਬਾਂਗ ਪਹਿਲਾਂ ਸੁਣਦੀ ਉਹ ਆਪਣੇ ਆਪ ਨੂੰ ਸਰਦਾਰ ਸਮਝਦਾ।"
+    },
+    "s1-2": {
+      "speaker": "rooster",
+      "actor": "rooster",
+      "pa": "ਅੱਜ ਸੂਰਜ ਮੇਰੀ ਬਾਂਗ ਸੁਣ ਕੇ ਚੜ੍ਹਿਆ ਏ। ਦਾਣੇ ਦੀ ਪਹਿਲੀ ਚੁੰਝ ਮੇਰੀ ਹੋਵੇਗੀ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੂਜੇ ਨੇ ਖੰਭ ਫੁਲਾਏ ਤੇ ਅੱਗੇ ਵਧਿਆ। ਦੋਵੇਂ ਮਿੱਟੀ ਉਡਾਉਂਦੇ ਇੱਕ ਦੂਜੇ ਦੇ ਦੁਆਲੇ ਘੁੰਮਣ ਲੱਗੇ।"
+    },
+    "s2-2": {
+      "speaker": "host",
+      "actor": "rival",
+      "pa": "ਜੇ ਤੂੰ ਸੱਚਮੁੱਚ ਏਨਾ ਤਕੜਾ ਏਂ ਤਾਂ ਆ ਮੇਰੇ ਸਾਹਮਣੇ ਖੜ੍ਹ ਕੇ ਵਿਖਾ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੰਭਾਂ ਦੀ ਫੜਫੜਾਹਟ ਨਾਲ ਸਾਰਾ ਵਿਹੜਾ ਗੂੰਜ ਉੱਠਿਆ। ਅਖੀਰ ਥੱਕ ਕੇ ਇੱਕ ਕੁੱਕੜ ਕੋਠੜੀ ਦੀ ਛਾਂ ਵਿੱਚ ਲੁਕ ਗਿਆ।"
+    },
+    "s3-2": {
+      "speaker": "host",
+      "actor": "rival",
+      "pa": "ਮੇਰੇ ਤਾਂ ਪੈਰ ਵੀ ਨਹੀਂ ਚੁੱਕੇ ਜਾਂਦੇ। ਅੱਜ ਇਹਦੀ ਹੀ ਜਿੱਤ ਸਹੀ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜੇਤੂ ਕੁੱਕੜ ਛਾਲ ਮਾਰ ਕੇ ਛੱਤ ਉੱਤੇ ਚੜ੍ਹ ਗਿਆ। ਧੌਣ ਉੱਚੀ ਕਰ ਕੇ ਉਹਨੇ ਪੂਰਾ ਜ਼ੋਰ ਲਾਇਆ।"
+    },
+    "s4-2": {
+      "speaker": "rooster",
+      "actor": "rooster",
+      "pa": "ਕੁੱਕੜੂੰ ਘੜੂੰ! ਸੁਣ ਲਓ ਸਾਰੇ ਪਿੰਡ ਵਾਲਿਓ! ਹੁਣ ਇੱਥੇ ਮੇਰਾ ਹੀ ਰਾਜ ਚੱਲੇਗਾ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬੱਦਲਾਂ ਕੋਲ ਚੱਕਰ ਕੱਟਦੇ ਉਕਾਬ ਨੇ ਆਵਾਜ਼ ਸੁਣੀ। ਉਹ ਖੰਭ ਸਮੇਟ ਕੇ ਤੀਰ ਵਾਂਗ ਛੱਤ ਵੱਲ ਆਇਆ।"
+    },
+    "s5-2": {
+      "speaker": "rooster",
+      "actor": "rooster",
+      "pa": "ਓਹੋ! ਆਹ ਕਾਹਦਾ ਪਰਛਾਵਾਂ ਏ? ਮੈਨੂੰ ਹੇਠਾਂ ਉਤਰ ਲੈਣ ਦਿਓ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਕਾਬ ਉਹਨੂੰ ਚੁੱਕ ਕੇ ਲੈ ਗਿਆ। ਦੂਜਾ ਕੁੱਕੜ ਚੁੱਪਚਾਪ ਬਾਹਰ ਆਇਆ ਤੇ ਦਾਣੇ ਚੁਗਣ ਲੱਗ ਪਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਜਿੱਤ ਦੀ ਖ਼ੁਸ਼ੀ ਮਨਾਓ ਪਰ ਹੰਕਾਰ ਵਿੱਚ ਆਪਣੇ ਆਲੇ ਦੁਆਲੇ ਦਾ ਧਿਆਨ ਨਾ ਭੁੱਲੋ।"
+    }
+  }
+}

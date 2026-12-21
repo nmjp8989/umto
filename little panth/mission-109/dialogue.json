@@ -1,0 +1,179 @@
+{
+  "mission": 109,
+  "title": "ਬਘਿਆੜ ਤੇ ਖੋਤਾ",
+  "englishTitle": "The Wolf and the Ass",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and the Ass",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/075.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "donkey": "Donkey",
+    "wolf": "Wolf"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Meadow graze",
+      "review": "Check framing and movement during meadow graze.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Wolf stalks",
+      "review": "Check framing and movement during wolf stalks.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Limp",
+      "review": "Check framing and movement during limp.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Lift hoof",
+      "review": "Check framing and movement during lift hoof.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Kick and dodge",
+      "review": "Check framing and movement during kick and dodge.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Escape",
+      "review": "Check framing and movement during escape.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਬਿਨਾਂ ਸੋਚੇ ਸਮਝੇ ਅਣਜਾਣ ਕੰਮ ਵਿੱਚ ਹੱਥ ਪਾਉਣਾ ਮਹਿੰਗਾ ਪੈ ਸਕਦਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਖੋਤਾ ਜੰਗਲ ਦੇ ਕੰਢੇ ਹਰਾ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ। ਕੰਨ ਕੋਲ ਮੱਖੀ ਆਈ ਤਾਂ ਉਹਨੇ ਧੌਣ ਮੋੜੀ।"
+    },
+    "s1-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਔਹ ਝਾੜੀ ਪਿੱਛੇ ਸੁਆਹ ਰੰਗੇ ਕੰਨ ਕਿਹਦੇ ਨੇ? ਲੱਗਦਾ ਏ ਕੋਈ ਮੇਰੇ ਉੱਤੇ ਅੱਖ ਰੱਖੀ ਬੈਠਾ ਏ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਬਘਿਆੜ ਨੂੰ ਪਛਾਣ ਲਿਆ। ਮੈਦਾਨ ਖੁੱਲ੍ਹਾ ਸੀ। ਲੁਕਣ ਲਈ ਨੇੜੇ ਕੋਈ ਥਾਂ ਨਹੀਂ ਸੀ। ਉਹਨੂੰ ਜੁਗਤ ਸੁੱਝੀ।"
+    },
+    "s2-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਜੇ ਮੈਂ ਦੌੜਿਆ ਤਾਂ ਇਹ ਫੜ ਲਵੇਗਾ। ਕਿਉਂ ਨਾ ਇਹਨੂੰ ਆਪ ਹੀ ਆਪਣੇ ਪਿੱਛੇ ਸੱਦ ਲਵਾਂ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤਾ ਇੱਕ ਪਿਛਲੀ ਲੱਤ ਚੁੱਕ ਕੇ ਲੰਗੜਾਉਣ ਲੱਗਾ। ਬਘਿਆੜ ਨੇੜੇ ਆਇਆ ਤਾਂ ਖੋਤੇ ਨੇ ਦਰਦ ਨਾਲ ਹਾਏ ਹਾਏ ਕੀਤੀ।"
+    },
+    "s3-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਕੀ ਹੋਇਆ ਭਰਾ? ਹੁਣੇ ਤਾਂ ਤੂੰ ਚਾਰੇ ਪੈਰਾਂ ਉੱਤੇ ਬੜੇ ਆਰਾਮ ਨਾਲ ਤੁਰ ਰਿਹਾ ਸੈਂ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਖੋਤੇ ਨੇ ਦੱਸਿਆ ਕਿ ਖੁਰ ਵਿੱਚ ਲੰਮਾ ਕੰਡਾ ਵੜ ਗਿਆ ਸੀ। ਉਹਨੇ ਪੈਰ ਚੁੱਕ ਕੇ ਬਘਿਆੜ ਵੱਲ ਕੀਤਾ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਪਹਿਲਾਂ ਇਹ ਕੰਡਾ ਤਾਂ ਕੱਢ ਦਿਓ। ਮੈਨੂੰ ਖਾਂਦਿਆਂ ਕਿਤੇ ਤੁਹਾਡੇ ਗਲ਼ੇ ਵਿੱਚ ਹੀ ਨਾ ਫਸ ਜਾਵੇ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੇ ਅੱਖਾਂ ਮੀਚ ਕੇ ਖੁਰ ਕੋਲ ਨੱਕ ਲਾਇਆ। ਖੋਤੇ ਨੇ ਝੱਟ ਦੁਲੱਤੀ ਮਾਰੀ ਤੇ ਦੂਰ ਦੌੜ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਹਾਏ ਮੇਰਾ ਨੱਕ! ਮੈਂ ਕਦੋਂ ਦਾ ਖੁਰਾਂ ਦਾ ਵੈਦ ਬਣ ਗਿਆ ਜਿਹੜਾ ਕੰਡੇ ਕੱਢਣ ਬੈਠ ਗਿਆ ਸਾਂ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਮਿੱਟੀ ਝਾੜਦਾ ਰਹਿ ਗਿਆ ਤੇ ਖੋਤਾ ਘਰ ਪਹੁੰਚ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਬਿਨਾਂ ਸੋਚੇ ਸਮਝੇ ਅਣਜਾਣ ਕੰਮ ਵਿੱਚ ਹੱਥ ਪਾਉਣਾ ਮਹਿੰਗਾ ਪੈ ਸਕਦਾ ਹੈ।"
+    }
+  }
+}

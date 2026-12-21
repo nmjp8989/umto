@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id),store=window.LPProduction,picks=[...document.querySelectorAll('.episode-pick')],toggle=$('select-all-toggle'),button=$('export-video'),name=$('compilation-name');
 if(!picks.length)return;
 const series=new URLSearchParams(location.search).get('series');
-const included=p=>series==='aesop'?p.closest('tr').dataset.source.startsWith('Aesop'):series==='087-096'?+p.value>=87&&+p.value<=96:true;
+const included=p=>series==='aesop'?p.closest('tr').dataset.source.startsWith('Aesop'):series==='097-116'?+p.value>=97&&+p.value<=116:series==='087-096'?+p.value>=87&&+p.value<=96:true;
 const key='little-panth-compilation-selection'+(series?'-'+series:''),nameKey=key+'-name';
 let loaded=false,storageOK=true,activeTab='review';
 try{const saved=new Set(JSON.parse(sessionStorage.getItem(key)||'[]'));for(const p of picks)p.checked=saved.has(p.value);name.value=sessionStorage.getItem(nameKey)||'';}catch{}

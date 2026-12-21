@@ -1,0 +1,179 @@
+{
+  "mission": 102,
+  "title": "ਭੇਡ ਦੇ ਭੇਸ ਵਿੱਚ ਬਘਿਆੜ",
+  "englishTitle": "The Wolf in Sheep's Clothing",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf in Sheep's Clothing",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/022.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "wolf": "Wolf",
+    "lamb": "Lamb"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Grazing flock",
+      "review": "Check framing and movement during grazing flock.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Wool discovery",
+      "review": "Check framing and movement during wool discovery.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Pull on fleece",
+      "review": "Check framing and movement during pull on fleece.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "False guide",
+      "review": "Check framing and movement during false guide.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Pen closes",
+      "review": "Check framing and movement during pen closes.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Disguise slips",
+      "review": "Check framing and movement during disguise slips.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਦੂਜਿਆਂ ਨੂੰ ਧੋਖਾ ਦੇਣ ਵਾਲਾ ਆਪਣੀ ਹੀ ਚਾਲ ਵਿੱਚ ਫਸ ਸਕਦਾ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਪਹਾੜੀ ਹੇਠਾਂ ਭੇਡਾਂ ਘਾਹ ਚਰਦੀਆਂ ਸਨ। ਜਦੋਂ ਵੀ ਬਘਿਆੜ ਨੇੜੇ ਆਉਂਦਾ ਰਾਖੀ ਵਾਲਾ ਕੁੱਤਾ ਉਹਨੂੰ ਦੂਰ ਭਜਾ ਦਿੰਦਾ।"
+    },
+    "s1-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਇਹ ਮੈਨੂੰ ਦੂਰੋਂ ਹੀ ਪਛਾਣ ਲੈਂਦਾ ਏ। ਕਾਸ਼ ਮੇਰੀ ਸ਼ਕਲ ਵੀ ਭੇਡ ਵਰਗੀ ਹੁੰਦੀ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ਾਮ ਨੂੰ ਵਾੜ ਕੋਲ ਉਹਨੂੰ ਭੇਡ ਦੀ ਇੱਕ ਪੁਰਾਣੀ ਖੱਲ ਲੱਭੀ। ਉਹਨੇ ਸੁੰਘ ਕੇ ਆਸੇ ਪਾਸੇ ਤੱਕਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਆਹ ਤਾਂ ਮੇਰੇ ਕੰਮ ਦੀ ਚੀਜ਼ ਏ! ਇਹਦੀ ਚਿੱਟੀ ਉੱਨ ਵਿੱਚ ਮੇਰੇ ਕਾਲੇ ਵਾਲ ਲੁਕ ਜਾਣਗੇ।"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਖੱਲ ਸਿਰ ਉੱਤੋਂ ਖਿੱਚ ਕੇ ਪਿੱਠ ਉੱਤੇ ਪਾ ਲਈ। ਕੰਨ ਢਕੇ ਤੇ ਪੂਛ ਅੰਦਰ ਕਰ ਲਈ।"
+    },
+    "s3-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਹੁਣ ਮੈਂ ਵੀ ਹੌਲੀ ਹੌਲੀ ਤੁਰਾਂਗਾ। ਜਦੋਂ ਬਾਕੀ ਸਿਰ ਨੀਵਾਂ ਕਰਨਗੀਆਂ ਮੈਂ ਵੀ ਘਾਹ ਸੁੰਘਾਂਗਾ।"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਲੇਲਾ ਇਹਨੂੰ ਨਵੀਂ ਭੇਡ ਸਮਝ ਕੇ ਪਿੱਛੇ ਲੱਗ ਪਿਆ। ਬਘਿਆੜ ਉਹਨੂੰ ਵਾੜ ਤੋਂ ਦੂਰ ਲਿਜਾਣ ਲੱਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "lamb",
+      "actor": "lamb",
+      "pa": "ਅਸੀਂ ਕਿੱਧਰ ਚੱਲੇ ਆਂ? ਮਾਂ ਤਾਂ ਕਹਿੰਦੀ ਸੀ ਕਿ ਸ਼ਾਮ ਨੂੰ ਸਾਰੇ ਵਾੜੇ ਵਿੱਚ ਜਾਂਦੇ ਨੇ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੰਨੇ ਨੂੰ ਸੀਟੀ ਵੱਜੀ। ਇੱਜੜ ਦੇ ਨਾਲ ਬਘਿਆੜ ਵੀ ਅੰਦਰ ਵੜ ਗਿਆ। ਪਿੱਛੋਂ ਲੱਕੜ ਦਾ ਬੂਹਾ ਬੰਦ ਹੋ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਹਾਏ! ਮੈਨੂੰ ਵੀ ਭੇਡ ਸਮਝ ਕੇ ਅੰਦਰ ਡੱਕ ਦਿੱਤਾ! ਇੱਥੋਂ ਨਿਕਲਾਂ ਕਿਵੇਂ?"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਭੱਜਣ ਲੱਗਿਆਂ ਖੱਲ ਕੁੰਡੀ ਨਾਲ ਅੜ ਗਈ। ਭੇਸ ਉਤਰਿਆ ਤੇ ਕੁੱਤਾ ਆ ਪਹੁੰਚਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਦੂਜਿਆਂ ਨੂੰ ਧੋਖਾ ਦੇਣ ਵਾਲਾ ਆਪਣੀ ਹੀ ਚਾਲ ਵਿੱਚ ਫਸ ਸਕਦਾ ਹੈ।"
+    }
+  }
+}

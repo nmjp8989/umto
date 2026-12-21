@@ -1,0 +1,180 @@
+{
+  "mission": 103,
+  "title": "ਸ਼ੇਰ ਤੇ ਖੋਤਾ",
+  "englishTitle": "The Lion and the Ass",
+  "score": "orchard",
+  "source": {
+    "title": "The Lion and the Ass",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/047.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "friend-mouse": "Rabbit",
+    "donkey": "Donkey",
+    "host": "Lion"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Forest procession",
+      "review": "Check framing and movement during forest procession.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Donkey brays",
+      "review": "Check framing and movement during donkey brays.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Lion stops",
+      "review": "Check framing and movement during lion stops.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Pause and look",
+      "review": "Check framing and movement during pause and look.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Walk away",
+      "review": "Check framing and movement during walk away.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Quiet road",
+      "review": "Check framing and movement during quiet road.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਹਰ ਟਿੱਚਰ ਦਾ ਜਵਾਬ ਦੇਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਕਈ ਵਾਰ ਚੁੱਪਚਾਪ ਅੱਗੇ ਵਧਣਾ ਹੀ ਸਿਆਣਪ ਹੈ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜੰਗਲ ਦੇ ਵਿਚਕਾਰ ਇੱਕ ਤੰਗ ਪਗਡੰਡੀ ਸੀ। ਸਵੇਰੇ ਸ਼ੇਰ ਪਾਣੀ ਪੀਣ ਵਾਸਤੇ ਉਸੇ ਰਾਹ ਤੁਰਿਆ ਜਾ ਰਿਹਾ ਸੀ।"
+    },
+    "s1-2": {
+      "speaker": "friend-mouse",
+      "actor": "rabbit",
+      "pa": "ਰਤਾ ਪਾਸੇ ਹੋ ਜਾਓ ਜੀ। ਇੱਥੇ ਦੋ ਜਣੇ ਇਕੱਠੇ ਨਹੀਂ ਲੰਘ ਸਕਦੇ। ਪਹਿਲਾਂ ਸ਼ੇਰ ਨੂੰ ਲੰਘ ਲੈਣ ਦਿਓ।"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਾਰੇ ਜਾਨਵਰਾਂ ਨੇ ਥਾਂ ਛੱਡ ਦਿੱਤੀ। ਇੱਕ ਖੋਤਾ ਬੇਰੀ ਹੇਠਾਂ ਖੜ੍ਹਾ ਸੀ। ਉਹਨੂੰ ਮਖੌਲ ਕਰਨ ਦਾ ਸੁੱਝਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਵਾਹ ਜੀ ਵਾਹ! ਐਡੀ ਭਾਰੀ ਜੱਤ ਸਿਰ ਉੱਤੇ ਚੁੱਕ ਕੇ ਤੁਰਦੇ ਓ! ਗਰਮੀ ਨਹੀਂ ਲੱਗਦੀ ਮਹਾਰਾਜ?"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਕੁਝ ਜਾਨਵਰ ਹੱਸ ਪਏ। ਖੋਤੇ ਨੇ ਹੋਰ ਉੱਚੀ ਹੀਂਗ ਮਾਰੀ। ਸ਼ੇਰ ਦੇ ਕਦਮ ਇੱਕਦਮ ਰੁਕ ਗਏ।"
+    },
+    "s3-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਕੌਣ ਏ ਜਿਹੜਾ ਰਾਹ ਜਾਂਦਿਆਂ ਨੂੰ ਬਿਨਾਂ ਗੱਲੋਂ ਟਿੱਚਰਾਂ ਕਰ ਕੇ ਖ਼ੁਸ਼ ਹੋ ਰਿਹਾ ਏ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਨੇ ਧੌਣ ਮੋੜੀ। ਖੋਤਾ ਕੰਨ ਹਿਲਾ ਕੇ ਉਡੀਕ ਰਿਹਾ ਸੀ ਕਿ ਹੁਣ ਸ਼ੇਰ ਗੁੱਸੇ ਵਿੱਚ ਦਹਾੜੇਗਾ।"
+    },
+    "s4-2": {
+      "speaker": "donkey",
+      "actor": "donkey",
+      "pa": "ਕੀ ਗੱਲ ਹੋਈ ਮਹਾਰਾਜ? ਮੇਰੇ ਲਈ ਤੁਹਾਡੇ ਕੋਲ ਇੱਕ ਵੀ ਜਵਾਬ ਨਹੀਂ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸ਼ੇਰ ਨੇ ਲੰਮਾ ਸਾਹ ਲਿਆ। ਪੰਜਾ ਚੁੱਕਿਆ ਤੇ ਅਗਲਾ ਕਦਮ ਪਾਣੀ ਵਾਲੇ ਪਾਸੇ ਰੱਖ ਦਿੱਤਾ।"
+    },
+    "s5-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਮੈਂ ਆਪਣੀ ਪਿਆਸ ਬੁਝਾਉਣ ਚੱਲਿਆ ਸਾਂ। ਇਹਦੀ ਬਹਿਸ ਦੀ ਪਿਆਸ ਬੁਝਾਉਣ ਲਈ ਸਾਰਾ ਦਿਨ ਲੱਗ ਜਾਊ।"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਥੋੜ੍ਹੀ ਦੇਰ ਮਗਰੋਂ ਪਗਡੰਡੀ ਸੁੰਨੀ ਸੀ। ਖੋਤੇ ਦੀ ਆਵਾਜ਼ ਸੁਣਨ ਵਾਲਾ ਵੀ ਕੋਈ ਨਹੀਂ ਸੀ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਹਰ ਟਿੱਚਰ ਦਾ ਜਵਾਬ ਦੇਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਕਈ ਵਾਰ ਚੁੱਪਚਾਪ ਅੱਗੇ ਵਧਣਾ ਹੀ ਸਿਆਣਪ ਹੈ।"
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "mission": 105,
+  "title": "ਬਘਿਆੜ ਤੇ ਉਹਦਾ ਪਰਛਾਵਾਂ",
+  "englishTitle": "The Wolf and His Shadow",
+  "score": "orchard",
+  "source": {
+    "title": "The Wolf and His Shadow",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/049.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "wolf": "Wolf",
+    "host": "Lion"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Lair exit",
+      "review": "Check framing and movement during lair exit.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Growing shadow",
+      "review": "Check framing and movement during growing shadow.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Compare heights",
+      "review": "Check framing and movement during compare heights.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Challenge",
+      "review": "Check framing and movement during challenge.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Lion shadow",
+      "review": "Check framing and movement during lion shadow.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Wolf retreats",
+      "review": "Check framing and movement during wolf retreats.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਵੱਡਾ ਪਰਛਾਵਾਂ ਵੇਖ ਕੇ ਆਪਣੀ ਅਸਲੀ ਤਾਕਤ ਦਾ ਅੰਦਾਜ਼ਾ ਨਾ ਭੁੱਲੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸੂਰਜ ਪਹਾੜੀ ਪਿੱਛੇ ਲੁਕਣ ਵਾਲਾ ਸੀ। ਇੱਕ ਬਘਿਆੜ ਆਪਣੀ ਖੁੱਡ ਵਿੱਚੋਂ ਨਿਕਲਿਆ ਤੇ ਅੰਗੜਾਈ ਲੈ ਕੇ ਮੈਦਾਨ ਵੱਲ ਤੁਰ ਪਿਆ।"
+    },
+    "s1-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਅੱਜ ਸ਼ਾਮ ਦੀ ਹਵਾ ਬੜੀ ਠੰਢੀ ਏ। ਚਲੋ ਨਦੀ ਤੱਕ ਇੱਕ ਲੰਮੀ ਦੌੜ ਲਾਈਏ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਦੌੜਦਿਆਂ ਉਹਦੀ ਨਜ਼ਰ ਧਰਤੀ ਉੱਤੇ ਪਈ। ਉਹਦੇ ਪੰਜਿਆਂ ਤੋਂ ਲੈ ਕੇ ਅੱਗੇ ਪੱਥਰਾਂ ਤੱਕ ਇੱਕ ਲੰਮਾ ਕਾਲਾ ਪਰਛਾਵਾਂ ਸੀ।"
+    },
+    "s2-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਆਹ ਮੇਰੇ ਕੰਨ ਨੇ? ਐਨੇ ਵੱਡੇ! ਤੇ ਮੇਰੀ ਪੂਛ ਤਾਂ ਸਾਰੀ ਪਗਡੰਡੀ ਜਿੱਡੀ ਹੋ ਗਈ ਏ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹ ਇੱਕ ਪੈਰ ਚੁੱਕੇ ਤਾਂ ਪਰਛਾਵਾਂ ਵੀ ਪੈਰ ਚੁੱਕੇ। ਉਹ ਧੌਣ ਉੱਚੀ ਕਰੇ ਤਾਂ ਪਰਛਾਵਾਂ ਹੋਰ ਲੰਮਾ ਹੋ ਜਾਵੇ।"
+    },
+    "s3-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਮੇਰੇ ਜਿੱਡਾ ਜਾਨਵਰ ਤਾਂ ਸਾਰੇ ਜੰਗਲ ਵਿੱਚ ਨਹੀਂ ਹੋਣਾ। ਮੈਂ ਐਵੇਂ ਹੀ ਸ਼ੇਰ ਤੋਂ ਡਰਦਾ ਰਿਹਾਂ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਉਹਨੇ ਛਾਤੀ ਤਾਣੀ ਤੇ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਸ਼ੇਰ ਨੂੰ ਵੰਗਾਰ ਦਿੱਤਾ। ਪਿੱਛੇ ਸੁੱਕੀਆਂ ਟਾਹਣੀਆਂ ਟੁੱਟਣ ਦੀ ਆਵਾਜ਼ ਆਈ।"
+    },
+    "s4-2": {
+      "speaker": "wolf",
+      "actor": "wolf",
+      "pa": "ਕਿੱਥੇ ਏਂ ਸ਼ੇਰਾ? ਆ ਕੇ ਵੇਖ ਲੈ ਅੱਜ ਤੋਂ ਇਸ ਜੰਗਲ ਦਾ ਰਾਜਾ ਕੌਣ ਏ!"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਵੱਡੇ ਪਰਛਾਵੇਂ ਨੇ ਉਹਦਾ ਸਾਰਾ ਪਰਛਾਵਾਂ ਢਕ ਲਿਆ। ਬਘਿਆੜ ਮੁੜਿਆ ਤਾਂ ਸਾਹਮਣੇ ਸੱਚਮੁੱਚ ਸ਼ੇਰ ਖੜ੍ਹਾ ਸੀ।"
+    },
+    "s5-2": {
+      "speaker": "host",
+      "actor": "lion",
+      "pa": "ਪਹਿਲਾਂ ਪਿੱਛੇ ਮੁੜ ਕੇ ਆਪਣੇ ਕੱਦ ਵੱਲ ਵੀ ਵੇਖ ਲੈਂਦਾ ਮਿੱਤਰਾ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਘਿਆੜ ਨੇ ਪੂਛ ਲੱਤਾਂ ਵਿੱਚ ਲਈ ਤੇ ਖੁੱਡ ਵੱਲ ਦੌੜ ਗਿਆ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਵੱਡਾ ਪਰਛਾਵਾਂ ਵੇਖ ਕੇ ਆਪਣੀ ਅਸਲੀ ਤਾਕਤ ਦਾ ਅੰਦਾਜ਼ਾ ਨਾ ਭੁੱਲੋ।"
+    }
+  }
+}

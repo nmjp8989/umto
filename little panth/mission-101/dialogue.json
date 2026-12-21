@@ -1,0 +1,180 @@
+{
+  "mission": 101,
+  "title": "ਬਿੱਲੀ ਤੇ ਬੁੱਢਾ ਚੂਹਾ",
+  "englishTitle": "The Cat and the Old Rat",
+  "score": "orchard",
+  "source": {
+    "title": "The Cat and the Old Rat",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/134.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "mouse": "Mouse",
+    "elder-mouse": "Rat",
+    "cat": "Cat"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Pantry chase",
+      "review": "Check framing and movement during pantry chase.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Shelf ambush",
+      "review": "Check framing and movement during shelf ambush.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Drop",
+      "review": "Check framing and movement during drop.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Flour bin",
+      "review": "Check framing and movement during flour bin.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Whisker clue",
+      "review": "Check framing and movement during whisker clue.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Retreat",
+      "review": "Check framing and movement during retreat.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਪੁਰਾਣੇ ਤਜਰਬੇ ਤੋਂ ਸਿੱਖੋ ਤਾਂ ਇੱਕੋ ਚਾਲ ਵਿੱਚ ਦੁਬਾਰਾ ਨਹੀਂ ਫਸੋਗੇ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਨਾਜ ਵਾਲੀ ਕੋਠੜੀ ਵਿੱਚ ਇੱਕ ਬਿੱਲੀ ਦਾ ਪਹਿਰਾ ਸੀ। ਮਾੜੀ ਜਿਹੀ ਖੜਕ ਹੁੰਦੀ ਤਾਂ ਉਹ ਉੱਧਰ ਝਪਟ ਪੈਂਦੀ।"
+    },
+    "s1-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਬਾਹਰ ਕਣਕ ਦੇ ਦਾਣੇ ਖਿੱਲਰੇ ਪਏ ਨੇ ਪਰ ਬਾਹਰ ਜਾਣ ਦੀ ਹਿੰਮਤ ਕਿਹੜਾ ਕਰੇ?"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਇੱਕ ਸਵੇਰ ਬਿੱਲੀ ਉੱਚੇ ਫੱਟੇ ਉੱਤੇ ਚੜ੍ਹ ਗਈ। ਉਹਨੇ ਸਿਰ ਹੇਠਾਂ ਲਮਕਾ ਲਿਆ ਤੇ ਅੱਖਾਂ ਮੀਟ ਲਈਆਂ।"
+    },
+    "s2-2": {
+      "speaker": "mouse",
+      "actor": "mouse",
+      "pa": "ਅੱਜ ਤਾਂ ਇਹ ਮੁੱਛ ਵੀ ਨਹੀਂ ਹਿਲਾਉਂਦੀ। ਚਲੋ ਛੇਤੀ ਛੇਤੀ ਦਾਣੇ ਇਕੱਠੇ ਕਰ ਲਈਏ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਨਿੱਕੇ ਚੂਹੇ ਅਜੇ ਦੋ ਕਦਮ ਹੀ ਤੁਰੇ ਸਨ ਕਿ ਬਿੱਲੀ ਛਾਲ ਮਾਰ ਕੇ ਹੇਠਾਂ ਆ ਗਈ।"
+    },
+    "s3-2": {
+      "speaker": "elder-mouse",
+      "actor": "rat",
+      "pa": "ਭੱਜੋ ਬਈ ਭੱਜੋ! ਸਿੱਧੇ ਆਪਣੀ ਖੁੱਡ ਵੱਲ! ਦਾਣੇ ਕੱਲ੍ਹ ਵੀ ਚੁੱਕੇ ਜਾ ਸਕਦੇ ਨੇ!"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਗਲੇ ਦਿਨ ਬਿੱਲੀ ਆਟੇ ਵਿੱਚ ਲੇਟ ਗਈ। ਨੱਕ ਤੋਂ ਪੂਛ ਤੱਕ ਚਿੱਟੀ ਹੋ ਕੇ ਉਹ ਪਰਾਤ ਵਿੱਚ ਬੈਠ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "cat",
+      "actor": "cat",
+      "pa": "ਹੁਣ ਤਾਂ ਮੇਰੀਆਂ ਧਾਰੀਆਂ ਵੀ ਨਹੀਂ ਦਿਸਦੀਆਂ। ਕੌਣ ਪਛਾਣੇਗਾ ਮੈਨੂੰ ਆਟੇ ਦੀ ਢੇਰੀ ਵਿੱਚ?"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਨਿੱਕੇ ਚੂਹੇ ਬਾਹਰ ਆਉਣ ਲੱਗੇ। ਬੁੱਢਾ ਚੂਹਾ ਰੁਕਿਆ। ਉਹਨੂੰ ਢੇਰੀ ਉੱਤੇ ਦੋ ਲੰਮੀਆਂ ਮੁੱਛਾਂ ਹਿੱਲਦੀਆਂ ਦਿਸੀਆਂ।"
+    },
+    "s5-2": {
+      "speaker": "elder-mouse",
+      "actor": "rat",
+      "pa": "ਮੈਂ ਬੜਾ ਆਟਾ ਵੇਖਿਆ ਏ ਪੁੱਤਰਾ। ਪਰ ਆਟੇ ਨੂੰ ਕਦੇ ਛਿੱਕ ਆਉਂਦੀ ਨਹੀਂ ਵੇਖੀ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਿੱਲੀ ਨੂੰ ਜ਼ੋਰ ਦੀ ਛਿੱਕ ਆਈ। ਚੂਹੇ ਆਪਣੀ ਖੁੱਡ ਵਿੱਚੋਂ ਹੱਸਣ ਲੱਗੇ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਪੁਰਾਣੇ ਤਜਰਬੇ ਤੋਂ ਸਿੱਖੋ ਤਾਂ ਇੱਕੋ ਚਾਲ ਵਿੱਚ ਦੁਬਾਰਾ ਨਹੀਂ ਫਸੋਗੇ।"
+    }
+  }
+}

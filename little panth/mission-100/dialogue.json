@@ -1,0 +1,180 @@
+{
+  "mission": 100,
+  "title": "ਲੂੰਬੜੀ ਤੇ ਬਾਂਦਰ",
+  "englishTitle": "The Fox and the Monkey",
+  "score": "orchard",
+  "source": {
+    "title": "The Fox and the Monkey",
+    "author": "Aesop",
+    "status": "public-domain",
+    "adaptation": "Original, child-friendly Punjabi retelling with a closing lesson",
+    "url": "https://read.gov/aesop/126.html"
+  },
+  "speakers": {
+    "narrator": "Narrator",
+    "monkey": "Monkey",
+    "friend-mouse": "Rabbit",
+    "fox": "Fox"
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Animal assembly",
+      "review": "Check framing and movement during animal assembly.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s1-1",
+        "s1-2"
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Monkey dance",
+      "review": "Check framing and movement during monkey dance.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s2-1",
+        "s2-2"
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Crowning",
+      "review": "Check framing and movement during crowning.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s3-1",
+        "s3-2"
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Bait revealed",
+      "review": "Check framing and movement during bait revealed.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s4-1",
+        "s4-2"
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Net springs",
+      "review": "Check framing and movement during net springs.",
+      "layout": "cinema",
+      "caption": "top",
+      "framing": "wide",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s5-1",
+        "s5-2"
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Crown returned",
+      "review": "Check framing and movement during crown returned.",
+      "layout": "spread",
+      "caption": "top",
+      "framing": "medium",
+      "focus": {
+        "x": 640,
+        "y": 360
+      },
+      "lines": [
+        "s6-1",
+        "s6-2"
+      ],
+      "moral": "ਆਗੂ ਚੁਣਨ ਵੇਲੇ ਉਹਦੀ ਸਮਝ ਤੇ ਜ਼ਿੰਮੇਵਾਰੀ ਵੇਖੋ।"
+    }
+  ],
+  "lines": {
+    "s1-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਜੰਗਲ ਵਿੱਚ ਨਵਾਂ ਰਾਜਾ ਚੁਣਨ ਲਈ ਸਭਾ ਲੱਗੀ। ਕੋਈ ਆਪਣੇ ਸਿੰਗ ਵਿਖਾਉਂਦਾ ਸੀ ਤੇ ਕੋਈ ਆਪਣੀ ਤੇਜ਼ ਚਾਲ।"
+    },
+    "s1-2": {
+      "speaker": "monkey",
+      "actor": "monkey",
+      "pa": "ਪਹਿਲਾਂ ਮੇਰਾ ਨਾਚ ਵੇਖ ਲਓ। ਜੇ ਹਾਸਾ ਨਾ ਆਇਆ ਤਾਂ ਮੈਂ ਆਪਣੀ ਵਾਰੀ ਛੱਡ ਦਿਆਂਗਾ!"
+    },
+    "s2-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਾਂਦਰ ਨੇ ਪੁੱਠੀਆਂ ਛਾਲਾਂ ਮਾਰੀਆਂ। ਕਦੇ ਢਿੱਡ ਉੱਤੇ ਹੱਥ ਰੱਖ ਕੇ ਤੁਰਿਆ ਤੇ ਕਦੇ ਦੁਮ ਉੱਤੇ ਬੈਠ ਗਿਆ।"
+    },
+    "s2-2": {
+      "speaker": "friend-mouse",
+      "actor": "rabbit",
+      "pa": "ਮੇਰੀਆਂ ਅੱਖਾਂ ਵਿੱਚੋਂ ਤਾਂ ਹੱਸਦਿਆਂ ਪਾਣੀ ਆ ਗਿਆ। ਬੱਸ ਇਹਨੂੰ ਹੀ ਰਾਜਾ ਬਣਾ ਦਿਓ!"
+    },
+    "s3-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਾਰਿਆਂ ਨੇ ਤਾੜੀਆਂ ਮਾਰੀਆਂ। ਬਾਂਦਰ ਦੇ ਸਿਰ ਉੱਤੇ ਤਾਜ ਸਜ ਗਿਆ। ਇਕੱਲੀ ਲੂੰਬੜੀ ਸੋਚ ਵਿੱਚ ਪੈ ਗਈ।"
+    },
+    "s3-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਨੱਚਦਾ ਤਾਂ ਬਹੁਤ ਸੋਹਣਾ ਏ। ਪਰ ਔਖੇ ਵੇਲੇ ਸਾਡੀ ਰਾਖੀ ਕਿਵੇਂ ਕਰੇਗਾ?"
+    },
+    "s4-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਅਗਲੇ ਦਿਨ ਲੂੰਬੜੀ ਨੇ ਇੱਕ ਜਾਲ ਵਿੱਚ ਖਾਣਾ ਪਿਆ ਵੇਖਿਆ। ਉਹ ਭੱਜ ਕੇ ਬਾਂਦਰ ਕੋਲ ਗਈ।"
+    },
+    "s4-2": {
+      "speaker": "fox",
+      "actor": "fox",
+      "pa": "ਮਹਾਰਾਜ! ਮੈਨੂੰ ਖ਼ਜ਼ਾਨਾ ਲੱਭਿਆ ਏ। ਤੁਹਾਡੇ ਹਿੱਸੇ ਦੀ ਚੀਜ਼ ਨੂੰ ਮੈਂ ਹੱਥ ਵੀ ਨਹੀਂ ਲਾਇਆ।"
+    },
+    "s5-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਬਾਂਦਰ ਨੇ ਬਿਨਾਂ ਵੇਖਿਆਂ ਅੱਗੇ ਹੱਥ ਵਧਾਇਆ। ਰੱਸੀ ਖਿੱਚੀ ਗਈ ਤੇ ਜਾਲ ਉਹਦੇ ਦੁਆਲੇ ਕੱਸਿਆ ਗਿਆ।"
+    },
+    "s5-2": {
+      "speaker": "monkey",
+      "actor": "monkey",
+      "pa": "ਓਹ ਹੋ! ਖਾਣੇ ਦੀ ਕਾਹਲੀ ਵਿੱਚ ਮੈਂ ਹੇਠਾਂ ਵਿਛੀਆਂ ਰੱਸੀਆਂ ਤਾਂ ਵੇਖੀਆਂ ਹੀ ਨਹੀਂ!"
+    },
+    "s6-1": {
+      "speaker": "narrator",
+      "actor": "narrator",
+      "pa": "ਸਾਥੀਆਂ ਨੇ ਗੰਢ ਖੋਲ੍ਹੀ। ਬਾਂਦਰ ਨੇ ਤਾਜ ਲਾਹ ਦਿੱਤਾ। ਇਸ ਵਾਰੀ ਸਭਾ ਵਿੱਚ ਕੰਮ ਦੀ ਗੱਲ ਹੋਈ।"
+    },
+    "s6-2": {
+      "speaker": "narrator",
+      "actor": "moral",
+      "pa": "ਸਿੱਖਿਆ। ਆਗੂ ਚੁਣਨ ਵੇਲੇ ਉਹਦੀ ਸਮਝ ਤੇ ਜ਼ਿੰਮੇਵਾਰੀ ਵੇਖੋ।"
+    }
+  }
+}

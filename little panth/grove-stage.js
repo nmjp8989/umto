@@ -8,6 +8,8 @@ const casts=[
  'goat baby-goat wolf dog','goat baby-goat wolf','bull frog','bull lion','dog rabbit'
 ];
 const aliases={hopper:'grasshopper',friend:'grasshopper',kid:'baby-goat',mother:'goat',guard:'dog',elderdog:'dog',middle:'bull',third:'bull',small:'frog'};
+const valley=window.LPValley;
+if(valley)Object.assign(aliases,valley.aliases);
 const clamp=a=>Math.min(1,Math.max(0,a)),smooth=a=>clamp(a)**2*(3-2*clamp(a)),mix=(x,y,u)=>x+(y-x)*u;
 const set=(g,k,v)=>g.setAttribute(k,v),tx=(g,v)=>set(g,'transform',v);
 function node(g,tag='g'){const v=document.createElementNS(g.namespaceURI,tag);g.append(v);return v}
@@ -27,7 +29,7 @@ function tree(x,y,k){
 const flower=(x,y,k,i)=>G(at(x,y,k),line('M0 0Q-10 -36 0 -58','#52703b',4)+P('M-4 -10Q-35 -10 -30 -31Q-4 -29 -4 -10M-5 -24Q25 -27 21 -46Q-2 -41 -5 -24','#63934b')+
  many(6,j=>G('translate(0 -58) rotate('+60*j+')',E(0,10,6,11,['#fff7dc','#e78f75','#f9c250'][i%3])))+E(0,-58,7,7,'#b66526'));
 function setArt(n){
- const pond=m===94,night=m===91&&n===1,evening=night||m===92||m===91&&n===2||m===88&&n===5;
+ const pond=m===94||m===104||m===111,night=m===91&&n===1||m===99,evening=night||m===105||m===107||m===114||m===92||m===91&&n===2||m===88&&n===5;
  let s=P('M0 0H1280V720H0Z','url(#lpSky)')+P('M0 0H1280V720H0Z',night?'#293a61':evening?'#ef946b88':'#ffe5b61c');
  const sy=evening?293:142;
  s+=E(966,sy,110,110,'#fff5bc25')+E(966,sy,68,68,'#fff4bf')+(night?E(989,sy-23,62,63,'#293a61')+many(66,i=>E(i*133%1280,i*37%298,2,2,'#fff5da')):'');
@@ -52,10 +54,10 @@ function setArt(n){
    P('M624 571V317Q714 235 814 317V571Z','#5d392b')+P('M834 571V259H1223V571Z','#b6794c')+line('M834 571H1217','#8e5735',18)+
    P('M962 312h159v99H962Z','#ffdfa2','#855638',9)+line('M1040 312v98M962 358h159','#925a35',6);
  if(pond)s+=P('M0 532Q380 485 602 547T1280 501V720H0Z','url(#lpWater)')+many(30,i=>E(i*89%1280,566+i*37%152,11+i%5*7,2,'#faf5d670'))+
-   many(2,i=>E(392+i*244,624,104,15,'#658745')+E(392+i*244,618,101,12,'#9fbb57'));
+   many(m===111?0:2,i=>E(392+i*244,624,104,15,'#658745')+E(392+i*244,618,101,12,'#9fbb57'));
  if(m===94)s+=many(9,i=>G(at(1125+21*i,575+(i%3)*24),line('M0 0Q-10 -57 1 -111','#617a48',5)+line('M1 -115L5 -147','#835031',14)));
  if(m===89)s+= P('M510 588Q517 459 691 445Q633 552 510 588Z','#6c9a42','#52753c',4)+line('M505 590L677 457','#aec95d',5);
- if(m===96)s+=many(9,i=>P('M'+(i*155)+' 508v-103l18 -17 18 17v103Z','#b67e47'))+line('M0 434H1280M0 487H1280','#9a603e',15);
+ if([96,98,102,107,108,115].includes(m))s+=many(9,i=>P('M'+(i*155)+' 508v-103l18 -17 18 17v103Z','#b67e47'))+line('M0 434H1280M0 487H1280','#9a603e',15);
  return s+many(13,i=>flower(i*109,680+(i%4)*17,.63+i%3*.22,i));
 }
 function notes(x,y,k,t){
@@ -71,6 +73,19 @@ class Stage{
   this.sc=sc;this.n=+sc.id.slice(1)-1;
   const bg=this.svg.querySelector('#new-bg');
   bg.innerHTML=setArt(this.n);
+  if(valley){
+    this.lesson?.remove();
+    if(sc.moral){
+      const panel=this.lesson=document.createElement('div');
+      panel.lang='pa';
+      panel.style.cssText='position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none;background:#143733bc;padding:6%;color:#fff9dd;font-family:"Little Panth Gurmukhi",sans-serif;line-height:1.55;font-weight:700;opacity:0';
+      const label=document.createElement('div');
+      const head=document.createElement('div');head.textContent='❧  ਸਿੱਖਿਆ  ☙';
+      head.style.cssText='color:#ffda79;font-size:1.16em;margin-bottom:.38em';
+      label.append(head,sc.moral);panel.append(label);
+      this.svg.parentElement.append(panel);
+    }else this.lesson=null;
+  }
   this.cloud=bg.querySelector('#drift');this.back=node(bg);
   this.layer=this.svg.querySelector('#new-actor');this.layer.replaceChildren();
   this.shade=this.svg.querySelector('#new-shade');this.shade.replaceChildren();
@@ -119,7 +134,14 @@ class Stage{
  const dust=(x,y,u)=>splash(x,y,u,'#ecc793');
  const sway=still?0:Math.sin(T/530);
  const wide=[640,360,1280];
- switch(m){
+ if(valley){
+   const view=valley.stage({n,m,t,T,b,q,move,pulse,draw,travel,still,sc,sway,speaker,lip,wide,G,E,P,line,at,many,flower,tree,tuft,splash,dust,tx,set,actors:this.actors});
+   back=view.back;front=view.front;focus=view.focus;reply=view.reply;
+   if(this.lesson){
+     this.lesson.style.opacity=String(still?+(b>=1):q(.95,1.09));
+     this.lesson.style.fontSize=Math.max(13,this.svg.clientWidth*.044)+'px';
+   }
+ }else switch(m){
  case 87:{
    const p=draw('bull',486,589,1.15,n===0?'graze':n<4?'ruminate':'idle',n===0?4650*(1-q(.22,.81)):T);
    // Transform the actual horn tip into world space, including chewing and nods.
@@ -335,10 +357,10 @@ class Stage{
      return G(at(47+i*137%1180+13*sway,201+(i*93)%288+21*Math.sin(i+T/920)),E(0,0,12,12,'#fff27935')+E(0,0,3,3,'#fff9a9'),k);
    });
  }
- if(m===94)back+=many(12,i=>E(53+i*107+16*Math.sin(T/900+i),565+(i*39)%98,22+10*Math.sin(T/680+i),2,'#effae57c'));
+ if([94,104,111].includes(m))back+=many(12,i=>E(53+i*107+16*Math.sin(T/900+i),565+(i*39)%98,22+10*Math.sin(T/680+i),2,'#effae57c'));
  this.back.innerHTML=back;
  if(!still)front+=many(17,i=>E((i*173+T*.026)%1320,186+i*51%427+18*Math.sin(T/1200+i),1+i%3,1+i%3,'#fff7b277'));
- this.front.innerHTML=front+many(7,i=>G('translate('+(i*217)+' 722) rotate('+(still?0:5*Math.sin(T/912+i))+')',tuft(0,0,m===94?.54:1.85+i%3*.48,'#4e7743')));
+ this.front.innerHTML=front+many(7,i=>G('translate('+(i*217)+' 722) rotate('+(still?0:5*Math.sin(T/912+i))+')',tuft(0,0,[94,104,111].includes(m)?.54:1.85+i%3*.48,'#4e7743')));
  }
 }
 // Cue times follow each recorded narrator/character cut, including after seeks.
@@ -355,10 +377,11 @@ const cues={
   96:['bark .19','twig .54','twig .18 twig .35 twig .52 twig .69','twig .2 twig .43','step .26','spring .11']
 };
 function eventsFor(sc){
+ if(valley)return valley.eventsFor(sc);
  const cut=sc.lines[1].start;
  return Array.from(cues[m][+sc.id.slice(1)-1].matchAll(/(\w+) ([.0-9]+)/g),([,sound,b])=>({
    sound,ms:Math.round(b<=1?b*cut:cut+(b-1)*(sc.duration-cut))
  }));
 }
-window.LittlePanthStage={requireAllVoices:true,Stage,eventsFor,prepare:()=>LPCast.prepare(casts[m-87].split(' '))};
+window.LittlePanthStage={requireAllVoices:true,Stage,eventsFor,prepare:()=>LPCast.prepare((valley?valley.cast:casts[m-87]).split(' '))};
 })();
