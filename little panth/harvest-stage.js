@@ -71,9 +71,9 @@ function block(n){
  if(n===1)put('swallow',1150,266,-.38,'fly',677,372,.05,1.94);
  if(n>3)put('swallow',843,453,-.38,'perch');break;
  case 79:
- if(n>0&&n<4)put('elephant',[0,1180,872,872][n],548,1.17,n===2?'trunk-lift':'walk',n===1?872:n===2?872:261,548,.01,1.66);
- if(n>3)put('cat',n===4?1110:852,601,-.69,'walk',852);
- put('rat',[254,483,483,483,483,483][n],620,[1,1,1,1,1,-1][n]*.247,['walk','sniff','sit','sit','sniff','run'][n],n===5?235:483,620,.02,n===5?.45:.95);break;
+ if(n>0&&n<4)put('elephant',n===1?1160:823,548,1.12,n===2?'trunk-lift':'walk',n===3?-244:823,548,.02,n===3?1.64:.91);
+ if(n>3)put('cat',n===4?1055:668,615,-.83,'walk',n===4?668:407,615,.04,n===4?.91:.55);
+ put('rat',n===0?341:483,622,n===5?-.384:.384,['walk','sniff','sit','sit','sniff','run'][n],n===5?218:483,622,.02,n===5?.32:.69);break;
  case 80:
  if(n===1||n===4){put('farmer',270,614,1,'walk',559);break}
  else put('lark',n===2?115:425,n===2?266:530,.86,n===0||n===2||n===5?'fly':'perch',n===0||n===5?1007:425,n===0||n===5?176:530,n===0?1.55:n===5?.66:0,n===0?2:n===5?1.66:.45);
@@ -103,6 +103,29 @@ function block(n){
  }
  return a;
 }
+// The parade cloth belongs to the moving torso, behind the elephant's ear.
+function paradeCloth(parts){
+ const torso=parts['elephant-torso'];
+ if(torso.querySelector('.parade'))return;
+ torso.insertAdjacentHTML('beforeend',G('class="parade"',
+  P('M-4 -266Q61 -279 145 -244L137 -150Q82 -110 14 -143Z','#983849','#65283e',3)+
+  P('M0 -259Q69 -267 139 -239L132 -157Q80 -121 19 -148Z','#196367','#ffcd65',5)+
+  P('M24 -160Q82 -141 125 -167M13 -247Q64 -254 131 -231','none','#ffc453',3)+
+  G('transform="translate(78 -201)"',repeat(8,j=>G('transform="rotate('+j*45+')"',P('M0 -4Q-16 -18 0 -34Q16 -18 0 -4Z','#ffcc62','#d68931',1)))+E(0,0,10,10,'#a73445')+E(0,0,5,5,'#ffec92'))+
+  repeat(7,j=>G('transform="translate('+(16+j*20)+' '+(-143+14*Math.sin(j*.51)-j)+')"',P('M0 0V12','none','#975635',2)+E(0,13,4,5,'#ffd374')))));
+}
+function spectators(){
+ return repeat(11,i=>{
+   const coat=['#447577','#994560','#d38934','#586694'][i%4],skin=['#d69865','#a86e4a','#efbb88'][i%3];
+   return G('transform="translate('+(371+i*86)+' '+(466-i%3*6)+') scale('+(i%4?.92:.72)+')"',
+    P('M-27 2V-31Q-26 -47 -7 -47H9Q26 -46 27 -30L29 2Z',coat)+
+    E(0,-60,18,21,skin)+E(14,-57,6,5,skin)+
+    P('M-19 -57Q-29 -86 0 -86Q23 -86 20 -66Q4 -67 -5 -75L-13 -55Z',i%2?'#533937':coat)+
+    E(8,-61,2,2,'#3c2926')+P('M6 -51Q11 -48 15 -53','none','#77402c',1.6)+
+    P('M-10 -41L6 -20L14 -41','none','#f3c786',3));
+ });
+}
+
 function scenery(n){
  const kind=[n?'road':'coop','road','road','meadow','forest','coop','clearing','meadow','forest','coop'][m-77];
  let s=background(kind,m,n);
@@ -113,7 +136,16 @@ function scenery(n){
  if(n>2)s+=P('M0 540Q200 497 697 548T1280 527V720H0Z','#e4f0ee')+P('M0 0H1280V720H0Z','#789acc33');
  }
  if(m===79)s+=P('M0 390L1280 340V480H0Z','#d7b588')+repeat(9,i=>P('M'+(i*155)+' 450v-155l65-72 65 72v155Z','#c9936c')+P('M'+(i*155+45)+' 414v-67q20-50 40 0v67Z','#764835'))+P('M0 432H1280V467H0Z','#b47258');
- if(m===79)s+=P('M0 632V403L121 376L322 498L357 631Z','#928575')+P('M173 632Q151 533 243 536Q301 535 297 632Z','#443533');
+ if(m===79){
+   if(n>0&&n<4)s+=spectators()+P('M336 462H1280V485H336Z','#945640')+P('M336 461H1280V469H336Z','#ffcd69');
+   s+=P('M0 634V459L118 413L254 472L318 558L326 634Z','#8c7e72','#695f5a',3)+
+    P('M0 460L118 413L254 472L184 486L101 456L0 514Z','#bba689')+
+    P('M184 486L254 472L318 558L246 539Z','#aa9683')+
+    P('M0 582L109 522L173 547L150 627H0Z','#736764')+
+    P('M160 633L170 589L214 561L253 570L281 602L324 607L326 633Z','#392d31')+
+    P('M160 633L170 589L214 561L253 570L281 602L324 607','none','#645149',5)+
+    P('M210 563L222 530L202 509L206 475M222 530L258 517','none','#625754',4);
+ }
  if(m===80){
  s+=G('class="grain"',repeat(72,i=>G(`transform="translate(${i*19} 614) rotate(${i%9-4})"`,P('M0 0V-226q-17-26 0-71q19 40 0 71M0-84q-8-52-34-64',i%2?'#e4b952':'#cb983e','#b98034',3)).replace('614)',(625-i*41%185)+')')));
  if(n!==1&&n!==4)s+=E(792,529,199,55,'#995e36')+E(792,518,183,40,'#683c24');
@@ -177,7 +209,7 @@ class Stage{
  if(m===80&&id==='lark'&&mode==='fly')y-=75*Math.sin(Math.PI*q);
  if(m===80&&n===3&&id!=='lark')y-=24*pulse(b,id==='chick'?1.24:1.49,id==='chick'?1.52:1.77);
  if(m===78&&n>2&&id==='youth'&&!still)x+=1.7*Math.sin(t/34);
- if(m===79&&id==='cat'&&n===5){x=mix(852,445,cue(.01,.75));mode=b<.75?'walk':'idle'}
+
  if(mode==='spread')mode=b>.47?'fly':'idle';
  if(mode==='walk'||mode==='run')mode=moving?mode:'idle';
  if(m===81){x+=11*Math.sin(T/820+x);y+=12*Math.sin(T/622+x*.03)}
@@ -219,7 +251,32 @@ class Stage{
  const full=n<2?0:n===2?cue(.1,1.68):1;
  tx(model.root.querySelector('path[fill*="mouse-fur"]'),`translate(0 ${full*2}) scale(${1+full*.38} ${1+full*.24})`);
  }
- if(kind==='rat'&&n===3)y-=8*cue(.25,.68);
+ if(m===79&&kind==='elephant'){
+   paradeCloth(model.parts);
+   if(moving&&!still)model.paint('walk',Math.abs(x-a.x)/(.053*k));
+ }
+ if(m===79&&kind==='rat'){
+   const seated=n===2?cue(.41,.65):n===3?cue(.16,.56):n===5?cue(.52,.77):0;
+   const grooming=n===0&&b>.69&&b<1.04;
+   const action=grooming?'groom':moving?a.mode:n===4||n===1?'sniff':'idle';
+   UmtoRat.pose(model.parts,action,T,{sit:grooming?pulse(b,.69,1.04):seated,opening:lip,still});
+   const head=model.parts['rat-head'];
+   const look=n===2?26*pulse(b,.52,.96)-13*pulse(b,.05,.42):n===3?-13*seated:n===4?-15*cue(.21,.5):n===1?-20*cue(.23,.57):0;
+   tx(head,head.getAttribute('transform')+' rotate('+look+' -11 3)');
+   if(n===5)tx(art,b>.43?'scale(-1 1)':'');
+ }
+ if(m===79&&kind==='cat'){
+   const head=model.parts['cat-head'];
+   const reach=n===5?pulse(b,.55,.97):0;
+   tx(head,(head.getAttribute('transform')||'')+' rotate('+(9+reach*10)+' 0 0)');
+   tx(model.parts['cat-pupils'],'translate(2 3)');
+   if(reach>0){
+     const fx=32+78*reach,fy=-9-6*reach;
+     set(model.parts['cat-front-far'],'d','M21 -80Q15 -14 '+(fx-9)+' '+fy+'l18 1Q46 -33 40 -85Z');
+     tx(model.parts['cat-front-far-foot'],at(fx,fy));
+   }
+ }
+
  }
  if(!a.man)tx(g,`translate(${x} ${y}) rotate(${angle}) scale(${k} ${Math.abs(k)})`);
  const radius=(a.man?68:pot(kind)?88:kind==='elephant'?180:kind==='bull'?167:kind==='lion'?181:74)*Math.abs(k);
@@ -265,6 +322,16 @@ class Stage{
  }
  if(m===84&&n>3)back+=P('M980 0L1180 0L686 654L471 671Z','#fff2ad22');
  if(m===85)top+=repeat(14,i=>E(100+i*83+14*Math.cos(T/1300+i),400+(i*89%243)+11*Math.sin(i+T/1500),2,2,'#fff6a0'));
+ if(m===79){
+   if(n===1||n===3){
+     const [ex]=map.elephant;
+     if(!still)back+=repeat(9,i=>{
+       const phase=(T/890+i*.31)%1;
+       return G('opacity="'+(.65*(1-phase))+'"',E(ex+35*i-78+phase*29,546-23*phase,8+phase*13,4+phase*8,'#f8d796'));
+     });
+   }
+   if(n===5)top+=P('M0 635V571L115 539L174 590L154 634Z','#796c61')+P('M259 632L276 608L313 613L326 633Z','#78695c')+stone(139,635,.65);
+ }
  this.decor.innerHTML=back;this.front.innerHTML=top;
  tx(this.cloud,at(95*u*(still?0:1),0));tx(this.fx,at(70*Math.sin(T/7600),snow&&n>=3?T/148:39*Math.cos(T/4000)));
  // Establish, track the action, then cut on the reply and settle on the listener.
@@ -284,9 +351,14 @@ class Stage{
  if(b>=1&&m===83&&who==='goat'){cx=sx-127;cy=456}
  if(b>=1&&m===86){cx=who==='mouse'?Math.max(646,sx):454;cy=499;z=n===4?1.73:2.2}
  if(m===86&&n>0&&b<1){z=1.55;cx=ax;cy=ay-78}
- if(m===79&&n===2&&b<1){z=1.23;cx=657;cy=412}
- if(m===79&&n===5&&b<1){z=1.2+.45*cue(.11,.76);cx=ax+194;cy=454}
- if(m===79&&n===0&&b<1){z=1.28+1.2*cue(.08,.74);cx=ax+60;cy=540}
+ if(m===79){
+   if(n===0&&b<1){z=1.28+1.68*cue(.08,.74);cx=ax+60;cy=555}
+   if(n===1&&b<1){z=1+.29*cue(.05,.74);cx=789;cy=389}
+   if(n===2&&b<1){const paws=cue(.26,.61);z=1.34+2.1*paws;cx=mix(709,514,paws);cy=mix(423,581,paws)}
+   if(n===3&&b<1){z=1.18+.64*cue(.18,.76);cx=555;cy=446}
+   if(n===4){const stalk=cue(.13,1.03);z=1.41+1.77*stalk;cx=(map.cat[0]+483)/2;cy=mix(449,562,stalk)}
+   if(n===5){const chase=cue(.05,.56),safe=cue(.96,1.31);z=1.98+1.21*chase+2.62*safe;cx=map.rat[0]+93-102*safe;cy=551+43*safe}
+ }
  if(m===80&&n===5&&b>=1){z=1.12;cy=360;cx=725}
  if(m===82&&(n===2||n===3)&&b<1){z=1.3+.32*cue(.09,.36);cx=657;cy=475}
  if(m===84&&n===3){z=1.19;cx=ax;cy=350}
