@@ -250,8 +250,10 @@
       "youtubeTags": "Little Panth, Read Along Punjabi Stories, Punjabi stories for kids, Punjabi animated stories, Punjabi moral stories, Gurmukhi reading, Punjabi kahaniyan, Learn Punjabi, ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ, ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ, Aesop's fables in Punjabi, Aesop fables, Belling the Cat, ਬਿੱਲੀ ਦੇ ਗਲ ਘੰਟੀ, The Fox and the Crab, ਲੂੰਬੜੀ ਤੇ ਕੇਕੜਾ, The Serpent and the Eagle, ਸੱਪ ਤੇ ਉਕਾਬ, The Peacock, ਮੋਰ ਦੀ ਚਮਕਦਾਰ ਪੂਛ, The Mule, ਖੱਚਰ ਦਾ ਘਮੰਡ, A Raven and a Swan, ਕਾਂ ਤੇ ਹੰਸ, ਸ਼ੇਰ ਦੀ ਖੱਲ ਵਿੱਚ ਗਧਾ",
       "youtubeTitle": "9 Read Along Punjabi Stories | Aesop's Fables | Little Panth - Part 6",
       "youtubeUpload": {
-        "status": "uploading",
-        "updatedAt": "2026-12-21T04:38:00.495Z"
+        "status": "private",
+        "thumbnail": true,
+        "updatedAt": "2026-12-21T04:38:08.042Z",
+        "videoFingerprint": "6144cf01732b15570aa4603a30089b7a3c6def097b96548e3cd578e47629da9e"
       }
     }
   ],
@@ -622,5 +624,5 @@
     }
   },
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T04:38:00.495Z"
+  "updatedAt": "2026-12-21T04:38:08.042Z"
 }
