@@ -4,6 +4,11 @@ from html import unescape
 from pathlib import Path
 
 CAT=Path("little panth/all-missions.html")
+HASHTAGS="#PunjabiStories #ReadAlongPunjabi #LittlePanth #PunjabiStory #BedtimeStories #Punjabi #Sikh #PunjabiKidsStory #PunjabiKahani #PunjabiKahaniyan #PunjabiKids #PunjabiCartoons #PunjabiAnimation #PunjabiFairyTales #PunjabiMoralStories #PunjabiLearning #LearnPunjabi #PunjabiForKids #PunjabiReading #Gurmukhi #LearnGurmukhi #PunjabiEducation #PunjabiCulture #PunjabiHeritage #SikhKids #SikhChildren #SikhStories #Sikhi #PunjabiParents #PunjabiFamilies #KidsStories #MoralStories #AnimatedStories #ReadAlong #StoryTime #KidsLearning #EducationalVideos #AesopsFables #AnimalStories #StoriesForKids #KidsAnimation #BedtimeStoriesForKids #PunjabiLanguage #PunjabiDiaspora #ਪੰਜਾਬੀ #ਪੰਜਾਬੀਕਹਾਣੀਆਂ #ਪੰਜਾਬੀਕਹਾਣੀ #ਬਾਲਕਹਾਣੀਆਂ #ਗੁਰਮੁਖੀ #ਪੰਜਾਬੀਸਿੱਖੋ"
+
+def mp4_metadata():
+    return ["-metadata", "description="+HASHTAGS, "-metadata", "comment="+HASHTAGS]
+
 BASE_TAGS=["Little Panth","Read Along Punjabi Stories","Punjabi stories for kids","Punjabi animated stories","Punjabi moral stories","Gurmukhi reading","Punjabi kahaniyan","Learn Punjabi","ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ","ਬੱਚਿਆਂ ਦੀਆਂ ਕਹਾਣੀਆਂ"]
 
 def clean(s):
@@ -49,9 +54,12 @@ def defaults(ids):
         title=f"{n} Read Along Punjabi Stories | "+("Aesop's Fables" if aesop else "Animated Stories for Kids")+" | Little Panth"
         names="\n".join(s["en"]+(" ("+s["pa"]+")" if s["pa"] else "") for s in stories)
         description=f"Enjoy {n} animated Punjabi stories from Little Panth. Listen to the narration and follow the Gurmukhi text.\n\nStories in this collection:\n"+names
-    description+="\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਅਤੇ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਬੱਚਿਆਂ ਲਈ ਮਨੋਰੰਜਕ ਅਤੇ ਸਿੱਖਿਆਦਾਇਕ ਕਹਾਣੀਆਂ।\n\nPerfect for families practising Punjabi listening and Gurmukhi reading.\n\n#PunjabiStories #ReadAlongPunjabi #LittlePanth"
-    if len(description.encode("utf-8"))>4000:
-        description=description.encode("utf-8")[:3900].decode("utf-8","ignore").rsplit("\n",1)[0]
+    description+="\n\nਲਿਟਲ ਪੰਥ ਨਾਲ ਪੰਜਾਬੀ ਕਹਾਣੀਆਂ ਸੁਣੋ ਅਤੇ ਗੁਰਮੁਖੀ ਪੜ੍ਹੋ। ਬੱਚਿਆਂ ਲਈ ਮਨੋਰੰਜਕ ਅਤੇ ਸਿੱਖਿਆਦਾਇਕ ਕਹਾਣੀਆਂ।\n\nPerfect for families practising Punjabi listening and Gurmukhi reading."
+    suffix="\n\n"+HASHTAGS
+    budget=4000-len(suffix.encode("utf-8"))
+    if len(description.encode("utf-8"))>budget:
+        description=description.encode("utf-8")[:budget].decode("utf-8","ignore").rsplit("\n",1)[0]
+    description+=suffix
     tags=unique_tags(BASE_TAGS+(["Aesop's fables in Punjabi","Aesop fables"] if aesop else [])+[t for s in stories for t in (s["en"],s["pa"])])
     return {"youtubeTitle":title,"youtubeDescription":description,"youtubeTags":", ".join(tags)}
 

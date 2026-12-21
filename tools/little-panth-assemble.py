@@ -1,4 +1,5 @@
 """Join Little Panth sections and offset captions using their position in the final video."""
+from little_panth_seo import mp4_metadata
 import json
 import shutil
 import subprocess
@@ -53,7 +54,7 @@ def assemble(source, output, episode):
     ))
     subprocess.run([
         "ffmpeg", "-v", "warning", "-y", "-f", "concat", "-safe", "1", "-i",
-        str(manifest), "-c", "copy", "-movflags", "+faststart", str(video_path)
+        str(manifest), "-c", "copy", *mp4_metadata(), "-movflags", "+faststart", str(video_path)
     ], check=True)
     subtitle_lines = []
     for index, (start, end, text) in enumerate(captions, 1):
