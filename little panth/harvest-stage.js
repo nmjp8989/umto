@@ -86,8 +86,16 @@ function block(n){
  put('cat',n===5?431:n===0?235:431,591,n===5?-1.33:1.33,'walk',n===5?251:431,591,.12,.64);
  if(n<5)put('monkey',n===0?1059:863,578,n===4?1.75:-1.75,n===4?'run':n===0?'walk':n===1?'wave':'sit',n===4?1440:863,578,.07,.49);break;
  case 83:
- put('lion',n===0?-160:n===4?289:141,n===0?583:507,n===4?-.57:.57,n===0?'run':'walk',n===0?326:n===4?85:252,n===0?583:507,n===0?.32:.08,n===0?1.01:.88);
- put('bull',n===0?456:n===1?498:n===2?737:672,593,n<2?.85:-.85,n===0?'run':'walk',n===0?963:n===1?737:672,593,n===0?.55:n===2?.46:.03,n===0?1.24:n===2?.64:.61);
+ // The lion rig faces left. Only reverse course after stopping at the cave.
+ // Each indoor shot starts where the previous shot left him.
+ {
+ const [from,to,start,end]=[
+   [-121,792,.52,2],[-72,182,0,.58],[182,222,.09,.57],
+   [222,-190,0,1.95],[-190,183,.06,1.89],[183,220,.08,.61]
+ ][n];
+ put('lion',from,n?501:574,n===3?.57:-.57,n<2?'run':'walk',to,n?501:574,start,end);
+ }
+ put('bull',n===0?456:n===1?422:n===2?737:672,593,n<2?.85:-.85,n<2?'run':'walk',n===0?1140:n===1?737:672,593,n===0?.82:n===2?.46:0,n===0?2:n===2?.64:.55);
  if(n)put('goat',n===2?1044:n===5?976:1030,595,-.93,'walk',n===2?927:n===5?1140:1030,595,.23,n===5?.82:.46);break;
  case 84:
  if(n!==3)put('eagle',425,487,1.24);
@@ -418,11 +426,17 @@ class Stage{
  if(m===78&&air)y-=43*Math.sin(6*q);
  if(m===84&&n===3&&id==='kite')y-=75*Math.sin(q*Math.PI);
  if(m===83){
-   if(n===0&&kind==='bull'&&b<.55)mode='graze';
+   if(n===0&&kind==="bull"&&b<.54)mode='graze';
+   if(kind==='lion'||(kind==='bull'&&n<2)){
+     // A short acceleration, steady pursuit and soft stop.
+     const r=prog(b,[start,end]),ramp=.14;
+     const distance=(r<ramp?r*r/(2*ramp):r>1-ramp?1-ramp-(1-r)**2/(2*ramp):r-ramp/2)/(1-ramp);
+     x=mix(a.x,a.X,distance);
+   }
    if(n===2&&kind==='goat'){x-=17*pulse(b,.33,.65);if(b>.29&&b<.69)mode='graze'}
    if(n===3&&kind==='goat')angle=-3*pulse(b,.86,1.4);
    if(n===5&&kind==='goat'){x-=38*pulse(b,.03,.4);mode=b<.4?'idle':mode}
-   if(n===4&&kind==='lion')set(g,'opacity',.64);
+
  }
  if(m===82&&kind==='cat'&&n===2)x-=21*pulse(b,.62,.93);
  if(m===85&&n===1&&mode==='fly')y-=45*cue(.47,.8);
@@ -444,7 +458,21 @@ class Stage{
  if(talk&&m!==81&&mode!=='fly'&&mode!=='glide'&&kind!=='cat'&&!moving)mode='talk';
  const wingTime=flight?flight.clock:kind==='lark'?T*(id==='chick'?1.13:id==='sibling'?1.22:1)+(id==='lark'?502:id==='chick'?596:740):T;
  const clock=mode!=='graze'?wingTime:kind==='bull'?4649*(1-cue(.27,.54)):1490*pulse(b,.29,.69);
- model.paint(still&&!(m===80&&air)?'idle':mode,clock);
+ // Derive gait phase from distance so the supporting paw stays planted.
+ const pursuit=m===83&&moving&&(kind==='lion'||(kind==='bull'&&n<2));
+ const period=kind==='bull'?730:mode==='run'?620:1450;
+ const stride=kind==='bull'?38/.47:mode==='run'?60/.49:30/.67;
+ const gaitClock=pursuit?Math.abs(x-a.x)*period/(Math.abs(k)*stride):clock;
+ model.paint(still&&!(m===80&&air)?'idle':mode,gaitClock);
+ if(m===83&&kind==='lion'){
+   const pivot=n===2?cue(1.55,1.91):0;
+   // Bring the mane to the centre over planted paws, then swing the hindquarters around.
+   const square=Math.sin(Math.PI*pivot),width=1-.46*square;
+   tx(art,'scale('+((pivot>.5?-1:1)*width)+' 1)');
+   const face=model.parts['lion-face'];
+   tx(face,face.getAttribute('transform')+' translate('+(89*square)+' '+(6*square)+') scale('+(1/width)+' 1)');
+   if(!n)UmtoLion.mouth(model.parts,.78*pulse(b,.66,1.21),true);
+ }
  if(m===82&&kind==='monkey'&&!moving&&n===3)graspNut(model.root,act);
  if(m===83&&kind==='goat'&&n===5){
    const alert=cue(.15,.37)*(1-cue(1.22,1.62));
@@ -521,7 +549,7 @@ class Stage{
  }
  if(!a.man)tx(g,`translate(${x} ${y}) rotate(${angle}) scale(${k} ${Math.abs(k)})`);
  const radius=(a.man?68:pot(kind)?88:kind==='elephant'?180:kind==='bull'?167:kind==='lion'?181:74)*Math.abs(k);
- for(const [key,v] of Object.entries({cx:x,cy:y+3,rx:radius,ry:radius*.09,opacity:air&&mode!=='idle'&&mode!=='perch'||m===81?0:1}))set(shadow,key,v);
+ for(const [key,v] of Object.entries({cx:x,cy:y+(kind==="lion"?16:3),rx:radius,ry:radius*.09,opacity:air&&mode!=='idle'&&mode!=='perch'||m===81?0:1}))set(shadow,key,v);
  map[id]=[x,y-(a.man?230:pot(id)?116:Math.abs(k)*({elephant:138,bull:133,lion:140,cat:79,kite:100,eagle:97,mouse:50}[kind]||70))];
  }
  if(m===78&&n<3){
@@ -553,11 +581,20 @@ class Stage{
  if(n===2||n===3)top+=G('opacity="'+act.paw+'"',repeat(8,i=>E(546+i*10,544-act.paw*(15+i*7%43),4,3,'#cbb7a7')));
  }
  if(m===86)top+=basketEdge();
- if(m===83&&!n)top+=tuft(89,611,3.1,'#537144')+tuft(149,602,2.6,'#65864d')+tuft(213,610,2,'#729753');
+ if(m===83&&!n){
+   const part=still?0:pulse(b,.53,1.27);
+   back+=E(39,530,121,112,'#486b40')+E(124,534,79,72,'#5b7940');
+   top+=G('transform="translate('+(-25*part)+' 0)"',E(3,546,91,80,'#567637')+E(88,567,64,57,'#769546'))+
+     tuft(89,611,3.1,'#537144')+tuft(149,602,2.6,'#65864d')+tuft(213,610,2,'#729753')+
+     P('M1192 291L1280 267V615H1163L1207 505L1184 416Z','#76695f')+
+     P('M1192 291L1235 418L1207 505L1184 416Z','#958477');
+ }
  if(m===83&&n){
  back+=P('M464 280L530 200L750 135L1138 183L1280 400L1114 284L834 246L730 327L634 266Z','#76605a')+stone(1206,558,1.37)+stone(464,541,.7);
  back+=P('M0 553L418 519L735 637L0 610Z','#ffe1a733');
- if(n===4)back+=G('transform="'+at(map.lion[0]+28,553)+'" opacity=".41"',P('M-129 4Q-176 -39 -104 -40L-76 -57L-63 -42Q-6 -41 53 -27Q94 -25 99 -6L169 17L134 22L53 10L25 26L-6 26L-63 10Z','#382530'));
+ if(n===4)back+=G('transform="translate('+(map.lion[0]+67)+' 559) skewX(-42) scale(-1 .42)" opacity=".34"',
+   E(5,0,113,40,'#382530')+E(-77,-12,74,65,'#382530')+E(-114,-61,15,17,'#382530')+
+   P('M68 -27Q150 -89 165 -15T208 6','none','#382530',10));
  }
  if(m===84&&n>3)back+=P('M980 0L1180 0L686 654L471 671Z','#fff2ad22');
  if(m===85)top+=repeat(14,i=>E(100+i*83+14*Math.cos(T/1300+i),400+(i*89%243)+11*Math.sin(i+T/1500),2,2,'#fff6a0'));
@@ -635,8 +672,8 @@ class Stage{
  if(m===83){
    if(!n){z=1;cx=640;cy=360}
    else{
-     const detail=n===2?pulse(b,.16,.88):n===4?0:cue(.69,1.07)*(1-cue(1.69,2));
-     z=1.04+detail*.65;cx=mix(646,824,detail);cy=mix(373,467,detail);
+     const detail=n===2?pulse(b,.16,.88):n===4?0:n===5?.77*cue(.83,1.17)*(1-cue(1.69,2)):cue(.69,1.07)*(1-cue(1.69,2));
+     z=1+detail*.65;cx=mix(640,n===5?870:824,detail);cy=mix(373,467,detail);
    }
  }
  if(still)z=1;
