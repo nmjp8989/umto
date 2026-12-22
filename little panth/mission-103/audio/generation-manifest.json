@@ -61,5 +61,19 @@
     "text": "ਸ਼ੇਰ ਨੇ ਲੰਮਾ ਸਾਹ ਲਿਆ। ਪੰਜਾ ਚੁੱਕਿਆ ਤੇ ਅਗਲਾ ਕਦਮ ਪਾਣੀ ਵਾਲੇ ਪਾਸੇ ਰੱਖ ਦਿੱਤਾ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "6265ac5f24c56557b7c8001c68ff11aaeeed656dc386da6d8940696d57e3ae59",
+    "voice": "Fenrir",
+    "text": "ਮੈਂ ਆਪਣੀ ਪਿਆਸ ਬੁਝਾਉਣ ਚੱਲਿਆ ਸਾਂ। ਇਹਦੀ ਬਹਿਸ ਦੀ ਪਿਆਸ ਬੁਝਾਉਣ ਲਈ ਸਾਰਾ ਦਿਨ ਲੱਗ ਜਾਊ।",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "ae5e82d4f5f07340a4cd8250d1b197d9fda12d650447834b040a950ec26411f9",
+    "voice": "Aoede",
+    "text": "ਥੋੜ੍ਹੀ ਦੇਰ ਮਗਰੋਂ ਪਗਡੰਡੀ ਸੁੰਨੀ ਸੀ। ਖੋਤੇ ਦੀ ਆਵਾਜ਼ ਸੁਣਨ ਵਾਲਾ ਵੀ ਕੋਈ ਨਹੀਂ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

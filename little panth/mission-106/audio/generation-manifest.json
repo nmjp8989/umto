@@ -26,5 +26,33 @@
     "text": "ਮੇਰੀ ਸੀਟੀ ਸੁਣਦਿਆਂ ਹੀ ਸੱਜੇ ਮੁੜਨਾ। ਫੇਰ ਕੰਧ ਦੇ ਨਾਲ ਨਾਲ ਆਪਣੀਆਂ ਖੁੱਡਾਂ ਵੱਲ ਦੌੜਨਾ।",
     "speaker": "mouse",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "8402945a53d4f736c3555605a3b4e95cb3957bc04a52a7eb707c475f29c87c51",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਆਗੂ ਨੂੰ ਫ਼ਿਕਰ ਪੈ ਗਿਆ ਕਿ ਭੀੜ ਵਿੱਚ ਉਹਨੂੰ ਪਛਾਣੇਗਾ ਕੌਣ। ਉਹ ਰੰਗਦਾਰ ਖੰਭ ਚੁੱਕ ਲਿਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "6edada36396847f7d651ff7ed30f36d46b6818a7f547821812b64a38f4b83cc2",
+    "voice": "Leda",
+    "text": "ਇਹ ਵੇਖੋ! ਸਾਡੇ ਸਿਰਾਂ ਉੱਤੇ ਉੱਚੀਆਂ ਕਲਗੀਆਂ ਹੋਣਗੀਆਂ। ਸਭ ਤੋਂ ਪਿੱਛੇ ਵਾਲਾ ਵੀ ਸਾਨੂੰ ਵੇਖ ਸਕੇਗਾ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "fbd0aa12f2e69fd461562bc8ea04d7321b06888fbf70f0862170a59b874663a2",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਕਲਗੀਆਂ ਬੰਨ੍ਹ ਕੇ ਮੜਕ ਨਾਲ ਤੁਰੇ। ਅਚਾਨਕ ਝਾੜੀਆਂ ਵਿੱਚੋਂ ਨੇਵਲੇ ਨਿਕਲੇ। ਆਗੂ ਨੇ ਛੇਤੀ ਨਾਲ ਸੀਟੀ ਵਜਾਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "3e9120381d96f373e3c1c59a5a5ff33ad3fb3cf799face4a407d86eaafae2c8b",
+    "voice": "Charon",
+    "text": "ਸਾਰੇ ਕੰਧ ਵੱਲ ਮੁੜੋ! ਛੇਤੀ ਕਰੋ! ਨੇਵਲੇ ਸਾਡੇ ਬਿਲਕੁਲ ਪਿੱਛੇ ਆ ਗਏ ਨੇ!",
+    "speaker": "elder-mouse",
+    "model": "gemini-3.8-flash-tts"
   }
 }

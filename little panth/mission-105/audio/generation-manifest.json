@@ -47,5 +47,19 @@
     "text": "ਉਹਨੇ ਛਾਤੀ ਤਾਣੀ ਤੇ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਸ਼ੇਰ ਨੂੰ ਵੰਗਾਰ ਦਿੱਤਾ। ਪਿੱਛੇ ਸੁੱਕੀਆਂ ਟਾਹਣੀਆਂ ਟੁੱਟਣ ਦੀ ਆਵਾਜ਼ ਆਈ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "95be472986acd899fba1bc120f5300c99efafb45d39e08db2970ff6e3d11ea72",
+    "voice": "Fenrir",
+    "text": "ਕਿੱਥੇ ਏਂ ਸ਼ੇਰਾ? ਆ ਕੇ ਵੇਖ ਲੈ ਅੱਜ ਤੋਂ ਇਸ ਜੰਗਲ ਦਾ ਰਾਜਾ ਕੌਣ ਏ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "7921d9b12b11b4d23a460c8de970ad08f78ba6d1fa478d28b63a3834824ad3d8",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਵੱਡੇ ਪਰਛਾਵੇਂ ਨੇ ਉਹਦਾ ਸਾਰਾ ਪਰਛਾਵਾਂ ਢਕ ਲਿਆ। ਬਘਿਆੜ ਮੁੜਿਆ ਤਾਂ ਸਾਹਮਣੇ ਸੱਚਮੁੱਚ ਸ਼ੇਰ ਖੜ੍ਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

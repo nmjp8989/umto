@@ -1,0 +1,44 @@
+{
+  "s1-1": {
+    "hash": "5d05bc1fe029c173949d0382c61c57d59ebed58071c8b2e7dd2c82a15e686392",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦੁਬਲਾ ਕੁੱਤਾ ਘਰ ਮੁੜ ਰਿਹਾ ਸੀ। ਅੱਗੋਂ ਭੁੱਖੇ ਬਘਿਆੜ ਨੇ ਉਹਦਾ ਰਾਹ ਰੋਕ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "377586c894fcf936bf1388d3700cec995ad281678df001e4282bf225cfeecdb3",
+    "voice": "Fenrir",
+    "text": "ਬੜੀ ਦੇਰ ਬਾਅਦ ਕੋਈ ਲੱਭਿਆ ਏ। ਤੇਰੇ ਪਿੰਡ ਦੀ ਰੋਟੀ ਨਾਲੋਂ ਅੱਜ ਮੇਰੀ ਰੋਟੀ ਪਹਿਲਾਂ ਤਿਆਰ ਹੋਵੇਗੀ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "5e7cba69a477d2b01d31ffe5b339584138ee45ddedb741d265ef18e690c59dd5",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤੇ ਨੇ ਪਿੱਛੇ ਹਟ ਕੇ ਆਪਣੇ ਪਤਲੇ ਜਿਹੇ ਢਿੱਡ ਵੱਲ ਵੇਖਿਆ। ਫੇਰ ਉਹਨੇ ਬੜੀ ਨਰਮੀ ਨਾਲ ਗੱਲ ਸ਼ੁਰੂ ਕੀਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "0a4b61e7ff080fbfcc8d667ce0502cea4230c15127f11e8f9e8ad5c1bdd15e0e",
+    "voice": "Orus",
+    "text": "ਮੇਰੀਆਂ ਤਾਂ ਪਸਲੀਆਂ ਵੀ ਗਿਣੀਆਂ ਜਾਂਦੀਆਂ ਨੇ। ਅੱਜ ਮੈਨੂੰ ਖਾ ਕੇ ਤੁਹਾਡਾ ਕਿਹੜਾ ਢਿੱਡ ਭਰ ਜਾਣਾ ਏ?",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "d27dea47e33897a5f7645f0a874715e983a596833bba80cc4086087126e9f399",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤੇ ਨੇ ਦੱਸਿਆ ਕਿ ਕੁਝ ਦਿਨਾਂ ਨੂੰ ਉਹਦੇ ਮਾਲਕ ਦੀ ਧੀ ਦਾ ਵਿਆਹ ਸੀ। ਸਾਰੇ ਪਿੰਡ ਦੀ ਦਾਅਵਤ ਹੋਣੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "831662c68898e7742447a004967230518da64f1c7225cab9010bf95790b05689",
+    "voice": "Orus",
+    "text": "ਮੈਨੂੰ ਵੀ ਰੱਜ ਕੇ ਖਾਣਾ ਮਿਲੇਗਾ। ਵਿਆਹ ਮਗਰੋਂ ਆਉਣਾ ਫੇਰ ਵੇਖਣਾ ਮੈਂ ਕਿੰਨਾ ਮੋਟਾ ਹੋ ਗਿਆ ਹੋਵਾਂਗਾ!",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
