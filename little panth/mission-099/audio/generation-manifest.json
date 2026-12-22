@@ -54,5 +54,33 @@
     "text": "ਮੇਰਾ ਤਾਂ ਸਿਰ ਘੁੰਮਣ ਲੱਗ ਪਿਆ ਏ। ਮੈਨੂੰ ਟਾਹਣੀ ਵੀ ਹਿੱਲਦੀ ਦਿਸਦੀ ਏ!",
     "speaker": "rooster",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "bd54bf744b2a0da45cf7d9b184afd11d08cce561e6247b6dc89c0b1239b80fd9",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਤਿੱਤਰ ਦਾ ਪੰਜਾ ਤਿਲਕ ਗਿਆ। ਹੇਠਾਂ ਲੂੰਬੜੀ ਨੇ ਮੂੰਹ ਖੋਲ੍ਹਿਆ। ਦੂਜੇ ਤਿੱਤਰ ਨੇ ਉੱਚੀ ਆਵਾਜ਼ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "d6b5daff74e0a5b23b27c7db11e95151525c37a877b608caf80bbbf4db248c75",
+    "voice": "Leda",
+    "text": "ਖੰਭ ਖੋਲ੍ਹ! ਉਹਦੀ ਪੂਛ ਵੱਲ ਵੇਖਣਾ ਛੱਡ ਤੇ ਸਾਹਮਣੇ ਵਾਲੇ ਰੁੱਖ ਵੱਲ ਉੱਡ!",
+    "speaker": "sparrow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "4fde5cd361d756f80fe5c37b39ddad07030688cb7bdf8a22a25e7db6cd2ba7f4",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਅਗਲੀ ਟਾਹਣੀ ਉੱਤੇ ਜਾ ਬੈਠੇ। ਹੁਣ ਲੂੰਬੜੀ ਇਕੱਲੀ ਹੀ ਨੱਚ ਰਹੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "59b49b03f460b8308b7228cc9942447dcd64ec0398fc01f8ab03f23d5055239e",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਖ਼ਤਰੇ ਉੱਤੇ ਨਜ਼ਰ ਰੱਖੋ ਪਰ ਆਪਣੀ ਸੁਰੱਖਿਆ ਦਾ ਧਿਆਨ ਪਹਿਲਾਂ ਰੱਖੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

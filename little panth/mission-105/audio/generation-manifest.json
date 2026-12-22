@@ -1,0 +1,51 @@
+{
+  "s1-1": {
+    "hash": "c3de32e34ab51a58acd94261ea5ed7dfdcf2fdd6e6e3de109122baab0715d247",
+    "voice": "Aoede",
+    "text": "ਸੂਰਜ ਪਹਾੜੀ ਪਿੱਛੇ ਲੁਕਣ ਵਾਲਾ ਸੀ। ਇੱਕ ਬਘਿਆੜ ਆਪਣੀ ਖੁੱਡ ਵਿੱਚੋਂ ਨਿਕਲਿਆ ਤੇ ਅੰਗੜਾਈ ਲੈ ਕੇ ਮੈਦਾਨ ਵੱਲ ਤੁਰ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "da9e1c6b6abe7569f222ae2d0fbd9e28a18dbf92912b9d2a5924dc48d4aa92df",
+    "voice": "Fenrir",
+    "text": "ਅੱਜ ਸ਼ਾਮ ਦੀ ਹਵਾ ਬੜੀ ਠੰਢੀ ਏ। ਚਲੋ ਨਦੀ ਤੱਕ ਇੱਕ ਲੰਮੀ ਦੌੜ ਲਾਈਏ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "624bf850abc4a3eeb285f467bda466cbba6068b2a501191042a5bbb4a92d2c70",
+    "voice": "Aoede",
+    "text": "ਦੌੜਦਿਆਂ ਉਹਦੀ ਨਜ਼ਰ ਧਰਤੀ ਉੱਤੇ ਪਈ। ਉਹਦੇ ਪੰਜਿਆਂ ਤੋਂ ਲੈ ਕੇ ਅੱਗੇ ਪੱਥਰਾਂ ਤੱਕ ਇੱਕ ਲੰਮਾ ਕਾਲਾ ਪਰਛਾਵਾਂ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "19f31c4942df9fa29d9a4223851b872fdd553ea6146e3dcb17833365c4134841",
+    "voice": "Fenrir",
+    "text": "ਆਹ ਮੇਰੇ ਕੰਨ ਨੇ? ਐਨੇ ਵੱਡੇ! ਤੇ ਮੇਰੀ ਪੂਛ ਤਾਂ ਸਾਰੀ ਪਗਡੰਡੀ ਜਿੱਡੀ ਹੋ ਗਈ ਏ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "8b337ee5a846963a8b82559fbc6568921812ffcbac57a047009f101d836a76e4",
+    "voice": "Aoede",
+    "text": "ਉਹ ਇੱਕ ਪੈਰ ਚੁੱਕੇ ਤਾਂ ਪਰਛਾਵਾਂ ਵੀ ਪੈਰ ਚੁੱਕੇ। ਉਹ ਧੌਣ ਉੱਚੀ ਕਰੇ ਤਾਂ ਪਰਛਾਵਾਂ ਹੋਰ ਲੰਮਾ ਹੋ ਜਾਵੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "fc93e0c59672277ba5aeb63a389a88ba6ca4464b65e51884a388051ab9d2ee35",
+    "voice": "Fenrir",
+    "text": "ਮੇਰੇ ਜਿੱਡਾ ਜਾਨਵਰ ਤਾਂ ਸਾਰੇ ਜੰਗਲ ਵਿੱਚ ਨਹੀਂ ਹੋਣਾ। ਮੈਂ ਐਵੇਂ ਹੀ ਸ਼ੇਰ ਤੋਂ ਡਰਦਾ ਰਿਹਾਂ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "43e229f7ccfe9637bb58e0d6766f728b8cc540454495dab0d65f6722ca04e411",
+    "voice": "Aoede",
+    "text": "ਉਹਨੇ ਛਾਤੀ ਤਾਣੀ ਤੇ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਸ਼ੇਰ ਨੂੰ ਵੰਗਾਰ ਦਿੱਤਾ। ਪਿੱਛੇ ਸੁੱਕੀਆਂ ਟਾਹਣੀਆਂ ਟੁੱਟਣ ਦੀ ਆਵਾਜ਼ ਆਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

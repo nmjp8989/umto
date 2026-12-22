@@ -1,0 +1,65 @@
+{
+  "s1-1": {
+    "hash": "6b92c49c9ee8dbd629a1780f10d445ec1c0f4a5dcd79b280a55c2aa1727f299d",
+    "voice": "Aoede",
+    "text": "ਜੰਗਲ ਦੇ ਵਿਚਕਾਰ ਇੱਕ ਤੰਗ ਪਗਡੰਡੀ ਸੀ। ਸਵੇਰੇ ਸ਼ੇਰ ਪਾਣੀ ਪੀਣ ਵਾਸਤੇ ਉਸੇ ਰਾਹ ਤੁਰਿਆ ਜਾ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "c768ff945458ac6192e2c91f8362ef5a75fcce20591cd63f49a5d80f9f861cad",
+    "voice": "Puck",
+    "text": "ਰਤਾ ਪਾਸੇ ਹੋ ਜਾਓ ਜੀ। ਇੱਥੇ ਦੋ ਜਣੇ ਇਕੱਠੇ ਨਹੀਂ ਲੰਘ ਸਕਦੇ। ਪਹਿਲਾਂ ਸ਼ੇਰ ਨੂੰ ਲੰਘ ਲੈਣ ਦਿਓ।",
+    "speaker": "friend-mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "11bcb69dcc4ad752959cdf94fdc28181a79198a15032fe730dae8b919dd246af",
+    "voice": "Aoede",
+    "text": "ਸਾਰੇ ਜਾਨਵਰਾਂ ਨੇ ਥਾਂ ਛੱਡ ਦਿੱਤੀ। ਇੱਕ ਖੋਤਾ ਬੇਰੀ ਹੇਠਾਂ ਖੜ੍ਹਾ ਸੀ। ਉਹਨੂੰ ਮਖੌਲ ਕਰਨ ਦਾ ਸੁੱਝਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "f31746a26e5a49b606eb13bf7249d66d60ef6bb230cea3801daff9b7a359ef55",
+    "voice": "Charon",
+    "text": "ਵਾਹ ਜੀ ਵਾਹ! ਐਡੀ ਭਾਰੀ ਜੱਤ ਸਿਰ ਉੱਤੇ ਚੁੱਕ ਕੇ ਤੁਰਦੇ ਓ! ਗਰਮੀ ਨਹੀਂ ਲੱਗਦੀ ਮਹਾਰਾਜ?",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "fd02300dea8991651c52a9fa0fbbb55ad59bf41136eb4076393a16d499873c1e",
+    "voice": "Aoede",
+    "text": "ਕੁਝ ਜਾਨਵਰ ਹੱਸ ਪਏ। ਖੋਤੇ ਨੇ ਹੋਰ ਉੱਚੀ ਹੀਂਗ ਮਾਰੀ। ਸ਼ੇਰ ਦੇ ਕਦਮ ਇੱਕਦਮ ਰੁਕ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "c26966bb9b94844a198e34ce2c566e808a191ce4bf097538948e7c3585da90ac",
+    "voice": "Fenrir",
+    "text": "ਕੌਣ ਏ ਜਿਹੜਾ ਰਾਹ ਜਾਂਦਿਆਂ ਨੂੰ ਬਿਨਾਂ ਗੱਲੋਂ ਟਿੱਚਰਾਂ ਕਰ ਕੇ ਖ਼ੁਸ਼ ਹੋ ਰਿਹਾ ਏ?",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "9af8221eb4f97dd9bcf0b60ccb1999765f5040e1944c6ce68b9c6ccfb68bf679",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਨੇ ਧੌਣ ਮੋੜੀ। ਖੋਤਾ ਕੰਨ ਹਿਲਾ ਕੇ ਉਡੀਕ ਰਿਹਾ ਸੀ ਕਿ ਹੁਣ ਸ਼ੇਰ ਗੁੱਸੇ ਵਿੱਚ ਦਹਾੜੇਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "9d2350645673a97d66487cee24beb8bc180e57d1ef106e379bb90efff7b566b0",
+    "voice": "Charon",
+    "text": "ਕੀ ਗੱਲ ਹੋਈ ਮਹਾਰਾਜ? ਮੇਰੇ ਲਈ ਤੁਹਾਡੇ ਕੋਲ ਇੱਕ ਵੀ ਜਵਾਬ ਨਹੀਂ?",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "287445611fc4a680679596931c3c33c3a792c177e8651758bd258e10dbec0ec9",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਨੇ ਲੰਮਾ ਸਾਹ ਲਿਆ। ਪੰਜਾ ਚੁੱਕਿਆ ਤੇ ਅਗਲਾ ਕਦਮ ਪਾਣੀ ਵਾਲੇ ਪਾਸੇ ਰੱਖ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

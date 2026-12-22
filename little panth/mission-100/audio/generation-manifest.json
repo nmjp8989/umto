@@ -68,5 +68,19 @@
     "text": "ਓਹ ਹੋ! ਖਾਣੇ ਦੀ ਕਾਹਲੀ ਵਿੱਚ ਮੈਂ ਹੇਠਾਂ ਵਿਛੀਆਂ ਰੱਸੀਆਂ ਤਾਂ ਵੇਖੀਆਂ ਹੀ ਨਹੀਂ!",
     "speaker": "monkey",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "ca48ef14b8707931da8a57b4bcf98e7e23d35044b98f43cac8e9991995771c96",
+    "voice": "Aoede",
+    "text": "ਸਾਥੀਆਂ ਨੇ ਗੰਢ ਖੋਲ੍ਹੀ। ਬਾਂਦਰ ਨੇ ਤਾਜ ਲਾਹ ਦਿੱਤਾ। ਇਸ ਵਾਰੀ ਸਭਾ ਵਿੱਚ ਕੰਮ ਦੀ ਗੱਲ ਹੋਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "b5247b3f249bd2ee6110005af2263c35f3ad3b1dc62b2da07a639775fc39022f",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਆਗੂ ਚੁਣਨ ਵੇਲੇ ਉਹਦੀ ਸਮਝ ਤੇ ਜ਼ਿੰਮੇਵਾਰੀ ਵੇਖੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "f020224d173ea00aab4ee075e45608e9cfa4975e1333f549f33e70480038a486",
+    "voice": "Aoede",
+    "text": "ਪਹਾੜੀ ਹੇਠਾਂ ਭੇਡਾਂ ਘਾਹ ਚਰਦੀਆਂ ਸਨ। ਜਦੋਂ ਵੀ ਬਘਿਆੜ ਨੇੜੇ ਆਉਂਦਾ ਰਾਖੀ ਵਾਲਾ ਕੁੱਤਾ ਉਹਨੂੰ ਦੂਰ ਭਜਾ ਦਿੰਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "20ca698f7508f2a2589a89328387c541ee48a65acfd0c6dd7a28e832be54a564",
+    "voice": "Fenrir",
+    "text": "ਇਹ ਮੈਨੂੰ ਦੂਰੋਂ ਹੀ ਪਛਾਣ ਲੈਂਦਾ ਏ। ਕਾਸ਼ ਮੇਰੀ ਸ਼ਕਲ ਵੀ ਭੇਡ ਵਰਗੀ ਹੁੰਦੀ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "f24d1cf3425cabdfb75fe0785c60074c2a3e4205aa036215f7490dda8c10bf4e",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਮ ਨੂੰ ਵਾੜ ਕੋਲ ਉਹਨੂੰ ਭੇਡ ਦੀ ਇੱਕ ਪੁਰਾਣੀ ਖੱਲ ਲੱਭੀ। ਉਹਨੇ ਸੁੰਘ ਕੇ ਆਸੇ ਪਾਸੇ ਤੱਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "17ab2dbb8505584e02dd5ec84de3e42a697372574d58b6935f4e82ed50180148",
+    "voice": "Fenrir",
+    "text": "ਆਹ ਤਾਂ ਮੇਰੇ ਕੰਮ ਦੀ ਚੀਜ਼ ਏ! ਇਹਦੀ ਚਿੱਟੀ ਉੱਨ ਵਿੱਚ ਮੇਰੇ ਕਾਲੇ ਵਾਲ ਲੁਕ ਜਾਣਗੇ।",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "e93f7d8f46d7b46c42cecd3ca04015c05462c0625620505aaad8f56e906089c4",
+    "voice": "Aoede",
+    "text": "ਉਹਨੇ ਖੱਲ ਸਿਰ ਉੱਤੋਂ ਖਿੱਚ ਕੇ ਪਿੱਠ ਉੱਤੇ ਪਾ ਲਈ। ਕੰਨ ਢਕੇ ਤੇ ਪੂਛ ਅੰਦਰ ਕਰ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "1548c77ce5424913814157d9bf474bad57ea5ce72977d38d6ad6156975181b4d",
+    "voice": "Fenrir",
+    "text": "ਹੁਣ ਮੈਂ ਵੀ ਹੌਲੀ ਹੌਲੀ ਤੁਰਾਂਗਾ। ਜਦੋਂ ਬਾਕੀ ਸਿਰ ਨੀਵਾਂ ਕਰਨਗੀਆਂ ਮੈਂ ਵੀ ਘਾਹ ਸੁੰਘਾਂਗਾ।",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "495d52f6076b4bd63d079fa526104ae57b69c62c6fc827d79a2152e52d0fc4f9",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਲੇਲਾ ਇਹਨੂੰ ਨਵੀਂ ਭੇਡ ਸਮਝ ਕੇ ਪਿੱਛੇ ਲੱਗ ਪਿਆ। ਬਘਿਆੜ ਉਹਨੂੰ ਵਾੜ ਤੋਂ ਦੂਰ ਲਿਜਾਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "3fa6d807f0d9f91ac7af7d882c061175247dd9116d6b4c1732547305f9d7b6aa",
+    "voice": "Leda",
+    "text": "ਅਸੀਂ ਕਿੱਧਰ ਚੱਲੇ ਆਂ? ਮਾਂ ਤਾਂ ਕਹਿੰਦੀ ਸੀ ਕਿ ਸ਼ਾਮ ਨੂੰ ਸਾਰੇ ਵਾੜੇ ਵਿੱਚ ਜਾਂਦੇ ਨੇ।",
+    "speaker": "lamb",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "53179c71cd883eb94157e0c4979967fcc353befbc88e373e3b65321963c80805",
+    "voice": "Aoede",
+    "text": "ਇੰਨੇ ਨੂੰ ਸੀਟੀ ਵੱਜੀ। ਇੱਜੜ ਦੇ ਨਾਲ ਬਘਿਆੜ ਵੀ ਅੰਦਰ ਵੜ ਗਿਆ। ਪਿੱਛੋਂ ਲੱਕੜ ਦਾ ਬੂਹਾ ਬੰਦ ਹੋ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "08cc1bd6fdc8196a3585b641c0c01e551141ef55b872af99f1daa8bd4786cb01",
+    "voice": "Fenrir",
+    "text": "ਹਾਏ! ਮੈਨੂੰ ਵੀ ਭੇਡ ਸਮਝ ਕੇ ਅੰਦਰ ਡੱਕ ਦਿੱਤਾ! ਇੱਥੋਂ ਨਿਕਲਾਂ ਕਿਵੇਂ?",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "b4ab3efaf9ce1f38c05e85ee9c203a260b10defedec1792df941908ecfc2f8df",
+    "voice": "Aoede",
+    "text": "ਭੱਜਣ ਲੱਗਿਆਂ ਖੱਲ ਕੁੰਡੀ ਨਾਲ ਅੜ ਗਈ। ਭੇਸ ਉਤਰਿਆ ਤੇ ਕੁੱਤਾ ਆ ਪਹੁੰਚਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "1a05f442313f859dbf97a904b360c24de9f93182d7a2b1be13a4318706895fbc",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਦੂਜਿਆਂ ਨੂੰ ਧੋਖਾ ਦੇਣ ਵਾਲਾ ਆਪਣੀ ਹੀ ਚਾਲ ਵਿੱਚ ਫਸ ਸਕਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

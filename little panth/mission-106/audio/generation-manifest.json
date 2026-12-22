@@ -1,0 +1,30 @@
+{
+  "s1-1": {
+    "hash": "e79e1e7d126ec105679e29f7c4bdb9fa01694d72a7d803e3a522a75de0a73d34",
+    "voice": "Aoede",
+    "text": "ਚੂਹਿਆਂ ਦੀ ਬਸਤੀ ਕੋਲ ਨੇਵਲਿਆਂ ਨੇ ਡੇਰਾ ਲਾਇਆ ਹੋਇਆ ਸੀ। ਜਦੋਂ ਨੇਵਲੇ ਆਉਂਦੇ ਚੂਹੇ ਘਬਰਾ ਕੇ ਵੱਖੋ ਵੱਖਰੇ ਪਾਸੇ ਭੱਜਦੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "54b2ead6f72300deb1d73dbeed7316d6473943b3b857c5a7a971bc455dc2b812",
+    "voice": "Charon",
+    "text": "ਸਾਡੇ ਵਿੱਚੋਂ ਕੋਈ ਰਾਹ ਵਿਖਾਉਣ ਵਾਲਾ ਹੋਵੇ ਤਾਂ ਅਸੀਂ ਸਾਰੇ ਵੇਲੇ ਸਿਰ ਖੁੱਡਾਂ ਵਿੱਚ ਪਹੁੰਚ ਸਕਦੇ ਹਾਂ।",
+    "speaker": "elder-mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "72f21f7291215d2728a0cbe475c6968131e9c7dc21cb58e778ed29d4eac2b400",
+    "voice": "Aoede",
+    "text": "ਸਭਾ ਵਿੱਚ ਦੋ ਚੂਹੇ ਆਗੂ ਚੁਣੇ ਗਏ। ਸਵੇਰੇ ਉਹਨਾਂ ਨੇ ਬਾਕੀ ਚੂਹਿਆਂ ਨੂੰ ਕਤਾਰ ਬਣਾ ਕੇ ਤੁਰਨਾ ਸਿਖਾਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "155bf6c691d1b405dda5df170f084fcd550c55c52edd1ec3fcf54508bdb6f157",
+    "voice": "Leda",
+    "text": "ਮੇਰੀ ਸੀਟੀ ਸੁਣਦਿਆਂ ਹੀ ਸੱਜੇ ਮੁੜਨਾ। ਫੇਰ ਕੰਧ ਦੇ ਨਾਲ ਨਾਲ ਆਪਣੀਆਂ ਖੁੱਡਾਂ ਵੱਲ ਦੌੜਨਾ।",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

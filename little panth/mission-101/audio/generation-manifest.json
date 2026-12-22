@@ -26,5 +26,61 @@
     "text": "ਅੱਜ ਤਾਂ ਇਹ ਮੁੱਛ ਵੀ ਨਹੀਂ ਹਿਲਾਉਂਦੀ। ਚਲੋ ਛੇਤੀ ਛੇਤੀ ਦਾਣੇ ਇਕੱਠੇ ਕਰ ਲਈਏ!",
     "speaker": "mouse",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "486bdcbe1566a0f056637146ac45b7f03707efc6831940473c47cc60243addf8",
+    "voice": "Aoede",
+    "text": "ਨਿੱਕੇ ਚੂਹੇ ਅਜੇ ਦੋ ਕਦਮ ਹੀ ਤੁਰੇ ਸਨ ਕਿ ਬਿੱਲੀ ਛਾਲ ਮਾਰ ਕੇ ਹੇਠਾਂ ਆ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "35866ca19be99ff9c1cd3f93026c7a8c9f03315866b369796d3b4a9f436ac3c6",
+    "voice": "Charon",
+    "text": "ਭੱਜੋ ਬਈ ਭੱਜੋ! ਸਿੱਧੇ ਆਪਣੀ ਖੁੱਡ ਵੱਲ! ਦਾਣੇ ਕੱਲ੍ਹ ਵੀ ਚੁੱਕੇ ਜਾ ਸਕਦੇ ਨੇ!",
+    "speaker": "elder-mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "b28dbe29e12ea05a725bea4e4b5624ae0eb37f17fe3d6addca15d6adc27caf96",
+    "voice": "Aoede",
+    "text": "ਅਗਲੇ ਦਿਨ ਬਿੱਲੀ ਆਟੇ ਵਿੱਚ ਲੇਟ ਗਈ। ਨੱਕ ਤੋਂ ਪੂਛ ਤੱਕ ਚਿੱਟੀ ਹੋ ਕੇ ਉਹ ਪਰਾਤ ਵਿੱਚ ਬੈਠ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "f6e0a1058d3bf2af4c4e21cc3078e35ed328fd54f71b8185f886fbfca3477099",
+    "voice": "Leda",
+    "text": "ਹੁਣ ਤਾਂ ਮੇਰੀਆਂ ਧਾਰੀਆਂ ਵੀ ਨਹੀਂ ਦਿਸਦੀਆਂ। ਕੌਣ ਪਛਾਣੇਗਾ ਮੈਨੂੰ ਆਟੇ ਦੀ ਢੇਰੀ ਵਿੱਚ?",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "34c2e0c998d1e33a69f907bca97c0aa7d1916191e4c3f281f80b0cf019252559",
+    "voice": "Aoede",
+    "text": "ਨਿੱਕੇ ਚੂਹੇ ਬਾਹਰ ਆਉਣ ਲੱਗੇ। ਬੁੱਢਾ ਚੂਹਾ ਰੁਕਿਆ। ਉਹਨੂੰ ਢੇਰੀ ਉੱਤੇ ਦੋ ਲੰਮੀਆਂ ਮੁੱਛਾਂ ਹਿੱਲਦੀਆਂ ਦਿਸੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "8cfcfe8a2f854c34bca94ea0148cb42d67d38b7a61a967ce4badfe1000975dab",
+    "voice": "Charon",
+    "text": "ਮੈਂ ਬੜਾ ਆਟਾ ਵੇਖਿਆ ਏ ਪੁੱਤਰਾ। ਪਰ ਆਟੇ ਨੂੰ ਕਦੇ ਛਿੱਕ ਆਉਂਦੀ ਨਹੀਂ ਵੇਖੀ!",
+    "speaker": "elder-mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "af274ffa8295e7bf8cf97eef59ef3c9dce49dab33beae273d4de39b20288215b",
+    "voice": "Aoede",
+    "text": "ਬਿੱਲੀ ਨੂੰ ਜ਼ੋਰ ਦੀ ਛਿੱਕ ਆਈ। ਚੂਹੇ ਆਪਣੀ ਖੁੱਡ ਵਿੱਚੋਂ ਹੱਸਣ ਲੱਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "c8fb418d0ea120f37c27f6bd58e2d2960688ead1378df4ddacd38b636a803cfc",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਪੁਰਾਣੇ ਤਜਰਬੇ ਤੋਂ ਸਿੱਖੋ ਤਾਂ ਇੱਕੋ ਚਾਲ ਵਿੱਚ ਦੁਬਾਰਾ ਨਹੀਂ ਫਸੋਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

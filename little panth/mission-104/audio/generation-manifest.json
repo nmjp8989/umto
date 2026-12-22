@@ -1,0 +1,51 @@
+{
+  "s1-1": {
+    "hash": "d0746cf91200b8299244140e8a7f6d1dcdc8803d4e77490174e371f9a2791ce8",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਛੱਪੜ ਵਿੱਚ ਡੱਡੂ ਆਪਣੀ ਮਰਜ਼ੀ ਨਾਲ ਤੈਰਦੇ ਤੇ ਗਾਉਂਦੇ ਸਨ। ਇੱਕ ਦਿਨ ਉਹਨਾਂ ਨੂੰ ਵਿਹਲੇ ਬੈਠਿਆਂ ਨਵੀਂ ਗੱਲ ਸੁੱਝੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "3fde50f0e661e324ebe1da0aac8914454c11ff32649bd3db434ebcea0b4261ff",
+    "voice": "Puck",
+    "text": "ਰੋਜ਼ ਉਹੀ ਟਰ ਟਰ! ਸਾਡਾ ਵੀ ਕੋਈ ਰਾਜਾ ਹੋਵੇ ਜਿਹੜਾ ਰੋਜ਼ ਨਵੇਂ ਹੁਕਮ ਸੁਣਾਵੇ!",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "121dc8956119660ee0713e93f7b143798285ebe31fb99167ac9381ebe597741f",
+    "voice": "Aoede",
+    "text": "ਸਾਰੇ ਡੱਡੂਆਂ ਨੇ ਅਸਮਾਨ ਵੱਲ ਮੂੰਹ ਕਰ ਕੇ ਰਾਜਾ ਮੰਗਿਆ। ਉੱਪਰੋਂ ਲੱਕੜ ਦਾ ਇੱਕ ਮੋਟਾ ਮੁੱਢ ਡਿੱਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "ec1d574f8f7f2368211a9fab97cb018c18f8d38264298ad2579cb965130d51ae",
+    "voice": "Puck",
+    "text": "ਬਚੋ ਬਚੋ! ਕਿੰਨਾ ਵੱਡਾ ਰਾਜਾ ਆਇਆ ਏ! ਮੈਂ ਤਾਂ ਕਾਨਿਆਂ ਪਿੱਛੇ ਲੁਕਣ ਚੱਲਿਆ ਹਾਂ!",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "35c861a0e9104e45de4ae4f41362f7c28a85dcadcaa88a3c0cfd5fa61b9fbc56",
+    "voice": "Aoede",
+    "text": "ਛਪਾਕ ਦੀ ਆਵਾਜ਼ ਮਗਰੋਂ ਲਹਿਰਾਂ ਕਿਨਾਰੇ ਤੱਕ ਗਈਆਂ। ਮੁੱਢ ਚੁੱਪਚਾਪ ਪਾਣੀ ਉੱਤੇ ਤਰਦਾ ਰਿਹਾ। ਨਿੱਕਾ ਡੱਡੂ ਨੇੜੇ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "1977a3b9af07c6f4e034075d9ef8095494b4c60a85d9b16b60adeb03213d9f69",
+    "voice": "Puck",
+    "text": "ਮਹਾਰਾਜ ਜੀ! ਜੇ ਮੈਂ ਤੁਹਾਡੀ ਪਿੱਠ ਉੱਤੇ ਬੈਠ ਜਾਵਾਂ ਤਾਂ ਤੁਸੀਂ ਗੁੱਸਾ ਤਾਂ ਨਹੀਂ ਕਰੋਗੇ?",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "9f5a8485eda7267bb479f4d052d55ffc319f6c375f8e84a7f33f9f077f69ba45",
+    "voice": "Aoede",
+    "text": "ਜਵਾਬ ਨਾ ਆਇਆ। ਸਾਰੇ ਮੁੱਢ ਉੱਤੇ ਚੜ੍ਹ ਕੇ ਛਾਲਾਂ ਮਾਰਨ ਲੱਗੇ। ਛੇਤੀ ਹੀ ਉਹਨਾਂ ਦਾ ਮਨ ਫੇਰ ਉੱਕਤਾਉਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

@@ -61,5 +61,26 @@
     "text": "ਬੱਦਲਾਂ ਕੋਲ ਚੱਕਰ ਕੱਟਦੇ ਉਕਾਬ ਨੇ ਆਵਾਜ਼ ਸੁਣੀ। ਉਹ ਖੰਭ ਸਮੇਟ ਕੇ ਤੀਰ ਵਾਂਗ ਛੱਤ ਵੱਲ ਆਇਆ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "afada2f8a829488317e29734e589be442e82f90a255ef712edcbbf56f33cb47d",
+    "voice": "Puck",
+    "text": "ਓਹੋ! ਆਹ ਕਾਹਦਾ ਪਰਛਾਵਾਂ ਏ? ਮੈਨੂੰ ਹੇਠਾਂ ਉਤਰ ਲੈਣ ਦਿਓ!",
+    "speaker": "rooster",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "431edbada3cca6713c417d37026e567fafac5b84c8efa6caf18881aa5069093e",
+    "voice": "Aoede",
+    "text": "ਉਕਾਬ ਉਹਨੂੰ ਚੁੱਕ ਕੇ ਲੈ ਗਿਆ। ਦੂਜਾ ਕੁੱਕੜ ਚੁੱਪਚਾਪ ਬਾਹਰ ਆਇਆ ਤੇ ਦਾਣੇ ਚੁਗਣ ਲੱਗ ਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "45862143e2a7a63166c22d788622b9fb4d879fb4e9d080189d56375a2cd9b3d6",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਜਿੱਤ ਦੀ ਖ਼ੁਸ਼ੀ ਮਨਾਓ ਪਰ ਹੰਕਾਰ ਵਿੱਚ ਆਪਣੇ ਆਲੇ ਦੁਆਲੇ ਦਾ ਧਿਆਨ ਨਾ ਭੁੱਲੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

@@ -33,5 +33,54 @@
     "text": "ਅਗਲੇ ਦਿਨ ਤਿਤਲੀ ਨਿਕਲੀ ਤਾਂ ਸਹੀ ਪਰ ਰਾਹ ਵਿੱਚ ਪੀਲੇ ਫੁੱਲਾਂ ਦੀ ਕਿਆਰੀ ਵੇਖ ਕੇ ਉੱਥੇ ਹੀ ਖੇਡਣ ਲੱਗ ਪਈ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "ebc2c31b4f0d8426de9f777e799aae55dd9d7550296cb7907e0a8f2066ee094e",
+    "voice": "Kore",
+    "text": "ਬੱਸ ਇੱਕ ਫੁੱਲ ਹੋਰ! ਫੇਰ ਮੈਂ ਸਿੱਧੀ ਗੁਲਾਬ ਕੋਲ ਚਲੀ ਜਾਵਾਂਗੀ।",
+    "speaker": "swallow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "89b0f28bc135c4a91307d2f1358827fe25ecdb455c4c58b60dafb4b199768d6b",
+    "voice": "Aoede",
+    "text": "ਉੱਧਰ ਗੁਲਾਬ ਕੋਲ ਇੱਕ ਮੱਖੀ ਆਈ। ਗੱਲਾਂ ਕਰਦਿਆਂ ਕਰਦਿਆਂ ਗੁਲਾਬ ਨੇ ਸਾਰਾ ਰਸ ਉਹਨੂੰ ਦੇ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "872db17df681ebebd0c5c111e1136c65234f0848173206026f93b53de3d9b4dd",
+    "voice": "Puck",
+    "text": "ਵਾਹ ਭਈ ਵਾਹ! ਅੱਜ ਤਾਂ ਤੇਰੇ ਫੁੱਲ ਵਿੱਚ ਮਿਠਾਸ ਹੀ ਮਿਠਾਸ ਏ!",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "7201194e3719610186733a302bf9541e328d2003ad5d3361c47d9b6fc36a0647",
+    "voice": "Aoede",
+    "text": "ਦੁਪਹਿਰ ਢਲੇ ਤਿਤਲੀ ਮੁੜੀ। ਗੁਲਾਬ ਨੇ ਮੂੰਹ ਫੇਰ ਲਿਆ। ਤਿਤਲੀ ਨੇ ਖਾਲੀ ਪੱਤੀਆਂ ਅੰਦਰ ਝਾਤੀ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "c556faedf87a74cb2c458b38e77ad8bd36d3bbc10697bb89b59b1778783e420c",
+    "voice": "Charon",
+    "text": "ਮੈਂ ਸਵੇਰ ਦਾ ਤੇਰਾ ਰਾਹ ਤੱਕਦਾ ਰਿਹਾ। ਪਰ ਆਪਣਾ ਵਾਅਦਾ ਤਾਂ ਮੈਂ ਵੀ ਭੁੱਲ ਗਿਆ!",
+    "speaker": "sun",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "2e33bf903eb788044152c129fa2ca1f73c43beaa786bf251807de839901946a4",
+    "voice": "Aoede",
+    "text": "ਅਗਲੀ ਸਵੇਰ ਦੋਵੇਂ ਵੇਲੇ ਸਿਰ ਮਿਲੇ। ਇਕੱਠੇ ਰਸ ਪੀਤਾ ਤੇ ਮੱਖੀ ਨੂੰ ਵੀ ਬੁਲਾ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "f3e43d4db9034d932192173ffcc95c0226300f67d7e3cf763be8b62561dc0dab",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਦੂਜਿਆਂ ਤੋਂ ਵਾਅਦਾ ਨਿਭਾਉਣ ਦੀ ਆਸ ਰੱਖਦੇ ਹੋ ਤਾਂ ਪਹਿਲਾਂ ਆਪਣਾ ਵਾਅਦਾ ਨਿਭਾਓ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }
