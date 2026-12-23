@@ -1,0 +1,30 @@
+{
+  "s1-1": {
+    "hash": "857d1593ec18d3118a69c9b25fa81cc641d4d574d470ddb7b5b158d6bdb78340",
+    "voice": "Aoede",
+    "text": "ਕਦੇ ਇੱਕ ਸ਼ੇਰ ਦੀ ਦਹਾੜ ਨਾਲ ਸਾਰਾ ਜੰਗਲ ਗੂੰਜਦਾ ਸੀ। ਹੁਣ ਉਹ ਬੁੱਢਾ ਹੋ ਗਿਆ ਸੀ। ਤੁਰਨ ਲੱਗਿਆਂ ਲੱਤਾਂ ਕੰਬਦੀਆਂ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "32352d046db380245cf3a790dd75e9da09b313b7327eae59ac71dc48e796a26a",
+    "voice": "Fenrir",
+    "text": "ਅੱਜ ਝਰਨੇ ਤੱਕ ਜਾਣ ਦੀ ਹਿੰਮਤ ਨਹੀਂ ਪੈਂਦੀ। ਇਸ ਰੁੱਖ ਹੇਠਾਂ ਬੈਠ ਕੇ ਥੋੜ੍ਹਾ ਸਾਹ ਲੈ ਲਵਾਂ।",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "b3fc30a4be0fdd4da69c19111a02ce8664a6c6f5d1cb670fba135cc7d6bc4254",
+    "voice": "Aoede",
+    "text": "ਉੱਧਰੋਂ ਇੱਕ ਜੰਗਲੀ ਸੂਰ ਲੰਘਿਆ। ਉਹਨੂੰ ਯਾਦ ਆਇਆ ਕਿ ਸ਼ੇਰ ਨੇ ਉਹਨੂੰ ਪਾਣੀ ਕੋਲੋਂ ਭਜਾਇਆ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "f116cb106875871c07af26926d13909c360b8620a4dde0ebbf0e76f92ddb8b34",
+    "voice": "Iapetus",
+    "text": "ਪਹਿਲਾਂ ਤਾਂ ਤੂੰ ਮੈਨੂੰ ਨੇੜੇ ਨਹੀਂ ਸੀ ਆਉਣ ਦਿੰਦਾ। ਅੱਜ ਵੇਖਦਾ ਹਾਂ ਕਿਵੇਂ ਰੋਕਦਾ ਏਂ!",
+    "speaker": "boar",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

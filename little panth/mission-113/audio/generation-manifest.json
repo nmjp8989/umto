@@ -1,0 +1,44 @@
+{
+  "s1-1": {
+    "hash": "64657287b3012924ae6a82516867489c1365530578c1e99d77080836461368e3",
+    "voice": "Aoede",
+    "text": "ਛੱਪੜ ਕੰਢੇ ਇੱਕ ਵੱਡੇ ਡੱਡੂ ਨੇ ਪੱਤੇ ਉੱਤੇ ਦੁਕਾਨ ਸਜਾਈ। ਸਾਹਮਣੇ ਰੰਗ ਬਰੰਗੀਆਂ ਸ਼ੀਸ਼ੀਆਂ ਰੱਖੀਆਂ ਤੇ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਹੋਕਾ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "6bc0fd27c500f0c0b1afe7aafde9e44ae53d1d11dd791dc827261c2b5960b64f",
+    "voice": "Puck",
+    "text": "ਆਓ ਜੀ ਆਓ! ਜੰਗਲ ਦਾ ਸਭ ਤੋਂ ਵੱਡਾ ਵੈਦ ਆ ਗਿਆ! ਮੇਰੇ ਕੋਲ ਹਰ ਮਰਜ਼ ਦੀ ਦਵਾਈ ਏ!",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "af7b55b264f7d88146f2a526f5dbc92ea859f58170a624d2866ca17daa72c7df",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਖਰਗੋਸ਼ ਉੱਥੇ ਰੁਕ ਗਿਆ। ਡੱਡੂ ਨੇ ਹਰੀ ਸ਼ੀਸ਼ੀ ਚੁੱਕੀ ਤੇ ਹਿਲਾਈ। ਅੰਦਰ ਛੋਟੇ ਛੋਟੇ ਬੁਲਬੁਲੇ ਉੱਪਰ ਆਉਣ ਲੱਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "5216c001066c51d1fa103935094cf03931fa5e534fd54a073c882da982d7dea0",
+    "voice": "Puck",
+    "text": "ਇਹਦੇ ਵਿੱਚ ਕੀ ਪਾਇਆ ਏ ਜੀ? ਕਿਵੇਂ ਪਤਾ ਕਿ ਇਹ ਹਰ ਬਿਮਾਰੀ ਠੀਕ ਕਰ ਦੇਵੇਗੀ?",
+    "speaker": "friend-mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "1c47710f2f7632e346d98d71cdd924ab35293a0f4d5d9c653be7218a12a38f6d",
+    "voice": "Aoede",
+    "text": "ਡੱਡੂ ਨੇ ਜਵਾਬ ਦੇਣ ਦੀ ਥਾਂ ਸ਼ੀਸ਼ੀ ਹੋਰ ਉੱਚੀ ਚੁੱਕ ਲਈ। ਇੰਨੇ ਨੂੰ ਲੂੰਬੜੀ ਵੀ ਉੱਥੇ ਆ ਪਹੁੰਚੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "51ae48b4faab31a203b9bb7fee893cc45548c1430f87302fabf71633268ca448",
+    "voice": "Kore",
+    "text": "ਵੈਦ ਜੀ ਪਹਿਲਾਂ ਇਹ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕਿਹਦੇ ਕੋਲੋਂ ਸਿੱਖਿਆ ਏ? ਕੋਈ ਪੁਰਾਣਾ ਕੰਮ ਹੀ ਵਿਖਾ ਦਿਓ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

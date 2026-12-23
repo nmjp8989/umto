@@ -1,0 +1,30 @@
+{
+  "s1-1": {
+    "hash": "53ebe07a9fdb7f92ea080871c0167479dd41c1b54326fb2f1e7374e08f465d17",
+    "voice": "Aoede",
+    "text": "ਭੇਡ ਨੇ ਸਰਦੀਆਂ ਲਈ ਕਣਕ ਸਾਂਭ ਕੇ ਰੱਖੀ ਸੀ। ਇੱਕ ਦਿਨ ਹਿਰਨ ਖਾਲੀ ਕੁੱਪਾ ਲੈ ਕੇ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "cffa56e1fb743a96c21af467639fa2230ac570eb4e1a892cc6567c147017b8eb",
+    "voice": "Puck",
+    "text": "ਭੈਣ ਜੀ ਮੈਨੂੰ ਇੱਕ ਕੁੱਪਾ ਕਣਕ ਉਧਾਰ ਦੇ ਦਿਓ। ਨਵੀਂ ਫ਼ਸਲ ਆਉਂਦਿਆਂ ਹੀ ਮੋੜ ਦਿਆਂਗਾ।",
+    "speaker": "stag",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "24f4b5a6609481658258af29202795547a115169d9b0e476e7ca0f063cd30f66",
+    "voice": "Aoede",
+    "text": "ਭੇਡ ਨੇ ਆਪਣੇ ਭੜੋਲੇ ਵਿੱਚ ਝਾਤੀ ਮਾਰੀ। ਦਾਣੇ ਥੋੜ੍ਹੇ ਸਨ। ਕੁਝ ਦਾਣੇ ਉਹਨੇ ਆਪਣੇ ਨਿੱਕੇ ਲੇਲੇ ਲਈ ਰੱਖੇ ਹੋਏ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "f10e622f0519458a8cb39584e9ec59a69377d425f93ad8835fbae196fc2162f0",
+    "voice": "Leda",
+    "text": "ਜੇ ਤੂੰ ਫ਼ਸਲ ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਜੰਗਲ ਛੱਡ ਗਿਆ ਤਾਂ ਮੇਰੀ ਕਣਕ ਕੌਣ ਮੋੜੇਗਾ?",
+    "speaker": "lamb",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

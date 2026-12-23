@@ -54,5 +54,33 @@
     "text": "ਬੱਚਿਓ ਬੂਹਾ ਖੋਲ੍ਹੋ। ਮੈਨੂੰ ਸੁਨੇਹਾ ਮਿਲਿਆ ਸੀ ਕਿ ਤੁਹਾਨੂੰ ਦਵਾਈ ਚਾਹੀਦੀ ਏ। ਹੁਣ ਕਿਵੇਂ ਓ?",
     "speaker": "cat",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "f5605f619472f4d0cc6e5e2cd8ad6d32ea3736e3e526640e4c291533113628d7",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਪੰਛੀ ਨੇ ਵੇਖਿਆ। ਬਿੱਲੀ ਦੇ ਤਿੱਖੇ ਨਹੁੰ ਬਾਹਰ ਨਿਕਲੇ ਹੋਏ ਸਨ। ਉਹਨੇ ਸਾਥੀ ਨੂੰ ਕੂਹਣੀ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "642182ebab1ab4083b73a5bb8cda010b896bfb7342227fe8e3e64ac1d8ec9231",
+    "voice": "Leda",
+    "text": "ਵੈਦ ਜੀ ਅਸੀਂ ਹੁਣ ਅੱਗੇ ਨਾਲੋਂ ਠੀਕ ਹਾਂ। ਜੇ ਤੁਸੀਂ ਦੂਰ ਰਹੋ ਤਾਂ ਹੋਰ ਵੀ ਠੀਕ ਰਹਾਂਗੇ!",
+    "speaker": "sparrow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "c8fd5357b14924124c17e99c440f99d3d1ce8510872fabee17cd0ec5025ad83c",
+    "voice": "Aoede",
+    "text": "ਖਿੜਕੀ ਬੰਦ ਹੋ ਗਈ। ਬਿੱਲੀ ਆਪਣਾ ਬਸਤਾ ਚੁੱਕ ਕੇ ਮੁੜ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "eebb1d486085335ef0ce79dc69d0a6434b82f15350aef201e22407aba02aa96a",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਭੇਸ ਵੇਖ ਕੇ ਭਰੋਸਾ ਨਾ ਕਰੋ। ਮਦਦ ਕਰਨ ਵਾਲੇ ਦੀ ਪਛਾਣ ਜ਼ਰੂਰ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

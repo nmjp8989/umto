@@ -75,5 +75,12 @@
     "text": "ਲੂੰਬੜੀ ਨੇ ਖੱਲ ਕੋਲੋਂ ਪੱਤੇ ਹਟਾਏ ਤੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਈ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "4273df407abaa8e63b4856822a5084a437e124c235798398b8dac3e5d82de539",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਜਿਹੜਾ ਆਪਣਾ ਬਚਾਅ ਨਹੀਂ ਕਰ ਸਕਦਾ ਉਹਦੇ ਉੱਤੇ ਜ਼ੋਰ ਵਿਖਾਉਣਾ ਬਹਾਦਰੀ ਨਹੀਂ ਹੁੰਦੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

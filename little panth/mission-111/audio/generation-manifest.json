@@ -75,5 +75,12 @@
     "text": "ਦੋਵੇਂ ਉੱਠੇ ਤੇ ਖਾਣਾ ਲੱਭਣ ਲਈ ਪਿੰਡ ਵੱਲ ਤੁਰ ਪਏ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "1e2222f64b6171f74d8c55b522274c5f2bad6037095fae2ddf32d7a55c59035b",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਮਿਹਨਤ ਸ਼ੁਰੂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਤੁਹਾਡਾ ਤਰੀਕਾ ਕੰਮ ਕਰ ਵੀ ਸਕਦਾ ਹੈ ਜਾਂ ਨਹੀਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }
