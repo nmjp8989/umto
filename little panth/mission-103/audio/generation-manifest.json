@@ -75,5 +75,12 @@
     "text": "ਥੋੜ੍ਹੀ ਦੇਰ ਮਗਰੋਂ ਪਗਡੰਡੀ ਸੁੰਨੀ ਸੀ। ਖੋਤੇ ਦੀ ਆਵਾਜ਼ ਸੁਣਨ ਵਾਲਾ ਵੀ ਕੋਈ ਨਹੀਂ ਸੀ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "70e187edc39020679df24f87d65dd0800d0c4ce6cddab325e121e75b45b3ccf7",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਹਰ ਟਿੱਚਰ ਦਾ ਜਵਾਬ ਦੇਣਾ ਜ਼ਰੂਰੀ ਨਹੀਂ। ਕਈ ਵਾਰ ਚੁੱਪਚਾਪ ਅੱਗੇ ਵਧਣਾ ਹੀ ਸਿਆਣਪ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

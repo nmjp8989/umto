@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "6ee57a7c76b9363da274847b92340e0513605559849eadd962459793169e2065",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਖੋਤਾ ਜੰਗਲ ਦੇ ਕੰਢੇ ਹਰਾ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ। ਕੰਨ ਕੋਲ ਮੱਖੀ ਆਈ ਤਾਂ ਉਹਨੇ ਧੌਣ ਮੋੜੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "c49dfad5ac8b8437a8de87eb396d69fe3e7f87e5c976a81c21ac9547689c8c68",
+    "voice": "Charon",
+    "text": "ਔਹ ਝਾੜੀ ਪਿੱਛੇ ਸੁਆਹ ਰੰਗੇ ਕੰਨ ਕਿਹਦੇ ਨੇ? ਲੱਗਦਾ ਏ ਕੋਈ ਮੇਰੇ ਉੱਤੇ ਅੱਖ ਰੱਖੀ ਬੈਠਾ ਏ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "781903713bb34107b814d4f257f9e986e4cd1d67d2b30ba6ddf8df62a810d0a6",
+    "voice": "Aoede",
+    "text": "ਉਹਨੇ ਬਘਿਆੜ ਨੂੰ ਪਛਾਣ ਲਿਆ। ਮੈਦਾਨ ਖੁੱਲ੍ਹਾ ਸੀ। ਲੁਕਣ ਲਈ ਨੇੜੇ ਕੋਈ ਥਾਂ ਨਹੀਂ ਸੀ। ਉਹਨੂੰ ਜੁਗਤ ਸੁੱਝੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "56cedd5cc45c94a3c926b848b73f57bf7ff2c0191c12d1a7503f79dee4cdd09c",
+    "voice": "Charon",
+    "text": "ਜੇ ਮੈਂ ਦੌੜਿਆ ਤਾਂ ਇਹ ਫੜ ਲਵੇਗਾ। ਕਿਉਂ ਨਾ ਇਹਨੂੰ ਆਪ ਹੀ ਆਪਣੇ ਪਿੱਛੇ ਸੱਦ ਲਵਾਂ?",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "4a37872f88c69305939f59d4b3d914426098bd88e8ef6d59af40eaf7bf801b45",
+    "voice": "Aoede",
+    "text": "ਖੋਤਾ ਇੱਕ ਪਿਛਲੀ ਲੱਤ ਚੁੱਕ ਕੇ ਲੰਗੜਾਉਣ ਲੱਗਾ। ਬਘਿਆੜ ਨੇੜੇ ਆਇਆ ਤਾਂ ਖੋਤੇ ਨੇ ਦਰਦ ਨਾਲ ਹਾਏ ਹਾਏ ਕੀਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "f882e6f6bc6e76c4d8e42554b71ffebb0bde99f7fc66709b047f9139a82ed143",
+    "voice": "Fenrir",
+    "text": "ਕੀ ਹੋਇਆ ਭਰਾ? ਹੁਣੇ ਤਾਂ ਤੂੰ ਚਾਰੇ ਪੈਰਾਂ ਉੱਤੇ ਬੜੇ ਆਰਾਮ ਨਾਲ ਤੁਰ ਰਿਹਾ ਸੈਂ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "f494ce777665167cafa062971cdec9d4801cd8c6c191a5e50fd847334c705079",
+    "voice": "Aoede",
+    "text": "ਖੋਤੇ ਨੇ ਦੱਸਿਆ ਕਿ ਖੁਰ ਵਿੱਚ ਲੰਮਾ ਕੰਡਾ ਵੜ ਗਿਆ ਸੀ। ਉਹਨੇ ਪੈਰ ਚੁੱਕ ਕੇ ਬਘਿਆੜ ਵੱਲ ਕੀਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "87de1f78ea555aa0df01e69901513e6183b118d3774d14563221bd86aa167649",
+    "voice": "Charon",
+    "text": "ਪਹਿਲਾਂ ਇਹ ਕੰਡਾ ਤਾਂ ਕੱਢ ਦਿਓ। ਮੈਨੂੰ ਖਾਂਦਿਆਂ ਕਿਤੇ ਤੁਹਾਡੇ ਗਲ਼ੇ ਵਿੱਚ ਹੀ ਨਾ ਫਸ ਜਾਵੇ!",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "73bd57d486191ea43c22437ea621edb5f91349752f1a8800e931bf9ce7f6654b",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੇ ਅੱਖਾਂ ਮੀਚ ਕੇ ਖੁਰ ਕੋਲ ਨੱਕ ਲਾਇਆ। ਖੋਤੇ ਨੇ ਝੱਟ ਦੁਲੱਤੀ ਮਾਰੀ ਤੇ ਦੂਰ ਦੌੜ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "5b45097ae52dd38785cce7bab7dd7817c199dd4d0975c7610753b08c276eac47",
+    "voice": "Fenrir",
+    "text": "ਹਾਏ ਮੇਰਾ ਨੱਕ! ਮੈਂ ਕਦੋਂ ਦਾ ਖੁਰਾਂ ਦਾ ਵੈਦ ਬਣ ਗਿਆ ਜਿਹੜਾ ਕੰਡੇ ਕੱਢਣ ਬੈਠ ਗਿਆ ਸਾਂ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "77bd95b43836a2dc0395571b7abb43e2931a347a1bf9b80dfd6f00e248af8b48",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਮਿੱਟੀ ਝਾੜਦਾ ਰਹਿ ਗਿਆ ਤੇ ਖੋਤਾ ਘਰ ਪਹੁੰਚ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "a37f7eedef022b4bd4835e723e38f6483b3ba59a75ae0dc50b384bcc6dd55806",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਬਿਨਾਂ ਸੋਚੇ ਸਮਝੇ ਅਣਜਾਣ ਕੰਮ ਵਿੱਚ ਹੱਥ ਪਾਉਣਾ ਮਹਿੰਗਾ ਪੈ ਸਕਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

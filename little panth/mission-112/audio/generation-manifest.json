@@ -1,0 +1,58 @@
+{
+  "s1-1": {
+    "hash": "b7add2820e8d2f12540420ac57e26fe630e596dfbcdd9298d5bef5032ef723cc",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਰੁੱਖ ਉੱਤੇ ਲੱਕੜ ਦਾ ਨਿੱਕਾ ਜਿਹਾ ਘਰ ਸੀ। ਅੰਦਰ ਦੋ ਪੰਛੀ ਬੈਠੇ ਸਨ। ਅੱਜ ਉਹਨਾਂ ਦਾ ਗਾਉਣ ਨੂੰ ਜੀਅ ਨਹੀਂ ਕਰਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "5c03775dcf331d689f42bdadf58b6be370c4710fe2a84149a82a7f8d2e3c3d76",
+    "voice": "Kore",
+    "text": "ਮੇਰਾ ਗਲ਼ਾ ਅੱਜ ਬੜਾ ਦੁਖਦਾ ਏ। ਕਾਸ਼ ਕੋਈ ਚੰਗਾ ਵੈਦ ਸਾਡੇ ਘਰ ਆ ਜਾਂਦਾ!",
+    "speaker": "swallow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "22df8537cb8c3a72e39071812c1f95e1336ece828a5ab5ca11610a626bcea539",
+    "voice": "Aoede",
+    "text": "ਰੁੱਖ ਹੇਠੋਂ ਲੰਘਦੀ ਬਿੱਲੀ ਨੇ ਇਹ ਗੱਲ ਸੁਣ ਲਈ। ਉਹਨੇ ਉੱਪਰ ਵੇਖਿਆ। ਬੂਹਾ ਅੰਦਰੋਂ ਬੰਦ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "ce39cf1fc03cebb67c8b9128488129afa2234f5573b7da0c175f67ad763301ea",
+    "voice": "Leda",
+    "text": "ਜੇ ਮੈਂ ਬਿੱਲੀ ਬਣ ਕੇ ਜਾਵਾਂਗੀ ਤਾਂ ਇਹ ਬੂਹਾ ਨਹੀਂ ਖੋਲ੍ਹਣਗੇ। ਅੱਜ ਮੈਂ ਵੈਦ ਬਣ ਕੇ ਜਾਂਦੀ ਹਾਂ!",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "334c2b8a1ab0b74be011414fb3adeeb76756e6a31434d2365011c2d86dd54bf6",
+    "voice": "Aoede",
+    "text": "ਬਿੱਲੀ ਨੇ ਗੋਲ ਐਨਕਾਂ ਲਾਈਆਂ। ਇੱਕ ਪੁਰਾਣਾ ਬਸਤਾ ਲੱਭਿਆ। ਉਹਦੇ ਵਿੱਚ ਖਾਲੀ ਸ਼ੀਸ਼ੀਆਂ ਪਾ ਕੇ ਘਰ ਵੱਲ ਤੁਰ ਪਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "fd9c196b0b7ac044faee7329198b470a172e9bbbbe218747d87f956a0ac21d79",
+    "voice": "Leda",
+    "text": "ਹੌਲੀ ਤੁਰਾਂਗੀ। ਅਸਲੀ ਵੈਦ ਭਲਾ ਪੰਛੀ ਵੇਖ ਕੇ ਛਾਲਾਂ ਥੋੜ੍ਹਾ ਮਾਰਦੇ ਨੇ!",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "c74466086f69bf14b87207cd2a46697f232a0ee961444f893c5b8c11514ca9ce",
+    "voice": "Aoede",
+    "text": "ਠੱਕ ਠੱਕ! ਪੰਛੀਆਂ ਨੇ ਝੀਥ ਵਿੱਚੋਂ ਬਾਹਰ ਤੱਕਿਆ। ਐਨਕਾਂ ਪਿੱਛੇ ਦੋ ਚਮਕਦੀਆਂ ਅੱਖਾਂ ਉਹਨਾਂ ਵੱਲ ਹੀ ਵੇਖ ਰਹੀਆਂ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "cbc3d181d0280c54538814f8c6c63d8b9203f76bc5e1eaa49fc29de6a203054e",
+    "voice": "Leda",
+    "text": "ਬੱਚਿਓ ਬੂਹਾ ਖੋਲ੍ਹੋ। ਮੈਨੂੰ ਸੁਨੇਹਾ ਮਿਲਿਆ ਸੀ ਕਿ ਤੁਹਾਨੂੰ ਦਵਾਈ ਚਾਹੀਦੀ ਏ। ਹੁਣ ਕਿਵੇਂ ਓ?",
+    "speaker": "cat",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

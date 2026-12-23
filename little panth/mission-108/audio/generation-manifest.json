@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "e8fad31e85d4371e2254dbf0505d4f2a0274b6c5156a69fd55db81fd8aa80381",
+    "voice": "Aoede",
+    "text": "ਹਰ ਦੁਪਹਿਰ ਘਰੋਂ ਖੇਤ ਵਿੱਚ ਰੋਟੀ ਜਾਂਦੀ ਸੀ। ਜਾਣਦੇ ਓ ਕੌਣ ਲੈ ਕੇ ਜਾਂਦਾ ਸੀ? ਘਰ ਦਾ ਕੁੱਤਾ!",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "86c5839780983ad3a924452dd9c0a2654452039e335ed57c4b0fa31c99cf83cd",
+    "voice": "Orus",
+    "text": "ਟੋਕਰੀ ਦਾ ਹੱਥਾ ਮੇਰੇ ਦੰਦਾਂ ਵਿੱਚ ਬਿਲਕੁਲ ਠੀਕ ਆਉਂਦਾ ਏ। ਵੇਖੋ ਇੱਕ ਬੂੰਦ ਵੀ ਨਹੀਂ ਡੁੱਲ੍ਹਦੀ!",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "858c963a380103af285cb000bd8a7eb78c81e2b43f7f7a9d6091ed34d1e713cd",
+    "voice": "Aoede",
+    "text": "ਗਰਮ ਰੋਟੀਆਂ ਤੇ ਸਬਜ਼ੀ ਦੀ ਮਹਿਕ ਉਹਦੇ ਨੱਕ ਤੱਕ ਪਹੁੰਚਦੀ। ਪਰ ਉਹ ਹਮੇਸ਼ਾ ਟੋਕਰੀ ਸਿੱਧੀ ਮਾਲਕ ਕੋਲ ਪਹੁੰਚਾਉਂਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "dfa41fc80dbb4259b18128baf96f836e4c25959fe2c6004877d6d031c1f4ee37",
+    "voice": "Orus",
+    "text": "ਮੇਰੇ ਲਈ ਘਰ ਵਿੱਚ ਵੱਖਰੀ ਰੋਟੀ ਰੱਖੀ ਏ। ਇਹ ਤਾਂ ਖੇਤ ਵਿੱਚ ਕੰਮ ਕਰਦਿਆਂ ਲਈ ਏ।",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "1cac6678044b4132c49c30353d699840363b400de663714e2036b71e631bc8cb",
+    "voice": "Aoede",
+    "text": "ਗਲੀ ਦੇ ਕੁੱਤਿਆਂ ਨੇ ਇਹ ਗੱਲ ਵੇਖ ਲਈ। ਅਗਲੇ ਦਿਨ ਉਹ ਸਾਰੇ ਮੋੜ ਉੱਤੇ ਇਕੱਠੇ ਹੋ ਕੇ ਖੜ੍ਹ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "2c73f13943edd4bef09a9a4deaea8d18b0b554a0842ea8578d4691eb20500a2b",
+    "voice": "Orus",
+    "text": "ਰੋਜ਼ ਏਨੀ ਦੂਰ ਭਾਰ ਚੁੱਕ ਕੇ ਜਾਂਦਾ ਏਂ। ਕਦੇ ਆਪਣੀ ਮਿਹਨਤ ਦਾ ਹਿੱਸਾ ਵੀ ਲੈ ਲਿਆ ਕਰ!",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "b20c88f1e73029f8388c0d224475cbf6ed1cb6410e397432f3a6b6ea21f5a465",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤੇ ਨੇ ਪਹਿਲਾਂ ਤਾਂ ਕਦਮ ਤੇਜ਼ ਕਰ ਲਏ। ਫੇਰ ਸੋਚਿਆ ਇਹਨਾਂ ਨੂੰ ਜਵਾਬ ਦੇ ਕੇ ਹੀ ਅੱਗੇ ਜਾਵਾਂਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "7ca4449dc31a19669ca3aaaefbc3ccb56a50495de8c94838ab9316e8ebdc0325",
+    "voice": "Orus",
+    "text": "ਬੱਸ ਇੱਕ ਬੁਰਕੀ ਦੀ ਗੱਲ ਏ। ਐਨੀਆਂ ਰੋਟੀਆਂ ਵਿੱਚੋਂ ਕਿਹੜਾ ਕੋਈ ਗਿਣ ਕੇ ਵੇਖੇਗਾ?",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "86d445d1413b99866d20fde8dd5594a880d327a724c71580c6437f61c6657e58",
+    "voice": "Aoede",
+    "text": "ਜਵਾਬ ਦੇਣ ਲਈ ਕੁੱਤੇ ਨੇ ਟੋਕਰੀ ਥੱਲੇ ਰੱਖ ਦਿੱਤੀ। ਢੱਕਣ ਖੁੱਲ੍ਹਿਆ। ਦੂਜਿਆਂ ਤੋਂ ਪਹਿਲਾਂ ਉਹਨੇ ਆਪ ਹੀ ਰੋਟੀ ਚੁੱਕ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "6ce081b509b09b681db9b748e9ef2d3c9592e2f1ea48b39329b15da6dccadbf1",
+    "voice": "Orus",
+    "text": "ਆਹ ਇੱਕ ਮੇਰੀ! ਬਾਕੀ ਤੁਸੀਂ ਵੰਡ ਲਓ। ਹਾਏ ਰੱਬਾ! ਹੁਣ ਮੈਂ ਖੇਤ ਵਿੱਚ ਕੀ ਲੈ ਕੇ ਜਾਵਾਂਗਾ?",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "f53add2366f8b93ea37d4ee1b0839183e7f6820758d07e6104b56cb4b406fe93",
+    "voice": "Aoede",
+    "text": "ਖਾਲੀ ਟੋਕਰੀ ਚੁੱਕਦਿਆਂ ਉਹਨੂੰ ਆਪਣੀ ਗ਼ਲਤੀ ਸਮਝ ਆ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "ca3dac73719117ade19ab4d826d3de8bed575f0968abf20f7708645d437e3895",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਜਦੋਂ ਕੋਈ ਗ਼ਲਤ ਕੰਮ ਲਈ ਉਕਸਾਵੇ ਤਾਂ ਬਹਿਸ ਛੱਡ ਕੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਵੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

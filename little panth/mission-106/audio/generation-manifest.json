@@ -54,5 +54,33 @@
     "text": "ਸਾਰੇ ਕੰਧ ਵੱਲ ਮੁੜੋ! ਛੇਤੀ ਕਰੋ! ਨੇਵਲੇ ਸਾਡੇ ਬਿਲਕੁਲ ਪਿੱਛੇ ਆ ਗਏ ਨੇ!",
     "speaker": "elder-mouse",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "1662685cafabd8953d9293eac2cd655761203664d24e524bf8ba08f52c48d3ff",
+    "voice": "Aoede",
+    "text": "ਸਾਦੇ ਚੂਹੇ ਝੱਟ ਖੁੱਡਾਂ ਵਿੱਚ ਵੜ ਗਏ। ਆਗੂਆਂ ਦੇ ਸਿਰ ਦਰਵਾਜ਼ੇ ਵਿੱਚ ਅੜ ਗਏ। ਉਹਨਾਂ ਨੇ ਬਥੇਰਾ ਜ਼ੋਰ ਲਾਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "350f90e6d550139acd8d8db9cbf14d5066b3bbdfb9f04a98ad577eb2f2ac6e8a",
+    "voice": "Leda",
+    "text": "ਓਏ ਮੇਰੀ ਕਲਗੀ ਫਸ ਗਈ! ਛੇਤੀ ਮੇਰੀ ਗੰਢ ਖੋਲ੍ਹੋ ਨਹੀਂ ਤਾਂ ਅੱਜ ਗਏ!",
+    "speaker": "mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "348670a15b923cb68d0ece9658e9093d03bd2451557330fe09f502e6e667d1ce",
+    "voice": "Aoede",
+    "text": "ਕਲਗੀਆਂ ਬਾਹਰ ਰਹਿ ਗਈਆਂ ਤਾਂ ਜਾ ਕੇ ਆਗੂ ਅੰਦਰ ਲੰਘੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "21ecb508e2bf2a7eed24070b09ab44173207a8d01bc6231c8f6bfed83487ca00",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਦਿਖਾਵੇ ਦੀ ਚੀਜ਼ ਜੇ ਕੰਮ ਵਿੱਚ ਰੁਕਾਵਟ ਬਣੇ ਤਾਂ ਉਹਦਾ ਕੀ ਫ਼ਾਇਦਾ?",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

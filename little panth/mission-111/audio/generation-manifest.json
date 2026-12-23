@@ -1,0 +1,79 @@
+{
+  "s1-1": {
+    "hash": "fa08658cf740974f0f6f719c2a534b6c5a4660aaabd983d0126df7ce25d04a66",
+    "voice": "Aoede",
+    "text": "ਦੋ ਭੁੱਖੇ ਕੁੱਤੇ ਖਾਣਾ ਲੱਭਦੇ ਲੱਭਦੇ ਨਦੀ ਦੇ ਕਿਨਾਰੇ ਆ ਪਹੁੰਚੇ। ਥੱਲੇ ਭੂਰੀਆਂ ਚੀਜ਼ਾਂ ਦਿਸੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "a2ee8117a5d36e2eb016684d769ccd424e273fd1af4b85c41b68d07604a257b6",
+    "voice": "Orus",
+    "text": "ਆਹ ਵੇਖ! ਥੱਲੇ ਪੱਥਰਾਂ ਨਾਲ ਬੰਨ੍ਹੀਆਂ ਹੋਈਆਂ ਚੀਜ਼ਾਂ ਲਹਿਰਾਂ ਨਾਲ ਹਿੱਲ ਰਹੀਆਂ ਨੇ। ਇਹ ਕੀ ਹੋ ਸਕਦਾ ਏ?",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "8e05db20c2d0c6193b9f7ff90c95923c17dd01dff4ade9c780896f07d0d797e1",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਕਾਰੀਗਰ ਨੇ ਚਮੜਾ ਤਿਆਰ ਕਰਨ ਲਈ ਖੱਲਾਂ ਪਾਣੀ ਵਿੱਚ ਭਿਉਂ ਕੇ ਰੱਖੀਆਂ ਸਨ। ਕੁੱਤਿਆਂ ਨੂੰ ਉਹਨਾਂ ਦੀ ਵਾਸ ਆਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "b1f49ee6c38102400d926ebba591deac5da6c6ff26ec53e5a6336fadef013f72",
+    "voice": "Orus",
+    "text": "ਜੇ ਇੱਕ ਖੱਲ ਵੀ ਕਿਨਾਰੇ ਤੱਕ ਆ ਜਾਵੇ ਤਾਂ ਆਪਾਂ ਦੋਹਾਂ ਨੂੰ ਚੱਬਣ ਲਈ ਬਥੇਰਾ ਮਿਲ ਜਾਊ!",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "bf3576bb130008503116aa2e441aa1f001495d928895a6c69dcfc07863d26bde",
+    "voice": "Aoede",
+    "text": "ਉਹਨਾਂ ਨੇ ਪੰਜੇ ਲੰਮੇ ਕੀਤੇ। ਨੱਕ ਪਾਣੀ ਵਿੱਚ ਡੁੱਬਣ ਲੱਗੇ ਪਰ ਖੱਲਾਂ ਤੱਕ ਕਿਸੇ ਦਾ ਪੰਜਾ ਨਹੀਂ ਪਹੁੰਚਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "194a21eac3d608f80d85e303aff0a1a0124a8b59f37c77bcf4664e5b99aecaf2",
+    "voice": "Orus",
+    "text": "ਪਾਣੀ ਬੜਾ ਡੂੰਘਾ ਏ। ਜੇ ਪਾਣੀ ਥੋੜ੍ਹਾ ਘਟ ਜਾਵੇ ਤਾਂ ਕੰਮ ਸੌਖਾ ਹੋ ਜਾਵੇ।",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "ddf99fa12beee65719e3462ec3a3b2b4201c84670a63989adfa64f6b7d21ee85",
+    "voice": "Aoede",
+    "text": "ਦੂਜੇ ਕੁੱਤੇ ਨੂੰ ਇੱਕ ਤਰਕੀਬ ਸੁੱਝੀ। ਉਹਨੇ ਕਿਨਾਰੇ ਉੱਤੇ ਇੱਕ ਕਾਲੇ ਪੱਥਰ ਕੋਲ ਪਾਣੀ ਦਾ ਨਿਸ਼ਾਨ ਵੇਖ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "d9ed153683f7300c8e18c5a301a4a75d4eda68324762b53c3d3cf05d4b4a97ac",
+    "voice": "Orus",
+    "text": "ਆਪਾਂ ਦੋਵੇਂ ਰਲ ਕੇ ਪਾਣੀ ਪੀ ਲਈਏ! ਨਿਸ਼ਾਨ ਤੋਂ ਪਤਾ ਲੱਗ ਜਾਵੇਗਾ ਕਿ ਕਿੰਨਾ ਪਾਣੀ ਘਟਿਆ।",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "5bddee8c0dabe84b71785cfbb473a2dedfa82071cf6ae9e9b09029c7cfc069fa",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਚਪੜ ਚਪੜ ਪਾਣੀ ਪੀਣ ਲੱਗੇ। ਢਿੱਡ ਭਰ ਗਏ। ਫੇਰ ਵੀ ਪਾਣੀ ਪੱਥਰ ਦੇ ਉਸੇ ਨਿਸ਼ਾਨ ਤੱਕ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "94e3f54e44f33f95907a69f20e6899432cf3aae690d18a0db8af0f5266119bc6",
+    "voice": "Orus",
+    "text": "ਔਹ ਉੱਪਰੋਂ ਤਾਂ ਹੋਰ ਪਾਣੀ ਰੁੜ੍ਹਿਆ ਆਉਂਦਾ ਏ! ਆਪਾਂ ਸਾਰੀ ਨਦੀ ਕਿਵੇਂ ਪੀ ਜਾਵਾਂਗੇ?",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "e3d60ee5f8cfc99fc1b8a9208278e1eac48262346321fba3d04c2c1010cd21fc",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਉੱਠੇ ਤੇ ਖਾਣਾ ਲੱਭਣ ਲਈ ਪਿੰਡ ਵੱਲ ਤੁਰ ਪਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

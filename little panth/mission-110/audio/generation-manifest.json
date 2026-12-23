@@ -1,0 +1,79 @@
+{
+  "s1-1": {
+    "hash": "94dac757e379863e8f6c7075cfb405468faa71caf73dda3735e4b4a8533a2034",
+    "voice": "Aoede",
+    "text": "ਜੰਗਲ ਦੇ ਰਾਹ ਵਿੱਚ ਦੋ ਕੁੱਤਿਆਂ ਨੂੰ ਭੂਰੀ ਜਿਹੀ ਚੀਜ਼ ਪਈ ਦਿਸੀ। ਗੋਲ ਗੋਲ ਵਾਲਾਂ ਵਿੱਚੋਂ ਕੰਨ ਦਿਸ ਰਹੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "b7245f5b84566a1af257fa706cca6cd4bcab78fcfd8585c6dbba46efa4e25982",
+    "voice": "Orus",
+    "text": "ਰੁਕ ਜਾ! ਲੱਗਦਾ ਏ ਰਾਹ ਵਿਚਕਾਰ ਸ਼ੇਰ ਸੁੱਤਾ ਪਿਆ ਏ। ਹੌਲੀ ਜਿਹੀ ਪਿੱਛੇ ਮੁੜ ਚੱਲੀਏ।",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "b65fbbcc97b9816e87b9e23755cfef3bb987179602c6e4113a7ac3b9843fdf36",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਕੁਝ ਚਿਰ ਉੱਥੇ ਹੀ ਖੜ੍ਹੇ ਰਹੇ। ਹਵਾ ਵਗੀ ਤਾਂ ਖੱਲ ਦਾ ਇੱਕ ਕੋਨਾ ਉੱਡਿਆ। ਹੇਠੋਂ ਸੁੱਕੇ ਪੱਤੇ ਦਿਸੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "ce66a343fb3913e0c7cbaba8232cb083d762a74b022aa4f58bfbedee77772190",
+    "voice": "Orus",
+    "text": "ਓਏ ਇਹ ਕੋਈ ਜਿਉਂਦਾ ਸ਼ੇਰ ਥੋੜ੍ਹਾ ਏ! ਇਹ ਤਾਂ ਸਿਰਫ਼ ਸ਼ੇਰ ਦੀ ਖੱਲ ਪਈ ਏ!",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "f06e995523ef9668188e984049bcecafbd669b357c7bf6962d262aba0cf696eb",
+    "voice": "Aoede",
+    "text": "ਹੁਣ ਦੋਹਾਂ ਦੀਆਂ ਪੂਛਾਂ ਉੱਚੀਆਂ ਹੋ ਗਈਆਂ। ਇੱਕ ਨੇ ਖੱਲ ਦਾ ਇੱਕ ਸਿਰਾ ਫੜਿਆ ਤੇ ਦੂਜੇ ਨੇ ਦੂਜਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "3618f3fdef2de0a8cfc4f4085dbc0873bd6f38799c1bf9c3917e38a776c45d0d",
+    "voice": "Orus",
+    "text": "ਵੇਖੀਂ ਮੈਂ ਇਹਨੂੰ ਕਿਵੇਂ ਖਿੱਚਦਾ ਹਾਂ। ਸਾਰੇ ਜੰਗਲ ਨੂੰ ਦੱਸਾਂਗੇ ਕਿ ਅਸੀਂ ਸ਼ੇਰ ਨਾਲ ਘੁਲ ਕੇ ਆਏ ਹਾਂ!",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "8c933573333854befe0310892796d8bad81da912a42776c87ce59d76d9c0cadf",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਖੱਲ ਖਿੱਚਦੇ ਹੋਏ ਜ਼ੋਰ ਜ਼ੋਰ ਨਾਲ ਘੁਰਾ ਰਹੇ ਸਨ। ਉੱਧਰੋਂ ਲੰਘਦੀ ਲੂੰਬੜੀ ਇਹ ਤਮਾਸ਼ਾ ਵੇਖ ਕੇ ਰੁਕ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "69943e1fdc141e0c480706fd8848b19e1a79f49e782876bd3edf9c4298953710",
+    "voice": "Kore",
+    "text": "ਵਾਹ ਬਹਾਦਰੋ! ਜੇ ਇਹ ਸ਼ੇਰ ਹੁਣੇ ਉੱਠ ਕੇ ਖੜ੍ਹਾ ਹੋ ਜਾਵੇ ਤਾਂ ਵੀ ਐਦਾਂ ਹੀ ਘੁਰਾਓਗੇ?",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "b268a1af92c2dc48d7857405e805c183c187f262dbc12fe9857d0f010f435c0b",
+    "voice": "Aoede",
+    "text": "ਹਵਾ ਨਾਲ ਝਾੜੀ ਹਿੱਲੀ। ਵੱਡਾ ਸਾਰਾ ਪਰਛਾਵਾਂ ਖੱਲ ਉੱਤੇ ਪਿਆ। ਦੋਵੇਂ ਕੁੱਤੇ ਦੰਦ ਛੱਡ ਕੇ ਪਿੱਛੇ ਹਟ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "cb916cc7d8a46259083caccc7ed791a9d072e5405be0642ef905bfad35e2fdfd",
+    "voice": "Orus",
+    "text": "ਮੈਨੂੰ ਤਾਂ ਲੱਗਿਆ ਇਹਦੀ ਪੂਛ ਹਿੱਲੀ ਏ! ਚੱਲ ਇੱਥੋਂ ਛੇਤੀ ਚੱਲੀਏ!",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "37c6e6bdc199b232f135f2ef33564f1be81514a955d3195f048bb1aa2c7c1f17",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜੀ ਨੇ ਖੱਲ ਕੋਲੋਂ ਪੱਤੇ ਹਟਾਏ ਤੇ ਆਪਣੇ ਰਾਹ ਤੁਰ ਪਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

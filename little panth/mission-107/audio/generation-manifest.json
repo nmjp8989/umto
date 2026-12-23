@@ -40,5 +40,47 @@
     "text": "ਮੈਨੂੰ ਵੀ ਰੱਜ ਕੇ ਖਾਣਾ ਮਿਲੇਗਾ। ਵਿਆਹ ਮਗਰੋਂ ਆਉਣਾ ਫੇਰ ਵੇਖਣਾ ਮੈਂ ਕਿੰਨਾ ਮੋਟਾ ਹੋ ਗਿਆ ਹੋਵਾਂਗਾ!",
     "speaker": "dog",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "2350b230a002d6d60f8918e7b8195b490cc3331373a1d2105c2f10e1bde9c7e7",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਦੇ ਮੂੰਹ ਵਿੱਚ ਪਾਣੀ ਆ ਗਿਆ। ਉਹਨੇ ਕੁੱਤੇ ਨੂੰ ਜਾਣ ਦਿੱਤਾ। ਵਿਆਹ ਲੰਘਿਆ ਤਾਂ ਉਹ ਫੇਰ ਪਿੰਡ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "e167bb04bd9224f8ec211a8408a91a2a91dae3213d0f0c6766fa224ccd08b719",
+    "voice": "Fenrir",
+    "text": "ਲੈ ਬਈ ਮਿੱਤਰਾ! ਮੈਂ ਆਪਣੀ ਗੱਲ ਰੱਖੀ ਏ। ਹੁਣ ਤੂੰ ਵੀ ਵਾੜੇ ਵਿੱਚੋਂ ਬਾਹਰ ਆ ਜਾ।",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "3e5fe840ea90c9ce777fedd11dfad80d991c645c3285e6da96f98ab13fb08913",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤਾ ਪੱਕੇ ਫਾਟਕ ਪਿੱਛੇ ਬੈਠਾ ਸੀ। ਉਹਨੇ ਅੰਦਰ ਵੱਲ ਮੂੰਹ ਕਰ ਕੇ ਵੱਡੇ ਰਾਖੇ ਕੁੱਤੇ ਨੂੰ ਸੱਦ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "430a11675301ee08bb1984b61f74eb459e0b06779470ebf41b9c464b694bb2f6",
+    "voice": "Orus",
+    "text": "ਇੱਕ ਮਿੰਟ ਖਲੋਣਾ ਜੀ! ਸਾਡਾ ਚੌਕੀਦਾਰ ਆ ਰਿਹਾ ਏ। ਉਹੀ ਤੁਹਾਡੇ ਲਈ ਫਾਟਕ ਖੋਲ੍ਹੇਗਾ।",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "b3d797303e1526c21774c3c793e83605b1ac28bf27fc731d89658363da4bdf3c",
+    "voice": "Aoede",
+    "text": "ਭਾਰੀ ਭੌਂਕ ਸੁਣਦਿਆਂ ਹੀ ਬਘਿਆੜ ਪਿੰਡੋਂ ਬਾਹਰ ਭੱਜ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "5d15c1a27dfd2edd6635e1756469ce8bf44512daa0acd7a0c2277e35206d3170",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਵਾਅਦੇ ਉੱਤੇ ਭਰੋਸਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸੋਚੋ ਕਿ ਵਾਅਦਾ ਕਰਨ ਵਾਲੇ ਦਾ ਕੀ ਫ਼ਾਇਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

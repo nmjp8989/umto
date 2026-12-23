@@ -61,5 +61,26 @@
     "text": "ਇੱਕ ਵੱਡੇ ਪਰਛਾਵੇਂ ਨੇ ਉਹਦਾ ਸਾਰਾ ਪਰਛਾਵਾਂ ਢਕ ਲਿਆ। ਬਘਿਆੜ ਮੁੜਿਆ ਤਾਂ ਸਾਹਮਣੇ ਸੱਚਮੁੱਚ ਸ਼ੇਰ ਖੜ੍ਹਾ ਸੀ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "4862beee2c699e16ab5eaf70fce675890d68cf3943d52a8c44ee4c3c2af29afd",
+    "voice": "Fenrir",
+    "text": "ਪਹਿਲਾਂ ਪਿੱਛੇ ਮੁੜ ਕੇ ਆਪਣੇ ਕੱਦ ਵੱਲ ਵੀ ਵੇਖ ਲੈਂਦਾ ਮਿੱਤਰਾ!",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "de0669fde41dd45d2500249efb6b894d53dd7d16d8558cb6650a47e41cf74bc2",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੇ ਪੂਛ ਲੱਤਾਂ ਵਿੱਚ ਲਈ ਤੇ ਖੁੱਡ ਵੱਲ ਦੌੜ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "32221f95522a06198bb6facf5cf76cde2bf3dece2eb9e26326d9145732a74302",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਵੱਡਾ ਪਰਛਾਵਾਂ ਵੇਖ ਕੇ ਆਪਣੀ ਅਸਲੀ ਤਾਕਤ ਦਾ ਅੰਦਾਜ਼ਾ ਨਾ ਭੁੱਲੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }
