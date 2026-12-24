@@ -26,5 +26,12 @@
     "text": "ਓਏ! ਤੂੰ ਮੇਰਾ ਪਾਣੀ ਗੰਦਾ ਕਿਉਂ ਕਰ ਰਿਹਾ ਏਂ? ਮੈਨੂੰ ਸਾਫ਼ ਪਾਣੀ ਵੀ ਨਹੀਂ ਪੀਣ ਦੇਣਾ?",
     "speaker": "wolf",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "e821ace2dee06f901fe8da14a28b1988c3af56f1fc80b465ae8c55e6e466470c",
+    "voice": "Aoede",
+    "text": "ਲੇਲੇ ਨੇ ਪੱਤੇ ਵੱਲ ਵੇਖਿਆ। ਪਾਣੀ ਬਘਿਆੜ ਵਾਲੇ ਪਾਸਿਓਂ ਆ ਰਿਹਾ ਸੀ ਤੇ ਹੇਠਾਂ ਖੇਤਾਂ ਵੱਲ ਜਾ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }
