@@ -1,0 +1,37 @@
+{
+  "s1-1": {
+    "hash": "7d5fc59dbc52a9358357f8ea615103040b8170319a9f845d7d2796269c6b3a1d",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਰਿੱਛ ਨਾਲ ਹੋਈ ਲੜਾਈ ਵਿੱਚ ਬਘਿਆੜ ਦਾ ਪੰਜਾ ਦੁਖਣ ਲੱਗ ਪਿਆ। ਉਹ ਨਦੀ ਤੋਂ ਥੋੜ੍ਹੀ ਦੂਰ ਰੁੱਖ ਹੇਠਾਂ ਪਿਆ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "24033d287b9bfe05be870c16898cabd0598a02aaeb4f45ea848aaf0b1adb591a",
+    "voice": "Fenrir",
+    "text": "ਆਹ ਨਦੀ ਦੀ ਕਲ ਕਲ ਤਾਂ ਸਾਫ਼ ਸੁਣਦੀ ਏ ਪਰ ਪਾਣੀ ਤੱਕ ਤੁਰਿਆ ਨਹੀਂ ਜਾਂਦਾ।",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "93cd0bc19d27617542cfd4d9278fc89d6d10ef88f456b4b20fe0fe68bf63d996",
+    "voice": "Aoede",
+    "text": "ਉੱਧਰੋਂ ਇੱਕ ਭੇਡ ਲੰਘੀ। ਬਘਿਆੜ ਨੇ ਪੰਜਾ ਹਿਲਾ ਕੇ ਉਹਨੂੰ ਆਵਾਜ਼ ਮਾਰੀ। ਭੇਡ ਕੁਝ ਦੂਰ ਹੀ ਰੁਕ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "3629b5d6508347d65f5f371a5c234c418090f38544ff81e8865f19203c115b20",
+    "voice": "Leda",
+    "text": "ਤੈਨੂੰ ਕੀ ਹੋਇਆ ਏ? ਅੱਜ ਤੂੰ ਮੇਰੇ ਪਿੱਛੇ ਦੌੜਨ ਦੀ ਥਾਂ ਮੈਨੂੰ ਆਵਾਜ਼ਾਂ ਕਿਉਂ ਮਾਰ ਰਿਹਾ ਏਂ?",
+    "speaker": "lamb",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "6e3005ddd71dcaeb5a1563cbb948f5e2e71d0b3ecee7a7489171f8266aac50fa",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੇ ਸੁੱਕੀ ਜੀਭ ਬੁੱਲ੍ਹਾਂ ਉੱਤੇ ਫੇਰੀ ਤੇ ਨਦੀ ਵੱਲ ਇਸ਼ਾਰਾ ਕੀਤਾ। ਉਹਦੀ ਆਵਾਜ਼ ਬੜੀ ਹੌਲੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

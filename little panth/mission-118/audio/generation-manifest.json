@@ -1,0 +1,30 @@
+{
+  "s1-1": {
+    "hash": "391769eb6a8b7f71042b29002c36986d73eef3b7498877372db3ed3e5be83ca7",
+    "voice": "Aoede",
+    "text": "ਸਵੇਰ ਵੇਲੇ ਇੱਕ ਨਿੱਕਾ ਲੇਲਾ ਪਾਣੀ ਪੀਣ ਲਈ ਚਸ਼ਮੇ ਕੋਲ ਗਿਆ। ਇੱਕ ਪੀਲਾ ਪੱਤਾ ਪਾਣੀ ਨਾਲ ਰੁੜ੍ਹਦਾ ਉਹਦੇ ਕੋਲ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "b96cc40e9174f0a9b2f8e2f712072ba233b8018b31fe13bc5ce3097ed73720aa",
+    "voice": "Leda",
+    "text": "ਕਿੰਨੀ ਦੂਰੋਂ ਤਰਦਾ ਆਇਆ ਏਂ ਪੱਤਿਆ! ਉੱਪਰ ਪੱਥਰਾਂ ਕੋਲੋਂ ਸਿੱਧਾ ਮੇਰੇ ਪੈਰਾਂ ਤੱਕ ਆ ਪਹੁੰਚਿਆ ਏਂ!",
+    "speaker": "lamb",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "fc8b5ddc6a02ecf2149908fb6cb28e8c35186743c8593cc49b9b3a4653848e6a",
+    "voice": "Aoede",
+    "text": "ਉੱਪਰ ਪੱਥਰਾਂ ਕੋਲ ਬਘਿਆੜ ਖੜ੍ਹਾ ਸੀ। ਉਹਨੇ ਲੇਲੇ ਨੂੰ ਵੇਖਿਆ ਤੇ ਫੜਨ ਲਈ ਕੋਈ ਬਹਾਨਾ ਲੱਭਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "cc309daaa1c560171e364fb7c397a7151df7df4ba52dbbf00cbfe69a03c7a853",
+    "voice": "Fenrir",
+    "text": "ਓਏ! ਤੂੰ ਮੇਰਾ ਪਾਣੀ ਗੰਦਾ ਕਿਉਂ ਕਰ ਰਿਹਾ ਏਂ? ਮੈਨੂੰ ਸਾਫ਼ ਪਾਣੀ ਵੀ ਨਹੀਂ ਪੀਣ ਦੇਣਾ?",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

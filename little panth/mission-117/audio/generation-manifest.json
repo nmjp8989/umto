@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "c857c055cffe7667d873eef8fbab220e27a701438c4bb5150ef451d9a68d9222",
+    "voice": "Aoede",
+    "text": "ਟਿੱਲੇ ਹੇਠਾਂ ਭੇਡਾਂ ਦਾ ਇੱਜੜ ਚਰਦਾ ਸੀ। ਰਾਖਾ ਕੁੱਤਾ ਸਵੇਰ ਤੋਂ ਸ਼ਾਮ ਤੱਕ ਵਾੜ ਦੇ ਦੁਆਲੇ ਗੇੜੇ ਕੱਢਦਾ ਰਹਿੰਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "81fb3b981417d7f9b27919f064151137f97ee4185fb4f9c821532d847a4e998a",
+    "voice": "Orus",
+    "text": "ਤੁਸੀਂ ਆਰਾਮ ਨਾਲ ਘਾਹ ਚਰੋ। ਮੈਂ ਔਹਨਾਂ ਝਾੜੀਆਂ ਪਿੱਛੇ ਹਿੱਲਦੇ ਕੰਨਾਂ ਉੱਤੇ ਅੱਖ ਰੱਖੀ ਹੋਈ ਏ।",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "8bdf2a8625d5aed69e51bfe139484ae5eba728a6ece6ee2ede1d3c01d885442c",
+    "voice": "Aoede",
+    "text": "ਝਾੜੀਆਂ ਪਿੱਛੇ ਦੋ ਬਘਿਆੜ ਸਨ। ਜਦੋਂ ਵੀ ਉਹ ਪੈਰ ਅੱਗੇ ਧਰਦੇ ਕੁੱਤਾ ਭੌਂਕ ਕੇ ਦੋਹਾਂ ਨੂੰ ਭਜਾ ਦਿੰਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "f0df8474ac6aa9ee9f72846513916fa5d04fc1b9743b19fee80aa6ec2fbd1f42",
+    "voice": "Fenrir",
+    "text": "ਅੱਜ ਆਪਾਂ ਦੌੜ ਕੇ ਨਹੀਂ ਜਾਣਾ। ਮੈਂ ਮਿੱਠੀਆਂ ਗੱਲਾਂ ਨਾਲ ਵਾੜ ਦਾ ਰਾਹ ਖੋਲ੍ਹਾਂਗਾ।",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "6928034d8cee6fab187ddbb726c04cfeca7f861f327451d5c04cb63f8d1b28f1",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੇ ਚਿੱਟਾ ਫੁੱਲ ਮੂੰਹ ਵਿੱਚ ਫੜਿਆ ਤੇ ਭੇਡਾਂ ਕੋਲ ਗਿਆ। ਉਹਨੇ ਬੜੇ ਪਿਆਰ ਨਾਲ ਫੁੱਲ ਹੇਠਾਂ ਰੱਖਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "6336cf7760e72df73221b6adec58afbb240ef2977ea6721d44a1d362987f0ed3",
+    "voice": "Fenrir",
+    "text": "ਅਸੀਂ ਤੁਹਾਡੇ ਦੋਸਤ ਬਣਨਾ ਚਾਹੁੰਦੇ ਹਾਂ। ਪਰ ਤੁਹਾਡਾ ਕੁੱਤਾ ਸਾਨੂੰ ਕਦੇ ਗੱਲ ਹੀ ਨਹੀਂ ਕਰਨ ਦਿੰਦਾ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "d91e32ec98268a56eea886cd724bf1aff5ab498b095947095ff771149e779a15",
+    "voice": "Aoede",
+    "text": "ਭੇਡਾਂ ਨੇ ਆਪਸ ਵਿੱਚ ਸਲਾਹ ਕੀਤੀ। ਉਹਨਾਂ ਨੇ ਕੁੱਤੇ ਨੂੰ ਕਿਹਾ ਕਿ ਅੱਜ ਤੋਂ ਉਹ ਘਰ ਜਾ ਕੇ ਆਰਾਮ ਕਰੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "87846ec28ec2b1c487939723480ba3571b6cc176b7a8bcdb6be11564dd403c67",
+    "voice": "Leda",
+    "text": "ਹੁਣ ਸਾਡੀ ਬਘਿਆੜਾਂ ਨਾਲ ਦੋਸਤੀ ਹੋ ਗਈ ਏ। ਤੈਨੂੰ ਧੁੱਪ ਵਿੱਚ ਖਲੋਣ ਦੀ ਲੋੜ ਨਹੀਂ।",
+    "speaker": "lamb",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "b4bb1fdf09440192a524f9cdaec7d8fdfd75652cab4b56498730ceed807c708e",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤਾ ਪਹਾੜੀ ਪਿੱਛੇ ਪਹੁੰਚਿਆ ਹੀ ਸੀ ਕਿ ਦੋਵੇਂ ਬਘਿਆੜ ਵਾੜ ਵਿੱਚੋਂ ਲੰਘ ਕੇ ਭੇਡਾਂ ਉੱਤੇ ਝਪਟ ਪਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "70ae86710559c0994aa767df69f62417036db651275935934e71bd6b94c6b6e5",
+    "voice": "Puck",
+    "text": "ਵੀਰੇ ਮੁੜ ਆ! ਸਾਨੂੰ ਬਚਾ ਲੈ! ਇਹ ਤਾਂ ਫੁੱਲ ਉੱਤੋਂ ਦੀ ਲੰਘ ਕੇ ਸਾਡੇ ਮਗਰ ਪੈ ਗਏ!",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "fd8887475a2e7ad14b8fd5f442dadd3b58c56de73eab85c558ed68871c0ae9fb",
+    "voice": "Aoede",
+    "text": "ਆਵਾਜ਼ ਸੁਣ ਕੇ ਕੁੱਤਾ ਮੁੜਿਆ। ਭੇਡਾਂ ਉਹਦੇ ਪਿੱਛੇ ਇਕੱਠੀਆਂ ਹੋ ਗਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "84a1ebe115bf9ae794b1d3147354e3e57f0270177ab651010d371eb351776d9e",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਮਿੱਠੀਆਂ ਗੱਲਾਂ ਸੁਣ ਕੇ ਆਪਣੇ ਪਰਖੇ ਹੋਏ ਦੋਸਤਾਂ ਦਾ ਸਾਥ ਨਾ ਛੱਡੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

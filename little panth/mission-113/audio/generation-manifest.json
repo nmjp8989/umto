@@ -40,5 +40,47 @@
     "text": "ਵੈਦ ਜੀ ਪਹਿਲਾਂ ਇਹ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕਿਹਦੇ ਕੋਲੋਂ ਸਿੱਖਿਆ ਏ? ਕੋਈ ਪੁਰਾਣਾ ਕੰਮ ਹੀ ਵਿਖਾ ਦਿਓ।",
     "speaker": "fox",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "7a9d88763d2082d9bd474a7c9804efa9cde36644bce46a49cf007f257fba20f6",
+    "voice": "Aoede",
+    "text": "ਡੱਡੂ ਨੇ ਐਲਾਨ ਕੀਤਾ ਕਿ ਉਹਦੀ ਦਵਾਈ ਦੀ ਇੱਕ ਬੂੰਦ ਨਾਲ ਮੁਰਝਾਇਆ ਫੁੱਲ ਵੀ ਖਿੜ ਸਕਦਾ ਸੀ। ਲੂੰਬੜੀ ਮੁਸਕਰਾਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "4c58c8846a403dcb887367a50f4d41a3c3c7088b7dc09074b94ebff285f07849",
+    "voice": "Kore",
+    "text": "ਆਹ ਤੁਹਾਡੇ ਕੋਲ ਹੀ ਇੱਕ ਫੁੱਲ ਮੁਰਝਾਇਆ ਪਿਆ ਏ। ਚਲੋ ਸਾਡੇ ਸਾਹਮਣੇ ਇਹਨੂੰ ਖਿੜਾ ਕੇ ਵਿਖਾਓ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "28d1da7dc009d0983c917cafd27c3d99ef779637ed7bbb20c30452c5c698fead",
+    "voice": "Aoede",
+    "text": "ਡੱਡੂ ਨੇ ਇੱਕ ਬੂੰਦ ਪਾਈ। ਫੇਰ ਦੂਜੀ। ਹੌਲੀ ਹੌਲੀ ਸਾਰੀ ਸ਼ੀਸ਼ੀ ਖਾਲੀ ਹੋ ਗਈ। ਫੁੱਲ ਉਵੇਂ ਹੀ ਝੁਕਿਆ ਰਿਹਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "a49765778225ec407f49a08eaa71b3559d7a6fcee74a1e5e147b20993776d657",
+    "voice": "Puck",
+    "text": "ਸੱਚ ਦੱਸਾਂ ਤਾਂ ਇਹ ਛੱਪੜ ਦਾ ਪਾਣੀ ਏ। ਮੈਂ ਇਹਨੂੰ ਕਦੇ ਅਜ਼ਮਾ ਕੇ ਨਹੀਂ ਵੇਖਿਆ ਸੀ।",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "7e2aecfced0bdbc45b4e95d1f8be851b7de554c881a4d1d950fd3d779ce1c128",
+    "voice": "Aoede",
+    "text": "ਡੱਡੂ ਨੇ ਫੱਟੀ ਲਾਹ ਲਈ। ਖਰਗੋਸ਼ ਨੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "d889e7cc2d326ee233c75df5ba75ebf0289e82ab779dc334816ab7c2b9b43d86",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਵੱਡੇ ਦਾਅਵਿਆਂ ਉੱਤੇ ਯਕੀਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਬੂਤ ਮੰਗੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

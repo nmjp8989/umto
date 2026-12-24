@@ -26,5 +26,61 @@
     "text": "ਜੇ ਤੂੰ ਫ਼ਸਲ ਆਉਣ ਤੋਂ ਪਹਿਲਾਂ ਜੰਗਲ ਛੱਡ ਗਿਆ ਤਾਂ ਮੇਰੀ ਕਣਕ ਕੌਣ ਮੋੜੇਗਾ?",
     "speaker": "lamb",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "475ddee4a6c4529457d26dc7ccc4afd01f474befa73214939f7e541410c45624",
+    "voice": "Aoede",
+    "text": "ਹਿਰਨ ਨੇ ਖੁਰ ਨਾਲ ਧਰਤੀ ਉੱਤੇ ਗੋਲ ਚੱਕਰ ਬਣਾਇਆ। ਫੇਰ ਬੜੇ ਮਾਣ ਨਾਲ ਸਾਹਮਣੇ ਵਾਲੀ ਪਹਾੜੀ ਵੱਲ ਇਸ਼ਾਰਾ ਕੀਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "8c30c23334c58bc8b917987ac248cd7d281db9c415dd1174449b0a93362b35ab",
+    "voice": "Puck",
+    "text": "ਮੇਰੇ ਇੱਕ ਮਿੱਤਰ ਨੇ ਜ਼ਿੰਮਾ ਲਿਆ ਏ। ਜੇ ਮੈਂ ਨਾ ਮੁੜਿਆ ਤਾਂ ਉਹ ਤੇਰਾ ਕੁੱਪਾ ਭਰ ਦੇਵੇਗਾ।",
+    "speaker": "stag",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "c58057e51f044e7d4548215d8a9a65d244733eb1b72165588af95e15235bf064",
+    "voice": "Aoede",
+    "text": "ਪਹਾੜੀ ਪਿੱਛੋਂ ਬਘਿਆੜ ਨਿਕਲਿਆ। ਹਿਰਨ ਨੇ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਉਹਨੂੰ ਕੋਲ ਬੁਲਾਇਆ। ਭੇਡ ਨੇ ਝੱਟ ਆਪਣੇ ਦਾਣੇ ਢਕ ਲਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "32f51e0914968ceb425602f14bc2a6fda1916c2569a3b080caf153466f3a7166",
+    "voice": "Fenrir",
+    "text": "ਹਾਂ ਜੀ ਹਾਂ! ਮੈਂ ਇਹਦੀ ਜ਼ਾਮਨੀ ਭਰਦਾ ਹਾਂ। ਹੁਣ ਤਾਂ ਕੁੱਪਾ ਭਰ ਕੇ ਦੇ ਦਿਓ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "09a95d40aa333cf4f18a1514e25536bdae87fb959bd8cb55c3aa448a880bda1b",
+    "voice": "Aoede",
+    "text": "ਭੇਡ ਨੂੰ ਪਿਛਲੇ ਸਾਲ ਦੀ ਗੱਲ ਯਾਦ ਆਈ। ਬਘਿਆੜ ਉਹਦੀ ਬੋਰੀ ਲੈ ਗਿਆ ਸੀ ਤੇ ਅੱਜ ਤੱਕ ਨਹੀਂ ਸੀ ਮੋੜੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "7f2d17ce1b0db3e3d3d26927cf8e14fcd9b67c7834c8b9ad79e6c204eef4c27c",
+    "voice": "Leda",
+    "text": "ਤੇਰੇ ਪਿੱਛੇ ਮੈਂ ਦੌੜ ਨਹੀਂ ਸਕਦੀ ਤੇ ਤੇਰੇ ਮਿੱਤਰ ਨੇ ਤਾਂ ਆਪਣਾ ਉਧਾਰ ਵੀ ਨਹੀਂ ਮੋੜਿਆ!",
+    "speaker": "lamb",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "a3a3102104962c51a7d6b2b0da7f233a3847785c58aa3c7db1a42070b09d16dc",
+    "voice": "Aoede",
+    "text": "ਹਿਰਨ ਖਾਲੀ ਕੁੱਪਾ ਲੈ ਕੇ ਮੁੜ ਗਿਆ। ਭੇਡ ਨੇ ਭੜੋਲਾ ਬੰਦ ਕਰ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "ddd2b664ab40aac7fdae1865714d2ddf56ef153c17f688867517ec10e35825d1",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਜ਼ਾਮਨੀ ਉਹਦੀ ਮੰਨੋ ਜਿਹੜਾ ਆਪ ਆਪਣੀ ਗੱਲ ਦਾ ਪੱਕਾ ਹੋਵੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

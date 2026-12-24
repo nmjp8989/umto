@@ -12,5 +12,75 @@
     "text": "ਘਾਹ ਵੀ ਉਵੇਂ ਪਿਆ ਏ ਤੇ ਪਾਣੀ ਵੀ। ਅੱਜ ਤਾਂ ਕਿਸੇ ਦਾ ਖਾਣ ਨੂੰ ਜੀਅ ਨਹੀਂ ਕਰਦਾ।",
     "speaker": "donkey",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "a53873b6876cf74d0abaf80d35d989ab10ed1c61798bf0bf9ab51f82ba927876",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਨੇ ਸਭਾ ਸੱਦੀ। ਉਹਨੂੰ ਲੱਗਦਾ ਸੀ ਕਿ ਜ਼ਰੂਰ ਕਿਸੇ ਨੇ ਕੋਈ ਮਾੜਾ ਕੰਮ ਕੀਤਾ ਸੀ ਜਿਸ ਕਰਕੇ ਇਹ ਮੁਸੀਬਤ ਆਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "5fbd493dbfb08efd35291dd26741369a9d774ed251d73ee01f89165e0df9c069",
+    "voice": "Fenrir",
+    "text": "ਆਪੋ ਆਪਣੀ ਗ਼ਲਤੀ ਦੱਸੋ। ਪਹਿਲਾਂ ਮੈਂ ਦੱਸਦਾ ਹਾਂ। ਮੈਂ ਕਈ ਵਾਰ ਬੇਕਸੂਰ ਭੇਡਾਂ ਦਾ ਸ਼ਿਕਾਰ ਕੀਤਾ ਏ।",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "f00b084ed92c805c9b532b26ee26b928106e0387d01d2a23c18f651ea42a9d9f",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਦੀ ਗੱਲ ਅਜੇ ਮੁੱਕੀ ਵੀ ਨਹੀਂ ਸੀ ਕਿ ਲੂੰਬੜੀ ਅੱਗੇ ਆ ਗਈ। ਉਹਨੇ ਸਿਰ ਨਿਵਾਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "fece1e2f34634b39db66c85d8707356d6fd57dfe7d70b801273484974ef914c6",
+    "voice": "Kore",
+    "text": "ਮਹਾਰਾਜ ਤੁਹਾਡੀ ਕਾਹਦੀ ਗ਼ਲਤੀ? ਤੁਸੀਂ ਤਾਂ ਸਾਡੇ ਰਾਜੇ ਓ! ਤੁਹਾਨੂੰ ਭਲਾ ਕੌਣ ਦੋਸ਼ ਦੇ ਸਕਦਾ ਏ?",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "0af3c62cfa7e7ace9d6ebaf56eeb3655173a5e7e82f2b8cd323353a458b1ad0e",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਦੀ ਵਾਰੀ ਆਈ ਤਾਂ ਉਹਦੀਆਂ ਵੱਡੀਆਂ ਗ਼ਲਤੀਆਂ ਵੀ ਮਾਫ਼ ਹੋ ਗਈਆਂ। ਹੁਣ ਖੋਤਾ ਹੌਲੀ ਜਿਹੀ ਅੱਗੇ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "cf96254a1f1c468ee4edbd112cceddb7e22fc494a610ae77b20a104336cd4ab9",
+    "voice": "Charon",
+    "text": "ਇੱਕ ਦਿਨ ਮੈਨੂੰ ਬੜੀ ਭੁੱਖ ਲੱਗੀ ਸੀ। ਮੈਂ ਕਿਸੇ ਦੇ ਖੇਤ ਵਿੱਚੋਂ ਬਿਨਾਂ ਪੁੱਛਿਆਂ ਥੋੜ੍ਹਾ ਘਾਹ ਖਾ ਲਿਆ ਸੀ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "282ff50e3480abe1641fdd551925043648110ca26b856dfa1080e43a8771c105",
+    "voice": "Aoede",
+    "text": "ਸਾਰੇ ਇਕੱਠੇ ਰੌਲਾ ਪਾਉਣ ਲੱਗੇ। ਬਘਿਆੜ ਨੇ ਖੋਤੇ ਨੂੰ ਦੋਸ਼ੀ ਠਹਿਰਾ ਦਿੱਤਾ। ਖੋਤੇ ਦੀ ਗੱਲ ਸੁਣਨ ਲਈ ਕੋਈ ਤਿਆਰ ਨਹੀਂ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "b76ecc15aee9dc63e9b42d0f75d74a59e89449b42eeac20ab9c44ccadd205945",
+    "voice": "Charon",
+    "text": "ਮੇਰੀ ਇੱਕ ਬੁਰਕੀ ਦਾ ਏਨਾ ਵੱਡਾ ਦੋਸ਼? ਤੇ ਤਕੜਿਆਂ ਲਈ ਤੁਹਾਡਾ ਤਰਾਜੂ ਹੋਰ ਏ?",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "dc36cda4f752ef0a89145dfb6e7ae345369d3389a79174f598602514ff5dc3bf",
+    "voice": "Aoede",
+    "text": "ਕਿਸੇ ਕੋਲ ਸਬੂਤ ਨਹੀਂ ਸੀ ਕਿ ਬਿਮਾਰੀ ਖੋਤੇ ਕਰਕੇ ਫੈਲੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "6e5679ffecf0a6cb5d16ea50353fdd976a1947519a7f7bf9cce6570ea53728d7",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਇਨਸਾਫ਼ ਲਈ ਸਭ ਨੂੰ ਇੱਕੋ ਤੱਕੜੀ ਵਿੱਚ ਤੋਲੋ। ਤਕੜਿਆਂ ਦਾ ਦੋਸ਼ ਕਮਜ਼ੋਰ ਉੱਤੇ ਨਾ ਲਾਓ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

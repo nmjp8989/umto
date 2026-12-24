@@ -26,5 +26,61 @@
     "text": "ਪਹਿਲਾਂ ਤਾਂ ਤੂੰ ਮੈਨੂੰ ਨੇੜੇ ਨਹੀਂ ਸੀ ਆਉਣ ਦਿੰਦਾ। ਅੱਜ ਵੇਖਦਾ ਹਾਂ ਕਿਵੇਂ ਰੋਕਦਾ ਏਂ!",
     "speaker": "boar",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "3095d72715b6d12ff35a454486aacc09f7dd6e1b027773a4913b121f8f4c1522",
+    "voice": "Aoede",
+    "text": "ਸੂਰ ਦੰਦ ਵਿਖਾਉਂਦਾ ਸ਼ੇਰ ਵੱਲ ਦੌੜਿਆ। ਪਿੱਛੋਂ ਇੱਕ ਬਲਦ ਵੀ ਆ ਗਿਆ। ਉਹਨੇ ਮਿੱਟੀ ਵਿੱਚ ਜ਼ੋਰ ਨਾਲ ਖੁਰ ਮਾਰਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "0eb1f9ea3bc365389df1bdbfd0c844a69d05bd4c8ac03c544f7c59fdec06e4c8",
+    "voice": "Iapetus",
+    "text": "ਤੇਰੀ ਇੱਕ ਦਹਾੜ ਸੁਣ ਕੇ ਅਸੀਂ ਦੂਰ ਭੱਜਦੇ ਸਾਂ। ਅੱਜ ਤੇਰੀ ਆਵਾਜ਼ ਕਿੱਥੇ ਗਈ?",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "9011dc6c614ac0c55333d221306d0e75405a5d16cf702ee9809a7dfb967c8a64",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਖੋਤਾ ਵੀ ਉਹਨਾਂ ਕੋਲ ਆ ਖੜ੍ਹਾ ਹੋਇਆ। ਉਹਨੇ ਉੱਚੀ ਹੀਂਗ ਮਾਰੀ ਤੇ ਸ਼ੇਰ ਵੱਲ ਪਿਛਲੀਆਂ ਲੱਤਾਂ ਕਰ ਲਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "1bd84a4be27aeec6b9c6c7a05b62a08e9aa0118cddfc6ad08b0423f8432ad3ab",
+    "voice": "Charon",
+    "text": "ਜਦੋਂ ਸਾਰੇ ਆਪਣੀ ਬਹਾਦਰੀ ਵਿਖਾ ਰਹੇ ਨੇ ਤਾਂ ਮੈਂ ਕਿਉਂ ਪਿੱਛੇ ਰਹਾਂ? ਹਟੋ ਮੈਨੂੰ ਵੀ ਥਾਂ ਦਿਓ!",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "264acc85a5efc6b2413228730ceb449427e333b0580a35b635adb3ed1855436f",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਨੇ ਉੱਠਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਪਰ ਲੱਤਾਂ ਨੇ ਸਾਥ ਨਾ ਦਿੱਤਾ। ਖੋਤੇ ਦਾ ਚੁੱਕਿਆ ਖੁਰ ਰੁਕ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "e2addad1a4d62ae8d9669c72fba17cf33afac0e4ad3886c0dee73763d7f5c181",
+    "voice": "Charon",
+    "text": "ਇਹ ਤਾਂ ਖੜ੍ਹਾ ਵੀ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਹਨੂੰ ਮਾਰ ਕੇ ਮੈਂ ਕਾਹਦਾ ਬਹਾਦਰ ਬਣ ਜਾਵਾਂਗਾ?",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "9d3d38b841f7b0a4f5d12a117a28c38b814984447f0520d32d01667baa02d4cb",
+    "voice": "Aoede",
+    "text": "ਖੋਤਾ ਪਾਸੇ ਹੋਇਆ। ਬਾਕੀਆਂ ਨੇ ਵੀ ਸ਼ੇਰ ਨੂੰ ਛਾਂ ਵਿੱਚ ਆਰਾਮ ਕਰਨ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "45c0630ba391553b7309ee832567ad451b26b4966d8d15c11759e4deb788a8c6",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਬੇਸਹਾਰੇ ਉੱਤੇ ਵਾਰ ਕਰਨਾ ਕਾਇਰਤਾ ਹੈ। ਅਸਲੀ ਬਹਾਦਰੀ ਕਮਜ਼ੋਰ ਦਾ ਸਾਥ ਦੇਣਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }
