@@ -1,0 +1,9 @@
+{
+  "s1-1": {
+    "hash": "dd685cc2f5c280f229bd0d36e2526078b545fe234f676d7c980d4be0eaec2e5c",
+    "voice": "Aoede",
+    "text": "ਪਿੰਡ ਦੇ ਅਖੀਰਲੇ ਘਰ ਕੋਲ ਸਵੇਰ ਵੇਲੇ ਇੱਕ ਬਘਿਆੜ ਆਇਆ। ਅੰਦਰੋਂ ਇੱਕ ਬੱਚੇ ਦੇ ਰੋਣ ਦੀ ਆਵਾਜ਼ ਆ ਰਹੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

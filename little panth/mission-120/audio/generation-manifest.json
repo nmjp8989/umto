@@ -19,5 +19,68 @@
     "text": "ਲੇਲਾ ਮਾਂ ਨੂੰ ਆਵਾਜ਼ਾਂ ਮਾਰ ਰਿਹਾ ਸੀ। ਰੁੱਖਾਂ ਦੀ ਛਾਂ ਵਿੱਚ ਸੁੱਤੇ ਇੱਕ ਸ਼ੇਰ ਦੀ ਅੱਖ ਖੁੱਲ੍ਹ ਗਈ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "3f42c1ed3a90974ea0238c70b66a81569d14316e8fb752f5698728bbff67623c",
+    "voice": "Fenrir",
+    "text": "ਇਹ ਕਿਹੜਾ ਲੇਲਾ ਏ ਜਿਹੜਾ ਭੇਡਾਂ ਦਾ ਇੱਜੜ ਛੱਡ ਕੇ ਬਘਿਆੜ ਦੇ ਨਾਲ ਤੁਰਿਆ ਆਉਂਦਾ ਏ?",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "c8ad05d08f63337434362eae8110be5fed916b3f17a12768276aa61f1cb27904",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਪਗਡੰਡੀ ਉੱਤੇ ਆ ਖੜ੍ਹਾ ਹੋਇਆ। ਬਘਿਆੜ ਨੇ ਸੱਜੇ ਲੰਘਣਾ ਚਾਹਿਆ ਤਾਂ ਸ਼ੇਰ ਵੀ ਸੱਜੇ ਹੋ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "973164d86ce88ef75131ba480984d05a041d54cc485f757836a65ffe7e9942e7",
+    "voice": "Fenrir",
+    "text": "ਜ਼ਰਾ ਠਹਿਰ ਜਾ। ਇਹ ਲੇਲਾ ਇੱਥੇ ਹੀ ਛੱਡ ਦੇ ਤੇ ਤੂੰ ਆਪਣੇ ਰਾਹ ਤੁਰਿਆ ਜਾ।",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "882f7dbc21a09188fcbe4ce82f76ed6199fd1600f79dcbb0de87c6580279f32c",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੇ ਲੇਲਾ ਛੱਡਿਆ ਤੇ ਦੌੜ ਕੇ ਦੂਰ ਇੱਕ ਚੱਟਾਨ ਪਿੱਛੇ ਜਾ ਖੜ੍ਹਾ ਹੋਇਆ। ਉੱਥੋਂ ਉਹਦੀ ਹਿੰਮਤ ਵਧ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "3362ed4c307cd40f4e0b49dd4e592df112c9a307da1765c738b89e54a0e2fa45",
+    "voice": "Fenrir",
+    "text": "ਇਹ ਤਾਂ ਸਰਾਸਰ ਧੱਕਾ ਏ! ਤੂੰ ਮੇਰੀ ਚੀਜ਼ ਮੇਰੇ ਕੋਲੋਂ ਖੋਹ ਲਈ। ਇਹ ਕਿਹੜਾ ਇਨਸਾਫ਼ ਹੋਇਆ?",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "78ffe777c9a5b205d49aa656a1dea2cb353b47d06c870e6da4164caaf2d7e63a",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਨੇ ਮੁੜ ਕੇ ਉਹਦੇ ਵੱਲ ਤੱਕਿਆ। ਲੇਲਾ ਹੌਲੀ ਹੌਲੀ ਵਾੜ ਵਾਲੇ ਰਾਹ ਵੱਲ ਖਿਸਕਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "f635f28fb54a48b1e9efbabf35d5322f5578886c6723db10a21f5926e812d357",
+    "voice": "Fenrir",
+    "text": "ਤੇਰੀ ਚੀਜ਼? ਤੂੰ ਇਹਨੂੰ ਖ਼ਰੀਦਿਆ ਸੀ ਜਾਂ ਚਰਵਾਹੇ ਨੇ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਤੈਨੂੰ ਤੋਹਫ਼ੇ ਵਿੱਚ ਦਿੱਤਾ ਸੀ?",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "c6c330c9b3f842550cac6c4ae9114ac6615bf7ad34148ec9a5f570fbc236a564",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਚੁੱਪ ਹੋ ਗਿਆ। ਲੇਲਾ ਮਾਂ ਕੋਲ ਮੁੜ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "ec7f38df9cf63dab50f074dbeff3be54860014043fe9b8d57e6637211af47578",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਬੇਈਮਾਨੀ ਨਾਲ ਹਾਸਲ ਕੀਤੀ ਚੀਜ਼ ਉੱਤੇ ਆਪਣਾ ਹੱਕ ਨਹੀਂ ਜਤਾ ਸਕਦੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

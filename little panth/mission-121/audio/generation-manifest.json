@@ -12,5 +12,75 @@
     "text": "ਜੇ ਕਿਤੇ ਔਖੀ ਥਾਂ ਆ ਗਈ ਤਾਂ ਮੈਨੂੰ ਦੱਸ ਦੇਵੀਂ। ਮੈਂ ਤੇਰੇ ਪੈਰਾਂ ਦੇ ਨਿਸ਼ਾਨ ਵੇਖ ਕੇ ਤੁਰਾਂਗਾ।",
     "speaker": "donkey",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "b3e2ef7630d82cd9af779bab8da81a5adc164103fcc39080943219f8d6700a2c",
+    "voice": "Aoede",
+    "text": "ਕੁਝ ਦੂਰ ਗਏ ਤਾਂ ਸਾਹਮਣੇ ਸ਼ੇਰ ਦਿਸਿਆ। ਖੋਤੇ ਦੇ ਕੰਨ ਖੜ੍ਹੇ ਹੋ ਗਏ। ਲੂੰਬੜੀ ਉਹਨੂੰ ਉੱਥੇ ਹੀ ਰੁਕਣ ਲਈ ਆਖ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "fb0159edd02351468c45706d3a39d22fcf75102ac3350161a7b88fbb2a02cafa",
+    "voice": "Kore",
+    "text": "ਤੂੰ ਰਤਾ ਵੀ ਨਾ ਘਬਰਾਈਂ। ਮੈਂ ਹੁਣੇ ਸ਼ੇਰ ਨਾਲ ਗੱਲ ਕਰ ਕੇ ਕੋਈ ਰਾਹ ਲੱਭਦੀ ਹਾਂ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "d6a4637afbf40750e7fd1df125a733d09e57a9a2fba9dee91c4fcd5f3b55b567",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਕੋਲ ਪਹੁੰਚ ਕੇ ਲੂੰਬੜੀ ਨੇ ਪਿੱਛੇ ਵੇਖਿਆ। ਉਹਨੇ ਹੌਲੀ ਜਿਹੀ ਆਪਣੀ ਸ਼ਰਤ ਦੱਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "9028ab45d0483cb1a41dc67da0db86617e6bba726add67c955f9f19e34a3488e",
+    "voice": "Kore",
+    "text": "ਜੇ ਤੁਸੀਂ ਮੈਨੂੰ ਜਾਣ ਦਿਓ ਤਾਂ ਮੈਂ ਆਪਣੇ ਸਾਥੀ ਨੂੰ ਅਜਿਹੀ ਥਾਂ ਲੈ ਜਾਵਾਂਗੀ ਜਿੱਥੋਂ ਉਹ ਭੱਜ ਨਹੀਂ ਸਕੇਗਾ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "33f93c1bd9eaf35925cef3cef1afcc738ab3b9da31305177d953c13613e367ae",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜੀ ਮੁੜੀ ਤੇ ਖੋਤੇ ਨੂੰ ਪੱਤਿਆਂ ਵਾਲੇ ਰਸਤੇ ਪਾ ਦਿੱਤਾ। ਪੱਤਿਆਂ ਹੇਠਾਂ ਡੂੰਘਾ ਟੋਆ ਸੀ। ਖੋਤਾ ਧੜੰਮ ਕਰ ਕੇ ਡਿੱਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "01738e5797cf35ab07f2d91d9bcdcf11e16a9bb8167e1c23914dd7cd1b1be64e",
+    "voice": "Charon",
+    "text": "ਮਿੱਤਰਾ ਮੈਨੂੰ ਬਾਹਰ ਕੱਢ! ਤੈਨੂੰ ਤਾਂ ਪਤਾ ਸੀ ਕਿ ਇੱਥੇ ਟੋਆ ਏ। ਫੇਰ ਮੈਨੂੰ ਇੱਧਰ ਕਿਉਂ ਲਿਆਂਦਾ?",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "79c84b6fae1c4ff40d9273a98ccb64c4aba5145a3184df7c53bdaefb975c753d",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜੀ ਤੁਰਨ ਲੱਗੀ ਤਾਂ ਸ਼ੇਰ ਨੇ ਉਹਦਾ ਵੀ ਰਾਹ ਰੋਕ ਲਿਆ। ਹੁਣ ਲੂੰਬੜੀ ਦੇ ਪੈਰ ਕੰਬਣ ਲੱਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "814ec00d8d651fba3e32fd8b43885c3c83a282039f43e369cf546049f3cfb00b",
+    "voice": "Fenrir",
+    "text": "ਜਦੋਂ ਤੂੰ ਆਪਣੇ ਦੋਸਤ ਨਾਲ ਕੀਤਾ ਵਾਅਦਾ ਤੋੜ ਸਕਦੀ ਏਂ ਤਾਂ ਮੈਥੋਂ ਕੀ ਆਸ ਰੱਖਦੀ ਏਂ?",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "26317453a0f2111a6030a447d8190d76d3d975dc5a5ac43b26d0c05e1947264e",
+    "voice": "Aoede",
+    "text": "ਲੂੰਬੜੀ ਆਪਣੀ ਜਾਨ ਬਚਾਉਣ ਲਈ ਭੱਜੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "2b92bf68d674d537861758514ad88db01332ac7bff0fccd4008c572270e07a22",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਸਾਥੀ ਨਾਲ ਦਗ਼ਾ ਕਰਨ ਵਾਲੇ ਨੂੰ ਆਪ ਵੀ ਧੋਖਾ ਮਿਲ ਸਕਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

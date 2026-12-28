@@ -12,5 +12,75 @@
     "text": "ਆਹ ਤਾਂ ਮੈਨੂੰ ਸਵੇਰ ਦਾ ਲੱਭਦਾ ਫਿਰਦਾ ਖਾਣਾ ਮਿਲ ਗਿਆ! ਹੁਣ ਮੈਂ ਹੋਰ ਕਿਤੇ ਨਹੀਂ ਜਾਣਾ।",
     "speaker": "bear",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "6bfdb243d3bea7978c8468397f348de6947d4d623f01c704a7239d02154fe3dd",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਪਾਸੇ ਰਿੱਛ ਸੀ ਤੇ ਦੂਜੇ ਪਾਸੇ ਸ਼ੇਰ। ਦੋਵੇਂ ਇੱਕੋ ਵੇਲੇ ਮੇਮਣੇ ਕੋਲ ਪਹੁੰਚੇ। ਦੋਹਾਂ ਨੇ ਅੱਗੇ ਪੰਜਾ ਰੱਖ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "25e896222e9816c717c9ea60f125df637f07a29628459f69ac8977a1bec18637",
+    "voice": "Fenrir",
+    "text": "ਪਹਿਲਾਂ ਮੈਂ ਇਹਦੀ ਆਵਾਜ਼ ਸੁਣੀ ਸੀ। ਮੇਰਾ ਹਿੱਸਾ ਮੈਨੂੰ ਲੈਣ ਦੇ ਤੇ ਤੂੰ ਜੰਗਲ ਵੱਲ ਮੁੜ ਜਾ!",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "bf86ad0c1bbd2442a0e802b75a520aa1a8f2f5ce050944cdfc54f0f4a71950e2",
+    "voice": "Aoede",
+    "text": "ਰਿੱਛ ਮੰਨਿਆ ਨਹੀਂ। ਦੋਵੇਂ ਇੱਕ ਦੂਜੇ ਨੂੰ ਪਿੱਛੇ ਧੱਕਣ ਲੱਗੇ। ਸੁੱਕੀ ਧਰਤੀ ਤੋਂ ਧੂੜ ਉੱਡ ਕੇ ਅਸਮਾਨ ਵੱਲ ਚੜ੍ਹੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "daa5b40ef876e8da9faff1f421d52bde95e8e53b62ead8d1b6fdce064a434450",
+    "voice": "Orus",
+    "text": "ਤੂੰ ਆਪਣੇ ਆਪ ਨੂੰ ਬੜਾ ਤਾਕਤਵਰ ਸਮਝਦਾ ਏਂ। ਅੱਜ ਵੇਖਦੇ ਹਾਂ ਪਹਿਲਾਂ ਕਿਹੜਾ ਥੱਕਦਾ ਏ!",
+    "speaker": "bear",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "4c1402983aefa79b05d01f63ad910f5cbf41f86051ce8b519f32900439c102ff",
+    "voice": "Aoede",
+    "text": "ਦੁਪਹਿਰ ਹੋ ਗਈ। ਹੁਣ ਨਾ ਸ਼ੇਰ ਕੋਲ ਉੱਠਣ ਦਾ ਜ਼ੋਰ ਸੀ ਤੇ ਨਾ ਰਿੱਛ ਕੋਲ ਪੰਜਾ ਚੁੱਕਣ ਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "4a2eeda44a40d095d85e27362ff5e479fbc57e04421c233e7fc7ad95f7790a51",
+    "voice": "Fenrir",
+    "text": "ਰਤਾ ਸਾਹ ਤਾਂ ਲੈ ਲੈਣ ਦੇ। ਮੇਰੇ ਤੋਂ ਤਾਂ ਆਪਣੀ ਪੂਛ ਵੀ ਨਹੀਂ ਹਿਲਾਈ ਜਾਂਦੀ।",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "e18d892c7b38f840adb8281534b9ad43073f8ff59f554b03fa232d9dbcf5d11d",
+    "voice": "Aoede",
+    "text": "ਝਾੜੀ ਪਿੱਛੋਂ ਲੂੰਬੜੀ ਆਈ। ਉਹ ਆਰਾਮ ਨਾਲ ਦੋਹਾਂ ਵਿਚਕਾਰੋਂ ਲੰਘੀ ਤੇ ਮੇਮਣੇ ਨੂੰ ਆਪਣੇ ਨਾਲ ਲੈ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "7ec41378e482ac3d1623cf448786cdfdf51584fd1de50be051a817cadd94daca",
+    "voice": "Kore",
+    "text": "ਤੁਸੀਂ ਪਹਿਲਾਂ ਆਪਣਾ ਫ਼ੈਸਲਾ ਕਰ ਲਓ। ਓਨੀ ਦੇਰ ਮੈਂ ਇਸ ਨਿੱਕੇ ਜਿਹੇ ਮਹਿਮਾਨ ਨੂੰ ਲੈ ਜਾਂਦੀ ਹਾਂ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "96e3964fbb64f01c3c429d590342695abb23d1df814a1f39adb5d86580d94c21",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਖਾਲੀ ਥਾਂ ਵੱਲ ਵੇਖਦੇ ਰਹਿ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "8399b7788d082f47d2bcdee6600dad4a560abf57f974bf4b5c10865e63ecb751",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਆਪਸ ਵਿੱਚ ਲੜਦੇ ਰਹੋਗੇ ਤਾਂ ਤੁਹਾਡੀ ਮਿਹਨਤ ਦਾ ਲਾਭ ਕੋਈ ਹੋਰ ਲੈ ਜਾਵੇਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

@@ -33,5 +33,54 @@
     "text": "ਲੇਲੇ ਨੇ ਪੱਤੇ ਵੱਲ ਵੇਖਿਆ। ਪਾਣੀ ਬਘਿਆੜ ਵਾਲੇ ਪਾਸਿਓਂ ਆ ਰਿਹਾ ਸੀ ਤੇ ਹੇਠਾਂ ਖੇਤਾਂ ਵੱਲ ਜਾ ਰਿਹਾ ਸੀ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "dc93bf9cebf72c42a4dfc4eaec0cd09fb89fb96631073a2521c7cce5dde59263",
+    "voice": "Leda",
+    "text": "ਜੀ ਤੁਸੀਂ ਤਾਂ ਮੇਰੇ ਤੋਂ ਉੱਪਰ ਖੜ੍ਹੇ ਹੋ। ਮੇਰੇ ਪੈਰਾਂ ਦੀ ਮਿੱਟੀ ਉਲਟੀ ਧਾਰ ਕਿਵੇਂ ਚੜ੍ਹ ਸਕਦੀ ਏ?",
+    "speaker": "lamb",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "9d04312864e48dcdc7dfeddd8b1b5a082ed9efde2d87caa9b3f00ca784b529b0",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੇ ਵੇਖਿਆ ਕਿ ਗੱਲ ਨਹੀਂ ਬਣੀ। ਉਹ ਕਿਨਾਰੇ ਉੱਤੇ ਕੁਝ ਕਦਮ ਹੋਰ ਅੱਗੇ ਆਇਆ ਤੇ ਘੁਰਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "b6c2398c622000620fe2dea754258723e12ede447949eeef8410adb929240288",
+    "voice": "Fenrir",
+    "text": "ਚੰਗਾ ਫੇਰ ਮੈਨੂੰ ਇਹ ਦੱਸ। ਪਿਛਲੇ ਸਾਲ ਤੂੰ ਇਸੇ ਥਾਂ ਖਲੋ ਕੇ ਮੈਨੂੰ ਮੰਦੇ ਬੋਲ ਕਿਉਂ ਬੋਲੇ ਸਨ?",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "8c9f255ee875cbe1ba92b17c076cd9ddcaa58c061e722af47d3d92c78b4ce9db",
+    "voice": "Aoede",
+    "text": "ਲੇਲੇ ਨੇ ਕੰਬਦੀ ਆਵਾਜ਼ ਵਿੱਚ ਆਪਣੀ ਉਮਰ ਦੱਸੀ। ਉਹਨੂੰ ਤਾਂ ਜੰਮੇ ਨੂੰ ਅਜੇ ਛੇ ਮਹੀਨੇ ਵੀ ਨਹੀਂ ਸਨ ਹੋਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "cd95c515f9a1964a8832e6269ef4543edc532510950b1f2659e1fe1ca39c5d3a",
+    "voice": "Fenrir",
+    "text": "ਤੂੰ ਨਹੀਂ ਤਾਂ ਤੇਰਾ ਕੋਈ ਭਰਾ ਹੋਵੇਗਾ। ਮੈਨੂੰ ਹੁਣ ਹੋਰ ਕੁਝ ਨਹੀਂ ਸੁਣਨਾ!",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "ad56d495ef6ee21fec0cbc8c6ff453348c40fcf42cfaa7f741ba2b55df9aa62c",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਝਪਟਿਆ ਤੇ ਲੇਲਾ ਇੱਜੜ ਵੱਲ ਭੱਜਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "48fbd24cc4d5c47747a37cf1c3136eb2350bda2b150eab6b73f0c5f1f3800756",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਜਿਹੜਾ ਧੱਕਾ ਕਰਨਾ ਚਾਹੇ ਉਹ ਸੱਚ ਸੁਣ ਕੇ ਵੀ ਬਹਾਨੇ ਲੱਭ ਲੈਂਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

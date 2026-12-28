@@ -1,0 +1,9 @@
+{
+  "s1-1": {
+    "hash": "68a15dc6a4b79d90bd1563632a9ded6ec9cab0545761ba096997af0d5b6c8dfd",
+    "voice": "Aoede",
+    "text": "ਸਰਦੀਆਂ ਦੀ ਸ਼ਾਮ ਸੀ। ਜੰਗਲ ਵਿੱਚ ਬਰਫ਼ ਪੈਣ ਲੱਗੀ। ਇੱਕ ਰਾਹੀ ਨੂੰ ਟਾਹਣੀਆਂ ਹੇਠਾਂ ਸਿੰਗਾਂ ਵਾਲਾ ਵਣਵਾਸੀ ਮਿਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

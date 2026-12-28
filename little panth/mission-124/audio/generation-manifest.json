@@ -1,0 +1,44 @@
+{
+  "s1-1": {
+    "hash": "349fd5e6d6218c5e681c3bd93c22c2d17c9982e1d7c989ec6ad546d8f2c6c07e",
+    "voice": "Aoede",
+    "text": "ਹਾੜ੍ਹ ਦੀ ਦੁਪਹਿਰ ਸੀ। ਦੋ ਰਾਹੀ ਲੰਮੀ ਸੜਕ ਉੱਤੇ ਤੁਰੇ ਜਾ ਰਹੇ ਸਨ। ਧੁੱਪ ਨਾਲ ਮਿੱਟੀ ਵੀ ਤਪ ਰਹੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "19da1eeffdc4439ae6cee307af068bea2ef1fb2609e4d994ffc6d7965c0b0fdd",
+    "voice": "Algieba",
+    "text": "ਮੇਰੀ ਜੁੱਤੀ ਵਿੱਚੋਂ ਵੀ ਸੇਕ ਲੰਘਦਾ ਏ। ",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "2056be187f5edd13fd9057427d1773f1a2c317b3a84ecbc388dc14d1e4093662",
+    "voice": "Aoede",
+    "text": "ਮੋੜ ਮੁੜਦਿਆਂ ਹੀ ਚਿਨਾਰ ਦਾ ਇੱਕ ਵੱਡਾ ਰੁੱਖ ਦਿਸਿਆ। ਉਹਦੀਆਂ ਸੰਘਣੀਆਂ ਟਾਹਣੀਆਂ ਨੇ ਅੱਧਾ ਰਾਹ ਛਾਂ ਨਾਲ ਢਕਿਆ ਹੋਇਆ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "699cadfa7ff73df189482c9c2c56c66011ae43dfed5b1ccef093ba4bb92f5ce2",
+    "voice": "Iapetus",
+    "text": "ਆ ਜਾ! ਆਪਣੀ ਗੱਠੜੀ ਇੱਥੇ ਰੱਖ ਦੇ। ਵੇਖੀਂ ਧੁੱਪ ਵਿੱਚੋਂ ਛਾਂ ਵਿੱਚ ਪੈਰ ਰੱਖਦਿਆਂ ਹੀ ਕਿੰਨਾ ਫ਼ਰਕ ਪੈਂਦਾ ਏ।",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "2f37933cf858119717fef745659c0da843208191c46425393d952c22e516232a",
+    "voice": "Aoede",
+    "text": "ਦੋਹਾਂ ਨੇ ਰੁੱਖ ਹੇਠਾਂ ਸਾਹ ਲਿਆ। ਹਵਾ ਚੱਲੀ ਤਾਂ ਚੌੜੇ ਪੱਤੇ ਪੱਖਿਆਂ ਵਾਂਗ ਝੁੱਲਣ ਲੱਗੇ। ਇੱਕ ਰਾਹੀ ਉੱਪਰ ਤੱਕਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "be14f68e4dc4957ceead15d6a3dfbf46a21fc42046cd8c83c3cab746b84bcb4c",
+    "voice": "Algieba",
+    "text": "ਏਨਾ ਵੱਡਾ ਰੁੱਖ ਏ। ਕਿਤੇ ਕੋਈ ਅੰਬ ਕੋਈ ਬੇਰ ਕੋਈ ਖਾਣ ਵਾਲਾ ਫਲ ਤਾਂ ਲੱਭਦਾ ਹੀ ਨਹੀਂ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

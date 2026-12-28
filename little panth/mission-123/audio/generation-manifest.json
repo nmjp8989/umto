@@ -1,0 +1,37 @@
+{
+  "s1-1": {
+    "hash": "948b15dc6b81220046d996f64259c6662553717c8b8bbe4fe4dea2fdd62fde32",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ, ਬਘਿਆੜ, ਗਿੱਦੜ ਤੇ ਲੂੰਬੜੀ ਖਾਣਾ ਲੱਭਣ ਲਈ ਇਕੱਠੇ ਨਿਕਲੇ। ਤੁਰਨ ਤੋਂ ਪਹਿਲਾਂ ਸਾਰਿਆਂ ਨੇ ਇੱਕ ਗੱਲ ਪੱਕੀ ਕਰ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "a11f670def9eb1b6f04fdbed1689f137c7fb04655ba7988081cec780f067f7af",
+    "voice": "Kore",
+    "text": "ਅੱਜ ਜਿਹਨੂੰ ਵੀ ਕੁਝ ਮਿਲਿਆ ਉਹ ਬਾਕੀਆਂ ਨੂੰ ਆਵਾਜ਼ ਮਾਰੇਗਾ। ਆਪਾਂ ਚਾਰੇ ਬਰਾਬਰ ਵੰਡ ਕੇ ਖਾਵਾਂਗੇ।",
+    "speaker": "fox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "632274ffb126f1e69830286c345b8e8ad80589c275acf0205de410da1497fc15",
+    "voice": "Aoede",
+    "text": "ਬਘਿਆੜ ਨੂੰ ਸ਼ਿਕਾਰ ਮਿਲਿਆ। ਉਹਨੇ ਵਾਅਦੇ ਮੁਤਾਬਕ ਸਾਥੀਆਂ ਨੂੰ ਸੱਦਿਆ। ਸ਼ੇਰ ਅੱਗੇ ਆਇਆ ਤੇ ਵੰਡ ਕਰਨ ਬੈਠ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "4ffd2f1214e9c47adce87edd7364844a457ffb971de5bf373eadfe90c4cc9b4d",
+    "voice": "Fenrir",
+    "text": "ਇੱਕ ਮੈਂ ਤਿੰਨ ਤੁਸੀਂ। ਆਹ ਚਾਰ ਪੱਤੇ ਵਿਛਾ ਲਏ ਨੇ। ਵੇਖ ਲਓ ਮੈਂ ਚਾਰੇ ਹਿੱਸੇ ਬਰਾਬਰ ਰੱਖੇ ਨੇ।",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "5c18be8cca324873567778a9b2d27aa6aa216157b5f7b2d7e830eaf6790780fa",
+    "voice": "Aoede",
+    "text": "ਗਿੱਦੜ ਨੇ ਆਪਣਾ ਪੱਤਾ ਚੁੱਕਣ ਲਈ ਪੰਜਾ ਵਧਾਇਆ। ਸ਼ੇਰ ਨੇ ਪਹਿਲਾ ਪੱਤਾ ਖਿੱਚ ਕੇ ਆਪਣੇ ਅੱਗੇ ਕਰ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
