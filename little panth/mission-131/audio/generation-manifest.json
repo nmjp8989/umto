@@ -19,5 +19,54 @@
     "text": "ਗੱਡੇ ਦੇ ਦੋਵੇਂ ਪਹੀਏ ਘੁੰਮ ਰਹੇ ਸਨ। ਹਰ ਗੇੜ ਨਾਲ ਧੁਰੇ ਕੋਲੋਂ ਚੀਂ ਚੀਂ ਦੀ ਆਵਾਜ਼ ਆਉਣ ਲੱਗ ਪਈ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "aba77706d9a092731ada88684ff661715af3b52d33a346720b0b7abcdbc78106",
+    "voice": "Puck",
+    "text": "ਹਾਏ ਮੇਰੀ ਕਮਰ! ਮੈਂ ਸਵੇਰ ਦਾ ਘੁੰਮਦਾ ਪਿਆ ਹਾਂ। ਕੋਈ ਮੇਰੀ ਵੀ ਤਾਂ ਗੱਲ ਸੁਣ ਲਵੇ!",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "51e3941d772507fc070917dc4b0ce40ab2551c306cf27c0accbab5ddac3d4776",
+    "voice": "Aoede",
+    "text": "ਰਾਹ ਵਿੱਚ ਖੱਡਾ ਆਇਆ। ਬਲਦਾਂ ਨੇ ਧੌਣਾਂ ਝੁਕਾ ਕੇ ਜ਼ੋਰ ਲਾਇਆ। ਪਹੀਆ ਖੱਡੇ ਵਿੱਚੋਂ ਨਿਕਲਿਆ ਤਾਂ ਹੋਰ ਉੱਚੀ ਆਵਾਜ਼ ਕਰਨ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "a19b459ee3e59b76fda100a99a4ca3e69b57100f333eb45e6f38e5013b20e0d9",
+    "voice": "Puck",
+    "text": "ਆਹ ਵੇਖੋ ਮੇਰੇ ਨਾਲ ਕੀ ਹੋਇਆ! ਪਹਿਲਾਂ ਥੱਲੇ ਡਿੱਗਿਆ ਫੇਰ ਉੱਪਰ ਚੜ੍ਹਿਆ। ਸਾਰੀ ਮੁਸੀਬਤ ਮੇਰੇ ਸਿਰ ਏ!",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "93e2ef0e9025303509d31fd1566875e681684941f4a2bbcd325d0c9d3e8c3511",
+    "voice": "Aoede",
+    "text": "ਬਲਦਾਂ ਦੇ ਮੱਥਿਆਂ ਉੱਤੇ ਪਸੀਨਾ ਚਮਕਣ ਲੱਗਾ। ਉਹਨਾਂ ਨੇ ਫੇਰ ਵੀ ਗੱਡਾ ਰੁਕਣ ਨਾ ਦਿੱਤਾ। ਇੱਕ ਬਲਦ ਨੇ ਕੰਨ ਹਿਲਾਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "a78ae9414d35a97a284bdd05afa5dc2efab055b616a016a43efa489752fd3bc0",
+    "voice": "Orus",
+    "text": "ਸਵੇਰ ਤੋਂ ਰੌਲਾ ਸੁਣਦੇ ਆ ਰਹੇ ਹਾਂ। ਤੈਨੂੰ ਪਤਾ ਵੀ ਏ ਕਿ ਇਹ ਸਾਰਾ ਭਾਰ ਖਿੱਚਦਾ ਕੌਣ ਏ?",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "4e5da93f30dcb2a3a023e1606ca4fa73edebe1afd2ce2fc56cb4df4e8bdd2e1e",
+    "voice": "Aoede",
+    "text": "ਪਹੀਏ ਨੇ ਅੱਗੇ ਤੱਕਿਆ। ਬਲਦਾਂ ਦੇ ਖੁਰ ਮਿੱਟੀ ਵਿੱਚ ਡੂੰਘੇ ਨਿਸ਼ਾਨ ਛੱਡ ਰਹੇ ਸਨ। ਪੰਜਾਲੀ ਮੋਢਿਆਂ ਉੱਤੇ ਕੱਸੀ ਹੋਈ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "e8dcc8addf6ff1c072aa12c3a857e2affb5d8fa3a0162cfeae24ebe3f4c72bdb",
+    "voice": "Iapetus",
+    "text": "ਤੂੰ ਸਾਡੀਆਂ ਆਵਾਜ਼ਾਂ ਨਹੀਂ ਸੁਣੀਆਂ ਤਾਂ ਕੀ ਹੋਇਆ? ਸਾਡੀ ਮਿਹਨਤ ਤਾਂ ਵੇਖ ਸਕਦਾ ਏਂ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-tts"
   }
 }

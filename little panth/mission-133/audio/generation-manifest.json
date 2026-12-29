@@ -1,0 +1,30 @@
+{
+  "s1-1": {
+    "hash": "ac11a7c8862fe7dca32b188d702e187d5986419694da0aa57a5f91d135ee0a5b",
+    "voice": "Aoede",
+    "text": "ਖੇਤ ਦੀ ਵਾੜ ਹੇਠੋਂ ਇੱਕ ਸੂਰ ਲੰਘ ਆਇਆ। ਅੰਦਰ ਨਰਮ ਘਾਹ ਸੀ। ਭੇਡਾਂ ਦਾ ਇੱਜੜ ਚੁੱਪਚਾਪ ਘਾਹ ਚਰ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "0b5ffe9cb91582c7c78e3d3023440b45bd48e0e91bc8831677cf8d8067f73343",
+    "voice": "Puck",
+    "text": "ਆਹ ਥਾਂ ਤਾਂ ਬੜੀ ਠੰਢੀ ਏ। ਮੈਂ ਵੀ ਰਤਾ ਇੱਥੇ ਮਿੱਟੀ ਵਿੱਚ ਲੇਟ ਕੇ ਆਰਾਮ ਕਰ ਲਵਾਂ।",
+    "speaker": "friend-mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "62cd1fdac5decdcf561ffeed347c3d130cde803ffa356da60e1677d09241f2ba",
+    "voice": "Aoede",
+    "text": "ਦੁਪਹਿਰ ਨੂੰ ਚਰਵਾਹਾ ਭੇਡਾਂ ਗਿਣਨ ਆਇਆ। ਚਿੱਟੀ ਉੱਨ ਵਿਚਕਾਰ ਇੱਕ ਗੁਲਾਬੀ ਪਿੱਠ ਵੇਖ ਕੇ ਉਹ ਰੁਕ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "ae99d85ca20d59dc35a1f2390e88168e7eb14f63a04a36d9dfd1b00fe67f9857",
+    "voice": "Fenrir",
+    "text": "ਆਹ ਮਹਿਮਾਨ ਕਿੱਥੋਂ ਆ ਗਿਆ? ਤੈਨੂੰ ਤਾਂ ਸਵੇਰੇ ਮੈਂ ਪਿੰਡ ਦੇ ਦੂਜੇ ਪਾਸੇ ਵੇਖਿਆ ਸੀ। ਚੱਲ ਮੇਰੇ ਨਾਲ!",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

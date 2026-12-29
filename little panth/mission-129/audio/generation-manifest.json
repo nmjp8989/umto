@@ -12,5 +12,26 @@
     "text": "ਹੌਲੀ ਚੱਲੀਂ ਮੇਰੇ ਸੋਹਣੇ ਘੋੜਿਆ। ਬੱਸ ਇਹ ਪਾਣੀ ਵਾਲਾ ਟੋਇਆ ਲੰਘ ਲਈਏ ਫੇਰ ਪੱਕੀ ਸੜਕ ਆ ਜਾਵੇਗੀ।",
     "speaker": "harpreet",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "293459dd1f47939e62f482f07a9168cf3d22cc808edfeb1a3bcb4b82caf9372a",
+    "voice": "Aoede",
+    "text": "ਗੱਡੀ ਦਾ ਇੱਕ ਪਹੀਆ ਡੂੰਘੀ ਲੀਹ ਵਿੱਚ ਉੱਤਰ ਗਿਆ। ਘੋੜੇ ਨੇ ਜ਼ੋਰ ਲਾਇਆ ਪਰ ਪਹੀਆ ਹੋਰ ਹੇਠਾਂ ਧਸ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "0a1be7451a63c29f48fd1aebc3691e8e8a1ee27100c864ed65deca89438fb588",
+    "voice": "Algieba",
+    "text": "ਹਾਏ ਮੇਰੀ ਕਿਸਮਤ! ਅੱਜ ਹੀ ਮੰਡੀ ਜਾਣਾ ਸੀ ਤੇ ਅੱਜ ਹੀ ਗੱਡੀ ਇੱਥੇ ਆ ਕੇ ਫਸ ਗਈ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "0111693380509f7201f7d42979775def32eef8ec33041da55d16f8b9d4f4a776",
+    "voice": "Aoede",
+    "text": "ਗੱਡੀਵਾਨ ਹੇਠਾਂ ਉਤਰਿਆ। ਉਹਨੇ ਬਾਹਾਂ ਉੱਪਰ ਚੁੱਕੀਆਂ ਤੇ ਪੁਰਾਣੀਆਂ ਕਹਾਣੀਆਂ ਦੇ ਬਲਵਾਨ ਹਰਕਿਊਲੀਸ ਨੂੰ ਆਵਾਜ਼ ਮਾਰਨ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

@@ -54,5 +54,33 @@
     "text": "ਅੱਜ ਮੈਨੂੰ ਪਾਣੀ ਵਿੱਚ ਛੱਡ ਦਿਓ। ਅਗਲੇ ਸਾਲ ਫੜਿਓ। ਉਦੋਂ ਮੈਂ ਤੁਹਾਡੀ ਸਾਰੀ ਟੋਕਰੀ ਭਰ ਦਿਆਂਗੀ।",
     "speaker": "gnat",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "69b76e0f1bf2c8a665b42a3b5707820d93d1786e0264f579cd5814054a8df897",
+    "voice": "Aoede",
+    "text": "ਮਛੇਰੇ ਨੇ ਨਦੀ ਦੀ ਚੌੜਾਈ ਵੇਖੀ। ਦੂਰ ਤੱਕ ਪਾਣੀ ਹੀ ਪਾਣੀ ਸੀ। ਉਹਨੇ ਆਪਣੀ ਨਿੱਕੀ ਜਿਹੀ ਕੁੰਡੀ ਵੇਖੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "b9eee488e773334d41123336acbe27833936160ea49f1db37708ad812073511b",
+    "voice": "Algieba",
+    "text": "ਅਗਲੇ ਸਾਲ ਤੂੰ ਕਿੱਥੇ ਹੋਵੇਂਗੀ? ਏਨੀ ਵੱਡੀ ਨਦੀ ਵਿੱਚ ਤੈਨੂੰ ਦੁਬਾਰਾ ਕਿਵੇਂ ਲੱਭਾਂਗਾ?",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "91cefd4d97683eb0c38d8c1e3db292c852a78045c94d153d7d33bb343b06a181",
+    "voice": "Aoede",
+    "text": "ਉਹਨੇ ਆਪਣੀ ਨਿੱਕੀ ਜਿਹੀ ਕਮਾਈ ਟੋਕਰੀ ਵਿੱਚ ਰੱਖ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "204c169907f27488b10cfb9bd94a687470f379858ebdbd2fa616cb4cab8a3c7e",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਅੱਜ ਦਾ ਪੱਕਾ ਲਾਭ ਕੱਲ੍ਹ ਦੇ ਅਣਜਾਣ ਵਾਅਦੇ ਨਾਲੋਂ ਚੰਗਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

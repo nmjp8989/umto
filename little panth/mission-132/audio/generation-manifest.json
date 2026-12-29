@@ -1,0 +1,51 @@
+{
+  "s1-1": {
+    "hash": "081bc909db8a452f24f45cff4a6b24a975af9fff8c9b10408c966fd0e32eadc5",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਲਮਢੀਂਗ ਨਦੀ ਕਿਨਾਰੇ ਛੋਟੇ ਕੀੜੇ ਲੱਭ ਰਿਹਾ ਸੀ। ਉੱਪਰੋਂ ਲੰਘਦੀਆਂ ਦੋ ਕੂੰਜਾਂ ਨੇ ਉਹਨੂੰ ਆਵਾਜ਼ ਮਾਰ ਕੇ ਕੋਲ ਬੁਲਾਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "37a7c6b027e62d7eec4499deb0fa7d4e63814706774659492cfda6e6ebdd75bf",
+    "voice": "Iapetus",
+    "text": "ਅੱਜ ਸਾਡੇ ਨਾਲ ਚੱਲ। ਔਹ ਪੈਲੀ ਵਿੱਚ ਐਨਾ ਦਾਣਾ ਪਿਆ ਏ ਕਿ ਸਾਰਾ ਦਿਨ ਭਾਲਣਾ ਨਹੀਂ ਪਵੇਗਾ।",
+    "speaker": "heron",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "be89fec57b814c3deda082ce6eb44616cb245b6180141142a14c8da255ad9050",
+    "voice": "Aoede",
+    "text": "ਲਮਢੀਂਗ ਉਹਨਾਂ ਨਾਲ ਤੁਰ ਪਿਆ। ਕਿਸਾਨ ਨੇ ਉਸੇ ਸਵੇਰ ਬੀਜ ਪਾਏ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "5f561208f398ccdcdcc2e28ad167a3d46df821c013bdd4e1eca4253f76dfc2c7",
+    "voice": "Charon",
+    "text": "ਇਹ ਤਾਂ ਕਿਸੇ ਦੀ ਬੀਜੀ ਹੋਈ ਕਣਕ ਏ। ਮੈਂ ਕੀੜੇ ਲੱਭ ਲਵਾਂਗਾ।",
+    "speaker": "stork",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "6b927bbaf2a8e6b066970889519f0b24a4b238441e684a81794362865e652551",
+    "voice": "Aoede",
+    "text": "ਕੂੰਜਾਂ ਹੱਸ ਕੇ ਦਾਣੇ ਚੁਗਣ ਲੱਗੀਆਂ। ਲਮਢੀਂਗ ਉਹਨਾਂ ਕੋਲ ਹੀ ਮਿੱਟੀ ਫਰੋਲਦਾ ਰਿਹਾ। ਤਿੰਨਾਂ ਨੇ ਹੇਠਾਂ ਪਈਆਂ ਡੋਰੀਆਂ ਵੱਲ ਧਿਆਨ ਨਾ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "cc2f2cef79fbe05f2be1b214d77e6c9f732f74155580d5dd9eaf758e39e659bf",
+    "voice": "Kore",
+    "text": "ਆਹ ਕਿਹੜੀ ਚੀਜ਼ ਮੇਰੇ ਪੈਰ ਨਾਲ ਲੱਗੀ ਏ? ਮੈਂ ਪੈਰ ਚੁੱਕਦੀ ਹਾਂ ਤਾਂ ਇਹ ਵੀ ਉੱਪਰ ਆ ਜਾਂਦੀ ਏ!",
+    "speaker": "swallow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "d5631625368529ed7aeb5e0db4914f91a2103e5ab02378fd76402f8ab30ecbd5",
+    "voice": "Aoede",
+    "text": "ਅਚਾਨਕ ਜਾਲ ਉੱਪਰ ਉੱਠਿਆ। ਤਿੰਨੇ ਪੰਛੀ ਫਸ ਗਏ। ਕਿਸਾਨ ਦੂਰੋਂ ਤੁਰਦਾ ਆਇਆ ਤੇ ਖਾਲੀ ਹੋਈਆਂ ਕਿਆਰੀਆਂ ਵੱਲ ਤੱਕਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

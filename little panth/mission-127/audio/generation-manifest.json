@@ -75,5 +75,12 @@
     "text": "ਸਹਾ ਆਪਣੇ ਲੰਮੇ ਕੰਨ ਝੁਕਾ ਕੇ ਦੂਰ ਦੌੜ ਗਿਆ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "1d4da286a3b35f65a2fe2b99a7275be57e2e6e32da305e66bd4a9e773125b0d4",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਬਿਨਾਂ ਸੋਚੇ ਲਾਇਆ ਹੁਕਮ ਬੇਕਸੂਰਾਂ ਦੇ ਮਨ ਵਿੱਚ ਵੀ ਡਰ ਪਾ ਦਿੰਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

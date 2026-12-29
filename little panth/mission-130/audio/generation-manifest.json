@@ -19,5 +19,40 @@
     "text": "ਰਾਹ ਸੱਜੇ ਮੁੜ ਕੇ ਲੰਮਾ ਚੱਕਰ ਕੱਟਦਾ ਸੀ। ਖੋਤਾ ਰੁਕ ਗਿਆ। ਉਹਨੇ ਚੱਟਾਨ ਦੇ ਕੰਢੇ ਤੋਂ ਹੇਠਾਂ ਝਾਤੀ ਮਾਰੀ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "5d36818b3e269a9265af250d6e32b7a760ae1ee368cd767f3042ecaf58552028",
+    "voice": "Charon",
+    "text": "ਆਪਾਂ ਐਵੇਂ ਚੱਕਰ ਕਿਉਂ ਕੱਟੀਏ? ਜੇ ਮੈਂ ਇੱਥੋਂ ਸਿੱਧਾ ਹੇਠਾਂ ਉਤਰਾਂ ਤਾਂ ਝੱਟ ਘਰ ਪਹੁੰਚ ਜਾਵਾਂ!",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "a457fd77df61a03635277775f1e59311f14399909f31fd27169a8a9438b7c25d",
+    "voice": "Aoede",
+    "text": "ਮਾਲਕ ਨੇ ਲਗਾਮ ਖਿੱਚੀ। ਉਹਨੇ ਖੋਤੇ ਨੂੰ ਤੰਗ ਰਾਹ ਉੱਤੇ ਪਏ ਪੱਥਰ ਵਿਖਾਏ। ਕੁਝ ਪੱਥਰ ਤਾਂ ਹਿੱਲ ਵੀ ਰਹੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "19a7a57782c35973adcc260f635abaeeeaf64849d070a9a9b24b1d9b33784b54",
+    "voice": "Algieba",
+    "text": "ਦੂਰੋਂ ਵੇਖ ਕੇ ਢਲਾਣ ਦਾ ਪਤਾ ਨਹੀਂ ਲੱਗਦਾ। ਤੂੰ ਪਹਿਲਾਂ ਮੇਰੇ ਨਾਲ ਪੱਕੀ ਪਗਡੰਡੀ ਵੱਲ ਮੁੜ ਪੈ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "174d5917b31f3c3d594c18a0bb3d3ef8982e52904fd3dd03588ce3444edb502f",
+    "voice": "Aoede",
+    "text": "ਖੋਤੇ ਨੇ ਜ਼ਿੱਦ ਵਿੱਚ ਧੌਣ ਅੱਗੇ ਕੱਢੀ। ਇੱਕ ਪੈਰ ਕੰਢੇ ਉੱਤੇ ਰੱਖਿਆ ਤਾਂ ਛੋਟਾ ਜਿਹਾ ਪੱਥਰ ਥੱਲੇ ਰੁੜ੍ਹ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "e731017a4c5567c071c9cd4ce9bc5343519922be1d35b47329e89bedb9189e8f",
+    "voice": "Charon",
+    "text": "ਪੱਥਰ ਦੀ ਕੀ ਗੱਲ ਏ? ਮੇਰੇ ਚਾਰ ਮਜ਼ਬੂਤ ਪੈਰ ਨੇ। ਮੈਂ ਤਾਂ ਕਿਸੇ ਪੱਥਰ ਵਾਂਗ ਨਹੀਂ ਰੁੜ੍ਹਨਾ!",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
   }
 }
