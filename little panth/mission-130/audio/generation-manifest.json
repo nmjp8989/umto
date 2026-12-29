@@ -1,0 +1,23 @@
+{
+  "s1-1": {
+    "hash": "42bcecdce6d6eff6c99ffe4644c0c2dd5283ae44cab43125ae25da220db49558",
+    "voice": "Aoede",
+    "text": "ਪਹਾੜੀ ਰਸਤੇ ਉੱਤੇ ਇੱਕ ਖੋਤਾ ਤੇ ਉਹਦਾ ਮਾਲਕ ਘਰ ਨੂੰ ਮੁੜ ਰਹੇ ਸਨ। ਹੇਠਾਂ ਘਾਟੀ ਵਿੱਚ ਨਿੱਕੇ ਨਿੱਕੇ ਮਕਾਨ ਦਿਸਦੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "892d66866279a7741ffeb1cec45c6e369dcfd409f4dae897436c45da5b5ca0fd",
+    "voice": "Charon",
+    "text": "ਔਹ ਸਾਡਾ ਘਰ! ਛੱਤ ਉੱਤੇ ਲਾਲ ਝੰਡਾ ਵੀ ਦਿਸਦਾ ਏ। ਹੁਣ ਤਾਂ ਘਰ ਨੇੜੇ ਹੀ ਹੋਵੇਗਾ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "324804e36c315ac8ee12d9929ca410859793b14feea8d4f5776d5456fbd72a85",
+    "voice": "Aoede",
+    "text": "ਰਾਹ ਸੱਜੇ ਮੁੜ ਕੇ ਲੰਮਾ ਚੱਕਰ ਕੱਟਦਾ ਸੀ। ਖੋਤਾ ਰੁਕ ਗਿਆ। ਉਹਨੇ ਚੱਟਾਨ ਦੇ ਕੰਢੇ ਤੋਂ ਹੇਠਾਂ ਝਾਤੀ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

@@ -5,5 +5,82 @@
     "text": "ਸਰਦੀਆਂ ਦੀ ਸ਼ਾਮ ਸੀ। ਜੰਗਲ ਵਿੱਚ ਬਰਫ਼ ਪੈਣ ਲੱਗੀ। ਇੱਕ ਰਾਹੀ ਨੂੰ ਟਾਹਣੀਆਂ ਹੇਠਾਂ ਸਿੰਗਾਂ ਵਾਲਾ ਵਣਵਾਸੀ ਮਿਲਿਆ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "8b6e8cb69998ed1ef2e2099aaf3c12d7bdec8f5345c5ea483106d6bb890a25dc",
+    "voice": "Iapetus",
+    "text": "ਮਿੱਤਰਾ ਤੇਰੇ ਮੋਢਿਆਂ ਉੱਤੇ ਤਾਂ ਬਰਫ਼ ਜੰਮ ਗਈ ਏ। ਆ ਮੇਰੀ ਝੌਂਪੜੀ ਵਿੱਚ ਅੱਗ ਕੋਲ ਬੈਠ ਜਾ।",
+    "speaker": "boar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "b2a11b93cd199e89e76586bcefb8f16e7ab916bb5350e9054bc9ac4220c4b4d2",
+    "voice": "Aoede",
+    "text": "ਰਾਹੀ ਨੇ ਆਪਣੇ ਦੋਵੇਂ ਹੱਥ ਮੂੰਹ ਕੋਲ ਲਿਆਂਦੇ। ਉਹਨੇ ਹਥੇਲੀਆਂ ਉੱਤੇ ਹੌਲੀ ਹੌਲੀ ਸਾਹ ਛੱਡਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "b4a116736bb54681d6ff6f60b80d46c9804783b1dcf18058d0152318215a8eec",
+    "voice": "Algieba",
+    "text": "ਮੇਰੀਆਂ ਉਂਗਲਾਂ ਠੰਢ ਨਾਲ ਸੁੰਨ ਹੋ ਗਈਆਂ ਨੇ। ਮੈਂ ਆਪਣਾ ਗਰਮ ਸਾਹ ਮਾਰ ਕੇ ਇਹਨਾਂ ਨੂੰ ਨਿੱਘਾ ਕਰ ਰਿਹਾ ਹਾਂ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "8ef042f85b6ac0ef2200852fa86ca5a7301468689cf07639f9d39c0e6ab38cdf",
+    "voice": "Aoede",
+    "text": "ਵਣਵਾਸੀ ਨੇ ਅੱਗ ਉੱਤੇ ਰੱਖੀ ਹਾਂਡੀ ਵਿੱਚ ਕੜਛੀ ਫੇਰੀ। ਦੋ ਕਟੋਰੇ ਭਰੇ ਤੇ ਇੱਕ ਆਪਣੇ ਮਹਿਮਾਨ ਅੱਗੇ ਰੱਖ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "a9bcb1412c8891c4adcf158ec084069935f3fbf8fd035730575f727b87cc80be",
+    "voice": "Iapetus",
+    "text": "ਲੈ ਭਰਾ ਦੂਰੋਂ ਤੁਰ ਕੇ ਆਇਆ ਏਂ। ਆਹ ਸਬਜ਼ੀਆਂ ਦਾ ਸੂਪ ਪੀ ਲੈ। ਤੈਨੂੰ ਅੰਦਰੋਂ ਵੀ ਨਿੱਘ ਆ ਜਾਵੇਗਾ।",
+    "speaker": "boar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "e4a41b5c73cd5059bc7709e5cd76b4273087c579da49f5cdeabba8e665f7328e",
+    "voice": "Aoede",
+    "text": "ਰਾਹੀ ਨੇ ਕਟੋਰਾ ਚੁੱਕਿਆ। ਭਾਫ਼ ਉਹਦੇ ਨੱਕ ਨੂੰ ਲੱਗੀ। ਉਹਨੇ ਬੁੱਲ੍ਹ ਗੋਲ ਕਰ ਕੇ ਸੂਪ ਉੱਤੇ ਫੂਕਾਂ ਮਾਰਨੀਆਂ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "98ad4a0070d36eaa5c6ef3fc45ee14ceebeb1c044da293fc9593dc1ee8c22106",
+    "voice": "Algieba",
+    "text": "ਬੜਾ ਗਰਮ ਏ! ਰਤਾ ਫੂਕਾਂ ਮਾਰ ਕੇ ਠੰਢਾ ਕਰ ਲਵਾਂ ਨਹੀਂ ਤਾਂ ਮੇਰੀ ਜੀਭ ਸੜ ਜਾਵੇਗੀ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "20bc0acc77fa79ce2fbde8b17d1560866cda59acc30e32832851e631988dbd5d",
+    "voice": "Aoede",
+    "text": "ਵਣਵਾਸੀ ਇੱਕ ਕਦਮ ਪਿੱਛੇ ਹਟ ਗਿਆ। ਉਹਨੇ ਝੌਂਪੜੀ ਦਾ ਬੂਹਾ ਖੋਲ੍ਹ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "cb4322b1360c0a31fa71324e9cb14155dfb4261b30cbb3dc99890ec57d031055",
+    "voice": "Iapetus",
+    "text": "ਇੱਕੋ ਮੂੰਹ ਨਾਲ ਕਦੇ ਗਰਮ ਤੇ ਕਦੇ ਠੰਢਾ! ਮੈਂ ਤੇਰੀ ਕਿਹੜੀ ਗੱਲ ਮੰਨਾਂ?",
+    "speaker": "boar",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "3bae6f9fd38844a152d9ada707921001e0442f450b457c26a65035daa5074932",
+    "voice": "Aoede",
+    "text": "ਰਾਹੀ ਕਾਰਨ ਦੱਸਦਾ ਰਿਹਾ ਪਰ ਵਣਵਾਸੀ ਨੇ ਸੁਣਿਆ ਹੀ ਨਹੀਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "29ca78f36b6020cf69c1fccb78a714b631959fa38d3f2c662c2a6ca0b8d94baa",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਦੋ ਗੱਲਾਂ ਉਲਟ ਲੱਗਣ ਤਾਂ ਫ਼ੈਸਲਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦੋਹਾਂ ਦਾ ਕਾਰਨ ਪੁੱਛੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

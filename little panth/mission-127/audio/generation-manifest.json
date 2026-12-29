@@ -1,0 +1,79 @@
+{
+  "s1-1": {
+    "hash": "cbba206827c9161a45317391cb4d377c40be051c856a3397a99c2d01676b52f9",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦਿਨ ਸ਼ੇਰ ਦੀ ਬੱਕਰੀ ਨਾਲ ਟੱਕਰ ਹੋ ਗਈ। ਬੱਕਰੀ ਦਾ ਸਿੰਗ ਲੱਗਿਆ ਤਾਂ ਸ਼ੇਰ ਦਰਦ ਨਾਲ ਉੱਚੀ ਦਹਾੜ ਮਾਰਨ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "80ec45ae470518dcaf67c91494ea75a4f0bca83dba35de488f334afc73bd83ee",
+    "voice": "Fenrir",
+    "text": "ਬੱਸ ਬਹੁਤ ਹੋ ਗਿਆ! ਅੱਜ ਤੋਂ ਮੇਰੇ ਜੰਗਲ ਵਿੱਚ ਸਿੰਗਾਂ ਵਾਲਾ ਕੋਈ ਜਾਨਵਰ ਨਹੀਂ ਰਹੇਗਾ।",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "380f94746e8e527de08b8e97883fa263adada9cbbd18dc4e8179d4b915e078c3",
+    "voice": "Aoede",
+    "text": "ਸੰਦੇਸ਼ ਸਾਰੇ ਜੰਗਲ ਵਿੱਚ ਪਹੁੰਚ ਗਿਆ। ਹਿਰਨ ਤੇ ਬੱਕਰੀਆਂ ਦੂਰ ਜਾਣ ਲੱਗੇ। ਇੱਕ ਸਹੇ ਨੇ ਇਹ ਖ਼ਬਰ ਸੁਣ ਕੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "5de72f3021e0e0557d2435513cdce3f97d64f582667dbf60d913ee3ce7ff9003",
+    "voice": "Iapetus",
+    "text": "ਚੰਗਾ ਹੋਇਆ ਮੇਰੇ ਸਿੰਗ ਨਹੀਂ। ਮੈਂ ਤਾਂ ਆਪਣੀ ਖੁੱਡ ਵਿੱਚ ਆਰਾਮ ਨਾਲ ਸੌਂ ਸਕਦਾ ਹਾਂ।",
+    "speaker": "hare",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "a557cddb6b92bd92b5df53b3522fb4368ae3ff5d1385218b21f190a1570c7b05",
+    "voice": "Aoede",
+    "text": "ਸਵੇਰੇ ਸਹਾ ਬਾਹਰ ਨਿਕਲਿਆ। ਸੂਰਜ ਪਿੱਛੇ ਸੀ। ਉਹਦੇ ਅੱਗੇ ਪੱਥਰ ਉੱਤੇ ਦੋ ਲੰਮੀਆਂ ਨੋਕਾਂ ਵਾਲਾ ਪਰਛਾਵਾਂ ਬਣ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "b79a1b62168504d3b30c6da5935e5e844bd98a3de1a0850ef72549c65e360b90",
+    "voice": "Iapetus",
+    "text": "ਓਏ ਇਹ ਕੀ! ਮੇਰੇ ਪਰਛਾਵੇਂ ਦੇ ਸਿਰ ਉੱਤੇ ਸਿੰਗ ਕਿੱਥੋਂ ਆ ਗਏ? ",
+    "speaker": "hare",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "7cff4145696927ba19022bb299d3666b3def32221ab580195767e4809deaa2f2",
+    "voice": "Aoede",
+    "text": "ਉਹਨੇ ਇੱਕ ਕੰਨ ਝੁਕਾਇਆ। ਪਰਛਾਵੇਂ ਦੀ ਇੱਕ ਨੋਕ ਵੀ ਝੁਕ ਗਈ। ਦੂਜਾ ਕੰਨ ਚੁੱਕਿਆ ਤਾਂ ਦੂਜੀ ਨੋਕ ਖੜ੍ਹੀ ਹੋ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "6320f47a4f282e2783648b4bb4f41096776c133e2a6b88fa964768036f7267ce",
+    "voice": "Iapetus",
+    "text": "ਹੱਸਣ ਵਾਲੀ ਗੱਲ ਏ! ਤੇਰੇ ਕੰਨ ਤਾਂ ਮਖਮਲ ਵਰਗੇ ਨਰਮ ਨੇ। ਇਹਨਾਂ ਨੂੰ ਸਿੰਗ ਕੌਣ ਆਖੇਗਾ?",
+    "speaker": "goat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "930b1debe0294991b554a408c9b13a3e1a35e436bcff23bbbd045503c64ed1bd",
+    "voice": "Aoede",
+    "text": "ਸਹੇ ਨੇ ਆਪਣੀ ਖੁੱਡ ਵੱਲ ਵੇਖਿਆ। ਫੇਰ ਦੂਰ ਬੈਠੇ ਸ਼ੇਰ ਵੱਲ ਤੱਕਿਆ। ਉਹਨੇ ਵੀ ਜੰਗਲ ਛੱਡਣ ਦਾ ਮਨ ਬਣਾ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "fe68da2c6a50901d09bd962ef9852e6ccb9b8e3c380a753e9971c13ba07f09b5",
+    "voice": "Iapetus",
+    "text": "ਜੇ ਗੁੱਸੇ ਵਿੱਚ ਸ਼ੇਰ ਇਹਨਾਂ ਨੂੰ ਸਿੰਗ ਕਹਿ ਦੇਵੇ ਤਾਂ ਮੇਰੀ ਗੱਲ ਸੁਣਨ ਲਈ ਕੌਣ ਰੁਕੇਗਾ?",
+    "speaker": "hare",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "c75a351a7e68450abc7195ca5c0834ba95db35c4a6f0b4ac7b3b07f5573c2e8a",
+    "voice": "Aoede",
+    "text": "ਸਹਾ ਆਪਣੇ ਲੰਮੇ ਕੰਨ ਝੁਕਾ ਕੇ ਦੂਰ ਦੌੜ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

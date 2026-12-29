@@ -40,5 +40,47 @@
     "text": "ਏਨਾ ਵੱਡਾ ਰੁੱਖ ਏ। ਕਿਤੇ ਕੋਈ ਅੰਬ ਕੋਈ ਬੇਰ ਕੋਈ ਖਾਣ ਵਾਲਾ ਫਲ ਤਾਂ ਲੱਭਦਾ ਹੀ ਨਹੀਂ!",
     "speaker": "harpreet",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "3e11a60e508b73cb9c657e21dd613ed015d06f928748796d83560be67a257bf1",
+    "voice": "Aoede",
+    "text": "ਦੂਜੇ ਨੇ ਵੀ ਟਾਹਣੀਆਂ ਵੱਲ ਅੱਖਾਂ ਗੱਡ ਲਈਆਂ। ਸੱਜੇ ਵੇਖਿਆ ਖੱਬੇ ਵੇਖਿਆ। ਹਰ ਪਾਸੇ ਬੱਸ ਹਰੇ ਪੱਤੇ ਹੀ ਪੱਤੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "974f4797df4e11c73597748e3dafb89beb1277c252792ccfa2bc678106d3884e",
+    "voice": "Iapetus",
+    "text": "ਠੀਕ ਕਹਿੰਦਾ ਏਂ ਮਿੱਤਰਾ। ਏਨੀ ਸਾਰੀ ਥਾਂ ਮੱਲੀ ਬੈਠਾ ਏ ਪਰ ਸਾਡੇ ਕਿਸ ਕੰਮ ਆਇਆ?",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "e1cd613d4aa2c7f5f2e6bc0df81f99764b4d31b2f3743aa9b7afb756a9ebb097",
+    "voice": "Aoede",
+    "text": "ਅਚਾਨਕ ਪੱਤਿਆਂ ਵਿੱਚੋਂ ਸਰਸਰਾਹਟ ਸੁਣੀ। ਚਿਨਾਰ ਨੇ ਆਪਣੀ ਇੱਕ ਟਾਹਣੀ ਹੌਲੀ ਜਿਹੀ ਉੱਪਰ ਚੁੱਕੀ। ਧੁੱਪ ਸਿੱਧੀ ਰਾਹੀਆਂ ਦੇ ਮੂੰਹ ਉੱਤੇ ਪਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "06f5a6383e50ca8b127475e76615cb11fc89447a05fe37d116145da7e464762b",
+    "voice": "Charon",
+    "text": "ਮੇਰੀ ਛਾਂ ਵਿੱਚ ਬੈਠ ਕੇ ਮੈਨੂੰ ਹੀ ਬੇਕਾਰ ਆਖ ਰਹੇ ਓ? ਹੁਣ ਦੱਸੋ ਕਿਹੋ ਜਿਹੀ ਲੱਗੀ ਧੁੱਪ?",
+    "speaker": "oak",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "81f29b37ebc87275d6eb917a92b6ccdc6e340c8214a957448c464f3321f49a29",
+    "voice": "Aoede",
+    "text": "ਦੋਹਾਂ ਨੇ ਸ਼ਰਮਿੰਦੇ ਹੋ ਕੇ ਰੁੱਖ ਦਾ ਧੰਨਵਾਦ ਕੀਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "6b16dc8747ea9cfd1150ddff0390c41cf3946ef887193fffe1a000e8e5aa1ecc",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਜਿਹੜੀ ਸਹੂਲਤ ਬਿਨਾਂ ਮੰਗਿਆਂ ਮਿਲੇ ਉਹਦੀ ਕਦਰ ਕਰਨੀ ਨਾ ਭੁੱਲੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

@@ -1,0 +1,58 @@
+{
+  "s1-1": {
+    "hash": "4826153b28877b155024ff8419e94f4d5d171dbd73adfd7e224fd8bf3c322e93",
+    "voice": "Aoede",
+    "text": "ਸਵੇਰ ਤੋਂ ਨਦੀ ਕੰਢੇ ਇੱਕ ਮਛੇਰਾ ਬੈਠਾ ਸੀ। ਉਹਨੇ ਕਈ ਵਾਰ ਕੁੰਡੀ ਪਾਣੀ ਵਿੱਚ ਪਾਈ ਪਰ ਟੋਕਰੀ ਅਜੇ ਖਾਲੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "e9afbbc0bf14682284db996fe346dc942264ac2928235d5000ef1c4ae35c587c",
+    "voice": "Algieba",
+    "text": "ਅੱਜ ਤਾਂ ਲਹਿਰਾਂ ਵੀ ਚੁੱਪ ਨੇ। ਘਰ ਸਾਰੇ ਉਡੀਕਦੇ ਹੋਣਗੇ ਕਿ ਬਾਪੂ ਖਾਣ ਲਈ ਕੀ ਲੈ ਕੇ ਆਉਂਦਾ ਏ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "d3254a645fd22dae4073bc316363b029424db51366d2bfe6e91e8de08cbafcb3",
+    "voice": "Aoede",
+    "text": "ਅਚਾਨਕ ਲਾਲ ਫੁੰਦਨਾ ਪਾਣੀ ਵਿੱਚ ਡੁੱਬਿਆ। ਡੋਰ ਤਣ ਗਈ। ਮਛੇਰੇ ਨੇ ਹੌਲੀ ਹੌਲੀ ਹੱਥ ਪਿੱਛੇ ਖਿੱਚਿਆ ਤੇ ਡੰਡੀ ਉੱਚੀ ਕਰ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "23fa49f50bc93fae3070fcd8c4374c95a09733553692e78e3014df17c3817a2d",
+    "voice": "Algieba",
+    "text": "ਆਹ ਤਾਂ ਕਿਸੇ ਨੇ ਬੜੀ ਸੋਹਣੀ ਖਿੱਚ ਮਾਰੀ ਏ! ਵੇਖੀਏ ਮੇਰੀ ਡੋਰ ਦੇ ਦੂਜੇ ਸਿਰੇ ਉੱਤੇ ਕੌਣ ਏ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "bf43e0e03adfb7fc6cda83c297a8ebf11dd19c13b0bc2f7446f53cf30b322fd1",
+    "voice": "Aoede",
+    "text": "ਪਾਣੀ ਵਿੱਚੋਂ ਇੱਕ ਨਿੱਕੀ ਜਿਹੀ ਸੁਨਹਿਰੀ ਮੱਛੀ ਨਿਕਲੀ। ਉਹਦੀ ਪੂਛ ਤੋਂ ਬੂੰਦਾਂ ਮੋਤੀਆਂ ਵਾਂਗ ਹੇਠਾਂ ਡਿੱਗਣ ਲੱਗੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "c846071a6a15968322d8816889b4226ab595b78a4468e49e956e3e25bbdfbcf2",
+    "voice": "Puck",
+    "text": "ਮਛੇਰੇ ਜੀ ਮੇਰੀ ਗੱਲ ਸੁਣੋ! ਮੈਂ ਤਾਂ ਤੁਹਾਡੀ ਹਥੇਲੀ ਤੋਂ ਵੀ ਨਿੱਕੀ ਹਾਂ। ਮੇਰੇ ਨਾਲ ਕਿਹਦਾ ਢਿੱਡ ਭਰੇਗਾ?",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "2debbfbb779e5eb1a82e7a0dc983dfb5dbb56ec3d9d99c3c85e30df43f54409a",
+    "voice": "Aoede",
+    "text": "ਮੱਛੀ ਨੇ ਦੱਸਿਆ ਕਿ ਨਦੀ ਦੇ ਮੋੜ ਉੱਤੇ ਉਹਨੂੰ ਬੜਾ ਖਾਣਾ ਮਿਲਦਾ ਸੀ। ਉੱਥੇ ਉਹ ਛੇਤੀ ਵੱਡੀ ਹੋ ਜਾਵੇਗੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "84a789279a3b1fdb75ee1f495df284874e2947c366b083e5f2f255f0ba3fbfa3",
+    "voice": "Puck",
+    "text": "ਅੱਜ ਮੈਨੂੰ ਪਾਣੀ ਵਿੱਚ ਛੱਡ ਦਿਓ। ਅਗਲੇ ਸਾਲ ਫੜਿਓ। ਉਦੋਂ ਮੈਂ ਤੁਹਾਡੀ ਸਾਰੀ ਟੋਕਰੀ ਭਰ ਦਿਆਂਗੀ।",
+    "speaker": "gnat",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

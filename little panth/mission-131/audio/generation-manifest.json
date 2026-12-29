@@ -1,0 +1,23 @@
+{
+  "s1-1": {
+    "hash": "7ebeac1b9aff4f33dcd23a61575b3d2ae32d4a6f445ab1d785213b1e905b4df9",
+    "voice": "Aoede",
+    "text": "ਦੋ ਬਲਦ ਬੋਰੀਆਂ ਨਾਲ ਭਰਿਆ ਗੱਡਾ ਖਿੱਚ ਰਹੇ ਸਨ। ਉਹਨਾਂ ਦੇ ਮੋਢਿਆਂ ਉੱਤੇ ਪੰਜਾਲੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "06619338a7183108d2ac0c2221a6b668a445dfdaddbc6307721617d2238045c2",
+    "voice": "Iapetus",
+    "text": "ਸਾਥੀ ਆਪਣਾ ਕਦਮ ਮੇਰੇ ਨਾਲ ਮਿਲਾ ਕੇ ਰੱਖੀਂ। ਅੱਗੇ ਚੜ੍ਹਾਈ ਏ ਤੇ ਅੱਜ ਭਾਰ ਵੀ ਬਹੁਤ ਏ।",
+    "speaker": "ox",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "6791830d30b177c3f0064787940a0d2a9720cf6b1670332fffeaeed7abb1e4a4",
+    "voice": "Aoede",
+    "text": "ਗੱਡੇ ਦੇ ਦੋਵੇਂ ਪਹੀਏ ਘੁੰਮ ਰਹੇ ਸਨ। ਹਰ ਗੇੜ ਨਾਲ ਧੁਰੇ ਕੋਲੋਂ ਚੀਂ ਚੀਂ ਦੀ ਆਵਾਜ਼ ਆਉਣ ਲੱਗ ਪਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

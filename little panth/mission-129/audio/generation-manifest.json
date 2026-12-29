@@ -1,0 +1,16 @@
+{
+  "s1-1": {
+    "hash": "e0d7055e0ef7691a879ac49498aaaf4e1a7478a1e6fb5557321305d2f3913cf7",
+    "voice": "Aoede",
+    "text": "ਰਾਤ ਭਰ ਮੀਂਹ ਪਿਆ ਸੀ। ਸਵੇਰੇ ਇੱਕ ਗੱਡੀਵਾਨ ਅਨਾਜ ਦੀਆਂ ਬੋਰੀਆਂ ਲੱਦ ਕੇ ਮੰਡੀ ਵੱਲ ਤੁਰਿਆ। ਕੱਚੇ ਰਾਹ ਵਿੱਚ ਚਿੱਕੜ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "5b6dd099475e617cf523ca92d661961a0a1e20a25365b2e0eb46e3c761faad80",
+    "voice": "Algieba",
+    "text": "ਹੌਲੀ ਚੱਲੀਂ ਮੇਰੇ ਸੋਹਣੇ ਘੋੜਿਆ। ਬੱਸ ਇਹ ਪਾਣੀ ਵਾਲਾ ਟੋਇਆ ਲੰਘ ਲਈਏ ਫੇਰ ਪੱਕੀ ਸੜਕ ਆ ਜਾਵੇਗੀ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

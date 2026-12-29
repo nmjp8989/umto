@@ -33,5 +33,54 @@
     "text": "ਗਿੱਦੜ ਨੇ ਆਪਣਾ ਪੱਤਾ ਚੁੱਕਣ ਲਈ ਪੰਜਾ ਵਧਾਇਆ। ਸ਼ੇਰ ਨੇ ਪਹਿਲਾ ਪੱਤਾ ਖਿੱਚ ਕੇ ਆਪਣੇ ਅੱਗੇ ਕਰ ਲਿਆ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "c53ba70d4b1384ba6287e83bbf2b6448e6d510038478aafcda6635ff95e4290d",
+    "voice": "Fenrir",
+    "text": "ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਰਾਜੇ ਦਾ ਹਿੱਸਾ ਕੱਢੀਦਾ ਏ। ਹੁਣ ਰਾਜਾ ਤਾਂ ਮੈਂ ਹੀ ਹਾਂ। ਇਹ ਹੋਇਆ ਮੇਰਾ।",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "90bae142e196504e53e28a2fa8c7d72d8aca5f5b26ecdfd5235b93e435423566",
+    "voice": "Aoede",
+    "text": "ਦੂਜਾ ਪੱਤਾ ਵੀ ਸ਼ੇਰ ਨੇ ਆਪਣੇ ਵੱਲ ਖਿਸਕਾ ਲਿਆ। ਲੂੰਬੜੀ ਨੇ ਹੈਰਾਨ ਹੋ ਕੇ ਬਘਿਆੜ ਵੱਲ ਤੱਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "d110ff3901cfb74ad8bc091773af20701f504d24a34e5aa1803605f5e0af4821",
+    "voice": "Fenrir",
+    "text": "ਇਹ ਮੇਰੀ ਤਾਕਤ ਦਾ ਹਿੱਸਾ ਏ। ਤੀਜਾ ਮੇਰੀ ਬਹਾਦਰੀ ਦਾ। ਕਿਸੇ ਨੂੰ ਕੋਈ ਇਤਰਾਜ਼ ਤਾਂ ਨਹੀਂ?",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "d8f1c1195ad5ccd54c92fd3afc15b80abb8caadc7c36eefe2bfd8cdbe37e0df3",
+    "voice": "Aoede",
+    "text": "ਬੱਸ ਇੱਕ ਪੱਤਾ ਵਿਚਕਾਰ ਰਹਿ ਗਿਆ। ਬਘਿਆੜ ਅੱਗੇ ਵਧਿਆ ਤਾਂ ਸ਼ੇਰ ਨੇ ਆਪਣੇ ਲੰਮੇ ਨਹੁੰ ਵਿਖਾਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "020737c802994f62ecb8806d8747f3ef689ec568108d9882ed0a341a7e136d1f",
+    "voice": "Fenrir",
+    "text": "ਗੱਲ ਤਾਂ ਚਾਰ ਹਿੱਸਿਆਂ ਦੀ ਹੋਈ ਸੀ। ਇਹ ਕਿੱਥੇ ਲਿਖਿਆ ਸੀ ਕਿ ਚਾਰੇ ਤੂੰ ਇਕੱਲਾ ਹੀ ਰੱਖ ਲਵੇਂਗਾ?",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "f6cc7991b73d200d481dc264502218b5935490bf89b6d4af3cb1c731e13ddfd3",
+    "voice": "Aoede",
+    "text": "ਤਿੰਨੇ ਸਾਥੀ ਭੁੱਖੇ ਹੀ ਮੁੜ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "c687151965b966c49a90858ccae237664a05aa4a373968b1846b69cd35b92fb2",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਜਿਹੜਾ ਆਪਣੀ ਤਾਕਤ ਨਾਲ ਸਭ ਕੁਝ ਖੋਹ ਲਵੇ ਉਹਦੇ ਨਾਲ ਸਾਂਝ ਸੋਚ ਕੇ ਪਾਓ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }
