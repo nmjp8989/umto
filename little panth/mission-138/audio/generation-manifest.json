@@ -1,0 +1,23 @@
+{
+  "s1-1": {
+    "hash": "e0ed30538ab466febd246ee5d4ca1e278ed9bbcffb56d1519c3de515087330ea",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਮ ਵੇਲੇ ਦੋ ਰਾਹੀ ਸਮੁੰਦਰ ਕੰਢੇ ਤੁਰ ਰਹੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "919d4b8746b9e350f0adff96ec9cb41ebda3fa3efa1ba1be62308c56f4e1bed9",
+    "voice": "Iapetus",
+    "text": "ਜ਼ਰਾ ਦੂਰ ਵੇਖ। ਜਿੱਥੇ ਪਾਣੀ ਤੇ ਅਸਮਾਨ ਮਿਲਦੇ ਨੇ ਉੱਥੇ ਇੱਕ ਕਾਲਾ ਜਿਹਾ ਬਿੰਦੂ ਹਿੱਲਦਾ ਪਿਆ ਏ।",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "48a6bf7b750456d2aa9898a53fb0188a491b2482af531a1f814bcacbeb29b456",
+    "voice": "Aoede",
+    "text": "ਦੋਹਾਂ ਨੇ ਅੱਖਾਂ ਉੱਤੇ ਹੱਥ ਰੱਖ ਕੇ ਵੇਖਿਆ। ਬਿੰਦੂ ਕਦੇ ਲਹਿਰ ਉੱਤੇ ਚੜ੍ਹਦਾ ਤੇ ਕਦੇ ਪਾਣੀ ਪਿੱਛੇ ਲੁਕ ਜਾਂਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

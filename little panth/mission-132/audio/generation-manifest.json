@@ -47,5 +47,40 @@
     "text": "ਅਚਾਨਕ ਜਾਲ ਉੱਪਰ ਉੱਠਿਆ। ਤਿੰਨੇ ਪੰਛੀ ਫਸ ਗਏ। ਕਿਸਾਨ ਦੂਰੋਂ ਤੁਰਦਾ ਆਇਆ ਤੇ ਖਾਲੀ ਹੋਈਆਂ ਕਿਆਰੀਆਂ ਵੱਲ ਤੱਕਣ ਲੱਗਾ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "cb8030d467337d5db4f91b526867b7e1160b3037cb2a956648621f5fe8f50230",
+    "voice": "Fenrir",
+    "text": "ਇੱਥੇ ਤਾਂ ਮੈਂ ਪੂਰੀ ਮੁੱਠੀ ਬੀਜ ਪਾਇਆ ਸੀ। ਹੁਣ ਮਿੱਟੀ ਵਿੱਚ ਇੱਕ ਦਾਣਾ ਵੀ ਨਹੀਂ ਦਿਸਦਾ!",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "805630b5545a4ec5abcf0ea2f6012c104fc3029b95d60c784ba1fcd9165e9850",
+    "voice": "Aoede",
+    "text": "ਲਮਢੀਂਗ ਨੇ ਆਪਣੇ ਲੰਮੇ ਖੰਭ ਵਿਖਾਏ। ਉਹਨੇ ਦੱਸਿਆ ਕਿ ਉਹ ਕੂੰਜ ਨਹੀਂ ਸੀ ਤੇ ਉਹਨੇ ਇੱਕ ਦਾਣਾ ਵੀ ਨਹੀਂ ਚੁਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "e4b6a3454eac962d7a99d395b882d03f6d657ab594d9840533256dda4678f2e6",
+    "voice": "Charon",
+    "text": "ਮੈਨੂੰ ਛੱਡ ਦਿਓ ਜੀ। ਮੇਰੀ ਗ਼ਲਤੀ ਤਾਂ ਬੱਸ ਏਨੀ ਸੀ ਕਿ ਮੈਂ ਇਹਨਾਂ ਨਾਲ ਆ ਗਿਆ।",
+    "speaker": "stork",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "b9e072d11816d44d3024962b5bb3cbde41c1bfd590af86fd021b630491de33f6",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਨੇ ਜਾਲ ਖੋਲ੍ਹਦਿਆਂ ਉਹਨੂੰ ਸੰਗਤ ਚੁਣਨ ਦੀ ਸਲਾਹ ਦਿੱਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "6768685e4e851220cdf454c35fe6c43819cb18a5f119fb4038a00f30c8a7d8b6",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਲੋਕ ਤੁਹਾਡੇ ਸਾਥੀਆਂ ਦੇ ਕੰਮ ਵੇਖ ਕੇ ਤੁਹਾਡੇ ਬਾਰੇ ਵੀ ਰਾਏ ਬਣਾ ਲੈਂਦੇ ਹਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

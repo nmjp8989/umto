@@ -33,5 +33,54 @@
     "text": "ਗੱਡੀਵਾਨ ਹੇਠਾਂ ਉਤਰਿਆ। ਉਹਨੇ ਬਾਹਾਂ ਉੱਪਰ ਚੁੱਕੀਆਂ ਤੇ ਪੁਰਾਣੀਆਂ ਕਹਾਣੀਆਂ ਦੇ ਬਲਵਾਨ ਹਰਕਿਊਲੀਸ ਨੂੰ ਆਵਾਜ਼ ਮਾਰਨ ਲੱਗਾ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "d2454884d6a2ee8f7a3f96480055b73df211aa72da0e5e499e687004b7b34e37",
+    "voice": "Algieba",
+    "text": "ਓ ਹਰਕਿਊਲੀਸ! ਤੇਰੇ ਲਈ ਤਾਂ ਇਹ ਗੱਡੀ ਖਿਡੌਣੇ ਵਰਗੀ ਏ। ਆ ਕੇ ਮੇਰਾ ਪਹੀਆ ਕੱਢ ਦੇ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "4126fd3a2e8201af5f92de806e0d3a8243d06ee8b7c1e6dde6f58cd165888816",
+    "voice": "Aoede",
+    "text": "ਬੱਦਲਾਂ ਵਿੱਚੋਂ ਭਾਰੀ ਆਵਾਜ਼ ਗੂੰਜੀ। ਗੱਡੀਵਾਨ ਨੇ ਉੱਪਰ ਤੱਕਿਆ। ਜਵਾਬ ਉਹਨੂੰ ਆਪਣੀ ਆਸ ਤੋਂ ਬਿਲਕੁਲ ਵੱਖਰਾ ਮਿਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "17adb75eb239fc1bb7f5d0b2ffddf65f2434d36078716c0f273e1851b0ed8f88",
+    "voice": "Charon",
+    "text": "ਪਹਿਲਾਂ ਪਹੀਏ ਅੱਗੋਂ ਮਿੱਟੀ ਹਟਾ। ਫੇਰ ਆਪਣਾ ਮੋਢਾ ਲਾ ਕੇ ਧੱਕਾ ਦੇ ਤੇ ਘੋੜੇ ਨੂੰ ਵੀ ਹੱਲਾਸ਼ੇਰੀ ਦੇ!",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "39793eb3585db23bf71200a30ce44fdd46bc4aa50241f4fa482dc4e780558b8c",
+    "voice": "Aoede",
+    "text": "ਗੱਡੀਵਾਨ ਨੇ ਲੀਹ ਸਾਫ਼ ਕੀਤੀ। ਆਪ ਗੱਡੀ ਪਿੱਛੇ ਖਲੋ ਕੇ ਜ਼ੋਰ ਲਾਇਆ। ਉਸੇ ਵੇਲੇ ਘੋੜੇ ਨੇ ਅੱਗੇ ਕਦਮ ਪੁੱਟਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "7a3ca414ef7c97a9564f0c7a745cd7cf92effdeafbf243ce4d3fda79ab842a48",
+    "voice": "Algieba",
+    "text": "ਸ਼ਾਬਾਸ਼ ਮੇਰੇ ਸਾਥੀ! ਬੱਸ ਰਤਾ ਕੁ ਹੋਰ! ਆਹ ਵੇਖ ਪਹੀਆ ਤਾਂ ਘੁੰਮਣ ਵੀ ਲੱਗ ਪਿਆ ਏ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "a82cf8aa1b74d257648c39ae53384a7595e9f7d2294e737abd8a7e189cd4950a",
+    "voice": "Aoede",
+    "text": "ਗੱਡੀ ਚਿੱਕੜ ਵਿੱਚੋਂ ਨਿਕਲ ਕੇ ਸੜਕ ਉੱਤੇ ਆ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "ab0e6408409c166511b184b3c4715d1aeca7fa0443bc7ece746f2ec9d75754fd",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਮਦਦ ਦੀ ਉਡੀਕ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੇ ਹਿੱਸੇ ਦਾ ਜ਼ੋਰ ਲਾਓ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

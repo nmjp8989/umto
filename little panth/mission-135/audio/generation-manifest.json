@@ -1,0 +1,30 @@
+{
+  "s1-1": {
+    "hash": "737a30327f8252de4149c34973bcf2b59bacbac808c1e4385bbc42333f7845c9",
+    "voice": "Aoede",
+    "text": "ਸਕੂਲ ਤੋਂ ਘਰ ਮੁੜਦੇ ਦੋ ਬੱਚੇ ਛੱਪੜ ਕੋਲ ਰੁਕ ਗਏ। ਕਿਨਾਰੇ ਉੱਤੇ ਚਪਟੇ ਪੱਥਰ ਧੁੱਪ ਵਿੱਚ ਚਮਕ ਰਹੇ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "5a8a9e3b31b5bad69357f55af2a1cfb3433e69ba5ba618a521ef0f11e79ebfc7",
+    "voice": "Orus",
+    "text": "ਵੇਖ ਮੇਰੇ ਹੱਥ ਵਿੱਚ ਕਿੰਨਾ ਪਤਲਾ ਪੱਥਰ ਏ। ਇਹ ਪਾਣੀ ਉੱਤੇ ਛਾਲਾਂ ਮਾਰਦਾ ਦੂਜੇ ਪਾਸੇ ਜਾ ਸਕਦਾ ਏ!",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "e93790812ac4bff2da72c7a2724e325185ca0228f859c0b4bc54e62986773c3b",
+    "voice": "Aoede",
+    "text": "ਮੁੰਡੇ ਨੇ ਪੱਥਰ ਸੁੱਟਿਆ। ਪਾਣੀ ਉੱਤੇ ਟੱਪ ਟੱਪ ਦੀ ਆਵਾਜ਼ ਆਈ। ਇੱਕ ਦੋ ਤਿੰਨ!",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "6d57ca0666a39d492bc266d04298629f7f01f7a381673f4c0a69238f48cdc54c",
+    "voice": "Leda",
+    "text": "ਤਿੰਨ ਛਾਲਾਂ! ਮੈਨੂੰ ਤਾਂ ਲੱਗਿਆ ਸੀ ਪਹਿਲੀ ਵਾਰੀ ਹੀ ਡੁੱਬ ਜਾਵੇਗਾ। ਚੱਲ ਹੁਣ ਮੇਰੀ ਵਾਰੀ ਏ।",
+    "speaker": "girl",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

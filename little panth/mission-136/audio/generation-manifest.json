@@ -1,0 +1,51 @@
+{
+  "s1-1": {
+    "hash": "48b852e3909895e86a07def511798d68ad7ef8cd644eac19b4bbb7744062f8d0",
+    "voice": "Aoede",
+    "text": "ਨਗਰ ਵਿੱਚ ਤਿਉਹਾਰ ਸੀ। ਲੋਕਾਂ ਨੇ ਇੱਕ ਪਵਿੱਤਰ ਤਸਵੀਰ ਫੁੱਲਾਂ ਨਾਲ ਸਜਾਈ ਤੇ ਬੜੇ ਧਿਆਨ ਨਾਲ ਖੋਤੇ ਦੀ ਪਿੱਠ ਉੱਤੇ ਟਿਕਾ ਦਿੱਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "0c394bf01c1956e34bc2011ddd1dc413b99990a8d35700a0763b78ba3669b00a",
+    "voice": "Algieba",
+    "text": "ਹੌਲੀ ਹੌਲੀ ਤੁਰੀਂ ਮੇਰੇ ਸਾਥੀ। ਇਹ ਤਸਵੀਰ ਅਸੀਂ ਸਾਹਮਣੇ ਵਾਲੀ ਪਹਾੜੀ ਉੱਤੇ ਬਣੇ ਮੰਦਰ ਤੱਕ ਲੈ ਕੇ ਜਾਣੀ ਏ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "da1cd3f9d0d2d604f636f8c6bf68e856147cfcfe9f3a56a28bb348d6d9c3d428",
+    "voice": "Aoede",
+    "text": " ਜਿਵੇਂ ਹੀ ਤਸਵੀਰ ਨੇੜੇ ਆਉਂਦੀ ਉਹ ਹੱਥ ਜੋੜ ਕੇ ਸਿਰ ਝੁਕਾ ਲੈਂਦੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "81ec4a591e969a7053602f7c7e4b4dc2f23265def47c68d34fce01011f15b2b3",
+    "voice": "Charon",
+    "text": "ਆਓ ਜੀ ਰਾਹ ਛੱਡ ਦਿਓ। ਆਹ ਫੁੱਲ ਤਸਵੀਰ ਅੱਗੇ ਰੱਖਣੇ ਨੇ। ਕੋਈ ਫੁੱਲ ਪੈਰ ਹੇਠਾਂ ਨਾ ਆਵੇ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "c05af9495e5aa22212794a4d5e4be220b1843e4af24944a45d2cb9cacf9030b6",
+    "voice": "Aoede",
+    "text": "ਖੋਤੇ ਨੇ ਪਹਿਲਾਂ ਇੱਕ ਬੰਦੇ ਨੂੰ ਸਿਰ ਝੁਕਾਉਂਦਿਆਂ ਵੇਖਿਆ ਫੇਰ ਦੂਜੇ ਨੂੰ। ਉਹਨੇ ਕੰਨ ਸਿੱਧੇ ਕੀਤੇ ਤੇ ਧੌਣ ਅਕੜਾ ਲਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "a0f346b485d5748008ee68cebcefedbb0d0a9ccccd43dd8e1ea9d5645389cfd4",
+    "voice": "Charon",
+    "text": "ਕੱਲ੍ਹ ਤੱਕ ਤਾਂ ਮੈਨੂੰ ਕੋਈ ਪੁੱਛਦਾ ਵੀ ਨਹੀਂ ਸੀ। ਅੱਜ ਸਾਰਾ ਨਗਰ ਮੇਰਾ ਆਦਰ ਕਰਨ ਲਈ ਖੜ੍ਹਾ ਏ!",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "8a13b232e2313402e8bfbe4f0ff12e6c81089f9bf57df70969253ebb87a69b2a",
+    "voice": "Aoede",
+    "text": "ਅਗਲੇ ਮੋੜ ਉੱਤੇ ਖੋਤਾ ਰੁਕ ਗਿਆ। ਮਾਲਕ ਨੇ ਤੁਰਨ ਲਈ ਕਿਹਾ ਪਰ ਉਹਨੇ ਇੱਕ ਕਦਮ ਵੀ ਅੱਗੇ ਨਾ ਪੁੱਟਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

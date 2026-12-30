@@ -1,0 +1,37 @@
+{
+  "s1-1": {
+    "hash": "4610855c7ec65e2bc01e741d8390c97264933531e6e166cada23ac53b0f317f4",
+    "voice": "Aoede",
+    "text": "ਸਮੁੰਦਰ ਪਾਰੋਂ ਇੱਕ ਮੁਸਾਫ਼ਰ ਆਪਣੇ ਪਿੰਡ ਮੁੜਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "67033d8f5cd334de80fafec370d13f3c70552b0fe2dde1d0db1d827c8ebdca17",
+    "voice": "Algieba",
+    "text": "ਮੈਂ ਵੱਡੇ ਵੱਡੇ ਜਹਾਜ਼ ਵੇਖੇ ਨੇ। ਪਰ ਰੋਡਸ ਦੇ ਟਾਪੂ ਉੱਤੇ ਜਿਹੜਾ ਕਮਾਲ ਮੈਂ ਕੀਤਾ ਉਹ ਕਿਸੇ ਨੇ ਨਹੀਂ ਕੀਤਾ ਹੋਣਾ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "45854f79dd3fdfe9ebb60ada5bced38bf7ceed1309c2a6121b89ca12f56ee3a7",
+    "voice": "Aoede",
+    "text": "ਦੋਸਤ ਨੇ ਪੁੱਛਿਆ ਕਿ ਉੱਥੇ ਅਜਿਹਾ ਕੀ ਹੋਇਆ ਸੀ। ਮੁਸਾਫ਼ਰ ਨੇ ਧਰਤੀ ਉੱਤੇ ਪੈਰ ਨਾਲ ਇੱਕ ਲੰਮੀ ਲਕੀਰ ਖਿੱਚੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "50edc59f53fde435481ad40862f37850d9d8d076d7b2aa17202fe11a20377654",
+    "voice": "Algieba",
+    "text": "ਇੱਕ ਦਿਨ ਸਾਰੇ ਖਿਡਾਰੀ ਮੈਦਾਨ ਵਿੱਚ ਇਕੱਠੇ ਹੋਏ। ਮੈਂ ਏਨੀ ਲੰਮੀ ਛਾਲ ਮਾਰੀ ਕਿ ਸਾਰੇ ਮੂੰਹ ਅੱਡ ਕੇ ਵੇਖਦੇ ਰਹਿ ਗਏ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "378654b2c04ec9ffaa9876e3a4da1765fffa80f44cc14b8ea04a969e3b240b6c",
+    "voice": "Aoede",
+    "text": "ਉਹਨੇ ਇੱਕ ਪੱਥਰ ਆਪਣੇ ਪੈਰਾਂ ਕੋਲ ਰੱਖਿਆ। ਦੂਜੇ ਪੱਥਰ ਲਈ ਉਹ ਕਈ ਕਦਮ ਦੂਰ ਤੱਕ ਤੁਰਦਾ ਹੀ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

@@ -68,5 +68,19 @@
     "text": "ਤੂੰ ਸਾਡੀਆਂ ਆਵਾਜ਼ਾਂ ਨਹੀਂ ਸੁਣੀਆਂ ਤਾਂ ਕੀ ਹੋਇਆ? ਸਾਡੀ ਮਿਹਨਤ ਤਾਂ ਵੇਖ ਸਕਦਾ ਏਂ।",
     "speaker": "ox",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "e0e7577d8adfc8b5ad49033bb0d2064840140603f1e181626a6d6adad7a7c6af",
+    "voice": "Aoede",
+    "text": "ਗੱਡਾ ਚੜ੍ਹਾਈ ਲੰਘ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "68fed978d7694514c5bb4ca24ac7969f75c9c9281f7803ce6d8d78dc171b1d6f",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਸਭ ਤੋਂ ਉੱਚੀ ਸ਼ਿਕਾਇਤ ਕਰਨ ਵਾਲੇ ਉੱਤੇ ਹੀ ਸਭ ਤੋਂ ਵੱਧ ਭਾਰ ਨਹੀਂ ਹੁੰਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

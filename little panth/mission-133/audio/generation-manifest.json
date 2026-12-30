@@ -26,5 +26,61 @@
     "text": "ਆਹ ਮਹਿਮਾਨ ਕਿੱਥੋਂ ਆ ਗਿਆ? ਤੈਨੂੰ ਤਾਂ ਸਵੇਰੇ ਮੈਂ ਪਿੰਡ ਦੇ ਦੂਜੇ ਪਾਸੇ ਵੇਖਿਆ ਸੀ। ਚੱਲ ਮੇਰੇ ਨਾਲ!",
     "speaker": "farmer",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "c15b3522cdfdd38258d01f98438e9938af492b2eb64038c20c70268aabdcf714",
+    "voice": "Aoede",
+    "text": "ਸੂਰ ਨੇ ਚਰਵਾਹੇ ਨੂੰ ਨੇੜੇ ਆਉਂਦਾ ਵੇਖਿਆ ਤਾਂ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਚੀਕਣ ਲੱਗਾ। ਕਦੇ ਸੱਜੇ ਭੱਜੇ ਕਦੇ ਖੱਬੇ ਮੁੜੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "633af1ed30049c4b188ac43f8904d037a5e5fce8903aba203914bcb939164edd",
+    "voice": "Puck",
+    "text": "ਮੈਨੂੰ ਇੱਥੇ ਹੀ ਰਹਿਣ ਦਿਓ! ਮੈਂ ਤੁਹਾਡਾ ਘਾਹ ਨਹੀਂ ਖਾਧਾ। ਮੈਂ ਤਾਂ ਬੱਸ ਥੋੜ੍ਹੀ ਦੇਰ ਆਰਾਮ ਕਰਨ ਆਇਆ ਸਾਂ!",
+    "speaker": "friend-mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "705e9f6fa6544bf3f8b2917a1b2b34b361e8a15733673dcc6ee6f46433b974fd",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਭੇਡ ਨੇ ਸਿਰ ਚੁੱਕਿਆ। ਉਹਨੇ ਸੂਰ ਨੂੰ ਕੋਲੋਂ ਲੰਘਦਿਆਂ ਰੋਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "7589600bf97705adc9d7028bebae3c199d71c0a3357e3e190898d876582aa399",
+    "voice": "Leda",
+    "text": "ਸਾਨੂੰ ਵੀ ਇਹ ਅਕਸਰ ਫੜਦਾ ਏ। ਅਸੀਂ ਤਾਂ ਕਦੇ ਏਨਾ ਰੌਲਾ ਨਹੀਂ ਪਾਇਆ। ਤੂੰ ਵੀ ਬਹਾਦਰ ਬਣ!",
+    "speaker": "lamb",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "eddae418e5c5057cee979926209ff777e84dc8588c0463a4733d3a7ccb0c1fe6",
+    "voice": "Aoede",
+    "text": "ਸੂਰ ਨੇ ਸਾਹ ਲਿਆ। ਉਹਨੇ ਭੇਡ ਦੀ ਨਵੀਂ ਉੱਗੀ ਉੱਨ ਵੱਲ ਤੱਕਿਆ ਤੇ ਆਪਣੀ ਸਾਫ਼ ਪਿੱਠ ਵਿਖਾਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "6b00c155bbf2915346e88252c650a1a80c765472814808665759d39644796ae4",
+    "voice": "Puck",
+    "text": "ਤੇਰੀ ਤਾਂ ਇਹ ਉੱਨ ਲਾਹ ਕੇ ਤੈਨੂੰ ਛੱਡ ਦਿੰਦਾ ਏ। ਮੇਰੇ ਕੋਲ ਉੱਨ ਨਹੀਂ। ਮੈਨੂੰ ਆਪਣੀ ਜਾਨ ਦਾ ਡਰ ਏ!",
+    "speaker": "friend-mouse",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "d5960c2c5bba4cde8112535f1b7e564065791e5b435fe9ec877fca6193bc1034",
+    "voice": "Aoede",
+    "text": "ਭੇਡ ਨੂੰ ਆਪਣੀ ਗੱਲ ਉੱਤੇ ਸ਼ਰਮ ਆਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "904f8abb3a81a3c206a8c273d8b7f84c9fb98ba05b237a9f6ccf02d94bcfa535",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਕਿਸੇ ਦੇ ਡਰ ਉੱਤੇ ਹੱਸਣ ਤੋਂ ਪਹਿਲਾਂ ਉਹਦੀ ਹਾਲਤ ਸਮਝੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

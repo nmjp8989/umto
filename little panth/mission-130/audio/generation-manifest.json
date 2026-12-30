@@ -54,5 +54,33 @@
     "text": "ਪੱਥਰ ਦੀ ਕੀ ਗੱਲ ਏ? ਮੇਰੇ ਚਾਰ ਮਜ਼ਬੂਤ ਪੈਰ ਨੇ। ਮੈਂ ਤਾਂ ਕਿਸੇ ਪੱਥਰ ਵਾਂਗ ਨਹੀਂ ਰੁੜ੍ਹਨਾ!",
     "speaker": "donkey",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "d6e93a9d7a7031f2489dec0092199caf9d8c1c73dcf2b9ea235484169b68a76a",
+    "voice": "Aoede",
+    "text": "ਅਗਲਾ ਪੈਰ ਧਰਦਿਆਂ ਹੀ ਮਿੱਟੀ ਖਿਸਕ ਗਈ। ਖੋਤਾ ਤਿਲਕਦਾ ਹੋਇਆ ਹੇਠਲੀ ਝਾੜੀ ਵਿੱਚ ਜਾ ਅਟਕਿਆ। ਮਾਲਕ ਦੌੜ ਕੇ ਨੇੜੇ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "176a79a48742351ce3adfedf951598055e407e10a3ebba414bcba9c70a270345",
+    "voice": "Charon",
+    "text": "ਮੈਨੂੰ ਉੱਪਰ ਖਿੱਚ ਲੈ! ਹੁਣ ਸਮਝ ਆਈ ਕਿ ਰਾਹ ਬਣਾਉਣ ਵਾਲਿਆਂ ਨੇ ਮੋੜ ਕਿਉਂ ਰੱਖਿਆ ਸੀ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "536b6aa497e15ed20b75ba09caf47c304bc061d38684b98b3b7df8f10496025a",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਲੰਮੇ ਰਾਹ ਘਰ ਮੁੜੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "9abf83a27de7bcda5210501672dd923ae6560ec6ee84d295e5d4428f13ad4c8c",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਤਜਰਬੇਕਾਰ ਸਾਥੀ ਦੀ ਸਲਾਹ ਨੂੰ ਜ਼ਿੱਦ ਵਿੱਚ ਆ ਕੇ ਨਾ ਠੁਕਰਾਓ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

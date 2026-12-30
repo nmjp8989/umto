@@ -1,0 +1,9 @@
+{
+  "s1-1": {
+    "hash": "072434464ba9ca18afec2ccffcd60bf1531abcf2fecf2b0913613acdffb891db",
+    "voice": "Aoede",
+    "text": "ਦੋ ਸਾਥੀ ਮੇਲੇ ਨੂੰ ਜਾ ਰਹੇ ਸਨ। ਇੱਕ ਕੋਲ ਪਾਣੀ ਸੀ ਤੇ ਦੂਜੇ ਕੋਲ ਰੋਟੀਆਂ। ਦੋਵੇਂ ਰਾਹ ਵਿੱਚ ਵੰਡ ਕੇ ਖਾਂਦੇ ਪੀਂਦੇ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
