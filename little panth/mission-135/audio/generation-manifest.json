@@ -26,5 +26,40 @@
     "text": "ਤਿੰਨ ਛਾਲਾਂ! ਮੈਨੂੰ ਤਾਂ ਲੱਗਿਆ ਸੀ ਪਹਿਲੀ ਵਾਰੀ ਹੀ ਡੁੱਬ ਜਾਵੇਗਾ। ਚੱਲ ਹੁਣ ਮੇਰੀ ਵਾਰੀ ਏ।",
     "speaker": "girl",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "f70583bdaa5278b84213167bcd2634bd40982dbbd0a7c629dc64a4e936d61b5a",
+    "voice": "Aoede",
+    "text": "ਦੂਜਾ ਪੱਥਰ ਪੱਤਿਆਂ ਕੋਲ ਡਿੱਗਿਆ। ਲਹਿਰਾਂ ਨਾਲ ਇੱਕ ਪੱਤਾ ਉਲਟ ਗਿਆ। ਹੇਠੋਂ ਨਿੱਕਾ ਜਿਹਾ ਡੱਡੂ ਘਬਰਾ ਕੇ ਬਾਹਰ ਨਿਕਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "b5690c4cb9525439d6b5d94b4b4f6488b4b11af439d2bfd269aa8c5fc3121e17",
+    "voice": "Puck",
+    "text": "ਮਾਂ ਮੈਨੂੰ ਲੁਕਣ ਲਈ ਥਾਂ ਨਹੀਂ ਲੱਭਦੀ! ਜਿੱਧਰ ਵੀ ਤੈਰਦਾ ਹਾਂ ਉੱਧਰ ਹੀ ਪੱਥਰ ਆ ਡਿੱਗਦਾ ਏ!",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "6d7cb0f11754553bbd3624f01bed33baaa3c400ad0abd837d0192beee78b108f",
+    "voice": "Aoede",
+    "text": "ਬੱਚਿਆਂ ਨੇ ਪਾਣੀ ਵਿੱਚ ਹਲਚਲ ਵੇਖੀ। ਮੁੰਡੇ ਨੇ ਇੱਕ ਹੋਰ ਪੱਥਰ ਚੁੱਕਿਆ। ਇੰਨੇ ਨੂੰ ਵੱਡਾ ਡੱਡੂ ਪੱਤੇ ਉੱਤੇ ਚੜ੍ਹ ਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "969eb978b8c936f92976f9269fc63f09f3af6fc6101d987ebf99916ab7339dec",
+    "voice": "Puck",
+    "text": "ਬੱਚਿਓ ਰੁਕ ਜਾਓ! ਤੁਹਾਨੂੰ ਉੱਪਰੋਂ ਬੱਸ ਪਾਣੀ ਦਿਸਦਾ ਏ। ਥੱਲੇ ਸਾਡੇ ਨਿੱਕੇ ਨਿੱਕੇ ਬੱਚੇ ਖੇਡ ਰਹੇ ਨੇ!",
+    "speaker": "frog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "c0965e586693b31042c1a5c22dc701bdccad68d22da1cbb860e95e596f15c4f1",
+    "voice": "Aoede",
+    "text": "ਮੁੰਡੇ ਦਾ ਹੱਥ ਹਵਾ ਵਿੱਚ ਰੁਕ ਗਿਆ। ਉਹਨੇ ਪੱਤੇ ਹੇਠੋਂ ਦੋ ਨਿੱਕੀਆਂ ਅੱਖਾਂ ਆਪਣੇ ਵੱਲ ਤੱਕਦੀਆਂ ਵੇਖੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

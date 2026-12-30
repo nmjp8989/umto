@@ -47,5 +47,40 @@
     "text": "ਅਗਲੇ ਮੋੜ ਉੱਤੇ ਖੋਤਾ ਰੁਕ ਗਿਆ। ਮਾਲਕ ਨੇ ਤੁਰਨ ਲਈ ਕਿਹਾ ਪਰ ਉਹਨੇ ਇੱਕ ਕਦਮ ਵੀ ਅੱਗੇ ਨਾ ਪੁੱਟਿਆ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "fdc812913e061914f0abcc7a48f1ef614e2c15d3c01d83287e191d0480923b2f",
+    "voice": "Charon",
+    "text": "ਪਹਿਲਾਂ ਤੂੰ ਵੀ ਮੇਰੇ ਅੱਗੇ ਸਿਰ ਝੁਕਾ। ਬਾਕੀ ਸਾਰੇ ਮੇਰਾ ਸਤਿਕਾਰ ਕਰਦੇ ਨੇ ਤਾਂ ਤੂੰ ਕਿਉਂ ਨਹੀਂ?",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "58a36632a486fc51640f9a511957442d3085b0c910352f279595327e063d7602",
+    "voice": "Aoede",
+    "text": "ਮੰਦਰ ਕੋਲ ਸੇਵਕਾਂ ਨੇ ਤਸਵੀਰ ਉਤਾਰ ਕੇ ਉੱਚੀ ਥਾਂ ਰੱਖ ਦਿੱਤੀ। ਲੋਕ ਖੋਤੇ ਕੋਲੋਂ ਲੰਘ ਕੇ ਤਸਵੀਰ ਅੱਗੇ ਜਾ ਖੜ੍ਹੇ ਹੋਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "8e0f4d4e13457c121223f9e98dcce9bf0d64c9465c226be407435016695d4fa7",
+    "voice": "Algieba",
+    "text": "ਹੁਣ ਵੇਖ ਲੈ ਮਿੱਤਰਾ। ਜਿੱਧਰ ਤਸਵੀਰ ਗਈ ਸਾਰਿਆਂ ਦਾ ਧਿਆਨ ਵੀ ਉੱਧਰ ਹੀ ਚਲਾ ਗਿਆ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "666fd8dedcc110bdf1e20ae218aef3ed21a9f6d8a0e1d8ef62b9ec88486272a7",
+    "voice": "Aoede",
+    "text": "ਖੋਤੇ ਨੇ ਚੁੱਪਚਾਪ ਸਿਰ ਨੀਵਾਂ ਕਰ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "50ae21e101ecbae4b454129896fa257bf5d7c76642abd0d56cfadae28abc6f5f",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਕਿਸੇ ਹੋਰ ਨੂੰ ਮਿਲਦਾ ਮਾਣ ਆਪਣੇ ਨਾਂ ਨਹੀਂ ਲਾਉਣਾ ਚਾਹੀਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

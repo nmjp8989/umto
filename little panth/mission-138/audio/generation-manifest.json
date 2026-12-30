@@ -19,5 +19,26 @@
     "text": "ਦੋਹਾਂ ਨੇ ਅੱਖਾਂ ਉੱਤੇ ਹੱਥ ਰੱਖ ਕੇ ਵੇਖਿਆ। ਬਿੰਦੂ ਕਦੇ ਲਹਿਰ ਉੱਤੇ ਚੜ੍ਹਦਾ ਤੇ ਕਦੇ ਪਾਣੀ ਪਿੱਛੇ ਲੁਕ ਜਾਂਦਾ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "c95d9ec41db881d828c4ca8a93c980f2a9d37e0dd7226f9e602de0dd414c3ff1",
+    "voice": "Algieba",
+    "text": "ਮੈਨੂੰ ਤਾਂ ਕੋਈ ਵੱਡਾ ਜਹਾਜ਼ ਲੱਗਦਾ ਏ। ਸ਼ਾਇਦ ਦੂਰ ਦੇ ਦੇਸ਼ ਤੋਂ ਰੇਸ਼ਮ ਤੇ ਮਸਾਲੇ ਲੈ ਕੇ ਆ ਰਿਹਾ ਹੋਵੇ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "6654aa3b8312fbbc806e8f3035d6e0d84087cae9255cb29b57cb8511286be8fb",
+    "voice": "Aoede",
+    "text": "ਉਹ ਉਡੀਕਣ ਲੱਗੇ। ਚੀਜ਼ ਨੇੜੇ ਆਈ ਤਾਂ ਨਾ ਕੋਈ ਉੱਚਾ ਮਸਤੂਲ ਦਿਸਿਆ ਤੇ ਨਾ ਹੀ ਕੋਈ ਚਿੱਟਾ ਪਾਲ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "16d2081547911b232efbf78dad55df7a2718b1c1ad659e17d07e223948ea52b4",
+    "voice": "Iapetus",
+    "text": "ਜਹਾਜ਼ ਤਾਂ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਹ ਤਾਂ ਕਿਸੇ ਮਛੇਰੇ ਦੀ ਛੋਟੀ ਜਿਹੀ ਬੇੜੀ ਜਾਪਦੀ ਏ। ਬੰਦਾ ਕਿੱਥੇ ਏ?",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
   }
 }

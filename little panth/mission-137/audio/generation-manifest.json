@@ -33,5 +33,33 @@
     "text": "ਉਹਨੇ ਇੱਕ ਪੱਥਰ ਆਪਣੇ ਪੈਰਾਂ ਕੋਲ ਰੱਖਿਆ। ਦੂਜੇ ਪੱਥਰ ਲਈ ਉਹ ਕਈ ਕਦਮ ਦੂਰ ਤੱਕ ਤੁਰਦਾ ਹੀ ਗਿਆ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "58183674b949a35e2bbf43509b3adea7ab8e28f2c82a63e92705ff8ace2c5402",
+    "voice": "Iapetus",
+    "text": "ਐਨੀ ਲੰਮੀ ਛਾਲ? ਇੱਥੋਂ ਤਾਂ ਮੈਨੂੰ ਦੂਜਾ ਪੱਥਰ ਵੀ ਮਸਾਂ ਦਿਸਦਾ ਏ। ਸੱਚੀਂ ਤੂੰ ਉੱਥੇ ਪਹੁੰਚ ਗਿਆ ਸੈਂ?",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "f2977dd142b69a65351793d4487d8b1e18e2fbc26c6241888b2713e95c79e751",
+    "voice": "Aoede",
+    "text": "ਮੁਸਾਫ਼ਰ ਨੇ ਛਾਤੀ ਚੌੜੀ ਕੀਤੀ। ਉਹਨੇ ਕਿਹਾ ਕਿ ਜੇ ਕਿਸੇ ਨੂੰ ਸ਼ੱਕ ਸੀ ਤਾਂ ਰੋਡਸ ਦੇ ਲੋਕਾਂ ਤੋਂ ਪੁੱਛ ਸਕਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "ae8b46f78fa5ff6de9685f7c4cd386aca54635ceb4411cf6ece77c4bc1480ffe",
+    "voice": "Iapetus",
+    "text": "ਏਨੀ ਦੂਰ ਜਾਣ ਦੀ ਕੀ ਲੋੜ ਏ? ਇਹੋ ਥਾਂ ਰੋਡਸ ਸਮਝ ਲੈ। ਆਹ ਰਹੇ ਪੱਥਰ ਤੇ ਆਹ ਤੇਰੀਆਂ ਲੱਤਾਂ!",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "89062860930f0e72d9a2acc4b9c6f4e3253d09572361b711f74e708269fa4aa4",
+    "voice": "Aoede",
+    "text": "ਮੁਸਾਫ਼ਰ ਨੇ ਦੌੜ ਲਾਈ। ਬਾਹਾਂ ਝੁਲਾਈਆਂ ਤੇ ਛਾਲ ਮਾਰ ਦਿੱਤੀ। ਰੇਤ ਵਿੱਚ ਪੈਰਾਂ ਦੇ ਨਿਸ਼ਾਨ ਪਹਿਲੇ ਪੱਥਰ ਕੋਲ ਹੀ ਬਣੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

@@ -5,5 +5,47 @@
     "text": "ਦੋ ਸਾਥੀ ਮੇਲੇ ਨੂੰ ਜਾ ਰਹੇ ਸਨ। ਇੱਕ ਕੋਲ ਪਾਣੀ ਸੀ ਤੇ ਦੂਜੇ ਕੋਲ ਰੋਟੀਆਂ। ਦੋਵੇਂ ਰਾਹ ਵਿੱਚ ਵੰਡ ਕੇ ਖਾਂਦੇ ਪੀਂਦੇ ਗਏ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "0e3044100217a488a860b2d20218c504b41414b92505422459c95f5263d032e0",
+    "voice": "Iapetus",
+    "text": "ਅੱਧੀ ਰੋਟੀ ਤੇਰੀ ਅੱਧੀ ਮੇਰੀ। ਰਲ ਕੇ ਤੁਰੀਏ ਤਾਂ ਲੰਮਾ ਰਾਹ ਵੀ ਛੇਤੀ ਮੁੱਕ ਜਾਂਦਾ ਏ।",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "311b08d5a4b6f1075ee9e4de121d54a3400d41273dfd5829e42f67359cf975fa",
+    "voice": "Aoede",
+    "text": "ਮੋੜ ਉੱਤੇ ਪਹਿਲੇ ਰਾਹੀ ਨੂੰ ਧੂੜ ਵਿੱਚ ਕੋਈ ਚਮਕਦੀ ਚੀਜ਼ ਦਿਸੀ। ਉਹਨੇ ਝੁਕ ਕੇ ਚੁੱਕੀ ਤਾਂ ਸਿੱਕਿਆਂ ਨਾਲ ਭਰਿਆ ਬਟੂਆ ਨਿਕਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "1367aa2056a5d73aa96534a9d3898ed66af06645fd55183f8d8fca1a4936715f",
+    "voice": "Algieba",
+    "text": "ਵਾਹ ਬਈ ਵਾਹ! ਅੱਜ ਤਾਂ ਮੇਰੀ ਕਿਸਮਤ ਹੀ ਖੁੱਲ੍ਹ ਗਈ। ਮੈਨੂੰ ਕਿੰਨੇ ਸਾਰੇ ਸਿੱਕੇ ਲੱਭੇ ਨੇ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "9ec13ad744a47bdcd10658724edf6637d5448fdcc69330d953cbe5f4e6c68fa9",
+    "voice": "Aoede",
+    "text": "ਸਾਥੀ ਨੇ ਮੁਸਕਰਾ ਕੇ ਬਟੂਏ ਵੱਲ ਤੱਕਿਆ। ਉਹਨੇ ਯਾਦ ਕਰਾਇਆ ਕਿ ਸਵੇਰ ਤੋਂ ਦੋਵੇਂ ਹਰ ਚੀਜ਼ ਸਾਂਝੀ ਕਰਦੇ ਆਏ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "db2d3b2fe1f0151e8812957627fac7c064dc8de1829ff83d0ab0674ab92a1658",
+    "voice": "Iapetus",
+    "text": "ਤੂੰ ਇਹ ਕਿਉਂ ਨਹੀਂ ਆਖਦਾ ਕਿ ਸਾਨੂੰ ਬਟੂਆ ਲੱਭਿਆ ਏ? ",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "39d27fc5ae399208f12c1f77ca38c882476b8553e52360f9dd8c7aa89db5b572",
+    "voice": "Aoede",
+    "text": "ਪਹਿਲੇ ਨੇ ਬਟੂਆ ਕੱਸ ਕੇ ਫੜ ਲਿਆ। ਉਹਨੇ ਕਿਹਾ ਕਿ ਜਿਹਦੀ ਨਜ਼ਰ ਪਹਿਲਾਂ ਪਈ ਸੀ ਬਟੂਆ ਵੀ ਉਹਦਾ ਹੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }
