@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "e0f2048f644b79cec104d6280c01be66672b9ec665f01fb21cdd2e483f93a806",
+    "voice": "Aoede",
+    "text": "ਹਰ ਸਵੇਰ ਜਦੋਂ ਚਰਵਾਹਾ ਭੇਡਾਂ ਨੂੰ ਚਰਾਉਣ ਲੈ ਜਾਂਦਾ ਇੱਕ ਬਘਿਆੜ ਦੂਰ ਪੱਥਰ ਕੋਲ ਆ ਬੈਠਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "3dce9dde4a863b92a9e61124b6dca8432df02b46f7af84bb861c55cd3544eb7c",
+    "voice": "Fenrir",
+    "text": "ਅੱਜ ਫੇਰ ਆ ਗਿਆ ਏਂ! ਤੈਨੂੰ ਨੇੜੇ ਨਹੀਂ ਆਉਣ ਦੇਣਾ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "990ddf1fd829525abc9a24ae8ebb044281f85a315284e8e3a71f7e67a1af11a6",
+    "voice": "Aoede",
+    "text": "ਕਈ ਦਿਨ ਲੰਘ ਗਏ। ਬਘਿਆੜ ਨੇ ਕਿਸੇ ਭੇਡ ਨੂੰ ਹੱਥ ਨਾ ਲਾਇਆ। ਇੱਕ ਦਿਨ ਉਹ ਇੱਜੜ ਦੇ ਨਾਲ ਨਾਲ ਤੁਰਨ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "1430dc10d63515cb72f1a21b771d7a2c51ef0a8055945659446e3d5e1cad04ed",
+    "voice": "Fenrir",
+    "text": "ਮੈਂ ਤਾਂ ਆਪਣੇ ਰਾਹ ਤੁਰ ਰਿਹਾ ਹਾਂ। ਤੂੰ ਹਰ ਵਾਰੀ ਮੈਨੂੰ ਵੇਖ ਕੇ ਆਪਣੀ ਲਾਠੀ ਕਿਉਂ ਚੁੱਕ ਲੈਂਦਾ ਏਂ?",
+    "speaker": "wolf",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "07ad179c92a3cb87b7afb23a997fbd0e882990e76a5d19004d8e99c15ba47bf8",
+    "voice": "Aoede",
+    "text": "ਹੌਲੀ ਹੌਲੀ ਚਰਵਾਹੇ ਦਾ ਡਰ ਦੂਰ ਹੋ ਗਿਆ। ਹੁਣ ਉਹ ਬਘਿਆੜ ਨੂੰ ਵੇਖ ਕੇ ਵੀ ਆਰਾਮ ਨਾਲ ਰੁੱਖ ਹੇਠਾਂ ਬੈਠ ਜਾਂਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "b5700f376d61e180fa430d03745b1213de31b8c02dfe7bfeeb55dd1246a67a11",
+    "voice": "Fenrir",
+    "text": "ਜਦੋਂ ਦਾ ਇਹ ਆਇਆ ਏ ਕੋਈ ਹੋਰ ਜਾਨਵਰ ਵੀ ਇੱਧਰ ਨਹੀਂ ਆਇਆ। ਇਹ ਤਾਂ ਮੇਰਾ ਕੰਮ ਸੌਖਾ ਕਰਦਾ ਏ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "0d0d3ba1275daa84a94b79f93b5438e1a0210fc0797d63608cc36ddd1e91e0d0",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਦੁਪਹਿਰ ਚਰਵਾਹੇ ਨੂੰ ਪਿੰਡ ਜਾਣਾ ਪੈ ਗਿਆ। ਉਹਨੇ ਇੱਜੜ ਗਿਣਿਆ ਤੇ ਬਘਿਆੜ ਨੂੰ ਕੋਲ ਬੁਲਾ ਕੇ ਇੱਕ ਕੰਮ ਸੌਂਪਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "d93f4a7395af101ebfc50d97156ff3e20db7de9f14ac182075a2e10a8d6ad9ea",
+    "voice": "Fenrir",
+    "text": "ਮੈਂ ਥੋੜ੍ਹੀ ਦੇਰ ਲਈ ਘਰ ਚੱਲਿਆ ਹਾਂ। ਤੂੰ ਭੇਡਾਂ ਦਾ ਧਿਆਨ ਰੱਖੀਂ। ਕੋਈ ਵੀ ਨਦੀ ਵੱਲ ਨਾ ਜਾਵੇ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "13a31c393fe7823adbd253c9789631496f750279d979b6eb60083b2e12ec1b9b",
+    "voice": "Aoede",
+    "text": "ਚਰਵਾਹਾ ਮੋੜ ਮੁੜਿਆ ਹੀ ਸੀ ਕਿ ਬਘਿਆੜ ਭੇਡਾਂ ਪਿੱਛੇ ਦੌੜ ਪਿਆ। ਇੱਜੜ ਖਿੱਲਰ ਗਿਆ। ਛੋਟਾ ਲੇਲਾ ਝਾੜੀਆਂ ਵਿੱਚ ਲੁਕ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "300a1c6492493250678f5ed4a54f8399b7c232a39664094ba9554ec966de2b95",
+    "voice": "Puck",
+    "text": "ਬਾਕੀ ਭੇਡਾਂ ਕਿੱਥੇ ਗਈਆਂ? ਜਿਹਨੇ ਸਾਡੀ ਰਾਖੀ ਕਰਨੀ ਸੀ ਉਹੀ ਸਾਡੇ ਪਿੱਛੇ ਪੈ ਗਿਆ!",
+    "speaker": "child-crab",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "2a8c90ef21dd67701aeb34c78150affdbb101e29280b6c0dd72ad517f90b03f2",
+    "voice": "Aoede",
+    "text": "ਚਰਵਾਹਾ ਮੁੜਿਆ ਤਾਂ ਕਈ ਭੇਡਾਂ ਗਾਇਬ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "aa7621e61c421161120dadb5027641f6d3a2db1b889fcb2d726de8f71360675c",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਵੱਡੀ ਜ਼ਿੰਮੇਵਾਰੀ ਸੌਂਪਣ ਤੋਂ ਪਹਿਲਾਂ ਪਰਖੋ ਕਿ ਸਾਥੀ ਭਰੋਸੇ ਦੇ ਯੋਗ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

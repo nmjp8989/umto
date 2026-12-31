@@ -61,5 +61,26 @@
     "text": "ਮੁੰਡੇ ਦਾ ਹੱਥ ਹਵਾ ਵਿੱਚ ਰੁਕ ਗਿਆ। ਉਹਨੇ ਪੱਤੇ ਹੇਠੋਂ ਦੋ ਨਿੱਕੀਆਂ ਅੱਖਾਂ ਆਪਣੇ ਵੱਲ ਤੱਕਦੀਆਂ ਵੇਖੀਆਂ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "47ac5ae8e650c3eaaf5c39af3caadbb5032b4344c9359da1b712ee40842a367d",
+    "voice": "Orus",
+    "text": "ਸਾਨੂੰ ਤਾਂ ਬੱਸ ਛਾਲਾਂ ਗਿਣਨ ਦਾ ਚਾਅ ਸੀ। ਤੁਹਾਨੂੰ ਸੱਟ ਲੱਗ ਸਕਦੀ ਏ ਇਹ ਅਸੀਂ ਸੋਚਿਆ ਹੀ ਨਹੀਂ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "bb13badf67bcf073bf3d89d7593fc436e856738b42f3778c5a8580e8670e870a",
+    "voice": "Aoede",
+    "text": "ਦੋਹਾਂ ਨੇ ਪੱਥਰ ਰੱਖ ਦਿੱਤੇ ਤੇ ਕਿਨਾਰੇ ਬੈਠ ਕੇ ਡੱਡੂਆਂ ਦੀਆਂ ਛਾਲਾਂ ਗਿਣੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "72b374369b338f5daf0f7c3fdfb747432a27e338b60a364cbe1640fb18ad944b",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਧਿਆਨ ਰੱਖੋ ਕਿ ਤੁਹਾਡੀ ਖੇਡ ਕਿਸੇ ਹੋਰ ਲਈ ਮੁਸੀਬਤ ਨਾ ਬਣੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

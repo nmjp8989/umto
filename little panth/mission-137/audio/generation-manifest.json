@@ -61,5 +61,26 @@
     "text": "ਮੁਸਾਫ਼ਰ ਨੇ ਦੌੜ ਲਾਈ। ਬਾਹਾਂ ਝੁਲਾਈਆਂ ਤੇ ਛਾਲ ਮਾਰ ਦਿੱਤੀ। ਰੇਤ ਵਿੱਚ ਪੈਰਾਂ ਦੇ ਨਿਸ਼ਾਨ ਪਹਿਲੇ ਪੱਥਰ ਕੋਲ ਹੀ ਬਣੇ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "e63d94e118d25110ddf4dfec10e3c67d57081110277b722f24e0d9d837f449e6",
+    "voice": "Algieba",
+    "text": "ਲੱਗਦਾ ਏ ਅੱਜ ਮੇਰੀਆਂ ਗੱਲਾਂ ਮੇਰੇ ਪੈਰਾਂ ਨਾਲੋਂ ਕਿਤੇ ਵੱਧ ਦੂਰ ਨਿਕਲ ਗਈਆਂ ਨੇ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "48e0549ea04711bc5b8670ec81b5a7f2c8b26a5f9eab35cb6bb288d29e893049",
+    "voice": "Aoede",
+    "text": "ਦੋਸਤ ਨੇ ਹੱਸ ਕੇ ਦੋਵੇਂ ਪੱਥਰ ਚੁੱਕ ਲਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "8f658ee6be0448be4b68471b6cc25998fe5de57d475b0431e1ef3a906ff011b3",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਵੱਡੀਆਂ ਗੱਲਾਂ ਕਰਨ ਨਾਲੋਂ ਕੰਮ ਕਰ ਕੇ ਵਿਖਾਉਣਾ ਚੰਗਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

@@ -47,5 +47,40 @@
     "text": "ਪਹਿਲੇ ਨੇ ਬਟੂਆ ਕੱਸ ਕੇ ਫੜ ਲਿਆ। ਉਹਨੇ ਕਿਹਾ ਕਿ ਜਿਹਦੀ ਨਜ਼ਰ ਪਹਿਲਾਂ ਪਈ ਸੀ ਬਟੂਆ ਵੀ ਉਹਦਾ ਹੀ ਸੀ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "e60826d5dbba68c1d54f0dba88724911a834015acff480bc48514c71f849857f",
+    "voice": "Algieba",
+    "text": "ਇਹ ਮੇਰਾ ਬਟੂਆ ਏ! ਤੂੰ ਤਾਂ ਓਧਰ ਰੁੱਖ ਵੱਲ ਵੇਖਦਾ ਪਿਆ ਸੈਂ। ਤੈਨੂੰ ਕੀ ਪਤਾ ਸੀ?",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "31ef8f51adc12cf7962118d65a3eb7ba5cc9a80d4a78cf5166f8fb432bb4130c",
+    "voice": "Aoede",
+    "text": "ਪਿੱਛੋਂ ਇੱਕ ਬਜ਼ੁਰਗ ਬਟੂਆ ਲੱਭਦਾ ਆਇਆ। ਉਹਨੇ ਉੱਚੀ ਆਵਾਜ਼ ਮਾਰੀ। ਪਹਿਲਾ ਘਬਰਾ ਕੇ ਬੋਲਿਆ ਕਿ ਹੁਣ ਆਪਾਂ ਫਸ ਗਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "9e4cfc5cc0bb77e28d971641ae456acdc285d43591a06498fd5b490fcb829bc2",
+    "voice": "Iapetus",
+    "text": "ਪਹਿਲਾਂ ਤਾਂ ਤੂੰ ਮੇਰਾ ਮੇਰਾ ਆਖਦਾ ਸੈਂ। ਮੁਸੀਬਤ ਵੇਖ ਕੇ ਅਚਾਨਕ ਆਪਾਂ ਦੋਵੇਂ ਕਿਵੇਂ ਹੋ ਗਏ?",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "f8cb35e566d7dc63f8234567f40d6d2b7b0b9598d8c2ea688993139e16e2a05a",
+    "voice": "Aoede",
+    "text": "ਪਹਿਲੇ ਨੇ ਬਟੂਆ ਉਹਦੇ ਅਸਲੀ ਮਾਲਕ ਨੂੰ ਮੋੜ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "28a93608c39fb162c914d411c551d5582edf7b13626df77d850bc718ef649e71",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਸੁਖ ਇਕੱਲੇ ਰੱਖ ਕੇ ਦੁੱਖ ਵੰਡਣ ਦੀ ਆਸ ਨਹੀਂ ਕਰਨੀ ਚਾਹੀਦੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

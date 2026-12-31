@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "d6871416194c3fd6f2562db0bd82877177e2c819c4a64a358497b19dac4237b1",
+    "voice": "Aoede",
+    "text": "ਪੋਹ ਦੀ ਸਵੇਰ ਸੀ। ਕਿਸਾਨ ਪੈਰ ਰੱਖਦਾ ਖੂਹ ਵੱਲ ਜਾ ਰਿਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "4c0af9be500bae04716f7158c7b94c87c7bd0b3c045c23d830ff6160bafd7389",
+    "voice": "Fenrir",
+    "text": "ਅੱਜ ਤਾਂ ਘਾਹ ਦੀ ਇੱਕ ਇੱਕ ਪੱਤੀ ਉੱਤੇ ਬਰਫ਼ ਚਮਕਦੀ ਏ। ਆਹ ਡੰਡੀ ਵਿਚਕਾਰ ਕੀ ਪਿਆ ਏ?",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "cc24de35c41a9ce2f4477e96dcd0a04cddcf2fe01e668c2f0f0a1deac6c8077c",
+    "voice": "Aoede",
+    "text": "ਉਹਨੂੰ ਸੁੱਕੀ ਟਾਹਣੀ ਵਰਗੀ ਚੀਜ਼ ਦਿਸੀ। ਨੇੜਿਓਂ ਵੇਖਿਆ ਤਾਂ ਉਹ ਇੱਕ ਸੱਪ ਸੀ। ਠੰਢ ਨਾਲ ਉਹਦਾ ਸਰੀਰ ਆਕੜਿਆ ਪਿਆ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "5d7319d17d33ee08aa24314ace61ada17fd5d9aa9d4a7fc5de81e4e80d576836",
+    "voice": "Fenrir",
+    "text": "ਵਿਚਾਰਾ ਹਿੱਲ ਵੀ ਨਹੀਂ ਸਕਦਾ। ਜੇ ਇੱਥੇ ਪਿਆ ਰਿਹਾ ਤਾਂ ਧੁੱਪ ਨਿਕਲਣ ਤੱਕ ਪਤਾ ਨਹੀਂ ਕੀ ਹੋਵੇਗਾ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "bfa4c9f83da38dca94ce91cda98e5abe80c66eeefd5daac17f2e8b28c594553e",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਨੂੰ ਤਰਸ ਆਇਆ। ਉਹਨੇ ਆਪਣੀ ਗਰਮ ਚਾਦਰ ਸੱਪ ਦੁਆਲੇ ਕਰ ਦਿੱਤਾ ਤੇ ਕੋਲ ਹੀ ਬੈਠ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "00b876a6ae8723d2b859ea4dcf8c0b0026d60422674cd7936ed497acdea1c6a9",
+    "voice": "Fenrir",
+    "text": "ਮੇਰੀ ਚਾਦਰ ਦਾ ਨਿੱਘ ਮਿਲੇਗਾ ਤਾਂ ਤੈਨੂੰ ਸੁਰਤ ਆ ਜਾਵੇਗੀ। ਫੇਰ ਤੂੰ ਆਪਣੀ ਖੁੱਡ ਵੱਲ ਚਲਾ ਜਾਵੀਂ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "576f2330887694ac65e021a85103bc0a567e1afe6a52808eb1d56f7ed905c7d0",
+    "voice": "Aoede",
+    "text": "ਕੁਝ ਸਮੇਂ ਮਗਰੋਂ ਸੱਪ ਦੀ ਪੂਛ ਹਿੱਲੀ। ਉਹਨੇ ਸਿਰ ਚੁੱਕਿਆ ਤੇ ਜੀਭ ਬਾਹਰ ਕੱਢੀ। ਕਿਸਾਨ ਖ਼ੁਸ਼ ਹੋ ਕੇ ਅੱਗੇ ਝੁਕਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "ab6769173d7750d546e442f8e26897e9722e3b67509a3e45ef0f042c21655239",
+    "voice": "Iapetus",
+    "text": "ਆਹ ਮੇਰੇ ਏਨਾ ਨੇੜੇ ਕੌਣ ਬੈਠਾ ਏ? ਮੇਰਾ ਰਾਹ ਛੱਡੋ। ਮੈਨੂੰ ਡਰ ਲੱਗਦਾ ਏ!",
+    "speaker": "snake",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "22d372e212bae6545876115e07777b6f98b9df41e1dea03583a19dc1ac8aac9c",
+    "voice": "Aoede",
+    "text": "ਸੱਪ ਨੇ ਝੱਟ ਵਾਰ ਕੀਤਾ। ਉਹਦੇ ਦੰਦ ਚਾਦਰ ਦੇ ਮੋਟੇ ਕਿਨਾਰੇ ਵਿੱਚ ਲੱਗੇ। ਕਿਸਾਨ ਘਬਰਾ ਕੇ ਪਿੱਛੇ ਹਟ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "048500a1cbe5fa36b9df9222459f96f2f7a58121e8395520e2983fedb37f81f4",
+    "voice": "Fenrir",
+    "text": "ਮੈਂ ਤਾਂ ਤੇਰੀ ਮਦਦ ਕਰਨੀ ਚਾਹੁੰਦਾ ਸਾਂ। ਮੈਨੂੰ ਇਹ ਵੀ ਸੋਚਣਾ ਚਾਹੀਦਾ ਸੀ ਕਿ ਤੂੰ ਡਰ ਸਕਦਾ ਏਂ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "25acc6fcb35a11a813b7a27cb27d1272bb501a5c9e101ba858710c2986668e4b",
+    "voice": "Aoede",
+    "text": "ਸੱਪ ਦੂਰ ਚਲਾ ਗਿਆ। ਕਿਸਾਨ ਨੇ ਸੁੱਖ ਦਾ ਸਾਹ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "f7d8248ebea2bb8e94e5fe1a089f2e1cf3bb8915cef9313c8e9940e74649427d",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਤਰਸ ਦੇ ਨਾਲ ਸਿਆਣਪ ਵੀ ਵਰਤੋ। ਖ਼ਤਰੇ ਤੋਂ ਦੂਰ ਰਹਿ ਕੇ ਮਾਹਰ ਦੀ ਮਦਦ ਲਵੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

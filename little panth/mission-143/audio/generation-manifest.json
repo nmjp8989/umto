@@ -1,0 +1,44 @@
+{
+  "s1-1": {
+    "hash": "c8c19659bd5efff3de0a2d8c0e099f5af6e5e3f32fce7fb64d49de91a8933a2d",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਹਿਰਨ ਬਿਮਾਰ ਹੋ ਗਿਆ। ਥੋੜ੍ਹਾ ਜਿਹਾ ਤੁਰਦਾ ਤਾਂ ਸਾਹ ਚੜ੍ਹ ਜਾਂਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "c9c389aeab91f1f68afeacbb535de532f0d5d38fee0086c42a695b515f490aa3",
+    "voice": "Puck",
+    "text": "ਅੱਜ ਤਾਂ ਨਦੀ ਤੱਕ ਜਾਣਾ ਵੀ ਔਖਾ ਏ। ਮੈਂ ਆਪਣਾ ਖਾਣਾ ਇੱਥੇ ਛਾਂ ਵਿੱਚ ਹੀ ਇਕੱਠਾ ਕਰ ਲਵਾਂ।",
+    "speaker": "stag",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "b2f99c928920272414a2d5ca2f4bdbdd8f642bc64d4a124bc7afdbf29bcfb15d",
+    "voice": "Aoede",
+    "text": "ਉਹਨੇ ਕੁਝ ਤਾਜ਼ੇ ਪੱਤੇ ਤੇ ਨਰਮ ਘਾਹ ਲਿਆ ਕੇ ਰੁੱਖ ਹੇਠਾਂ ਰੱਖ ਲਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "6c619c1051443dc547c060bf6411f82a51489b54e2569e38a0404a67110f8754",
+    "voice": "Puck",
+    "text": "ਜਦੋਂ ਤੱਕ ਮੈਂ ਫੇਰ ਦੌੜਨ ਜੋਗਾ ਹੋਵਾਂਗਾ ਓਦੋਂ ਤੱਕ ਇਹ ਘਾਹ ਮੇਰੇ ਲਈ ਬਥੇਰਾ ਏ।",
+    "speaker": "stag",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "cfff88979e3b9c7921823e35e8b6ff0b7d59332a931a1da4b72fb2d5234ddece",
+    "voice": "Aoede",
+    "text": "ਹਿਰਨ ਦੀ ਬਿਮਾਰੀ ਦੀ ਖ਼ਬਰ ਫੈਲ ਗਈ। ਸਭ ਤੋਂ ਪਹਿਲਾਂ ਇੱਕ ਖਰਗੋਸ਼ ਆਇਆ। ਉਹਦੇ ਪਿੱਛੇ ਪਿੱਛੇ ਇੱਕ ਬੱਕਰੀ ਵੀ ਪਹੁੰਚ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "6b115f0c29f7bdd974c5479cb3f72644558d5e410ab2737ce2a840b78503eff3",
+    "voice": "Puck",
+    "text": "ਕਿਵੇਂ ਏਂ ਮਿੱਤਰਾ? ਤੇਰਾ ਪਤਾ ਲੈਣ ਲਈ ਮੈਂ ਦੂਰੋਂ ਦੌੜਿਆ ਆਇਆ ਹਾਂ। ਰਾਹ ਵਿੱਚ ਕੁਝ ਖਾਧਾ ਵੀ ਨਹੀਂ।",
+    "speaker": "friend-mouse",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

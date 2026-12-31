@@ -40,5 +40,47 @@
     "text": "ਜਹਾਜ਼ ਤਾਂ ਨਹੀਂ ਹੋ ਸਕਦਾ। ਇਹ ਤਾਂ ਕਿਸੇ ਮਛੇਰੇ ਦੀ ਛੋਟੀ ਜਿਹੀ ਬੇੜੀ ਜਾਪਦੀ ਏ। ਬੰਦਾ ਕਿੱਥੇ ਏ?",
     "speaker": "friend",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "d92e5a22b7d3c11af63323e02df8cc7529d9329eb69b339669c9ca1d0c445bc5",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਵੱਡੀ ਲਹਿਰ ਨੇ ਚੀਜ਼ ਨੂੰ ਹੋਰ ਨੇੜੇ ਕਰ ਦਿੱਤਾ। ਹੁਣ ਉਹ ਚੌਰਸ ਜਿਹੀ ਲੱਗਦੀ ਸੀ। ਦੋਹਾਂ ਦੀਆਂ ਅੱਖਾਂ ਚਮਕ ਉੱਠੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "4139072117c2fe344fca599d53d7974397d121903b9244729ceed7bb62d71109",
+    "voice": "Algieba",
+    "text": "ਇਹ ਤਾਂ ਸੰਦੂਕ ਏ! ਕਿਸੇ ਜਹਾਜ਼ ਤੋਂ ਡਿੱਗਿਆ ਹੋਵੇਗਾ। ਜੇ ਅੰਦਰ ਸੋਨੇ ਦੇ ਸਿੱਕੇ ਹੋਏ ਤਾਂ ਅੱਧੇ ਤੇਰੇ ਅੱਧੇ ਮੇਰੇ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "aa8f0f904ee137dee665b73af1b1e72d185176cb893ea3c90df0d40c18e3905b",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਜੁੱਤੀਆਂ ਲਾਹ ਕੇ ਪਾਣੀ ਵੱਲ ਦੌੜੇ। ਲਹਿਰ ਪਿੱਛੇ ਹਟੀ ਤਾਂ ਭਿੱਜੀ ਹੋਈ ਲੱਕੜ ਦਾ ਇੱਕ ਮੁੱਢ ਰੇਤ ਉੱਤੇ ਰਹਿ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "17da86f73fd2d383a0e3be7c2a34d6f9408c464d0b6c20ccd220b13e5db9cb3d",
+    "voice": "Iapetus",
+    "text": "ਲੈ ਬਈ ਆਪਣਾ ਅੱਧਾ ਖ਼ਜ਼ਾਨਾ ਚੁੱਕ ਲੈ! ਸੁੱਕ ਗਿਆ ਤਾਂ ਅੱਗ ਬਾਲਣ ਦੇ ਕੰਮ ਆਵੇਗਾ।",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "17f3b766547729839a588a8a3f583e051a212a881f0a6c3415e9bbe818f6d763",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਹੱਸਦੇ ਹੋਏ ਅੱਗੇ ਤੁਰ ਪਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "d26a96c903f24d3794da2c32a58509d8d78d6ec041ccd2846ff85c1237e62377",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਆਸ ਰੱਖੋ ਪਰ ਆਪਣੀ ਕਲਪਨਾ ਨੂੰ ਸੱਚ ਮੰਨਣ ਦੀ ਕਾਹਲੀ ਨਾ ਕਰੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

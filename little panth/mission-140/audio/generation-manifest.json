@@ -1,0 +1,65 @@
+{
+  "s1-1": {
+    "hash": "cedf3ae74c8e7ae9100734c5521031255eea4cb13ac52f0a715ee6c9cc037c4f",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਨੇ ਖੇਤ ਵਾਹ ਕੇ ਮਿੱਟੀ ਨਰਮ ਕੀਤੀ। ਉਹ ਮੁੱਠੀ ਵਿੱਚੋਂ ਬੀਜ ਖਿਲਾਰਦਾ ਗਿਆ। ਦੋ ਕੂੰਜਾਂ ਉੱਪਰੋਂ ਸਭ ਕੁਝ ਵੇਖ ਰਹੀਆਂ ਸਨ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "9123a183146c16ec5a5e1e3abf162eba4c7c2bda8649a04f758e0216e09f5a3c",
+    "voice": "Iapetus",
+    "text": "ਵੇਖ ਕਿੰਨੇ ਦਾਣੇ ਖਿਲਾਰੇ ਨੇ! ਜਿਵੇਂ ਹੀ ਕਿਸਾਨ ਘਰ ਵੱਲ ਤੁਰੇਗਾ ਆਪਾਂ ਹੇਠਾਂ ਉਤਰ ਕੇ ਦਾਅਵਤ ਕਰਾਂਗੀਆਂ।",
+    "speaker": "heron",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "71f34a10a66ffbbac1edce2332143dc780e0ea928d41a9112f3c48876332980a",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਪੈਲੀ ਪਾਰ ਕਰ ਕੇ ਘਰ ਮੁੜਿਆ। ਕੂੰਜਾਂ ਨੇ ਖੰਭ ਖੋਲ੍ਹੇ ਤੇ ਲੰਮੀਆਂ ਲੱਤਾਂ ਅੱਗੇ ਕਰ ਕੇ ਖੇਤ ਵਿੱਚ ਉੱਤਰ ਆਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "bca04cccfb56c585e6a0d914c323ae2e58f982ee9bb02538a64ecf227625fe3d",
+    "voice": "Kore",
+    "text": "ਤੂੰ ਉਸ ਪਾਸੇ ਤੋਂ ਚੁਗਣਾ ਸ਼ੁਰੂ ਕਰ। ",
+    "speaker": "swallow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "e79dbd7e29781963c39221171d2edd2e3f5876611496a9f03f46c6a44436036b",
+    "voice": "Aoede",
+    "text": "ਕਿਸਾਨ ਨੂੰ ਦਾਣੇ ਚੁਗਣ ਦੀ ਆਵਾਜ਼ ਸੁਣੀ। ਉਹ ਮੁੜ ਆਇਆ ਤੇ ਖਾਲੀ ਗੋਪੀਆ ਸਿਰ ਉੱਤੇ ਘੁਮਾ ਕੇ ਉੱਚੀ ਹਾਕ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "4b63d6552d4f20c7a20d491f0344602e573649cf1bddc0a15dbeee11458626a2",
+    "voice": "Fenrir",
+    "text": "ਹੱਟੋ ਬਈ ਹੱਟੋ! ਜੇ ਹੁਣੇ ਸਾਰਾ ਬੀਜ ਖਾ ਲਿਆ ਤਾਂ ਵਾਢੀ ਵੇਲੇ ਮੇਰੇ ਕੋਲ ਕੀ ਬਚੇਗਾ?",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "391cc710e3f1c5c872ae5176d7b23fcbc33cbf7f601f3b2234c18cda79751236",
+    "voice": "Aoede",
+    "text": "ਪਹਿਲੀ ਵਾਰੀ ਦੋਵੇਂ ਡਰ ਕੇ ਉੱਡ ਗਈਆਂ। ਅਗਲੀ ਵਾਰੀ ਥੋੜ੍ਹਾ ਜਿਹਾ ਉੱਡ ਕੇ ਫੇਰ ਉਸੇ ਥਾਂ ਉੱਤਰ ਆਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "a72e495ef41309e5dfdba1ffa44f1f3be3728bdca2f16dc71a469b6c7d61025c",
+    "voice": "Iapetus",
+    "text": "ਇਹ ਤਾਂ ਖਾਲੀ ਰੱਸੀ ਘੁਮਾਉਂਦਾ ਏ। ਨਾ ਕੋਈ ਚੀਜ਼ ਕੋਲੋਂ ਲੰਘੀ ਨਾ ਖੜਕਾ ਹੋਇਆ। ਆਪਾਂ ਕਿਉਂ ਭੱਜੀਏ?",
+    "speaker": "heron",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "aaf181c8ce7f690e0c65e50c363e04448a3adf3d2a427329c709a3c6ba7c0abf",
+    "voice": "Aoede",
+    "text": "ਇਸ ਵਾਰੀ ਕਿਸਾਨ ਨੇ ਸਾਰੇ ਖੇਤ ਵਿੱਚ ਚਮਕਦੀਆਂ ਪੱਟੀਆਂ ਬੰਨ੍ਹੀਆਂ। ਡੱਬਿਆਂ ਵਿੱਚ ਕੰਕਰ ਪਾ ਕੇ ਉਹਨਾਂ ਨੂੰ ਵੀ ਡੋਰੀ ਨਾਲ ਜੋੜ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}
