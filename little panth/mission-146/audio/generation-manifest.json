@@ -1,0 +1,16 @@
+{
+  "s1-1": {
+    "hash": "5aa96fdbbb9d24a2c937dac3c0b2837f4df7b85bcb60717d1ec03844e6083e93",
+    "voice": "Aoede",
+    "text": "ਆਦਮੀ ਤੇ ਸ਼ੇਰ ਇਕੱਠੇ ਤੁਰਦੇ ਸਨ। ਗੱਲਾਂ ਕਰਦਿਆਂ ਦੋਹਾਂ ਵਿੱਚ ਤਾਕਤ ਦੀ ਬਹਿਸ ਛਿੜ ਗਈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "7a1b998e1a4ef0e865c43fcb22cfbda477389df262de3a5c897793fc72a13306",
+    "voice": "Algieba",
+    "text": "ਅਸੀਂ ਦਰਿਆਵਾਂ ਉੱਤੇ ਪੁਲ ਬਣਾ ਲੈਂਦੇ ਹਾਂ। ਪਹਾੜਾਂ ਵਿੱਚੋਂ ਰਾਹ ਕੱਢ ਲੈਂਦੇ ਹਾਂ। ਸਾਡੇ ਵਰਗਾ ਤਕੜਾ ਹੋਰ ਕੌਣ ਏ?",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

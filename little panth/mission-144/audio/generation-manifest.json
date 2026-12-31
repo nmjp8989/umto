@@ -5,5 +5,40 @@
     "text": " ਆਜੜੀ ਆਪਣੀਆਂ ਬੱਕਰੀਆਂ ਲੈ ਕੇ ਪਹਾੜੀ ਤੋਂ ਹੇਠਾਂ ਉਤਰ ਰਿਹਾ ਸੀ। ਅਚਾਨਕ ਮੀਂਹ ਪੈਣ ਲੱਗ ਪਿਆ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "742c78846be8b6eb0feab093f05fc19751d375b25940884507b865ec40240e8e",
+    "voice": "Fenrir",
+    "text": "ਛੇਤੀ ਚੱਲੋ! ਔਹ ਚੱਟਾਨ ਹੇਠਾਂ ਵੱਡੀ ਗੁਫ਼ਾ ਏ। ਆਪਾਂ ਸਾਰੇ ਉੱਥੇ ਰਾਤ ਕੱਟ ਲਵਾਂਗੇ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "62e3699c6cde03425c6a75ba263c37ea071d5bc97df601f4ad55ac733a2cb5ce",
+    "voice": "Aoede",
+    "text": "ਗੁਫ਼ਾ ਵਿੱਚ ਕੁਝ ਜੰਗਲੀ ਬੱਕਰੀਆਂ ਪਹਿਲਾਂ ਹੀ ਖੜ੍ਹੀਆਂ ਸਨ। ਉਹਨਾਂ ਦੇ ਲੰਮੇ ਸਿੰਗ ਤੇ ਚਮਕਦਾਰ ਵਾਲ ਵੇਖ ਕੇ ਆਜੜੀ ਖ਼ੁਸ਼ ਹੋ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "6ac6af82782969ac015bd47826f8c96ae7f443e554de24a067f5c1376dfc6846",
+    "voice": "Fenrir",
+    "text": "ਜੇ ਇਹ ਵੀ ਮੇਰੇ ਇੱਜੜ ਵਿੱਚ ਰਲ ਜਾਣ ਤਾਂ ਮੇਰੀਆਂ ਬੱਕਰੀਆਂ ਦੀ ਗਿਣਤੀ ਦੁੱਗਣੀ ਹੋ ਜਾਵੇ!",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "1ad1593b1269baa0b283f9563c1d9ff819ac9e50d8b9c2142ecdeda5217b484a",
+    "voice": "Aoede",
+    "text": "ਉਹਨੇ ਸੁੱਕੇ ਘਾਹ ਦੀ ਪੰਡ ਖੋਲ੍ਹੀ। ਆਪਣੀਆਂ ਬੱਕਰੀਆਂ ਨੂੰ ਥੋੜ੍ਹਾ ਜਿਹਾ ਘਾਹ ਦਿੱਤਾ ਤੇ ਵੱਡੀ ਢੇਰੀ ਨਵੀਆਂ ਅੱਗੇ ਰੱਖ ਦਿੱਤੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "e02f1746c2f271568322871944b9455db734e14a8a4fbeb35653715f4adf5768",
+    "voice": "Iapetus",
+    "text": "ਅਸੀਂ ਤਾਂ ਸਵੇਰ ਤੋਂ ਤੇਰੇ ਨਾਲ ਤੁਰੀਆਂ ਆ ਰਹੀਆਂ ਹਾਂ। ਸਾਨੂੰ ਵੀ ਭੁੱਖ ਲੱਗੀ ਏ। ਸਾਡਾ ਹਿੱਸਾ ਕਿੱਥੇ ਗਿਆ?",
+    "speaker": "goat",
+    "model": "gemini-3.8-flash-tts"
   }
 }

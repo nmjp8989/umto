@@ -40,5 +40,19 @@
     "text": "ਕਿਵੇਂ ਏਂ ਮਿੱਤਰਾ? ਤੇਰਾ ਪਤਾ ਲੈਣ ਲਈ ਮੈਂ ਦੂਰੋਂ ਦੌੜਿਆ ਆਇਆ ਹਾਂ। ਰਾਹ ਵਿੱਚ ਕੁਝ ਖਾਧਾ ਵੀ ਨਹੀਂ।",
     "speaker": "friend-mouse",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "8b2d1a8798898bc28c9e94adb212bf7d65f89184ff1f74c725c4a574d3749581",
+    "voice": "Aoede",
+    "text": "ਗੱਲਾਂ ਕਰਦਿਆਂ ਖਰਗੋਸ਼ ਨੇ ਘਾਹ ਦੀਆਂ ਪੱਤੀਆਂ ਚੱਬਣੀਆਂ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੀਆਂ। ਬੱਕਰੀ ਨੂੰ ਵੀ ਹਰੇ ਪੱਤੇ ਬੜੇ ਸੁਆਦ ਲੱਗੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "6b32e2b4155dc54126f67083ef262fdfa1b9f9d39121bdae22721ea78fa1034e",
+    "voice": "Iapetus",
+    "text": "ਤੂੰ ਬੱਸ ਆਰਾਮ ਕਰ। ਅਸੀਂ ਥੋੜ੍ਹੀ ਦੇਰ ਬੈਠ ਕੇ ਤੁਰ ਜਾਣਾ ਏ। ਵਾਹ ਇਹ ਪੱਤੇ ਕਿੰਨੇ ਮਿੱਠੇ ਨੇ!",
+    "speaker": "goat",
+    "model": "gemini-3.8-flash-tts"
   }
 }

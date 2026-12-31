@@ -61,5 +61,26 @@
     "text": "ਇਸ ਵਾਰੀ ਕਿਸਾਨ ਨੇ ਸਾਰੇ ਖੇਤ ਵਿੱਚ ਚਮਕਦੀਆਂ ਪੱਟੀਆਂ ਬੰਨ੍ਹੀਆਂ। ਡੱਬਿਆਂ ਵਿੱਚ ਕੰਕਰ ਪਾ ਕੇ ਉਹਨਾਂ ਨੂੰ ਵੀ ਡੋਰੀ ਨਾਲ ਜੋੜ ਦਿੱਤਾ।",
     "speaker": "narrator",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "5f48f85b9f5c54b78f5101e0f6fc2f94f122f28d3e96bcc9c7e5921c9a151a33",
+    "voice": "Kore",
+    "text": "ਆਹ ਕੀ ਹੋਇਆ! ਜਿੱਥੇ ਪੈਰ ਰੱਖੀਏ ਉੱਥੇ ਹੀ ਖੜ ਖੜ ਹੋਣ ਲੱਗ ਜਾਂਦੀ ਏ। ਚੱਲ ਨਦੀ ਵੱਲ ਚੱਲੀਏ।",
+    "speaker": "swallow",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "7462a696c833d7483572d9478756e363c94c36d621178a28d40e07c9ceccbafa",
+    "voice": "Aoede",
+    "text": "ਹਵਾ ਵਗਦੀ ਰਹੀ ਤੇ ਬੀਜ ਸੁਰੱਖਿਅਤ ਰਹੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "a15f2889324a5a3323f5c91ee5c010aa98e1de0f6a8bd75094e0d42dc72cc2fc",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਖਾਲੀ ਧਮਕੀਆਂ ਨਾਲੋਂ ਸੋਚ ਕੇ ਚੁੱਕਿਆ ਕਦਮ ਵੱਧ ਅਸਰ ਕਰਦਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }
