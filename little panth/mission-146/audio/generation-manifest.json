@@ -12,5 +12,75 @@
     "text": "ਅਸੀਂ ਦਰਿਆਵਾਂ ਉੱਤੇ ਪੁਲ ਬਣਾ ਲੈਂਦੇ ਹਾਂ। ਪਹਾੜਾਂ ਵਿੱਚੋਂ ਰਾਹ ਕੱਢ ਲੈਂਦੇ ਹਾਂ। ਸਾਡੇ ਵਰਗਾ ਤਕੜਾ ਹੋਰ ਕੌਣ ਏ?",
     "speaker": "harpreet",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "94b085117e210bc6beac6a8baf16c09613bf9793476d83dea0e5273037164355",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਨੇ ਆਪਣੇ ਪੰਜੇ ਵੱਲ ਤੱਕਿਆ। ਉਹਨੇ ਤਣੇ ਉੱਤੇ ਝਰੀਟਾਂ ਵਿਖਾਈਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "1a3d9a1cac517b8691ca06fe3cedd07523fd562df0f2bc4005c894c58c7c39a3",
+    "voice": "Fenrir",
+    "text": "ਮੇਰੀ ਇੱਕ ਦਹਾੜ ਨਾਲ ਸਾਰਾ ਜੰਗਲ ਕੰਬਦਾ ਏ। ਤੂੰ ਬਿਨਾਂ ਕਿਸੇ ਸੰਦ ਤੋਂ ਅਜਿਹੇ ਨਿਸ਼ਾਨ ਬਣਾ ਕੇ ਵਿਖਾ!",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "d6af0346cfaca8f11b65eaec043c98756c4c344d03137fa4405421d8187d87cf",
+    "voice": "Aoede",
+    "text": "ਰਾਹ ਵਿੱਚ ਪੱਥਰ ਦਾ ਇੱਕ ਬੁੱਤ ਆਇਆ। ਬੁੱਤ ਵਿੱਚ ਇੱਕ ਆਦਮੀ ਨੇ ਸ਼ੇਰ ਨੂੰ ਹੇਠਾਂ ਦੱਬਿਆ ਹੋਇਆ ਸੀ। ਰਾਹੀ ਖ਼ੁਸ਼ ਹੋ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "899c2acaa7093d50f511a89e9ab98f87effc60f726f05974a21a5679131a7995",
+    "voice": "Algieba",
+    "text": "ਲੈ ਹੁਣ ਤਾਂ ਤੇਰੀਆਂ ਅੱਖਾਂ ਸਾਹਮਣੇ ਸਬੂਤ ਵੀ ਆ ਗਿਆ! ਵੇਖ ਕੌਣ ਉੱਪਰ ਏ ਤੇ ਕੌਣ ਥੱਲੇ ਏ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "56b8a0ed450d19e215c630a93dc0c1a8b2432a7fc651f86185997bac3984b3cb",
+    "voice": "Aoede",
+    "text": "ਸ਼ੇਰ ਨੇ ਬੁੱਤ ਦੇ ਦੁਆਲੇ ਚੱਕਰ ਲਾਇਆ। ਉਹਨੇ ਪੱਥਰ ਉੱਤੇ ਛੈਣੀ ਦੇ ਨਿਸ਼ਾਨ ਵੇਖੇ ਤੇ ਆਦਮੀ ਤੋਂ ਇੱਕ ਗੱਲ ਪੁੱਛੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "f583015f203a80a4c102c7b311a098f1965e016eb8dbcb3f767461b47894f7a4",
+    "voice": "Fenrir",
+    "text": "ਪਹਿਲਾਂ ਇਹ ਦੱਸ ਕਿ ਇਹ ਬੁੱਤ ਬਣਾਇਆ ਕਿਹਨੇ ਸੀ? ਕਿਸੇ ਸ਼ੇਰ ਨੇ ਜਾਂ ਤੇਰੇ ਵਰਗੇ ਕਿਸੇ ਆਦਮੀ ਨੇ?",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "9a18595993bd097398fde1a9d07ecc5ea7212747c97d5d4e8a8c71099fa9ff10",
+    "voice": "Aoede",
+    "text": "ਆਦਮੀ ਨੇ ਦੱਸਿਆ ਕਿ ਬੁੱਤ ਪਿੰਡ ਦੇ ਕਾਰੀਗਰ ਨੇ ਬਣਾਇਆ ਸੀ। ਸ਼ੇਰ ਨੇ ਹੱਸ ਕੇ ਰੇਤ ਵਿੱਚ ਆਪਣਾ ਚਿੱਤਰ ਬਣਾਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "4ebea64e9f96f9fc454317e87fd34064832736e49528496fc3a5558a79558c05",
+    "voice": "Fenrir",
+    "text": "ਜੇ ਛੈਣੀ ਮੇਰੇ ਪੰਜੇ ਵਿੱਚ ਹੁੰਦੀ ਤਾਂ ਸ਼ਾਇਦ ਇਸ ਬੁੱਤ ਵਿੱਚ ਸ਼ੇਰ ਉੱਪਰ ਹੁੰਦਾ ਤੇ ਆਦਮੀ ਹੇਠਾਂ!",
+    "speaker": "host",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "52c0512ce90bcfe00caf67d0dfc83ede1e8db37a02dc885c286e494a528ee486",
+    "voice": "Aoede",
+    "text": "ਦੋਹਾਂ ਨੇ ਇੱਕੋ ਘਟਨਾ ਦੀਆਂ ਦੋ ਤਸਵੀਰਾਂ ਵੇਖੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "0ae31172c87e20aa089ddc5e2926703c7f9a7c15aa24ff6b861ab66c2d3eb96f",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਕਹਾਣੀ ਸੁਣਦਿਆਂ ਇਹ ਵੀ ਸੋਚੋ ਕਿ ਕਹਾਣੀ ਸੁਣਾ ਕੌਣ ਰਿਹਾ ਹੈ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

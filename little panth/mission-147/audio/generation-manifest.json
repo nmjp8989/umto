@@ -1,0 +1,86 @@
+{
+  "s1-1": {
+    "hash": "43e4855fa7834ea6d604d48ff12fa3743364f269bce16761356fa12362c4ef4d",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਘਰ ਵਿੱਚ ਖੋਤਾ ਤੇ ਛੋਟਾ ਕੁੱਤਾ ਰਹਿੰਦੇ ਸਨ। ਮਾਲਕ ਬਾਹਰੋਂ ਮੁੜਦਾ ਤਾਂ ਕੁੱਤਾ ਪੂਛ ਹਿਲਾਉਂਦਾ ਉਹਦੇ ਕੋਲ ਦੌੜਿਆ ਜਾਂਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "8ec01baeb435a71afcbda1567fe45977516088c8d38c84f64133182a99667a27",
+    "voice": "Algieba",
+    "text": "ਆ ਗਿਆ ਮੇਰਾ ਨਿੱਕਾ ਦੋਸਤ! ਤੈਨੂੰ ਮੇਰੇ ਕਦਮਾਂ ਦੀ ਆਵਾਜ਼ ਗਲੀ ਦੇ ਮੋੜ ਤੋਂ ਹੀ ਆ ਜਾਂਦੀ ਏ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "b1e9e9009df68dc88a5b88b1de0aac7842a75b260c5e714e9cf91b8bad644990",
+    "voice": "Aoede",
+    "text": "ਕੁੱਤਾ ਪਿਛਲੇ ਪੈਰਾਂ ਉੱਤੇ ਖੜ੍ਹਾ ਹੋ ਕੇ ਅਗਲੇ ਪੰਜੇ ਮਾਲਕ ਦੇ ਗੋਡਿਆਂ ਉੱਤੇ ਰੱਖ ਦਿੰਦਾ। ਮਾਲਕ ਹੱਸ ਕੇ ਉਹਨੂੰ ਪਿਆਰ ਕਰਦਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "d2896191ea5011950b852a9610b2f2d88fb8f8cf560ef5c13afa19c23b829e96",
+    "voice": "Charon",
+    "text": "ਮੈਂ ਸਾਰਾ ਦਿਨ ਬੋਰੀਆਂ ਢੋਂਦਾ ਹਾਂ। ਇਹ ਦੋ ਛਾਲਾਂ ਮਾਰਦਾ ਏ ਤੇ ਇਹਨੂੰ ਬਿਸਕੁਟ ਵੀ ਮਿਲ ਜਾਂਦਾ ਏ!",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "a864c1f39d862ff5a0143e2115a7b3f331ea2d1491d1da3ee95aafe31c08af9f",
+    "voice": "Aoede",
+    "text": "ਖੋਤੇ ਨੇ ਸੋਚਿਆ ਕਿ ਅੱਜ ਉਹ ਵੀ ਕੁੱਤੇ ਵਾਂਗ ਮਾਲਕ ਦਾ ਸੁਆਗਤ ਕਰੇਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "fc00ecba9f6457ea9262b55b7795f600ca1bce0accba00d728935fbd0f45db34",
+    "voice": "Charon",
+    "text": "ਪੂਛ ਮੇਰੀ ਵੀ ਏ। ਲੱਤਾਂ ਵੀ ਚਾਰ ਨੇ। ਕੁੱਤੇ ਨਾਲੋਂ ਉੱਚੀ ਆਵਾਜ਼ ਤਾਂ ਮੈਂ ਆਰਾਮ ਨਾਲ ਕੱਢ ਸਕਦਾ ਹਾਂ।",
+    "speaker": "donkey",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "0ee353b92c07ece5762e4f8361abee6bdaa3951f2899001050bb03059db9e7fc",
+    "voice": "Aoede",
+    "text": "ਮਾਲਕ ਵਿਹੜੇ ਵਿੱਚ ਆਇਆ। ਖੋਤਾ ਹੀਂਗਦਾ ਹੋਇਆ ਦੌੜਿਆ ਤੇ ਅਗਲੇ ਦੋਵੇਂ ਖੁਰ ਚੁੱਕ ਕੇ ਮਾਲਕ ਵੱਲ ਵਧਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "070dc3171f58551868fcbcfa6baa57743655f9fb9c2c4def6af675d87237ceb3",
+    "voice": "Algieba",
+    "text": "ਓ ਹੋ! ਜ਼ਰਾ ਠਹਿਰ! ਤੇਰਾ ਤਾਂ ਇੱਕ ਖੁਰ ਹੀ ਮੇਰੇ ਸਾਰੇ ਪੈਰ ਜਿੰਨਾ ਭਾਰਾ ਏ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "d404541c9c207fc45ff799af964fa300bec1942c51d048d71fd3c06035baa0f0",
+    "voice": "Aoede",
+    "text": "ਮਾਲਕ ਪਿੱਛੇ ਹਟਿਆ। ਕੋਲ ਪਈ ਟੋਕਰੀ ਉਲਟ ਗਈ। ਖੋਤਾ ਹੈਰਾਨ ਹੋ ਕੇ ਕੁੱਤੇ ਵੱਲ ਵੇਖਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "a0ad246268153c61814f3729f8d3a4bb05b85b19b8fd64cb14aa7d9953fa97a5",
+    "voice": "Orus",
+    "text": "ਤੂੰ ਮੇਰੀ ਨਕਲ ਕਿਉਂ ਕਰਦਾ ਏਂ? ਕੱਲ੍ਹ ਜਦੋਂ ਤੂੰ ਸਾਰਾ ਅਨਾਜ ਘਰ ਲਿਆਂਦਾ ਸੀ ਮਾਲਕ ਨੇ ਕਿੰਨੇ ਪਿਆਰ ਨਾਲ ਤੇਰੀ ਪਿੱਠ ਥਾਪੜੀ ਸੀ!",
+    "speaker": "dog",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "76889ea0189392686a4daa9ef260f249b325af778b6e78f074f8a08049945335",
+    "voice": "Aoede",
+    "text": "ਖੋਤੇ ਨੇ ਟੋਕਰੀ ਸਿੱਧੀ ਕੀਤੀ ਤੇ ਮਾਲਕ ਕੋਲ ਸਿਰ ਝੁਕਾਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "50a8d8e496e999b1fd889ae1042420a7255e2a8f01f280de826680748d50d1ec",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਦੂਜਿਆਂ ਦੀ ਨਕਲ ਕਰਨ ਦੀ ਥਾਂ ਆਪਣੇ ਗੁਣ ਪਛਾਣੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

@@ -40,5 +40,47 @@
     "text": "ਅਸੀਂ ਤਾਂ ਸਵੇਰ ਤੋਂ ਤੇਰੇ ਨਾਲ ਤੁਰੀਆਂ ਆ ਰਹੀਆਂ ਹਾਂ। ਸਾਨੂੰ ਵੀ ਭੁੱਖ ਲੱਗੀ ਏ। ਸਾਡਾ ਹਿੱਸਾ ਕਿੱਥੇ ਗਿਆ?",
     "speaker": "goat",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "6c86b5087e63f935bc7261525e87bc02a879bbf0d1b8acc6a2d6a2433c90f0ba",
+    "voice": "Aoede",
+    "text": "ਆਜੜੀ ਨੇ ਉਹਨਾਂ ਦੀ ਗੱਲ ਵੱਲ ਧਿਆਨ ਨਾ ਦਿੱਤਾ। ਉਹ ਸਾਰੀ ਰਾਤ ਜੰਗਲੀ ਬੱਕਰੀਆਂ ਅੱਗੇ ਘਾਹ ਰੱਖਦਾ ਰਿਹਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "d2a4ccb38061d7729d5ca3edbbcfa25292b42cc385715ac6b760cb0318c223a6",
+    "voice": "Orus",
+    "text": "ਅਸੀਂ ਇੱਥੇ ਇੱਕ ਰਾਤ ਦੇ ਮਹਿਮਾਨ ਹਾਂ। ਤੇਰੀਆਂ ਪੁਰਾਣੀਆਂ ਸਾਥਣਾਂ ਤਾਂ ਸਾਰੀ ਰਾਤ ਭੁੱਖੀਆਂ ਹੀ ਖੜ੍ਹੀਆਂ ਰਹੀਆਂ ਨੇ।",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "8857c8c798ad9e09135dc32baaccf0ddce64cde1abc5deded1ae3ddd308e763b",
+    "voice": "Aoede",
+    "text": "ਸਵੇਰੇ ਮੀਂਹ ਰੁਕਿਆ ਤਾਂ ਜੰਗਲੀ ਬੱਕਰੀਆਂ ਪਹਾੜੀ ਵੱਲ ਮੁੜ ਪਈਆਂ। ਆਜੜੀ ਨੇ ਉਹਨਾਂ ਨੂੰ ਨਾਲ ਤੁਰਨ ਲਈ ਆਵਾਜ਼ ਮਾਰੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "0ec1ed5aed091fd19a742fedb564562bad4aaef88710a892f92d8727d0a97377",
+    "voice": "Orus",
+    "text": "ਕੱਲ੍ਹ ਹੋਰ ਨਵੀਆਂ ਆ ਗਈਆਂ ਤਾਂ ਤੂੰ ਸਾਡਾ ਹਿੱਸਾ ਵੀ ਖੋਹ ਲਵੇਂਗਾ। ਅਸੀਂ ਆਪਣੇ ਘਰ ਹੀ ਚੰਗੀਆਂ ਹਾਂ।",
+    "speaker": "camel",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "b4856d6ce84407a26f063118b425bb0d7cd558d610fb944f5c1e3f191471b6b8",
+    "voice": "Aoede",
+    "text": "ਆਜੜੀ ਨੇ ਬਚਿਆ ਘਾਹ ਆਪਣੀਆਂ ਬੱਕਰੀਆਂ ਅੱਗੇ ਰੱਖਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "08693df9b6d4ce152b3f0a19c3bb880c422cfaf1dd779fef8324190aa162f2b2",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਨਵੇਂ ਦੋਸਤ ਬਣਾਉਂਦਿਆਂ ਪੁਰਾਣੇ ਸਾਥੀਆਂ ਨੂੰ ਨਾ ਭੁੱਲੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

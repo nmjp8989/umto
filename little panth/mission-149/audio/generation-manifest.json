@@ -1,0 +1,51 @@
+{
+  "s1-1": {
+    "hash": "dde7b7aecdc4e89f3e41e1f62820e9699c0237018713d2b11ede19a45ab10f47",
+    "voice": "Aoede",
+    "text": "ਇੱਕ ਕੰਜੂਸ ਬੰਦੇ ਕੋਲ ਸੋਨੇ ਦੇ ਸਿੱਕਿਆਂ ਦੀ ਥੈਲੀ ਸੀ। ਉਹ ਨਾ ਆਪ ਕੁਝ ਖ਼ਰੀਦਦਾ ਸੀ ਤੇ ਨਾ ਕਿਸੇ ਦੇ ਕੰਮ ਆਉਂਦਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "904d04c57a183810c6b2e363fb224142d76eaa03543e6e402ae7ff1cd4c125ea",
+    "voice": "Charon",
+    "text": "ਇਹ ਸਿੱਕੇ ਮੇਰੀਆਂ ਅੱਖਾਂ ਤੋਂ ਦੂਰ ਰੱਖਣੇ ਵੀ ਔਖੇ ਨੇ। ",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "731e8130bd77216ff9f5c50ebafc55073e0d2fb11ff853fda75d477e926e94a5",
+    "voice": "Aoede",
+    "text": "ਰਾਤ ਨੂੰ ਉਹ ਬਾਗ਼ ਵਿੱਚ ਗਿਆ। ਇੱਕ ਰੁੱਖ ਹੇਠਾਂ ਟੋਆ ਪੁੱਟਿਆ। ਥੈਲੀ ਅੰਦਰ ਰੱਖੀ ਤੇ ਉੱਪਰ ਮਿੱਟੀ ਪਾ ਕੇ ਪੱਤੇ ਵਿਛਾ ਦਿੱਤੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "8840a1a20ffc89a7e5b605acc6730d230417c7a27073b4fb3b11e6d306c2acc4",
+    "voice": "Charon",
+    "text": "ਆਹ ਪੱਥਰ ਨਿਸ਼ਾਨੀ ਲਈ ਰੱਖ ਦਿੰਦਾ ਹਾਂ। ਸਵੇਰੇ ਉੱਠ ਕੇ ਵੇਖ ਲਵਾਂਗਾ ਕਿ ਸਭ ਠੀਕ ਏ।",
+    "speaker": "elder",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "ce1d3d7242dd4b6e6cd03e44b2769553ef17b1ad7a6322a5d9c9315218d34ab1",
+    "voice": "Aoede",
+    "text": "ਹਰ ਸਵੇਰ ਉਹ ਮਿੱਟੀ ਹਟਾ ਕੇ ਸਿੱਕੇ ਗਿਣਦਾ। ਫੇਰ ਉਹਨਾਂ ਨੂੰ ਉਸੇ ਥਾਂ ਦੱਬ ਦਿੰਦਾ। ਇੱਕ ਦਿਨ ਕਿਸੇ ਨੇ ਉਹਨੂੰ ਵੇਖ ਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "fd2978350f405bab5fe2a643d780a6292ee9570bc9f400bb355c6bd08102ceb0",
+    "voice": "Algieba",
+    "text": "ਇਹ ਬਜ਼ੁਰਗ ਰੋਜ਼ ਇੱਕੋ ਰੁੱਖ ਹੇਠਾਂ ਕੀ ਗਿਣਦਾ ਏ? ਅੱਜ ਰਾਤ ਜਾ ਕੇ ਵੇਖਾਂਗਾ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "a4ad95ac57f6254eaba7169996eaa79484a269a1c2dcb9aa828210d8b628b9f6",
+    "voice": "Aoede",
+    "text": "ਹਨੇਰਾ ਹੋਇਆ ਤਾਂ ਚੋਰ ਆਇਆ ਤੇ ਥੈਲੀ ਲੈ ਗਿਆ। ਸਵੇਰੇ ਕੰਜੂਸ ਨੂੰ ਖਾਲੀ ਟੋਆ ਮਿਲਿਆ। ਉਹ ਉੱਚੀ ਉੱਚੀ ਰੋਣ ਲੱਗਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

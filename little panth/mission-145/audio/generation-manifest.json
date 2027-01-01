@@ -12,5 +12,75 @@
     "text": "ਔਹ ਚਮਕਦੇ ਤਾਰੇ ਕੋਲ ਇੱਕ ਹੋਰ ਤਾਰਾ ਦਿਸਦਾ ਏ। ਵੇਖਾਂ ਅੱਜ ਇਹ ਮੈਨੂੰ ਕਿਹੜੀ ਖ਼ਬਰ ਦਿੰਦੇ ਨੇ।",
     "speaker": "harpreet",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "dcf57d2f6a99433bc0bddfba79793e1f1f46f09d67e155e7bc49d31a4d277b03",
+    "voice": "Aoede",
+    "text": " ਚੰਦ ਬੱਦਲ ਪਿੱਛੇ ਲੁਕ ਗਿਆ ਪਰ ਉਹਦੀਆਂ ਅੱਖਾਂ ਉੱਪਰ ਹੀ ਟਿਕੀਆਂ ਰਹੀਆਂ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "db4cacd154a0123920800efd5244bd471aaa939cac2efc4c12c132014149a79b",
+    "voice": "Algieba",
+    "text": "ਜੇ ਇਹ ਤਿੰਨੇ ਤਾਰੇ ਇੱਕ ਸਿੱਧੀ ਲਕੀਰ ਵਿੱਚ ਆ ਜਾਣ ਤਾਂ ਸ਼ਾਇਦ ਕੱਲ੍ਹ ਮੀਂਹ ਪਵੇਗਾ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "40abac334c437a8557bd417a09183f6cbefd2ffe13fbe03f1d7f3d01d4109c08",
+    "voice": "Aoede",
+    "text": "ਰਾਹ ਵਿੱਚ ਇੱਕ ਡੂੰਘਾ ਟੋਆ ਸੀ। ਅਗਲਾ ਪੈਰ ਧਰਦਿਆਂ ਉਹਨੂੰ ਹੇਠਾਂ ਧਰਤੀ ਨਾ ਮਿਲੀ। ਉਹ ਸਿੱਧਾ ਟੋਏ ਵਿੱਚ ਜਾ ਡਿੱਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "ed58ad544bfd5df172d1b5ac5d34c3323480e7c6f1f59e18cb3a2fb0605ca609",
+    "voice": "Algieba",
+    "text": "ਓਏ ਕੋਈ ਹੈ! ਮੈਨੂੰ ਬਾਹਰ ਕੱਢੋ! ਇੱਥੇ ਤਾਂ ਗੋਡਿਆਂ ਤੱਕ ਪਾਣੀ ਏ ਤੇ ਕੰਧਾਂ ਬੜੀਆਂ ਤਿਲਕਣੀਆਂ ਨੇ!",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-1": {
+    "hash": "f9092977f70391695b721e40847280a98be108fe8eb3b23b14ddcf22d5f4b275",
+    "voice": "Aoede",
+    "text": "ਲਾਗੇ ਰਹਿੰਦਾ ਇੱਕ ਬੰਦਾ ਲਾਲਟੈਣ ਲੈ ਕੇ ਆਇਆ। ਉਹਨੇ ਹੇਠਾਂ ਚਾਨਣ ਕੀਤਾ ਤਾਂ ਤਾਰਿਆਂ ਵਾਲਾ ਬੰਦਾ ਚਿੱਕੜ ਵਿੱਚ ਖੜ੍ਹਾ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s4-2": {
+    "hash": "704db693cf316977aeecc84dde45e1ae8ce2e1f02d6987f53b4f39d664ebad29",
+    "voice": "Iapetus",
+    "text": "ਤੂੰ ਤਾਂ ਪਿੰਡ ਦੇ ਸਾਰਿਆਂ ਨੂੰ ਅੱਗੇ ਆਉਣ ਵਾਲੀਆਂ ਗੱਲਾਂ ਦੱਸਦਾ ਏਂ। ਤੈਨੂੰ ਆਪਣੇ ਅੱਗੇ ਟੋਆ ਨਹੀਂ ਦਿਸਿਆ?",
+    "speaker": "friend",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "0c784bacc6863a36d438912be5860460b1d2ed90538b69760fa5d6413deba3b2",
+    "voice": "Aoede",
+    "text": "ਰਾਹਗੀਰ ਨੇ ਰੱਸੀ ਹੇਠਾਂ ਲਮਕਾਈ। ਦੋਹਾਂ ਨੇ ਰਲ ਕੇ ਜ਼ੋਰ ਲਾਇਆ ਤੇ ਭਿੱਜਿਆ ਹੋਇਆ ਬੰਦਾ ਬਾਹਰ ਆ ਗਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "d283ea0cf987de6ae68962fb305bfca66a3b9f712fe465cd1923b8cb713a2ec1",
+    "voice": "Algieba",
+    "text": "ਅੱਜ ਤਾਂ ਮੈਨੂੰ ਅਸਮਾਨ ਦੇ ਹਜ਼ਾਰਾਂ ਤਾਰਿਆਂ ਨਾਲੋਂ ਤੇਰੀ ਇੱਕ ਛੋਟੀ ਲਾਲਟੈਣ ਨੇ ਵੱਧ ਚਾਨਣ ਦਿੱਤਾ ਏ।",
+    "speaker": "harpreet",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "d53ad3f6f609214fb2985e45b0f16fc7a9fb521f46996f8e9d517258817ee9f5",
+    "voice": "Aoede",
+    "text": "ਮੁੜਦਿਆਂ ਉਹਨੇ ਨਜ਼ਰ ਰਾਹ ਉੱਤੇ ਰੱਖੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "9f1afcdcdc226d26b82e1d4289e67b2e0321580628a5778cc3acdbccdc350647",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਦੂਰ ਦੀ ਸੋਚਦਿਆਂ ਆਪਣੇ ਅਗਲੇ ਕਦਮ ਦਾ ਧਿਆਨ ਵੀ ਰੱਖੋ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }

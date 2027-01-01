@@ -1,0 +1,44 @@
+{
+  "s1-1": {
+    "hash": "f72ea1d512c189b4bda53a2c6e3f0aa91616d04c2ce4bbebfc873e71cc5300d5",
+    "voice": "Aoede",
+    "text": "ਸ਼ਾਮ ਹੋਣ ਲੱਗੀ ਤਾਂ ਆਜੜੀ ਨੇ ਇੱਜੜ ਨੂੰ ਘਰ ਵੱਲ ਮੋੜਿਆ। ਇੱਕ ਬੱਕਰੀ ਨੂੰ ਪਹਾੜੀ ਪਿੱਛੇ ਹਰੇ ਪੱਤੇ ਦਿਸ ਪਏ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "5618c637c73e3061933177109a49288ba9d4e962f49e58d8210abef4991d6bcc",
+    "voice": "Iapetus",
+    "text": "ਬੱਸ ਉੱਪਰ ਵਾਲੀ ਨਰਮ ਟਾਹਣੀ ਦੇ ਦੋ ਪੱਤੇ ਹੋਰ ਖਾ ਲਵਾਂ। ਫੇਰ ਭੱਜ ਕੇ ਸਾਰਿਆਂ ਨਾਲ ਰਲ ਜਾਵਾਂਗੀ।",
+    "speaker": "goat",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "1589297012afbf52d462dc272d800480700d5b8bad4edd9d610022c6b64ba67f",
+    "voice": "Aoede",
+    "text": "ਆਜੜੀ ਨੇ ਸੀਟੀ ਵਜਾਈ। ਬੱਕਰੀ ਨੇ ਕੰਨ ਹਿਲਾਇਆ ਪਰ ਪੱਤੇ ਚੱਬਣੇ ਨਾ ਛੱਡੇ। ਆਜੜੀ ਫੇਰ ਉੱਚੀ ਆਵਾਜ਼ ਵਿੱਚ ਬੋਲਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "0976dafe3102dae193bbd52f3ec8769b5f924c5bcb8592a8b14d9a8e9007652b",
+    "voice": "Fenrir",
+    "text": "ਛੇਤੀ ਆ ਜਾ! ਹਨੇਰਾ ਹੋ ਗਿਆ ਤਾਂ ਰਾਹ ਵੀ ਨਹੀਂ ਦਿਸਣਾ।",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-1": {
+    "hash": "f78f6bcaf492eaed2af5d91251418bb54e5933b70aee530155bb094d21587664",
+    "voice": "Aoede",
+    "text": "ਬੱਕਰੀ ਨੇ ਧੌਣ ਹੋਰ ਉੱਚੀ ਕਰ ਲਈ। ਆਜੜੀ ਦਾ ਸਬਰ ਮੁੱਕ ਗਿਆ। ਉਹਨੇ ਗੁੱਸੇ ਵਿੱਚ ਛੋਟਾ ਜਿਹਾ ਪੱਥਰ ਚੁੱਕ ਕੇ ਸੁੱਟ ਦਿੱਤਾ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s3-2": {
+    "hash": "2efbf7cd53293961c15515973884a3b2082cf1f0750b77ced2c793d3bef71644",
+    "voice": "Fenrir",
+    "text": "ਮੈਂ ਤਾਂ ਇਹਨੂੰ ਡਰਾ ਕੇ ਵਾਪਸ ਬੁਲਾਉਣਾ ਚਾਹੁੰਦਾ ਸਾਂ। ਹਾਏ! ਪੱਥਰ ਤਾਂ ਸਿੱਧਾ ਇਹਦੇ ਸਿੰਗ ਉੱਤੇ ਜਾ ਲੱਗਿਆ!",
+    "speaker": "farmer",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

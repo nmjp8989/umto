@@ -1,0 +1,30 @@
+{
+  "s1-1": {
+    "hash": "9a0aec75d83693341fb47cdc5afce8d798e9e37061725cafd177e8ef3e849d05",
+    "voice": "Aoede",
+    "text": "ਵਿਹੜੇ ਦੀ ਵਾੜ ਕੋਲ ਇੱਕ ਮੁੰਡਾ ਆਪਣੀ ਗੇਂਦ ਲੱਭ ਰਿਹਾ ਸੀ। ਹਰੇ ਪੱਤਿਆਂ ਵਿਚਕਾਰ ਉਹਨੂੰ ਲਾਲ ਰੰਗ ਦੀ ਝਲਕ ਦਿਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s1-2": {
+    "hash": "2727eee3cd806c8c3628bf1ec1abd3ad342cd64747cc72013246af2eac7a4602",
+    "voice": "Orus",
+    "text": "ਲੱਭ ਗਈ! ਆਹ ਵੱਡੇ ਪੱਤੇ ਪਿੱਛੇ ਮੇਰੀ ਗੇਂਦ ਪਈ ਏ। ਬੱਸ ਹੱਥ ਵਧਾ ਕੇ ਚੁੱਕ ਲੈਂਦਾ ਹਾਂ।",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-1": {
+    "hash": "870f25fa30aecedf39d1796d9e25e8349a86919c7bd70f7a05f4add05556dba0",
+    "voice": "Aoede",
+    "text": "ਉਹਦੀਆਂ ਉਂਗਲਾਂ ਇੱਕ ਜੰਗਲੀ ਬੂਟੀ ਨਾਲ ਛੋਹ ਗਈਆਂ। ਹੱਥ ਵਿੱਚ ਚੁਭਣ ਹੋਈ। ਮੁੰਡਾ ਘਰ ਵੱਲ ਦੌੜਿਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s2-2": {
+    "hash": "b492ad7183f79d4b5ff05f7e5e51222ce43db48d2d5737afd7ac1480be43d38b",
+    "voice": "Orus",
+    "text": "ਮਾਂ ਮੇਰੇ ਹੱਥ ਉੱਤੇ ਕੀ ਲੜ ਗਿਆ? ਮੈਂ ਤਾਂ ਬੂਟੀ ਨੂੰ ਮਾੜਾ ਜਿਹਾ ਛੂਹਿਆ ਸੀ!",
+    "speaker": "boy",
+    "model": "gemini-3.8-flash-tts"
+  }
+}

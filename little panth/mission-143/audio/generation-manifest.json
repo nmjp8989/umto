@@ -54,5 +54,33 @@
     "text": "ਤੂੰ ਬੱਸ ਆਰਾਮ ਕਰ। ਅਸੀਂ ਥੋੜ੍ਹੀ ਦੇਰ ਬੈਠ ਕੇ ਤੁਰ ਜਾਣਾ ਏ। ਵਾਹ ਇਹ ਪੱਤੇ ਕਿੰਨੇ ਮਿੱਠੇ ਨੇ!",
     "speaker": "goat",
     "model": "gemini-3.8-flash-tts"
+  },
+  "s5-1": {
+    "hash": "988699ee47de780a87952719659e59707621969ddaa325a7b1a36211e2c83dc2",
+    "voice": "Aoede",
+    "text": "ਦੋਵੇਂ ਜਲਦੀ ਠੀਕ ਹੋਣ ਦੀਆਂ ਦੁਆਵਾਂ ਦੇ ਕੇ ਤੁਰ ਗਏ। ਹਿਰਨ ਨੇ ਸਿਰ ਚੁੱਕਿਆ ਤਾਂ ਅੱਗੇ ਖਾਲੀ ਧਰਤੀ ਸੀ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s5-2": {
+    "hash": "fa0bb35da190b9b6d7db710011efe8234bba5fd0727998463ea514ce44bc793c",
+    "voice": "Puck",
+    "text": "ਮੇਰੀ ਸਿਹਤ ਬਾਰੇ ਤਾਂ ਸਾਰੇ ਪੁੱਛ ਗਏ। ਪਰ ਹੁਣ ਮੇਰੇ ਲਈ ਖਾਣਾ ਲੈਣ ਕੌਣ ਜਾਵੇਗਾ?",
+    "speaker": "stag",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-1": {
+    "hash": "bd8cbd33849f3e8f16bc0fb3eaf9e85418ec673b128ea59f5e06f44fa07a5c48",
+    "voice": "Aoede",
+    "text": "ਖਰਗੋਸ਼ ਨੇ ਦੂਰੋਂ ਗੱਲ ਸੁਣੀ ਤੇ ਘਾਹ ਦੀ ਨਵੀਂ ਪੰਡ ਲਿਆਇਆ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
+  },
+  "s6-2": {
+    "hash": "405da07d8a027448e4d95faa1fb3b35fafb62bd986e09ea836dcf855cf3794af",
+    "voice": "Aoede",
+    "text": "ਸਿੱਖਿਆ। ਚੰਗੀਆਂ ਗੱਲਾਂ ਦੇ ਨਾਲ ਉਹ ਕੰਮ ਵੀ ਕਰੋ ਜਿਸ ਨਾਲ ਦੂਜੇ ਦੀ ਅਸਲ ਮਦਦ ਹੋਵੇ।",
+    "speaker": "narrator",
+    "model": "gemini-3.8-flash-tts"
   }
 }
